@@ -425,7 +425,9 @@ def denetle(zorla: bool = False, ayar: dict | None = None) -> dict:
     sonuc = {"durum": "hata" if hata else ("yeni" if yeni else "guncel"), "denetim": int(kayit.get("denetim") or 0),
              "onbellek": onbellek, "kurulu": kurulu, "son": son, "yeni": yeni,
              "yenilikler": kayit.get("yenilikler") or {}, "baglanti": _baglantilar(),
-             "guncelleme": _guncelleme_durumu()}
+             "guncelleme": _guncelleme_durumu(),
+             # Kurulumun dili (kısayol adları bu dildedir); masa kısayolu adıyla anarken bunu kullanır (T026, T028).
+             "kurulum_dili": ortak.dil()}
     if hata:
         sonuc["hata"] = hata
     return sonuc
