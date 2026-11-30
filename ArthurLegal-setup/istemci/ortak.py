@@ -295,7 +295,7 @@ def urun_adi(firma_dizini: Path | None = None) -> str:
 
 
 def kisa_ad(firma_dizini: Path | None = None) -> str:
-    """UYAP Dashboard simgesinin adı: "<kısa ad> - UYAP Dashboard" (``tema.json`` → ``kisa_ad``; yoksa
+    """UYAP Dashboard simgesinin adı: "<kısa ad> · UYAP Dashboard" (``tema.json`` → ``kisa_ad``; yoksa
     ArthurLegal). UYAP köprüsü Dashboard penceresinin başlığını aynı alandan alır."""
     return _tema_adi("kisa_ad", firma_dizini)
 
