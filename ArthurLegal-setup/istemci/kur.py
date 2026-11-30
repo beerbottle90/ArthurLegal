@@ -803,6 +803,9 @@ def main(argv=None) -> int:
         silinen = asistan_kayitlari(kaldir=True)
         kisayollar_sil()
         run_anahtari(False)
+        if sys.platform == "win32":   # bekleyen ArthurMask bekçisi (T027): klasör silinebilsin, kaldırmadan sonra kurmasın
+            import guncelle
+            ortak.gunluk("kurulum", f"kaldırma: {guncelle.bekci_durdur()}")
         if sys.platform == "win32":   # cevap bildiriminin uygulama kimliği (bildirim.py)
             import bildirim
             bildirim.windows_kimligini_sil()

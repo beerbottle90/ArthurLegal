@@ -616,6 +616,40 @@ def mask_surumu() -> str | None:
         return "0.0.0" if mask_python() else None
 
 
+def mask_calisiyor() -> bool:
+    """ArthurMask'in kendisi (inceleme penceresi ya da köprüsü) açık mı: kurulumu süreçlerini zorla kapatır
+    (ArthurMask.iss CloseApplications=force), açık belge kaybolmasın diye beklenir. Yalnız Windows; emin olunamıyorsa
+    açık sayılır."""
+    if sys.platform != "win32":
+        return False
+    kok = str(MASK_KOK).replace("'", "''")
+    komut = (f"@(Get-Process -ErrorAction SilentlyContinue | Where-Object {{ $_.Path -and $_.Path.StartsWith('{kok}\\', "
+             "[StringComparison]::OrdinalIgnoreCase) }).Count")
+    try:
+        r = subprocess.run(["powershell", "-NoProfile", "-Command", komut], capture_output=True,
+                           creationflags=PENCERESIZ, timeout=60)
+        return r.returncode != 0 or int(r.stdout.strip() or b"-1") != 0
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return True
+
+
+def isten_kopuk_baslat(args: list) -> bool:
+    """Windows: pencere açmadan, bu süreçten ve Claude Desktop'un iş nesnesinden (job) kopuk başlatır; iş nesnesi
+    kapanınca (asistan kapanınca) süreç yaşamaya devam eder. İş koparmaya izin vermezse koparmadan başlatır ve False
+    döner (o zaman süreç asistanla birlikte kapanabilir; bir sonraki denetim yeniden başlatır)."""
+    ek = {"close_fds": True, "stdin": subprocess.DEVNULL, "stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL}
+    if sys.platform != "win32":
+        subprocess.Popen([str(a) for a in args], start_new_session=True, **ek)
+        return True
+    temel = 0x00000008 | 0x00000200 | PENCERESIZ  # DETACHED|NEW_GROUP
+    try:
+        subprocess.Popen([str(a) for a in args], creationflags=temel | 0x01000000, **ek)  # CREATE_BREAKAWAY_FROM_JOB
+        return True
+    except OSError:
+        subprocess.Popen([str(a) for a in args], creationflags=temel, **ek)
+        return False
+
+
 def arka_planda(args: list, ortam: dict | None = None) -> None:
     """Pencere açmadan, bu süreçten bağımsız başlatır. ``ortam`` verilmezse bu sürecinki geçer."""
     if sys.platform != "win32":  # macOS: yeni oturum, bu süreç kapanınca kapanmaz
