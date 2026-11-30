@@ -23,7 +23,7 @@
 | **Transport** | Streamable HTTP (`POST /mcp`) · stdio da destekli |
 | **Auth** | **Yok** |
 | **Sunucu kaynağı** | `github.com/beerbottle90/arthurlegal-mcp/tree/master/es-boe-mcp` |
-| **Sürüm** | `es-boe-mcp` v1.0.0 — 5 araç |
+| **Sürüm** | `es-boe-mcp` v1.1.0 — 5 araç |
 
 **sohbet uygulaması kurulumu:** Settings → Connectors → *Add custom connector* → endpoint
 URL'sini gir → auth "None".
