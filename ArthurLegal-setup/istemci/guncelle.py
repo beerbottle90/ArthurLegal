@@ -370,13 +370,76 @@ def bekleyen_mask_kur() -> str:
     return sonuc
 
 
+def _bekci_sureci(pid: int):
+    """Windows: süreç numarasının komut satırı ve başlama zamanı (epoch saniye); süreç yoksa None. Emin olunamıyorsa
+    (PowerShell çalışmadı) ("?", None): kilit canlı sayılır, yanlışlıkla ikinci bekçi başlamaz."""
+    if not pid or sys.platform != "win32":
+        return None
+    komut = (f"$p = Get-CimInstance Win32_Process -Filter 'ProcessId={int(pid)}' -ErrorAction SilentlyContinue; "
+             "if ($p) { [string][int64](($p.CreationDate.ToUniversalTime() - [datetime]'1970-01-01').TotalSeconds) + "
+             "\"`t\" + $p.CommandLine }")
+    try:
+        r = subprocess.run(["powershell", "-NoProfile", "-Command", komut], capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", creationflags=ortak.PENCERESIZ, timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        return ("?", None)
+    satir = (r.stdout or "").strip()
+    if r.returncode != 0:
+        return ("?", None)
+    if not satir:
+        return None
+    bas, _, komut_satiri = satir.partition("\t")
+    try:
+        return (komut_satiri, float(bas))
+    except ValueError:
+        return (komut_satiri, None)
+
+
+def _bekci_kilidi_oku(kilit: Path) -> dict:
+    """Kilitteki bekçi: {"pid", "baslangic"}; eski biçim yalnız süreç numarasıydı."""
+    try:
+        metin = kilit.read_text(encoding="utf-8").strip()
+    except OSError:
+        return {}
+    try:
+        d = json.loads(metin)
+        return d if isinstance(d, dict) else {"pid": int(d)}
+    except ValueError:
+        return {}
+
+
+def bekci_canli(kilit: Path) -> bool:
+    """Kilitteki bekçi gerçekten çalışıyor mu: süreç var, komut satırı "--mask-bekle" ve başlama zamanı kilittekiyle
+    uyuşuyor (süreç numarası başka bir sürece geçmişse canlı değil). İş nesnesiyle ya da Görev Yöneticisi'nden
+    öldürülmüş bekçinin kilidi bayat sayılır (T027 r2)."""
+    if not kilit.exists():
+        return False
+    d = _bekci_kilidi_oku(kilit)
+    if sys.platform != "win32":
+        return time.time() - kilit.stat().st_mtime < BEKCI_SURE + 3600
+    surec = _bekci_sureci(int(d.get("pid") or 0))
+    if surec is None:
+        return False
+    komut_satiri, bas = surec
+    if komut_satiri == "?":
+        return True
+    if "--mask-bekle" not in komut_satiri:
+        return False
+    baslangic = d.get("baslangic")
+    return not (bas and baslangic and abs(float(bas) - float(baslangic)) > 300)
+
+
 def bekci_baslat() -> bool:
-    """Bekçi çalışmıyorsa başlatır (asistanın iş nesnesinden kopuk). Başlattıysa True."""
+    """Bekçi çalışmıyorsa başlatır (asistanın iş nesnesinden kopuk). Başlattıysa True. Bayat kilit (bekçi ölmüş)
+    silinir ve yeni bekçi başlar."""
     if ortak.MAC:
         return False
     kilit = ortak.VERI / "mask-bekci.kilit"
-    if kilit.exists() and time.time() - kilit.stat().st_mtime < BEKCI_SURE + 3600:
+    if bekci_canli(kilit):
         return False
+    if kilit.exists():
+        kilit.unlink(missing_ok=True)
+        ortak.gunluk("guncelle", "ArthurMask bekçisinin kilidi bayattı (bekçi çalışmıyor); yeni bekçi başlıyor")
     py = ortak.python_yolu()
     kopuk = ortak.isten_kopuk_baslat([py if py.exists() else sys.executable, "-B", ortak.AL, "guncelle", "--mask-bekle"])
     if not kopuk:
@@ -389,17 +452,12 @@ def bekci_durdur() -> str:
     "guncelle --mask-bekle" ise sonlandırılır (süreç numarası başka bir uygulamaya geçmişse dokunulmaz)."""
     kilit = ortak.VERI / "mask-bekci.kilit"
     sonuc = "bekçi yok"
-    try:
-        pid = int(kilit.read_text(encoding="utf-8").strip() or "0")
-    except (OSError, ValueError):
-        pid = 0
-    if pid and sys.platform == "win32":
-        komut = (f"$p = Get-CimInstance Win32_Process -Filter 'ProcessId={pid}' -ErrorAction SilentlyContinue; "
-                 "if ($p -and $p.CommandLine -match '--mask-bekle') { Stop-Process -Id $p.ProcessId -Force; 'durdu' }")
+    pid = int(_bekci_kilidi_oku(kilit).get("pid") or 0)
+    if pid and sys.platform == "win32" and bekci_canli(kilit):
         try:
-            r = subprocess.run(["powershell", "-NoProfile", "-Command", komut], capture_output=True, text=True,
-                               creationflags=ortak.PENCERESIZ, timeout=60)
-            sonuc = "bekçi durduruldu" if "durdu" in (r.stdout or "") else sonuc
+            subprocess.run(["taskkill", "/PID", str(pid), "/F"], capture_output=True, creationflags=ortak.PENCERESIZ,
+                           timeout=60)
+            sonuc = "bekçi durduruldu"
         except (OSError, subprocess.SubprocessError):
             pass
     kilit.unlink(missing_ok=True)
@@ -412,10 +470,10 @@ def mask_bekci(sure: float = BEKCI_SURE, aralik: float = BEKCI_ARALIK) -> str:
     kilit = ortak.VERI / "mask-bekci.kilit"
     kilit.parent.mkdir(parents=True, exist_ok=True)
     try:
-        if kilit.exists() and time.time() - kilit.stat().st_mtime > sure + 3600:
+        if kilit.exists() and not bekci_canli(kilit):
             kilit.unlink()
         fd = os.open(kilit, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-        os.write(fd, str(os.getpid()).encode())
+        os.write(fd, json.dumps({"pid": os.getpid(), "baslangic": time.time()}).encode())
         os.close(fd)
     except OSError:
         return "bekçi zaten çalışıyor"

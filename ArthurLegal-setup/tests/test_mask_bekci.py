@@ -140,11 +140,48 @@ class BekleyenKurulumTesti(unittest.TestCase):
         self.assertIn("ArthurMask bekçisi bitti: süre doldu", self.gunluk())
 
     def test_bekci_tek_ornek(self):
-        (self.veri / "mask-bekci.kilit").write_text("1", encoding="utf-8")
-        self.assertEqual(guncelle.mask_bekci(sure=60, aralik=0), "bekçi zaten çalışıyor")
-        with mock.patch.object(ortak, "isten_kopuk_baslat") as basla:
-            self.assertFalse(guncelle.bekci_baslat())
-            basla.assert_not_called()
+        kilit = self.veri / "mask-bekci.kilit"
+        kilit.write_text(json.dumps({"pid": 1234, "baslangic": 1000.0}), encoding="utf-8")
+        canli = ("pythonw.exe -B al.py guncelle --mask-bekle", 1001.0)
+        with mock.patch.object(guncelle, "_bekci_sureci", return_value=canli), \
+                mock.patch.object(guncelle.sys, "platform", "win32"):
+            self.assertEqual(guncelle.mask_bekci(sure=60, aralik=0), "bekçi zaten çalışıyor")
+            with mock.patch.object(ortak, "isten_kopuk_baslat") as basla:
+                self.assertFalse(guncelle.bekci_baslat())
+                basla.assert_not_called()
+        self.assertTrue(kilit.exists())
+
+    def test_olmus_bekcinin_kilidi_bayattir(self):
+        """Bekçi asistanın iş nesnesiyle ya da Görev Yöneticisi'nden öldürüldüyse kilit 13 saat beklemez (T027 r2)."""
+        kilit = self.veri / "mask-bekci.kilit"
+        for surec, neden in ((None, "süreç yok"), (("notepad.exe", 1001.0), "numara başka sürece geçmiş"),
+                             (("pythonw.exe al.py guncelle --mask-bekle", 9999.0), "başlama zamanı tutmuyor")):
+            kilit.write_text(json.dumps({"pid": 1234, "baslangic": 1000.0}), encoding="utf-8")
+            with mock.patch.object(guncelle, "_bekci_sureci", return_value=surec), \
+                    mock.patch.object(guncelle.sys, "platform", "win32"), \
+                    mock.patch.object(ortak, "isten_kopuk_baslat", return_value=True) as basla:
+                self.assertFalse(guncelle.bekci_canli(kilit), neden)
+                self.assertTrue(guncelle.bekci_baslat(), neden)
+                basla.assert_called_once()
+            self.assertFalse(kilit.exists(), neden)
+        self.assertIn("kilidi bayattı", self.gunluk())
+
+    @unittest.skipUnless(sys.platform == "win32", "Windows süreç bilgisi")
+    def test_gercek_surec_oldurulunce_kilit_bayat(self):
+        """Gerçek süreçle: komut satırında --mask-bekle olan bir süreç bekçi gibi kilidi tutar; öldürülünce bayattır."""
+        kilit = self.veri / "mask-bekci.kilit"
+        p = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)", "--mask-bekle"],
+                             creationflags=ortak.PENCERESIZ)
+        try:
+            kilit.write_text(json.dumps({"pid": p.pid, "baslangic": time.time()}), encoding="utf-8")
+            with mock.patch.object(guncelle.subprocess, "run", GERCEK_RUN):
+                self.assertTrue(guncelle.bekci_canli(kilit), "çalışan bekçi canlı")
+                p.kill()
+                p.wait(timeout=10)
+                self.assertFalse(guncelle.bekci_canli(kilit), "öldürülen bekçinin kilidi bayat")
+        finally:
+            if p.poll() is None:
+                p.kill()
 
     def test_kaldirmada_bekleyen_silinir_baska_surece_dokunulmaz(self):
         self.bekleyen()
@@ -152,7 +189,8 @@ class BekleyenKurulumTesti(unittest.TestCase):
         with mock.patch.object(guncelle.subprocess, "run", wraps=GERCEK_RUN) as calis:
             self.assertEqual(guncelle.bekci_durdur(), "bekçi yok")
         if sys.platform == "win32":
-            self.assertIn("--mask-bekle", calis.call_args[0][0][-1], "yalnız komut satırı bekçi olan süreç durdurulur")
+            self.assertFalse([c for c in calis.call_args_list if c[0][0][0] == "taskkill"],
+                             "yalnız komut satırı bekçi olan süreç durdurulur")
         self.assertFalse(guncelle._bekleyen_yol().exists())
         self.assertFalse((self.veri / "mask-bekci.kilit").exists())
 
