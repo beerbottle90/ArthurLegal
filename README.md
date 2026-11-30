@@ -150,8 +150,8 @@ başlangıç sayfası ve seçtiğiniz uygulama açılır.
 > yukarıdaki ölçüm Anthropic modelleriyle yapıldı.
 
 Masaüstüne seçtiğiniz modüllerin simgeleri gelir: Hukuk Bürosu ya da Kurumsal için **ArthurLegal**, ayrıca
-**ArthurLegal - Courthouse**, **ArthurLegal - Akademisyen**, **ArthurLegal - Tapu** ve **ArthurMask**. Windows'ta
-Hukuk Bürosu ya da Kurumsal ile ArthurMask'i seçtiyseniz **ArthurLegal - UYAP Dashboard** da gelir ([UYAP Dashboard](#uyap)).
+**ArthurLegal · Courthouse**, **ArthurLegal · Akademisyen**, **ArthurLegal · Tapu** ve **ArthurMask**. Windows'ta
+Hukuk Bürosu ya da Kurumsal ile ArthurMask'i seçtiyseniz **ArthurLegal · UYAP Dashboard** da gelir ([UYAP Dashboard](#uyap)).
 Yeni arayüzde **ArthurLegal** simgesi seçtiğiniz uygulamayı *ArthurLegal Masası'nı aç* mesajı yazılmış olarak açar:
 Enter'a basın; masa Claude Desktop'ta tam ekran, ChatGPT'de ChatGPT'nin yan panelinde açılır (solda modüller, ortada
 iş adımları). İki uygulamayı da seçtiyseniz simge yalnız başlangıç sayfasını açar; sayfanın başındaki **Claude
@@ -388,9 +388,9 @@ classic interface the start page and the app you chose open.
 > the measurement above was done with Anthropic models.
 
 The desktop gets an icon
-for each module you chose: **ArthurLegal** for Law Firm or Corporate, plus **ArthurLegal - Courthouse**,
-**ArthurLegal - Academician**, **ArthurLegal - Tapu** and **ArthurMask**; on Windows, Law Firm or Corporate
-together with ArthurMask also adds **ArthurLegal - UYAP Dashboard** ([UYAP Dashboard](#uyap-en)). With the new
+for each module you chose: **ArthurLegal** for Law Firm or Corporate, plus **ArthurLegal · Courthouse**,
+**ArthurLegal · Academician**, **ArthurLegal · Tapu** and **ArthurMask**; on Windows, Law Firm or Corporate
+together with ArthurMask also adds **ArthurLegal · UYAP Dashboard** ([UYAP Dashboard](#uyap-en)). With the new
 interface the **ArthurLegal** icon opens the app you chose with *ArthurLegal Masası'nı aç* (open the ArthurLegal desk)
 already typed: press Enter and the desk opens, full screen in Claude Desktop and in ChatGPT's side panel. If you chose
 both apps, the icon opens only the start page; its **Open in Claude Desktop** and **Open in ChatGPT** buttons open the
@@ -666,7 +666,7 @@ Each package's `KURULUM.md` / `INSTALLATION.md` repeats these steps next to the 
 
 **Türkçe.** Avukatın kendi UYAP dosyalarını izlemesi için. Windows'ta kurulumda **Hukuk Bürosu** ya da **Kurumsal**
 paketiyle birlikte **ArthurMask**'i işaretlerseniz kendiliğinden gelir; ayrı bir ayar, uç kaydı ya da kalibrasyon
-yoktur. Masaüstünde tek simge olur: **ArthurLegal - UYAP Dashboard**.
+yoktur. Masaüstünde tek simge olur: **ArthurLegal · UYAP Dashboard**.
 
 1. **Simgeye çift tıklayın.** Dashboard, UYAP için ayrı profilli bir tarayıcıda Avukat Portal'ı
    (`avukat.uyap.gov.tr`) açar.
@@ -717,7 +717,7 @@ UYAP Dashboard yalnız Windows'ta çalışır; Mac kurulumunda yoktur.
 
 For lawyers who follow their own case files in UYAP, the Turkish e-justice system. On Windows it comes with the
 installer when you tick **Law Firm** or **Corporate** together with **ArthurMask**; there is nothing to set up, no
-endpoint recording and no calibration. One desktop icon: **ArthurLegal - UYAP Dashboard**.
+endpoint recording and no calibration. One desktop icon: **ArthurLegal · UYAP Dashboard**.
 
 1. **Double-click the icon.** The Dashboard opens the UYAP Lawyer Portal (`avukat.uyap.gov.tr`) in a separate
    browser profile.
@@ -2141,7 +2141,7 @@ düğmede.
 ## Setup 3.0.0 — The UYAP Dashboard comes with the installer (2026-10-28)
 
 - **UYAP Dashboard in the public installer (Windows).** Tick Law Firm or Corporate together with ArthurMask and the
-  Dashboard comes with them: one desktop icon, *ArthurLegal - UYAP Dashboard*, and the read-only `arthur-uyap`
+  Dashboard comes with them: one desktop icon, *ArthurLegal · UYAP Dashboard*, and the read-only `arthur-uyap`
   bridge in Claude Desktop. Courthouse and Academician installations do not get it. See [UYAP Dashboard](#uyap).
 - **No calibration.** The bridge no longer needs a recording of UYAP's endpoints. It reads the lists the lawyer
   opens in the UYAP Lawyer Portal from inside the tab and recognises them from their field names, so it sends no
