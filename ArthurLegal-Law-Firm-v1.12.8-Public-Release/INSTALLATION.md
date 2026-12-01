@@ -167,7 +167,7 @@ see `knowledge/references/tapu-kadastro-rehberi.md`.
 
 | Prefix | Coverage |
 |---|---|
-| `tr_` | 🇹🇷 Türkiye — Yargıtay, Danıştay, regional and local courts, KYB (Bedesten) · Constitutional Court · Uyuşmazlık Mahkemesi · 12 legislation types with article tree and gerekçe · Official Gazette · 8 regulators (Rekabet, EPDK, SPK, BDDK, KVKK, BTK, GİB, Sigorta Tahkim) · a 19,498-document semantic archive |
+| `tr_` | 🇹🇷 Türkiye — Yargıtay, Danıştay, regional and local courts, KYB (Bedesten) · Constitutional Court · Uyuşmazlık Mahkemesi · 12 legislation types with article tree and gerekçe · Official Gazette · 8 regulators (Rekabet, EPDK, SPK, BDDK, KVKK, BTK, GİB, Sigorta Tahkim) · a semantic archive of regulator decisions (current count: `status` → `local_index`) |
 | `es_` | 🇪🇸 Spain — BOE consolidated legislation (12,376 acts, indexed) |
 | `pl_` | 🇵🇱 Poland — Dz.U. legislation (indexed) |
 | `nl_` | 🇳🇱 Netherlands — case law + legislation (KOOP full text) |

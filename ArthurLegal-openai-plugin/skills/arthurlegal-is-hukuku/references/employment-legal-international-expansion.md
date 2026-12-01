@@ -71,7 +71,7 @@ Dönen kararların künyesini birebir kullan; karar numarası ezberden yazma.
 ### A yönü — Türkiye'den dışarı
 
 - **Yerel işe alım** (hedef ülkedeki şirket ya da aracı): hedef ülke hukuku — Adım 4A.
-- **Türkiye'den personel götürme:** İŞKUR'dan izin almadan kendi işlerinde çalıştıracakları işçileri yurt dışına götürenlere ve Kuruma onaylatılmayan her yurt dışı hizmet akdine idari para cezası öngörülür (4904 s. Kanun m. 20/1-g). İzin usulünü ilgili yönetmelikte bul: `tr_mevzuat_ara(query="yurt dışına işçi", types=["YONETMELIK"])`. Ceza tutarlarını yazma — yeniden değerleme ile güncellenir, teyit et.
+- **Türkiye'den personel götürme:** İŞKUR'dan izin almadan kendi işlerinde çalıştıracakları işçileri yurt dışına götürenlere ve Kuruma onaylatılmayan her yurt dışı hizmet akdine idari para cezası öngörülür (4904 s. Kanun m. 20/1-g). İzin usulünü ilgili yönetmelikte bul: `tr_mevzuat_ara(query="Yurtdışı İstihdam Hizmetleri", types=["KKY"])`. Ceza tutarlarını yazma — yeniden değerleme ile güncellenir, teyit et.
 - **Sosyal güvenlik:** hedef ülkeyle ikili sosyal güvenlik sözleşmesi var mı: `tr_mevzuat_ara(query="sosyal güvenlik sözleşmesi [ülke]")`. Yoksa çifte prim riski → finans.
 
 ### Uygulanacak hukuk ve yetki (her iki yön)

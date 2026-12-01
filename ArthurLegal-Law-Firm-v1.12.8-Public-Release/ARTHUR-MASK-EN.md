@@ -12,11 +12,11 @@ encrypted vault kept separately for each matter. Claude receives only the masked
 text; its answer is turned back into real names on your computer and opened in
 Word or as a UDF file.
 
-> **Important.** ArthurMask works only with **Claude Desktop for Windows**. It does
+> **Important.** ArthurMask works only with **Claude Desktop** (Windows, or a Mac with Apple Silicon and macOS 14 or later). It does
 > not work in claude.ai in the web browser or in the mobile apps. Open your ArthurLegal
 > Project from Claude Desktop; Projects are shared between web and desktop.
 
-> **[⬇ Download the installer (Windows, about 1 GB)](https://github.com/beerbottle90/ArthurLegal/releases/download/arthur-mask/ArthurMask-Kurulum.exe)** · direct download, no GitHub account needed
+> **[⬇ Download the installer (Windows, about 1 GB)](https://github.com/beerbottle90/ArthurLegal/releases/download/arthur-mask/ArthurMask-Kurulum.exe)** · **[⬇ macOS: ArthurMask-Kurulum.dmg](https://github.com/beerbottle90/ArthurLegal/releases/download/arthur-mask/ArthurMask-Kurulum.dmg)** (Apple Silicon, macOS 14 or later) · direct download, no GitHub account needed
 
 ---
 
@@ -34,8 +34,8 @@ If you have not set up the ArthurLegal Project yet, complete [INSTALLATION.md](I
 
 | | |
 |---|---|
-| Computer | Windows 10 or 11, 64-bit |
-| Claude | Claude Desktop for Windows: [claude.ai/download](https://claude.ai/download) |
+| Computer | Windows 10 or 11, 64-bit; or a Mac with Apple Silicon and macOS 14 or later |
+| Claude | Claude Desktop for Windows or Mac: [claude.ai/download](https://claude.ai/download) |
 | Disk | About 4 GB free |
 | Memory | 8 GB RAM recommended |
 | Internet | Not needed for masking; the app works fully offline |

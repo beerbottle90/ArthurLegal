@@ -2,7 +2,7 @@
 
 > **Erişim tipi:** ArthurLegal MCP `eu_` araçları (birincil); WebFetch CELLAR zinciri yedek
 > **Auth:** Yok
-> **Kapsam:** Tüm AB tüzükleri, direktifler, CJEU kararları, ECHR içtihadı
+> **Kapsam:** Tüm AB tüzükleri, direktifler, CJEU kararları (`eu_`); AİHM içtihadı bu araçlarda yok, bölüm 4
 > **[ŞİRKET ADI] bağlamı:** [BORU HATTI PROJESİ] AB bağlantısı, GDPR, AB yaptırım rejimleri, enerji direktifleri
 
 ---

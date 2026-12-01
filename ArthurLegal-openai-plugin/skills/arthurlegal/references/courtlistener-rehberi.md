@@ -71,7 +71,7 @@ ile flag edilir.
 ## Kullanım kalıbı (model)
 
 1. Soru ABD içtihatı gerektiriyor mu? (governing law ABD/eyalet ise evet.)
-2. CourtListener REST ile ara (anahtar kelime veya doğal dil).
+2. CourtListener MCP `search` ile ara (`type="o"` karar; kavram sorusunda `semantic=true`).
 3. Bulunan kararın **holding**'ini oku — dicta, dissent veya reddedilen
    argümanı holding gibi sunma (quote-to-proposition kontrolü).
 4. Atfı citation verification ile teyit et.

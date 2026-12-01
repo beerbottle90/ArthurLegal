@@ -72,7 +72,7 @@ mcp: CourtListener → analyze_citations
 # → her atıf için eşleşme/doğrulama durumu
 ```
 
-Connector'ın bulunmadığı ortamda (ör. Copilot Studio) aynı sonuç REST ile alınır:
+Connector'ın bulunmadığı ortamda (ör. Copilot Studio) aynı sonuç REST ile alınır; REST kişisel bir CourtListener anahtarı ister ve ArthurLegal paketlerinde yapılandırılmamıştır, bu yüzden connector yoksa atıf doğrulanmadı denir ve `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.courtlistener.com/` yazılır. Anahtarla REST çağrısı şöyledir:
 
 ```
 POST https://www.courtlistener.com/api/rest/v4/citation-lookup/
