@@ -86,19 +86,22 @@ Bu skill **eksiksiz tarama vaat etmez**. Erişilebilen kaynaklar sınırlıdır:
 
 | Erişilebilir | Erişilemez (manuel) |
 |---|---|
-| Crossref, OpenAlex, Semantic Scholar, DOAJ | Lexpera, Kazancı, Jurix, Legalbank |
-| EUR-Lex, HUDOC | HeinOnline, Westlaw, LexisNexis, Beck-online |
-| YargiMCP, CourtListener, Fedlex, OpenCaseLaw.ch | Basılı monografiler, kütüphane katalogları |
+| ArthurLegal MCP `scholar_` (DergiPark, DOAJ, OpenAlex, HAL, SciELO, Dialnet, OpenAIRE, Law Review Commons; DOI için Crossref ve Unpaywall), Semantic Scholar | Lexpera, Kazancı, Jurix, Legalbank |
+| AB hukuku (ArthurLegal MCP `eu_`), HUDOC | HeinOnline, Westlaw, LexisNexis, Beck-online |
+| ArthurLegal MCP (`tr_`), CourtListener, Fedlex, OpenCaseLaw.ch | Basılı monografiler, kütüphane katalogları |
 
 **Türk hukuk doktrininin büyük kısmı basılı monografilerde ve abonelik veritabanlarındadır
-ve buradan taranamaz.** Çıktıda bunu her seferinde söyle. "Kapsamlı literatür taraması"
+ve buradan taranamaz;** DergiPark'ta yalnız `scholar_list_sources`'un saydığı doğrulanmış
+hukuk dergileri taranır. Çıktıda bunu her seferinde söyle. "Kapsamlı literatür taraması"
 ifadesini **kullanma**.
 
 ## Adımlar
 
 1. Anahtar kelimeleri TR ve EN (ve gerekiyorsa DE/FR) olarak kur. Hukuk terimlerinin
    çevirisi fonksiyonel olmalı (örn. *Treu und Glauben* ↔ dürüstlük kuralı).
-2. OpenAlex / Semantic Scholar / Crossref üzerinden ara. DOAJ ile açık erişim kontrolü.
+2. Önce ArthurLegal MCP `scholar_search_legal_scholarship` ile ara (Türk hukuku için `jurisdiction="TR"`,
+   sorgu Türkçe); araç uygun dizinleri (DergiPark, DOAJ, OpenAlex, HAL, SciELO ...) seçer ve
+   hangilerini sorguladığını `sources_queried` ile söyler. Boşluk kalırsa OpenAlex / Semantic Scholar / Crossref.
 3. Atıf grafiğini kullan: en çok atıf alan eserler = muhtemel temel eserler.
    (OpenCaseLaw.ch, İsviçre için doktrin↔karar köprüsü sunar.)
 4. Her kalemi **doğrula** (bkz. `/atif-kaynak:atif-dogrulama` mantığı). Doğrulanamayanı
@@ -111,7 +114,7 @@ ifadesini **kullanma**.
 LİTERATÜR HARİTASI — [konu]
 
 ⚠️ KAPSAM BEYANI
-Taranan: OpenAlex, Crossref, Semantic Scholar, DOAJ [+ MCP'ler]
+Taranan: `scholar_` aracının sorguladığı dizinler (`sources_queried`) + OpenAlex, Crossref, Semantic Scholar [+ öteki MCP'ler]
 Taranmayan: basılı monografiler, Lexpera/Kazancı/Jurix, HeinOnline, Westlaw
 Diller: [TR, EN, ...]
 Tarih aralığı: [...]

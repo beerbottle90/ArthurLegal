@@ -103,7 +103,7 @@ Karar metni dışa açılmadan önce kişisel verileri ve kişiyi dolaylı olara
 
 - Madde kontrolü: AY m. 20, 141; KVKK m. 3, 4, 6, 28; CMK m. 58, 185, 236; 6284 s.K. m. 8; HMK m. 28; 5187 s.K. m. 21 — bu sohbette çekildi mi, eşleşti mi.
 - Kurum kuralları çekilemediyse UYARI satırı.
-- Maskeleme hatırlatması: dosya belgeleri paylaşılmadan önce ArthurMask ile bilgisayarda maskelenebilir (yalnız Claude Desktop, Windows); takma adlandırma anonim hâle getirme değildir.
+- Maskeleme hatırlatması: dosya belgeleri paylaşılmadan önce ArthurMask ile bilgisayarda maskelenebilir (yalnız Claude Desktop; Windows ya da Apple Silicon Mac, macOS 14 ya da sonrası); takma adlandırma anonim hâle getirme değildir.
 - ⚠️ "Yayım ve paylaşım kararı ile karartmanın son hâli hâkim/heyet onayına tabidir."
 
 ## Sıradaki adımlar

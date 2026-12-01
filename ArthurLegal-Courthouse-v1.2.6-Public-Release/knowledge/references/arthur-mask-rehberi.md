@@ -8,7 +8,7 @@
 
 ## 1. ArthurMask nedir
 
-ArthurMask, yalnız kullanıcının bilgisayarında çalışan bir Windows programıdır. Kullanıcı (hâkim veya kalem personeli) bir belgeyi ArthurMask'in yerel tarayıcı arayüzüne bırakır; belgedeki kişisel veriler `{{KİŞİ-01}}`, `{{ŞİRKET-02}}`, `{{TCKN-01}}` gibi etiketlerle değiştirilir. Gerçek değerler bilgisayarda, her dosya için ayrı ve şifreli bir kasada kalır. Claude, Claude Desktop üzerinden yalnız maskeli metni alır. Claude'un cevabı yine bilgisayarda gerçek adlara geri çevrilir ve Word veya UDF olarak açılır.
+ArthurMask, yalnız kullanıcının bilgisayarında çalışan bir programdır (Windows; Mac'te Apple Silicon ve macOS 14 ya da sonrası). Kullanıcı (hâkim veya kalem personeli) bir belgeyi ArthurMask'in yerel tarayıcı arayüzüne bırakır; belgedeki kişisel veriler `{{KİŞİ-01}}`, `{{ŞİRKET-02}}`, `{{TCKN-01}}` gibi etiketlerle değiştirilir. Gerçek değerler bilgisayarda, her dosya için ayrı ve şifreli bir kasada kalır. Claude, Claude Desktop üzerinden yalnız maskeli metni alır. Claude'un cevabı yine bilgisayarda gerçek adlara geri çevrilir ve Word veya UDF olarak açılır.
 
 Hukuki terim olarak yapılan işlem **takma adlandırmadır** (KVKK ve GDPR bakımından pseudonymisation), anonim hâle getirme değildir: gerçek değerler kasada durduğu ve etiketler onlara geri çevrilebildiği için maskeli metin de kişisel veri niteliğini sürdürebilir.
 
@@ -30,8 +30,8 @@ Aynı dosyadaki belgeler etiketleri paylaşır: aynı kişi, dosyanın bütün b
 
 | Gereksinim | Açıklama |
 |---|---|
-| İşletim sistemi | Windows 10 veya 11, 64 bit |
-| Claude | Claude Desktop, Windows sürümü (claude.ai/download) |
+| İşletim sistemi | Windows 10 veya 11, 64 bit; ya da Apple Silicon Mac, macOS 14 ya da sonrası |
+| Claude | Claude Desktop, Windows ya da Mac sürümü (claude.ai/download) |
 | Disk | Yaklaşık 4 GB boş alan |
 | Bellek | 8 GB RAM önerilir |
 | İnternet | Gerekmez. Yapay zekâ tespit modeli ve OCR modelleri kurulum dosyasının içindedir |
@@ -111,7 +111,7 @@ Konum: `Belgeler\ArthurMask\<dosya adı>`. Maskeli kopyalar 30 gün sonra kendil
 1. Takma adlandırma anonim hâle getirme değildir. Maskeli metin, bağlamıyla birlikte kişiyi belirlenebilir kılabilir.
 2. Tespit olasılığa dayalıdır; hiçbir tespit sistemi her kişisel veriyi yakalamayı garanti etmez. İnceleme ekranı ve sızıntı denetimi bu yüzden vardır.
 3. Sorumluluk kullanıcıdadır: KVKK yükümlülükleri, soruşturma ve kovuşturma dosyalarına ilişkin gizlilik kuralları, ticari sır ve kurumun bilgi güvenliği kuralları ArthurMask kullanılsa da devam eder. Bir dosya içeriğinin maskeli hâliyle bile harici bir yapay zekâ hizmetine verilip verilemeyeceği (yurt dışına aktarım dâhil) mevzuata ve kurum kurallarına göre kullanıcı tarafından değerlendirilir.
-4. Yalnız Claude Desktop (Windows). claude.ai web ve mobil uygulamalarda çalışmaz.
+4. Yalnız Claude Desktop (Windows; Mac'te Apple Silicon ve macOS 14 ya da sonrası). claude.ai web ve mobil uygulamalarda çalışmaz.
 5. Word içindeki resimler ve gömülü nesneler; taramalardaki el yazısı, imza, kaşe ve QR kod maskelenmez.
 6. Tarihler ve tutarlar bilinçli olarak maskelenmez; bunların kendisi gizliyse (ör. uzlaşma tutarı) kırmızı hat veya elle çıkarma gerekir.
 
@@ -134,7 +134,7 @@ Kurallar:
 6. Yüklenen belgede değişiklik: `arthur_mask_belgeyi_revize_et`. Her `eski`, tek bir paragraf veya tek bir tablo hücresinden birebir kopyalanır; paragraflar arasına yayılan `eski` eşleşmez. İki dilli belgede iki dil sütunu birlikte revize edilir.
 7. Yeni belge: `arthur_mask_teslim`. Başlık ve tablo Markdown ile yazılır; kaynak iki dilliyse çıktı iki sütunlu tablodur. Paketin dosya üretimi kuralları içeriğe uygulanır.
 8. Araç belgenin hazır olmadığını söylerse kullanıcıdan incelemeyi ArthurMask'te tamamlamasını iste.
-9. Kullanıcı soruşturma veya kovuşturma dosyasından, UYAP'tan alınmış bir UDF'den ya da dava dosyasından tanımlanabilir kişisel veriyi (taraf, şüpheli, sanık, mağdur, tanık adı, TCKN, adres) doğrudan sohbete yapıştırır ya da eklerse, sohbet başına en çok bir kez, işi durdurmadan kısa bir hatırlatma yapılır: dosya belgeleri ArthurMask ile (Claude Desktop, Windows) paylaşılmadan önce bilgisayarda maskelenebilir. Reddedilmez, ders verilmez.
+9. Kullanıcı soruşturma veya kovuşturma dosyasından, UYAP'tan alınmış bir UDF'den ya da dava dosyasından tanımlanabilir kişisel veriyi (taraf, şüpheli, sanık, mağdur, tanık adı, TCKN, adres) doğrudan sohbete yapıştırır ya da eklerse, sohbet başına en çok bir kez, işi durdurmadan kısa bir hatırlatma yapılır: dosya belgeleri ArthurMask ile (Claude Desktop; Windows ya da Apple Silicon Mac) paylaşılmadan önce bilgisayarda maskelenebilir. Reddedilmez, ders verilmez.
 10. ArthurMask araçları yoksa (web, mobil veya kurulmamış) bu araçlar varmış gibi davranılmaz; kullanıcı soruyorsa bölüm 3 ve 4 anlatılır.
 
 İlgili: `hakimlik-etigi-rehberi.md`, `uyap-rehberi.md`.
