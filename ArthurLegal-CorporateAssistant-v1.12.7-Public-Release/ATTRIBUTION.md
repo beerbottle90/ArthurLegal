@@ -28,7 +28,7 @@ yalnız ArthurLegal MCP'nin taşımadığı kaynaklar (AİHM, KİK, Sayıştay, 
 HSK) için kullanılır.
 
 - **OpenCaseLaw.ch MCP** — `mcp.opencaselaw.ch/sse`
-  - İsviçre 1.050.000+ karar, Fedlex mevzuatı (CC0, auth yok)
+  - İsviçre'de 1 milyonun üzerinde karar, Fedlex mevzuatı (CC0, auth yok)
 
 ## Kaynak katmanı MCP sunucuları (v1.7.0–v1.5.0 — ArthurLegal MCP'nin arka uçları, auth yok)
 

@@ -148,7 +148,7 @@ Swiss OR sözleşmeleri, ICC/Swiss tahkim kararları için.
 3. **URL:** `https://mcp.opencaselaw.ch/sse`
 4. Auth bölümünü **boş bırak** (auth yok)
 
-**Kapsam:** 1.050.000+ BGer/BVGer/26 kanton kararı, Fedlex mevzuat entegrasyonu (CC0).
+**Kapsam:** 1 milyonun üzerinde BGer/BVGer/26 kanton kararı, Fedlex mevzuat entegrasyonu (CC0).
 
 ### 4b-2 · CourtListener — ABD İçtihadı
 
@@ -239,12 +239,12 @@ bilgiler `{{KİŞİ-01}}`, `{{ŞİRKET-02}}` gibi etiketlere dönüşür, gerçe
 bilgisayarınızdaki şifreli kasada kalır. Claude yalnız maskeli metni görür; cevap yine
 bilgisayarınızda gerçek adlarla Word veya UDF olarak açılır. Program çevrimdışı çalışır.
 
-> ⚠️ **Yalnız Claude Desktop (Windows).** claude.ai web sürümünde ve mobil uygulamalarda
+> ⚠️ **Yalnız Claude Desktop (Windows; Mac'te Apple Silicon ve macOS 14 ya da sonrası).** claude.ai web sürümünde ve mobil uygulamalarda
 > çalışmaz: claude.ai'deki connector'lar Anthropic'in bulutundan çağrılır ve bulut,
 > bilgisayarınızdaki programa ulaşamaz. ArthurLegal Project'inizi Claude Desktop'tan açın;
 > Project'ler web ile masaüstü arasında ortaktır.
 
-**Gereksinim:** Windows 10 veya 11 (64 bit) · [Claude Desktop](https://claude.ai/download) ·
+**Gereksinim:** Windows 10 veya 11 (64 bit) ya da Apple Silicon Mac (macOS 14 ya da sonrası) · [Claude Desktop](https://claude.ai/download) ·
 yaklaşık 4 GB boş disk · 8 GB RAM önerilir.
 
 1. **İndirin.** **[⬇ ArthurMask kurulum dosyasını indirmek için buraya tıklayın](https://github.com/beerbottle90/ArthurLegal/releases/download/arthur-mask/ArthurMask-Kurulum.exe)** (Windows, yaklaşık 1 GB).
@@ -345,7 +345,7 @@ Her plugin için `knowledge/skills/<plugin>__skills.md` dosyasını açıp `## I
 ## Sık sorulan sorular
 
 **S: Şirket belgesini Claude'a nasıl güvenle veririm?**
-A: Claude Desktop (Windows) kullanıyorsanız belgeyi önce ArthurMask'e bırakın, incelemeyi onaylayın ve yalnız gösterilen komutu sohbete yapıştırın; orijinal belgeyi sohbete eklemeyin. Claude yalnız maskeli metni görür. Maskeleme takma adlandırmadır, anonim hâle getirme değildir ve tespit olasılığa dayalıdır: göndermeden önce maskeli kopyaya bakın, "Claude'a giden" panelini ve sızıntı denetimini kullanın. KVKK, ticari sır, gizlilik sözleşmeleri (NDA) ve şirketin bilgi güvenliği politikasından doğan sorumluluk kullanıcıda ve şirkette kalır. claude.ai web ve mobilde ArthurMask çalışmaz; orada tanımlanabilir kişisel veriyi ve ticari sırrı paylaşmadan önce kendiniz ayıklayın. Ayrıntı: [ARTHUR-MASK.md](ARTHUR-MASK.md).
+A: Claude Desktop (Windows; Mac'te Apple Silicon ve macOS 14 ya da sonrası) kullanıyorsanız belgeyi önce ArthurMask'e bırakın, incelemeyi onaylayın ve yalnız gösterilen komutu sohbete yapıştırın; orijinal belgeyi sohbete eklemeyin. Claude yalnız maskeli metni görür. Maskeleme takma adlandırmadır, anonim hâle getirme değildir ve tespit olasılığa dayalıdır: göndermeden önce maskeli kopyaya bakın, "Claude'a giden" panelini ve sızıntı denetimini kullanın. KVKK, ticari sır, gizlilik sözleşmeleri (NDA) ve şirketin bilgi güvenliği politikasından doğan sorumluluk kullanıcıda ve şirkette kalır. claude.ai web ve mobilde ArthurMask çalışmaz; orada tanımlanabilir kişisel veriyi ve ticari sırrı paylaşmadan önce kendiniz ayıklayın. Ayrıntı: [ARTHUR-MASK.md](ARTHUR-MASK.md).
 
 **S: ArthurMask'i kurmazsam paket çalışır mı?**
 A: Evet. ArthurMask isteğe bağlıdır; paket, connector'lar ve skill'ler aynen çalışır.
