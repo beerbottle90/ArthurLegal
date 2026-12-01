@@ -60,7 +60,7 @@
 İşyeri mahkemesi (iş davaları): **[TESİS LOKASYONU] İş Mahkemesi**. Bedensel zarar tazminat davası ayrıca **Asliye Hukuk** ([TESİS LOKASYONU] yargı çevresi).
 
 ### [HALKA AÇIK İŞTİRAK] özel
-Yatırımcı davaları **İstanbul ATM** (Anadolu) — ortaklık merkezi. SPK uyuşmazlıkları **Danıştay 13. Daire**.
+Yatırımcı davaları **İstanbul ATM** (Anadolu; ortaklık merkezi). SPK'nın bireysel işlemlerine karşı dava, özel kanunda başka yer gösterilmedikçe işlemi yapan merciin bulunduğu yerdeki idare mahkemesinde açılır (İYUK m. 32); Danıştay ilk derece mahkemesi olarak Danıştay K. m. 24'te sayılan davalara, örneğin kamu kuruluşlarının ülke çapında uygulanacak düzenleyici işlemlerine karşı açılan davalara bakar.
 
 ### Tahkim seçimi
 [BORU HATTI PROJESİ] işlemlerinde uluslararası tahkim (LCIA, ICC Cenevre). Intra-group [Ana ortak / ilişkili taraf] işlemleri tahkim seçenek (ilgili ikili yatırım anlaşmaları).

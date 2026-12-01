@@ -31,7 +31,7 @@ Akademisyenlerin en sık karıştırdığı nokta:
 |---|---|
 | **Dr. Öğretim Üyesi** | Doktora, tıpta, diş hekimliğinde, eczacılıkta ve veteriner hekimlikte uzmanlık ya da belirli sanat dallarında yeterlik (2547 m. 23/b); üniversitenin YÖK onaylı ek koşulları, yabancı dil bunlar arasında olabilir (m. 23/c). En çok dört yıl süreli atama, yeniden atanabilir (m. 23/a). |
 | **Doçent** | ÜAK doçentlik unvanı (veya denklik). Kadro için üniversite ölçütü ayrıca aranır. |
-| **Profesör** | Doçent unvanından sonra ilgili alanda belirli bir süre çalışmış olmak; alanında uluslararası düzeyde özgün eserler; bir **başlıca araştırma eseri** sunmak. |
+| **Profesör** | Doçentlik unvanını aldıktan sonra en az beş yıl açık profesörlük kadrosu ile ilgili bilim alanında çalışmış olmak ve doçentlik unvanını aldıktan sonra ilgili bilim alanında özgün yayınlar veya çalışmalar yapmış olmak; bunlardan biri başvuru dosyasında **başlıca araştırma eseri** olarak belirtilir (2547 m. 26/a). Uluslararası yayın gibi koşullar yasal asgari değildir, ancak üniversitenin YÖK onaylı ek koşulu olabilir. |
 
 > Süreler ve sayılar mevzuat değişikliğiyle değişir. `mevzuat.gov.tr` üzerinden güncel
 > metni teyit edin veya ArthurLegal MCP (`tr_`)'den çekin. Asistan bu değerleri **ezberden vermez**.
