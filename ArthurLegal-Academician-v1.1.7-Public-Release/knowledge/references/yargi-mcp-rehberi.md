@@ -62,16 +62,16 @@ Hız sınırı: Bedesten IP başına 30 saniyede 10 istek kabul eder; sunucu ist
 
 | `kurum` | Canlı arama neyi arar | Filtreler | `id` (getir) | Yerel arşivde (`tr_semantik_ara`) |
 |---|---|---|---|---|
-| `rekabet` | Karar PDF'lerinin metni (rekabet.gov.tr) | `query`, `decision_type` (`birlesme_devralma`, `rekabet_ihlali`, `muafiyet_menfi_tespit`, `ozellestirme`, `diger`), `decision_number`, `decision_date`, `page` | `karar_id` | 10.445 karar; neredeyse tamamında karar metni, metni çıkmayan birkaç kararda yalnız başlık |
-| `epdk` | Kurul kararları ağacında konu ve kategori satırı: elektrik, doğal gaz, petrol, LPG, denetim | `query`, `market`, `category` (`lisans`, `tarife`, `YEKDEM`), `decision_no`, `year`, `limit` | `documents[0].url` | 3.745 karar; neredeyse tamamında tam metin, kalanında konu satırı |
-| `spk` | Bülten listesi; içerik için `tr_spk_bulten_icinde_ara` | `year`, `number` | bülten no `2026/27` | 2022 ile 2026 bültenleri, 1.497 bölüm, tam metin |
-| `bddk` | Karar BAŞLIĞI; iki liste (RG'de yayımlanan, yayımlanmayan) | `query` (başlıkta), `list` (`rg`, `diger`), `year`, `limit` | `id` (DokumanGetir kimliği) | 964 karar, tam metin |
-| `kvkk` | Son sayfalardaki karar özetleri | `query`, `scan_pages` | `id` (içerik kimliği) | 291 özet, tam metin |
-| `btk` | Karar BAŞLIĞI | `query`, `decision_no`, `decision_date`, `date_from`, `date_to`, `unit`, `page` | `pdf_url` | 1.904 karar; 1.897 kararda tam metin, kalanında başlık (taranmış PDF) |
+| `rekabet` | Karar PDF'lerinin metni (rekabet.gov.tr) | `query`, `decision_type` (`birlesme_devralma`, `rekabet_ihlali`, `muafiyet_menfi_tespit`, `ozellestirme`, `diger`), `decision_number`, `decision_date`, `page` | `karar_id` | kararlar; neredeyse tamamında karar metni, metni çıkmayan birkaç kararda yalnız başlık |
+| `epdk` | Kurul kararları ağacında konu ve kategori satırı: elektrik, doğal gaz, petrol, LPG, denetim | `query`, `market`, `category` (`lisans`, `tarife`, `YEKDEM`), `decision_no`, `year`, `limit` | `documents[0].url` | kararlar; neredeyse tamamında tam metin, kalanında konu satırı |
+| `spk` | Bülten listesi; içerik için `tr_spk_bulten_icinde_ara` | `year`, `number` | bülten no `2026/27` | 2022 ile 2026 bültenleri, bölüm bölüm, tam metin |
+| `bddk` | Karar BAŞLIĞI; iki liste (RG'de yayımlanan, yayımlanmayan) | `query` (başlıkta), `list` (`rg`, `diger`), `year`, `limit` | `id` (DokumanGetir kimliği) | kararlar, tam metin |
+| `kvkk` | Son sayfalardaki karar özetleri | `query`, `scan_pages` | `id` (içerik kimliği) | özetler, tam metin |
+| `btk` | Karar BAŞLIĞI | `query`, `decision_no`, `decision_date`, `date_from`, `date_to`, `unit`, `page` | `pdf_url` | kararlar; neredeyse tamamında tam metin, kalanında başlık (taranmış PDF) |
 | `gib` | Özelge metni (18.000'den fazla) | `query`, `ozelge_no`, `kanun_id`, `date_from`, `date_to`, `page` | `ozelge_no` | yok; yalnız canlı |
-| `sigorta_tahkim` | Tek dergi sayısının metni | `query`, `issue` (sayı, varsayılan son), `limit` | `"<sayı>:<karar başlığı>"` | 66 sayı, 652 karar, tam metin |
+| `sigorta_tahkim` | Tek dergi sayısının metni | `query`, `issue` (sayı, varsayılan son), `limit` | `"<sayı>:<karar başlığı>"` | dergi sayıları ve kararları, tam metin |
 
-Sayılar 20.09.2026 tarihli arşivdir (toplam 19.498 belge). Arşiv dönemsel tazelenir ve yalnız yeni kararlar eklenir; `status` çıktısındaki `local_index` güncel sayıları, son tarama tarihini (`last_crawl`) ve her kurumun son karar tarihini verir.
+Belge sayıları burada yazılmaz, çünkü her taramada artar: güncel toplam ve kurum başına sayı `status` → `local_index` (`documents`, `by_kurum`) alanındadır. Arşiv dönemsel tazelenir ve yalnız yeni kararlar eklenir; `status` çıktısındaki `local_index` güncel sayıları, son tarama tarihini (`last_crawl`) ve her kurumun son karar tarihini verir.
 
 Bu tablonun söylediği şey: bir kararın METNİNE dair soru her kurumda aynı araçla sorulmaz.
 

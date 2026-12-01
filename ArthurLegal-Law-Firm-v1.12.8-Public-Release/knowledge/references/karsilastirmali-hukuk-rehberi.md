@@ -112,7 +112,7 @@ yardımcı kaynaktır.
 | Türk/idari yargı kararı, Kurul kararı | ArthurLegal MCP (`tr_`) (yargı) | `yargi-mcp-rehberi.md` |
 | İngiliz hukuku statüsü (governing law = English law) | ArthurLegal MCP `uk_` (`uk_search_legislation` → `uk_get_section`, sonra `uk_get_effects`); yedek legislation.gov.uk WebFetch | `uk-legislation-mcp-rehberi.md` (yedek: `uk-legislation-rehberi.md`) |
 | ABD federal statüsü/yönetmeliği (US/NY hukuku) | GovInfo WebFetch | `us-legislation-rehberi.md` |
-| ABD mahkeme kararı / içtihat | CourtListener REST | `courtlistener-rehberi.md` |
+| ABD mahkeme kararı / içtihat | CourtListener MCP (`search`, `analyze_citations`) | `courtlistener-rehberi.md` |
 | Yaptırım taraması | Resmî listeler (OFAC SDN, AB, UK OFSI, BM) WebFetch | `yaptirim-tarama-rehberi.md` |
 | **Azerbaycan mevzuatı + yürürlük statüsü** 🆕 | **ArthurLegal MCP `az_`** (e-qanun) | `eqanun-mcp-rehberi.md` |
 | **Yabancı / karşılaştırmalı akademik doktrin** 🆕 | **ArthurLegal MCP `scholar_`** | `lex-scholar-rehberi.md` |

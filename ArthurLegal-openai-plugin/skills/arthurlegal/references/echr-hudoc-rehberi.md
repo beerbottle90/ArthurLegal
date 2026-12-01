@@ -1,6 +1,7 @@
 # AİHM/HUDOC — Kullanım Rehberi (echr-extractor ile yapılandırılmış erişim)
 
-> **Custom MCP server YOK** — HUDOC resmî bir API sözleşmesi yayımlamaz; bu rehber
+> OpenCaseLaw.ch connector'ı kuruluysa AİHM Daire ve Büyük Daire kararları onun `search_decisions` aracıyla
+> aranabilir (`switzerland-caselaw-rehberi.md`). **Custom MCP server YOK** — HUDOC resmî bir API sözleşmesi yayımlamaz; bu rehber
 > `echr-extractor` Python kütüphanesi (Maastricht Law & Tech Lab) üzerinden
 > yapılandırılmış erişim + web erişimi ile doğrudan endpoint çekimi prosedürünü tanımlar.
 >

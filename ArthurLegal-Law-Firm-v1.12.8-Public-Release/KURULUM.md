@@ -167,7 +167,7 @@ Tek uç, 132 araç. Türkiye `tr_`, tapu-kadastro `tkgm_` önekiyle bu connector
 
 | Önek | Kapsam |
 |---|---|
-| `tr_` | 🇹🇷 Türkiye — Yargıtay, Danıştay, BAM, yerel, KYB (Bedesten) · AYM · Uyuşmazlık Mah. · 12 tür mevzuat, madde ağacı, gerekçe · Resmî Gazete · 8 düzenleyici kurum (Rekabet, EPDK, SPK, BDDK, KVKK, BTK, GİB, Sigorta Tahkim) · 19.498 belgelik semantik arşiv (23 araç) |
+| `tr_` | 🇹🇷 Türkiye — Yargıtay, Danıştay, BAM, yerel, KYB (Bedesten) · AYM · Uyuşmazlık Mah. · 12 tür mevzuat, madde ağacı, gerekçe · Resmî Gazete · 8 düzenleyici kurum (Rekabet, EPDK, SPK, BDDK, KVKK, BTK, GİB, Sigorta Tahkim) · semantik kurum kararı arşivi (güncel sayı `status` → `local_index`) (24 araç) |
 | `es_` | 🇪🇸 İspanya — BOE konsolide mevzuat (12.376 akt, indeksli) |
 | `pl_` | 🇵🇱 Polonya — Dz.U. mevzuat (indeksli) |
 | `nl_` | 🇳🇱 Hollanda — içtihat + mevzuat (konsolide mevzuatta başlık araması; resmî yayınlarda tam metin) |
@@ -239,7 +239,7 @@ Müvekkil portföyünüz o yargı çevresine temas ediyorsa ekleyin.
 
 | Connector | URL | Auth | Kapsam |
 |---|---|---|---|
-| `OpenCaseLaw.ch` | `https://mcp.opencaselaw.ch/sse` | Yok | İsviçre içtihadı — 1.050.000+ BGer/BVGer/26 kanton kararı (42 araç, CC0) |
+| `OpenCaseLaw.ch` | `https://mcp.opencaselaw.ch/sse` | Yok | İsviçre içtihadı — 1 milyonun üzerinde BGer/BVGer/26 kanton kararı (42 araç, CC0) |
 
 > ⚠️ **Citation verification zorunludur.** Bir ABD kararına atıf yapılacaksa önce
 > CourtListener'da doğrulanır (karar var mı, citation doğru mu, overrule edilmiş
@@ -289,12 +289,12 @@ bilgiler `{{KİŞİ-01}}`, `{{ŞİRKET-02}}` gibi etiketlere dönüşür, gerçe
 bilgisayarınızdaki şifreli kasada kalır. Claude yalnız maskeli metni görür; cevap yine
 bilgisayarınızda gerçek adlarla Word veya UDF olarak açılır. Program çevrimdışı çalışır.
 
-> ⚠️ **Yalnız Claude Desktop (Windows).** claude.ai web sürümünde ve mobil uygulamalarda
+> ⚠️ **Yalnız Claude Desktop (Windows; Mac'te Apple Silicon ve macOS 14 ya da sonrası).** claude.ai web sürümünde ve mobil uygulamalarda
 > çalışmaz: claude.ai'deki connector'lar Anthropic'in bulutundan çağrılır ve bulut,
 > bilgisayarınızdaki programa ulaşamaz. ArthurLegal Project'inizi Claude Desktop'tan açın;
 > Project'ler web ile masaüstü arasında ortaktır.
 
-**Gereksinim:** Windows 10 veya 11 (64 bit) · [Claude Desktop](https://claude.ai/download) ·
+**Gereksinim:** Windows 10 veya 11 (64 bit) ya da Apple Silicon Mac (macOS 14 ya da sonrası) · [Claude Desktop](https://claude.ai/download) ·
 yaklaşık 4 GB boş disk · 8 GB RAM önerilir.
 
 1. **İndirin.** **[⬇ ArthurMask kurulum dosyasını indirmek için buraya tıklayın](https://github.com/beerbottle90/ArthurLegal/releases/download/arthur-mask/ArthurMask-Kurulum.exe)** (Windows, yaklaşık 1 GB).
@@ -397,7 +397,7 @@ A: Hayır. Asistan `[DOLDUR]` gördüğünde sizi cold-start'a yönlendirir. Aci
 A: HAYIR. Sadece agregat istatistik ve takma ad kullanın. Gerçek müvekkil bilgileri asla knowledge dosyasına yazılmamalıdır (KVKK + mesleki sır).
 
 **S: Müvekkil belgesini Claude'a nasıl güvenle veririm?**
-A: Claude Desktop (Windows) kullanıyorsanız belgeyi önce ArthurMask'e bırakın, incelemeyi onaylayın ve yalnız gösterilen komutu sohbete yapıştırın; orijinal belgeyi sohbete eklemeyin. Claude yalnız maskeli metni görür. Maskeleme takma adlandırmadır, anonim hâle getirme değildir ve tespit olasılığa dayalıdır: göndermeden önce maskeli kopyaya bakın, "Claude'a giden" panelini ve sızıntı denetimini kullanın. KVKK, Av. K. m. 36 sır saklama yükümlülüğü, ticari sır ve gizlilik sözleşmelerinden doğan sorumluluk avukatta kalır. claude.ai web ve mobilde ArthurMask çalışmaz; orada tanımlanabilir müvekkil verisini paylaşmadan önce kendiniz ayıklayın. Ayrıntı: [ARTHUR-MASK.md](ARTHUR-MASK.md).
+A: Claude Desktop (Windows; Mac'te Apple Silicon ve macOS 14 ya da sonrası) kullanıyorsanız belgeyi önce ArthurMask'e bırakın, incelemeyi onaylayın ve yalnız gösterilen komutu sohbete yapıştırın; orijinal belgeyi sohbete eklemeyin. Claude yalnız maskeli metni görür. Maskeleme takma adlandırmadır, anonim hâle getirme değildir ve tespit olasılığa dayalıdır: göndermeden önce maskeli kopyaya bakın, "Claude'a giden" panelini ve sızıntı denetimini kullanın. KVKK, Av. K. m. 36 sır saklama yükümlülüğü, ticari sır ve gizlilik sözleşmelerinden doğan sorumluluk avukatta kalır. claude.ai web ve mobilde ArthurMask çalışmaz; orada tanımlanabilir müvekkil verisini paylaşmadan önce kendiniz ayıklayın. Ayrıntı: [ARTHUR-MASK.md](ARTHUR-MASK.md).
 
 **S: Knowledge limiti aşılırsa ne yapmalıyım?**
 A: Önce temel TR mevzuat referanslarını koruyun; uluslararası yargı referanslarını yalnızca ilgili matter'lar için geçici olarak ekleyip çıkarın.

@@ -90,10 +90,10 @@ Güney Afrika ve pek çok yabancı **birincil** kaynak için connector
 **yoktur** (Almanya için vardır: `de_norm_getir`, `de_gesetz_ara`). Bu durumda: "resmî metin çekilmedi" de, literatürü **şerh/yorum**
 olarak atıfla — resmî kaynağa bakılmış gibi **ima etme**.
 
-## 5. 🔒 Meslek sırrı sınırı — üç MCP de PUBLIC
+## 5. 🔒 Meslek sırrı sınırı: `az_`, `scholar_` ve `contracts_` araçları PUBLIC
 
-e-qanun, LexScholar ve ResourceContracts **kamuya açık kaynak arama
-araçlarıdır.** **Avukatlık Kanunu m. 36** (sır saklama yükümlülüğü) ve
+ArthurLegal MCP'nin `az_` (e-qanun), `scholar_` (LexScholar) ve `contracts_` (ResourceContracts)
+araçları **kamuya açık kaynak arama araçlarıdır.** **Avukatlık Kanunu m. 36** (sır saklama yükümlülüğü) ve
 `../arthurlegal/references/mesleki-sir-rehberi.md` bu araçlar bakımından da geçerlidir.
 Bunlara **gönderilmez**:
 

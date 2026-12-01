@@ -10,7 +10,7 @@
 > ECONNREFUSED sorunu MCP'de görülmez, çünkü çağrıyı sunucu kendi tarafında yapar.
 
 
-> **Erişim tipi:** WebFetch (GET) — MCP gerekmez
+> **Erişim tipi:** ArthurLegal MCP `de_` araçları (birincil); aşağıdaki WebFetch rotaları yedektir
 > **Auth:** Yok
 > **Kapsam:** Tüm Alman federal mevzuatı + BGH/BVerfG kararları
 > **{{AL_KURUM}} bağlamı:** Alman karşı taraflar (M&A, enerji), [BORU HATTI PROJESİ] AB bağlantısı, Alman şirket hukuku
@@ -37,7 +37,7 @@
 
 ---
 
-## 1. dejure.org — Federal Mevzuat + İçtihat (BİRİNCİL ✅)
+## 1. dejure.org — Federal Mevzuat + İçtihat (WebFetch yedeği: MCP yoksa)
 
 **Bağımsız Alman hukuk portalı. Auth yok. WebFetch ile tam metin döndürür (08.06.2026 test ✅:
 BGB § 433 tam metin + 5.672 ilgili mahkeme kararı).**

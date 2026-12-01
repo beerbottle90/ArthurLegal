@@ -3,18 +3,18 @@
 **ArthurMask 1.0.0** · ArthurLegal Corporate Assistant v1.8.0 ile birlikte · 13.09.2026
 
 ArthurMask, şirket belgelerini (sözleşme, yazışma, ihtarname, dava evrakı) Claude'a vermeden önce **kendi bilgisayarınızda**
-maskeleyen bir Windows programıdır. Adlar, şirketler, TCKN, VKN, IBAN, adres,
+maskeleyen bir programdır (Windows; Mac'te Apple Silicon ve macOS 14 ya da sonrası). Adlar, şirketler, TCKN, VKN, IBAN, adres,
 telefon, e-posta, doğum tarihi, dosya numarası, pasaport ve plaka gibi bilgiler
 `{{KİŞİ-01}}`, `{{ŞİRKET-02}}`, `{{TCKN-01}}` gibi etiketlerle değiştirilir. Gerçek
 değerler bilgisayarınızda, her dosya için ayrı şifreli bir kasada kalır. Claude
 yalnız maskeli metni görür; cevabı yine bilgisayarınızda gerçek adlarla Word veya
 UDF olarak açılır.
 
-> **Önemli.** ArthurMask yalnız **Claude Desktop (Windows)** ile çalışır. claude.ai
+> **Önemli.** ArthurMask yalnız **Claude Desktop** ile çalışır (Windows; Mac'te Apple Silicon ve macOS 14 ya da sonrası). claude.ai
 > web sürümünde ve mobil uygulamalarda çalışmaz. ArthurLegal Project'inizi Claude
 > Desktop'tan açmanız yeterlidir; Project'ler web ile masaüstü arasında ortaktır.
 
-> **[⬇ Kurulum dosyasını indirin (Windows, yaklaşık 1 GB)](https://github.com/beerbottle90/ArthurLegal/releases/download/arthur-mask/ArthurMask-Kurulum.exe)** · tıklayınca iner, GitHub hesabı gerekmez
+> **[⬇ Kurulum dosyasını indirin (Windows, yaklaşık 1 GB)](https://github.com/beerbottle90/ArthurLegal/releases/download/arthur-mask/ArthurMask-Kurulum.exe)** · **[⬇ Mac: ArthurMask-Kurulum.dmg](https://github.com/beerbottle90/ArthurLegal/releases/download/arthur-mask/ArthurMask-Kurulum.dmg)** (Apple Silicon, macOS 14 ya da sonrası) · tıklayınca iner, GitHub hesabı gerekmez
 
 ---
 
@@ -33,8 +33,8 @@ ArthurLegal Project'inizi henüz kurmadıysanız önce [KURULUM.md](KURULUM.md) 
 
 | | |
 |---|---|
-| Bilgisayar | Windows 10 veya 11, 64 bit |
-| Claude | Claude Desktop, Windows sürümü: [claude.ai/download](https://claude.ai/download) |
+| Bilgisayar | Windows 10 veya 11, 64 bit; ya da Apple Silicon Mac, macOS 14 ya da sonrası |
+| Claude | Claude Desktop, Windows ya da Mac sürümü: [claude.ai/download](https://claude.ai/download) |
 | Disk | Yaklaşık 4 GB boş alan |
 | Bellek | 8 GB RAM önerilir |
 | İnternet | Maskeleme için gerekmez; program tamamen çevrimdışı çalışır |

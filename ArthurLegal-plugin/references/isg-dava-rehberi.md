@@ -81,8 +81,8 @@ tr_ictihat_ara(
 | Maluliyet (varsa) | Pasif sermaye yöntemi (Yargıtay HGK) |
 | **Destek tazminatı (ölüm)** | (Beklenen yaşam süresi - mevcut yaş) × destek oranı × pasif sermaye katsayısı; güncel Yargıtay hesap yöntemi `tr_ictihat_ara` ile çekilip doğrulanmadan künye yazılmaz |
 | **Manevi tazminat** | Yargıtay HGK eğilim: ölümlü kazada 50K-500K TL aralık, ağırlık takdiri |
-| **Faiz** | Yasal faiz (TBK 88 + 3095 → değişken; 2026'da yıllık ~%X) |
-| Vekalet ücreti | AAÜT — davacı vekiline %12-15 (mahkemece) |
+| **Faiz** | Oran ve döküm `hesap_faiz` ile; aracın tazelik satırı aynen yazılır |
+| Vekalet ücreti | `hesap_vekalet_ucreti` (AAÜT, kademeli nispi tarife); tutar elle hesaplanmaz |
 | Yargılama gideri | Bilirkişi, tanık, harç |
 
 ### Mahkeme
