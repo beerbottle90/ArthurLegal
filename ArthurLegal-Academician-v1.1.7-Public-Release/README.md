@@ -73,7 +73,7 @@ Kullanım: `/<plugin>:<skill>` — örn. `/yayin-etigi:uyz-beyani`
 | OpenCaseLaw.ch | İsviçre içtihadı + doktrin ↔ karar köprüsü |
 
 **Ücretsiz REST (anahtar gerekmez):** Crossref/DOI · OpenAlex · Semantic Scholar · DOAJ ·
-ORCID · EUR-Lex · HUDOC
+ORCID · HUDOC (AB hukuku, EUR-Lex: ArthurLegal MCP `eu_` araçları)
 
 **API'si olmayan (manuel doğrulama zorunlu):** Lexpera · Kazancı · Jurix · Legalbank ·
 HeinOnline · Westlaw · LexisNexis · Beck-online
@@ -175,7 +175,7 @@ Usage: `/<plugin>:<skill>` — e.g. `/yayin-etigi:uyz-beyani`
 scholarship bridge)
 
 **Free REST, no key required:** Crossref/DOI · OpenAlex · Semantic Scholar · DOAJ · ORCID ·
-EUR-Lex · HUDOC
+HUDOC (EU law, EUR-Lex: ArthurLegal MCP `eu_` tools)
 
 **No API — manual verification required:** Lexpera · Kazancı · Jurix · Legalbank ·
 HeinOnline · Westlaw · LexisNexis · Beck-online

@@ -84,8 +84,9 @@ tagged `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` (*warning: dat
 verify manually. This is the rule working as intended: what cannot be retrieved is marked
 instead of made up. The model can still make mistakes.
 
-> **No API key needed.** Crossref, OpenAlex, Semantic Scholar, DOAJ, ORCID, EUR-Lex and
-> HUDOC are reached over WebFetch without keys. This package embeds no API keys.
+> **No API key needed.** Crossref, OpenAlex, Semantic Scholar, DOAJ, ORCID and
+> HUDOC are reached over WebFetch without keys; EU law (EUR-Lex) comes through the
+> ArthurLegal MCP `eu_` tools, not WebFetch. This package embeds no API keys.
 
 ## Step 6 — Try it
 

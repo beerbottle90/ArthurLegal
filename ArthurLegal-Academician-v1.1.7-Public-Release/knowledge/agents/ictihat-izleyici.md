@@ -2,8 +2,8 @@
 name: ictihat-izleyici
 description: >
   Akademisyenin araştırma alanındaki yeni Yargıtay / Danıştay / AYM kararlarını ve mevzuat
-  değişikliklerini haftalık tarar. Tetik: "yeni içtihat", "alanımda ne çıktı", veya
-  haftalık zamanlanmış çalıştırma.
+  değişikliklerini tarar (önerilen sıklık haftalık). Tetik: "yeni içtihat", "alanımda ne çıktı". Kullanıcı
+  tetikler; zamanlanmış çalışma yoktur.
 ---
 
 # İçtihat ve Mevzuat İzleyici

@@ -1,9 +1,9 @@
 ---
 name: docentlik-ilerleme
 description: >
-  Doçentlik hedefine göre dosyanın durumunu aylık gözden geçirir; eksik zorunlu koşulları
+  Doçentlik hedefine göre dosyanın durumunu gözden geçirir (önerilen sıklık aylık); eksik zorunlu koşulları
   ve puan boşluklarını raporlar. Doğrulama kapısına tabidir. Tetik: "doçentlik durumum",
-  "dosyam ne durumda", veya aylık zamanlanmış çalıştırma.
+  "dosyam ne durumda". Kullanıcı tetikler; zamanlanmış çalışma yoktur.
 ---
 
 # Doçentlik İlerleme İzleyici

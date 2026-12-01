@@ -264,7 +264,7 @@ seçtiğini bir satırda söyle, sonra uygula.
 | `references/uyz-beyan-rehberi.md` | Her esaslı çıktının beyan bloğu için |
 | `references/hakemlik-gizlilik-rehberi.md` | Kullanıcı hakem/editör/jüri rolündeyse |
 | `references/*` | Skill dosyası hangisine işaret ediyorsa |
-| `agents/*` | Zamanlanmış izleme görevleri |
+| `agents/*` | Kullanıcının tetiklediği izleme görevleri (zamanlanmış çalışma yoktur) |
 
 Profil dosyası `[DOLDUR]` içeriyorsa: eksik alanı **varsayma**, kullanıcıya sor.
 

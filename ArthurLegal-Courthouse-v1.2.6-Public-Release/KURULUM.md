@@ -69,12 +69,12 @@ dönüşür; gerçek değerler bilgisayardaki şifreli kasada kalır. Claude yal
 görür; cevap bilgisayarınızda gerçek adlarla Word veya UYAP editöründe (UDF) açılır. Program
 çevrimdışı çalışır.
 
-> ⚠️ **Yalnız Claude Desktop (Windows).** claude.ai web sürümünde ve mobil uygulamalarda
+> ⚠️ **Yalnız Claude Desktop (Windows; Mac'te Apple Silicon ve macOS 14 ya da sonrası).** claude.ai web sürümünde ve mobil uygulamalarda
 > çalışmaz: claude.ai'deki connector'lar Anthropic'in bulutundan çağrılır ve bulut,
 > bilgisayarınızdaki programa ulaşamaz. Project'inizi Claude Desktop'tan açın; Project'ler
 > web ile masaüstü arasında ortaktır.
 
-**Gereksinim:** Windows 10 veya 11 (64 bit) · [Claude Desktop](https://claude.ai/download) ·
+**Gereksinim:** Windows 10 veya 11 (64 bit) ya da Apple Silicon Mac (macOS 14 ya da sonrası) · [Claude Desktop](https://claude.ai/download) ·
 yaklaşık 4 GB boş disk · 8 GB RAM önerilir. Kurumsal bilgisayarlarda yazılım kurma ve harici
 yapay zekâ hizmeti kullanma kurum kurallarına tabidir.
 
@@ -105,6 +105,8 @@ Knowledge'a `knowledge/references/arthur-mask-rehberi.md` dosyasını da yükley
 
 Bir plugin'in tüm komutlarını görmek için yeni konuşmada sadece `/<plugin>:` yazın (örn. `/hukuk-hakim:`).
 
+<a id="komut-haritasi"></a>
+
 ## Komut haritası (v1.2.6)
 
 | Plugin | Skill'ler |
@@ -127,7 +129,7 @@ Bir plugin'in tüm komutlarını görmek için yeni konuşmada sadece `/<plugin>
 ## Sık sorulan sorular
 
 **S: Dosya belgesini Claude'a nasıl güvenle veririm?**
-A: Önce kurum kurallarınızın harici bir yapay zekâ hizmetinin kullanılmasına izin verip vermediğini kontrol edin; gizlilik veya kısıtlama kararı bulunan dosyaların içeriği maskeli olsa bile verilmemelidir. İzin varsa ve Claude Desktop (Windows) kullanıyorsanız belgeyi (UDF, Word, PDF, tarama) önce ArthurMask'e bırakın, incelemeyi onaylayın ve yalnız gösterilen komutu sohbete yapıştırın; orijinal belgeyi sohbete eklemeyin. Maskeleme takma adlandırmadır, anonim hâle getirme değildir ve tespit olasılığa dayalıdır: göndermeden önce maskeli kopyaya bakın ve sızıntı denetimini kullanın. claude.ai web ve mobilde ArthurMask çalışmaz. Ayrıntı: [ARTHUR-MASK.md](ARTHUR-MASK.md).
+A: Önce kurum kurallarınızın harici bir yapay zekâ hizmetinin kullanılmasına izin verip vermediğini kontrol edin; gizlilik veya kısıtlama kararı bulunan dosyaların içeriği maskeli olsa bile verilmemelidir. İzin varsa ve Claude Desktop (Windows; Mac'te Apple Silicon ve macOS 14 ya da sonrası) kullanıyorsanız belgeyi (UDF, Word, PDF, tarama) önce ArthurMask'e bırakın, incelemeyi onaylayın ve yalnız gösterilen komutu sohbete yapıştırın; orijinal belgeyi sohbete eklemeyin. Maskeleme takma adlandırmadır, anonim hâle getirme değildir ve tespit olasılığa dayalıdır: göndermeden önce maskeli kopyaya bakın ve sızıntı denetimini kullanın. claude.ai web ve mobilde ArthurMask çalışmaz. Ayrıntı: [ARTHUR-MASK.md](ARTHUR-MASK.md).
 
 ## Güncelleme notları
 
@@ -155,4 +157,4 @@ v1.0.1'den geçiş (v1.0.2): `SYSTEM_PROMPT.md` yeniden yapıştırılır (yeni 
 
 ## Kişisel veri uyarısı
 
-Mahkeme dosyaları yoğun **kişisel ve özel nitelikli veri** içerir. Bu pakete gerçek dosya verisi yüklemeden önce kurumsal gizlilik kurallarınızı ve veri minimizasyonu ilkesini gözetin. Belgeler Claude'a verilmeden önce ArthurMask ile bilgisayarınızda maskelenebilir (yalnız Claude Desktop, Windows); maskeleme kurum kurallarının ve gizlilik kararlarının yerine geçmez.
+Mahkeme dosyaları yoğun **kişisel ve özel nitelikli veri** içerir. Bu pakete gerçek dosya verisi yüklemeden önce kurumsal gizlilik kurallarınızı ve veri minimizasyonu ilkesini gözetin. Belgeler Claude'a verilmeden önce ArthurMask ile bilgisayarınızda maskelenebilir (yalnız Claude Desktop; Windows ya da Apple Silicon Mac, macOS 14 ya da sonrası); maskeleme kurum kurallarının ve gizlilik kararlarının yerine geçmez.

@@ -36,6 +36,8 @@ programatiktir. Bu, sıfır-halüsinasyon kuralını **fiilen uygulanabilir** k�
 | Sunucu | Kapsam |
 |---|---|
 | **ArthurLegal MCP (`tr_`)** (Mevzuat + Yargı) | TR mevzuat + Yargıtay / Danıştay / AYM / Emsal |
+| **ArthurLegal MCP (`scholar_`)** (Hukuk doktrini) | `scholar_search_legal_scholarship` (DergiPark, DOAJ, HAL, SciELO, Dialnet, OpenAIRE, Law Review Commons, OpenAlex), `scholar_resolve_doi` (Crossref + Unpaywall), `scholar_get_scholarship_article` / `scholar_get_scholarship_fulltext`, `scholar_compare_jurisdictions`; güncel dizin listesi `scholar_list_sources` |
+| **ArthurLegal MCP (`eu_`)** (AB hukuku) | `eu_search_eu_law`, `eu_get_metadata`, `eu_get_document_text` (CELEX) |
 | **CourtListener** | ABD federal + eyalet içtihadı, RECAP dockets (resmî MCP) |
 | **Fedlex** | İsviçre federal mevzuatı |
 | **OpenCaseLaw.ch** | İsviçre içtihadı + doktrin ↔ karar köprüsü, citation graph |
@@ -47,10 +49,10 @@ programatiktir. Bu, sıfır-halüsinasyon kuralını **fiilen uygulanabilir** k�
 ```
 1. Kaynak türünü belirle (makale / kitap / karar / mevzuat)
 2. Uygun kaynağa git:
-   - DOI varsa      → Crossref
-   - DOI yoksa      → OpenAlex / Semantic Scholar (başlık + yazar araması)
+   - DOI varsa      → `scholar_resolve_doi` (Crossref + Unpaywall); yedek Crossref REST
+   - DOI yoksa      → `scholar_search_legal_scholarship`; yedek OpenAlex / Semantic Scholar (başlık + yazar araması)
    - TR karar/mevzuat → Yargı / ArthurLegal MCP (`tr_`)
-   - AB / AİHM      → EUR-Lex / HUDOC
+   - AB / AİHM      → `eu_` araçları (CELEX) / HUDOC
    - Kitap          → genellikle API yok → UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>
 3. Künye alanlarını KARŞILAŞTIR (yıl, cilt, sayı, sayfa)
 4. Sonucu işaretle: ✅ / ⚠️ / 🟠 / 🔴

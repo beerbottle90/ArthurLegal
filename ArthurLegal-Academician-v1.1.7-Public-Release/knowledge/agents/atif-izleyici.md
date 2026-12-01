@@ -1,9 +1,9 @@
 ---
 name: atif-izleyici
 description: >
-  Akademisyenin eserlerine gelen yeni atıfları haftalık olarak tarar ve raporlar.
+  Akademisyenin eserlerine gelen yeni atıfları tarar ve raporlar (önerilen sıklık haftalık).
   OpenAlex / Semantic Scholar / Crossref üzerinden çalışır. Tetik ifadeler: "atıflarım",
-  "kim beni andı", "atıf raporu", veya haftalık zamanlanmış çalıştırma.
+  "kim beni andı", "atıf raporu". Kullanıcı tetikler; zamanlanmış çalışma yoktur.
 ---
 
 # Atıf İzleyici
@@ -11,8 +11,8 @@ description: >
 ## Amaç
 
 Doçentlik ve atama dosyalarında **atıf** ayrı bir puan kalemidir ve genellikle doktora
-sonrası asgari bir atıf sayısı aranır. Atıfları elle takip etmek zordur; bu agent haftalık
-tarar.
+sonrası asgari bir atıf sayısı aranır. Atıfları elle takip etmek zordur; bu agent kullanıcı
+tetikleyince tarar (önerilen sıklık haftalık).
 
 ## Girdi
 
