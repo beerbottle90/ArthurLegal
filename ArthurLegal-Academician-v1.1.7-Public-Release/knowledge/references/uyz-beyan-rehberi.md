@@ -72,7 +72,7 @@ fikri, kişisel veri (KVKK / GDPR) ya da üçüncü taraflara ait gizli bilgiler
 sentetik veri kullanılır. Kullanılacak aracın gizlilik politikası ve kullanım koşulları
 incelenmelidir.
 
-Verilerin yeterli koruma sağlamayan ülkelere aktarılması KVKK m. 9'a aykırılık teşkil edebilir.
+Yurt dışına aktarım KVKK m. 9'a tabidir (7499 sayılı Kanunla değişik): m. 5 veya m. 6'daki şartlardan biri ve aktarılacak ülke, sektör ya da uluslararası kuruluş hakkında yeterlilik kararı aranır; yeterlilik kararı yoksa m. 9/4'teki uygun güvencelerden biri (Kurul izinli anlaşma, bağlayıcı şirket kuralları, standart sözleşme, Kurul izinli taahhütname), o da sağlanamıyorsa yalnız arızi olarak m. 9/6'daki hâllerden biri gerekir.
 
 Hakemlik/editörlük özel rejimi → `hakemlik-gizlilik-rehberi.md`
 

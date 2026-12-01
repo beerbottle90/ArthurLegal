@@ -9,7 +9,7 @@
   - **İdare mahkemelerinde: 60 GÜN**
   - **Vergi mahkemelerinde: 30 GÜN**
 - **m. 11:** Üst makama başvuru (opsiyonel; süreyi durdurur — ivedi yargılama rejiminde uygulanmaz)
-- **m. 20/A — İVEDİ YARGILAMA USULÜ:** ÇED, kamu ihale Danıştay (m. 24), özelleştirme uygulamaları gibi belirli uyuşmazlıklarda **özel hızlı rejim**:
+- **m. 20/A — İVEDİ YARGILAMA USULÜ:** m. 20/A/1'de sayılan uyuşmazlıklarda (ihaleden yasaklama kararları hariç ihale işlemleri, acele kamulaştırma işlemleri, Özelleştirme Yüksek Kurulu kararları, 2634 sayılı Turizmi Teşvik Kanunu uyarınca satış, tahsis ve kiralama işlemleri, 2872 sayılı Çevre Kanunu uyarınca idari yaptırım kararları hariç ÇED kararları, 6306 sayılı Kanun uyarınca Cumhurbaşkanı kararları) **özel hızlı rejim**:
   - Dava süresi: **30 gün**
   - İYUK m. 11 (üst makam başvurusu) uygulanmaz
   - İstinaf YOK — doğrudan Danıştay temyiz
