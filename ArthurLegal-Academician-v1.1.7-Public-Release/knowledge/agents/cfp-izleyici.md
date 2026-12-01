@@ -1,9 +1,9 @@
 ---
 name: cfp-izleyici
 description: >
-  Dergi özel sayı çağrılarını (call for papers) ve konferans çağrılarını aylık tarar,
-  yağmacı olanları eler. Tetik: "cfp", "özel sayı çağrısı", "konferans", veya aylık
-  zamanlanmış çalıştırma.
+  Dergi özel sayı çağrılarını (call for papers) ve konferans çağrılarını tarar (önerilen sıklık aylık),
+  yağmacı olanları eler. Tetik: "cfp", "özel sayı çağrısı", "konferans". Kullanıcı
+  tetikler; zamanlanmış çalışma yoktur.
 ---
 
 # CFP (Çağrı) İzleyici
