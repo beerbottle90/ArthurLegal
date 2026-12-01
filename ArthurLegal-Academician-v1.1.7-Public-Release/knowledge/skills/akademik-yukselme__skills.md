@@ -200,7 +200,7 @@ user-invocable: true
 |---|---|
 | **Dr. Öğretim Üyesi** | Doktora, tıpta, diş hekimliğinde, eczacılıkta ve veteriner hekimlikte uzmanlık ya da belirli sanat dallarında yeterlik (2547 m. 23/b); üniversitenin YÖK onaylı ek koşulları, yabancı dil bunlar arasında olabilir (m. 23/c). En çok dört yıl süreli atama, yeniden atanabilir (m. 23/a). |
 | **Doçent kadrosu** | ÜAK doçentlik unvanı (veya denklik). Unvan ≠ kadro: unvanı alan herkes kadroya atanmaz. |
-| **Profesör** | Doçentlik unvanından sonra en az beş yıl ilgili bilim alanında çalışmış olmak ve ilgili bilim alanında özgün yayınlar veya çalışmalar yapmış olmak; biri başlıca araştırma eseri olarak belirtilir (2547 m. 26/a). Uluslararası yayın şartı yasal asgari değildir; üniversitenin YÖK onaylı ek koşulu olabilir. |
+| **Profesör** | Doçentlik unvanını aldıktan sonra en az beş yıl açık profesörlük kadrosu ile ilgili bilim alanında çalışmış olmak ve doçentlik unvanını aldıktan sonra ilgili bilim alanında özgün yayınlar veya çalışmalar yapmış olmak; bunlardan biri başvuru dosyasında başlıca araştırma eseri olarak belirtilir (2547 m. 26/a). Uluslararası yayın gibi koşullar yasal asgari değildir, ancak üniversitenin YÖK onaylı ek koşulu olabilir. |
 
 > **Unvan ile kadro farkı** akademisyenlerin en sık karıştırdığı noktadır. ÜAK doçentlik
 > **unvanını** verir; doçent **kadrosuna** atama üniversitenin işidir ve ayrı ölçütlere tabidir.

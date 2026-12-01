@@ -52,7 +52,7 @@ veri işlemedir → izin + ilgili kurumun izni + KVKK değerlendirmesi gerekir.
 | **KVKK / GDPR** | Veri sorumlusu kim (genellikle kurum), hukuki sebep, saklama süresi, imha |
 | **Anonimleştirme** | Doğrudan ve dolaylı tanımlayıcıların kaldırılması |
 | **Veri güvenliği** | Şifreleme, erişim kısıtı |
-| **Yurt dışına aktarım** | KVKK m. 9 (7499 sayılı Kanunla değişik): m. 5 veya m. 6'daki şartlardan biri ve yeterlilik kararı; yeterlilik kararı yoksa m. 9/4'teki uygun güvencelerden biri; o da sağlanamıyorsa yalnız arızi olarak m. 9/6'daki hâllerden biri |
+| **Yurt dışına aktarım** | KVKK m. 9 (7499 sayılı Kanunla değişik): m. 5 veya m. 6'daki şartlardan biri ve yeterlilik kararı; yeterlilik kararı yoksa yine m. 5 veya m. 6'daki şartlardan biri, ilgili kişinin aktarımın yapılacağı ülkede de haklarını kullanma ve etkili kanun yollarına başvurma imkânının bulunması ve m. 9/4'teki uygun güvencelerden biri; o da sağlanamıyorsa yalnız arızi olarak m. 9/6'daki hâllerden biri |
 
 > 🔴 **Katılımcı verisi, mülakat kaydı veya ham veri üretken yapay zekâ araçlarına girilmez.**
 
