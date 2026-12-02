@@ -262,14 +262,18 @@ def _kisayol_klasorleri(menu: Path) -> list:
 def _desenler(ad: str, kisa: str = "") -> list:
     """Bu kurulumun kısayollarını tanıyan adlar: ürün adıyla ve (önceki kurulumdan kalan) ArthurLegal adıyla,
     sürümlü ("<ad> 2.4.0") ya da sürümsüz (2.4.0'dan önceki kurulumlar). Kısa ad yalnız UYAP simgesinde
-    kullanılır; onunla yalnız "<kısa ad> - UYAP…" tanınır, başka kısayol değil."""
+    kullanılır; onunla yalnız "<kısa ad> · UYAP…" tanınır, başka kısayol değil. 3.5.7'den önceki adlar ayraç olarak
+    " - " taşır (T028: artık " · "); onlar da tanınır ki güncellemede ve kaldırmada silinsin."""
     adlar = sorted({ortak.URUN_VARSAYILAN, ad})
-    kisa_desen = [f"{kisa} - UYAP*.lnk"] if kisa and kisa not in adlar else []
+    kisa_desen = [f"{kisa}{ayrac}UYAP*.lnk" for ayrac in (AYRAC, " - ")] if kisa and kisa not in adlar else []
     return [d.format(a) for a in adlar
             for d in ("{}.lnk", "{} [0-9]*.lnk", "{}.cmd", "{} [0-9]*.cmd", "{} - *.lnk", "{} - *.cmd",
-                      "{} - *.url", "{}*.url")] \
+                      "{} - *.url", "{} · *.lnk", "{} · *.cmd", "{} · *.url", "{}*.url")] \
         + kisa_desen + [varsayilan + ".lnk" for varsayilan, _ in KALDIR_ADLARI.values()]
 
+
+# Kısayol adlarında ürün adı ile kısayolun adı arasındaki ayraç (T028: sürüm notlarındaki gibi orta nokta; tire yok).
+AYRAC = " · "
 
 ESKI_KISAYOLLAR = ("ArthurLegal - Tapu.cmd", "ArthurLegal - UYAP Tarayıcısı.cmd",
                    "ArthurLegal - Güncellemeleri Denetle.cmd", "ArthurLegal - Başlangıç Rehberi.url")
@@ -280,7 +284,7 @@ def _kisayol_listesi() -> list:
     ArthurLegal, büroya özel kurulumda büronun ürün adı. Ana simge Claude'u açar, paneli gösterir.
 
     Her ad sonda çalışan kodun sürümünü taşır (ortak.surum: bu dosyanın sürüm klasöründeki surum.txt):
-    "<ad> 2.4.0", "<ad> - Tapu 2.4.0". Güncelleyici adları ancak yeni sürüm doğrulanıp etkin olunca, o
+    "<ad> 2.4.0", "<ad> · Tapu 2.4.0". Güncelleyici adları ancak yeni sürüm doğrulanıp etkin olunca, o
     sürümün koduyla yeniden yazar; güncelleme olmadıysa ad eski numarada kalır. macOS: _mac_kisayol_listesi."""
     if ortak.MAC:
         return _mac_kisayol_listesi()
@@ -289,32 +293,32 @@ def _kisayol_listesi() -> list:
     m = KISAYOL_METNI[ortak.dil()]
     secili = ortak.moduller()
     # Kurulumda seçilen modüllere göre (ortak.moduller): Hukuk Bürosu ya da Kurumsal seçildiyse ana simge "<ad> <s>";
-    # Courthouse ve Akademisyen kendi simgesini ("<ad> - Courthouse <s>"), Tapu kendi simgesini alır. Seçimden
-    # çıkarılan modülün simgesi eski_kisayollari_temizle'de gider ("<ad> - *" deseni).
+    # Courthouse ve Akademisyen kendi simgesini ("<ad> · Courthouse <s>"), Tapu kendi simgesini alır. Seçimden
+    # çıkarılan modülün simgesi eski_kisayollari_temizle'de gider ("<ad> · *" deseni).
     simgeler = []
     if {"hukuk-burosu", "kurumsal"} & set(secili):
         simgeler.append((f"{ad} {s}.lnk", (pyw, f'-B "{al}" kisayol baslat', _metin(m, "ana", s))))
     for profil in ("adliye", "akademisyen"):
         if profil in secili:
-            simgeler.append((f"{ad} - {m[profil]} {s}.lnk",
+            simgeler.append((f"{ad}{AYRAC}{m[profil]} {s}.lnk",
                              (pyw, f'-B "{al}" kisayol baslat {profil}', _metin(m, profil + "_aciklama", s))))
     if ortak.bilesen_var("tapu"):
-        simgeler.append((f"{ad} - Tapu {s}.lnk", (pyw, f'-B "{al}" kisayol tapu', m["tapu"].format(s=s))))
+        simgeler.append((f"{ad}{AYRAC}Tapu {s}.lnk", (pyw, f'-B "{al}" kisayol tapu', m["tapu"].format(s=s))))
     liste = [(klasor / dosya, *hedef) for klasor in (masa, menu) for dosya, hedef in simgeler] + [
-        (menu / f"{ad} - {m['rehber']} {s}.lnk", ortak.rehber_dosyasi(), "", m["rehber_aciklama"]),
-        (menu / f"{ad} - {m['guncelle']} {s}.lnk", py, f'-B "{al}" guncelle', m["guncelle_aciklama"]),
+        (menu / f"{ad}{AYRAC}{m['rehber']} {s}.lnk", ortak.rehber_dosyasi(), "", m["rehber_aciklama"]),
+        (menu / f"{ad}{AYRAC}{m['guncelle']} {s}.lnk", py, f'-B "{al}" guncelle', m["guncelle_aciklama"]),
     ]
     if "claude" in ortak.asistanlar():  # 'Use a folder' Claude Desktop'ındır (ChatGPT'de Projects paketi yok, K22)
-        liste.insert(len(liste) - 1, (menu / f"{ad} - {m['proje']} {s}.lnk", proje.kok(), "", m["proje_aciklama"]))
+        liste.insert(len(liste) - 1, (menu / f"{ad}{AYRAC}{m['proje']} {s}.lnk", proje.kok(), "", m["proje_aciklama"]))
     if ortak.hafiza_acik():
-        liste.append((menu / f"{ad} - {m['hafiza']} {s}.lnk", hafiza.kasa(), "", m["hafiza_aciklama"]))
+        liste.append((menu / f"{ad}{AYRAC}{m['hafiza']} {s}.lnk", hafiza.kasa(), "", m["hafiza_aciklama"]))
     # UYAP için tek simge: UYAP Dashboard. UYAP'a giriş tarayıcısını Dashboard kendisi açar. Maskeleme
     # olmadan açılmaz: avukat paketi, ArthurMask ve köprü birlikteyse eklenir (ortak.uyap_acik). Ad kısa
-    # addan ("<kısa ad> - UYAP Dashboard").
+    # addan ("<kısa ad> · UYAP Dashboard").
     if ortak.uyap_acik():
         dashboard = (pyw, f'-B "{al}" kisayol uyap-ekran', _metin(m, "uyap", s))
-        liste += [(masa / f"{kisa} - UYAP Dashboard {s}.lnk", *dashboard),
-                  (menu / f"{kisa} - UYAP Dashboard {s}.lnk", *dashboard)]
+        liste += [(masa / f"{kisa}{AYRAC}UYAP Dashboard {s}.lnk", *dashboard),
+                  (menu / f"{kisa}{AYRAC}UYAP Dashboard {s}.lnk", *dashboard)]
     return liste
 
 
@@ -575,7 +579,7 @@ def _kisayol_cmd_yedegi() -> None:
         yol.parent.mkdir(parents=True, exist_ok=True)
         yol.with_suffix(".cmd").write_text(f'@echo off\r\nstart "" {komut}\r\n', encoding="ascii")
     adres = quote(str(ortak.rehber_dosyasi()).replace(chr(92), "/"), safe=":/")
-    (_menu() / f"{urun} - {KISAYOL_METNI[ortak.dil()]['rehber']} {s}.url").write_text(
+    (_menu() / f"{urun}{AYRAC}{KISAYOL_METNI[ortak.dil()]['rehber']} {s}.url").write_text(
         f"[InternetShortcut]\r\nURL=file:///{adres}\r\n", encoding="ascii")
 
 

@@ -71,6 +71,12 @@ class DenetimTesti(unittest.TestCase):
             self.assertNotIn("de", d["yenilikler"])
             self.assertTrue(all(v.startswith("https://github.com/beerbottle90/") for v in d["baglanti"].values()))
             self.assertFalse(d["guncelleme"]["calisiyor"])
+            self.assertEqual(d["kurulum_dili"], "tr", "dil yazılmamışsa (eski kurulum) Türkçe")
+            durum = t / "kok" / "veri" / "durum.json"
+            durum.parent.mkdir(parents=True, exist_ok=True)
+            durum.write_text(json.dumps({**(json.loads(durum.read_text(encoding="utf-8")) if durum.exists() else {}),
+                                         "dil": "en", "masa_dili": "tr"}), encoding="utf-8")
+            self.assertEqual(self.al(t, "--denetle")["kurulum_dili"], "en", "masanın dili değil, kurulumun dili")
             self.assertFalse((t / "kok" / "surumler" / "0.0.2").exists(), "denetim kurmaz")
             self.assertFalse((t / "kok" / "aktif.txt").exists())
 

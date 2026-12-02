@@ -18,8 +18,8 @@ Kurulumdan sonra masaüstünde üç simge olur:
 
 | Simge | Ne açar |
 |---|---|
-| **ArthurLegal - Courthouse** | Claude Desktop'u ve başlangıç panelini açar; sohbette asistan Courthouse talimatıyla çalışır |
-| **ArthurLegal - Tapu** | Ada/parsel ya da yer adıyla TKGM Parsel Sorgu'dan canlı parsel bilgisi, kroki ve harç |
+| **ArthurLegal · Courthouse** | Claude Desktop'u ve başlangıç panelini açar; sohbette asistan Courthouse talimatıyla çalışır |
+| **ArthurLegal · Tapu** | Ada/parsel ya da yer adıyla TKGM Parsel Sorgu'dan canlı parsel bilgisi, kroki ve harç |
 | **ArthurMask** | Dosya belgelerini Claude'a vermeden önce bu bilgisayarda maskeler |
 
 Mac'te simgeler Uygulamalar klasöründe de durur ve adlarında tire yoktur: **ArthurLegal Courthouse**,
@@ -90,7 +90,7 @@ seçmeden ilerlenmez.
 açıksa kurulum onu kapatır; başlamadan önce yazdığınız mesajı gönderin. ArthurMask'in indirilmesi internet
 hızınıza göre birkaç dakika sürer; beklemek istemezseniz **İndirmeyi durdur**'a basıp çıkan iki soruya
 **Evet** deyin, ArthurMask sonra arka planda kendiliğinden iner. Son sayfada **Bitti**'ye tıklayın: başlangıç
-paneli ve Claude Desktop açılır, masaüstünde **ArthurLegal - Courthouse**, **ArthurLegal - Tapu** ve
+paneli ve Claude Desktop açılır, masaüstünde **ArthurLegal · Courthouse**, **ArthurLegal · Tapu** ve
 **ArthurMask** simgeleri olur.
 
 <h3 id="mac">Mac'te kurulum</h3>

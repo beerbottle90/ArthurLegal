@@ -24,9 +24,9 @@ kurulumlarda bu dosya yoktur; onlar eski modülleriyle (Hukuk Bürosu, Kurumsal,
 |---|---|---|---|
 | **Hukuk Bürosu** | `hukuk-burosu` | ArthurLegal | Law Firm paketi: avukatlar ve hukuk büroları |
 | **Kurumsal Asistan** | `kurumsal` | ArthurLegal | Corporate paketi: şirket hukuk birimleri |
-| **Courthouse** | `adliye` | ArthurLegal - Courthouse | Hâkim ve kalem için tarafsız taslak paketi |
-| **Akademisyen** | `akademisyen` | ArthurLegal - Akademisyen | Academician paketi: hukuk akademisyenleri |
-| **ArthurLegal Tapu** | `tapu` | ArthurLegal - Tapu | Yerel `arthur-tapu` sunucusu (aşağıda) |
+| **Courthouse** | `adliye` | ArthurLegal · Courthouse | Hâkim ve kalem için tarafsız taslak paketi |
+| **Akademisyen** | `akademisyen` | ArthurLegal · Akademisyen | Academician paketi: hukuk akademisyenleri |
+| **ArthurLegal Tapu** | `tapu` | ArthurLegal · Tapu | Yerel `arthur-tapu` sunucusu (aşağıda) |
 | **ArthurMask** | `mask` | ArthurMask (kendi kurulumundan) | Kurulum sırasında indirilir; kuruluysa kutu işaretli ve kilitli görünür |
 | **ArthurLegal Hafıza** | `hafiza` | (yok; Başlat menüsünde Hafıza Klasörü) | Sohbetler arası hafıza: `arthurlegal-yerel`'in `hafiza_` araçları (aşağıda) |
 
@@ -45,7 +45,7 @@ Bileşenler:
 | **arthur-tapu** | Claude Desktop + masaüstü kısayolu | Yalnız Tapu seçildiyse. tkgm-mcp 0.6.1: TKGM Parsel Sorgu'dan canlı parsel (il/ilçe/mahalle listeden, ada/parsel ayrı kutularda) (dakikada en çok 30 istek, sohbet başına onay kartı), parsel raporu, kroki, harç, tapu kaydı maskeleme, Word/Excel çıktı, yerel tarayıcı arayüzü |
 | **arthur-mask** | Claude Desktop + kendi arayüzü | Müvekkil ya da dosya belgelerini bilgisayarda maskeleyen gizlilik kapısı. Seçildiyse kurulum sırasında indirilir (≈1 GB); seçilmediyse güncelleyici de indirmez |
 | **hafiza_ araçları** | `arthurlegal-yerel` içinde | Yalnız ArthurLegal Hafıza seçildiyse (2.6.7, `istemci/hafiza.py`). Kasa `~/ArthurLegal-Hafiza` (ayar.json → `hafiza_dizini` ile var olan bir Beyin kasası da verilebilir); düzen [Beyin](https://github.com/avenoxai/avenoxbeyin)'inkidir: `🔮 850-Companion/` (Core, Kurallar, Last-Session, Threads, Journal), `knowledge/`, `Projeler/<dosya kodu>/`. Beş araç: `hafiza_baslangic`, `hafiza_ara`, `hafiza_getir` (salt okunur), `hafiza_yaz`, `hafiza_oturum_karti` (yazar; Claude Desktop izin sorar). Yazmadan önce kişisel veri kapısı: T.C. kimlik numarası, IBAN, telefon, e-posta reddedilir. Devir kartları 3.000 karakteri aşınca eskileri `Arşiv/`'e taşınır, silinmez. Kaldırma kasayı silmez |
-| **arthur-uyap** | Claude Desktop + UYAP Dashboard (yalnız Windows; ArthurMask'in Python'u) | 3.0.0'dan beri genel kurulumda: Windows'ta Hukuk Bürosu ya da Kurumsal ile ArthurMask seçildiyse kaydedilir ve masaüstüne ile Başlat menüsüne UYAP için tek simge ekler: "ArthurLegal - UYAP Dashboard" (`ortak.uyap_acik`). Köprü 2.0.0 gözlem kanalıyla çalışır: avukatın UYAP'ta açtığı listeleri okur, kalibrasyon istemez, UYAP'a ek istek göndermez; sınırlar ana README'nin UYAP Dashboard bölümünde. Masanın UYAP ekranı köprünün `durum-ozeti.json` ve `hiz.json` dosyalarını okur (`ortak.uyap_ozeti`; kişisel veri yok). macOS paketinde yoktur |
+| **arthur-uyap** | Claude Desktop + UYAP Dashboard (yalnız Windows; ArthurMask'in Python'u) | 3.0.0'dan beri genel kurulumda: Windows'ta Hukuk Bürosu ya da Kurumsal ile ArthurMask seçildiyse kaydedilir ve masaüstüne ile Başlat menüsüne UYAP için tek simge ekler: "ArthurLegal · UYAP Dashboard" (`ortak.uyap_acik`). Köprü 2.0.0 gözlem kanalıyla çalışır: avukatın UYAP'ta açtığı listeleri okur, kalibrasyon istemez, UYAP'a ek istek göndermez; sınırlar ana README'nin UYAP Dashboard bölümünde. Masanın UYAP ekranı köprünün `durum-ozeti.json` ve `hiz.json` dosyalarını okur (`ortak.uyap_ozeti`; kişisel veri yok). macOS paketinde yoktur |
 
 Claude Desktop kurulu değilse Windows'ta `winget` ile kullanıcı kapsamında kurulur; Mac'te başlangıç paneli
 [claude.ai/download](https://claude.ai/download) adresini gösterir.

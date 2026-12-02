@@ -15,7 +15,7 @@
 3. **Modüller** ekranında **Courthouse**'u işaretleyin. **ArthurLegal Tapu** (taşınmaz ve parsel bilgisi) ve
    **ArthurMask** (dosya belgelerini bilgisayarda maskeleme) önerilir. Hukuk Bürosu, Kurumsal Asistan ve Akademisyen
    başka meslekler içindir; gerekmiyorsa boş bırakın.
-4. **Kur**'a tıklayın. Bitince masaüstünde **ArthurLegal - Courthouse**, **ArthurLegal - Tapu** ve **ArthurMask**
+4. **Kur**'a tıklayın. Bitince masaüstünde **ArthurLegal · Courthouse**, **ArthurLegal · Tapu** ve **ArthurMask**
    simgeleri olur.
 5. Claude Desktop'ta yeni bir sohbet açıp işi yazın. Claude bir aracı ilk kez kullanırken izin sorarsa
    **Always allow**'u seçin. Proje açmak, talimat yapıştırmak, dosya yüklemek gerekmez; güncellemeler arka planda

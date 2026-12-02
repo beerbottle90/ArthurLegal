@@ -161,9 +161,9 @@ tətbiqi seçmisinizsə, başlanğıc səhifəsi açılır. Klassikdə başlanğ
 > yuxarıdakı ölçmə Anthropic modelləri ilə aparılıb.
 
 İş masasına seçdiyiniz modulların nişanları gəlir: Hüquq Bürosu və ya Korporativ Köməkçi üçün **ArthurLegal**,
-həmçinin **ArthurLegal - Courthouse**, **ArthurLegal - Akademik**, **ArthurLegal - Tapu** və **ArthurMask** (türkcə
-quraşdırmada Akademik nişanının adı **ArthurLegal - Akademisyen**-dir). Windows-da
-Hüquq Bürosu və ya Korporativ Köməkçi ilə birlikdə ArthurMask seçmisinizsə, **ArthurLegal - UYAP Dashboard** da gəlir ([UYAP Dashboard](README.md#uyap)).
+həmçinin **ArthurLegal · Courthouse**, **ArthurLegal · Akademik**, **ArthurLegal · Tapu** və **ArthurMask** (türkcə
+quraşdırmada Akademik nişanının adı **ArthurLegal · Akademisyen**-dir). Windows-da
+Hüquq Bürosu və ya Korporativ Köməkçi ilə birlikdə ArthurMask seçmisinizsə, **ArthurLegal · UYAP Dashboard** da gəlir ([UYAP Dashboard](README.md#uyap)).
 Yeni interfeysdə **ArthurLegal** nişanı seçdiyiniz tətbiqi *ArthurLegal Masası'nı aç* mesajı yazılmış halda açır:
 Enter düyməsini basın; masa Claude Desktop-da tam ekranda, ChatGPT-də ChatGPT-nin yan panelində açılır (solda
 modullar, ortada iş addımları). Hər iki tətbiqi seçmisinizsə, nişan yalnız başlanğıc səhifəsini açır; səhifənin

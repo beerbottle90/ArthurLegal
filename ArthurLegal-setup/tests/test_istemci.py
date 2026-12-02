@@ -193,7 +193,7 @@ class BuroSimgesiTesti(unittest.TestCase):
         self.derle.rehber_yaz(self.kok, "Örnek Büro", icerik, "Örnek Büro Asistanı")
         sayfa = (self.kok / "rehber" / "baslangic.html").read_text(encoding="utf-8")
         self.assertIn("<title>Örnek Büro Asistanı Başlangıç</title>", sayfa)
-        self.assertIn("<i data-os=\"windows\">Örnek Büro Asistanı - Tapu</i>", sayfa)
+        self.assertIn("<i data-os=\"windows\">Örnek Büro Asistanı · Tapu</i>", sayfa)
         self.assertIn("<i data-os=\"mac\">Örnek Büro Asistanı Tapu</i>", sayfa, "macOS uygulamasının adı")
         self.assertIn("<i>Örnek Büro Asistanı - Kaldır</i>", sayfa, "macOS'taki kaldırma uygulamasının adı (kur._kaldir_adi)")
         self.assertNotIn("{{", sayfa)
@@ -204,14 +204,14 @@ class BuroSimgesiTesti(unittest.TestCase):
         self.assertIn("<b>Always allow</b>", sayfa, "Claude Desktop'un arayüzü Türkçe değil")
         en = (self.kok / "rehber" / "baslangic-en.html").read_text(encoding="utf-8")
         self.assertIn("<title>Örnek Büro Asistanı Start</title>", en)
-        self.assertIn("<i data-os=\"windows\">Örnek Büro Asistanı - Tapu</i>", en)
+        self.assertIn("<i data-os=\"windows\">Örnek Büro Asistanı · Tapu</i>", en)
         self.assertIn("<i>Örnek Büro Asistanı - Uninstall</i>", en)
         self.assertIn('<a href="baslangic.html" lang="tr"><svg', en)
         self.assertIn('<a href="baslangic-en.html" lang="en" aria-current="page"><svg', en)
         az = (self.kok / "rehber" / "baslangic-az.html").read_text(encoding="utf-8")
         self.assertIn('<html lang="az">', az)
         self.assertIn('<a href="baslangic-az.html" lang="az" aria-current="page"><svg', az)
-        self.assertIn("<i data-os=\"windows\">Örnek Büro Asistanı - Tapu</i>", az)
+        self.assertIn("<i data-os=\"windows\">Örnek Büro Asistanı · Tapu</i>", az)
         self.assertIn("Təlimatı kopyala", az)
         self.assertIn("<b>Always allow</b>", az, "Claude Desktop'un menüleri çevrilmez")
         self.assertNotIn("{{", az)
@@ -618,9 +618,9 @@ class KisayolTesti(unittest.TestCase):
             for ad in ("python.exe", "pythonw.exe"):
                 (mask / ad).write_bytes(b"")
             liste = self.calistir(t, self.LISTE)
-            ekran = [s for s in liste if s[0] == "ArthurLegal - UYAP Dashboard 0.0.1.lnk"]
+            ekran = [s for s in liste if s[0] == "ArthurLegal · UYAP Dashboard 0.0.1.lnk"]
             self.assertEqual(len(ekran), 2, "masaüstü ve Başlat menüsü")
-            self.assertEqual([s[0] for s in liste if "UYAP" in s[0]], ["ArthurLegal - UYAP Dashboard 0.0.1.lnk"] * 2,
+            self.assertEqual([s[0] for s in liste if "UYAP" in s[0]], ["ArthurLegal · UYAP Dashboard 0.0.1.lnk"] * 2,
                              "UYAP için tek simge; ayrı giriş kısayolu yok")
             self.assertTrue(all(s[1].endswith("pythonw.exe") and s[2].endswith("kisayol uyap-ekran") for s in ekran))
             sonuc, baslatilan = self.calistir(t, self.AC)
@@ -639,7 +639,7 @@ class KisayolTesti(unittest.TestCase):
                                                                      encoding="utf-8")
             adlar = [s[0] for s in self.calistir(t, self.LISTE)]
             self.assertIn("Örnek Büro Asistanı 0.0.1.lnk", adlar)                 # sürüm adın sonunda
-            self.assertIn("Örnek Büro Asistanı - Tapu 0.0.1.lnk", adlar)
+            self.assertIn("Örnek Büro Asistanı · Tapu 0.0.1.lnk", adlar)
             self.assertFalse([a for a in adlar if a.startswith("ArthurLegal")])
             self.assertEqual(self.calistir(t, "import kur; print(json.dumps([kur._menu().name, "
                                               "kur._kaldir_adi(kur.ortak.urun_adi())]))"),
@@ -665,6 +665,31 @@ class KisayolTesti(unittest.TestCase):
             self.assertEqual([p.name for p in masa.iterdir()], ["Başka Program.lnk"])
             self.assertFalse(yeni_menu.exists())
 
+    def test_baslat_menusu_orta_noktali_tireli_eskiler_temizlenir(self):
+        """T028: kısayol adları "ArthurLegal · <ad>" (üç dilde); güncellemede aynı sürümün tireli adı da gider,
+        kaldırmada yenileri gider; ArthurLegal'in kurmadığı kısayola dokunulmaz."""
+        beklenen = {"tr": "ArthurLegal · Güncellemeleri Denetle 0.0.1.lnk", "en": "ArthurLegal · Check for Updates 0.0.1.lnk",
+                    "az": "ArthurLegal · Yeniləmələri Yoxla 0.0.1.lnk"}
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            sahte_kok(t / "kok")
+            menu = t / "Roaming" / "Microsoft" / "Windows" / "Start Menu" / "Programs" / "ArthurLegal"
+            for dil, ad in beklenen.items():
+                self.calistir(t, f"import kur; print(kur.main(['--kaydet', '--dil', '{dil}']))")
+                adlar = [s[0] for s in self.calistir(t, self.LISTE)]
+                self.assertIn(ad, adlar)
+                self.assertFalse([a for a in adlar if " - " in a], dil)
+            menu.mkdir(parents=True, exist_ok=True)
+            for ad in ("ArthurLegal - Yeniləmələri Yoxla 0.0.1.lnk", "ArthurLegal - Tapu 0.0.1.lnk",
+                       "ArthurLegal · Yeniləmələri Yoxla 0.0.1.lnk", "Başka - Program.lnk"):
+                (menu / ad).write_bytes(b"")
+            self.calistir(t, "import kur; kur.eski_kisayollari_temizle(kur._menu(), {y for y, *_ in "
+                             "kur._kisayol_listesi()}); print(1)")
+            self.assertEqual(sorted(p.name for p in menu.iterdir()),
+                             ["ArthurLegal · Yeniləmələri Yoxla 0.0.1.lnk", "Başka - Program.lnk"])
+            self.calistir(t, "import kur; kur.kisayollar_sil(); print(1)")
+            self.assertEqual([p.name for p in menu.iterdir()], ["Başka - Program.lnk"])
+
     def test_uyap_simgesi_kisa_adla_eskiler_temizlenir(self):
         with tempfile.TemporaryDirectory() as t:
             t = Path(t)
@@ -679,8 +704,8 @@ class KisayolTesti(unittest.TestCase):
             (t / "kok" / "firma" / "marka" / "tema.json").write_text(
                 json.dumps({"urun": "Örnek Büro Asistanı", "kisa_ad": "Örnek"}), encoding="utf-8")
             adlar = [s[0] for s in self.calistir(t, self.LISTE)]
-            self.assertEqual([a for a in adlar if "UYAP" in a], ["Örnek - UYAP Dashboard 0.0.1.lnk"] * 2)
-            self.assertIn("Örnek Büro Asistanı - Tapu 0.0.1.lnk", adlar)      # öteki simgeler tam adla
+            self.assertEqual([a for a in adlar if "UYAP" in a], ["Örnek · UYAP Dashboard 0.0.1.lnk"] * 2)
+            self.assertIn("Örnek Büro Asistanı · Tapu 0.0.1.lnk", adlar)      # öteki simgeler tam adla
             # Önceki sürümlerin UYAP kısayolları gider; kullanıcının kısa adla başlayan başka kısayolu kalır.
             masa = t / "ev" / "Desktop"
             menu = t / "Roaming" / "Microsoft" / "Windows" / "Start Menu" / "Programs" / "Örnek Büro Asistanı"
@@ -688,12 +713,13 @@ class KisayolTesti(unittest.TestCase):
                 klasor.mkdir(parents=True, exist_ok=True)
             for yol in (masa / "Örnek Büro Asistanı - UYAP Ekranı.lnk", menu / "Örnek Büro Asistanı - UYAP Tarayıcısı.lnk",
                         masa / "Örnek - UYAP Dashboard.lnk", masa / "Örnek - UYAP Dashboard 0.0.1.lnk",
-                        masa / "Örnek.lnk", masa / "Örnek - Notlar.lnk"):
+                        masa / "Örnek · UYAP Dashboard 0.0.1.lnk", masa / "Örnek.lnk", masa / "Örnek - Notlar.lnk"):
                 yol.write_bytes(b"")
             self.calistir(t, "import kur; kur.eski_kisayollari_temizle(kur._menu(), {y for y, *_ in "
                              "kur._kisayol_listesi()}); print(1)")
             self.assertEqual(sorted(p.name for p in masa.iterdir()),
-                             ["Örnek - Notlar.lnk", "Örnek - UYAP Dashboard 0.0.1.lnk", "Örnek.lnk"])
+                             ["Örnek - Notlar.lnk", "Örnek · UYAP Dashboard 0.0.1.lnk", "Örnek.lnk"],
+                             "aynı sürümün tireli eski adı da gider (T028), yeni ad kalır")
             self.assertEqual(list(menu.iterdir()), [])
             self.calistir(t, "import kur; kur.kisayollar_sil(); print(1)")
             self.assertEqual(sorted(p.name for p in masa.iterdir()), ["Örnek - Notlar.lnk", "Örnek.lnk"])
@@ -717,17 +743,17 @@ class KisayolTesti(unittest.TestCase):
             t = Path(t)
             sahte_kok(t / "kok")
             adlar = [s[0] for s in self.calistir(t, self.LISTE)]
-            self.assertIn("ArthurLegal - Başlangıç Rehberi 0.0.1.lnk", adlar, "dil yazılmamışsa (eski kurulum) Türkçe")
+            self.assertIn("ArthurLegal · Başlangıç Rehberi 0.0.1.lnk", adlar, "dil yazılmamışsa (eski kurulum) Türkçe")
             (t / "kok" / "rehber").mkdir()
             (t / "kok" / "rehber" / "baslangic-en.html").write_text("", encoding="utf-8")
             self.calistir(t, "import kur; print(kur.main(['--kaydet', '--dil', 'en']))")
             liste = self.calistir(t, self.LISTE)
             adlar = [s[0] for s in liste]
-            for ad in ("ArthurLegal 0.0.1.lnk", "ArthurLegal - Tapu 0.0.1.lnk", "ArthurLegal - Start Guide 0.0.1.lnk",
-                       "ArthurLegal - Project Folders 0.0.1.lnk", "ArthurLegal - Check for Updates 0.0.1.lnk"):
+            for ad in ("ArthurLegal 0.0.1.lnk", "ArthurLegal · Tapu 0.0.1.lnk", "ArthurLegal · Start Guide 0.0.1.lnk",
+                       "ArthurLegal · Project Folders 0.0.1.lnk", "ArthurLegal · Check for Updates 0.0.1.lnk"):
                 self.assertIn(ad, adlar)
             self.assertFalse([a for a in adlar if "Rehberi" in a or "Denetle" in a])
-            rehber = next(s for s in liste if s[0] == "ArthurLegal - Start Guide 0.0.1.lnk")
+            rehber = next(s for s in liste if s[0] == "ArthurLegal · Start Guide 0.0.1.lnk")
             self.assertEqual(Path(rehber[1]).name, "baslangic-en.html")
             self.assertEqual(self.calistir(t, "import kur; print(json.dumps([kur._kaldir_adi('ArthurLegal'), "
                                               "kur._kaldir_adi('Örnek'), kur._kaldir_adi('ArthurLegal', 'tr')]))"),
@@ -735,7 +761,7 @@ class KisayolTesti(unittest.TestCase):
             # Dil değişince öteki dildeki kısayollar ve kaldırma kısayolu temizlenir.
             menu = t / "Roaming" / "Microsoft" / "Windows" / "Start Menu" / "Programs" / "ArthurLegal"
             menu.mkdir(parents=True)
-            for ad in ("ArthurLegal - Başlangıç Rehberi 0.0.1.lnk", "ArthurLegal - Güncellemeleri Denetle 0.0.1.lnk",
+            for ad in ("ArthurLegal · Başlangıç Rehberi 0.0.1.lnk", "ArthurLegal - Güncellemeleri Denetle 0.0.1.lnk",
                        "ArthurLegal'i Kaldır.lnk", "Uninstall ArthurLegal.lnk"):
                 (menu / ad).write_bytes(b"")
             self.calistir(t, "import kur; kur.eski_kisayollari_temizle(kur._menu(), {y for y, *_ in "
@@ -776,12 +802,12 @@ class KisayolTesti(unittest.TestCase):
                                                           "Journal.md", "BENIOKU.md", "knowledge/index.md"])), 3)
             liste = self.calistir(t, self.LISTE)
             adlar = sorted({s[0] for s in liste})
-            self.assertEqual(adlar, ["ArthurLegal - Akademik 0.0.1.lnk", "ArthurLegal - Başlanğıc Bələdçisi 0.0.1.lnk",
-                                     "ArthurLegal - Courthouse 0.0.1.lnk", "ArthurLegal - Layihə Qovluqları 0.0.1.lnk",
-                                     "ArthurLegal - Tapu 0.0.1.lnk", "ArthurLegal - UYAP Dashboard 0.0.1.lnk",
-                                     "ArthurLegal - Yaddaş Qovluğu 0.0.1.lnk", "ArthurLegal - Yeniləmələri Yoxla 0.0.1.lnk",
-                                     "ArthurLegal 0.0.1.lnk"])
-            rehber = next(s for s in liste if s[0] == "ArthurLegal - Başlanğıc Bələdçisi 0.0.1.lnk")
+            self.assertEqual(adlar, ["ArthurLegal 0.0.1.lnk",
+                                     "ArthurLegal · Akademik 0.0.1.lnk", "ArthurLegal · Başlanğıc Bələdçisi 0.0.1.lnk",
+                                     "ArthurLegal · Courthouse 0.0.1.lnk", "ArthurLegal · Layihə Qovluqları 0.0.1.lnk",
+                                     "ArthurLegal · Tapu 0.0.1.lnk", "ArthurLegal · UYAP Dashboard 0.0.1.lnk",
+                                     "ArthurLegal · Yaddaş Qovluğu 0.0.1.lnk", "ArthurLegal · Yeniləmələri Yoxla 0.0.1.lnk"])
+            rehber = next(s for s in liste if s[0] == "ArthurLegal · Başlanğıc Bələdçisi 0.0.1.lnk")
             self.assertEqual(Path(rehber[1]).name, "baslangic-az.html")
             self.assertEqual(self.calistir(t, "import kur; print(json.dumps([kur._kaldir_adi('ArthurLegal'), "
                                               "kur._kaldir_adi('Örnek'), kur._kaldir_adi('ArthurLegal', 'en')]))"),
@@ -791,14 +817,14 @@ class KisayolTesti(unittest.TestCase):
             menu.mkdir(parents=True)
             temizle = ("import kur; kur.eski_kisayollari_temizle(kur._menu(), {y for y, *_ in kur._kisayol_listesi()} | "
                        "{kur._menu() / (kur._kaldir_adi(kur.ortak.urun_adi()) + '.lnk')}); print(1)")
-            eskiler = ("ArthurLegal - Başlangıç Rehberi 0.0.1.lnk", "ArthurLegal - Start Guide 0.0.1.lnk",
+            eskiler = ("ArthurLegal · Başlangıç Rehberi 0.0.1.lnk", "ArthurLegal · Start Guide 0.0.1.lnk",
                        "ArthurLegal'i Kaldır.lnk", "Uninstall ArthurLegal.lnk", "ArthurLegal-ı Sil.lnk")
             for ad in eskiler:
                 (menu / ad).write_bytes(b"")
             self.calistir(t, temizle)
             self.assertEqual([p.name for p in menu.iterdir()], ["ArthurLegal-ı Sil.lnk"])
             self.calistir(t, "import kur; print(kur.main(['--kaydet', '--dil', 'tr']))")
-            (menu / "ArthurLegal - Başlanğıc Bələdçisi 0.0.1.lnk").write_bytes(b"")
+            (menu / "ArthurLegal · Başlanğıc Bələdçisi 0.0.1.lnk").write_bytes(b"")
             (menu / "ArthurLegal'i Kaldır.lnk").write_bytes(b"")
             self.calistir(t, temizle)
             self.assertEqual([p.name for p in menu.iterdir()], ["ArthurLegal'i Kaldır.lnk"])
@@ -1790,16 +1816,16 @@ class ModulTesti(unittest.TestCase):
             self.kok(t, "adliye", "tapu", "mask")
             liste = self.calistir(t, KisayolTesti.LISTE)
             adlar = sorted({s[0] for s in liste})
-            self.assertIn("ArthurLegal - Courthouse 0.0.1.lnk", adlar)
-            self.assertIn("ArthurLegal - Tapu 0.0.1.lnk", adlar)
+            self.assertIn("ArthurLegal · Courthouse 0.0.1.lnk", adlar)
+            self.assertIn("ArthurLegal · Tapu 0.0.1.lnk", adlar)
             self.assertNotIn("ArthurLegal 0.0.1.lnk", adlar, "Hukuk Bürosu ve Kurumsal seçilmedi: ana simge yok")
             self.assertFalse([a for a in adlar if "Akademisyen" in a])
-            courthouse = [s for s in liste if s[0] == "ArthurLegal - Courthouse 0.0.1.lnk"]
+            courthouse = [s for s in liste if s[0] == "ArthurLegal · Courthouse 0.0.1.lnk"]
             self.assertEqual(len(courthouse), 2, "masaüstü ve Başlat menüsü")
             self.assertTrue(all(s[2].endswith("kisayol baslat adliye") for s in courthouse))
             masa = self.calistir(t, "import kur; print(json.dumps(sorted(y.name for y, *_ in kur._kisayol_listesi() "
                                     "if y.parent == kur._masaustu())))")
-            self.assertEqual(masa, ["ArthurLegal - Courthouse 0.0.1.lnk", "ArthurLegal - Tapu 0.0.1.lnk"],
+            self.assertEqual(masa, ["ArthurLegal · Courthouse 0.0.1.lnk", "ArthurLegal · Tapu 0.0.1.lnk"],
                              "ArthurMask simgesi listede değildir: kendi kısayolundan kopyalanır (mask_kisayolu_esitle)")
 
     MASK_KOD = ("import ortak; ortak.mask_surumu = lambda: {surum!r}; import kur; "
@@ -1866,29 +1892,29 @@ class ModulTesti(unittest.TestCase):
             t = Path(t)
             self.kok(t, "hukuk-burosu", "adliye", "akademisyen")
             adlar = {s[0] for s in self.calistir(t, KisayolTesti.LISTE)}
-            for ad in ("ArthurLegal 0.0.1.lnk", "ArthurLegal - Courthouse 0.0.1.lnk", "ArthurLegal - Akademisyen 0.0.1.lnk"):
+            for ad in ("ArthurLegal 0.0.1.lnk", "ArthurLegal · Courthouse 0.0.1.lnk", "ArthurLegal · Akademisyen 0.0.1.lnk"):
                 self.assertIn(ad, adlar)
             self.assertFalse([a for a in adlar if "Tapu" in a], "Tapu seçilmedi")
             self.calistir(t, "import kur; print(kur.main(['--kaydet', '--dil', 'en']))")
             adlar = {s[0] for s in self.calistir(t, KisayolTesti.LISTE)}
-            self.assertIn("ArthurLegal - Academician 0.0.1.lnk", adlar)
-            self.assertIn("ArthurLegal - Courthouse 0.0.1.lnk", adlar, "Courthouse özel ad, çevrilmez")
+            self.assertIn("ArthurLegal · Academician 0.0.1.lnk", adlar)
+            self.assertIn("ArthurLegal · Courthouse 0.0.1.lnk", adlar, "Courthouse özel ad, çevrilmez")
             self.calistir(t, "import kur; print(kur.main(['--kaydet', '--dil', 'az']))")
             adlar = {s[0] for s in self.calistir(t, KisayolTesti.LISTE)}
-            self.assertLessEqual({"ArthurLegal 0.0.1.lnk", "ArthurLegal - Akademik 0.0.1.lnk",
-                                  "ArthurLegal - Courthouse 0.0.1.lnk"}, adlar)
+            self.assertLessEqual({"ArthurLegal 0.0.1.lnk", "ArthurLegal · Akademik 0.0.1.lnk",
+                                  "ArthurLegal · Courthouse 0.0.1.lnk"}, adlar)
             self.assertFalse([a for a in adlar if "Akademisyen" in a or "Academician" in a])
             self.calistir(t, "import kur; print(kur.main(['--kaydet', '--dil', 'en']))")
             # Courthouse seçimden çıkınca simgesi gider; kullanıcının başka kısayolu kalır.
             masa = t / "ev" / "Desktop"
             masa.mkdir(parents=True)
-            for ad in ("ArthurLegal - Courthouse 0.0.1.lnk", "ArthurLegal - Academician 0.0.1.lnk", "Başka Program.lnk"):
+            for ad in ("ArthurLegal · Courthouse 0.0.1.lnk", "ArthurLegal · Academician 0.0.1.lnk", "Başka Program.lnk"):
                 (masa / ad).write_bytes(b"")
             secim_yaz(t / "kok", "hukuk-burosu", "akademisyen")
             self.calistir(t, "import kur; kur.eski_kisayollari_temizle(kur._menu(), {y for y, *_ in "
                              "kur._kisayol_listesi()}); print(1)")
             self.assertEqual(sorted(p.name for p in masa.iterdir()),
-                             ["ArthurLegal - Academician 0.0.1.lnk", "Başka Program.lnk"])
+                             ["ArthurLegal · Academician 0.0.1.lnk", "Başka Program.lnk"])
 
     @SADECE_WINDOWS
     def test_tapu_yalniz_secilirse_kaydedilir(self):
