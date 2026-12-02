@@ -19,7 +19,7 @@ API/web erişimi jurisdiction connector'larının test sonuçları ve birincil e
 | 🇪🇺 AB | **ArthurLegal MCP `eu_`** (`eu_search_eu_law`, `eu_get_document_text`) | ✅ | CELLAR (`eurlex-cellar-rehberi.md`); eur-lex `legal-content` yolları web erişimi'te metin döndürmez |
 | 🇪🇺 ECHR | hudoc.echr.coe.int | ⚠️ JS SPA | Query API `hudoc.echr.coe.int/app/query/results` (özel sözdizimi); düz web erişimi çalışmaz |
 | 🇩🇪 DE | **ArthurLegal MCP `de_`** (`de_norm_getir` madde metni, `de_gesetz_ara`) | ✅ | gesetze-im-internet.de web erişimi ❌ ECONNREFUSED; yedek **NeuRIS** `testphase.rechtsinformationen.bund.de/v1/legislation` (JSON) |
-| 🇫🇷 FR | legifrance.gouv.fr | ✅ | — |
+| 🇫🇷 FR | **ArthurLegal MCP `fr_`** (`fr_get_article`, `fr_search_codes`, Anayasa Konseyi, Judilibre içtihadı; canlı, resmî API) | ✅ | legifrance.gouv.fr (web erişimi yedeği); Danıştay için ArianeWeb bağlantısı |
 | 🇮🇹 IT | normattiva.it | ✅ | — |
 | 🇯🇵 JP | **ArthurLegal MCP `jp_`** (`jp_search_laws`, `jp_get_article`) | ✅ | laws.e-gov.go.jp/api (web erişimi yedeği) |
 | 🇷🇺 RU | pravo.gov.ru | ❌ ECONNREFUSED | **consultant.ru** `consultant.ru/document/...` (✅) |

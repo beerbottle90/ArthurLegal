@@ -1,9 +1,28 @@
 ﻿# Fransa Mevzuatı & İçtihadı — Kullanım Rehberi (v1.7.0)
 
 > **Erişim tipi:** WebFetch (GET) — Légifrance HTML erişimi auth gerektirmez
-> **Auth:** Légifrance DILA REST API için PISTE kaydı gerekli (ücretsiz, bir kez)
+> **Auth:** Légifrance ve Judilibre API'leri için PISTE kaydı ArthurLegal sunucusundadır; kullanıcı kayıt yapmaz, anahtar görmez
 > **Kapsam:** Fransız kodlar, yasalar, Cour de cassation kararları
 > **[ŞİRKET ADI] bağlamı:** Fransız karşı taraflar (Total/TotalEnergies, Paris arbitrajı), ICC Paris
+
+---
+
+## 0. Önce ArthurLegal'in canlı araçları (`fr_`)
+
+Fransız hukuku ArthurLegal MCP'de resmî kaynaktan canlı sorgulanır (Türk mevzuatı ve içtihadı gibi, yerel kopya yok):
+
+| Araç | Kaynak | Ne verir |
+|---|---|---|
+| `fr_get_article` | Légifrance API | Kanunname maddesi: `code="Code civil", num="1240"` ya da LEGIARTI kimliği; yürürlük tarihleri, sürümler, `as_of` ile o tarihteki metin |
+| `fr_search_codes` | Légifrance API | Yürürlükteki kanunnamelerde madde düzeyinde Fransızca arama; isteğe bağlı kanunname ve tarih |
+| `fr_search_constit`, `fr_get_constit_decision` | Légifrance API | Anayasa Konseyi (Conseil constitutionnel) kararları, CONSTEXT kimliğiyle tam metin |
+| `fr_search_case_law`, `fr_get_case_decision` | Judilibre API | Yargıtay (Cour de cassation), istinaf (cours d'appel), ilk derece (tribunaux judiciaires), ticaret ve iş mahkemeleri; ilgiye göre sıralı, takma adlı (pseudonymisé) metin |
+
+Kurallar:
+* Her sonuçtaki `citation`, `url` ve `licence` satırı birebir kullanılır. Légifrance metni resmî yayın değildir; resmî metin Journal officiel'dedir. Judilibre kararında mahkeme, daire, yer ve tarih ile "Cour de cassation açık verisi, son güncelleme" satırı yazılır.
+* Fransız hukuku hâkim ve zabıt kâtibi kimliğinin uygulamalarını değerlendirmek, karşılaştırmak ya da öngörmek için kullanılmasını suç sayar (COJ L111-13, CJA L10). Hâkim adına göre arama, gruplama ya da analiz yapılmaz; araçlar bu alanları döndürmez.
+* Danıştay (Conseil d'État) ve idare mahkemeleri bu araçlarda yoktur: ArianeWeb (`https://www.conseil-etat.fr/arianeweb/`) ve idari yargı açık verisi (`https://opendata.justice-administrative.fr/`) bağlantısı verilir (bkz. bölüm 4).
+* Araç `configured: false` ya da hata dönerse cevap ezberden yazılmaz; dönen `UYARI: veri çekilemedi, teyidiniz gerekli: ...` satırı aynen yazılır, ardından aşağıdaki WebFetch yolları denenebilir.
 
 ---
 
@@ -38,6 +57,8 @@ maddenin sürümüne bağlıdır: numarayı ezberden yazma, madde sayfasından a
 
 ## 2. Légifrance DILA REST API (PISTE — Ücretsiz Kayıt Sonrası)
 
+> Bu çağrıları `fr_` araçları ArthurLegal sunucusunda kendi PISTE uygulamasıyla yapar. Aşağıdaki adımlar yalnız kendi sunucusunu kuran ya da araçların neyi çağırdığını görmek isteyen için kayıttır.
+
 **Kurulum:** https://piste.gouv.fr → Kayıt → Uygulama oluştur → Client ID + Secret al
 
 Token alma (OAuth2):
@@ -59,7 +80,7 @@ Content-Type: application/json
 
 ## 3. Judilibre — Cour de cassation Kararları
 
-**Fransa'nın açık temyiz mahkemesi API'si. PISTE kaydı sonrası erişim.**
+**Fransa'nın açık temyiz mahkemesi API'si. PISTE kaydı sonrası erişim; ArthurLegal'de `fr_search_case_law` ve `fr_get_case_decision` bu API'yi sunucuda çağırır.**
 
 ```
 GET https://api.piste.gouv.fr/cassation/judilibre/v1.0/search?query={sorgu}&type=arret
@@ -82,6 +103,8 @@ WebFetch("https://www.conseil-etat.fr/fr/decisions-de-justice#",
 ```
 
 Karar arama: `https://www.conseil-etat.fr/fr/recherche?q={sorgu}`
+
+Resmî içtihat araması ArianeWeb'dir: `https://www.conseil-etat.fr/arianeweb/`. İdare mahkemelerinin açık verisi: `https://opendata.justice-administrative.fr/`. Bunlar için ArthurLegal'de canlı araç yoktur; kullanıcıya bağlantı verilir.
 
 ---
 
@@ -110,3 +133,4 @@ Tüm konsolide kodları indirmek için (setup amaçlı):
 - Fransız şirketler için KBIS (ticaret sicil belgesi) kamuya açık: `https://data.inpi.fr/`
 
 *Son güncelleme: 29.05.2026 — v1.7.0. Légifrance HTML + PISTE API + Judilibre entegrasyonu.*
+*Rehber revizyonu 02.12.2026: canlı `fr_` araçları (Légifrance ve Judilibre, ArthurLegal sunucusu üzerinden) bölüm 0'a yazıldı; araçlar sunucuda etkinleşene kadar UYARI satırı döner. Danıştay için ArianeWeb bağlantısı.*
