@@ -15,7 +15,7 @@ alanları `/arthurlegal:firm-operations-cold-start-interview` ile doldurulabilir
 
 `firm-profile.md` oku. Bu eklentiye özel:
 
-**ArthurLegal MCP:** `https://arthurlegal-mcp.fly.dev/mcp` — Türkiye dâhil 12 yargı çevresi ile LEI, doktrin, sözleşme arşivi, tapu-kadastro (`tkgm_`) ve hesap kartları, 132 araç
+**ArthurLegal MCP:** `https://arthurlegal-mcp.fly.dev/mcp` — Türkiye dâhil 13 yargı çevresi ile LEI, doktrin, sözleşme arşivi, tapu-kadastro (`tkgm_`) ve hesap kartları, 139 araç
 tek connector'da (`az_` `at_` `de_` `nl_` `pl_` `es_` `fi_` `ie_` `uk_` `eu_` `jp_` `scholar_`
 `contracts_`). Kurulum dosyası bu araçları kendiliğinden bağlar; ayrı connector kurmak gerekmez.
 Bir araç görünmüyorsa önce `status` çağrılır; araç erişilemezse AZ mevzuatında **yürürlük statüsü doğrulanmaz**.

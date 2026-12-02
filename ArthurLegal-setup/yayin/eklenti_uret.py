@@ -42,21 +42,21 @@ DESTEK_EPOSTA = "ertug@datsproject.io"
 # dizin ilanı da bu sayıyı yazar. Haftalık dizin denetimi (tests/dizin_denetimi.py) canlı uçtaki öneklerle karşılaştırır.
 YARGI_CEVRESI = 12
 # Dizin profilinin araç sayısı ve tam uçta olup dizinde olmayan araçlar (arthurlegal-mcp server.py
-# DIRECTORY_EXCLUDED_PREFIXES, DIRECTORY_EXCLUDED_TOOLS, build_directory). Tam uç 132 araç; dizin 107.
-DIZIN_ARAC = 107
-DIZIN_DISI = "`tkgm_`, `hesap_`, `tr_resmi_gazete_ek_sayfa`, `al_masada_basla` ve `al_masaya_yaz`"
+# DIRECTORY_EXCLUDED_PREFIXES, DIRECTORY_EXCLUDED_TOOLS, build_directory). Tam uç 139 araç; dizin 113 (02.12.2026 canlı).
+DIZIN_ARAC = 113
+DIZIN_DISI = "`tkgm_`, `hesap_`, `tr_resmi_gazete_ek_sayfa`, `al_masada_basla`, `al_masaya_yaz` ve `al_dosya`"
 
 # Ana beceri Law Firm SYSTEM_PROMPT'undan üretilir; talimat tam uç (/mcp) için yazılmıştır. Eklenti dizin profiline
 # bağlandığı için tam uca ait cümleler burada dizine göre değiştirilir. Her kalıp metinde birebir bulunmalıdır:
 # talimat değişip kalıp tutmazsa üretim durur (dizinde olmayan aracı öğreten metin sessizce eklentiye girmesin).
 DIZIN_UYARLAMALARI: List[Tuple[str, str]] = [
-    ("`https://arthurlegal-mcp.fly.dev/mcp`, auth yok, 132 araç, 17 önek.",
-     "`%s` (bu eklentinin bağlantısı, Claude dizin profili), auth yok, %d araç, 15 önek; tam uçtaki %s bu "
+    ("`https://arthurlegal-mcp.fly.dev/mcp`, auth yok, 139 araç, 18 önek.",
+     "`%s` (bu eklentinin bağlantısı, Claude dizin profili), auth yok, %d araç, 16 önek; tam uçtaki %s bu "
      "profilde yoktur." % (MCP_URL, DIZIN_ARAC, DIZIN_DISI)),
     ("`tr_` 24 (bölüm 7)", "`tr_` 23 (bölüm 7; `tr_resmi_gazete_ek_sayfa` dizinde yok)"),
     (", `tkgm_` 17 (tapu-kadastro, madde 16), `hesap_` 5 (avukatlık asgari ücreti, yargı harcı, gider avansı, faiz "
      "dökümü, kıdem ve ihbar tazminatı); artı `status` ve ArthurLegal Masası'nın `al_masasi`, `al_masada_basla`, "
-     "`al_masaya_yaz` araçları.",
+     "`al_masaya_yaz` araçları (`al_dosya`'yı masa kendisi çağırır).",
      "; artı `status` ve ArthurLegal Masası'nın `al_masasi` aracı (dizinde masa cevabı sohbette kalır)."),
     ("hesabında tutarı ve oranı kendin hesaplama: `hesap_kalemleri` (işlem menüsü), `hesap_vekalet_ucreti`, "
      "`hesap_yargi_harci`, `hesap_faiz`, `hesap_iscilik_alacagi` araçlarını kullan ve aracın tazelik satırını "
