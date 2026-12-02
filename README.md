@@ -812,6 +812,55 @@ same as a working source.
 Plus `references/MCP-ROADMAP.md` — an evidence-based ranking of which jurisdictions
 justify building an MCP server, and which already have a good enough public API.
 
+<a id="setup-357"></a>
+
+## Setup 3.5.7: UYAP Dashboard on the real lawyer portal, Report a problem, ArthurMask updates itself (2026-12-02)
+
+**UYAP Dashboard.** Bridge 2.1.4 watches every open Avukat Portal tab and uses the real screen names (Dosya Sorgula,
+Duruşma Sorgula, Duruşma Takip); a partial scan shows what it saw and one reason line per unread list. The Tanı kaydı
+button records only request type, path pattern, field names and value types; you see it before saving, it is written
+only on Kaydet and ArthurLegal sends it nowhere. Still read only.
+
+**Desk.** Report a problem in the ⓘ menu prepares a report in your own mail app; nothing is sent unless you send it.
+The ⓘ menu links to "Where your data goes". A downloaded ArthurMask update that waits shows in the top bar.
+
+**ArthurMask 1.5.0.** Each red line heading is approved separately; the document's own case and decision
+numbers are masked; uncertain candidates are masked on the UYAP bridge and command line paths. On Windows, a downloaded
+update installs by itself after Claude Desktop or ChatGPT closes; nothing is closed for you.
+
+**Other.** Shortcut names use a middle dot; Spanish legislation live search (BOE) in the research guides; weekly audit
+legal fixes; the Law Firm system prompt says ArthurMask runs on Windows and Apple Silicon Mac.
+
+Desk 3.5.7, UYAP bridge 2.1.4, ArthurMask 1.5.0. How it arrives: the updater installs 3.5.7 on Windows and on
+a Mac by itself; the change applies after Claude Desktop is restarted.
+
+**Türkçe:** UYAP Dashboard: köprü 2.1.4 Avukat Portal'ın açık bütün sekmelerini izler, ekranların gerçek adlarını
+kullanır (Dosya Sorgula, Duruşma Sorgula, Duruşma Takip); yarım taramada gördüklerini ve okunamayan her liste için bir
+neden satırını gösterir. Tanı kaydı düğmesi yalnız istek türü, yol kalıbı, alan adları ve değer türlerini kaydeder;
+kaydetmeden önce görürsünüz, dosya yalnız Kaydet'le yazılır, ArthurLegal onu hiçbir yere göndermez. Köprü yine yalnız
+okur. Masa: ⓘ menüsündeki Hata bildir raporu kendi posta uygulamanızda hazırlar, siz göndermedikçe bir şey gitmez;
+ⓘ menüsünde "Verileriniz nereye gider" bağlantısı; bekleyen ArthurMask güncellemesi üst şeritte görünür. ArthurMask
+1.5.0: kırmızı hatta her başlık ayrı onaylanır; belgenin kendi esas ve karar numarası maskelenir; UYAP köprüsü
+ve komut satırında emin olunamayan adaylar da maskelenir. Windows'ta indirilen güncelleme Claude Desktop ya da ChatGPT
+kapanınca kendiliğinden kurulur; hiçbir şey zorla kapatılmaz. Kısayol adlarında orta nokta; rehberlerde İspanya
+mevzuatında canlı arama (BOE); haftalık denetimin hukuk düzeltmeleri; Hukuk Bürosu sistem isteminde ArthurMask
+"Windows ve Apple Silicon Mac". Masa 3.5.7, UYAP köprüsü 2.1.4, ArthurMask 1.5.0. Güncelleyici 3.5.7 sürümünü
+Windows'ta ve Mac'te kendisi kurar; değişiklik Claude Desktop yeniden açılınca geçerli olur.
+
+**Azərbaycanca:** UYAP Dashboard: körpü 2.1.4 Avukat Portal'ın açıq bütün vərəqlərini izləyir, ekranların real
+adlarını işlədir (Dosya Sorgula, Duruşma Sorgula, Duruşma Takip); yarımçıq skanda gördüklərini və oxunmayan hər siyahı
+üçün bir səbəb sətrini göstərir. Tanı kaydı düyməsi yalnız sorğu növünü, yol nümunəsini, sahə adlarını və dəyər
+növlərini qeyd edir; saxlamazdan əvvəl görürsünüz, fayl yalnız Kaydet ilə yazılır, ArthurLegal onu heç yerə
+göndərmir. Körpü yenə yalnız oxuyur. Masa: ⓘ menyusundakı Xəta bildir hesabatı öz poçt tətbiqinizdə hazırlayır, siz
+göndərməsəniz heç nə getmir; ⓘ menyusunda "Məlumatlarınız hara gedir" keçidi; gözləyən ArthurMask yeniləməsi yuxarı
+zolaqda görünür. ArthurMask 1.5.0: qırmızı xətdə hər başlıq ayrıca təsdiqlənir; sənədin öz iş və qərar
+nömrəsi maskalanır; UYAP körpüsündə və əmr sətrində əmin olunmayan namizədlər də maskalanır. Windows üzərində endirilən
+yeniləmə Claude Desktop və ya ChatGPT bağlananda özü quraşdırılır; heç nə məcburi bağlanmır. Qısayol adlarında orta
+nöqtə; bələdçilərdə İspaniya qanunvericiliyində canlı axtarış (BOE); həftəlik yoxlamanın hüquq düzəlişləri; Hukuk
+Bürosu sistem təlimatında ArthurMask "Windows və Apple Silicon Mac". Masa 3.5.7, UYAP körpüsü 2.1.4, ArthurMask
+1.5.0. Yeniləyici 3.5.7 versiyasını Windows və Mac üzərində özü quraşdırır; dəyişiklik Claude Desktop yenidən
+açılanda qüvvəyə minir.
+
 <a id="setup-356"></a>
 
 ## Setup 3.5.6: Honest verification, a General web switch, Add a file and alignment with the TBB guide (2026-11-28)

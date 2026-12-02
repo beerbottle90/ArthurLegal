@@ -1,4 +1,21 @@
 {
+ "3.5.7": {
+  "tr": [
+   "UYAP Dashboard gerçek Avukat Portal'da tarar: açık bütün sekmeler, gerçek ekran adları; yarım taramada okunamayan her liste için neden satırı. Tanı kaydı yalnız ekranın yapısını kaydeder, değer kaydetmez.",
+   "ⓘ menüsünde Hata bildir (rapor kendi posta uygulamanızda hazırlanır) ve \"Verileriniz nereye gider\" bağlantısı.",
+   "ArthurMask: kırmızı hatta her başlık ayrı onaylanır; Windows'ta güncelleme Claude Desktop ya da ChatGPT kapanınca kendiliğinden kurulur, bekleyen güncelleme üst şeritte görünür."
+  ],
+  "az": [
+   "UYAP Dashboard real Avukat Portal üzərində skan edir: açıq bütün vərəqlər, real ekran adları; yarımçıq skanda oxunmayan hər siyahı üçün səbəb sətri. Tanı kaydı yalnız ekranın quruluşunu qeyd edir, dəyər qeyd etmir.",
+   "ⓘ menyusunda Xəta bildir (hesabat öz poçt tətbiqinizdə hazırlanır) və \"Məlumatlarınız hara gedir\" keçidi.",
+   "ArthurMask: qırmızı xətdə hər başlıq ayrıca təsdiqlənir; Windows üzərində yeniləmə Claude Desktop və ya ChatGPT bağlananda özü quraşdırılır, gözləyən yeniləmə yuxarı zolaqda görünür."
+  ],
+  "en": [
+   "UYAP Dashboard scans the real lawyer portal: every open tab, real screen names; a reason line for each list a partial scan could not read. The diagnostic log records only the screen's structure, no values.",
+   "Report a problem in the ⓘ menu (the report is prepared in your own mail app) and a \"Where your data goes\" link.",
+   "ArthurMask: each red line heading is approved separately; on Windows an update installs by itself once Claude Desktop or ChatGPT closes, and a waiting update shows in the top bar."
+  ]
+ },
  "3.5.6": {
   "tr": [
    "\"Doğrulandı\" artık açıkça tanımlı: kaynağın var olduğunu ve metnin okunduğunu gösterir, iddiayı desteklediğini değil. Okunamayan kaynaklar cevabın sonunda \"Okunamayanlar\" altında toplanır.",
