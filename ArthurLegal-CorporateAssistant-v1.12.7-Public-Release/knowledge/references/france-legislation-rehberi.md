@@ -133,4 +133,4 @@ Tüm konsolide kodları indirmek için (setup amaçlı):
 - Fransız şirketler için KBIS (ticaret sicil belgesi) kamuya açık: `https://data.inpi.fr/`
 
 *Son güncelleme: 29.05.2026 — v1.7.0. Légifrance HTML + PISTE API + Judilibre entegrasyonu.*
-*02.12.2026: canlı `fr_` araçları (Légifrance ve Judilibre, ArthurLegal sunucusu üzerinden) eklendi; Danıştay için ArianeWeb bağlantısı.*
+*Rehber revizyonu 02.12.2026: canlı `fr_` araçları (Légifrance ve Judilibre, ArthurLegal sunucusu üzerinden) bölüm 0'a yazıldı; araçlar sunucuda etkinleşene kadar UYARI satırı döner. Danıştay için ArianeWeb bağlantısı.*
