@@ -11,7 +11,10 @@ Oturum açılışında (HKCU Run) ve yerel sunucu açıkken 6 saatte bir çalı�
    kapalıyken silinir (eski_surumleri_sil). Yerel derlemeyle kurulmuş, pakette olmayan UYAP
    köprüsü yeni sürüme kopyalanır.
 3. ArthurMask kurulu sürümden yeniyse (≈1 GB) arka planda indirilir, Claude Desktop kapalıyken
-   sessiz kurulur. Windows 11 Akıllı Uygulama Denetimi açıksa indirilmez: imzasız kurulum orada hiç çalışmaz.
+   sessiz kurulur. Açık asistan ya da açık ArthurMask yüzünden kurulamazsa (Windows) indirilen dosya, imzalı
+   manifestteki özetiyle veri\\mask-bekleyen.json'a yazılır ve tek bir bekçi başlar (--mask-bekle, T027): dakikada bir
+   bakar, seçilen asistanlar ve ArthurMask kapanınca özeti yeniden doğrulayıp kurar, en çok 12 saat bekler; hiçbir
+   uygulamayı kapatmaz, kalıcı başlangıç kaydı eklemez. Her çalıştırma önce bekleyen dosyayı dener (ağ beklemeden). Windows 11 Akıllı Uygulama Denetimi açıksa indirilmez: imzasız kurulum orada hiç çalışmaz.
    Kurulu değilse yalnız kurulumda seçildiyse (ortak.moduller) indirilir.
 """
 from __future__ import annotations
@@ -283,16 +286,222 @@ def mask_guncelle(manifest: dict) -> str:
         if ortak.indir(m["url"], exe, zaman=120) != m["sha256"]:
             exe.unlink(missing_ok=True)
             raise GuncellemeHatasi("ArthurMask sha256 uyuşmadı")
-    if ortak.asistan_calisiyor():  # açık uygulama ArthurMask köprüsünü kullanıyor olabilir (Claude ya da ChatGPT)
+    if ortak.asistan_calisiyor() or ortak.mask_calisiyor():
+        # Açık uygulama ArthurMask köprüsünü kullanıyor olabilir (Claude ya da ChatGPT); ArthurMask'in kurulumu kendi
+        # süreçlerini kapatır. Kapatmayız: dosya bekleyen olarak yazılır, bekçi kapanınca kurar (T027).
+        _bekleyen_yaz(exe, m["surum"], m["sha256"])
+        bekci_baslat()
         return "mask: indirildi, " + {"claude": "Claude Desktop", "chatgpt": "ChatGPT",
                                        "ikisi": "Claude Desktop ve ChatGPT"}[ortak.asistan_anahtari()] + " kapanınca kurulacak"
-    sonuc = subprocess.run([str(exe), "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SP-"],
-                           creationflags=ortak.PENCERESIZ, timeout=3600)
-    if sonuc.returncode != 0:
-        raise GuncellemeHatasi(f"ArthurMask kurulumu {sonuc.returncode} ile bitti")
-    exe.unlink(missing_ok=True)
-    ortak.gunluk("guncelle", f"ArthurMask {kurulu or 'yok'} -> {m['surum']}")
-    return f"mask: {m['surum']} kuruldu"
+    sonuc = _mask_kurulumu_calistir(exe, m["surum"], kurulu)
+    if not sonuc:
+        return "mask: başka bir ArthurMask kurulumu sürüyor"
+    _bekleyen_yol().unlink(missing_ok=True)
+    return sonuc
+
+
+# ---- Bekleyen ArthurMask kurulumu ve bekçisi (T027, yalnız Windows) ----
+BEKCI_SURE = 12 * 3600   # bekçi en çok bu kadar bekler
+BEKCI_ARALIK = 60        # saniye; her turda asistanlara ve ArthurMask'e bakar
+
+
+def _bekleyen_yol() -> Path:
+    return ortak.VERI / "mask-bekleyen.json"
+
+
+def _bekleyen_yaz(exe: Path, surum: str, sha256: str) -> None:
+    """İndirilen ve imzalı manifestteki özetle doğrulanmış dosyayı, o özetle birlikte bekleyen olarak yazar."""
+    _bekleyen_yol().write_text(json.dumps({"surum": str(surum), "sha256": str(sha256), "dosya": exe.name},
+                                          ensure_ascii=False), encoding="utf-8")
+
+
+def _mask_kurulumu_calistir(exe: Path, surum: str, kurulu) -> str:
+    """İki çalıştırma aynı anda kurmasın: kurulum kilidi (bekçi ile oturum açılışı çakışabilir)."""
+    kilit = ortak.VERI / "mask-kurulum.kilit"
+    try:
+        if kilit.exists() and time.time() - kilit.stat().st_mtime > 7200:
+            kilit.unlink()
+        os.close(os.open(kilit, os.O_CREAT | os.O_EXCL | os.O_WRONLY))
+    except OSError:
+        return ""
+    try:
+        sonuc = subprocess.run([str(exe), "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SP-"],
+                               creationflags=ortak.PENCERESIZ, timeout=3600)
+        if sonuc.returncode != 0:
+            raise GuncellemeHatasi(f"ArthurMask kurulumu {sonuc.returncode} ile bitti")
+        exe.unlink(missing_ok=True)
+        ortak.gunluk("guncelle", f"ArthurMask {kurulu or 'yok'} -> {surum}")
+        return f"mask: {surum} kuruldu"
+    finally:
+        kilit.unlink(missing_ok=True)
+
+
+def bekleyen_mask_kur() -> str:
+    """Bekleyen ArthurMask dosyası varsa ağ ve manifest beklemeden kurar. "" döner: bekleyen yok ya da hâlâ bekliyor
+    (bir asistan ya da ArthurMask açık). Yalnız veri\\indirilen'deki dosya, kaydedilen özetle yeniden doğrulanınca çalışır."""
+    if ortak.MAC:
+        return ""
+    yol = _bekleyen_yol()
+    try:
+        b = json.loads(yol.read_text(encoding="utf-8"))
+        surum, sha, ad = str(b["surum"]), str(b["sha256"]), str(b["dosya"])
+    except (OSError, ValueError, KeyError, TypeError):
+        yol.unlink(missing_ok=True)
+        return ""
+    exe = ortak.VERI / "indirilen" / ad
+    if Path(ad).name != ad or not ad.startswith("ArthurMask-Kurulum-") or not exe.is_file():
+        yol.unlink(missing_ok=True)
+        return ""
+    kurulu = ortak.mask_surumu()
+    if kurulu and ortak.surum_demeti(kurulu) >= ortak.surum_demeti(surum):
+        yol.unlink(missing_ok=True)
+        exe.unlink(missing_ok=True)
+        return f"mask: güncel ({kurulu})"
+    if ortak.asistan_calisiyor() or ortak.mask_calisiyor():
+        return ""
+    if ortak.sha256_dosya(exe) != sha:
+        exe.unlink(missing_ok=True)
+        yol.unlink(missing_ok=True)
+        ortak.gunluk("guncelle", "bekleyen ArthurMask dosyasının özeti uyuşmadı; silindi, yeniden indirilecek")
+        return "mask: bekleyen dosyanın özeti uyuşmadı, yeniden indirilecek"
+    sonuc = _mask_kurulumu_calistir(exe, surum, kurulu)
+    if sonuc:
+        yol.unlink(missing_ok=True)
+    return sonuc
+
+
+def _bekci_sureci(pid: int):
+    """Windows: süreç numarasının komut satırı ve başlama zamanı (epoch saniye); süreç yoksa None. Emin olunamıyorsa
+    (PowerShell çalışmadı) ("?", None): kilit canlı sayılır, yanlışlıkla ikinci bekçi başlamaz."""
+    if not pid or sys.platform != "win32":
+        return None
+    komut = (f"$p = Get-CimInstance Win32_Process -Filter 'ProcessId={int(pid)}' -ErrorAction SilentlyContinue; "
+             "if ($p) { [string][int64](($p.CreationDate.ToUniversalTime() - [datetime]'1970-01-01').TotalSeconds) + "
+             "\"`t\" + $p.CommandLine }")
+    try:
+        r = subprocess.run(["powershell", "-NoProfile", "-Command", komut], capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", creationflags=ortak.PENCERESIZ, timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        return ("?", None)
+    satir = (r.stdout or "").strip()
+    if r.returncode != 0:
+        return ("?", None)
+    if not satir:
+        return None
+    bas, _, komut_satiri = satir.partition("\t")
+    try:
+        return (komut_satiri, float(bas))
+    except ValueError:
+        return (komut_satiri, None)
+
+
+def _bekci_kilidi_oku(kilit: Path) -> dict:
+    """Kilitteki bekçi: {"pid", "baslangic"}; eski biçim yalnız süreç numarasıydı."""
+    try:
+        metin = kilit.read_text(encoding="utf-8").strip()
+    except OSError:
+        return {}
+    try:
+        d = json.loads(metin)
+        return d if isinstance(d, dict) else {"pid": int(d)}
+    except ValueError:
+        return {}
+
+
+def bekci_canli(kilit: Path) -> bool:
+    """Kilitteki bekçi gerçekten çalışıyor mu: süreç var, komut satırı "--mask-bekle" ve başlama zamanı kilittekiyle
+    uyuşuyor (süreç numarası başka bir sürece geçmişse canlı değil). İş nesnesiyle ya da Görev Yöneticisi'nden
+    öldürülmüş bekçinin kilidi bayat sayılır (T027 r2)."""
+    if not kilit.exists():
+        return False
+    d = _bekci_kilidi_oku(kilit)
+    if sys.platform != "win32":
+        return time.time() - kilit.stat().st_mtime < BEKCI_SURE + 3600
+    surec = _bekci_sureci(int(d.get("pid") or 0))
+    if surec is None:
+        return False
+    komut_satiri, bas = surec
+    if komut_satiri == "?":
+        return True
+    if "--mask-bekle" not in komut_satiri:
+        return False
+    baslangic = d.get("baslangic")
+    return not (bas and baslangic and abs(float(bas) - float(baslangic)) > 300)
+
+
+def bekci_baslat() -> bool:
+    """Bekçi çalışmıyorsa başlatır (asistanın iş nesnesinden kopuk). Başlattıysa True. Bayat kilit (bekçi ölmüş)
+    silinir ve yeni bekçi başlar."""
+    if ortak.MAC:
+        return False
+    kilit = ortak.VERI / "mask-bekci.kilit"
+    if bekci_canli(kilit):
+        return False
+    if kilit.exists():
+        kilit.unlink(missing_ok=True)
+        ortak.gunluk("guncelle", "ArthurMask bekçisinin kilidi bayattı (bekçi çalışmıyor); yeni bekçi başlıyor")
+    py = ortak.python_yolu()
+    kopuk = ortak.isten_kopuk_baslat([py if py.exists() else sys.executable, "-B", ortak.AL, "guncelle", "--mask-bekle"])
+    if not kopuk:
+        ortak.gunluk("guncelle", "ArthurMask bekçisi iş nesnesinden koparılamadı; asistanla kapanabilir")
+    return True
+
+
+def bekci_durdur() -> str:
+    """Kaldırmada (kur --kaldir): çalışan bekçiyi durdurur, bekleyen kaydı siler. Yalnız kilitteki süreç gerçekten
+    "guncelle --mask-bekle" ise sonlandırılır (süreç numarası başka bir uygulamaya geçmişse dokunulmaz)."""
+    kilit = ortak.VERI / "mask-bekci.kilit"
+    sonuc = "bekçi yok"
+    pid = int(_bekci_kilidi_oku(kilit).get("pid") or 0)
+    if pid and sys.platform == "win32" and bekci_canli(kilit):
+        try:
+            subprocess.run(["taskkill", "/PID", str(pid), "/F"], capture_output=True, creationflags=ortak.PENCERESIZ,
+                           timeout=60)
+            sonuc = "bekçi durduruldu"
+        except (OSError, subprocess.SubprocessError):
+            pass
+    kilit.unlink(missing_ok=True)
+    _bekleyen_yol().unlink(missing_ok=True)
+    return sonuc
+
+
+def mask_bekci(sure: float = BEKCI_SURE, aralik: float = BEKCI_ARALIK) -> str:
+    """Bekleyen ArthurMask kurulumunu bekler: tek örnek (kilit), en çok ``sure`` saniye; hiçbir uygulamayı kapatmaz."""
+    kilit = ortak.VERI / "mask-bekci.kilit"
+    kilit.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        if kilit.exists() and not bekci_canli(kilit):
+            kilit.unlink()
+        fd = os.open(kilit, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        os.write(fd, json.dumps({"pid": os.getpid(), "baslangic": time.time()}).encode())
+        os.close(fd)
+    except OSError:
+        return "bekçi zaten çalışıyor"
+    ortak.gunluk("guncelle", f"ArthurMask bekçisi başladı (en çok {sure / 3600:g} saat)")
+    son = "süre doldu, bir sonraki denetim yeniden dener"
+    try:
+        bitis = time.time() + sure
+        while True:
+            if not _bekleyen_yol().exists() or not ortak.AL.exists():   # kaldırıldıysa ArthurMask kurulmaz
+                son = "bekleyen kurulum yok"
+                break
+            try:
+                r = bekleyen_mask_kur()
+            except (GuncellemeHatasi, OSError, subprocess.SubprocessError) as e:
+                son = f"hata: {e}"
+                break
+            if r:
+                son = r
+                if r.endswith(" kuruldu"):
+                    ortak.durum_guncelle(son_sonuc=r)
+                break
+            if time.time() >= bitis:
+                break
+            time.sleep(aralik)
+    finally:
+        kilit.unlink(missing_ok=True)
+        ortak.gunluk("guncelle", f"ArthurMask bekçisi bitti: {son}")
+    return son
 
 
 def _claude_kaydet(guncellendi: bool = False) -> None:
@@ -480,6 +689,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="ArthurLegal güncelleyici")
     ap.add_argument("--sessiz", action="store_true", help="arka plan çalıştırması")
     ap.add_argument("--mask-yok", action="store_true", help="ArthurMask'e dokunma")
+    ap.add_argument("--mask-bekle", action="store_true", help="bekleyen ArthurMask kurulumunun bekçisi (T027)")
     ap.add_argument("--bildir", action="store_true", help="sonucu bildirimle göster (macOS: Güncellemeleri Denetle)")
     ap.add_argument("--denetle", action="store_true", help="yalnız denetle (indirmez, kurmaz); arayüz düğmesi için")
     ap.add_argument("--zorla", action="store_true", help="--denetle: bir saatlik saklanan sonucu kullanma")
@@ -490,6 +700,10 @@ def main(argv=None) -> int:
     if args.denetle or args.tani or args.yenilikler:
         veri = denetle(args.zorla) if args.denetle else (tani() if args.tani else kurulu_yenilikler())
         print(json.dumps(veri, ensure_ascii=False) if args.json else json.dumps(veri, ensure_ascii=False, indent=1))
+        return 0
+
+    if args.mask_bekle:
+        mask_bekci()
         return 0
 
     kilit = ortak.VERI / "guncelle.kilit"
@@ -506,6 +720,13 @@ def main(argv=None) -> int:
         ortak.durum_guncelle(son_denetim=time.time())
         sonuclar = []
         guncellendi = False
+        if not args.mask_yok:
+            try:  # önce doğrulanmış bekleyen dosya: ağ yokken de (oturum açılışı) kurulur (T027)
+                bekleyen = bekleyen_mask_kur()
+            except (GuncellemeHatasi, OSError, subprocess.SubprocessError) as e:
+                bekleyen = f"mask: hata: {e}"
+            if bekleyen:
+                sonuclar.append(bekleyen)
         try:
             manifest, indirici = manifest_getir(ortak.ayar())
             if manifest is None:
