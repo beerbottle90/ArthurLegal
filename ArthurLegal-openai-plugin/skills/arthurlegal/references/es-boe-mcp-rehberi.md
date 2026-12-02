@@ -9,8 +9,8 @@
 > açık ve ücretsizdir ama `Accept: application/xml` başlığı **olmayan her isteği
 > reddeder** (JSON ve `*/*` → 400). web erişimi özel başlık gönderemediği için
 > **tüm konsolide külliyat agent'a görünmezdi.** Sunucu başlığı gönderir.
-> Ayrıca liste endpoint'inde arama parametresi yoktur (`?query=` → 500), o
-> yüzden arama yereldir.
+> Arama canlıdır: BOE 2 Eylül 2025'te aynı uç için sorgu sözdizimini yayımladı
+> (başlık, konsolide metnin tamamı, resmî numara); sunucu sonuçları aktın adına göre sıralar.
 
 ---
 
@@ -98,7 +98,7 @@ Diller arası soru soracaksan semantik kanal şart.
 
 | Araç | Ne yapar |
 |---|---|
-| `es_search_legislation` | Yerel indekste arama — **künye + yürürlükteki metnin ilk 8.000 karakteri** (başlık, resmî numara, bakanlık, tarih) |
+| `es_search_legislation` | BOE'de **canlı** arama: başlıktaki kelimeler, konsolide metnin tamamında ifade ya da resmî numara (`40/2015`); aktın adına göre sıralı, `matched_in` başlık mı metin mi söyler. `source="index"` yerel indeksi sorar (karşılaştırma için, kaldırılana kadar) |
 | `es_get_act` | Konsolide akt künyesi + **ilga/iptal statü bayrakları** |
 | `es_get_act_text` | **Konsolide** tam metin (değişiklikler uygulanmış) |
 | `es_get_document` | Aktın **yayımlandığı hâli** (`consolidated: false` işaretli) |
@@ -109,10 +109,10 @@ Diller arası soru soracaksan semantik kanal şart.
 
 ## 3. Uyulacak kurallar
 
-**a) 🔴 İndeks madde metninin tamamını KAPSAMAZ.** İndeks künyeyi (başlık, resmî
+**a) Canlı arama aktı bulur, maddeyi değil.** Arama konsolide metnin tamamında ifade arar ve aktı döndürür; madde metni `es_get_act_text` ile okunur. Yerel indeks (`source="index"`) ise künyeyi (başlık, resmî
 numara, bakanlık, tarih) ve yürürlükteki metnin ilk 8.000 karakterini tutar, gerisini değil. Sebep: tek bir konsolide akt ~1 milyon karakterdir
-(Ley de Sociedades de Capital 960.963). **348 bis maddesinin içindeki bir ifade
-aranarak bulunamaz** — önce aktı bul, sonra `es_get_act_text` ile oku.
+(Ley de Sociedades de Capital 960.963). Bu yüzden indekste **348 bis maddesinin içindeki bir ifade
+aranarak bulunamaz**; canlı arama onu bulur ve aktı döndürür. Her iki yolda da önce aktı bul, sonra `es_get_act_text` ile oku.
 
 **b) 🔴 Konsolide ≠ yayımlandığı hâl.** `es_get_act_text` yürürlükteki (değişiklikler
 uygulanmış) metni; `es_get_document` orijinal yayımı verir ve `consolidated: false`

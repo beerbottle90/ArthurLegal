@@ -1,6 +1,6 @@
 # Fransa DILA Açık Veri (LEGI/JORF/CASS/JADE/DOLE) — Kullanım Rehberi (toplu indirme + WebFetch)
 
-> **MCP/connector durumu:** ⚠️ Hazır MCP sunucusu yok — birincil yöntem toplu dosya indirme (bulk download) ve gerektiğinde WebFetch ile dizin/dosya doğrulama. Loopback FR MCP kurulumu için altyapı kaynağıdır.
+> **MCP/connector durumu:** ✅ 02.12.2026'dan beri Fransız mevzuatı, Anayasa Konseyi ve adli yargı kararları ArthurLegal MCP'nin canlı `fr_` araçlarıyla resmî kaynaktan sorgulanır (`france-legislation-rehberi.md` bölüm 0). Bu rehberdeki toplu veri, canlı aracı olmayan alanlar (Danıştay ve idare mahkemeleri: JADE) ve toplu inceleme için kaynaktır.
 > **Erişim:** ✅ Açık erişim — API anahtarı gerekmez; kimlik bilgisi olmadan HTTPS/FTPS ile indirilir.
 > **Yargı çevresi notu:** ArthurLegal'in birincil yargı çevresi Türkiye'dir. Bu kaynak yalnızca dosya Fransa hukukuna değdiğinde kullanılır; çok ülkeli karşılaştırmalı sorular için `karsilastirmali-hukuk-rehberi.md` yönlendirmesi esastır. Fransa için birincil canlı doğrulama kaynağı `france-legislation-rehberi.md`'de anlatılan Légifrance'tır; bu rehber onun toplu-veri tamamlayıcısıdır.
 
@@ -80,7 +80,7 @@ Tar.gz içindeki XML'ler, `DTD_LEGIFRANCE` şemalarına göre ayrıştırılıp 
 
 ## Alternatifler (dürüst değerlendirme)
 
-**Judilibre API** — Cour de cassation'un resmi açık içtihat API'sidir; kararlar zenginleştirilmiş ve anonimleştirilmiş olarak sunulur. Veri lisansı Licence Ouverte / Open Licence 2.0'dır (data.gouv.fr kaydında teyitli, üretici: Cour de cassation). **Ancak** erişim PISTE portalında hesap açma + API anahtarı (KeyId) gerektirir (`https://api.piste.gouv.fr/cassation/judilibre/v1.0`); bu, ArthurLegal'in kimlik-bilgisisiz erişim tercihine aykırıdır. İçtihat için DILA'nın CASS/INCA dökümleri aynı veriyi anahtar gerektirmeden verir; Judilibre yalnızca canlı arama gereken senaryolarda değerlendirilmelidir.
+**Judilibre API** — Cour de cassation'un resmi açık içtihat API'sidir; kararlar zenginleştirilmiş ve anonimleştirilmiş olarak sunulur. Veri lisansı Licence Ouverte / Open Licence 2.0'dır (data.gouv.fr kaydında teyitli, üretici: Cour de cassation). Erişim PISTE portalında bir uygulama ve kimlik bilgisi gerektirir (`https://api.piste.gouv.fr/cassation/judilibre/v1.0`). 01.12.2026 kararıyla (yabancı yargı çevrelerinde canlı resmî kaynak önce) bu kayıt ArthurLegal adına bir kez yapılır ve kimlik bilgisi yalnız sunucuda durur; kullanıcı anahtar görmez. `fr_search_case_law` ve `fr_get_case_decision` bu API'yi kullanır. DILA'nın CASS/INCA dökümleri toplu inceleme için kalır.
 
 **pylegifrance + mcp-server-legifrance** — MIT lisanslı topluluk projeleri; MCP sunucusu pylegifrance üzerine kuruludur. Légifrance erişimi maintainer'ın üçüncü-taraf ağ geçidi (`lab.dassignies.law/api/`) üzerinden ve ondan alınan API anahtarıyla sağlanır: resmî olmayan tek kişilik bir aracıya hem kimlik bilgisi hem trafik bağımlılığı doğar. Bu yapı, üçüncü-taraf-geçitli anahtar bayrağıyla işaretlenmiştir; üretim akışına alınmamalıdır.
 
@@ -120,6 +120,8 @@ Kurallar:
 **Karar.** DILA açık veri dökümleri (öncelik: LEGI, ardından CASS/JADE/DOLE) toplu-veri katmanı olarak benimsenir; hedef, loopback'te self-host edilen bir FR MCP'dir. Koşullar: (1) Freemium + delta zinciri için kendi snapshot-durum takibimiz tutulur ve atıflar snapshot tarihiyle damgalanır; (2) içtihat pseudonymization'ı atıflarda belirtilir; (3) Légifrance canlı doğrulama çapası olarak kalır.
 
 **Sonuçlar.** Kazanım: point-in-time konsolide mevzuat, kimlik bilgisisiz ve self-host edilebilir; içtihat ve yasama tarihçesi aynı boru hattına girer. Eski rotada kalanlar: güncel yürürlük teyidi ve tekil sayfa doğrulaması Légifrance/WebFetch'te. Entegrasyonda yeniden doğrulanacaklar: taban başına lisans sürümü, delta sıklıkları ve dosya adlandırma deseni, DTD sürümleri, Judilibre/justicelibre alternatiflerinin koşullarının değişip değişmediği.
+
+**Güncelleme (02.12.2026).** Yön değişti: yabancı yargı çevrelerinde öncelik resmî kaynağı canlı sorgulayan araçtır, yerel indeks ancak resmî kaynakta kullanılabilir arama yoksa kurulur. Fransa'da Légifrance ve Judilibre API'leri canlı arama verdiği için mevzuat ve adli yargı için yerel FR indeksi kurulmaz; `fr_` araçları canlıdır. Danıştay ve idare mahkemeleri için resmî canlı API yoktur; şimdilik bağlantı verilir.
 
 ## İlgili rehberler
 
