@@ -70,7 +70,7 @@ KATEGORI_ADI = {   # beceri adı, arthurlegal- önekli: ~/.codex/skills ortak kl
 KONUMSUZ = ("`tkgm_konumdan_parsel`, `tkgm_yer_bul`, `tkgm_koordinat_donustur`, `tkgm_koridor_kesisim`, "
             "`tkgm_parsel_oku`")
 OPENAI_UYARLAMALARI: List[Tuple[str, str]] = [
-    ("`https://arthurlegal-mcp.fly.dev/mcp`, auth yok, 132 araç, 17 önek.",
+    ("`https://arthurlegal-mcp.fly.dev/mcp`, auth yok, 139 araç, 18 önek.",
      "`%s` (bu paketin bağlantısı, OpenAI profili), auth yok; tam uçtaki %s ve `tr_resmi_gazete_ek_sayfa` bu "
      "profilde yoktur, `tkgm_parsel_sorgula`, `tkgm_parsel_raporu` ve `tkgm_baglanti` konum ya da serbest metin "
      "almaz (parsel il/ilçe/mahalle/ada/parsel ile bulunur)." % (MCP_URL, KONUMSUZ)),
@@ -350,7 +350,7 @@ def uret(kok: Path = KOK, surum: Optional[str] = None) -> Dict[str, bytes]:
         "extensions": {"com.openai": {"interface": {
             "displayName": "ArthurLegal",
             "shortDescription": "Turkish legal research with citations checked against the official text",
-            "longDescription": ("Legislation, case law and regulator decisions from official sources in twelve "
+            "longDescription": ("Legislation, case law and regulator decisions from official sources in thirteen "
                                 "jurisdictions, Turkish first; %d law-firm workflows in 11 practice areas; the "
                                 "ArthurLegal desk shows the question, every research step and the answer with its "
                                 "citations checked. Free and open source for lawyers in Türkiye." % len(akis)),
