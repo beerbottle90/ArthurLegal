@@ -1858,7 +1858,8 @@ class ModulTesti(unittest.TestCase):
             self.assertEqual(self.calistir(t, self.MASK_KOD.format(surum="1.1.2")), [True, False])
             self.assertEqual(adlar(masa), ["ArthurMask 1.1.2.lnk"])
             self.assertEqual((masa / "ArthurMask 1.1.2.lnk").read_bytes(), b"eski-menu", "içerik ArthurMask'in kısayolu")
-            self.assertEqual(adlar(menu), ["ArthurMask Kullanım Notları.lnk", "ArthurMask.lnk"])
+            # T050 (A23): Başlat menüsü de sürüm taşır; sürümsüz ad yazılmaz.
+            self.assertEqual(adlar(menu), ["ArthurMask 1.1.2.lnk", "ArthurMask Kullanım Notları 1.1.2.lnk"])
 
             # ArthurMask 1.2.0'a güncellendi: kurulumu sürümsüz simgeyi yeniden koyar.
             (masa / "ArthurMask.lnk").write_bytes(b"yeni-masa")
@@ -1866,6 +1867,8 @@ class ModulTesti(unittest.TestCase):
             self.assertEqual(self.calistir(t, self.MASK_KOD.format(surum="1.2.0")), [True, False])
             self.assertEqual(adlar(masa), ["ArthurMask 1.2.0.lnk"])
             self.assertEqual((masa / "ArthurMask 1.2.0.lnk").read_bytes(), b"yeni-menu")
+            self.assertEqual(adlar(menu), ["ArthurMask 1.2.0.lnk", "ArthurMask Kullanım Notları 1.2.0.lnk"])
+            self.assertEqual((menu / "ArthurMask 1.2.0.lnk").read_bytes(), b"yeni-menu")
 
             # Kullanıcı simgeyi sildi ve ArthurMask bu kurulumda seçilmedi: yeniden eklenmez.
             (masa / "ArthurMask 1.2.0.lnk").unlink()
@@ -1879,11 +1882,66 @@ class ModulTesti(unittest.TestCase):
             # Sürüm okunamadı: sürümsüz ama bitişik ad.
             self.assertEqual(self.calistir(t, self.MASK_KOD.format(surum="0.0.0")), [True, False])
             self.assertEqual(adlar(masa), ["ArthurMask.lnk"])
+            self.assertEqual(adlar(menu), ["ArthurMask 1.2.0.lnk", "ArthurMask Kullanım Notları 1.2.0.lnk"],
+                             "sürüm okunamazsa Başlat menüsünde ad uydurulmaz, sürümsüz ad yazılmaz")
 
-            # ArthurMask kaldırıldı: bizim yazdığımız sürümlü simge artık kalmaz.
+            # ArthurMask kaldırıldı: bizim yazdığımız ya da adını çevirdiğimiz sürümlü kısayollar artık kalmaz.
             (masa / "ArthurMask.lnk").rename(masa / "ArthurMask 1.2.0.lnk")
             (mask / "python.exe").unlink()
             self.assertEqual(self.calistir(t, self.MASK_KOD.format(surum=None)), [True, False])
+            self.assertEqual(adlar(masa), [])
+            self.assertEqual(adlar(menu), [])
+
+    @SADECE_WINDOWS
+    def test_arthurmask_baslat_menusu_surumlu(self):
+        """T050 (A23 "sürümlü olsun"): ArthurMask 1.5.1 kurulumundan beri Başlat menüsü kısayolları sürümlüdür
+        (arthur-mask T049). Kurulum onları kaynak alır, 1.5.0'ın sürümsüz adlarını çevirir, sürümsüz ad yazmaz."""
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            self.kok(t, "adliye", "mask")
+            masa, menu = t / "ev" / "Desktop", t / "Roaming" / "Microsoft" / "Windows" / "Start Menu" / "Programs"
+            mask = t / "Local" / "Programs" / "Arthur Mask" / "runtime"
+            for klasor in (masa, menu, mask):
+                klasor.mkdir(parents=True, exist_ok=True)
+            (mask / "python.exe").write_bytes(b"")
+            adlar = lambda k: sorted(p.name for p in k.glob("*Mask*"))  # noqa: E731
+
+            # 1.5.0 kurulu: kendi kurulumu sürümsüz yazdı; masaüstünde bizim önceki sürümlü kopyamız da var.
+            (menu / "ArthurMask.lnk").write_bytes(b"menu-150")
+            (menu / "ArthurMask Kullanım Notları.lnk").write_bytes(b"notlar-150")
+            (masa / "ArthurMask.lnk").write_bytes(b"masa-150")
+            (masa / "ArthurMask 1.4.1.lnk").write_bytes(b"masa-141")
+            self.assertEqual(self.calistir(t, self.MASK_KOD.format(surum="1.5.0")), [True, False])
+            self.assertEqual(adlar(menu), ["ArthurMask 1.5.0.lnk", "ArthurMask Kullanım Notları 1.5.0.lnk"])
+            self.assertEqual((menu / "ArthurMask Kullanım Notları 1.5.0.lnk").read_bytes(), b"notlar-150")
+            self.assertEqual(adlar(masa), ["ArthurMask 1.5.0.lnk"])
+            self.assertEqual((masa / "ArthurMask 1.5.0.lnk").read_bytes(), b"menu-150")
+
+            # 1.5.1'e güncellendi: yeni kurulum eski adları sildi, sürümlü adları kendisi yazdı (T049).
+            for y in (*menu.glob("*Mask*"), *masa.glob("*Mask*")):
+                y.unlink()
+            (menu / "ArthurMask 1.5.1.lnk").write_bytes(b"menu-151")
+            (menu / "ArthurMask Kullanım Notları 1.5.1.lnk").write_bytes(b"notlar-151")
+            (masa / "ArthurMask 1.5.1.lnk").write_bytes(b"masa-151")
+            self.assertEqual(self.calistir(t, self.MASK_KOD.format(surum="1.5.1")), [False, False],
+                             "yeni kurulumun adları zaten doğru: dokunulacak bir şey yok")
+            self.assertEqual(adlar(menu), ["ArthurMask 1.5.1.lnk", "ArthurMask Kullanım Notları 1.5.1.lnk"])
+            self.assertEqual(adlar(masa), ["ArthurMask 1.5.1.lnk"])
+
+            # Yarıda kalmış bir durum: eski sürümlü ve sürümsüz adlar yanında kurulu sürümünki de var.
+            (menu / "ArthurMask.lnk").write_bytes(b"artik")
+            (menu / "ArthurMask 1.5.0.lnk").write_bytes(b"artik")
+            (menu / "Arthur Mask Kullanım Notları.lnk").write_bytes(b"artik")
+            self.assertEqual(self.calistir(t, self.MASK_KOD.format(surum="1.5.1")), [True, False])
+            self.assertEqual(adlar(menu), ["ArthurMask 1.5.1.lnk", "ArthurMask Kullanım Notları 1.5.1.lnk"])
+            self.assertEqual((menu / "ArthurMask 1.5.1.lnk").read_bytes(), b"menu-151", "kurulu sürümünki kalır")
+            self.assertNotIn("ArthurMask.lnk", adlar(menu))
+
+            # ArthurMask kaldırıldı (kaldırıcı kendi kısayollarını sildi): bizim kalan kopyalarımız da gider.
+            (menu / "ArthurMask Kullanım Notları 1.4.0.lnk").write_bytes(b"cevrilen")
+            (mask / "python.exe").unlink()
+            self.assertEqual(self.calistir(t, self.MASK_KOD.format(surum=None)), [True, False])
+            self.assertEqual(adlar(menu), [])
             self.assertEqual(adlar(masa), [])
 
     @SADECE_WINDOWS
