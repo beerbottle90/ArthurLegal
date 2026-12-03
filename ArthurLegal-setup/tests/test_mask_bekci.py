@@ -49,7 +49,15 @@ class BekleyenKurulumTesti(unittest.TestCase):
         self.sha = hashlib.sha256(self.exe.read_bytes()).hexdigest()
         self.durum = {"kurulu": "1.4.1", "yeni": "1.4.2", "asistan": False, "mask": False}
         self.kurulum = _Kurulum(self.durum)
+        # Kurulumdan sonra kısayol eşitlenir (T047): gerçek masaüstüne ve Başlat menüsüne dokunulmasın.
+        ev = Path(self.gecici.name) / "ev"
+        self.masa = ev / "Desktop"
+        self.menu = ev / "AppData" / "Roaming" / "Microsoft" / "Windows" / "Start Menu" / "Programs"
+        self.masa.mkdir(parents=True)
+        self.menu.mkdir(parents=True)
         yamalar = [
+            mock.patch.dict("os.environ", {"USERPROFILE": str(ev), "APPDATA": str(ev / "AppData" / "Roaming")}),
+            mock.patch.object(ortak, "mask_python", lambda: Path(__file__)),   # ArthurMask kurulu sayılır
             mock.patch.object(ortak, "VERI", veri),
             mock.patch.object(ortak, "MAC", False),
             mock.patch.object(ortak, "AL", Path(__file__)),   # kurulu sayılır
@@ -96,6 +104,47 @@ class BekleyenKurulumTesti(unittest.TestCase):
         self.assertFalse(guncelle._bekleyen_yol().exists(), "durum dosyası kurulumdan sonra kalmaz")
         self.assertFalse(self.exe.exists())
         self.assertIn("ArthurMask 1.4.1 -> 1.4.2", self.gunluk())
+
+    def test_bekci_kurulumundan_sonra_masaustu_simgesi_surumlu(self):
+        """T047 F1: ArthurMask'in kurulumu masaüstüne sürümsüz "ArthurMask" koyar ve önceki sürümlü simge kalırdı.
+        Kurulumdan sonra ArthurLegal kurulumunun verdiği ad: "ArthurMask <sürüm>", eskiler silinir; Başlat menüsündeki
+        ArthurMask kısayolu (ArthurMask'in kendisi) yerinde kalır ve kaynak odur."""
+        (self.menu / "ArthurMask.lnk").write_bytes(b"menu kisayolu 1.4.2")
+        (self.masa / "ArthurMask.lnk").write_bytes(b"sursumsuz")
+        (self.masa / "ArthurMask 1.4.1.lnk").write_bytes(b"eski")
+        (self.masa / "Baska.lnk").write_bytes(b"baska")
+        self.bekleyen()
+        self.assertEqual(guncelle.bekleyen_mask_kur(), "mask: 1.4.2 kuruldu")
+        self.assertEqual(sorted(p.name for p in self.masa.iterdir()), ["ArthurMask 1.4.2.lnk", "Baska.lnk"])
+        self.assertEqual((self.masa / "ArthurMask 1.4.2.lnk").read_bytes(), b"menu kisayolu 1.4.2")
+        self.assertEqual(sorted(p.name for p in self.menu.iterdir()), ["ArthurMask.lnk"])
+
+    def test_basarili_kurulumdan_sonra_eski_kurulum_dosyalari_silinir(self):
+        """T047 F4: kurulan ve daha eski ArthurMask kurulum dosyaları (yarım indirmeler dahil) silinir; daha yeni
+        sürümün dosyası ve başka dosyalar kalır."""
+        indirilen = self.veri / "indirilen"
+        for ad in ("ArthurMask-Kurulum-1.1.1.exe", "ArthurMask-Kurulum-1.4.0.exe", "ArthurMask-Kurulum-1.4.1.exe.part",
+                   "ArthurMask-Kurulum-1.5.0.exe", "ArthurLegal-paket.zip"):
+            (indirilen / ad).write_bytes(b"x")
+        self.bekleyen()
+        self.assertEqual(guncelle.bekleyen_mask_kur(), "mask: 1.4.2 kuruldu")
+        self.assertEqual(sorted(p.name for p in indirilen.iterdir()),
+                         ["ArthurLegal-paket.zip", "ArthurMask-Kurulum-1.5.0.exe"])
+        self.assertIn("eski ArthurMask kurulum dosyaları silindi", self.gunluk())
+
+    def test_kurulum_basarisizsa_hicbir_sey_silinmez(self):
+        indirilen = self.veri / "indirilen"
+        (indirilen / "ArthurMask-Kurulum-1.4.0.exe").write_bytes(b"x")
+        (self.masa / "ArthurMask 1.4.1.lnk").write_bytes(b"eski")
+        self.bekleyen()
+        hatali = lambda komut, **_: subprocess.CompletedProcess(komut, 1)  # noqa: E731
+        with mock.patch.object(guncelle.subprocess, "run", hatali):
+            with self.assertRaises(guncelle.GuncellemeHatasi):
+                guncelle.bekleyen_mask_kur()
+        self.assertEqual(sorted(p.name for p in indirilen.iterdir()),
+                         ["ArthurMask-Kurulum-1.4.0.exe", "ArthurMask-Kurulum-1.4.2.exe"])
+        self.assertEqual(sorted(p.name for p in self.masa.iterdir()), ["ArthurMask 1.4.1.lnk"])
+        self.assertTrue(guncelle._bekleyen_yol().exists(), "başarısız kurulumda bekleyen kayıt kalır")
 
     def test_ozet_uyusmazsa_calistirilmaz(self):
         self.bekleyen(sha="0" * 64)

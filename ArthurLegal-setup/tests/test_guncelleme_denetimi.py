@@ -201,5 +201,50 @@ class MasaAraciTesti(unittest.TestCase):
                 self.assertFalse(bayraklar[1] & 0x01000000)
 
 
+class YenilikMaddesiTesti(unittest.TestCase):
+    """T047 F2: Yenilikler maddesi sözcük ortasında kesilmez. 3.5.7'de 200 karakterlik kesim "değer kaydetmez"i
+    "değer kaydet" diye, yani tersini gösterdi (TBB rehberi denetimi çakışması)."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(BURASI / "istemci"))
+        import guncelle
+        cls.guncelle = guncelle
+
+    def test_yenilikler_kesilmez(self):
+        """Yayımlanan bütün maddeler (her sürüm, TR, AZ, EN) sınırın altında ve olduğu gibi gösterilir."""
+        veri = json.loads((BURASI / "yenilikler.json").read_text(encoding="utf-8"))
+        sinir = self.guncelle.YENILIK_MADDE_SINIRI
+        kesilen, sayi = [], 0
+        for surum, diller in veri.items():
+            for dil in ("tr", "az", "en"):
+                self.assertIn(dil, diller, f"{surum}: {dil} maddeleri yok")
+                for i, madde in enumerate(diller[dil]):
+                    sayi += 1
+                    duz = " ".join(madde.split())
+                    if self.guncelle.yenilik_maddesi(madde) != duz:
+                        kesilen.append(f"{surum} {dil} #{i + 1}: {len(duz)} karakter")
+        self.assertGreater(sayi, 0)
+        self.assertEqual(kesilen, [], f"Yenilikler maddesi en çok {sinir} karakter olmalı (Pazarlama): "
+                         + "; ".join(kesilen))
+
+    def test_uzun_madde_sozcuk_sonunda_kesilir(self):
+        sinir = self.guncelle.YENILIK_MADDE_SINIRI
+        metin = ("Tanı kaydı yalnız ekranın yapısını kaydeder, değer kaydetmez. " * 20).strip()
+        kesik = self.guncelle.yenilik_maddesi(metin)
+        self.assertTrue(kesik.endswith("…"))
+        self.assertLessEqual(len(kesik), sinir + 1)
+        govde = kesik[:-1]
+        self.assertTrue(metin.startswith(govde))
+        self.assertEqual(metin[len(govde)].strip(" ,;:."), "", "kesim sözcük sınırında olmalı")
+        self.assertEqual(self.guncelle.yenilik_maddesi("  kısa   madde "), "kısa madde")
+
+    def test_temizleme_sozcugu_bolmez(self):
+        uzun = "kayıt " * 200
+        temiz = self.guncelle.yenilikleri_temizle({"tr": [uzun], "xx": ["yok"]})
+        self.assertEqual(list(temiz), ["tr"])
+        self.assertTrue(temiz["tr"][0].endswith("kayıt…"))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -331,9 +331,46 @@ def _mask_kurulumu_calistir(exe: Path, surum: str, kurulu) -> str:
             raise GuncellemeHatasi(f"ArthurMask kurulumu {sonuc.returncode} ile bitti")
         exe.unlink(missing_ok=True)
         ortak.gunluk("guncelle", f"ArthurMask {kurulu or 'yok'} -> {surum}")
+        _mask_kurulumundan_sonra(surum)
         return f"mask: {surum} kuruldu"
     finally:
         kilit.unlink(missing_ok=True)
+
+
+def _mask_kurulumundan_sonra(surum: str) -> None:
+    """Başarılı ArthurMask kurulumunun ardından (doğrudan ya da bekçiyle, T047). ArthurMask'in kendi kurulumu masaüstüne
+    sürümsüz "ArthurMask" koyar; bekçi yolu ArthurLegal kurulumunu çalıştırmadığından ad orada düzelmiyordu (F1).
+    Kurulumun yaptığının aynısı yapılır: masaüstünde "ArthurMask <sürüm>", eski adlılar silinir. Başlat menüsündeki
+    "ArthurMask" ArthurMask'in kendi kısayoludur (her kurulumda yeniden yazılır, kaldırıcısı siler): kurulum gibi
+    ona dokunulmaz. Sonra kurulan ve daha eski kurulum dosyaları silinir (F4)."""
+    try:
+        import kur
+        kur.mask_kisayolu_esitle()
+    except Exception as e:  # kısayol adı kurulumu bozmaz; bir sonraki denetim yeniden dener
+        ortak.gunluk("guncelle", f"ArthurMask kısayolu eşitlenemedi: {e!r}")
+    silinen = eski_mask_kurulumlarini_sil(surum)
+    if silinen:
+        ortak.gunluk("guncelle", "eski ArthurMask kurulum dosyaları silindi: " + ", ".join(silinen))
+
+
+def eski_mask_kurulumlarini_sil(kurulu: str) -> list:
+    """veri\\indirilen'deki ArthurMask kurulum dosyalarından (yarım indirmeler dahil) kurulu sürüm ve öncesine ait
+    olanları siler; her biri yaklaşık 1 GB'tır (F4). Daha yeni sürümün dosyası (ör. bekleyen indirme) kalır. Yalnız
+    başarılı kurulumdan sonra çağrılır: kurulum başarısızsa hiçbir dosya silinmez."""
+    import re
+    kurulu_demet = ortak.surum_demeti(kurulu)
+    silinen = []
+    if not kurulu_demet:
+        return silinen
+    for y in sorted((ortak.VERI / "indirilen").glob("ArthurMask-Kurulum-*.exe*")):
+        m = re.fullmatch(r"ArthurMask-Kurulum-(\d+(?:\.\d+){1,3})\.exe(?:\.part)?", y.name)
+        if m and ortak.surum_demeti(m.group(1)) <= kurulu_demet:
+            try:
+                y.unlink()
+                silinen.append(y.name)
+            except OSError as e:
+                ortak.gunluk("guncelle", f"{y.name} silinemedi: {e!r}")
+    return silinen
 
 
 def bekleyen_mask_kur() -> str:
@@ -529,6 +566,9 @@ KURULUM_SAYFASI = ortak.KURULUM_SAYFASI
 KURULUM_SAYFASI_MAC = ortak.KURULUM_SAYFASI_MAC
 MASK_SAYFASI = GUVENLI_ONEK + "ArthurLegal/releases/tag/arthur-mask"
 YENILIK_SINIRI = 5
+# Bir Yenilikler maddesinin en çok karakteri (boşluklar sadeleştikten sonra). Pazarlama maddeleri bunun altında yazar;
+# yayımlanmış en uzun madde 401 karakter (3.4.5, AZ).
+YENILIK_MADDE_SINIRI = 500
 
 
 def _masa_surumu() -> str | None:
@@ -555,15 +595,29 @@ def kurulu_surumler() -> dict:
     return {k: str(v) for k, v in kurulu.items() if v and v not in ("?", "0.0.0")}
 
 
+def yenilik_maddesi(metin: str) -> str:
+    """Tek Yenilikler maddesi: boşluklar sadeleşir. Sınırı aşan madde sözcük ortasında değil, son tam sözcükten sonra
+    "…" ile kesilir (T047, F2: 200 karakterlik kesim "değer kaydetmez"i "değer kaydet" diye gösteriyordu). Yayımlanan
+    maddeler sınırın altında kalır (test_yenilikler_kesilmez); kesim yalnız beklenmedik uzun metne karşı korumadır."""
+    metin = " ".join(str(metin).split())
+    if len(metin) <= YENILIK_MADDE_SINIRI:
+        return metin
+    kesik = metin[:YENILIK_MADDE_SINIRI]
+    bosluk = kesik.rfind(" ")
+    if bosluk > 0:
+        kesik = kesik[:bosluk]
+    return kesik.rstrip(" ,;:.") + "…"
+
+
 def yenilikleri_temizle(veri) -> dict:
-    """{"tr": [...], "az": [...], "en": [...]}: yalnız tanınan diller, en çok beş kısa madde."""
+    """{"tr": [...], "az": [...], "en": [...]}: yalnız tanınan diller, en çok beş madde."""
     if not isinstance(veri, dict):
         return {}
     temiz = {}
     for d in ortak.DILLER:
         liste = veri.get(d)
         if isinstance(liste, list):
-            maddeler = [" ".join(str(m).split())[:200] for m in liste if isinstance(m, str) and m.strip()]
+            maddeler = [yenilik_maddesi(m) for m in liste if isinstance(m, str) and m.strip()]
             if maddeler:
                 temiz[d] = maddeler[:YENILIK_SINIRI]
     return temiz
