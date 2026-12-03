@@ -24,7 +24,10 @@ BIZIM_HOST = "arthurlegal-mcp.fly.dev"
 URL = re.compile(r"https?://[^\s)\]`'\"<>|,]+")
 SUNUCU_EKLEME = re.compile(r"Add custom connector|\bmcp add\b|claude_desktop_config", re.I)
 INDIR_CALISTIR = re.compile(r"\b(?:pip3? install|pipx run|uv tool install|curl\s|wget\s|npx\s|uvx\s|bunx\s|"
-                            r"docker run|brew install)", re.I)
+                            r"docker run|brew install)"
+                            # PowerShell: indirilen betiği çalıştırmaya veren boru (iwr ... | iex)
+                            r"|\b(?:iwr|irm|Invoke-WebRequest|Invoke-RestMethod)\b[^\n]*\|\s*(?:iex|Invoke-Expression)\b",
+                            re.I)
 KURULUM_DOSYASI = re.compile(r"/releases/download/|\.(?:exe|dmg|pkg|msi)(?:[?#]|$)", re.I)
 
 

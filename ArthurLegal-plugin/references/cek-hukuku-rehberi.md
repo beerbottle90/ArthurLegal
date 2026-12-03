@@ -3,7 +3,7 @@
 > **MCP Server:** `sbirka-mcp` — e-Sbírka.cz (Çek resmi mevzuat veri tabanı) için
 > saidsurucu tarafından geliştirilen FastMCP sunucu. yargi-mcp ile aynı geliştirici.
 >
-> **Bağlantı:** Sbírka MCP yalnız kullanıcının Claude hesabında zaten bağlıysa; eklenti bu bağlantıyı kurmaz ve adres vermez.
+> **Bağlantı:** Sbírka MCP yalnız kullanıcının Claude hesabında zaten bağlıysa kullanılır; eklenti bu bağlantıyı kurmaz ve adres vermez.
 > **Lisans:** MIT | **Repo:** https://github.com/saidsurucu/sbirka-mcp
 > **Kapsam:** 1848'den günümüze Çek mevzuatının tamamı + Anayasa Mahkemesi kararları
 >

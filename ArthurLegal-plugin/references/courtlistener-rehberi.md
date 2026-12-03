@@ -1,8 +1,7 @@
 # CourtListener (US Case Law) — Kullanım Rehberi (MCP)
 
 > **Resmi MCP server VAR** — *CourtListener REST*, Free Law Project tarafından
-> işletilir. Bu rehber CourtListener bağlantısının kullanım prosedürünü tanımlar; bağlantı
-> yalnız kullanıcının Claude hesabında zaten bağlıysa; eklenti bu bağlantıyı kurmaz ve adres vermez.
+> işletilir. Bu rehber CourtListener bağlantısının kullanım prosedürünü tanımlar (bağlantı için aşağıya bak).
 >
 > **Durum:** ✅ Aktif. Auth: **OAuth 2.0** (Dynamic Client Registration —
 > ön-kayıt gerekmez). claude.ai/Claude Code bağlantı kurarken yetkilendirmeyi
@@ -41,7 +40,7 @@ platformu. ABD'nin en büyük açık mahkeme kararı arşivi.
 
 ## Bağlantı
 
-Bu rehber yalnız kullanıcının Claude hesabında zaten bağlıysa; eklenti bu bağlantıyı kurmaz ve adres vermez. Bağlı değilse ABD içtihadı için atıf üretme;
+CourtListener bağlantısı yalnız kullanıcının Claude hesabında zaten bağlıysa kullanılır; eklenti bu bağlantıyı kurmaz ve adres vermez. Bağlı değilse ABD içtihadı için atıf üretme;
 `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.courtlistener.com/` yaz.
 
 ---
@@ -147,4 +146,4 @@ yokken ABD içtihadı için atıf üretme.
 
 ---
 
-*Son güncelleme: 30.08.2026 — v1.6.1. `citation-lookup/` endpoint'inin WebFetch ile kullanılamadığı (401, header gerekiyor) canlı doğrulandı; atıf doğrulaması `analyze_citations` / `extract_citations` MCP araçlarına taşındı. camelCase/snake_case alan adı tuzağı eklendi.*
+*Son güncelleme: 30.08.2026, v1.6.1. `citation-lookup/` endpoint'inin WebFetch ile kullanılamadığı (401, header gerekiyor) canlı doğrulandı; atıf doğrulaması `analyze_citations` / `extract_citations` MCP araçlarına taşındı. camelCase/snake_case alan adı tuzağı eklendi.*

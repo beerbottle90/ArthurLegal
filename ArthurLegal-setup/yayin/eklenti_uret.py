@@ -103,15 +103,20 @@ SIMGE = ".claude-plugin/icon.png"
 # metinler kullanıcının kendi kurulumu için kalır; eklentide üçüncü taraf bağlantı yalnız "kullanıcıda zaten bağlıysa"
 # anılır, adres ve kurulum adımı verilmez. Her kalıp (düzenli ifade, re.S) rehberde tam bir kez eşleşmelidir: rehber
 # değişip kalıp tutmazsa üretim durur (eski metin sessizce eklentiye girmesin).
-_BAGLIYSA = "yalnız kullanıcının Claude hesabında zaten bağlıysa; eklenti bu bağlantıyı kurmaz ve adres vermez."
+_BAGLIYSA = "yalnız kullanıcının Claude hesabında zaten bağlıysa kullanılır; eklenti bu bağlantıyı kurmaz ve adres vermez."
+# Kendi bağlayıcımızın sunduğu on kaynağın rehberi üç yolu sayar; claude.ai Projects yolu eklentide yoktur.
+_KENDI_KAYNAK = ("at-ris-mcp", "de-eli-mcp", "eqanun-mcp", "es-boe-mcp", "fi-finlex-mcp", "ie-statutebook-mcp",
+                 "lex-scholar", "nl-rechtspraak-mcp", "pl-sejm-mcp", "resourcecontracts")
+_PROJECTS_YOLU = (re.escape(", claude.ai Projelerinde KURULUM Adım 4'teki ArthurLegal MCP bağlayıcısından."), ".")
 REHBER_DIZIN_UYARLAMALARI: Dict[str, List[Tuple[str, str]]] = {
     "courtlistener-rehberi.md": [
         (r"> işletilir ve \*\*Anthropic connector dizininde\*\* listelidir\. Bu rehber MCP\n> kullanım prosedürünü "
          r"tanımlar\.",
-         "> işletilir. Bu rehber CourtListener bağlantısının kullanım prosedürünü tanımlar; bağlantı\n> " + _BAGLIYSA),
+         "> işletilir. Bu rehber CourtListener bağlantısının kullanım prosedürünü tanımlar (bağlantı için aşağıya bak)."),
         (r"## Bağlantı\n\n\*\*Claude Code:\*\*.*?Custom connector elle eklemeye gerek yok\.\n",
-         "## Bağlantı\n\nBu rehber " + _BAGLIYSA + " Bağlı değilse ABD içtihadı için atıf üretme;\n"
+         "## Bağlantı\n\nCourtListener bağlantısı " + _BAGLIYSA + " Bağlı değilse ABD içtihadı için atıf üretme;\n"
          "`UYARI: veri çekilemedi, teyidiniz gerekli: https://www.courtlistener.com/` yaz.\n"),
+        (r"\*Son güncelleme: 30\.08\.2026 — v1\.6\.1\.", "*Son güncelleme: 30.08.2026, v1.6.1."),
         (r"- CourtListener REST araç listesi için Free Law Wiki teyit edilir:\n  `https://wiki\.free\.law/[^`]*`\.",
          "- CourtListener araç listesi bağlı bağlantının kendisinden okunur."),
         (r" OAuth, Anthropic connector dizininde\.\*", "*"),
@@ -135,7 +140,7 @@ REHBER_DIZIN_UYARLAMALARI: Dict[str, List[Tuple[str, str]]] = {
         (r"1\. \*\*Söyle:\*\* \"İsviçre içtihat araması için OpenCaseLaw\.ch connector'ı gerekiyor:\n.*?auth: None\.\"\n",
          "1. **Söyle:** \"İsviçre içtihat araması için OpenCaseLaw.ch bağlantısı gerekiyor; bu oturumda bağlı "
          "değil.\"\n"),
-        (r"\(hosted, kurulum kolay\)", "(hosted)"),
+        (r"fedlex-connector MCP — İsviçre Mevzuatı \(hosted, kurulum kolay\)", "fedlex-connector MCP: İsviçre Mevzuatı (hosted)"),
         (r" \*\*Kurulum yok — sadece connector ekle\.\*\*", ""),
         (r"- \*\*Claude Code:\*\* `claude mcp add[^\n]*\n- \*\*Claude\.ai Projects:\*\*[^\n]*\n  \(auth yok\)\n",
          "- **Bağlantı:** fedlex-connector " + _BAGLIYSA + "\n"),
@@ -146,7 +151,13 @@ REHBER_DIZIN_UYARLAMALARI: Dict[str, List[Tuple[str, str]]] = {
          "1. ArthurMask, ArthurLegal kurulumuyla gelir; kurulum dosyası resmî sürüm sayfasındadır:\n"
          "   https://github.com/beerbottle90/ArthurLegal/releases/tag/arthur-mask\n"),
     ],
+    # Lisans dosyası: dizinin taraması kurulum dosyası adını da bulabilir; eklentide yalnız sürüm sayfası kalır.
+    "ATTRIBUTION.md": [
+        (r"eklenen `ArthurMask-Kurulum\.exe` kurulum\ndosyasıyla dağıtılan", "eklenen kurulum\ndosyasıyla dağıtılan"),
+    ],
 }
+for _ad in _KENDI_KAYNAK:
+    REHBER_DIZIN_UYARLAMALARI.setdefault(_ad + "-rehberi.md", []).append(_PROJECTS_YOLU)
 
 
 def rehberi_dizine_uyarla(ad: str, metin: str) -> str:
@@ -441,7 +452,7 @@ def uret(kok: Path = KOK, surum: Optional[str] = None) -> Dict[str, bytes]:
     dosyalar["README.md"] = readme(surum, paket_surumu, len(beceriler), len(rehberler) + 11, sorted(notlar))
     dosyalar["LICENSE"] = _oku(kok / "LICENSE")
     dosyalar["LICENSE-APACHE-2.0-THIRD-PARTY.txt"] = _oku(paket / "LICENSE-APACHE-2.0-THIRD-PARTY.txt")
-    dosyalar["ATTRIBUTION.md"] = _oku(paket / "ATTRIBUTION.md")
+    dosyalar["ATTRIBUTION.md"] = rehberi_dizine_uyarla("ATTRIBUTION.md", _oku(paket / "ATTRIBUTION.md"))
 
     cikti = {yol: metin.encode("utf-8") for yol, metin in dosyalar.items()}
     simge = _simge_png()

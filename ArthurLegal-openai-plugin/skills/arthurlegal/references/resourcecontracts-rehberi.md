@@ -22,7 +22,7 @@
 | **REST fallback** | `api.resourcecontracts.org` — web erişimi, auth yok |
 
 **Bağlantı:** Bu araçlar ArthurLegal MCP bağlantısıyla gelir (önek `contracts_`): masaüstü kurulumunda yerel `arthurlegal-yerel` sunucusundan,
-model eklentisinde eklentinin kendi ArthurLegal bağlantısından. Bu kaynak için ayrı connector eklenmez.
+model eklentisinde eklentinin kendi ArthurLegal bağlantısından, sohbet uygulaması Projelerinde KURULUM Adım 4'teki ArthurLegal MCP bağlayıcısından. Bu kaynak için ayrı connector eklenmez.
 
 **REST yedeği** (connector yoksa):
 `GET https://api.resourcecontracts.org/contracts/group?country_code=az&resource=Hydrocarbons`

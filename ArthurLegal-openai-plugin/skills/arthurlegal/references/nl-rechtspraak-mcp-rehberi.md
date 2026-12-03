@@ -25,7 +25,7 @@
 | **Sürüm** | `nl-rechtspraak-mcp` v1.0.0 — 5 araç |
 
 **Bağlantı:** Bu araçlar ArthurLegal MCP bağlantısıyla gelir (önek `nl_`): masaüstü kurulumunda yerel `arthurlegal-yerel` sunucusundan,
-model eklentisinde eklentinin kendi ArthurLegal bağlantısından. Bu kaynak için ayrı connector eklenmez.
+model eklentisinde eklentinin kendi ArthurLegal bağlantısından, sohbet uygulaması Projelerinde KURULUM Adım 4'teki ArthurLegal MCP bağlayıcısından. Bu kaynak için ayrı connector eklenmez.
 
 > ⚠️ **Araç öneki sabittir.** Bu sunucu artık ArthurLegal MCP toplayıcısının
 > arkasında; araçları **`nl_`** önekiyle çağır. Önek connector adına göre

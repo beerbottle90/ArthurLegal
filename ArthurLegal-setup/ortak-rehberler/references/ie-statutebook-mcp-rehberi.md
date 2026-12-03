@@ -24,7 +24,7 @@
 | **Sürüm** | `ie-statutebook-mcp` v1.1.0 — 4 araç |
 
 **Bağlantı:** Bu araçlar ArthurLegal MCP bağlantısıyla gelir (önek `ie_`): masaüstü kurulumunda yerel `arthurlegal-yerel` sunucusundan,
-Claude eklentisinde eklentinin kendi ArthurLegal bağlantısından. Bu kaynak için ayrı connector eklenmez.
+Claude eklentisinde eklentinin kendi ArthurLegal bağlantısından, claude.ai Projelerinde KURULUM Adım 4'teki ArthurLegal MCP bağlayıcısından. Bu kaynak için ayrı connector eklenmez.
 
 > ⚠️ **Araç öneki sabittir.** Bu sunucu artık ArthurLegal MCP toplayıcısının
 > arkasında; araçları **`ie_`** önekiyle çağır. Önek connector adına göre

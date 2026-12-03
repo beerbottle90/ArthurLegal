@@ -9,7 +9,7 @@
 
 ## 1. OpenCaseLaw.ch MCP — İsviçre İçtihadı
 
-**Bağlantı:** OpenCaseLaw.ch MCP yalnız kullanıcının Claude hesabında zaten bağlıysa; eklenti bu bağlantıyı kurmaz ve adres vermez.
+**Bağlantı:** OpenCaseLaw.ch MCP yalnız kullanıcının Claude hesabında zaten bağlıysa kullanılır; eklenti bu bağlantıyı kurmaz ve adres vermez.
 **42 MCP aracı, CC0 lisans, günlük güncelleme, auth yok.**
 
 > ⚠️ **REST/WebFetch yedeği YOK.** OpenCaseLaw.ch'nin REST ucu yoktur; içtihat yalnız bağlantıdan gelir.
@@ -56,13 +56,13 @@ Kapsam:
 > 2. **OpenCaseLaw.ch MCP** — içtihat + bağlı mevzuat (zaten çalışıyor ✅)
 > Fedlex doğrudan `eli/cc` URI yalnızca JS-özellikli erişimde yedek.
 
-### 2a. fedlex-connector MCP — İsviçre Mevzuatı (hosted)
+### 2a. fedlex-connector MCP: İsviçre Mevzuatı (hosted)
 
 İsviçre federal mevzuatını (Classified Compilation — SR/RS) Fedlex SPARQL üzerinden
 sunan hosted MCP. DE/FR/IT madde/kanun arama.
 Endpoint canlı (08.06.2026 ✅).
 
-- **Bağlantı:** fedlex-connector yalnız kullanıcının Claude hesabında zaten bağlıysa; eklenti bu bağlantıyı kurmaz ve adres vermez.
+- **Bağlantı:** fedlex-connector yalnız kullanıcının Claude hesabında zaten bağlıysa kullanılır; eklenti bu bağlantıyı kurmaz ve adres vermez.
 - **Atıf:** `[CH Mevzuat — Fedlex (fedlex-connector MCP) — SR:{no} Art.{no} — GG.AA.YYYY]`
 
 > **Kapsama mantığı:** OpenCaseLaw.ch = **içtihat** (1 milyonun üzerinde karar) · fedlex-connector =

@@ -25,7 +25,7 @@
 | **Mimari** | Bağımlılıksız (yalnız Python stdlib) MCP sunucusu |
 
 **Bağlantı:** Bu araçlar ArthurLegal MCP bağlantısıyla gelir (önek `az_`): masaüstü kurulumunda yerel `arthurlegal-yerel` sunucusundan,
-model eklentisinde eklentinin kendi ArthurLegal bağlantısından. Bu kaynak için ayrı connector eklenmez.
+model eklentisinde eklentinin kendi ArthurLegal bağlantısından, sohbet uygulaması Projelerinde KURULUM Adım 4'teki ArthurLegal MCP bağlayıcısından. Bu kaynak için ayrı connector eklenmez.
 
 > ⚠️ **Araç öneki sabittir.** Bu sunucu artık ArthurLegal MCP toplayıcısının
 > arkasında; araçları **`az_`** önekiyle çağır. Önek connector adına göre

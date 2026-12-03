@@ -22,7 +22,7 @@
 | **REST fallback** | `api.resourcecontracts.org` — WebFetch, auth yok |
 
 **Bağlantı:** Bu araçlar ArthurLegal MCP bağlantısıyla gelir (önek `contracts_`): masaüstü kurulumunda yerel `arthurlegal-yerel` sunucusundan,
-Claude eklentisinde eklentinin kendi ArthurLegal bağlantısından. Bu kaynak için ayrı connector eklenmez.
+Claude eklentisinde eklentinin kendi ArthurLegal bağlantısından, claude.ai Projelerinde KURULUM Adım 4'teki ArthurLegal MCP bağlayıcısından. Bu kaynak için ayrı connector eklenmez.
 
 **REST yedeği** (connector yoksa):
 `GET https://api.resourcecontracts.org/contracts/group?country_code=az&resource=Hydrocarbons`

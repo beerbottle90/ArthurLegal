@@ -37,7 +37,7 @@
 > onların atıf etiketi `[DE, human_readable_citation, eli_uri, GG.AA.YYYY]`'dir.
 
 **Bağlantı:** Bu araçlar ArthurLegal MCP bağlantısıyla gelir (önek `de_`): masaüstü kurulumunda yerel `arthurlegal-yerel` sunucusundan,
-model eklentisinde eklentinin kendi ArthurLegal bağlantısından. Bu kaynak için ayrı connector eklenmez.
+model eklentisinde eklentinin kendi ArthurLegal bağlantısından, sohbet uygulaması Projelerinde KURULUM Adım 4'teki ArthurLegal MCP bağlayıcısından. Bu kaynak için ayrı connector eklenmez.
 
 > ⚠️ **Araç öneki sabittir.** Bu sunucu artık ArthurLegal MCP toplayıcısının
 > arkasında; araçları **`de_`** önekiyle çağır. Önek connector adına göre
