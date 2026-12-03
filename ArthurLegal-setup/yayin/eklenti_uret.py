@@ -38,9 +38,13 @@ MCP_URL = "https://arthurlegal-mcp.fly.dev/directory/mcp"
 DEPO = "https://github.com/beerbottle90/ArthurLegal"
 GIZLILIK = "https://github.com/beerbottle90/arthurlegal-mcp/blob/master/PRIVACY.md"
 DESTEK_EPOSTA = "ertug@datsproject.io"
-# MCP_URL'deki dizin profilinin yargı çevresi sayısı (LEI, doktrin ve sözleşme arşivi yargı çevresi değildir); bağlayıcının
-# dizin ilanı da bu sayıyı yazar. Haftalık dizin denetimi (tests/dizin_denetimi.py) canlı uçtaki öneklerle karşılaştırır.
+# Bağlayıcının dizin ilanının yazdığı yargı çevresi sayısı (LEI, doktrin ve sözleşme arşivi yargı çevresi değildir).
+# tests/dizin_kaydi.json ile aynı kalır; portaldaki ilan güncellenene kadar (B7) değişmez. Haftalık dizin denetimi
+# (tests/dizin_denetimi.py) canlı uçtaki öneklerle karşılaştırır.
 YARGI_CEVRESI = 12
+# Eklentinin kendi metninin (README, plugin.json) yazdığı sayı: canlı /directory/mcp ucundaki önekler, Türkiye dahil
+# (03.12.2026 canlı: at, az, de, es, eu, fi, fr, ie, jp, nl, pl, tr, uk). İlan B7 ile güncellenince ikisi birleşir.
+EKLENTI_YARGI_CEVRESI = 13
 # Dizin profilinin araç sayısı ve tam uçta olup dizinde olmayan araçlar (arthurlegal-mcp server.py
 # DIRECTORY_EXCLUDED_PREFIXES, DIRECTORY_EXCLUDED_TOOLS, build_directory). Tam uç 139 araç; dizin 113 (02.12.2026 canlı).
 DIZIN_ARAC = 113
@@ -88,6 +92,71 @@ def dizine_uyarla(metin: str) -> str:
             raise EklentiHata("dizin uyarlaması tutmadı (%d eşleşme): %s" % (metin.count(eski), eski[:70]))
         metin = metin.replace(eski, yeni)
     return metin
+
+# Dizin, eklenti simgesini `.claude-plugin/icon.png` yolunda bekler; resmî manifest başvurusu `icon` alanının eklenti
+# içindeki bir görselin yolu olmasını ister (code.claude.com/docs/en/plugins/manifest-reference, 03.12.2026 okundu).
+# İkisi aynı dosyadır; `logo.png` önceki sürümlerle uyum için kalır.
+SIMGE = ".claude-plugin/icon.png"
+
+# Rehberlerde yalnız eklentiye ait yeniden yazımlar. Dizin, eklentinin bildirmediği bir sunucuyu eklemeyi anlatan metni
+# ("Add custom connector", `claude mcp add`, bağlayıcı adresi) ve indirip çalıştırma talimatını reddeder. Paketlerde bu
+# metinler kullanıcının kendi kurulumu için kalır; eklentide üçüncü taraf bağlantı yalnız "kullanıcıda zaten bağlıysa"
+# anılır, adres ve kurulum adımı verilmez. Her kalıp (düzenli ifade, re.S) rehberde tam bir kez eşleşmelidir: rehber
+# değişip kalıp tutmazsa üretim durur (eski metin sessizce eklentiye girmesin).
+_BAGLIYSA = "yalnız kullanıcının Claude hesabında zaten bağlıysa; eklenti bu bağlantıyı kurmaz ve adres vermez."
+REHBER_DIZIN_UYARLAMALARI: Dict[str, List[Tuple[str, str]]] = {
+    "courtlistener-rehberi.md": [
+        (r"> işletilir ve \*\*Anthropic connector dizininde\*\* listelidir\. Bu rehber MCP\n> kullanım prosedürünü "
+         r"tanımlar\.",
+         "> işletilir. Bu rehber CourtListener bağlantısının kullanım prosedürünü tanımlar; bağlantı\n> " + _BAGLIYSA),
+        (r"## Bağlantı\n\n\*\*Claude Code:\*\*.*?Custom connector elle eklemeye gerek yok\.\n",
+         "## Bağlantı\n\nBu rehber " + _BAGLIYSA + " Bağlı değilse ABD içtihadı için atıf üretme;\n"
+         "`UYARI: veri çekilemedi, teyidiniz gerekli: https://www.courtlistener.com/` yaz.\n"),
+        (r"- CourtListener REST araç listesi için Free Law Wiki teyit edilir:\n  `https://wiki\.free\.law/[^`]*`\.",
+         "- CourtListener araç listesi bağlı bağlantının kendisinden okunur."),
+        (r" OAuth, Anthropic connector dizininde\.\*", "*"),
+    ],
+    "cek-hukuku-rehberi.md": [
+        (r"> \*\*Endpoint:\*\* `https://sbirka-mcp[^`]*`\n> \*\*Auth:\*\*[^\n]*\n",
+         "> **Bağlantı:** Sbírka MCP " + _BAGLIYSA + "\n"),
+        (r"## Connector kurulumu \(claude\.ai\)\n.*?\n---\n\n", ""),
+        (r"- Endpoint test: `curl 401`[^\n]*\n", ""),
+    ],
+    "edgar-rehberi.md": [
+        (r"## MCP connector olarak eklemek\n.*?istendiğinde değer katar\.\n\Z",
+         "## MCP connector olarak eklemek\n\nBu kaynak eklentide yukarıdaki `WebFetch` prosedürüyle kullanılır; "
+         "bağlayıcı gerekmez ve eklenti kurmaz.\n"),
+    ],
+    "switzerland-caselaw-rehberi.md": [
+        (r"\*\*MCP endpoint: `https://mcp\.opencaselaw\.ch/sse`\*\*[^\n]*\n",
+         "**Bağlantı:** OpenCaseLaw.ch MCP " + _BAGLIYSA + "\n"),
+        (r"> ⚠️ \*\*REST/WebFetch yedeği YOK\.\*\*.*?Yalnızca `/sse` yaşıyor\.\n",
+         "> ⚠️ **REST/WebFetch yedeği YOK.** OpenCaseLaw.ch'nin REST ucu yoktur; içtihat yalnız bağlantıdan gelir.\n"),
+        (r"1\. \*\*Söyle:\*\* \"İsviçre içtihat araması için OpenCaseLaw\.ch connector'ı gerekiyor:\n.*?auth: None\.\"\n",
+         "1. **Söyle:** \"İsviçre içtihat araması için OpenCaseLaw.ch bağlantısı gerekiyor; bu oturumda bağlı "
+         "değil.\"\n"),
+        (r"\(hosted, kurulum kolay\)", "(hosted)"),
+        (r" \*\*Kurulum yok — sadece connector ekle\.\*\*", ""),
+        (r"- \*\*Claude Code:\*\* `claude mcp add[^\n]*\n- \*\*Claude\.ai Projects:\*\*[^\n]*\n  \(auth yok\)\n",
+         "- **Bağlantı:** fedlex-connector " + _BAGLIYSA + "\n"),
+        (r"> \*\*Alternatif \(Claude Code, self-host\):\*\*.*?Python self-host\.\n>\n", ""),
+    ],
+    "arthur-mask-rehberi.md": [
+        (r"1\. Doğrudan indirme bağlantısı.*?Bağlantı her sürümde aynıdır\.\n",
+         "1. ArthurMask, ArthurLegal kurulumuyla gelir; kurulum dosyası resmî sürüm sayfasındadır:\n"
+         "   https://github.com/beerbottle90/ArthurLegal/releases/tag/arthur-mask\n"),
+    ],
+}
+
+
+def rehberi_dizine_uyarla(ad: str, metin: str) -> str:
+    for kalip, yeni in REHBER_DIZIN_UYARLAMALARI.get(ad, []):
+        bulunan = len(re.findall(kalip, metin, flags=re.S))
+        if bulunan != 1:
+            raise EklentiHata("%s: rehber uyarlaması tutmadı (%d eşleşme): %s" % (ad, bulunan, kalip[:70]))
+        metin = re.sub(kalip, lambda _m: yeni, metin, flags=re.S)
+    return metin
+
 
 PAKET = re.compile(r"^ArthurLegal-Law-Firm-v(\d+\.\d+\.\d+)-Public-Release$")
 SURUM = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
@@ -240,7 +309,7 @@ ArthurLegal is a Turkish-law-first legal assistant for law firms. This plugin br
 {beceri_sayisi} practice skills to Claude: contracts and NDAs, corporate and M&A, employment, KVKK and privacy,
 regulatory, intellectual property, litigation and petitions, tax, administrative law, criminal defense, energy and
 finance, expert opinions, contract drafting and law firm operations. Statutes and decisions are quoted from the official
-text through ArthurLegal MCP, which covers {YARGI_CEVRESI} jurisdictions from Türkiye and the EU to the UK, Germany and
+text through ArthurLegal MCP, which covers {EKLENTI_YARGI_CEVRESI} jurisdictions from Türkiye and the EU to the UK, Germany and
 Japan, plus legal-entity identity, open-access legal scholarship and published resource contracts.
 
 Plugin version {surum}, built from the ArthurLegal Law Firm package {paket_surumu}. Source: [{DEPO}]({DEPO}).
@@ -256,7 +325,7 @@ Plugin version {surum}, built from the ArthurLegal Law Firm package {paket_surum
 
 ## What it runs and sends
 
-The plugin contains no scripts, hooks or programs; it is Markdown, one image and one connector declaration. Its only
+The plugin contains no scripts, hooks or programs; it is Markdown, the plugin icon and one connector declaration. Its only
 network connection is ArthurLegal MCP: when Claude calls one of its tools, the tool name and its arguments (search words,
 statute and article numbers, decision identifiers) go to that server, which queries the official sources and returns
 the result. Interactive views (article card, decision list, the ArthurLegal desk) load the MCP Apps client library from
@@ -346,7 +415,7 @@ def uret(kok: Path = KOK, surum: Optional[str] = None) -> Dict[str, bytes]:
             alan, skill, govde, notlar.get(alan, ""), adlar, rehberler)
     for p in sorted((knowledge / "references").glob("*.md")):
         if p.name in rehberler:
-            dosyalar["references/" + p.name] = rehber_metni(_oku(p), adlar)
+            dosyalar["references/" + p.name] = rehber_metni(rehberi_dizine_uyarla(p.name, _oku(p)), adlar)
     for p in sorted((knowledge / "profiles").glob("*.md")):
         dosyalar["references/profiles/" + p.name] = rehber_metni(_oku(p), adlar)
     dosyalar["references/firm-profile.md"] = rehber_metni(_oku(knowledge / "firm-profile.md"), adlar)
@@ -357,12 +426,12 @@ def uret(kok: Path = KOK, surum: Optional[str] = None) -> Dict[str, bytes]:
         "version": surum,
         "description": ("Turkish-law-first legal assistant for law firms: %d practice skills with citations checked "
                         "against the official text through ArthurLegal MCP (%d jurisdictions)."
-                        % (len(beceriler), YARGI_CEVRESI)),
+                        % (len(beceriler), EKLENTI_YARGI_CEVRESI)),
         "author": {"name": "ArthurLegal", "url": DEPO},
         "homepage": DEPO + "/tree/main/" + CIKTI,
         "repository": DEPO,
         "keywords": ["legal", "law-firm", "turkish-law", "citations", "kvkk", "contracts"],
-        "icon": "./logo.png",
+        "icon": "./" + SIMGE,
         "documentationUrl": DEPO + "/tree/main/" + CIKTI + "#readme",
         "supportUrl": DEPO + "/issues",
         "privacyPolicyUrl": GIZLILIK,
@@ -375,7 +444,9 @@ def uret(kok: Path = KOK, surum: Optional[str] = None) -> Dict[str, bytes]:
     dosyalar["ATTRIBUTION.md"] = _oku(paket / "ATTRIBUTION.md")
 
     cikti = {yol: metin.encode("utf-8") for yol, metin in dosyalar.items()}
-    cikti["logo.png"] = _simge_png()
+    simge = _simge_png()
+    cikti["logo.png"] = simge
+    cikti[SIMGE] = simge
     return cikti
 
 

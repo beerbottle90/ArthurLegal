@@ -1,8 +1,8 @@
 # CourtListener (US Case Law) — Kullanım Rehberi (MCP)
 
 > **Resmi MCP server VAR** — *CourtListener REST*, Free Law Project tarafından
-> işletilir ve **Anthropic connector dizininde** listelidir. Bu rehber MCP
-> kullanım prosedürünü tanımlar.
+> işletilir. Bu rehber CourtListener bağlantısının kullanım prosedürünü tanımlar; bağlantı
+> yalnız kullanıcının Claude hesabında zaten bağlıysa; eklenti bu bağlantıyı kurmaz ve adres vermez.
 >
 > **Durum:** ✅ Aktif. Auth: **OAuth 2.0** (Dynamic Client Registration —
 > ön-kayıt gerekmez). claude.ai/Claude Code bağlantı kurarken yetkilendirmeyi
@@ -41,15 +41,8 @@ platformu. ABD'nin en büyük açık mahkeme kararı arşivi.
 
 ## Bağlantı
 
-**Claude Code:** Bağlayıcı elle eklenir (MCP adresi `https://mcp.courtlistener.com/`; REST kökü değildir):
-```
-claude mcp add --transport http CourtListener https://mcp.courtlistener.com/
-```
-İlk kullanımda OAuth izin akışı tetiklenir.
-
-**Claude.ai Projects:** Customize → Connectors → **Browse Connectors** →
-"CourtListener" (Anthropic dizininde) → Add → CourtListener hesabına yetki ver.
-Custom connector elle eklemeye gerek yok.
+Bu rehber yalnız kullanıcının Claude hesabında zaten bağlıysa; eklenti bu bağlantıyı kurmaz ve adres vermez. Bağlı değilse ABD içtihadı için atıf üretme;
+`UYARI: veri çekilemedi, teyidiniz gerekli: https://www.courtlistener.com/` yaz.
 
 ---
 
@@ -150,9 +143,8 @@ yokken ABD içtihadı için atıf üretme.
 ## Versiyon disiplini
 
 - Bu rehber **v1.6.0** (*Cross-Border Connectors*) ile eklendi.
-- CourtListener REST araç listesi için Free Law Wiki teyit edilir:
-  `https://wiki.free.law/c/courtlistener/help/api/mcp`.
+- CourtListener araç listesi bağlı bağlantının kendisinden okunur.
 
 ---
 
-*Son güncelleme: 30.08.2026 — v1.6.1. `citation-lookup/` endpoint'inin WebFetch ile kullanılamadığı (401, header gerekiyor) canlı doğrulandı; atıf doğrulaması `analyze_citations` / `extract_citations` MCP araçlarına taşındı. camelCase/snake_case alan adı tuzağı eklendi. OAuth, Anthropic connector dizininde.*
+*Son güncelleme: 30.08.2026 — v1.6.1. `citation-lookup/` endpoint'inin WebFetch ile kullanılamadığı (401, header gerekiyor) canlı doğrulandı; atıf doğrulaması `analyze_citations` / `extract_citations` MCP araçlarına taşındı. camelCase/snake_case alan adı tuzağı eklendi.*

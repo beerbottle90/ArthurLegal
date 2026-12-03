@@ -21,8 +21,8 @@
 | **Sunucu kaynağı** | `github.com/beerbottle90/arthurlegal-mcp/tree/master/resourcecontracts-api` |
 | **REST fallback** | `api.resourcecontracts.org` — web erişimi, auth yok |
 
-**sohbet uygulaması kurulumu:** Settings → Connectors → *Add custom connector* → endpoint
-URL → auth "None".
+**Bağlantı:** Bu araçlar ArthurLegal MCP bağlantısıyla gelir (önek `contracts_`): masaüstü kurulumunda yerel `arthurlegal-yerel` sunucusundan,
+model eklentisinde eklentinin kendi ArthurLegal bağlantısından. Bu kaynak için ayrı connector eklenmez.
 
 **REST yedeği** (connector yoksa):
 `GET https://api.resourcecontracts.org/contracts/group?country_code=az&resource=Hydrocarbons`

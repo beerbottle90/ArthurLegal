@@ -9,13 +9,10 @@
 
 ## 1. OpenCaseLaw.ch MCP — İsviçre İçtihadı
 
-**MCP endpoint: `https://mcp.opencaselaw.ch/sse`** ✅ (30.08.2026 test)
+**Bağlantı:** OpenCaseLaw.ch MCP yalnız kullanıcının Claude hesabında zaten bağlıysa; eklenti bu bağlantıyı kurmaz ve adres vermez.
 **42 MCP aracı, CC0 lisans, günlük güncelleme, auth yok.**
 
-> ⚠️ **REST/WebFetch yedeği YOK.** v1.5.0'a kadar burada
-> `https://mcp.opencaselaw.ch/api/` diye bir REST endpoint'i yazıyordu — **böyle bir
-> şey yok**: `/api`, `/api/v1/search`, `/api/v1/decisions`, `/openapi.json`, `/docs`
-> yollarının **hepsi 404** (30.08.2026 doğrulandı). Yalnızca `/sse` yaşıyor.
+> ⚠️ **REST/WebFetch yedeği YOK.** OpenCaseLaw.ch'nin REST ucu yoktur; içtihat yalnız bağlantıdan gelir.
 > **Connector eklenmemişse İsviçre içtihadına erişim yoktur** — bu durumda tahmin
 > yürütme, aşağıdaki adımları izle.
 
@@ -36,9 +33,7 @@ Kapsam:
 
 **Connector yoksa ne yapılır:**
 
-1. **Söyle:** "İsviçre içtihat araması için OpenCaseLaw.ch connector'ı gerekiyor:
-   Settings → Connectors → Add custom connector → `https://mcp.opencaselaw.ch/sse`,
-   auth: None."
+1. **Söyle:** "İsviçre içtihat araması için OpenCaseLaw.ch bağlantısı gerekiyor; bu oturumda bağlı değil."
 2. **İsviçre *mevzuatı*** için fedlex-connector MCP (bölüm 2a) gerekir; Fedlex `eli/cc` sayfaları
    WebFetch'te içerik vermez (bölüm 2 erişim notu).
 3. **AB-türevli İsviçre uygulaması** için EUR-Lex karşılaştırması yapılabilir
@@ -61,20 +56,15 @@ Kapsam:
 > 2. **OpenCaseLaw.ch MCP** — içtihat + bağlı mevzuat (zaten çalışıyor ✅)
 > Fedlex doğrudan `eli/cc` URI yalnızca JS-özellikli erişimde yedek.
 
-### 2a. fedlex-connector MCP — İsviçre Mevzuatı (hosted, kurulum kolay)
+### 2a. fedlex-connector MCP — İsviçre Mevzuatı (hosted)
 
 İsviçre federal mevzuatını (Classified Compilation — SR/RS) Fedlex SPARQL üzerinden
-sunan hosted MCP. **Kurulum yok — sadece connector ekle.** DE/FR/IT madde/kanun arama.
+sunan hosted MCP. DE/FR/IT madde/kanun arama.
 Endpoint canlı (08.06.2026 ✅).
 
-- **Claude Code:** `claude mcp add --transport http Fedlex-Connector https://mcp.fedlex-connector.ch`
-- **Claude.ai Projects:** Customize → Connectors → + Add → URL: `https://mcp.fedlex-connector.ch`
-  (auth yok)
+- **Bağlantı:** fedlex-connector yalnız kullanıcının Claude hesabında zaten bağlıysa; eklenti bu bağlantıyı kurmaz ve adres vermez.
 - **Atıf:** `[CH Mevzuat — Fedlex (fedlex-connector MCP) — SR:{no} Art.{no} — GG.AA.YYYY]`
 
-> **Alternatif (Claude Code, self-host):** `Ansvar-Systems/switzerland-law-mcp` — 4.873
-> İsviçre federal kanunu, SPARQL census tabanlı, DE/FR/IT. Python self-host.
->
 > **Kapsama mantığı:** OpenCaseLaw.ch = **içtihat** (1 milyonun üzerinde karar) · fedlex-connector =
 > **mevzuat** (SR/RS). İkisi birlikte İsviçre hukukunu tam kapsar.
 

@@ -11,7 +11,7 @@ Free Law Project (kâr amacı gütmeyen, CourtListener'ın işletmecisi) tarafı
 - **eyecite** (`github.com/freelawproject/eyecite`) — metin bloklarından atıf çıkarır ve çözümler: tam atıf (*Bush v. Gore, 531 U.S. 98*), kısa atıf (*531 U.S., at 99*), *id.*, *supra*, kanun atfı (*Mass. Gen. Laws ch. 1, § 2*) ve dergi atfı (*1 Minn. L. Rev. 1*). 55 milyondan fazla gerçek atıf üzerinde doğrulanmıştır; CourtListener ve Harvard Caselaw Access Project üretim hattında kullanılır.
 - **reporters-db** (`github.com/freelawproject/reporters-db`) — 1.167 ABD reporter'ı + 2.102 isim varyasyonu; JSON ve Python (`REPORTERS`, `LAWS`, `JOURNALS`) olarak erişilir. eyecite'ın tanıma altyapısıdır.
 - **courts-db** (`github.com/freelawproject/courts-db`) — güncel ve tarihsel tüm ABD mahkemeleri; `find_court()` (serbest metinden string eşleme) ve `find_court_by_id()` fonksiyonları.
-- **x-ray** (`github.com/freelawproject/x-ray`) — PDF'lerde **kötü redaksiyon** (metnin üzerine yalnızca siyah kutu çizilmiş, altındaki metin hâlâ okunabilir) tespiti. `pip install x-ray`.
+- **x-ray** (`github.com/freelawproject/x-ray`) — PDF'lerde **kötü redaksiyon** (metnin üzerine yalnızca siyah kutu çizilmiş, altındaki metin hâlâ okunabilir) tespiti. Kurulum projenin kendi sayfasındadır.
 - **CourtListener citation-lookup API** — çıkarılan atıfların gerçek bir karara karşılık gelip gelmediğini teyit eden REST uç noktası (aşağıda).
 
 **ArthurLegal için neden gerekli?** "Kaynaksız hukuk yok" ilkesinin ABD ayağındaki en büyük tehdit uydurma atıftır: biçimsel olarak kusursuz görünen ama var olmayan bir *F.3d* atfı, elle bakışla ayırt edilemez. Bu yığın, taslak cevaptaki her ABD atfını sunumdan **önce** deterministik olarak çıkarıp CourtListener veritabanına karşı doğrulamayı mümkün kılar; doğrulanamayan atıf hiçbir zaman otorite olarak gösterilmez. Bu, paketlerdeki CourtListener MCP'nin mevcut atıf-doğrulama uyarısının ("her atıf sunulmadan önce doğrulanır") operasyonel karşılığıdır.
@@ -49,12 +49,9 @@ Limitler: istek başına en çok 250 atıf; `text` alanı 64.000 karakter (~50 s
 
 **Yerel kütüphaneler (offline, anahtar gerekmez):**
 
-```
-pip install eyecite          # atıf çıkarma/çözümleme
-pip install reporters-db     # reporter veritabanı (JSON + Python)
-pip install courts_db        # mahkeme veritabanı, find_court()
-pip install x-ray            # PDF kötü-redaksiyon tespiti; CLI: xray dosya.pdf
-```
+eyecite (atıf çıkarma ve çözümleme), reporters-db (reporter veritabanı), courts-db (mahkeme veritabanı,
+`find_court()`) ve x-ray (PDF kötü redaksiyon tespiti). Her birinin kurulumu yukarıda adı geçen kendi GitHub
+sayfasındadır; bu rehber kurulum komutu vermez.
 
 ## Uygulamalı örnekler
 

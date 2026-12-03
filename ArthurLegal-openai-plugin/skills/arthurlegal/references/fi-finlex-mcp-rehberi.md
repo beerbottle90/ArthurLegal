@@ -22,8 +22,8 @@
 | **Sunucu kaynağı** | `github.com/beerbottle90/arthurlegal-mcp/tree/master/fi-finlex-mcp` |
 | **Sürüm** | `fi-finlex-mcp` v1.1.1 — 4 araç |
 
-**sohbet uygulaması kurulumu:** Settings → Connectors → *Add custom connector* → endpoint
-URL'sini gir → auth "None".
+**Bağlantı:** Bu araçlar ArthurLegal MCP bağlantısıyla gelir (önek `fi_`): masaüstü kurulumunda yerel `arthurlegal-yerel` sunucusundan,
+model eklentisinde eklentinin kendi ArthurLegal bağlantısından. Bu kaynak için ayrı connector eklenmez.
 
 > ⚠️ **Araç öneki sabittir.** Bu sunucu artık ArthurLegal MCP toplayıcısının
 > arkasında; araçları **`fi_`** önekiyle çağır. Önek connector adına göre

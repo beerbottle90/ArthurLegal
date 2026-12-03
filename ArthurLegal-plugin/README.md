@@ -4,7 +4,7 @@ ArthurLegal is a Turkish-law-first legal assistant for law firms. This plugin br
 155 practice skills to Claude: contracts and NDAs, corporate and M&A, employment, KVKK and privacy,
 regulatory, intellectual property, litigation and petitions, tax, administrative law, criminal defense, energy and
 finance, expert opinions, contract drafting and law firm operations. Statutes and decisions are quoted from the official
-text through ArthurLegal MCP, which covers 12 jurisdictions from Türkiye and the EU to the UK, Germany and
+text through ArthurLegal MCP, which covers 13 jurisdictions from Türkiye and the EU to the UK, Germany and
 Japan, plus legal-entity identity, open-access legal scholarship and published resource contracts.
 
 Plugin version 1.12.36, built from the ArthurLegal Law Firm package 1.12.9. Source: [https://github.com/beerbottle90/ArthurLegal](https://github.com/beerbottle90/ArthurLegal).
@@ -20,7 +20,7 @@ Plugin version 1.12.36, built from the ArthurLegal Law Firm package 1.12.9. Sour
 
 ## What it runs and sends
 
-The plugin contains no scripts, hooks or programs; it is Markdown, one image and one connector declaration. Its only
+The plugin contains no scripts, hooks or programs; it is Markdown, the plugin icon and one connector declaration. Its only
 network connection is ArthurLegal MCP: when Claude calls one of its tools, the tool name and its arguments (search words,
 statute and article numbers, decision identifiers) go to that server, which queries the official sources and returns
 the result. Interactive views (article card, decision list, the ArthurLegal desk) load the MCP Apps client library from

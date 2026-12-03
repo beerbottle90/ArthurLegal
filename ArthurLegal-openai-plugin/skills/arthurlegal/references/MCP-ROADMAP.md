@@ -12,7 +12,7 @@
 ## Yazılan sunucular
 
 Hepsi ortak bir tasarımı paylaşır: **bağımlılıksız** (yalnız Python standart
-kütüphanesi, `pip install` yok), **auth yok**, MCP JSON-RPC hem **stdio** hem
+kütüphanesi, harici paket yok), **auth yok**, MCP JSON-RPC hem **stdio** hem
 **Streamable HTTP** (`POST /mcp`) üzerinden, `/health` sağlık ucu ile.
 
 | Sunucu | Yargı çevresi | Depo | Neden MCP gerekti | Araç |
@@ -105,11 +105,8 @@ gidiyor, sunucu `close_notify` göndermeden kapatıyor); bağımsız ikinci bir
 egress'ten "HTTP/2 framing layer" hatası geliyor.
 
 ⚠️ **MCP her egress engelini çözmez** — yalnız *bizim* ağımıza özgü olanı çözer.
-Yazmadan önce, sunucunun koşacağı makineden şu doğrulanmalı:
-
-```sh
-curl -sS https://legislatie.just.ro/Public/DetaliiDocument/109884 | head -c 200
-```
+Yazmadan önce, sunucunun koşacağı makineden şu sayfanın ham metni alınabiliyor mu doğrulanmalı:
+`https://legislatie.just.ro/Public/DetaliiDocument/109884`
 
 Gerçek metin dönerse sunucu yazılabilir; dönmezse sorun sitenin kendisindedir ve
 MCP çözmez. O zamana kadar RO için çalışan yol **EUR-Lex CELLAR Romence tam
@@ -125,9 +122,7 @@ Altı depo da GitHub'da, `Dockerfile` + `railway.json` + `start.sh` ile hazır.
 çalıştırır — çünkü platform sağlık kontrolü crawl'ı beklerse deploy başarısız
 olur. Doğrudan belge çekme ve gezinme indekssiz de çalışır.
 
-```sh
-docker build -t es-boe-mcp . && docker run -p 8000:8000 -e PORT=8000 es-boe-mcp
-```
+Derleme ve çalıştırma adımları her deponun kendi `Dockerfile` ve `start.sh` dosyalarındadır.
 
 ✅ **Yayında:** altı sunucu ayrı ayrı dağıtılmadı; ArthurLegal MCP toplayıcısının içinde tek uçta
 çalışır (`https://arthurlegal-mcp.fly.dev/mcp`). Yüklü yargı çevreleri ve indeks kapsamı için `status`.
