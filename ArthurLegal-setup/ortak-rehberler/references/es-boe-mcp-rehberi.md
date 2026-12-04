@@ -25,8 +25,8 @@
 | **Sunucu kaynağı** | `github.com/beerbottle90/arthurlegal-mcp/tree/master/es-boe-mcp` |
 | **Sürüm** | `es-boe-mcp` v1.1.0 — 5 araç |
 
-**claude.ai kurulumu:** Settings → Connectors → *Add custom connector* → endpoint
-URL'sini gir → auth "None".
+**Bağlantı:** Bu araçlar ArthurLegal MCP bağlantısıyla gelir (önek `es_`): masaüstü kurulumunda yerel `arthurlegal-yerel` sunucusundan,
+Claude eklentisinde eklentinin kendi ArthurLegal bağlantısından, claude.ai Projelerinde KURULUM Adım 4'teki ArthurLegal MCP bağlayıcısından. Bu kaynak için ayrı connector eklenmez.
 
 > ⚠️ **Araç öneki sabittir.** Bu sunucu artık ArthurLegal MCP toplayıcısının
 > arkasında; araçları **`es_`** önekiyle çağır. Önek connector adına göre

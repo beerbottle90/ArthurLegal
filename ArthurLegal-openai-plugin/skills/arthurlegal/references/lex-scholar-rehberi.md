@@ -25,9 +25,8 @@
 | **Sunucu kaynağı** | `github.com/beerbottle90/arthurlegal-mcp/tree/master/lex-scholar-api` |
 | **Mimari** | Bağımlılıksız (yalnız Python stdlib); on public API'yi federe eder |
 
-**sohbet uygulaması kurulumu:** Settings → Connectors → *Add custom connector* → endpoint
-URL → auth "None". Araç önekleri toplayıcı tarafından sabitlenmiştir (`scholar_`);
-connector adına göre değişmez.
+**Bağlantı:** Bu araçlar ArthurLegal MCP bağlantısıyla gelir (önek `scholar_`): masaüstü kurulumunda yerel `arthurlegal-yerel` sunucusundan,
+model eklentisinde eklentinin kendi ArthurLegal bağlantısından, sohbet uygulaması Projelerinde KURULUM Adım 4'teki ArthurLegal MCP bağlayıcısından. Bu kaynak için ayrı connector eklenmez.
 
 ---
 

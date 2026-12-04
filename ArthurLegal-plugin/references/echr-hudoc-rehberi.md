@@ -30,7 +30,7 @@ PyPI son sürüm 1.3.1 — 07.07.2026).
 - Tam metinler + **bölüm segmentasyonu**: procedure / facts / law / operative
 - **Atıf ağı** çıktısı: kararlar arası atıflardan node/edge (DataFrame) üretimi
 - Tarih aralığı **batch** çekimi, retry/exponential backoff, CSV/JSON/DataFrame export
-- Kimlik doğrulama yok; `pip install echr-extractor` yeterli
+- Kimlik doğrulama yok; kurulum paketin kendi sayfasındadır (https://pypi.org/project/echr-extractor/)
 
 **ArthurLegal için neden gerekli?** Türkiye AİHS tarafıdır ve AİHM içtihadı,
 AY m.90/5 üzerinden iç hukuk yorumunda doğrudan devreye girer. İsteğe bağlı TR Legal MCP'nin

@@ -36,10 +36,8 @@
 > `de_get_text`) ELI ile künye, sürüm ve LegalDocML metni gerektiğinde kullanılır;
 > onların atıf etiketi `[DE, human_readable_citation, eli_uri, GG.AA.YYYY]`'dir.
 
-**claude.ai kurulumu:** Settings → Connectors → *Add custom connector* → MCP
-endpoint URL'sini gir → auth "None". Araçlar bağlantı sonrası otomatik keşfedilir.
-Araç önekleri **toplayıcı tarafından sabitlenmiştir** (`de_`); connector adına
-göre değişmez.
+**Bağlantı:** Bu araçlar ArthurLegal MCP bağlantısıyla gelir (önek `de_`): masaüstü kurulumunda yerel `arthurlegal-yerel` sunucusundan,
+Claude eklentisinde eklentinin kendi ArthurLegal bağlantısından, claude.ai Projelerinde KURULUM Adım 4'teki ArthurLegal MCP bağlayıcısından. Bu kaynak için ayrı connector eklenmez.
 
 > ⚠️ **Araç öneki sabittir.** Bu sunucu artık ArthurLegal MCP toplayıcısının
 > arkasında; araçları **`de_`** önekiyle çağır. Önek connector adına göre

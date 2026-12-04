@@ -23,8 +23,8 @@
 | **Sunucu kaynağı** | `github.com/beerbottle90/arthurlegal-mcp/tree/master/ie-statutebook-mcp` |
 | **Sürüm** | `ie-statutebook-mcp` v1.1.0 — 4 araç |
 
-**claude.ai kurulumu:** Settings → Connectors → *Add custom connector* → endpoint
-URL'sini gir → auth "None".
+**Bağlantı:** Bu araçlar ArthurLegal MCP bağlantısıyla gelir (önek `ie_`): masaüstü kurulumunda yerel `arthurlegal-yerel` sunucusundan,
+Claude eklentisinde eklentinin kendi ArthurLegal bağlantısından. Bu kaynak için ayrı connector eklenmez.
 
 > ⚠️ **Araç öneki sabittir.** Bu sunucu artık ArthurLegal MCP toplayıcısının
 > arkasında; araçları **`ie_`** önekiyle çağır. Önek connector adına göre

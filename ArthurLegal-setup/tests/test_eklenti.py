@@ -14,6 +14,60 @@ sys.path.insert(0, str(BURASI / "yayin"))
 import eklenti_uret  # noqa: E402
 
 AD_KALIBI = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$")
+GORSEL = (".png", ".jpg", ".jpeg", ".gif", ".webp")
+
+# Görseller dışındaki toplam metin tavanı (KiB). Dizin portalı, Verified olmayan kuruluşlardan en çok 500 KiB metin kabul
+# ediyor (1.12.35 reddi, 03.12.2026; resmî sayfalarda yazmıyor). A21 yol A: tek eklenti, Verified istendi ve tavana itiraz
+# gönderildi (B8). Bu tavan şimdilik büyümeyi yakalamak içindir; yol B ya da C seçilirse 480 KiB'a iner.
+METIN_TAVANI_KIB = 2800
+BIZIM_HOST = "arthurlegal-mcp.fly.dev"
+URL = re.compile(r"https?://[^\s)\]`'\"<>|,]+")
+SUNUCU_EKLEME = re.compile(r"Add custom connector|\bmcp add\b|claude_desktop_config", re.I)
+INDIR_CALISTIR = re.compile(r"\b(?:pip3? install|pipx run|uv tool install|curl\s|wget\s|npx\s|uvx\s|bunx\s|"
+                            r"docker run|brew install)"
+                            # PowerShell: indirilen betiği çalıştırmaya veren boru (iwr ... | iex)
+                            r"|\b(?:iwr|irm|Invoke-WebRequest|Invoke-RestMethod)\b[^\n]*\|\s*(?:iex|Invoke-Expression)\b",
+                            re.I)
+KURULUM_DOSYASI = re.compile(r"/releases/download/|\.(?:exe|dmg|pkg|msi)(?:[?#]|$)", re.I)
+
+
+def _metinler(dosyalar):
+    return {y: v.decode("utf-8") for y, v in dosyalar.items() if not y.lower().endswith(GORSEL)}
+
+
+def metin_kib(dosyalar) -> float:
+    return sum(len(v) for y, v in dosyalar.items() if not y.lower().endswith(GORSEL)) / 1024
+
+
+def bildirilmeyen_sunucular(dosyalar) -> list:
+    """Bağlayıcı eklemeyi anlatan metin ya da bizimkinden başka bir MCP adresi (host ya da yolda mcp/sse)."""
+    bulunan = []
+    for yol, metin in _metinler(dosyalar).items():
+        bulunan += ["%s: %s" % (yol, m.group(0)) for m in SUNUCU_EKLEME.finditer(metin)]
+        for u in URL.findall(metin):
+            host, yol_ = re.match(r"https?://([^/]+)(.*)", u).groups()
+            if host != BIZIM_HOST and ("mcp" in host.lower() or re.search(r"/(?:mcp|sse)(?:/|$)", yol_)):
+                bulunan.append("%s: %s" % (yol, u))
+    return bulunan
+
+
+def indir_calistir(dosyalar) -> list:
+    bulunan = []
+    for yol, metin in _metinler(dosyalar).items():
+        bulunan += ["%s: %s" % (yol, m.group(0)) for m in INDIR_CALISTIR.finditer(metin)]
+        bulunan += ["%s: %s" % (yol, u) for u in URL.findall(metin) if KURULUM_DOSYASI.search(u)]
+    return bulunan
+
+
+def simge_sorunu(dosyalar) -> list:
+    sorun = []
+    veri = dosyalar.get(eklenti_uret.SIMGE)
+    if not veri or not veri.startswith(b"\x89PNG\r\n\x1a\n"):
+        sorun.append("simge yok ya da PNG değil: " + eklenti_uret.SIMGE)
+    simge = json.loads(dosyalar[".claude-plugin/plugin.json"]).get("icon", "")
+    if simge != "./" + eklenti_uret.SIMGE:
+        sorun.append("plugin.json icon alanı simgeyi göstermiyor: %r" % simge)
+    return sorun
 
 
 class EklentiKlasoru(unittest.TestCase):
@@ -57,7 +111,7 @@ class EklentiKlasoru(unittest.TestCase):
         self.assertRegex(manifest["name"], AD_KALIBI)
         for alan in ("description", "author", "version"):
             self.assertTrue(manifest.get(alan), alan)
-        self.assertIn(manifest["icon"].lstrip("./"), self.dosyalar)
+        self.assertIn(manifest["icon"].removeprefix("./"), self.dosyalar)
         sunucular = json.loads(self.dosyalar[".mcp.json"])["mcpServers"]
         self.assertEqual(list(sunucular), [eklenti_uret.AD])
         self.assertEqual(sunucular[eklenti_uret.AD]["type"], "http")
@@ -89,6 +143,24 @@ class EklentiKlasoru(unittest.TestCase):
             self.assertNotRegex(metin, r"\b[0-9a-f]{32}\b", yol)
         for rehber in eklenti_uret.ANAHTARLI_REHBER:
             self.assertNotIn("references/" + rehber, self.dosyalar)
+
+    def test_toplam_metin_tavani(self):
+        kib = metin_kib(self.dosyalar)
+        print("\neklenti metni (görseller hariç): %.1f KiB, tavan %d KiB" % (kib, METIN_TAVANI_KIB))
+        self.assertLessEqual(kib, METIN_TAVANI_KIB)
+
+    def test_bildirilmeyen_sunucu_eklenmez(self):
+        # Dizin: "Plugin text adds a server the plugin does not declare" (1.12.34 reddi).
+        bulunan = bildirilmeyen_sunucular(self.dosyalar)
+        self.assertEqual(bulunan, [], "\n".join(bulunan))
+
+    def test_indirip_calistirma_yok(self):
+        # Dizin: indirip çalıştırma eşleşmeleri sürümü reddettirebilir; kurulum aracın kendi sayfasına bırakılır.
+        bulunan = indir_calistir(self.dosyalar)
+        self.assertEqual(bulunan, [], "\n".join(bulunan))
+
+    def test_simge_yeri(self):
+        self.assertEqual(simge_sorunu(self.dosyalar), [])
 
     def test_yerel_moduller_eklentiye_girmez(self):
         # Tapu, UYAP ve Mask kullanıcının bilgisayarında çalışır; eklenti yalnız onlara yönlendirir.

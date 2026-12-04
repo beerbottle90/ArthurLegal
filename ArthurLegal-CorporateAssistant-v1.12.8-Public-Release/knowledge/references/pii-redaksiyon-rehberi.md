@@ -45,12 +45,8 @@ https://github.com/NorskRegnesentral/text-anonymization-benchmark   # TAB deposu
 https://arxiv.org/abs/2202.00443                        # TAB makalesi
 ```
 
-Kurulum (pip paket adları doğrulandı):
-
-```text
-pip install presidio-analyzer presidio-anonymizer
-pip install presidio-image-redactor presidio-structured   # gerektiğinde
-```
+Kurulum Presidio'nun kendi sayfasındadır (https://github.com/microsoft/presidio). Paket adları:
+`presidio-analyzer`, `presidio-anonymizer`; gerektiğinde `presidio-image-redactor` ve `presidio-structured`.
 
 ArthurLegal akışlarında öncelikli varlık türleri:
 

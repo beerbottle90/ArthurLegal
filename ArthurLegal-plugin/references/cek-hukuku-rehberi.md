@@ -3,8 +3,7 @@
 > **MCP Server:** `sbirka-mcp` — e-Sbírka.cz (Çek resmi mevzuat veri tabanı) için
 > saidsurucu tarafından geliştirilen FastMCP sunucu. yargi-mcp ile aynı geliştirici.
 >
-> **Endpoint:** `https://sbirka-mcp.fastmcp.app/mcp`
-> **Auth:** claude.ai Connectors üzerinden OAuth (doğrudan curl 401 döner — normal)
+> **Bağlantı:** Sbírka MCP yalnız kullanıcının Claude hesabında zaten bağlıysa kullanılır; eklenti bu bağlantıyı kurmaz ve adres vermez.
 > **Lisans:** MIT | **Repo:** https://github.com/saidsurucu/sbirka-mcp
 > **Kapsam:** 1848'den günümüze Çek mevzuatının tamamı + Anayasa Mahkemesi kararları
 >
@@ -90,15 +89,6 @@ get_czech_law_article(
 
 ---
 
-## Connector kurulumu (claude.ai)
-
-1. claude.ai → Settings → Connectors → **+ Add custom connector**
-2. Name: `Sbírka MCP`
-3. URL: `https://sbirka-mcp.fastmcp.app/mcp`
-4. OAuth akışı tamamlanır → connector aktif
-
----
-
 ## Atıf disiplini
 
 - `[CZ Mevzuat — Sbírka MCP — Zákon č. {no}/Sb. § {madde} — GG.AA.YYYY]`
@@ -122,7 +112,6 @@ get_czech_law_article(
 
 - Bu rehber **v1.2.0** (*Sırbistan + Çek Cumhuriyeti Entegrasyonu*) ile eklendi.
 - sbirka-mcp geliştirici: saidsurucu (yargi-mcp ile aynı kişi, 31.05.2026 araştırması).
-- Endpoint test: `curl 401` (OAuth akışı bekleniyor — normal).
 
 ---
 

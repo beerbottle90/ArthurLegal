@@ -62,7 +62,7 @@ WebFetch:
            sonraki en son üç LEGI_YYYYMMDD-HHMMSS.tar.gz delta dosyasını listele."
 ```
 
-Dönen dosya adları, indirme betiğine (ör. `curl -O` / FTPS istemcisi) parametre olarak geçilir; dizin listesindeki ad hiçbir zaman elle tahmin edilmez.
+Dönen dosya adları, indirme aracına (ör. bir FTPS istemcisi) parametre olarak geçilir; dizin listesindeki ad hiçbir zaman elle tahmin edilmez.
 
 **Örnek 2 — Lisans ve üretici teyidi (WebFetch, data.gouv.fr kaydı):**
 
