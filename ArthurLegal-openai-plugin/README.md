@@ -33,7 +33,7 @@ Each practice-area skill lists its workflows; the full steps are in that skill's
 
 ## Notes
 
-- Free and open source for lawyers in Türkiye; non-commercial use. See `LICENSE`.
+- Free for lawyers and legal professionals in Türkiye, and for people seeking information about their own matters; non-commercial, open source. See `LICENSE`.
 - Land-registry tools that take coordinates, an address or a geometry file are not on this connection; parcels are
   found by province, district, neighbourhood, block and parcel.
 - UYAP, ArthurMask and ArthurLegal Memory run only with the ArthurLegal desktop install.

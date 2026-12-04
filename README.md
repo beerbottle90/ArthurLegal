@@ -2767,7 +2767,13 @@ The following are expressly **not** commercial use:
   firm's clients;
 - **personal use** by a natural person;
 - **modifications** a person makes, or commissions a third party to make, for
-  their own permitted use (and does not distribute).
+  their own permitted use (and does not distribute);
+- **own matters use** by a natural person who is not a lawyer, or by the staff
+  of a company, public body or other organisation, to inform themselves about the
+  law that applies to their own matters or their organisation's own work,
+  including preparing documents for those matters, provided that the Software is
+  not used to give legal opinions to, or to prepare documents for, any other
+  person.
 
 Revenue earned from the *legal services* in which the Software is used does not
 make that use commercial. What is prohibited is commercializing **the Software
@@ -2806,7 +2812,12 @@ Aşağıdakiler ticari kullanım **sayılmaz**:
   çalışmalar dahil;
 - Gerçek kişinin **kişisel kullanımı**;
 - Kişinin kendi izinli kullanımı için bizzat yaptığı veya bir üçüncü kişiye
-  **yaptırdığı geliştirmeler** (başkasına dağıtılmamak kaydıyla).
+  **yaptırdığı geliştirmeler** (başkasına dağıtılmamak kaydıyla);
+- Avukat olmayan gerçek kişinin ya da bir şirket, kamu kurumu veya başka bir
+  kuruluşun çalışanının, **kendi işine** ya da kuruluşunun kendi işine uygulanan
+  hukuk hakkında bilgilenmek ve o işin belgelerini hazırlamak için kullanımı;
+  yazılım başkasına hukuki görüş vermek ya da başkası adına belge hazırlamak için
+  kullanılmamak kaydıyla.
 
 Yazılımın kullanıldığı *hukuki hizmetlerden* gelir elde edilmesi, o kullanımı
 ticari hâle getirmez. Yasak olan, **yazılımın kendisinin** ticarileştirilmesidir

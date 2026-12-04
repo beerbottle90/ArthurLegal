@@ -2,7 +2,7 @@
 
 [Türkçe](katki.md) · [Azərbaycan dili](tohfe.md)
 
-ArthurLegal is free and open source for lawyers in Türkiye. The workflows on the desk and the contract playbooks can
+ArthurLegal: Free for lawyers and legal professionals in Türkiye, and for people seeking information about their own matters; non-commercial, open source. The workflows on the desk and the contract playbooks can
 grow from lawyers' shared know-how: you propose a workflow or a contract position, its statutory and case-law basis is
 checked against the official source, and the workflow reaches everyone's desk.
 

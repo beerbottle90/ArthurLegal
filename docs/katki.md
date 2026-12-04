@@ -2,7 +2,7 @@
 
 [English](contributing.md) · [Azərbaycan dili](tohfe.md)
 
-ArthurLegal, Türkiye'deki avukatlar için ücretsiz ve açık kaynaktır. Masadaki iş akışları ve sözleşme playbook'ları
+ArthurLegal: Türkiye'deki avukatlar ve hukukçular için, kendi işi için bilgi arayan kişiler için ücretsiz; ticari değil, açık kaynak. Masadaki iş akışları ve sözleşme playbook'ları
 avukatların ortak bilgi birikimiyle büyüyebilir: siz bir iş akışını ya da bir sözleşme pozisyonunu önerirsiniz, madde
 ve karar dayanağı resmî kaynaktan teyit edilir, iş akışı herkesin masasına gelir.
 
