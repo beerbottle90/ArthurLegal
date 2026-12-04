@@ -107,8 +107,9 @@ class BekleyenKurulumTesti(unittest.TestCase):
 
     def test_bekci_kurulumundan_sonra_masaustu_simgesi_surumlu(self):
         """T047 F1: ArthurMask'in kurulumu masaüstüne sürümsüz "ArthurMask" koyar ve önceki sürümlü simge kalırdı.
-        Kurulumdan sonra ArthurLegal kurulumunun verdiği ad: "ArthurMask <sürüm>", eskiler silinir; Başlat menüsündeki
-        ArthurMask kısayolu (ArthurMask'in kendisi) yerinde kalır ve kaynak odur."""
+        Kurulumdan sonra ArthurLegal kurulumunun verdiği ad: "ArthurMask <sürüm>", eskiler silinir. Başlat menüsü
+        (T050, karar A23): 1.5.0 ve öncesinin sürümsüz "ArthurMask" kısayolu kurulu sürümün adına çevrilir, masaüstü
+        kopyasının kaynağı odur; sürümsüz Başlat menüsü kısayolu kalmaz."""
         (self.menu / "ArthurMask.lnk").write_bytes(b"menu kisayolu 1.4.2")
         (self.masa / "ArthurMask.lnk").write_bytes(b"sursumsuz")
         (self.masa / "ArthurMask 1.4.1.lnk").write_bytes(b"eski")
@@ -117,7 +118,22 @@ class BekleyenKurulumTesti(unittest.TestCase):
         self.assertEqual(guncelle.bekleyen_mask_kur(), "mask: 1.4.2 kuruldu")
         self.assertEqual(sorted(p.name for p in self.masa.iterdir()), ["ArthurMask 1.4.2.lnk", "Baska.lnk"])
         self.assertEqual((self.masa / "ArthurMask 1.4.2.lnk").read_bytes(), b"menu kisayolu 1.4.2")
-        self.assertEqual(sorted(p.name for p in self.menu.iterdir()), ["ArthurMask.lnk"])
+        self.assertEqual(sorted(p.name for p in self.menu.iterdir()), ["ArthurMask 1.4.2.lnk"])
+        self.assertEqual((self.menu / "ArthurMask 1.4.2.lnk").read_bytes(), b"menu kisayolu 1.4.2")
+
+    def test_bekci_kurulumundan_sonra_surumlu_menu_kisayolu_kaynak_olur(self):
+        """T047 F1 ile T050: ArthurMask 1.5.1 ve sonrası Başlat menüsüne kendisi "ArthurMask <sürüm>" yazar (T049).
+        Bekçi kurulumundan sonra o kısayol olduğu gibi kalır, önceki sürümün menü kısayolu silinir ve masaüstü
+        simgesi onun kopyasıdır."""
+        (self.menu / "ArthurMask 1.4.2.lnk").write_bytes(b"menu kisayolu 1.4.2")
+        (self.menu / "ArthurMask 1.4.1.lnk").write_bytes(b"eski menu")
+        (self.masa / "ArthurMask 1.4.1.lnk").write_bytes(b"eski")
+        self.bekleyen()
+        self.assertEqual(guncelle.bekleyen_mask_kur(), "mask: 1.4.2 kuruldu")
+        self.assertEqual(sorted(p.name for p in self.masa.iterdir()), ["ArthurMask 1.4.2.lnk"])
+        self.assertEqual((self.masa / "ArthurMask 1.4.2.lnk").read_bytes(), b"menu kisayolu 1.4.2")
+        self.assertEqual(sorted(p.name for p in self.menu.iterdir()), ["ArthurMask 1.4.2.lnk"])
+        self.assertEqual((self.menu / "ArthurMask 1.4.2.lnk").read_bytes(), b"menu kisayolu 1.4.2")
 
     def test_basarili_kurulumdan_sonra_eski_kurulum_dosyalari_silinir(self):
         """T047 F4: kurulan ve daha eski ArthurMask kurulum dosyaları (yarım indirmeler dahil) silinir; daha yeni

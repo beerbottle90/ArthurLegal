@@ -340,9 +340,9 @@ def _mask_kurulumu_calistir(exe: Path, surum: str, kurulu) -> str:
 def _mask_kurulumundan_sonra(surum: str) -> None:
     """Başarılı ArthurMask kurulumunun ardından (doğrudan ya da bekçiyle, T047). ArthurMask'in kendi kurulumu masaüstüne
     sürümsüz "ArthurMask" koyar; bekçi yolu ArthurLegal kurulumunu çalıştırmadığından ad orada düzelmiyordu (F1).
-    Kurulumun yaptığının aynısı yapılır: masaüstünde "ArthurMask <sürüm>", eski adlılar silinir. Başlat menüsündeki
-    "ArthurMask" ArthurMask'in kendi kısayoludur (her kurulumda yeniden yazılır, kaldırıcısı siler): kurulum gibi
-    ona dokunulmaz. Sonra kurulan ve daha eski kurulum dosyaları silinir (F4)."""
+    Kurulumun yaptığının aynısı yapılır (kur.mask_kisayolu_esitle): masaüstünde "ArthurMask <sürüm>", eski adlılar
+    silinir; Başlat menüsünde de kurulu sürümün adı kalır (T050, karar A23: 1.5.1 ve sonrası onu kendisi yazar, 1.5.0
+    ve öncesinin sürümsüz kısayolu bu ada çevrilir). Sonra kurulan ve daha eski kurulum dosyaları silinir (F4)."""
     try:
         import kur
         kur.mask_kisayolu_esitle()
