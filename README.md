@@ -816,7 +816,7 @@ justify building an MCP server, and which already have a good enough public API.
 
 <a id="setup-360"></a>
 
-## Setup 3.6.0: Who are you? screen, Professional and Personal for non lawyers, a new logo (2026-12-04)
+## Setup 3.6.0: Who are you? screen, Professional and Personal for non lawyers, a new logo (2026-12-05)
 
 **Who are you?** Setup first asks who you are (Lawyer, In-house lawyer, Judge or court clerk, Academician,
 Professional, Personal) and preselects your package; on a Mac six boxes top the Installation Type list, the zip setup
@@ -832,11 +832,12 @@ only with a lawyer package.
 matters; non commercial and open source. LICENSE adds own matters use.
 
 **ArthurMask 1.5.1.** Versioned Start menu and desktop shortcuts; a fixed TBB information line in the review
-window for court and enforcement documents (informs, never blocks); Setup finds ArthurMask in both install folders and
-rewrites the UYAP and ChatGPT entries after the update waiter installs a new version; old installers are deleted.
+window for court and enforcement documents (informs, never blocks).
 
-**Other.** A new "Arthur" logo on the installer, icons, desk, start page and plugins; What's new items are no longer
-cut mid word; the calculation card label reads in English and Azerbaijani; Claude plugin directory fixes.
+**Other.** A new "Arthur" logo on the installer, icons, desk, start page and plugins.
+Fixed: What's new items are no longer cut mid word; the calculation card label reads in English and Azerbaijani;
+Claude plugin directory findings; Setup finds ArthurMask in both install folders and rewrites the UYAP and ChatGPT
+entries after the update waiter installs a new version; old installers are deleted.
 
 Desk 3.6.0, ArthurMask 1.5.1. How it arrives: the updater installs 3.6.0 on Windows and on a Mac by itself;
 installed packages stay the same and the update asks nothing; the change applies after Claude Desktop is restarted.
@@ -849,10 +850,10 @@ gün hesaplanmaz, başkası için belge hazırlanmaz; masada UYAP Dashboard yok,
 bağlantısı var, İş akışları yalnız kendi işinize uygun olanlardır; ChatGPT'de avukata özgü 11 beceri yalnız avukat
 paketiyle kurulur. Lisans: Türkiye'deki avukatlar ve hukukçular için, kendi işi için bilgi arayan kişiler için
 ücretsiz; ticari değil, açık kaynak. LICENSE'a kendi işi için kullanım eklendi. ArthurMask 1.5.1: sürümlü
-Başlat menüsü ve masaüstü kısayolları; inceleme penceresinde dava ve icra evrakı için sabit TBB bilgi satırı (bilgi
-verir, durdurmaz); kurulum ArthurMask'i iki klasörde de bulur, bekçi yeni sürümü kurunca UYAP ve ChatGPT kayıtları
-yenilenir; eski kurulum dosyaları silinir. Yeni "Arthur" logosu; Yenilikler kelime ortasında kesilmez; hesap kartı
-etiketi İngilizce ve Azerbaycanca; Claude eklentisi dizin düzeltmeleri. Masa 3.6.0, ArthurMask 1.5.1.
+Başlat menüsü ve masaüstü kısayolları; inceleme penceresinde dava ve icra evrakı için sabit TBB bilgi satırı (bilgi verir, durdurmaz). Yeni "Arthur" logosu. Düzeltildi:
+Yenilikler kelime ortasında kesilmez; hesap kartı etiketi İngilizce ve Azerbaycanca; Claude eklentisi dizin
+bulguları; kurulum ArthurMask'i iki klasörde de bulur, bekçi yeni sürümü kurunca UYAP ve ChatGPT kayıtları
+yenilenir; eski kurulum dosyaları silinir. Masa 3.6.0, ArthurMask 1.5.1.
 Güncelleyici 3.6.0 sürümünü Windows'ta ve Mac'te kendisi kurar; paketleriniz aynı kalır, güncelleme soru sormaz;
 değişiklik Claude Desktop yeniden açılınca geçerli olur.
 
@@ -865,10 +866,10 @@ TBB hüquqi yardım keçidi var, İş axınları yalnız öz işinizə uyğun ol
 yalnız vəkil paketi ilə quraşdırılır. Lisenziya: Türkiyədəki vəkillər və hüquqşünaslar, öz işi üçün məlumat axtaran
 şəxslər üçün pulsuzdur; kommersiya deyil, açıq mənbəlidir. LICENSE faylına öz işi üçün istifadə əlavə edildi.
 ArthurMask 1.5.1: versiyalı Başlat menyusu və iş masası qısayolları; baxış pəncərəsində məhkəmə və icra
-sənədləri üçün sabit TBB məlumat sətri (məlumat verir, dayandırmır); quraşdırma ArthurMask'i iki qovluqda da tapır,
-gözətçi yeni versiyanı quraşdıranda UYAP və ChatGPT qeydləri yenilənir; köhnə quraşdırma faylları silinir. Yeni
-"Arthur" loqosu; Yeniliklər sözün ortasında kəsilmir; hesab kartı etiketi ingilis və Azərbaycan dilində; Claude
-plagini kataloq düzəlişləri. Masa 3.6.0, ArthurMask 1.5.1. Yeniləyici 3.6.0 versiyasını Windows və Mac
+sənədləri üçün sabit TBB məlumat sətri (məlumat verir, dayandırmır). Yeni "Arthur" loqosu.
+Düzəldildi: Yeniliklər sözün ortasında kəsilmir; hesab kartı etiketi ingilis və Azərbaycan dilində; Claude plagini
+kataloq tapıntıları; quraşdırma ArthurMask'i iki qovluqda da tapır, gözətçi yeni versiyanı quraşdıranda UYAP və
+ChatGPT qeydləri yenilənir; köhnə quraşdırma faylları silinir. Masa 3.6.0, ArthurMask 1.5.1. Yeniləyici 3.6.0 versiyasını Windows və Mac
 üzərində özü quraşdırır; paketləriniz eyni qalır, yeniləmə sual vermir; dəyişiklik Claude Desktop yenidən açılanda
 qüvvəyə minir.
 

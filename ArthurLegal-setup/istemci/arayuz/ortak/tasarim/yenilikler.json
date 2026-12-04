@@ -3,17 +3,17 @@
   "tr": [
    "Kimsiniz? ekranı: kurulum paketinizi önden seçer. Hukukçu olmayanlar için Profesyonel ve Bireysel: kendi işiniz için bilgi, avukata ne zaman gidileceği ve adli yardım bağlantısı.",
    "Yeni \"Arthur\" logosu kurulumda, simgelerde, masada ve eklentilerde.",
-   "ArthurMask: sürümlü kısayollar, dava ve icra evrakı için TBB bilgi satırı; güncelleme kurulunca kayıtlar kendiliğinden yenilenir."
+   "ArthurMask: sürümlü kısayollar, dava ve icra evrakı için TBB bilgi satırı."
   ],
   "az": [
    "Siz kimsiniz? ekranı: quraşdırma paketinizi əvvəlcədən seçir. Hüquqşünas olmayanlar üçün Peşəkar və Fərdi: öz işiniz üçün məlumat, nə vaxt vəkilə getmək və hüquqi yardım keçidi.",
    "Yeni \"Arthur\" loqosu quraşdırmada, nişanlarda, masada və plaginlərdə.",
-   "ArthurMask: versiyalı qısayollar, məhkəmə və icra sənədləri üçün TBB məlumat sətri; yeniləmə quraşdırılanda qeydlər özü yenilənir."
+   "ArthurMask: versiyalı qısayollar, məhkəmə və icra sənədləri üçün TBB məlumat sətri."
   ],
   "en": [
    "Who are you? screen: setup preselects your package. Professional and Personal for non lawyers: information for your own matter, when to see a lawyer and a legal aid link.",
    "A new \"Arthur\" logo on the installer, icons, desk and plugins.",
-   "ArthurMask: versioned shortcuts, a TBB information line for court and enforcement documents; entries renew themselves after an update."
+   "ArthurMask: versioned shortcuts, a TBB information line for court and enforcement documents."
   ]
  },
  "3.5.7": {
