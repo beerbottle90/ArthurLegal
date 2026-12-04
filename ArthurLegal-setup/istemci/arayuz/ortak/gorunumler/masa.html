@@ -674,7 +674,8 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     { id: "hesap", ad: cevN("Hesap kartları"), simge: "hesap", bolum: cevN("Çalışma"),
       baslik: cevN("Hesap kartları"), alt: cevN("Vekâlet ücreti, yargı harcı ve gider avansı, faiz dökümü, kıdem ve ihbar tazminatı. Hesabı kod yapar; her kalem dayanağı ve resmî kaynağıyla gelir.") },
     { id: "akislar", ad: cevN("İş akışları"), simge: "liste", bolum: cevN("Çalışma"),
-      baslik: cevN("İş akışları"), alt: cevN("ArthurLegal'in hazır iş akışları: dilekçe, sözleşme incelemesi, şirket ve büro işleri. Birini seçin; Claude adım adım yürütür, cevap bu masaya gelir.") },
+      baslik: cevN("İş akışları"), alt: cevN("ArthurLegal'in hazır iş akışları: dilekçe, sözleşme incelemesi, şirket ve büro işleri. Birini seçin; Claude adım adım yürütür, cevap bu masaya gelir."),
+      altKendi: cevN("Sohbet'te kaydettiğiniz kendi iş akışlarınız. Birini seçin; Claude adım adım yürütür, cevap bu masaya gelir.") },
     { id: "izleme", ad: cevN("İzleme"), simge: "takvim", bolum: cevN("Çalışma"),
       baslik: cevN("İzleme"), alt: cevN("Resmî Gazete'de ve kurum kararlarında ne çıktı: bir gün ya da son 7 gün, konu süzgeciyle; isterseniz Claude haftalık özet yazar.") },
     { id: "gecmis", ad: cevN("Geçmiş"), simge: "saat", bolum: cevN("Çalışma"),
@@ -703,6 +704,9 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
   const AVUKATA_OZEL_EKRANLAR = new Set(["uyap"]);
   const avukatOlmayan = () => AVUKAT_OLMAYAN.has(DURUM.kimlik);
   const ekranGorunur = (id) => !(avukatOlmayan() && AVUKATA_OZEL_EKRANLAR.has(id));
+  // Ekranın alt yazısı: avukat olmayan kimlikte ekranın kendi karşılığı varsa o (İş akışları hazır iş akışlarını değil
+  // kullanıcının kendi kaydettiklerini anlatır, T051 r6); yoksa herkes için aynı alt yazı.
+  const ekranAlti = (e) => (avukatOlmayan() && e.altKendi) || e.alt;
   const gorunenEkranlar = () => EKRANLAR.filter((e) => ekranGorunur(e.id));
 
   // Modülün bu uçta kullanılabilirliği: hazir | claude (masa Claude'a bırakır) | masaustu | kurulu-degil
@@ -1735,7 +1739,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     aktif = id;
     const e = EKRANLAR.find((x) => x.id === id) || EKRANLAR[0];
     document.querySelector(".icerik-ust h1").textContent = cevVeri(e.baslik);
-    document.querySelector(".icerik-ust .alt-yazi").textContent = cevVeri(e.alt);
+    document.querySelector(".icerik-ust .alt-yazi").textContent = cevVeri(ekranAlti(e));
     kendiIsSatiri(id === "sohbet" && avukatOlmayan());
     if (id === "sohbet") sohbetUstunuYenile();
     const gb = document.querySelector(".gecmis-bag");

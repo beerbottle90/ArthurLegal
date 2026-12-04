@@ -88,6 +88,7 @@
  "Vekâlet ücreti, yargı harcı ve gider avansı, faiz dökümü, kıdem ve ihbar tazminatı. Hesabı kod yapar; her kalem dayanağı ve resmî kaynağıyla gelir.": "Attorney fee, court fee and advance on costs, interest breakdown, severance and notice pay. The calculation is done by code; each item comes with its legal basis and official source.",
  "İş akışları": "Workflows",
  "ArthurLegal'in hazır iş akışları: dilekçe, sözleşme incelemesi, şirket ve büro işleri. Birini seçin; Claude adım adım yürütür, cevap bu masaya gelir.": "ArthurLegal's ready-made workflows: pleadings, contract review, corporate and firm tasks. Pick one; Claude runs it step by step and the answer comes back to this desk.",
+ "Sohbet'te kaydettiğiniz kendi iş akışlarınız. Birini seçin; Claude adım adım yürütür, cevap bu masaya gelir.": "Your own workflows saved from Chat. Pick one; Claude runs it step by step and the answer comes back to this desk.",
  "İzleme": "Monitoring",
  "Resmî Gazete'de ve kurum kararlarında ne çıktı: bir gün ya da son 7 gün, konu süzgeciyle; isterseniz Claude haftalık özet yazar.": "What appeared in the Official Gazette and regulators' decisions: one day or the last 7 days, with a topic filter; Claude can write a weekly summary on request.",
  "Geçmiş": "History",
