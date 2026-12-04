@@ -1121,6 +1121,11 @@ class Sunucu:
         if hasattr(al_arayuz, "dosya_araci"):
             yetenekler.append("al_dosya")
         yetenekler.append("al_guncelleme")
+        # Kurulumun kimliği (T051): moduller.json'daki seçim, alanı olmayan eski kurulumda paketlerden türetilen (Setup r2
+        # ile aynı kural, ortak.kimlik). Masa avukat olmayan kimlikte UYAP ve avukata özgü ekranları gizler. Eski arayüz
+        # kopyası alanı tanımaz, gönderilmez.
+        if hasattr(al_arayuz, "kimlik_gecerli"):
+            ek["kimlik"] = ortak.kimlik()
         if self.canli is not None:
             yetenekler.append("al_masa_durumu")
             if self.ev == "chatgpt":

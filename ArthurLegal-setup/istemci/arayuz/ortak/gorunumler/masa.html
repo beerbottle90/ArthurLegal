@@ -125,6 +125,7 @@ body { background: var(--zemin); }
 .icerik-ust .metinler { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .icerik-ust h1 { font-size: 24px; }
 .alt-yazi { margin: 0; color: var(--ikincil); font-size: 15px; max-width: 68ch; }
+.kendi-is { margin: 2px 0 0; color: var(--ikincil); font-size: 13.5px; max-width: 68ch; }
 /* Altta Claude'un yazma kutusu durur: içerik onun altında kalmasın. */
 #ekran { display: flex; flex-direction: column; gap: 16px; max-width: 940px; padding: 8px 32px 140px; }
 .kesit { display: flex; flex-direction: column; gap: 10px; }
@@ -659,6 +660,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     devirOlmadi: false,  // devir bu sohbette denendi, Claude yerel masayı açamadı: ikinci kez devredilmez
     model: null,         // Claude'un bildirdiği model, sunucunun değerlendirmesiyle: { ad, aile, duzey }
     paket: null,         // bilgisayardaki paket yüklenemiyorsa sunucunun bildirdiği sorun ve onarım adımları
+    kimlik: "",          // kurulumun kimliği (T051); boşsa bugünkü avukat davranışı
   };
   const GECMIS = [];
 
@@ -692,6 +694,16 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     { id: "model", ad: cevN("Model ve effort"), simge: "ayar", bolum: cevN("Bağlantılar"),
       baslik: cevN("Model ve effort"), alt: cevN("ArthurLegal hangi Claude modeli ve effort ile en güvenilir sonucu verir, bu sohbet hangisiyle çalışıyor, nasıl değiştirilir.") },
   ];
+
+  // "Kimsiniz?" (T051): avukat olmayan iki kimlikte (Profesyonel, Bireysel) UYAP Dashboard sol panelde yer almaz.
+  // İş akışları ekranı kalır ama yalnız kullanıcının kendi kaydettiği iş akışlarını gösterir: hazır iş akışları avukatın
+  // işidir (dilekçe, büro işleri; bu kurulumlarda avukat becerileri yok). Hiçbir ekran boş açılmaz. Kimlik gelmediyse
+  // (eski kurulum, uzak uç) avukat davranışı.
+  const AVUKAT_OLMAYAN = new Set(["profesyonel", "bireysel"]);
+  const AVUKATA_OZEL_EKRANLAR = new Set(["uyap"]);
+  const avukatOlmayan = () => AVUKAT_OLMAYAN.has(DURUM.kimlik);
+  const ekranGorunur = (id) => !(avukatOlmayan() && AVUKATA_OZEL_EKRANLAR.has(id));
+  const gorunenEkranlar = () => EKRANLAR.filter((e) => ekranGorunur(e.id));
 
   // Modülün bu uçta kullanılabilirliği: hazir | claude (masa Claude'a bırakır) | masaustu | kurulu-degil
   function modulDurumu(id) {
@@ -945,7 +957,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     const nav = ogesi("nav");
     nav.setAttribute("aria-label", cev("ArthurLegal modülleri"));
     let bolum = "";
-    for (const e of EKRANLAR) {
+    for (const e of gorunenEkranlar()) {
       if (e.bolum !== bolum) { bolum = e.bolum; nav.append(ogesi("div", "bolum-adi", bolum)); }
       const b = ogesi("button", "git");
       b.type = "button";
@@ -1034,6 +1046,9 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     en: GUVENLI_ONEK + "ArthurLegal/blob/main/docs/your-data.md",
   };
   const TBB_REHBERI = "https://www.barobirlik.org.tr/Haberler/tbb-avukatlikta-yapay-zeka-kullanimina-liskin-tavsiye-rehberini-yayimladi-86648";
+  // Avukat olmayan kimliklerin Sohbet satırındaki adli yardım bağlantısı (T051): TBB Adli Yardım Komisyonu'nun sitesi,
+  // barobirlik.org.tr ana sayfasındaki "Adli Yardım Komisyonu" bağlantısının adresi (04.12.2026 canlı açıldı).
+  const ADLI_YARDIM = "https://adliyardim.barobirlik.org.tr/";
   const GUNCELLEME = { durum: "bos", veri: null, zamanlayici: null, baslangic: 0, yapildi: false };
   const GORUNUM_KAYDI = "al.masa.gorunum";
   const YAZI_OLCEGI = { normal: 1, buyuk: 1.15, "cok-buyuk": 1.3 };
@@ -1716,10 +1731,12 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
   }
 
   function git(id) {
+    if (!ekranGorunur(id)) id = "sohbet";
     aktif = id;
     const e = EKRANLAR.find((x) => x.id === id) || EKRANLAR[0];
     document.querySelector(".icerik-ust h1").textContent = cevVeri(e.baslik);
     document.querySelector(".icerik-ust .alt-yazi").textContent = cevVeri(e.alt);
+    kendiIsSatiri(id === "sohbet" && avukatOlmayan());
     if (id === "sohbet") sohbetUstunuYenile();
     const gb = document.querySelector(".gecmis-bag");
     if (gb) gb.hidden = ["gecmis", "uyap", "mcp", "hesap", "model", "akislar", "izleme"].includes(id);
@@ -1731,6 +1748,21 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     (CIZIM[id] || CIZIM.sohbet)(ekran);
     panelYenile();
     bildir(`kullanıcı "${e.ad}" ekranında.`);
+  }
+
+  // Avukat olmayan kimlikte Sohbet başlığının altında tek satır: ne olduğu ve ücretsiz adli yardımın yolu (T051). ⓘ
+  // menüsündeki TBB rehberi bağlantısı ayrıca kalır.
+  function kendiIsSatiri(goster) {
+    const metinler = document.querySelector(".icerik-ust .metinler");
+    if (!metinler) return;
+    let s = metinler.querySelector(".kendi-is");
+    if (!goster) { if (s) s.remove(); return; }
+    if (!s) { s = ogesi("p", "kendi-is"); metinler.append(s); }
+    const bag = ogesi("button", "metin-bag", cev("Adli yardım"));
+    bag.type = "button";
+    bag.title = ADLI_YARDIM;
+    bag.onclick = () => baglantiAc(app, ADLI_YARDIM, ortam.duyuru);
+    s.replaceChildren(ogesi("span", null, cev("Kendi işiniz için bilgilendirme; hukuki görüş değildir.")), " ", bag);
   }
 
   // ---------------------------------------------------------------- yardımcı bileşenler
@@ -2099,6 +2131,10 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     benim.append(ogesi("h3", null, cev("İş akışlarım")));
     ekran.append(benim);
     akislarimCiz(benim);
+    if (avukatOlmayan()) {
+      ekran.append(bilgi(cev("Hazır iş akışları (dilekçe, sözleşme incelemesi, büro işleri) avukatlar içindir. Burada Sohbet'te kaydettiğiniz kendi iş akışlarınız durur; sorunuzu Claude'a doğrudan da yazabilirsiniz.")));
+      return;
+    }
     const ust = ogesi("div", "form");
     const ara = girdi("search", cev("İş akışlarında ara: dilekçe, fesih, marka, vergi …"), akisArama);
     ara.setAttribute("aria-label", cev("İş akışlarında ara"));
@@ -6006,6 +6042,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     alListe.append(arastirma);
     for (const [id, ad, ne] of [["tapu", "ArthurTapu", cev("Tapu ve kadastro")], ["uyap", "UYAP Dashboard", cev("Tebligat ve duruşmalar, salt okunur")],
       ["mask", "ArthurMask", cev("Belgeyi Claude'a gitmeden maskeler")], ["beyin", cev("Beyin"), cev("ArthurLegal Hafıza")]]) {
+      if (!ekranGorunur(id)) continue;
       const d = modulDurumu(id);
       // Uzak masa yerel modülü çalıştıramaz, ama Claude bu sohbette kurulumu bildirdiyse modül bu bilgisayarda bağlıdır.
       const durum = d === "masaustu" && id !== "tapu" && yerelBagli() ? [cev("Bilgisayarda bağlı"), "mavi"] : MODUL_DURUMU[d];
@@ -6118,7 +6155,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
       kap.append(ust, kok, sat);
     } else {
       const mod = ogesi("div", "moduller");
-      for (const e of EKRANLAR) {
+      for (const e of gorunenEkranlar()) {
         const d = modulDurumu(e.id);
         mod.append(ogesi("span", "rozet" + (d === "hazir" || d === "claude" ? " nane" : ""), e.ad));
       }
@@ -6263,6 +6300,9 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
       if (typeof veri.ev === "string" && EV.ayarla(veri.ev)) { DIL.sabitler(); masaKuruldu = false; }
       if (Array.isArray(veri.yetenekler)) DURUM.yetenekler = new Set(veri.yetenekler);
       DURUM.moduller = veri.moduller || {};
+      // Kurulumun kimliği (T051): değişince sol panel baştan kurulur. Alan yoksa avukat davranışı.
+      const kimlik = typeof veri.kimlik === "string" ? veri.kimlik : "";
+      if (kimlik !== DURUM.kimlik) { DURUM.kimlik = kimlik; masaKuruldu = false; }
       if (veri.bolum && EKRANLAR.some((e) => e.id === veri.bolum)) DURUM.acilis = veri.bolum;
       if (Array.isArray(veri.baglayicilar)) baglayicilariAl(veri.baglayicilar);
       if (veri.model && typeof veri.model === "object") modelAl(veri.model);

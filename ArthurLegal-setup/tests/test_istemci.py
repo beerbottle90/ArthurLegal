@@ -2968,6 +2968,20 @@ class ArayuzTesti(unittest.TestCase):
             self.calistir(t, "import kur; print(kur.main(['--kaydet', '--arayuz', 'klasik']))")
             self.assertTrue(self.calistir(t, kod)[0], "klasik arayüzde de model kuralı talimatta")
 
+    def test_masa_verisi_kurulumun_kimligini_tasir(self):
+        """T051 adım 3: yerel sunucu kurulumun kimliğini masa verisiyle gönderir (moduller.json'daki seçim; alanı olmayan
+        eski kurulumda paketlerden türetilen). Masa avukat olmayan kimlikte UYAP'ı ve avukatın iş akışlarını gizler."""
+        kod = "import arthurlegal_sunucu as s; print(json.dumps(s.Sunucu()._masa_verisi({}).get('kimlik')))"
+        for secim, kimlik, beklenen in ((None, None, "avukat"), (("bireysel",), "bireysel", "bireysel"),
+                                        (("profesyonel", "tapu"), None, "profesyonel"),
+                                        (("kurumsal", "mask"), None, "sirket"), (("hukuk-burosu",), "avukat", "avukat")):
+            with self.subTest(secim=secim, kimlik=kimlik), tempfile.TemporaryDirectory() as t:
+                t = Path(t)
+                sahte_kok(t / "kok")
+                if secim is not None:
+                    secim_yaz(t / "kok", *secim, kimlik=kimlik)
+                self.assertEqual(self.calistir(t, kod), beklenen)
+
     def test_talimat_hafiza_acikken_2048_altinda(self):
         """T007 r3: Hafıza açıkken talimat T007 kuralıyla 2143 karaktere çıkmış, model cümlesinin sonu kesilmişti.
         Claude'da ve ChatGPT'de, Hafıza açık ve kapalı, talimat 2000 karakterin altında kalır ve tamdır."""

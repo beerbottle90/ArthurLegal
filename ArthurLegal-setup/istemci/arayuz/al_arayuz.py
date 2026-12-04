@@ -119,6 +119,18 @@ _YER_TUTUCU = re.compile(r"/\*AL:([A-Z]+)\*/|<!--AL:([A-Z]+)-->")
 EKRANLAR = ("sohbet", "mevzuat", "ictihat", "hesap", "akislar", "izleme", "gecmis", "tapu", "beyin", "mask", "uyap", "donna", "mcp",
             "model")
 
+# Kurulumun kimliği (T051, "Kimsiniz?"): yerel sunucu moduller.json'daki seçimi masa verisiyle gönderir. Avukat olmayan
+# iki kimlikte (Profesyonel, Bireysel) masa UYAP Dashboard'u ve avukata özgü ekranları sol panelden çıkarır, Sohbet
+# başlığının altında bilgilendirme satırını ve ücretsiz adli yardım bağlantısını gösterir. Alan yoksa (eski kurulum, uzak
+# uç) masa bugünkü avukat davranışıyla açılır.
+KIMLIKLER = ("avukat", "sirket", "adliye", "akademisyen", "profesyonel", "bireysel")
+
+
+def kimlik_gecerli(kimlik: Any) -> str:
+    """Bilinen bir kimlik kodu ya da boş dizgi (bilinmeyen değer tahmin edilmez, masa avukat davranışında kalır)."""
+    k = str(kimlik or "").strip().lower()
+    return k if k in KIMLIKLER else ""
+
 
 def _oku(*yol: str) -> str:
     with open(os.path.join(ORTAK, *yol), encoding="utf-8") as fh:
@@ -651,7 +663,8 @@ def paket_uyarisi(paket: Any) -> Optional[Dict[str, Any]]:
 
 def masa_cevabi(ortam: str, yetenekler: List[str], moduller: Dict[str, Dict[str, str]],
                 bolum: Optional[str] = None, baglayicilar: Any = None, yerele_devret: bool = False,
-                model: Any = None, dil: Any = None, ev: Optional[str] = None, paket: Any = None) -> Dict[str, Any]:
+                model: Any = None, dil: Any = None, ev: Optional[str] = None, paket: Any = None,
+                kimlik: Any = None) -> Dict[str, Any]:
     """al_masasi'nin cevabı: masa neyin çalıştığını buradan bilir.
 
     ortam: "masaustu" (yerel AL sunucusu) ya da "uzak" (web ve telefon).
@@ -668,6 +681,8 @@ def masa_cevabi(ortam: str, yetenekler: List[str], moduller: Dict[str, Dict[str,
         modellerine göre yazılmış model notu eklenmez (ChatGPT modelleri ölçülmedi, K7).
     paket: yerel sunucunun paket sorunu (paket_uyarisi). Sorun varsa cevap "paket" taşır ve not Claude'a söyler;
         sorun yoksa (ya da uzak uçta) alan yok.
+    kimlik: kurulumun kimliği (KIMLIKLER, yerel sunucu gönderir). Geçerliyse cevap "kimlik" taşır; masa avukat olmayan
+        kimlikte avukata özgü ekranları gizler. Verilmediyse ya da bilinmiyorsa alan yok (avukat davranışı).
     """
     out: Dict[str, Any] = {
         "surum": SURUM,
@@ -690,6 +705,8 @@ def masa_cevabi(ortam: str, yetenekler: List[str], moduller: Dict[str, Dict[str,
         out["bolum"] = bolum
     if dil_gecerli(dil):
         out["dil"] = dil_gecerli(dil)
+    if kimlik_gecerli(kimlik):
+        out["kimlik"] = kimlik_gecerli(kimlik)
     # ChatGPT'de model göstergesi yok (K14): modeller ölçülmedi ve modelin kendi beyanı güvenilir değildir (17.11.2026
     # canlı denemede 5.6 Terra kendini "GPT-5" bildirdi). Tanımlarda da alan yoktur (modelsiz).
     if model is not None and not ev_chatgpt(ev):
