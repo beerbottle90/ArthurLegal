@@ -5,7 +5,7 @@
 #   1. İstemci testleri (macOS'a özgü olanlar dâhil)
 #   2. Paketin derlenmesi (ArthurLegal-setup/yayin/derle_macos.py): paketler bu depodan, Tapu public
 #      arthurlegal-mcp deposundan; Python Apple Silicon ve Intel için
-#   3. Kurulum: Courthouse, Tapu ve ArthurMask seçilerek, ev klasörüne, yönetici şifresi olmadan
+#   3. Kurulum: Kimsiniz? Hâkim ve kalem; Courthouse, Tapu ve ArthurMask seçilerek, ev klasörüne, yönetici şifresi olmadan
 #   4. Denetim (ArthurLegal-setup/tests/mac_kurulum_denetimi.py): Python, Claude Desktop kaydı, uygulamalar,
 #      masaüstü simgeleri, oturum açılışında güncelleme, yerel sunucu ve Tapu; ArthurMask'in indirilip
 #      kurulması; kaldırma
@@ -75,12 +75,13 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Kur (Courthouse, Tapu, ArthurMask, Hafıza; yönetici şifresi olmadan)
+      - name: Kur (Kimsiniz? Hâkim ve kalem; Courthouse, Tapu, ArthurMask, Hafıza; yönetici şifresi olmadan)
         run: |
           cat > "$RUNNER_TEMP/secim.xml" <<'XML'
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
           <plist version="1.0"><array>
+            <dict><key>choiceIdentifier</key><string>kimlik-adliye</string><key>choiceAttribute</key><string>selected</string><key>attributeSetting</key><integer>1</integer></dict>
             <dict><key>choiceIdentifier</key><string>adliye</string><key>choiceAttribute</key><string>selected</string><key>attributeSetting</key><integer>1</integer></dict>
             <dict><key>choiceIdentifier</key><string>tapu</string><key>choiceAttribute</key><string>selected</string><key>attributeSetting</key><integer>1</integer></dict>
             <dict><key>choiceIdentifier</key><string>mask</string><key>choiceAttribute</key><string>selected</string><key>attributeSetting</key><integer>1</integer></dict>

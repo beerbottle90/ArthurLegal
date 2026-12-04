@@ -23,6 +23,11 @@ hazırlanır (derle.py); güncelleme kanalı da aynıdır (releases/latest, ayn�
 - Yapay zekâ uygulaması (16.11.2026, K21): Windows'taki asistan sayfasının karşılığı, listenin başında iki kutu
   (Claude Desktop, ChatGPT). Önceki seçim (onceki/asistan-*) yoksa bu Mac'te kurulu olan işaretli gelir, hiçbiri
   yoksa Claude Desktop. postinstall kur.py'ye --asistan olarak geçirir; ikisi de kaldırılırsa önceki seçim sürer.
+- Kimsiniz? (T051): Windows'taki kimlik sayfasının karşılığı, listenin en başında altı kutu ("Kimsiniz: Avukat" ...).
+  Installer'da seçenek düğmesi yok: biri işaretliyken ötekiler soluk gelir. Avukat olmayan kimlik (Profesyonel,
+  Bireysel) seçilince avukat paketleri listeden kalkar ve işaretleri düşer, kimliğin kendi paketi işaretli ve kilitli
+  gelir. postinstall kutuyu (secim/kimlik-<kod>) kur.py'ye --kimlik olarak geçirir; hiçbiri işaretli değilse kimlik
+  kayıtlı olandan ya da paketlerden türetilir (eski kurulum gibi). Önceki kimlik onceki/kimlik-<kod>'dan gelir.
 """
 from __future__ import annotations
 
@@ -80,6 +85,10 @@ ASISTAN_MAC = {
                                      "səhifəsini açır (chatgpt.com/download)."},
 }
 ASISTANLAR = ("claude", "chatgpt")
+# Kimsiniz? (T051): Installer'da seçenek düğmesi olmadığından tek seçim kuralı kutunun açıklamasında yazar.
+KIMLIK_KUTUSU = {"tr": " Yalnız birini işaretleyin; değiştirmek için önce işaretli olanı kaldırın.",
+                 "en": " Tick only one; to change it, untick the ticked one first.",
+                 "az": " Yalnız birini işarələyin; dəyişmək üçün əvvəlcə işarələnmiş olanı götürün."}
 ASISTAN_ILETISI = {"claude": "AsistanClaude", "chatgpt": "AsistanChatGPT"}
 # Sihirbazın dilleri ve her dilin lisans dosyası (derle.lisans_yaz): <dil>.lproj klasörleri bu sırayla yazılır.
 DILLER = (("tr", "LISANS.txt"), ("en", "LICENSE.txt"), ("az", "LISENZIYA.txt"))
@@ -91,7 +100,7 @@ def iletiler() -> dict:
     iss = (BURASI / "kurulum" / "ArthurLegal.iss").read_text(encoding="utf-8-sig")
     sonuc = {dil: {} for dil, _ in DILLER}
     for satir in iss.splitlines():
-        m = re.match(r"^(tr|en|az)\.((?:Modul|Arayuz|Asistan)\w+)=(.*)$", satir)
+        m = re.match(r"^(tr|en|az)\.((?:Modul|Arayuz|Asistan|Kimlik)\w+)=(.*)$", satir)
         if m:
             sonuc[m.group(1)][m.group(2)] = m.group(3).replace("%n", "\n")
     for dil, ek in MASK_KOSULU.items():
@@ -100,6 +109,12 @@ def iletiler() -> dict:
         sonuc[dil]["ArayuzYeniAciklama"] = sonuc[dil].get("ArayuzYeniAciklama", "") + ek
     for dil, metinler in ASISTAN_MAC.items():
         sonuc[dil].update(metinler)
+    # Mac'te kimlik kutuları paketlerle aynı listededir: başlık "Kimsiniz: Bireysel" olur ki "Bireysel" paketiyle
+    # karışmasın; açıklamaya tek seçim kuralı eklenir.
+    for dil, ek in KIMLIK_KUTUSU.items():
+        for k in ortak.KIMLIKLER:
+            sonuc[dil][f"KimlikMac_{k}"] = f"{sonuc[dil].get('KimlikOzet', '')} {sonuc[dil].get(f'Kimlik_{k}', k)}"
+            sonuc[dil][f"KimlikMac_{k}Aciklama"] = sonuc[dil].get(f"Kimlik_{k}Aciklama", "") + ek
     return sonuc
 
 
@@ -168,7 +183,10 @@ METIN = {
         "baslik": "ArthurLegal",
         "karsilama": """<h2>ArthurLegal kurulumu</h2>
 <p>Bu kurulum, seçtiğiniz hukuk asistanı paketlerini ve araçları Claude Desktop'a ya da ChatGPT'ye bağlar.</p>
-<ul><li>Listenin başında <b>yapay zekâ uygulamanızı</b> seçin: Claude Desktop, ChatGPT ya da ikisi. Bu Mac'te kurulu
+<ul><li>Listenin en başında <b>Kimsiniz?</b> kutularından birini işaretleyin: Avukat, Şirket hukukçusu, Hâkim ve
+kalem, Akademisyen, Profesyonel ya da Bireysel. Profesyonel ve Bireysel avukat olmayanlar içindir; seçilince
+yalnız kendi paketleri ve araçlar kalır.</li>
+<li>Ardından <b>yapay zekâ uygulamanızı</b> seçin: Claude Desktop, ChatGPT ya da ikisi. Bu Mac'te kurulu
 olan işaretli gelir.</li>
 <li>Bir sonraki ekranlardan birinde <b>kurmak istediğiniz modülleri işaretleyin</b>. Bir modülü seçince ne işe
 yaradığı altta yazar. İlk kurulumda hiçbir kutu işaretli gelmez; <b>en az bir paket</b> gerekir: Hukuk Bürosu,
@@ -203,7 +221,10 @@ işaretli gelir.</li></ul>
         "baslik": "ArthurLegal",
         "karsilama": """<h2>ArthurLegal setup</h2>
 <p>This setup connects the legal assistant packages and tools you choose to Claude Desktop or ChatGPT.</p>
-<ul><li>At the top of the list, <b>choose your AI app</b>: Claude Desktop, ChatGPT or both. The one installed on this
+<ul><li>At the very top of the list, tick one of the <b>Who are you?</b> boxes: Lawyer, In-house lawyer, Judge or
+court clerk, Academician, Professional or Personal. Professional and Personal are for people who are not lawyers;
+they keep only their own package and the tools.</li>
+<li>Then <b>choose your AI app</b>: Claude Desktop, ChatGPT or both. The one installed on this
 Mac comes ticked.</li>
 <li>On one of the next screens, <b>tick the modules you want to install</b>. Select a module to see what it does
 below the list. Nothing is ticked on a first installation; <b>at least one package</b> is needed: Law Firm, Corporate
@@ -239,11 +260,14 @@ pre-ticked.</li></ul>
         "baslik": "ArthurLegal",
         "karsilama": """<h2>ArthurLegal quraşdırması</h2>
 <p>Bu quraşdırma seçdiyiniz hüquq köməkçisi paketlərini və alətləri Claude Desktop-a və ya ChatGPT-yə qoşur.</p>
-<ul><li>Siyahının əvvəlində <b>süni intellekt tətbiqinizi</b> seçin: Claude Desktop, ChatGPT və ya hər ikisi. Bu Mac-də
+<ul><li>Siyahının ən əvvəlində <b>Siz kimsiniz?</b> xanalarından birini işarələyin: Vəkil, Şirkət hüquqşünası, Hakim
+və dəftərxana, Akademik, Peşəkar və ya Fərdi. Peşəkar və Fərdi vəkil olmayanlar üçündür; seçiləndə yalnız öz
+paketləri və alətlər qalır.</li>
+<li>Sonra <b>süni intellekt tətbiqinizi</b> seçin: Claude Desktop, ChatGPT və ya hər ikisi. Bu Mac-də
 quraşdırılmış olan işarələnmiş gəlir.</li>
 <li>Növbəti ekranlardan birində <b>quraşdırmaq istədiyiniz modulları işarələyin</b>. Modulu seçəndə nə işə
 yaradığı aşağıda yazılır. İlk quraşdırmada heç bir xana işarələnmiş gəlmir; <b>ən azı bir paket</b> lazımdır: Hüquq
-Bürosu, Korporativ Köməkçi, Courthouse və ya Akademik.</li>
+Bürosu, Korporativ Köməkçi, Courthouse, Akademik, Peşəkar və ya Fərdi.</li>
 <li>Həmin ekranda <b>ArthurLegal yeni interfeys</b> işarələnmiş gəlir: ArthurLegal nişanı ArthurLegal Masasını
 seçdiyiniz tətbiqin içində açır. İşarəni götürsəniz, <b>tətbiqin öz söhbəti (klassik)</b> quraşdırılır.</li>
 <li>Quraşdırma yalnız sizin istifadəçi hesabınız üçün aparılır, administrator parolu tələb etmir.</li>
@@ -268,24 +292,37 @@ soruşsa, icazə verin (Claude Desktop-da <b>Always allow</b>, Həmişə icazə 
 <li>Modul əlavə etmək, çıxarmaq, tətbiqi və ya interfeysi dəyişmək üçün bu quraşdırmanı yenidən işə salın; son
 seçiminiz işarələnmiş gəlir.</li></ul>
 <p class="not">Silmək üçün: Applications &gt; ArthurLegal &gt; ArthurLegal-ı Sil.</p>""",
-        "paket_yok": "Ən azı bir paket seçin: Hüquq Bürosu, Korporativ Köməkçi, Courthouse və ya Akademik. Quraşdırma "
+        "paket_yok": "Ən azı bir paket seçin: Hüquq Bürosu, Korporativ Köməkçi, Courthouse, Akademik, Peşəkar və ya Fərdi. "
+                     "Quraşdırma "
                      "tamamlanmadı; quraşdırma faylını yenidən açıb bir paketi işarələyin.",
     },
 }
 
 
-def dagitim_yaz(yol: Path, surum: str, moduller: list) -> None:
+def dagitim_yaz(yol: Path, surum: str, moduller: list, kimlikler: list | None = None) -> None:
     """Distribution.xml: modül seçimi (Özelleştir her zaman açılır), yalnız ev klasörüne kurulum, ArthurMask'in koşulu
     (Apple Silicon, macOS 14) ve önceki seçim için Installer JavaScript'i. Bileşenler seçim sırasıyla kurulur: önce çekirdek, sonra işaretler, en son
-    postinstall'u çalışan 'son' bileşeni."""
-    satirlar = "\n".join(f'    <line choice="{m}"/>' for m in [f"asistan-{a}" for a in ASISTANLAR] + moduller
-                         + ["arayuz-yeni"])
+    postinstall'u çalışan 'son' bileşeni. kimlikler: "Kimsiniz?" kutuları (T051), paketi bu derlemede olanlar; listenin
+    en başında, birbirini dışlar (biri işaretliyken ötekiler soluk)."""
+    kimlikler = list(ortak.KIMLIKLER if kimlikler is None else kimlikler)
+    satirlar = "\n".join(f'    <line choice="{m}"/>' for m in [f"kimlik-{k}" for k in kimlikler]
+                         + [f"asistan-{a}" for a in ASISTANLAR] + moduller + ["arayuz-yeni"])
+    # Kimsiniz? Seçenek düğmesi yok: başka bir kimlik işaretliyken kutu soluk ve işaretsiz.
+    secimler = [f'  <choice id="kimlik-{k}" title="KimlikMac_{k}" description="KimlikMac_{k}Aciklama" '
+                f'start_selected="kimlik_on(\'{k}\')" enabled="!baska_kimlik(\'{k}\')" '
+                f'selected="my.choice.selected &amp;&amp; !baska_kimlik(\'{k}\')">\n'
+                f'    <pkg-ref id="{KIMLIK}.kimlik.{k}"/>\n  </choice>' for k in kimlikler]
     # Yapay zekâ uygulaması (K21): önceki seçim, yoksa bu Mac'te kurulu olan, hiçbiri yoksa Claude Desktop.
-    secimler = [f'  <choice id="asistan-{a}" title="{ASISTAN_ILETISI[a]}" description="{ASISTAN_ILETISI[a]}Aciklama" '
-                f'start_selected="asistan_sec(\'{a}\')">\n    <pkg-ref id="{KIMLIK}.asistan.{a}"/>\n  </choice>'
-                for a in ASISTANLAR]
+    secimler += [f'  <choice id="asistan-{a}" title="{ASISTAN_ILETISI[a]}" description="{ASISTAN_ILETISI[a]}Aciklama" '
+                 f'start_selected="asistan_sec(\'{a}\')">\n    <pkg-ref id="{KIMLIK}.asistan.{a}"/>\n  </choice>'
+                 for a in ASISTANLAR]
     for m in moduller:
         ek = ' start_enabled="mask_uygun()"' if m == "mask" else ""
+        if m in ortak.PAKETLER:
+            # Avukat olmayan kimlikte yalnız kendi paketi görünür (işaretli, kilitli); öteki paketler listeden kalkar ve
+            # işaretleri düşer (ortak.gorunen_moduller). Araçların (Tapu, ArthurMask, Hafıza) davranışı değişmez.
+            ek += (f' visible="gorunur(\'{m}\')" enabled="!zorunlu(\'{m}\')"'
+                   f' selected="(my.choice.selected &amp;&amp; gorunur(\'{m}\')) || zorunlu(\'{m}\')"')
         secili = f"onceki('{m}') &amp;&amp; mask_uygun()" if m == "mask" else f"onceki('{m}')"
         secimler.append(f'  <choice id="{m}" title="{MODUL_ILETISI[m]}" description="{MODUL_ILETISI[m]}Aciklama" '
                         f'start_selected="{secili}"{ek}>\n    <pkg-ref id="{KIMLIK}.modul.{m}"/>\n  </choice>')
@@ -294,7 +331,10 @@ def dagitim_yaz(yol: Path, surum: str, moduller: list) -> None:
                     f'start_selected="!onceki(\'arayuz-klasik\')">\n    <pkg-ref id="{KIMLIK}.arayuz.yeni"/>\n  </choice>')
     paketler = "\n".join(f'  <pkg-ref id="{KIMLIK}.{ad}" version="{surum}" auth="none">{ad}.pkg</pkg-ref>'
                          for ad in ["cekirdek", "son"] + [f"modul.{m}" for m in moduller] + ["arayuz.yeni"]
-                         + [f"asistan.{a}" for a in ASISTANLAR])
+                         + [f"asistan.{a}" for a in ASISTANLAR] + [f"kimlik.{k}" for k in kimlikler])
+    kimlik_paketi = ", ".join(f"'{k}': '{ortak.KIMLIK_PAKETI[k]}'" for k in kimlikler)
+    avukat_olmayan = ", ".join(f"'{k}'" for k in ortak.AVUKAT_OLMAYAN)
+    paket_sirasi = ", ".join(f"'{p}'" for p in ortak.PAKETLER)
     yol.write_text(f"""<?xml version="1.0" encoding="utf-8"?>
 <installer-gui-script minSpecVersion="2">
   <title>KurulumBasligi</title>
@@ -325,6 +365,40 @@ function asistan_sec(ad) {{
   var kc = kurulu('claude'), kg = kurulu('chatgpt');
   if (!kc && !kg) return ad == 'claude';
   return ad == 'claude' ? kc : kg;
+}}
+var KIMLIK_PAKETI = {{{kimlik_paketi}}};
+var AVUKAT_OLMAYAN = [{avukat_olmayan}];
+var PAKET_SIRASI = [{paket_sirasi}];
+function secili_kimlik() {{
+  for (var k in KIMLIK_PAKETI)
+    try {{ if (choices['kimlik-' + k].selected) return k; }} catch (e) {{}}
+  return '';
+}}
+function baska_kimlik(k) {{
+  var s = secili_kimlik();
+  return s != '' && s != k;
+}}
+function avukat_olmayan(k) {{
+  for (var i = 0; i < AVUKAT_OLMAYAN.length; i++) if (AVUKAT_OLMAYAN[i] == k) return true;
+  return false;
+}}
+function gorunur(paket) {{
+  var s = secili_kimlik();
+  return !avukat_olmayan(s) || KIMLIK_PAKETI[s] == paket;
+}}
+function zorunlu(paket) {{
+  var s = secili_kimlik();
+  return avukat_olmayan(s) && KIMLIK_PAKETI[s] == paket;
+}}
+function kimlik_on(k) {{
+  for (var o in KIMLIK_PAKETI) if (onceki('kimlik-' + o)) return o == k;
+  // Kimliği kaydedilmemiş eski kurulum: ilk önceki paketin kimliği (ortak.kimlik_turet).
+  for (var i = 0; i < PAKET_SIRASI.length; i++)
+    if (onceki(PAKET_SIRASI[i])) {{
+      for (var t in KIMLIK_PAKETI) if (KIMLIK_PAKETI[t] == PAKET_SIRASI[i]) return t == k;
+      return false;
+    }}
+  return false;
 }}
 function mask_uygun() {{
   var arm = true, surum = true;
@@ -416,6 +490,13 @@ def main(argv=None) -> int:
         (isaret / f"asistan-{a}").write_text("", encoding="utf-8")
         calistir(["pkgbuild", "--root", isaret.parent, "--identifier", f"{KIMLIK}.asistan.{a}", "--version", surum,
                   "--install-location", KURULUM_YERI, paket_dizini / f"asistan.{a}.pkg"])
+    kimlikler = [k for k in ortak.KIMLIKLER if ortak.KIMLIK_PAKETI[k] in moduller]
+    for k in kimlikler:  # Kimsiniz? kutuları (T051); postinstall --kimlik'e çevirir
+        isaret = hazirlik / f"isaret-kimlik-{k}" / "secim"
+        isaret.mkdir(parents=True)
+        (isaret / f"kimlik-{k}").write_text("", encoding="utf-8")
+        calistir(["pkgbuild", "--root", isaret.parent, "--identifier", f"{KIMLIK}.kimlik.{k}", "--version", surum,
+                  "--install-location", KURULUM_YERI, paket_dizini / f"kimlik.{k}.pkg"])
     isaret = hazirlik / "isaret-arayuz-yeni" / "secim"
     isaret.mkdir(parents=True)
     (isaret / "arayuz-yeni").write_text("", encoding="utf-8")
@@ -440,7 +521,7 @@ def main(argv=None) -> int:
         (d / "Conclusion.html").write_text(SAYFA.format(dil=dil, govde=METIN[dil]["bitis"]), encoding="utf-8")
         strings_yaz(d / "Localizable.strings", {"KurulumBasligi": f"{METIN[dil]['baslik']} {surum}",
                                                 **{a: html.unescape(v) for a, v in ileti[dil].items()}})
-    dagitim_yaz(hazirlik / "Distribution.xml", surum, moduller)
+    dagitim_yaz(hazirlik / "Distribution.xml", surum, moduller, kimlikler)
     pkg = CIKTI / "ArthurLegal-Kurulum.pkg"
     pkg.unlink(missing_ok=True)
     calistir(["productbuild", "--distribution", hazirlik / "Distribution.xml", "--resources", kaynak,
@@ -449,7 +530,7 @@ def main(argv=None) -> int:
     ortak.json_yaz(CIKTI / "derleme-macos.json", {
         "surum": surum, "icerik": {"paketler": icerik["paketler"], "bilesenler": icerik["bilesenler"]},
         "yenilikler": icerik.get("yenilikler") or {},
-        "kaynak": icerik["kaynak"], "python": python_surumleri, "moduller": moduller,
+        "kaynak": icerik["kaynak"], "python": python_surumleri, "moduller": moduller, "kimlikler": kimlikler,
         "kurulum": {pkg.name: ozet}})
     print(f"  kurulum: {pkg} ({pkg.stat().st_size // (1024 * 1024)} MB, sha256 {ozet[:16]}…)")
     return 0

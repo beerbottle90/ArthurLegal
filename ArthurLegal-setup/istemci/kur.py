@@ -205,12 +205,15 @@ def _metin(m: dict, anahtar: str, s: str) -> str:
 
 
 # Kısayol adları ve açıklamaları, kurulumun dilinde (ortak.dil). "Tapu", "Courthouse" ve "UYAP Dashboard" özel ad,
-# çevrilmez. Paket simgeleri (ana, Courthouse, Akademisyen) aynı işi yapar: Claude Desktop'ı ve başlangıç panelini açar.
+# çevrilmez. Paket simgeleri (ana, Courthouse, Akademisyen, Profesyonel, Bireysel) aynı işi yapar: seçilen uygulamayı ve
+# başlangıç panelini açar; panel o paketin kartını öne çıkarır.
 KISAYOL_METNI = {
     "tr": {"ana": "{U} ({s})", "tapu": "ArthurLegal Tapu arayüzü ({s})",
            "adliye": "Courthouse", "adliye_aciklama": "Courthouse (hâkim ve kalem): {u} ({s})",
            "akademisyen": "Akademisyen",
            "akademisyen_aciklama": "Akademisyen: {u} ({s})",
+           "profesyonel": "Profesyonel", "profesyonel_aciklama": "Profesyonel (kendi şirketiniz ya da işiniz): {u} ({s})",
+           "bireysel": "Bireysel", "bireysel_aciklama": "Bireysel (kendi gündelik işiniz): {u} ({s})",
            "rehber": "Başlangıç Rehberi", "rehber_aciklama": "Kurulum sonrası adımlar",
            "proje": "Proje Klasörleri", "proje_aciklama": "Claude'da 'Use a folder' ile seçilecek hazır proje klasörleri",
            "hafiza": "Hafıza Klasörü", "hafiza_aciklama": "ArthurLegal Hafıza: asistanın bu bilgisayarda tuttuğu notlar",
@@ -221,6 +224,8 @@ KISAYOL_METNI = {
            "adliye": "Courthouse", "adliye_aciklama": "Courthouse (judges and court clerks): {u} ({s})",
            "akademisyen": "Academician",
            "akademisyen_aciklama": "Academician: {u} ({s})",
+           "profesyonel": "Professional", "profesyonel_aciklama": "Professional (your own company or work): {u} ({s})",
+           "bireysel": "Personal", "bireysel_aciklama": "Personal (your own everyday matters): {u} ({s})",
            "rehber": "Start Guide", "rehber_aciklama": "Steps after setup",
            "proje": "Project Folders", "proje_aciklama": "Ready-made project folders to choose with 'Use a folder' in Claude",
            "hafiza": "Memory Folder", "hafiza_aciklama": "ArthurLegal Memory: the notes the assistant keeps on this computer",
@@ -232,6 +237,8 @@ KISAYOL_METNI = {
            "adliye_aciklama": "Courthouse (hakim və məhkəmə dəftərxanası): {u} ({s})",
            "akademisyen": "Akademik",
            "akademisyen_aciklama": "Akademik: {u} ({s})",
+           "profesyonel": "Peşəkar", "profesyonel_aciklama": "Peşəkar (öz şirkətiniz və ya işiniz): {u} ({s})",
+           "bireysel": "Fərdi", "bireysel_aciklama": "Fərdi (öz gündəlik işiniz): {u} ({s})",
            "rehber": "Başlanğıc Bələdçisi", "rehber_aciklama": "Quraşdırmadan sonrakı addımlar",
            "proje": "Layihə Qovluqları", "proje_aciklama": "Claude-da 'Use a folder' ilə seçiləcək hazır layihə qovluqları",
            "hafiza": "Yaddaş Qovluğu", "hafiza_aciklama": "ArthurLegal Yaddaş: köməkçinin bu kompüterdə saxladığı qeydlər",
@@ -279,6 +286,10 @@ ESKI_KISAYOLLAR = ("ArthurLegal - Tapu.cmd", "ArthurLegal - UYAP Tarayıcısı.c
                    "ArthurLegal - Güncellemeleri Denetle.cmd", "ArthurLegal - Başlangıç Rehberi.url")
 
 
+# Kendi simgesini alan paketler (ana simge Hukuk Bürosu ve Kurumsal'ındır): "<ad> · <paket> <sürüm>".
+PROFIL_SIMGELERI = ("adliye", "akademisyen", "profesyonel", "bireysel")
+
+
 def _kisayol_listesi() -> list:
     """(yol, hedef, argüman, açıklama) dörtlüleri. Adlar ürün adını taşır (ortak.urun_adi): genel kurulumda
     ArthurLegal, büroya özel kurulumda büronun ürün adı. Ana simge Claude'u açar, paneli gösterir.
@@ -293,12 +304,12 @@ def _kisayol_listesi() -> list:
     m = KISAYOL_METNI[ortak.dil()]
     secili = ortak.moduller()
     # Kurulumda seçilen modüllere göre (ortak.moduller): Hukuk Bürosu ya da Kurumsal seçildiyse ana simge "<ad> <s>";
-    # Courthouse ve Akademisyen kendi simgesini ("<ad> · Courthouse <s>"), Tapu kendi simgesini alır. Seçimden
-    # çıkarılan modülün simgesi eski_kisayollari_temizle'de gider ("<ad> · *" deseni).
+    # Courthouse, Akademisyen, Profesyonel ve Bireysel kendi simgesini ("<ad> · Courthouse <s>"), Tapu kendi simgesini
+    # alır. Seçimden çıkarılan modülün simgesi eski_kisayollari_temizle'de gider ("<ad> · *" deseni).
     simgeler = []
     if {"hukuk-burosu", "kurumsal"} & set(secili):
         simgeler.append((f"{ad} {s}.lnk", (pyw, f'-B "{al}" kisayol baslat', _metin(m, "ana", s))))
-    for profil in ("adliye", "akademisyen"):
+    for profil in PROFIL_SIMGELERI:
         if profil in secili:
             simgeler.append((f"{ad}{AYRAC}{m[profil]} {s}.lnk",
                              (pyw, f'-B "{al}" kisayol baslat {profil}', _metin(m, profil + "_aciklama", s))))
@@ -334,7 +345,7 @@ def _mac_kisayol_listesi() -> list:
     simgeler = []
     if {"hukuk-burosu", "kurumsal"} & set(secili):
         simgeler.append((f"{ad}.app", f"-B {al} kisayol baslat", _metin(m, "ana", s)))
-    for profil in ("adliye", "akademisyen"):
+    for profil in PROFIL_SIMGELERI:
         if profil in secili:
             simgeler.append((f"{ad} {m[profil]}.app", f"-B {al} kisayol baslat {profil}",
                              _metin(m, profil + "_aciklama", s)))
@@ -701,29 +712,32 @@ MODUL_METNI = {
 
 # Zip kurulumunun konsol metinleri (dil sorulmaz: önceki kurulumun dili, yoksa sistemin dili).
 ZIP_METNI = {
-    "tr": {"soru": "Hangi modüller kurulsun? İlk altısından en az biri gerekir.",
+    "tr": {"soru": "Hangi modüller kurulsun? Listenin başındaki paketlerden en az biri gerekir.",
            "mask": "ArthurMask bu yolla kurulamaz.",
            "numara": "Numaraları virgülle yazın (ör. 3,7)",
-           "hata": "Listedeki numaraları yazın; 1-6 arasından en az biri olmalı.",
+           "hata": "Listedeki numaraları yazın; paketlerden en az biri olmalı.",
            "kuruluyor": "ArthurLegal {s} kuruluyor: {kok}"},
-    "en": {"soru": "Which modules should be installed? At least one of the first six is needed.",
+    "en": {"soru": "Which modules should be installed? At least one of the packages at the top of the list is needed.",
            "mask": "ArthurMask cannot be installed this way.",
            "numara": "Type the numbers separated by commas (e.g. 3,7)",
-           "hata": "Please type the numbers from the list, including at least one of 1-6.",
+           "hata": "Please type the numbers from the list, including at least one package.",
            "kuruluyor": "ArthurLegal {s} is being installed: {kok}"},
-    "az": {"soru": "Hansı modullar quraşdırılsın? İlk altısından ən azı biri lazımdır.",
+    "az": {"soru": "Hansı modullar quraşdırılsın? Siyahının əvvəlindəki paketlərdən ən azı biri lazımdır.",
            "mask": "ArthurMask bu yolla quraşdırıla bilməz.",
            "numara": "Nömrələri vergüllə yazın (məs. 3,7)",
-           "hata": "Siyahıdakı nömrələri yazın; 1-6 arasından ən azı biri olmalıdır.",
+           "hata": "Siyahıdakı nömrələri yazın; paketlərdən ən azı biri olmalıdır.",
            "kuruluyor": "ArthurLegal {s} quraşdırılır: {kok}"},
 }
 
 
-def zip_secimi(dil: str, onceki: list | None = None, girdi=input) -> list:
+def zip_secimi(dil: str, onceki: list | None = None, girdi=input, kimlik: str | None = None) -> list:
     """Zip kurulumunda modül seçimi, konsolda numarayla. ArthurMask bu yolla kurulamaz (Akıllı Uygulama Denetimi imzasız
     kurulumu engeller), sorulmaz. Enter: önceki seçim. Konsol yoksa (girdi okunamıyorsa) önceki seçim, o da yoksa 2.5.0
-    öncesinin modülleri; kurulum yarıda kalmaz."""
-    secenekler = [m for m in ortak.MODULLER if m != "mask"]
+    öncesinin modülleri; kurulum yarıda kalmaz. Kimlik verildiyse ("Kimsiniz?" sorusu, zip_kimlik) liste o kimliğin
+    gördükleridir (ortak.gorunen_moduller) ve Enter'ın seçimi kimliğin ön seçimidir (ortak.kimlik_on_secimi)."""
+    secenekler = [m for m in (ortak.gorunen_moduller(kimlik) if kimlik else ortak.MODULLER) if m != "mask"]
+    if kimlik:
+        onceki = ortak.kimlik_on_secimi(kimlik, onceki)
     onceki = [m for m in (onceki or []) if m in secenekler]
     metin, z = MODUL_METNI[dil], ZIP_METNI[dil]
     print(z["soru"])
@@ -745,10 +759,63 @@ def zip_secimi(dil: str, onceki: list | None = None, girdi=input) -> list:
             nolar = [int(x) for x in cevap.replace(" ", "").split(",") if x]
             if not nolar or any(not 1 <= n <= len(secenekler) for n in nolar):
                 raise ValueError(cevap)
-            return ortak.secim_coz(",".join(secenekler[n - 1] for n in nolar))
+            return ortak.secim_coz(",".join(secenekler[n - 1] for n in nolar), kimlik)
         except ValueError:
             print(z["hata"])
     return onceki or [m for m in ortak.ESKI_SECIM if m != "mask"]
+
+
+# "Kimsiniz?" sorusu (T051, A27): kurulum sihirbazındaki kimlik ekranının konsol karşılığı. Metinler
+# kurulum/ArthurLegal.iss'teki Kimlik_* iletileriyle aynı tutulur. Sıra ortak.KIMLIKLER'inkidir.
+KIMLIK_METNI = {
+    "tr": {"soru": "Kimsiniz? ArthurLegal seçiminize göre kurulur.",
+           "secenekler": {"avukat": ("Avukat", "baroya kayıtlı avukat ve stajyer"),
+                          "sirket": ("Şirket hukukçusu", "şirket ya da kurum hukuk biriminde avukat ve hukukçu"),
+                          "adliye": ("Hâkim ve kalem", "hâkim, savcı ve mahkeme kalemi"),
+                          "akademisyen": ("Akademisyen", "hukuk akademisyeni ve araştırmacı"),
+                          "profesyonel": ("Profesyonel", "avukat değilim; kendi şirketim ya da işim için bilgi arıyorum"),
+                          "bireysel": ("Bireysel", "avukat değilim; kendi gündelik işim için bilgi arıyorum")},
+           "numara": "Numarayı yazın", "hata": "1 ile 6 arasında bir numara yazın."},
+    "en": {"soru": "Who are you? ArthurLegal is installed for your choice.",
+           "secenekler": {"avukat": ("Lawyer", "lawyer or trainee registered with a bar"),
+                          "sirket": ("In-house lawyer", "lawyer or legal counsel in a company or institution"),
+                          "adliye": ("Judge or court clerk", "judge, prosecutor or court registry"),
+                          "akademisyen": ("Academician", "legal academic or researcher"),
+                          "profesyonel": ("Professional", "not a lawyer; I need information for my own company or work"),
+                          "bireysel": ("Personal", "not a lawyer; I need information for my own everyday matter")},
+           "numara": "Type the number", "hata": "Type a number from 1 to 6."},
+    "az": {"soru": "Siz kimsiniz? ArthurLegal seçiminizə görə quraşdırılır.",
+           "secenekler": {"avukat": ("Vəkil", "vəkillər kollegiyasına üzv vəkil və stajçı"),
+                          "sirket": ("Şirkət hüquqşünası", "şirkətin və ya qurumun hüquq şöbəsində vəkil və hüquqşünas"),
+                          "adliye": ("Hakim və dəftərxana", "hakim, prokuror və məhkəmə dəftərxanası"),
+                          "akademisyen": ("Akademik", "hüquq akademiki və tədqiqatçı"),
+                          "profesyonel": ("Peşəkar", "vəkil deyiləm; öz şirkətim və ya işim üçün məlumat axtarıram"),
+                          "bireysel": ("Fərdi", "vəkil deyiləm; öz gündəlik işim üçün məlumat axtarıram")},
+           "numara": "Nömrəni yazın", "hata": "1 ilə 6 arasında bir nömrə yazın."},
+}
+
+
+def zip_kimlik(dil: str, onceki: str | None = None, girdi=input) -> str:
+    """Zip kurulumunda "Kimsiniz?" sorusu, konsolda numarayla. Enter: önceki kimlik (kayıtlı ya da önceki seçimden
+    türetilen). İlk kurulumda varsayılan yoktur, cevap beklenir. Konsol yoksa önceki kimlik, o da yoksa avukat (seçimsiz
+    sessiz kurulumun 2.5.0 öncesi modülleri gibi); kurulum yarıda kalmaz."""
+    kodlar, m = ortak.KIMLIKLER, KIMLIK_METNI[dil]
+    print(m["soru"])
+    for no, k in enumerate(kodlar, 1):
+        ad, aciklama = m["secenekler"][k]
+        print(f"  {no}  {ad}: {aciklama}")
+    soru = m["numara"] + (f" [Enter: {m['secenekler'][onceki][0]}]" if onceki in kodlar else "") + ": "
+    for _ in range(20):
+        try:
+            cevap = girdi(soru).strip()
+        except (EOFError, OSError):
+            return onceki if onceki in kodlar else "avukat"
+        if not cevap and onceki in kodlar:
+            return onceki
+        if cevap.isdigit() and 1 <= int(cevap) <= len(kodlar):
+            return kodlar[int(cevap) - 1]
+        print(m["hata"])
+    return onceki if onceki in kodlar else "avukat"
 
 
 # Zip kurulumunun yapay zekâ uygulaması sorusu (K21; kurulum sihirbazındaki asistan ekranının konsol karşılığı).
@@ -795,11 +862,18 @@ def zip_kurulum() -> int:
     kaynak = ortak.KOK
     dil = ortak.json_oku(VARSAYILAN_KOK / "veri" / "durum.json").get("dil")
     dil = dil if dil in ortak.DILLER else ortak.sistem_dili()
-    onceki = ortak.json_oku(VARSAYILAN_KOK / "moduller.json").get("moduller")
-    secim = ",".join(zip_secimi(dil, onceki if isinstance(onceki, list) else None))
+    kayit = ortak.json_oku(VARSAYILAN_KOK / "moduller.json")
+    onceki = kayit.get("moduller") if isinstance(kayit.get("moduller"), list) else None
+    # Önceki kimlik: kayıtlı (seçime uyuyorsa), yoksa önceki seçimin paketlerinden türetilen (T051 öncesi kurulum).
+    onceki_kimlik = ortak._kayitli_kimlik(kayit)
+    if not (onceki_kimlik and onceki and ortak.secim_kimlige_uygun(onceki_kimlik, onceki)):
+        onceki_kimlik = ortak.kimlik_turet(onceki or [])
+    kimlik = zip_kimlik(dil, onceki_kimlik or None)
+    secim = ",".join(zip_secimi(dil, onceki, kimlik=kimlik))
     asistan = zip_asistan(dil, ortak.json_oku(VARSAYILAN_KOK / "veri" / "durum.json").get("asistan"))
     if kaynak.resolve() == VARSAYILAN_KOK.resolve():
-        return main(["--kurulum", "--kisayol", "--dil", dil, "--moduller", secim, "--asistan", asistan])
+        return main(["--kurulum", "--kisayol", "--dil", dil, "--moduller", secim, "--kimlik", kimlik,
+                     "--asistan", asistan])
     print(ZIP_METNI[dil]["kuruluyor"].format(s=ortak.surum(), kok=VARSAYILAN_KOK))
     for y in sorted(kaynak.rglob("*")):
         goreli = y.relative_to(kaynak)
@@ -818,7 +892,7 @@ def zip_kurulum() -> int:
     (VARSAYILAN_KOK / "aktif.txt").unlink(missing_ok=True)
     sonuc = subprocess.run([str(VARSAYILAN_KOK / "runtime" / "python.exe"), "-B",
                             str(VARSAYILAN_KOK / "bin" / "al.py"), "kur", "--kurulum", "--kisayol", "--dil", dil,
-                            "--moduller", secim, "--asistan", asistan])
+                            "--moduller", secim, "--kimlik", kimlik, "--asistan", asistan])
     return sonuc.returncode
 
 
@@ -834,6 +908,8 @@ def main(argv=None) -> int:
                     help="kısayollar çalışan sürümden başka bir numara taşıyorsa yeniden yaz (güncelleyici)")
     ap.add_argument("--dil", choices=ortak.DILLER, help="kurulumun dili (kurulum sihirbazında seçilen)")
     ap.add_argument("--moduller", help="kurulumda seçilen modüller, virgülle: " + ",".join(ortak.MODULLER))
+    ap.add_argument("--kimlik", choices=ortak.KIMLIKLER,
+                    help="'Kimsiniz?' ekranındaki seçim; moduller.json'a yazılır, modüller ona uymalıdır")
     ap.add_argument("--arayuz", choices=ortak.ARAYUZLER,
                     help="kurulumda seçilen arayüz: yeni (ArthurLegal Masası) ya da klasik (Claude Desktop)")
     ap.add_argument("--asistan", choices=ortak.ASISTAN_SECIMLERI,
@@ -851,9 +927,9 @@ def main(argv=None) -> int:
         ortak.durum_guncelle(arayuz=args.arayuz)
     if args.asistan and not args.zip_kurulum:
         ortak.durum_guncelle(asistan=args.asistan)
-    if args.moduller and not args.zip_kurulum:
+    if (args.moduller or args.kimlik) and not args.zip_kurulum:
         try:
-            ortak.moduller_yaz(args.moduller)
+            ortak.moduller_yaz(args.moduller or ortak.moduller(), args.kimlik)
         except ValueError as e:
             ortak.gunluk("kurulum", f"geçersiz modül seçimi: {e}")
             print(f"Geçersiz modül seçimi / invalid module selection / yanlış modul seçimi: {e}")
@@ -928,7 +1004,8 @@ def main(argv=None) -> int:
                                   "page: " + ortak.CHATGPT_INDIRME,
                                   "ChatGPT masaüstü quraşdırıla bilmədi; nişan rəsmi yükləmə səhifəsini açır: "
                                   + ortak.CHATGPT_INDIRME))
-        if not ortak.mask_python():
+        # Avukat olmayan kimlikte ArthurMask önden seçilmez; seçilmediyse müvekkil belgesi uyarısı da yazılmaz.
+        if not ortak.mask_python() and ("mask" in ortak.moduller() or ortak.kimlik() not in ortak.AVUKAT_OLMAYAN):
             print(ortak.metin("ArthurMask kurulu değil: müvekkil belgelerini maskeleyen kapı bu bilgisayarda çalışmaz.",
                               "ArthurMask is not installed: the gate that masks client documents does not work on "
                               "this computer.",

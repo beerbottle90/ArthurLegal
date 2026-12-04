@@ -88,6 +88,16 @@ MODULLER = PAKETLER + BILESENLER
 # paket ya da simge eklemez.
 ESKI_SECIM = ("hukuk-burosu", "kurumsal", "tapu", "mask")
 
+# "Kimsiniz?" ekranı (T051, A27): kurulumda kullanıcı önce kim olduğunu seçer; seçim modül ekranını önden doldurur ve
+# neyin görüneceğini belirler. Sıra PAKETLER'inkiyle aynıdır, her kimliğin bir paketi vardır (KIMLIK_PAKETI). Avukat
+# olmayan iki kimlik (Profesyonel, Bireysel) yalnız kendi paketini ve araçları (Tapu, ArthurMask, Hafıza) görür;
+# avukat paketleri, Courthouse ve UYAP Dashboard onlara hiç görünmez. Seçim moduller.json'da "kimlik" alanındadır;
+# alanı olmayan (T051 öncesi) kurulumda kimlik paketlerden türetilir ve sessiz güncellemede hiç sorulmaz.
+KIMLIKLER = ("avukat", "sirket", "adliye", "akademisyen", "profesyonel", "bireysel")
+KIMLIK_PAKETI = dict(zip(KIMLIKLER, PAKETLER))
+AVUKAT_OLMAYAN = ("profesyonel", "bireysel")
+AVUKAT_PAKETLERI = tuple(p for p in PAKETLER if p not in AVUKAT_OLMAYAN)
+
 # Project > Custom Instructions alanına BİR KEZ yapıştırılır ve hiç değişmez; asıl talimat
 # her sohbette yerel sunucudan gelir. Metni değiştirmek her avukata yeniden yapıştırtmak demektir.
 ONYUKLEME = {
@@ -187,23 +197,88 @@ def moduller() -> list:
     return [m for m in MODULLER if m in secim]
 
 
-def secim_coz(metin: str) -> list:
-    """Virgülle ayrılmış modül listesini doğrular ("adliye, tapu,mask"). Bilinmeyen ad ya da hiç paket yoksa
-    ValueError: kurulum yanlış bir seçimle sessizce sürmemeli."""
+def kimlik_coz(metin: str) -> str:
+    """Kimlik kodunu doğrular (kur.py --kimlik, kurulumun /KIMLIK'i). Bilinmeyen değer ValueError: kurulum durur."""
+    k = str(metin or "").strip().lower()
+    if k not in KIMLIKLER:
+        raise ValueError(f"bilinmeyen kimlik: {metin!r} (seçenekler: " + ", ".join(KIMLIKLER) + ")")
+    return k
+
+
+def gorunen_moduller(kimlik: str) -> tuple:
+    """Modül ekranında bu kimliğin gördükleri. Avukat olmayan kimlik yalnız kendi paketini ve araçları görür; dört
+    avukat kimliği her şeyi (bugünkü gibi)."""
+    if kimlik in AVUKAT_OLMAYAN:
+        return (KIMLIK_PAKETI[kimlik],) + BILESENLER
+    return MODULLER
+
+
+def secim_kimlige_uygun(kimlik: str, secim) -> bool:
+    return set(secim) <= set(gorunen_moduller(kimlik))
+
+
+def kimlik_turet(secim) -> str:
+    """Kimlik alanı olmayan seçimin kimliği: ilk paketin (PAKETLER sırasıyla, önce avukat paketleri) kimliği. Hiç
+    paket yoksa boş."""
+    return next((k for k, p in KIMLIK_PAKETI.items() if p in secim), "")
+
+
+def kimlik_on_secimi(kimlik: str, onceki=None) -> list:
+    """Kimlik seçilince modül ekranının önden dolan hâli. Önceki seçim kimliğin paketini taşıyor ve kimliğe uyuyorsa
+    olduğu gibi kalır (kurulumu yeniden çalıştıran kullanıcının kendi seçimi). Değilse kimliğin paketi işaretlenir;
+    avukat kimliğinde önceki seçimin avukat paketleri ve araçları da kalır, avukat olmayan iki paket kalkar. Avukat
+    olmayan kimlikte araçlar önden işaretlenmez (ArthurMask yaklaşık 1 GB). Pascal karşılığı: ArthurLegal.iss
+    KimlikOnSecimi."""
+    paket = KIMLIK_PAKETI[kimlik]
+    onceki = [m for m in MODULLER if m in (onceki or [])]
+    if paket in onceki and secim_kimlige_uygun(kimlik, onceki):
+        return onceki
+    if kimlik in AVUKAT_OLMAYAN:
+        return [paket]
+    return [m for m in MODULLER if m == paket or (m in onceki and m not in AVUKAT_OLMAYAN)]
+
+
+def secim_coz(metin: str, kimlik: str | None = None) -> list:
+    """Virgülle ayrılmış modül listesini doğrular ("adliye, tapu,mask"). Bilinmeyen ad, hiç paket yoksa ya da kimlik
+    verildiyse ve seçim ona uymuyorsa (Bireysel kimliğiyle avukat paketi) ValueError: kurulum yanlış bir seçimle
+    sessizce sürmemeli."""
     adlar = [a.strip().lower() for a in str(metin or "").replace(";", ",").split(",") if a.strip()]
     bilinmeyen = [a for a in adlar if a not in MODULLER]
     if bilinmeyen:
         raise ValueError("bilinmeyen modül: " + ", ".join(bilinmeyen) + " (seçenekler: " + ", ".join(MODULLER) + ")")
     if not any(a in PAKETLER for a in adlar):
         raise ValueError("en az bir paket seçilmeli: " + ", ".join(PAKETLER))
+    if kimlik and not secim_kimlige_uygun(kimlik, adlar):
+        raise ValueError(f"seçim '{kimlik}' kimliğine uymuyor; bu kimliğin modülleri: " + ", ".join(gorunen_moduller(kimlik)))
     return [m for m in MODULLER if m in adlar]
 
 
-def moduller_yaz(secim) -> list:
-    """Seçimi doğrulayıp kurulum klasörüne yazar (kur.py --moduller); doğrulanmış listeyi döndürür."""
-    temiz = secim_coz(secim if isinstance(secim, str) else ",".join(secim))
-    json_yaz(KOK / "moduller.json", {"moduller": temiz})
+def _kayitli_kimlik(veri) -> str:
+    k = veri.get("kimlik") if isinstance(veri, dict) else None
+    return k if k in KIMLIKLER else ""
+
+
+def moduller_yaz(secim, kimlik: str | None = None) -> list:
+    """Seçimi doğrulayıp kurulum klasörüne yazar (kur.py --moduller, --kimlik); doğrulanmış listeyi döndürür. Kimlik
+    verilmezse kayıtlı kimlik yeni seçime uyuyorsa kalır, uymuyorsa düşer (kimlik paketlerden türetilir)."""
+    if kimlik:
+        kimlik = kimlik_coz(kimlik)
+    temiz = secim_coz(secim if isinstance(secim, str) else ",".join(secim), kimlik)
+    if not kimlik:
+        eski = _kayitli_kimlik(json_oku(KOK / "moduller.json"))
+        kimlik = eski if eski and secim_kimlige_uygun(eski, temiz) else ""
+    json_yaz(KOK / "moduller.json", {"moduller": temiz, **({"kimlik": kimlik} if kimlik else {})})
     return temiz
+
+
+def kimlik() -> str:
+    """Bu kurulumun kimliği: moduller.json'daki seçim (seçime uyuyorsa), yoksa paketlerden türetilen. Seçim dosyası
+    olmayan eski kurulum avukattır (ESKI_SECIM)."""
+    secim = moduller()
+    kayitli = _kayitli_kimlik(json_oku(KOK / "moduller.json"))
+    if kayitli and secim_kimlige_uygun(kayitli, secim):
+        return kayitli
+    return kimlik_turet(secim) or "avukat"
 
 
 def bilesen_var(ad: str) -> bool:
