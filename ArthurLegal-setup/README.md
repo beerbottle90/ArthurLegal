@@ -1,4 +1,4 @@
-<img src="varlik/banner.png" alt="ArthurLegal — açık kaynak hukuk yapay zekâsı" width="900">
+<img src="varlik/banner.png" alt="ArthurLegal logosu" width="360">
 
 # ArthurLegal Setup v3.5.7
 
@@ -202,7 +202,7 @@ Gerekenler: Python 3.10+, git, [Inno Setup 6](https://jrsoftware.org/isinfo.php)
 [`arthur-mask`](https://github.com/beerbottle90/arthur-mask) klonları (`kaynaklar.json` → `depolar`).
 
 ```bash
-python varlik/gorseller.py             # pixel art simge ve görseller
+python varlik/gorseller.py             # logo: simge, afiş ve sihirbaz görselleri
 python yayin/derle.py                  # yayin/cikti/ArthurLegal-Kurulum.exe + .zip + güncelleme paketi
 python -m unittest discover -s tests   # 134 test, ağa çıkmaz (macOS'a özgü olanlar Windows'ta da sınanır)
 python yayin/yayinla.py v3.4.1         # imzalı manifest + dosyalar → taslak yayın → yayımla (Latest)

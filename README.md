@@ -1,3 +1,5 @@
+<p align="center"><img src="ArthurLegal-setup/varlik/banner.png" width="360" alt="ArthurLegal logosu · ArthurLegal logo"></p>
+
 <h1 id="indir">ArthurLegal</h1>
 
 <p align="center">
@@ -605,7 +607,7 @@ each package is a `SYSTEM_PROMPT.md` (Custom Instructions) plus a `knowledge/`
 folder, and reaches **28 jurisdictions** through **one primary MCP connector** (Türkiye plus twelve
 jurisdictions and the Turkish land registry, no auth), up to four optional ones, and a curated primary-source reference layer.
 
-<img src="ArthurLegal-setup/varlik/banner-en.png" alt="ArthurLegal — open source legal AI" width="760">
+<img src="ArthurLegal-setup/varlik/banner-en.png" alt="ArthurLegal logo" width="360">
 
 > ### ⬇ ArthurMask — local privacy gate for Claude Desktop (Windows and macOS)
 > **[Download for Windows: ArthurMask-Kurulum.exe](https://github.com/beerbottle90/ArthurLegal/releases/download/arthur-mask/ArthurMask-Kurulum.exe)** (about 1 GB) · **[Download for macOS: ArthurMask-Kurulum.dmg](https://github.com/beerbottle90/ArthurLegal/releases/download/arthur-mask/ArthurMask-Kurulum.dmg)** (Apple Silicon, macOS 14+, about 1.2 GB). The links download directly; no GitHub account needed.
