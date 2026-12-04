@@ -20,7 +20,7 @@ import ortak
 
 # Adlar iki dilli kurulumda da aynı kalır: değişseler Claude'daki "Use a folder" projelerinin bağlantısı koparırdı.
 KLASOR_ADLARI = {"hukuk-burosu": "Hukuk Bürosu", "kurumsal": "Kurumsal", "adliye": "Courthouse",
-                 "akademisyen": "Akademisyen"}
+                 "akademisyen": "Akademisyen", "profesyonel": "Profesyonel", "bireysel": "Bireysel"}
 YONETILEN = ("CLAUDE.md", "SYSTEM_PROMPT.md", "knowledge", "buro", ".arthurlegal.json")
 
 

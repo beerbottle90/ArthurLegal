@@ -185,6 +185,18 @@ az.ModulAkademisyen=Akademik
 en.ModulAkademisyenAciklama=For legal academics: literature, citation checks, journal choice, publication ethics.
 tr.ModulAkademisyenAciklama=Hukuk akademisyenleri için literatür, atıf doğrulama, dergi seçimi, yayın etiği.
 az.ModulAkademisyenAciklama=Hüquqşünas akademiklər üçün ədəbiyyat, istinadların yoxlanması, jurnal seçimi, nəşr etikası.
+en.ModulProfesyonel=Professional
+tr.ModulProfesyonel=Profesyonel
+az.ModulProfesyonel=Peşəkar
+en.ModulProfesyonelAciklama=For non lawyers, their own company or work: occupational safety, public affairs, startups, software. Free for now.
+tr.ModulProfesyonelAciklama=Avukat olmayanlar için kendi şirketi ya da işi: iş sağlığı ve güvenliği, kamu ilişkileri, startup, yazılım. Şimdilik ücretsiz.
+az.ModulProfesyonelAciklama=Vəkil olmayanlar üçün öz şirkəti ya da işi: əməyin mühafizəsi, dövlət qurumları ilə əlaqələr, startap, proqram təminatı. Hələlik pulsuzdur.
+en.ModulBireysel=Personal
+tr.ModulBireysel=Bireysel
+az.ModulBireysel=Fərdi
+en.ModulBireyselAciklama=For non lawyers, their own everyday matters: rent, consumer, work, family, inheritance, enforcement.
+tr.ModulBireyselAciklama=Avukat olmayanlar için kendi gündelik işi: kira, tüketici, iş, aile, miras, icra.
+az.ModulBireyselAciklama=Vəkil olmayanlar üçün öz gündəlik işi: kirayə, istehlakçı, əmək, ailə, miras, icra.
 en.ModulTapu=ArthurLegal Tapu
 tr.ModulTapu=ArthurLegal Tapu
 az.ModulTapu=ArthurLegal Tapu
@@ -213,12 +225,12 @@ az.ModulMaskKuruluAciklama=Bu kompüterdə quraşdırılıb; yeniləmələri öz
 en.ModulMaskUyap=With Law Firm or Corporate, the UYAP Dashboard comes too.
 tr.ModulMaskUyap=Hukuk Bürosu ya da Kurumsal ile UYAP Dashboard da gelir.
 az.ModulMaskUyap=Hüquq Bürosu və ya Korporativ Köməkçi ilə birlikdə UYAP Dashboard da gəlir.
-en.ModulPaketGerekli=Choose at least one package: Law Firm, Corporate Assistant, Courthouse or Academician.
-tr.ModulPaketGerekli=En az bir paket seçin: Hukuk Bürosu, Kurumsal Asistan, Courthouse ya da Akademisyen.
-az.ModulPaketGerekli=Ən azı bir paket seçin: Hüquq Bürosu, Korporativ Köməkçi, Courthouse və ya Akademik.
-en.ModulGecersiz=Invalid /MODULLER value: %1%n%nUse a comma-separated list with at least one package, for example /MODULLER=adliye,tapu,mask. Modules: hukuk-burosu, kurumsal, adliye, akademisyen, tapu, mask, hafiza.
-tr.ModulGecersiz=Geçersiz /MODULLER değeri: %1%n%nEn az bir paket içeren, virgülle ayrılmış bir liste verin, örneğin /MODULLER=adliye,tapu,mask. Modüller: hukuk-burosu, kurumsal, adliye, akademisyen, tapu, mask, hafiza.
-az.ModulGecersiz=Yanlış /MODULLER dəyəri: %1%n%nƏn azı bir paketi olan, vergüllə ayrılmış siyahı verin, məsələn /MODULLER=adliye,tapu,mask. Modullar: hukuk-burosu, kurumsal, adliye, akademisyen, tapu, mask, hafiza.
+en.ModulPaketGerekli=Choose at least one package: Law Firm, Corporate Assistant, Courthouse, Academician, Professional or Personal.
+tr.ModulPaketGerekli=En az bir paket seçin: Hukuk Bürosu, Kurumsal Asistan, Courthouse, Akademisyen, Profesyonel ya da Bireysel.
+az.ModulPaketGerekli=Ən azı bir paket seçin: Hüquq Bürosu, Korporativ Köməkçi, Courthouse, Akademik, Peşəkar və ya Fərdi.
+en.ModulGecersiz=Invalid /MODULLER value: %1%n%nUse a comma-separated list with at least one package, for example /MODULLER=adliye,tapu,mask. Modules: hukuk-burosu, kurumsal, adliye, akademisyen, profesyonel, bireysel, tapu, mask, hafiza.
+tr.ModulGecersiz=Geçersiz /MODULLER değeri: %1%n%nEn az bir paket içeren, virgülle ayrılmış bir liste verin, örneğin /MODULLER=adliye,tapu,mask. Modüller: hukuk-burosu, kurumsal, adliye, akademisyen, profesyonel, bireysel, tapu, mask, hafiza.
+az.ModulGecersiz=Yanlış /MODULLER dəyəri: %1%n%nƏn azı bir paketi olan, vergüllə ayrılmış siyahı verin, məsələn /MODULLER=adliye,tapu,mask. Modullar: hukuk-burosu, kurumsal, adliye, akademisyen, profesyonel, bireysel, tapu, mask, hafiza.
 en.ModulOzet=Modules:
 tr.ModulOzet=Modüller:
 az.ModulOzet=Modullar:
@@ -388,7 +400,7 @@ Type: filesandordirs; Name: "{app}"
 
 [Code]
 const
-  MODUL_SAYISI = 7;
+  MODUL_SAYISI = 9;
   { 2.5.0'dan önceki kurulumların modülleri (ortak.ESKI_SECIM): seçim verilmeyen sessiz kurulum bunlarla sürer. }
   ESKI_SECIM = 'hukuk-burosu,kurumsal,tapu,mask';
 
@@ -396,7 +408,7 @@ var
   IndirmeSayfasi: TDownloadWizardPage;
   MaskIndirildi: Boolean;
   ModulSayfasi: TWizardPage;
-  ModulKutusu: array[0..6] of TNewCheckBox;
+  ModulKutusu: array[0..8] of TNewCheckBox;
   { Seçilen modüller, virgüllü ve ortak.MODULLER sırasıyla (ör. "adliye,tapu,mask"). kur.py'ye --moduller ile geçer;
     önceki veri olarak saklanır, kurulum yeniden açılınca işaretli gelir. }
   Secim: String;
@@ -463,7 +475,7 @@ begin
   Result := True;
 end;
 
-{ Modüller ortak.MODULLER sırasıyla: dört paket, sonra Tapu, ArthurMask ve ArthurLegal Hafıza. }
+{ Modüller ortak.MODULLER sırasıyla: dört avukat paketi, Profesyonel ve Bireysel, sonra Tapu, ArthurMask ve ArthurLegal Hafıza. }
 function ModulKodu(I: Integer): String;
 begin
   case I of
@@ -471,8 +483,10 @@ begin
     1: Result := 'kurumsal';
     2: Result := 'adliye';
     3: Result := 'akademisyen';
-    4: Result := 'tapu';
-    5: Result := 'mask';
+    4: Result := 'profesyonel';
+    5: Result := 'bireysel';
+    6: Result := 'tapu';
+    7: Result := 'mask';
   else
     Result := 'hafiza';
   end;
@@ -485,8 +499,10 @@ begin
     1: Result := 'ModulKurumsal';
     2: Result := 'ModulAdliye';
     3: Result := 'ModulAkademisyen';
-    4: Result := 'ModulTapu';
-    5: Result := 'ModulMask';
+    4: Result := 'ModulProfesyonel';
+    5: Result := 'ModulBireysel';
+    6: Result := 'ModulTapu';
+    7: Result := 'ModulMask';
   else
     Result := 'ModulHafiza';
   end;
@@ -513,9 +529,9 @@ end;
 
 function DerlemedeVar(I: Integer): Boolean;
 begin
-  if I <= 3 then
+  if I <= 5 then
     Result := ListedeVar('{#Paketler}', ModulKodu(I))
-  else if I = 4 then
+  else if I = 6 then
     Result := '{#TapuVar}' = '1'
   else
     Result := True;
@@ -526,7 +542,7 @@ var
   I: Integer;
 begin
   Result := False;
-  for I := 0 to 3 do
+  for I := 0 to 5 do
     if ListedeVar(Liste, ModulKodu(I)) then
       Result := True;
 end;
@@ -632,7 +648,7 @@ begin
   begin
     if not DerlemedeVar(I) then
       continue;
-    if ((I <= 3) and not PaketBasligi) or ((I >= 4) and not AracBasligi) then
+    if ((I <= 5) and not PaketBasligi) or ((I >= 6) and not AracBasligi) then
     begin
       if Ust > 0 then
         Ust := Ust + ScaleY(2);
@@ -640,7 +656,7 @@ begin
       Baslik.Parent := ModulSayfasi.Surface;
       Baslik.Left := 0;
       Baslik.Top := Ust;
-      if I <= 3 then
+      if I <= 5 then
       begin
         Baslik.Caption := CustomMessage('ModulPaketler');
         PaketBasligi := True;
@@ -673,9 +689,9 @@ begin
     Aciklama.Tag := I;
     Aciklama.OnClick := @AciklamaTiklandi;
     Aciklama.Caption := CustomMessage(ModulIletisi(I) + 'Aciklama');
-    if (I = 5) and ('{#UyapVar}' = '1') then
+    if (I = 7) and ('{#UyapVar}' = '1') then
       Aciklama.Caption := Aciklama.Caption + ' ' + CustomMessage('ModulMaskUyap');
-    if (I = 5) and MaskKurulu then
+    if (I = 7) and MaskKurulu then
     begin
       Kutu.Caption := CustomMessage('ModulMaskKurulu');
       Aciklama.Caption := CustomMessage('ModulMaskKuruluAciklama');

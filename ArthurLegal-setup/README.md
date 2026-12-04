@@ -4,7 +4,7 @@
 
 **Tek dosyalık kurulum, Windows ve macOS.** Kullanıcı indirir (Windows'ta `ArthurLegal-Kurulum.exe`, Mac'te
 `ArthurLegal-Kurulum.pkg`), çift tıklar, modül ekranında işine yarayan paketleri (Hukuk Bürosu, Kurumsal Asistan,
-Courthouse, Akademisyen) ve araçları (ArthurLegal Tapu, ArthurMask, ArthurLegal Hafıza) seçer; seçtikleri, araştırma bağlantısıyla
+Courthouse, Akademisyen; avukat olmayanlar için Profesyonel ve Bireysel) ve araçları (ArthurLegal Tapu, ArthurMask, ArthurLegal Hafıza) seçer; seçtikleri, araştırma bağlantısıyla
 birlikte seçtiği yapay zekâ uygulamasına (Claude Desktop, ChatGPT masaüstü ya da ikisi; 3.4.0) kendiliğinden bağlanır.
 Yönetici yetkisi gerekmez. Sonraki sürümler arka planda, imzası
 doğrulanarak sessizce kurulur. İki kurulum aynı paketleri, aynı modülleri ve aynı güncelleme kanalını kullanır.
@@ -96,7 +96,7 @@ paketinde iki kutu Özelleştir ekranında listenin başındadır; zip kurulumu 
    sunabilir.
 
 **Yedek yollar.** (1) Kurulum seçilen her paket için `%USERPROFILE%\ArthurLegal\` altında bir proje klasörü
-hazırlar (`Hukuk Bürosu`, `Kurumsal`, `Courthouse`, `Akademisyen`; içinde `CLAUDE.md`, `SYSTEM_PROMPT.md`,
+hazırlar (`Hukuk Bürosu`, `Kurumsal`, `Courthouse`, `Akademisyen`, `Profesyonel`, `Bireysel`; içinde `CLAUDE.md`, `SYSTEM_PROMPT.md`,
 `knowledge/`; güncelleyici her sürümde yeniler, kullanıcının kendi dosyalarına dokunmaz): Claude'da
 **Projects → New project → Use a folder** ile seçilir. (2) Başlangıç panelindeki kısa talimat bir projenin
 **Instructions** alanına yapıştırılır. (3) Sohbette **+** menüsünden `arthurlegal-yerel` altındaki paketin istemi

@@ -235,7 +235,7 @@ class BuroSimgesiTesti(unittest.TestCase):
         # Azerbaycanca talimat (OXU.txt): Windows'un düğmeleri İngilizce adlarıyla, aynı sırayla.
         oxu = self.derle.ZIP_OXU
         self.assertLess(oxu.index("Unblock (Bloku götür)"), oxu.index("Extract All... (Hamısını çıxar...)"))
-        self.assertIn("3,5", oxu)
+        self.assertIn("3,7", oxu)
         for metin in (self.derle.ZIP_BENIOKU, self.derle.ZIP_README):
             self.assertIn("OXU.txt", metin, "öteki iki dosya Azerbaycanca talimatı gösterir")
         self.assertEqual(oxu.count("\n"), oxu.count("\r\n"), "Not Defteri için CRLF")
@@ -1774,7 +1774,8 @@ class ModulTesti(unittest.TestCase):
         for kotu in ("tapu,mask", "", "adliye,uyap", "courthouse"):
             with self.subTest(kotu=kotu), self.assertRaises(ValueError):
                 ortak.secim_coz(kotu)
-        self.assertEqual(ortak.MODULLER, ("hukuk-burosu", "kurumsal", "adliye", "akademisyen", "tapu", "mask", "hafiza"))
+        self.assertEqual(ortak.MODULLER, ("hukuk-burosu", "kurumsal", "adliye", "akademisyen", "profesyonel", "bireysel",
+                                          "tapu", "mask", "hafiza"))
 
     def test_secim_dosyasi_yoksa_eski_modullerle_surer(self):
         with tempfile.TemporaryDirectory() as t:
@@ -2101,7 +2102,7 @@ class ModulTesti(unittest.TestCase):
 
     def test_zip_kurulumu_modulleri_sorar(self):
         import kur
-        cevaplar = iter(["", "6", "5", "3,5"])
+        cevaplar = iter(["", "9", "7", "3,7"])
         with contextlib.redirect_stdout(io.StringIO()) as cikti:
             self.assertEqual(kur.zip_secimi("tr", None, lambda _: next(cevaplar)), ["adliye", "tapu"])
         self.assertIn("ArthurMask bu yolla kurulamaz", cikti.getvalue())
@@ -2114,7 +2115,7 @@ class ModulTesti(unittest.TestCase):
             self.assertEqual(kur.zip_secimi("tr", None, kapali), ["hukuk-burosu", "kurumsal", "tapu"])
         self.assertEqual(list(kur.MODUL_METNI["tr"]), list(kur.ortak.MODULLER))
         # Azerbaycanca: soru, modül adları ve hata mesajı o dilde; ürün adları aynı.
-        cevaplar = iter(["9", "4,5"])
+        cevaplar = iter(["10", "4,7"])
         with contextlib.redirect_stdout(io.StringIO()) as cikti:
             self.assertEqual(kur.zip_secimi("az", ["adliye"], lambda _: next(cevaplar)), ["akademisyen", "tapu"])
         for metin in ("Hansı modullar quraşdırılsın?", "  1  Hüquq Bürosu - ", "  3  Courthouse - ", "  4  Akademik - ",
@@ -2164,7 +2165,7 @@ class ModulTesti(unittest.TestCase):
                                      "paket kartı ve talimat kartı; sayfa seçilmeyeni gizler")
                 self.assertIn('data-modul="tapu"', html)
                 self.assertIn("d.moduller", html)
-            self.assertIn("3,5", derle.ZIP_BENIOKU)
+            self.assertIn("3,7", derle.ZIP_BENIOKU)
 
     def test_kurulum_betigi_modul_ekrani(self):
         import re
@@ -2177,7 +2178,7 @@ class ModulTesti(unittest.TestCase):
         tanimli = {dil: set(re.findall(rf"^{dil}\.(\w+)=", iss, re.M)) for dil in ("en", "tr", "az")}
         kodlar = re.findall(r"\d: Result := '(\w+)';|else\s+Result := '(Modul\w+)';", iss)
         iletiler = {a or b for a, b in kodlar if (a or b).startswith("Modul")}
-        self.assertEqual(len(iletiler), 7)
+        self.assertEqual(len(iletiler), 9)
         for ileti in iletiler:  # CustomMessage(ModulIletisi(I)) ve ... + 'Aciklama' çalışırken çözülür
             for dil in ("en", "tr", "az"):
                 self.assertIn(ileti, tanimli[dil])

@@ -4,20 +4,26 @@
     "hukuk-burosu": "ArthurLegal-Law-Firm-v*-Public-Release",
     "kurumsal": "ArthurLegal-CorporateAssistant-v*-Public-Release",
     "adliye": "ArthurLegal-Courthouse-v*-Public-Release",
-    "akademisyen": "ArthurLegal-Academician-v*-Public-Release"
+    "akademisyen": "ArthurLegal-Academician-v*-Public-Release",
+    "profesyonel": "ArthurLegal-Professional-v*-Public-Release",
+    "bireysel": "ArthurLegal-Personal-v*-Public-Release"
   },
   "degiskenler": {
     "KURUM": {
       "hukuk-burosu": "[Müvekkil]",
-      "kurumsal": "[ŞİRKET ADI]"
+      "kurumsal": "[ŞİRKET ADI]",
+      "profesyonel": "[ŞİRKET ADI]",
+      "bireysel": "enerji şirketleri"
     },
     "BURO": {
       "hukuk-burosu": "büro",
-      "kurumsal": "[ŞİRKET ADI]"
+      "kurumsal": "[ŞİRKET ADI]",
+      "profesyonel": "[ŞİRKET ADI]"
     },
     "BURO_B": {
       "hukuk-burosu": "Büro",
-      "kurumsal": "[ŞİRKET ADI]"
+      "kurumsal": "[ŞİRKET ADI]",
+      "profesyonel": "[ŞİRKET ADI]"
     },
     "PROFIL": {
       "hukuk-burosu": "`firm-profile.md`",
@@ -25,11 +31,13 @@
     },
     "TESIS": {
       "hukuk-burosu": "[TESİS LOKASYONU]",
-      "kurumsal": "[İşletme Yeri]"
+      "kurumsal": "[İşletme Yeri]",
+      "profesyonel": "[İşletme Yeri]"
     },
     "SANTRAL": {
       "hukuk-burosu": "[ELEKTRİK ÜRETİM İŞTİRAKİ]",
-      "kurumsal": "[ELEKTRİK SANTRALİ]"
+      "kurumsal": "[ELEKTRİK SANTRALİ]",
+      "profesyonel": "[ELEKTRİK SANTRALİ]"
     },
     "ANA_ORTAK": {
       "hukuk-burosu": "[Ana ortak / ilişkili taraf]",
@@ -37,7 +45,8 @@
     },
     "ILISKILI_TARAF": {
       "hukuk-burosu": "[Ana ortak / ilişkili taraf]",
-      "kurumsal": "[İLİŞKİLİ TARAF]"
+      "kurumsal": "[İLİŞKİLİ TARAF]",
+      "profesyonel": "[İLİŞKİLİ TARAF]"
     },
     "UYUM": {
       "hukuk-burosu": "[Uyum Direktörü]",
@@ -47,15 +56,19 @@
       "hukuk-burosu": "müvekkil",
       "kurumsal": "müvekkil",
       "akademisyen": "müvekkil",
-      "adliye": "taraf"
+      "adliye": "taraf",
+      "profesyonel": "kişi",
+      "bireysel": "kişi"
     },
     "TERMINAL": {
       "hukuk-burosu": "[müvekkil terminali]",
-      "kurumsal": "[ŞİRKET ADI] Terminal"
+      "kurumsal": "[ŞİRKET ADI] Terminal",
+      "profesyonel": "[ŞİRKET ADI] Terminal"
     },
     "DEPOLAMA": {
       "hukuk-burosu": "[müvekkil depolama tesisi]",
-      "kurumsal": "[ŞİRKET ADI] Depolama"
+      "kurumsal": "[ŞİRKET ADI] Depolama",
+      "profesyonel": "[ŞİRKET ADI] Depolama"
     },
     "TESIS_ALANI": {
       "hukuk-burosu": "[TESİS LOKASYONU] tesislerindeki",
@@ -125,7 +138,8 @@
     ],
     "ced-rehberi.md": [
       "hukuk-burosu",
-      "kurumsal"
+      "kurumsal",
+      "profesyonel"
     ],
     "cek-hukuku-rehberi.md": [
       "hukuk-burosu",
@@ -141,7 +155,8 @@
     ],
     "damga-vergisi-rehberi.md": [
       "hukuk-burosu",
-      "kurumsal"
+      "kurumsal",
+      "profesyonel"
     ],
     "de-eli-mcp-rehberi.md": [
       "hukuk-burosu",
@@ -173,7 +188,8 @@
     ],
     "excel-output.md": [
       "hukuk-burosu",
-      "kurumsal"
+      "kurumsal",
+      "profesyonel"
     ],
     "fi-finlex-mcp-rehberi.md": [
       "hukuk-burosu",
@@ -225,7 +241,8 @@
     ],
     "idari-yargi-yapisi-rehberi.md": [
       "hukuk-burosu",
-      "kurumsal"
+      "kurumsal",
+      "profesyonel"
     ],
     "ie-statutebook-mcp-rehberi.md": [
       "hukuk-burosu",
@@ -273,7 +290,9 @@
     ],
     "kanun-kisaltmalar.md": [
       "hukuk-burosu",
-      "kurumsal"
+      "kurumsal",
+      "profesyonel",
+      "bireysel"
     ],
     "kap-esirket-webfetch-rehberi.md": [
       "hukuk-burosu",
@@ -295,7 +314,9 @@
       "hukuk-burosu",
       "kurumsal",
       "adliye",
-      "akademisyen"
+      "akademisyen",
+      "profesyonel",
+      "bireysel"
     ],
     "nl-rechtspraak-mcp-rehberi.md": [
       "hukuk-burosu",
@@ -315,7 +336,8 @@
     ],
     "pii-redaksiyon-rehberi.md": [
       "hukuk-burosu",
-      "kurumsal"
+      "kurumsal",
+      "profesyonel"
     ],
     "pl-sejm-mcp-rehberi.md": [
       "hukuk-burosu",
@@ -335,7 +357,8 @@
     ],
     "rekabet-hukuku-rehberi.md": [
       "hukuk-burosu",
-      "kurumsal"
+      "kurumsal",
+      "profesyonel"
     ],
     "resourcecontracts-rehberi.md": [
       "hukuk-burosu",
@@ -351,7 +374,8 @@
     ],
     "seveso-buyuk-kaza-rehberi.md": [
       "hukuk-burosu",
-      "kurumsal"
+      "kurumsal",
+      "profesyonel"
     ],
     "sirbistan-hukuku-rehberi.md": [
       "hukuk-burosu",
@@ -359,7 +383,8 @@
     ],
     "smk-rehberi.md": [
       "hukuk-burosu",
-      "kurumsal"
+      "kurumsal",
+      "profesyonel"
     ],
     "source-catalog.md": [
       "hukuk-burosu",
@@ -373,7 +398,9 @@
       "hukuk-burosu",
       "kurumsal",
       "adliye",
-      "akademisyen"
+      "akademisyen",
+      "profesyonel",
+      "bireysel"
     ],
     "tr-atif-dogrulama-rehberi.md": [
       "hukuk-burosu",
@@ -385,7 +412,8 @@
     ],
     "turkpatent-rehberi.md": [
       "hukuk-burosu",
-      "kurumsal"
+      "kurumsal",
+      "profesyonel"
     ],
     "udrp-domain-rehberi.md": [
       "hukuk-burosu",
@@ -413,7 +441,8 @@
     ],
     "vuk-rehberi.md": [
       "hukuk-burosu",
-      "kurumsal"
+      "kurumsal",
+      "profesyonel"
     ],
     "yaptirim-tarama-rehberi.md": [
       "hukuk-burosu",
@@ -423,7 +452,9 @@
       "hukuk-burosu",
       "kurumsal",
       "adliye",
-      "akademisyen"
+      "akademisyen",
+      "profesyonel",
+      "bireysel"
     ],
     "yunanistan-hukuku-rehberi.md": [
       "hukuk-burosu",

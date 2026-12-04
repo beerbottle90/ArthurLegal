@@ -73,9 +73,11 @@ KURULUM_SAYFASI_MAC = GUVENLI_ONEK + "ArthurLegal#mac"
 GECICI_PAKET_ISARETI = "gecici-paketler.txt"
 
 PROFILLER = {"hukuk-burosu": "Hukuk Bürosu (Law Firm)", "kurumsal": "Kurumsal Asistan (Corporate)",
-             "adliye": "Courthouse (Adliye)", "akademisyen": "Akademisyen (Academician)"}
+             "adliye": "Courthouse (Adliye)", "akademisyen": "Akademisyen (Academician)",
+             "profesyonel": "Profesyonel (Professional)", "bireysel": "Bireysel (Personal)"}
 
-# Kurulumda seçilen modüller (2.5.0). Paketler talimat profilleridir; sıraları varsayılan profilin önceliğidir.
+# Kurulumda seçilen modüller (2.5.0). Paketler talimat profilleridir; sıraları varsayılan profilin önceliğidir:
+# önce dört avukat paketi, sonra avukat olmayanlar için Profesyonel ve Bireysel (T051).
 # Bileşenler: ArthurLegal Tapu, ArthurMask ve ArthurLegal Hafıza (2.6.7; ayrı sunucusu yok, arthurlegal-yerel'in
 # hafiza_ araçlarıdır: hafiza.py). Seçim kurulum klasörünün kökünde durur (moduller.json): güncelleme yalnız
 # surumler\ altına yazar, seçime dokunmaz.
@@ -101,7 +103,7 @@ ONYUKLEME = {
 }
 # İngilizce kurulumun başlangıç rehberinde gösterilen karşılığı (aynı iş; Türkçe metin değişmez).
 PROFILLER_EN = {"hukuk-burosu": "Law Firm", "kurumsal": "Corporate", "adliye": "Courthouse",
-                "akademisyen": "Academician"}
+                "akademisyen": "Academician", "profesyonel": "Professional", "bireysel": "Personal"}
 ONYUKLEME_EN = {
     profil: (
         f"You are the ArthurLegal {ad} assistant. In every chat, before doing anything else, call the "

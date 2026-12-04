@@ -17,7 +17,9 @@
     "hukuk-burosu": "ArthurLegal-Law-Firm-v*-Public-Release",
     "kurumsal": "ArthurLegal-CorporateAssistant-v*-Public-Release",
     "adliye": "ArthurLegal-Courthouse-v*-Public-Release",
-    "akademisyen": "ArthurLegal-Academician-v*-Public-Release"
+    "akademisyen": "ArthurLegal-Academician-v*-Public-Release",
+    "profesyonel": "ArthurLegal-Professional-v*-Public-Release",
+    "bireysel": "ArthurLegal-Personal-v*-Public-Release"
   },
   "python": {
     "surum": "3.12.10",

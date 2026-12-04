@@ -43,7 +43,8 @@ from derle import CIKTI, ortak  # noqa: E402
 KIMLIK = "com.arthurlegal"
 KURULUM_YERI = "/Library/Application Support/ArthurLegal"  # ev klasörüne kurulumda ~/Library/... olur
 MODUL_ILETISI = {"hukuk-burosu": "ModulHukuk", "kurumsal": "ModulKurumsal", "adliye": "ModulAdliye",
-                 "akademisyen": "ModulAkademisyen", "tapu": "ModulTapu", "mask": "ModulMask", "hafiza": "ModulHafiza"}
+                 "akademisyen": "ModulAkademisyen", "profesyonel": "ModulProfesyonel", "bireysel": "ModulBireysel",
+                 "tapu": "ModulTapu", "mask": "ModulMask", "hafiza": "ModulHafiza"}
 # Python'un kurulumda gerekmeyen parçaları (yalnız standart kütüphane kullanılır; test, tkinter ve araçlar yok).
 # lib/libpython3.12.dylib kalır: bin/python3.12 ona bağlıdır.
 ATILACAK = ("lib/python3.12/test", "lib/python3.12/idlelib", "lib/python3.12/tkinter", "lib/python3.12/turtledemo",
@@ -171,7 +172,7 @@ METIN = {
 olan işaretli gelir.</li>
 <li>Bir sonraki ekranlardan birinde <b>kurmak istediğiniz modülleri işaretleyin</b>. Bir modülü seçince ne işe
 yaradığı altta yazar. İlk kurulumda hiçbir kutu işaretli gelmez; <b>en az bir paket</b> gerekir: Hukuk Bürosu,
-Kurumsal Asistan, Courthouse ya da Akademisyen.</li>
+Kurumsal Asistan, Courthouse, Akademisyen, Profesyonel ya da Bireysel.</li>
 <li>Aynı ekranda <b>ArthurLegal yeni arayüz</b> işaretli gelir: ArthurLegal simgesi ArthurLegal Masası'nı seçtiğiniz
 uygulamanın içinde açar. İşareti kaldırırsanız <b>uygulamanın kendi sohbeti (klasik)</b> kurulur.</li>
 <li>Kurulum yalnız sizin kullanıcı hesabınıza yapılır, yönetici şifresi istemez.</li>
@@ -195,7 +196,7 @@ adresinden kurun.</li>
 <li>Modül eklemek, çıkarmak, uygulamayı ya da arayüzü değiştirmek için bu kurulumu yeniden çalıştırın; son seçiminiz
 işaretli gelir.</li></ul>
 <p class="not">Kaldırmak için: Uygulamalar &gt; ArthurLegal &gt; ArthurLegal'i Kaldır.</p>""",
-        "paket_yok": "En az bir paket seçin: Hukuk Bürosu, Kurumsal Asistan, Courthouse ya da Akademisyen. "
+        "paket_yok": "En az bir paket seçin: Hukuk Bürosu, Kurumsal Asistan, Courthouse, Akademisyen, Profesyonel ya da Bireysel. "
                      "Kurulum tamamlanmadı; kurulum dosyasını yeniden açıp bir paket işaretleyin.",
     },
     "en": {
@@ -206,7 +207,7 @@ işaretli gelir.</li></ul>
 Mac comes ticked.</li>
 <li>On one of the next screens, <b>tick the modules you want to install</b>. Select a module to see what it does
 below the list. Nothing is ticked on a first installation; <b>at least one package</b> is needed: Law Firm, Corporate
-Assistant, Courthouse or Academician.</li>
+Assistant, Courthouse, Academician, Professional or Personal.</li>
 <li>On the same screen <b>ArthurLegal new interface</b> comes ticked: the ArthurLegal icon opens ArthurLegal Masası (the
 ArthurLegal desk) inside the app you chose. Untick it for <b>the app's own chat (classic)</b>.</li>
 <li>Setup installs for your user account only and does not ask for an administrator password.</li>
@@ -230,7 +231,7 @@ tool, allow it (<b>Always allow</b> in Claude Desktop).</li>
 <li>To add or remove modules, or to change the app or the interface, run this setup again; your last choice comes
 pre-ticked.</li></ul>
 <p class="not">To uninstall: Applications &gt; ArthurLegal &gt; Uninstall ArthurLegal.</p>""",
-        "paket_yok": "Choose at least one package: Law Firm, Corporate Assistant, Courthouse or Academician. Setup did "
+        "paket_yok": "Choose at least one package: Law Firm, Corporate Assistant, Courthouse, Academician, Professional or Personal. Setup did "
                      "not finish; open the installer again and tick a package.",
     },
     # macOS'un kendi arayüzü Azerbaycanca değildir: klasör ve düğme adları İngilizce yazılır, karşılığı ayraç içinde.

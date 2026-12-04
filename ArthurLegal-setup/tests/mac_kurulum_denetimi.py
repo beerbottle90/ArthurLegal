@@ -30,7 +30,7 @@ MASA = EV / "Desktop"
 CLAUDE = EV / "Library" / "Application Support" / "Claude" / "claude_desktop_config.json"
 AJAN = EV / "Library" / "LaunchAgents" / "com.arthurlegal.guncelleme.plist"
 BURASI = Path(__file__).resolve().parents[1]
-PAKETLER = ("hukuk-burosu", "kurumsal", "adliye", "akademisyen")
+PAKETLER = ("hukuk-burosu", "kurumsal", "adliye", "akademisyen", "profesyonel", "bireysel")
 HAFIZA = EV / "ArthurLegal-Hafiza" / "🔮 850-Companion"  # ArthurLegal Hafıza'nın kasası (Beyin düzeni)
 
 hatalar: list = []
