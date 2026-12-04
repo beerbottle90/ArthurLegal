@@ -80,12 +80,17 @@ PROFIL_ACIKLAMASI = {
     "kurumsal": "şirket içi hukuk birimi işi",
     "adliye": "hâkim ve kalem (mahkeme) işi: gerekçeli karar, tensip, müzekkere, tebligat, duruşma",
     "akademisyen": "hukuk akademisyeninin işi: makale, tez, atıf, dergi seçimi, proje başvurusu",
+    "profesyonel": "avukat olmayan profesyonelin kendi şirketi ya da işi için bilgi: İSG, kamu ilişkileri, startup, yazılım",
+    "bireysel": "avukat olmayan kişinin kendi gündelik hukuki işi için bilgi: kira, tüketici, iş, aile, miras, icra",
 }
 
 _AVUKAT_MASK = ("ArthurMask için SYSTEM_PROMPT'taki kurallar geçerlidir; müvekkil belgesi sohbete doğrudan "
                 "yapıştırılmışsa kullanıcıyı ArthurMask'e yönlendir. UYAP (`arthur-uyap`, salt okunur, maskeli) kuruluysa "
                 "onun kendi talimatı geçerlidir: son gün hesaplanmaz ve sana gün gelmez, takvim kaydı avukatın "
                 "bilgisayarında oluşur.")
+_AVUKAT_DISI_MASK = ("ArthurMask isteğe bağlıdır, kurulumda seçili gelmez. Kuruluysa kişisel veri içeren belge için önerilebilir; "
+                     "kurulu değilse kullanıcıya kimlik numarası, sağlık verisi ya da başkasının kişisel verisini "
+                     "yapıştırmamasını söyle (SYSTEM_PROMPT, Gizlilik). UYAP bu paketlerde yoktur.")
 MASK_MADDESI = {
     "hukuk-burosu": _AVUKAT_MASK,
     "kurumsal": _AVUKAT_MASK,
@@ -95,6 +100,8 @@ MASK_MADDESI = {
     "akademisyen": "ArthurMask kuruluysa kişisel veri içeren belgeler için kullanılabilir; ancak değerlendirme altındaki "
                    "gizli müsvedde, proje önerisi, tez ya da hakem materyali maskeli olsa bile sohbete alınmaz "
                    "(SYSTEM_PROMPT, ÜYZ Kapısı).",
+    "profesyonel": _AVUKAT_DISI_MASK,
+    "bireysel": _AVUKAT_DISI_MASK,
 }
 
 
@@ -262,13 +269,17 @@ class Bilgi:
 
     @staticmethod
     def _profil_dosyasi(profil, h):
-        """Paketin kendi profil dosyası (büro, şirket, mahkeme, akademisyen)."""
+        """Paketin kendi profil dosyası (büro, şirket, mahkeme, akademisyen, profesyonel, bireysel)."""
         if profil == "adliye":
             turler = any(k.startswith("knowledge/profiles/") for k in h)
             return ("mahkeme bilgisi `knowledge/mahkeme-profili.md` dosyasındadır"
                     + ("; mahkeme türüne göre ayrıntı `knowledge/profiles/` altındadır." if turler else "."))
         if profil == "akademisyen":
             return "akademisyen bilgisi `knowledge/akademisyen-profili.md` dosyasındadır."
+        if profil == "profesyonel":
+            return "kullanıcı ve şirket bilgisi `knowledge/profesyonel-profili.md` dosyasındadır."
+        if profil == "bireysel":
+            return "kullanıcı bilgisi `knowledge/bireysel-profili.md` dosyasındadır."
         return "büro bilgisi `knowledge/firm-profile.md` (Corporate'ta `knowledge/company-profile.md`) dosyasındadır."
 
     def talimat(self, profil):
@@ -545,7 +556,9 @@ class Uzak:
 
 TALIMAT_KONULARI = "Türk veya yabancı hukuk, sözleşme, dilekçe, mevzuat, içtihat, süre, KVKK, iş, vergi, ceza, idare, şirketler, tapu, UYAP"
 EK_KONULAR = {"adliye": "gerekçeli karar, tensip, müzekkere, tebligat, duruşma, dosya belgesi",
-              "akademisyen": "makale, tez, atıf, dergi, proje başvurusu"}
+              "akademisyen": "makale, tez, atıf, dergi, proje başvurusu",
+              "profesyonel": "iş sağlığı ve güvenliği, kamu ilişkileri, şirket kuruluşu, yazılım lisansı, kendi şirketinin uyumu",
+              "bireysel": "kira, tüketici, işçi hakları, aile, miras, trafik kazası, komşu, icra, idareye başvuru"}
 
 
 def yerel_araclar(profiller, varsayilan):
@@ -1108,6 +1121,11 @@ class Sunucu:
         if hasattr(al_arayuz, "dosya_araci"):
             yetenekler.append("al_dosya")
         yetenekler.append("al_guncelleme")
+        # Kurulumun kimliği (T051): moduller.json'daki seçim, alanı olmayan eski kurulumda paketlerden türetilen (Setup r2
+        # ile aynı kural, ortak.kimlik). Masa avukat olmayan kimlikte UYAP ve avukata özgü ekranları gizler. Eski arayüz
+        # kopyası alanı tanımaz, gönderilmez.
+        if hasattr(al_arayuz, "kimlik_gecerli"):
+            ek["kimlik"] = ortak.kimlik()
         if self.canli is not None:
             yetenekler.append("al_masa_durumu")
             if self.ev == "chatgpt":

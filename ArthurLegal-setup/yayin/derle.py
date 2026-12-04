@@ -308,13 +308,16 @@ def lisans_yaz(k: dict, hedef: Path) -> None:
         (hedef / dosya).write_bytes(BOM + metin.replace("\r\n", "\n").replace("\n", "\r\n").encode("utf-8"))
 
 
-REHBER_KIMLIGI = {"hukuk-burosu": "hukuk", "kurumsal": "kurumsal", "adliye": "adliye", "akademisyen": "akademisyen"}
+REHBER_KIMLIGI = {"hukuk-burosu": "hukuk", "kurumsal": "kurumsal", "adliye": "adliye", "akademisyen": "akademisyen",
+                  "profesyonel": "profesyonel", "bireysel": "bireysel"}
 KART_BASLIGI = {"tr": {"hukuk-burosu": "Hukuk Bürosu (Law Firm)", "kurumsal": "Kurumsal Asistan (Corporate)",
-                       "adliye": "Courthouse (Adliye)", "akademisyen": "Akademisyen (Academician)"},
+                       "adliye": "Courthouse (Adliye)", "akademisyen": "Akademisyen (Academician)",
+                       "profesyonel": "Profesyonel (Professional)", "bireysel": "Bireysel (Personal)"},
                 "en": {"hukuk-burosu": "Law Firm", "kurumsal": "Corporate Assistant", "adliye": "Courthouse",
-                       "akademisyen": "Academician"},
+                       "akademisyen": "Academician", "profesyonel": "Professional", "bireysel": "Personal"},
                 "az": {"hukuk-burosu": "Hüquq Bürosu (Law Firm)", "kurumsal": "Korporativ Köməkçi (Corporate)",
-                       "adliye": "Courthouse (Məhkəmə)", "akademisyen": "Akademik (Academician)"}}
+                       "adliye": "Courthouse (Məhkəmə)", "akademisyen": "Akademik (Academician)",
+                       "profesyonel": "Peşəkar (Professional)", "bireysel": "Fərdi (Personal)"}}
 # Talimatın kendisi Claude'a verilir: Azerbaycanca sayfada Türkçe talimat kopyalanır (paketler Türk hukuku içindir).
 KOPYALA_DUGMESI = {"tr": "Talimatı kopyala", "en": "Copy instructions", "az": "Təlimatı kopyala"}
 
@@ -374,7 +377,7 @@ ZIP_BENIOKU = (
     "2. Zip dosyasına sağ tıklayın, Tümünü Ayıkla... ve Ayıkla'yı seçin (zip içinden çalıştırmayın).\r\n"
     "3. Açılan klasörde KUR dosyasına (Windows Komut Dosyası) çift tıklayın. Yönetici yetkisi gerekmez.\r\n"
     "   Siyah pencere modülleri sorar: kurmak istediklerinizin numaralarını virgülle yazıp Enter'a basın\r\n"
-    "   (ör. hâkim ve kalem için Courthouse ve Tapu: 3,5). Sonra yapay zekâ uygulamasını sorar:\r\n"
+    "   (ör. hâkim ve kalem için Courthouse ve Tapu: 3,7). Sonra yapay zekâ uygulamasını sorar:\r\n"
     "   Claude Desktop, ChatGPT ya da ikisi (numarayı yazıp Enter'a basın).\r\n"
     "4. Kurulum bitince masaüstündeki ArthurLegal simgesine (Courthouse ya da Akademisyen seçtiyseniz\r\n"
     "   onların simgesine) çift tıklayın; seçtiğiniz uygulama (Claude Desktop ya da ChatGPT) açılır,\r\n"
@@ -395,7 +398,7 @@ ZIP_README = (
     "2. Right-click the zip file, choose Extract All... and then Extract (do not run it from inside the zip).\r\n"
     "3. In the folder that opens, double-click KUR (Windows Command Script). No administrator rights are needed.\r\n"
     "   The black window asks for the modules: type the numbers of the ones you want, separated by commas,\r\n"
-    "   and press Enter (e.g. Courthouse and Tapu for judges and court clerks: 3,5). Then it asks for the\r\n"
+    "   and press Enter (e.g. Courthouse and Tapu for judges and court clerks: 3,7). Then it asks for the\r\n"
     "   AI app: Claude Desktop, ChatGPT or both (type the number and press Enter).\r\n"
     "4. When setup finishes, double-click the ArthurLegal icon on the desktop (or the Courthouse or\r\n"
     "   Academician icon if you chose those); the app you chose (Claude Desktop or ChatGPT) opens, type\r\n"
@@ -421,7 +424,7 @@ ZIP_OXU = (
     "   (faylı zip-in içindən işə salmayın).\r\n"
     "3. Açılan qovluqda KUR faylına (Windows Command Script) iki dəfə klikləyin. Administrator hüquqları\r\n"
     "   tələb olunmur. Qara pəncərə modulları soruşur: quraşdırmaq istədiklərinizin nömrələrini vergüllə\r\n"
-    "   yazıb Enter düyməsini basın (məs. hakim və məhkəmə dəftərxanası üçün Courthouse və Tapu: 3,5).\r\n"
+    "   yazıb Enter düyməsini basın (məs. hakim və məhkəmə dəftərxanası üçün Courthouse və Tapu: 3,7).\r\n"
     "   Sonra süni intellekt tətbiqini soruşur: Claude Desktop, ChatGPT və ya hər ikisi (nömrəni yazıb\r\n"
     "   Enter düyməsini basın).\r\n"
     "4. Quraşdırma bitəndə iş masasındakı ArthurLegal nişanına (Courthouse və ya Akademik seçmisinizsə,\r\n"

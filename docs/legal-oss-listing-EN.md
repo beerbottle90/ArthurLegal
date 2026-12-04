@@ -130,22 +130,27 @@ each with its own `LICENSE` file ([`arthur-tr-hukuk-mcp`](https://github.com/bee
 [`hesap-mcp`](https://github.com/beerbottle90/arthurlegal-mcp/tree/master/hesap-mcp));
 the second German backend (legislation search, case law, parliamentary papers) is
 [`de-eli-mcp`](https://github.com/matematicsolutions/de-eli-mcp) under the Apache-2.0 license.
-The proprietary package license below covers the ArthurLegal packages themselves,
-not these components.
+The package license below (ArthurLegal Proprietary Non-Commercial License) covers the
+ArthurLegal packages themselves, not these components.
 
 ## License
 
-**Proprietary — Non-Commercial Use Only. All Rights Reserved.**
+**Open source, non-commercial. License: ArthurLegal Proprietary Non-Commercial License; the binding text is [LICENSE](https://github.com/beerbottle90/ArthurLegal/blob/main/LICENSE).**
 
-Source-available but not open source. Commercial use is prohibited; within that
-limit, use, running and modification for non-commercial purposes are permitted.
+Free for lawyers and legal professionals in Türkiye, and for people seeking information about their own matters;
+non-commercial, open source. Commercial use is prohibited; within that limit, use, running and modification for non-commercial purposes are permitted.
 
 Expressly **not** commercial use: use by in-house counsel or any member of an
 in-house legal department in the ordinary course of their duties; use by a law
 firm employee — partner, associate, trainee, paralegal — in the ordinary course
 of their duties, including work for the firm's clients; personal use by a natural
-person; and modifications made by or commissioned for such permitted use, where
-not distributed.
+person; modifications made by or commissioned for such permitted use, where not
+distributed; and own matters use by a natural person who is not a lawyer, or by
+the staff of a company, public body or other organisation, to inform themselves
+about the law that applies to their own matters or their organisation's own
+work, including preparing documents for those matters, provided that the
+Software is not used to give legal opinions to, or to prepare documents for, any
+other person.
 
 Revenue earned from the *legal services* in which the software is used does not
 make that use commercial. What is prohibited is commercializing **the software

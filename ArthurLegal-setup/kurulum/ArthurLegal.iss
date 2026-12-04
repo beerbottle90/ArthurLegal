@@ -185,6 +185,18 @@ az.ModulAkademisyen=Akademik
 en.ModulAkademisyenAciklama=For legal academics: literature, citation checks, journal choice, publication ethics.
 tr.ModulAkademisyenAciklama=Hukuk akademisyenleri için literatür, atıf doğrulama, dergi seçimi, yayın etiği.
 az.ModulAkademisyenAciklama=Hüquqşünas akademiklər üçün ədəbiyyat, istinadların yoxlanması, jurnal seçimi, nəşr etikası.
+en.ModulProfesyonel=Professional
+tr.ModulProfesyonel=Profesyonel
+az.ModulProfesyonel=Peşəkar
+en.ModulProfesyonelAciklama=For non lawyers, their own company or work: occupational safety, public affairs, startups, software. Free for now.
+tr.ModulProfesyonelAciklama=Avukat olmayanlar için kendi şirketi ya da işi: iş sağlığı ve güvenliği, kamu ilişkileri, startup, yazılım. Şimdilik ücretsiz.
+az.ModulProfesyonelAciklama=Vəkil olmayanlar üçün öz şirkəti ya da işi: əməyin mühafizəsi, dövlət qurumları ilə əlaqələr, startap, proqram təminatı. Hələlik pulsuzdur.
+en.ModulBireysel=Personal
+tr.ModulBireysel=Bireysel
+az.ModulBireysel=Fərdi
+en.ModulBireyselAciklama=For non lawyers, their own everyday matters: rent, consumer, work, family, inheritance, enforcement.
+tr.ModulBireyselAciklama=Avukat olmayanlar için kendi gündelik işi: kira, tüketici, iş, aile, miras, icra.
+az.ModulBireyselAciklama=Vəkil olmayanlar üçün öz gündəlik işi: kirayə, istehlakçı, əmək, ailə, miras, icra.
 en.ModulTapu=ArthurLegal Tapu
 tr.ModulTapu=ArthurLegal Tapu
 az.ModulTapu=ArthurLegal Tapu
@@ -213,12 +225,12 @@ az.ModulMaskKuruluAciklama=Bu kompüterdə quraşdırılıb; yeniləmələri öz
 en.ModulMaskUyap=With Law Firm or Corporate, the UYAP Dashboard comes too.
 tr.ModulMaskUyap=Hukuk Bürosu ya da Kurumsal ile UYAP Dashboard da gelir.
 az.ModulMaskUyap=Hüquq Bürosu və ya Korporativ Köməkçi ilə birlikdə UYAP Dashboard da gəlir.
-en.ModulPaketGerekli=Choose at least one package: Law Firm, Corporate Assistant, Courthouse or Academician.
-tr.ModulPaketGerekli=En az bir paket seçin: Hukuk Bürosu, Kurumsal Asistan, Courthouse ya da Akademisyen.
-az.ModulPaketGerekli=Ən azı bir paket seçin: Hüquq Bürosu, Korporativ Köməkçi, Courthouse və ya Akademik.
-en.ModulGecersiz=Invalid /MODULLER value: %1%n%nUse a comma-separated list with at least one package, for example /MODULLER=adliye,tapu,mask. Modules: hukuk-burosu, kurumsal, adliye, akademisyen, tapu, mask, hafiza.
-tr.ModulGecersiz=Geçersiz /MODULLER değeri: %1%n%nEn az bir paket içeren, virgülle ayrılmış bir liste verin, örneğin /MODULLER=adliye,tapu,mask. Modüller: hukuk-burosu, kurumsal, adliye, akademisyen, tapu, mask, hafiza.
-az.ModulGecersiz=Yanlış /MODULLER dəyəri: %1%n%nƏn azı bir paketi olan, vergüllə ayrılmış siyahı verin, məsələn /MODULLER=adliye,tapu,mask. Modullar: hukuk-burosu, kurumsal, adliye, akademisyen, tapu, mask, hafiza.
+en.ModulPaketGerekli=Choose at least one package: Law Firm, Corporate Assistant, Courthouse, Academician, Professional or Personal.
+tr.ModulPaketGerekli=En az bir paket seçin: Hukuk Bürosu, Kurumsal Asistan, Courthouse, Akademisyen, Profesyonel ya da Bireysel.
+az.ModulPaketGerekli=Ən azı bir paket seçin: Hüquq Bürosu, Korporativ Köməkçi, Courthouse, Akademik, Peşəkar və ya Fərdi.
+en.ModulGecersiz=Invalid /MODULLER value: %1%n%nUse a comma-separated list with at least one package, for example /MODULLER=adliye,tapu,mask. Modules: hukuk-burosu, kurumsal, adliye, akademisyen, profesyonel, bireysel, tapu, mask, hafiza.
+tr.ModulGecersiz=Geçersiz /MODULLER değeri: %1%n%nEn az bir paket içeren, virgülle ayrılmış bir liste verin, örneğin /MODULLER=adliye,tapu,mask. Modüller: hukuk-burosu, kurumsal, adliye, akademisyen, profesyonel, bireysel, tapu, mask, hafiza.
+az.ModulGecersiz=Yanlış /MODULLER dəyəri: %1%n%nƏn azı bir paketi olan, vergüllə ayrılmış siyahı verin, məsələn /MODULLER=adliye,tapu,mask. Modullar: hukuk-burosu, kurumsal, adliye, akademisyen, profesyonel, bireysel, tapu, mask, hafiza.
 en.ModulOzet=Modules:
 tr.ModulOzet=Modüller:
 az.ModulOzet=Modullar:
@@ -261,6 +273,66 @@ az.MasaAc_ikisi=Başlanğıc panelini aç (masa Claude Desktop-da və ya ChatGPT
 en.ChatGPTBaslat=Start ChatGPT
 tr.ChatGPTBaslat=ChatGPT'yi başlat
 az.ChatGPTBaslat=ChatGPT-ni başlat
+; "Kimsiniz?" ekranı (T051, A27): lisanstan hemen sonra, tek seçim (Kod: KimlikSayfasiOlustur). Seçim modül ekranını
+; önden doldurur; Profesyonel ve Bireysel yalnız kendi paketini ve araçları görür. Kısa metinler istemci/kur.py'deki
+; KIMLIK_METNI ile aynı tutulur (zip kurulumunun sorusu). macOS kurulumu da Kimlik* metinlerini okur.
+en.KimlikBaslik=Who are you?
+tr.KimlikBaslik=Kimsiniz?
+az.KimlikBaslik=Siz kimsiniz?
+en.KimlikAciklama=ArthurLegal is installed for your choice. Choose one; run setup again later to change.
+tr.KimlikAciklama=ArthurLegal seçiminize göre kurulur. Birini seçin; sonra kurulumu yeniden çalıştırıp değiştirebilirsiniz.
+az.KimlikAciklama=ArthurLegal seçiminizə görə quraşdırılır. Birini seçin; sonra quraşdırmanı yenidən işə salıb dəyişə bilərsiniz.
+en.Kimlik_avukat=Lawyer
+tr.Kimlik_avukat=Avukat
+az.Kimlik_avukat=Vəkil
+en.Kimlik_avukatAciklama=Lawyer or trainee registered with a bar.
+tr.Kimlik_avukatAciklama=Baroya kayıtlı avukat ve stajyer.
+az.Kimlik_avukatAciklama=Vəkillər kollegiyasına üzv vəkil və stajçı.
+en.Kimlik_sirket=In-house lawyer
+tr.Kimlik_sirket=Şirket hukukçusu
+az.Kimlik_sirket=Şirkət hüquqşünası
+en.Kimlik_sirketAciklama=Lawyer or legal counsel in a company or institution.
+tr.Kimlik_sirketAciklama=Şirket ya da kurum hukuk biriminde avukat ve hukukçu.
+az.Kimlik_sirketAciklama=Şirkətin və ya qurumun hüquq şöbəsində vəkil və hüquqşünas.
+en.Kimlik_adliye=Judge or court clerk
+tr.Kimlik_adliye=Hâkim ve kalem
+az.Kimlik_adliye=Hakim və dəftərxana
+en.Kimlik_adliyeAciklama=Judge, prosecutor or court registry.
+tr.Kimlik_adliyeAciklama=Hâkim, savcı ve mahkeme kalemi.
+az.Kimlik_adliyeAciklama=Hakim, prokuror və məhkəmə dəftərxanası.
+en.Kimlik_akademisyen=Academician
+tr.Kimlik_akademisyen=Akademisyen
+az.Kimlik_akademisyen=Akademik
+en.Kimlik_akademisyenAciklama=Legal academic or researcher.
+tr.Kimlik_akademisyenAciklama=Hukuk akademisyeni ve araştırmacı.
+az.Kimlik_akademisyenAciklama=Hüquq akademiki və tədqiqatçı.
+en.Kimlik_profesyonel=Professional
+tr.Kimlik_profesyonel=Profesyonel
+az.Kimlik_profesyonel=Peşəkar
+en.Kimlik_profesyonelAciklama=Not a lawyer; information for your own company or work (occupational safety, public affairs, startups, software).
+tr.Kimlik_profesyonelAciklama=Avukat değilim; kendi şirketim ya da işim için bilgi (iş sağlığı ve güvenliği, kamu ilişkileri, startup, yazılım).
+az.Kimlik_profesyonelAciklama=Vəkil deyiləm; öz şirkətim və ya işim üçün məlumat (əməyin mühafizəsi, dövlət qurumları ilə əlaqələr, startap, proqram təminatı).
+en.Kimlik_bireysel=Personal
+tr.Kimlik_bireysel=Bireysel
+az.Kimlik_bireysel=Fərdi
+en.Kimlik_bireyselAciklama=Not a lawyer; information for your own everyday matter (rent, consumer, work, family, inheritance).
+tr.Kimlik_bireyselAciklama=Avukat değilim; kendi gündelik işim için bilgi (kira, tüketici, iş, aile, miras).
+az.Kimlik_bireyselAciklama=Vəkil deyiləm; öz gündəlik işim üçün məlumat (kirayə, istehlakçı, əmək, ailə, miras).
+en.KimlikGerekli=Choose who you are to continue.
+tr.KimlikGerekli=Devam etmek için kim olduğunuzu seçin.
+az.KimlikGerekli=Davam etmək üçün kim olduğunuzu seçin.
+en.KimlikGecersiz=Invalid /KIMLIK value: %1%n%nUse one of: avukat, sirket, adliye, akademisyen, profesyonel, bireysel.
+tr.KimlikGecersiz=Geçersiz /KIMLIK değeri: %1%n%nŞunlardan birini yazın: avukat, sirket, adliye, akademisyen, profesyonel, bireysel.
+az.KimlikGecersiz=Yanlış /KIMLIK dəyəri: %1%n%nBunlardan birini yazın: avukat, sirket, adliye, akademisyen, profesyonel, bireysel.
+en.KimlikUyumsuz=/MODULLER does not fit /KIMLIK=%1.%n%nprofesyonel and bireysel take only their own package and the tools tapu, mask and hafiza.
+tr.KimlikUyumsuz=/MODULLER, /KIMLIK=%1 ile uyuşmuyor.%n%nprofesyonel ve bireysel yalnız kendi paketini ve tapu, mask, hafiza araçlarını alır.
+az.KimlikUyumsuz=/MODULLER /KIMLIK=%1 ilə uyğun gəlmir.%n%nprofesyonel və bireysel yalnız öz paketini və tapu, mask, hafiza alətlərini alır.
+en.KimlikOzet=Who you are:
+tr.KimlikOzet=Kimsiniz:
+az.KimlikOzet=Siz kimsiniz:
+en.MaskOlmadanKurGenel=Install ArthurLegal without ArthurMask for now? ArthurMask is downloaded again in the background at the next update check.
+tr.MaskOlmadanKurGenel=ArthurLegal şimdilik ArthurMask olmadan kurulsun mu? ArthurMask bir sonraki güncelleme denetiminde arka planda yeniden indirilir.
+az.MaskOlmadanKurGenel=ArthurLegal hələlik ArthurMask olmadan quraşdırılsın? ArthurMask növbəti yeniləmə yoxlamasında arxa planda yenidən yüklənir.
 ; Asistan ekranı (16.11.2026, K21): lisanstan sonra, modüllerden önce (Kod: AsistanSayfasiOlustur). Bu bilgisayarda
 ; kurulu olan önden işaretli gelir; en az biri gerekir. macOS kurulumu da Asistan* metinlerini okur.
 en.AsistanBaslik=Choose your AI app
@@ -388,15 +460,27 @@ Type: filesandordirs; Name: "{app}"
 
 [Code]
 const
-  MODUL_SAYISI = 7;
+  MODUL_SAYISI = 9;
+  KIMLIK_SAYISI = 6;
   { 2.5.0'dan önceki kurulumların modülleri (ortak.ESKI_SECIM): seçim verilmeyen sessiz kurulum bunlarla sürer. }
   ESKI_SECIM = 'hukuk-burosu,kurumsal,tapu,mask';
 
 var
   IndirmeSayfasi: TDownloadWizardPage;
   MaskIndirildi: Boolean;
+  KimlikSayfasi: TWizardPage;
+  KimlikSecenegi: array[0..5] of TNewRadioButton;
+  { "Kimsiniz?" seçimi (T051): ortak.KIMLIKLER'den biri. kur.py'ye --kimlik ile geçer; önceki veri olarak saklanır.
+    KimlikUygulanan: modül ekranının en son hangi kimliğe göre doldurulduğu (kimlik değişmedikçe seçime dokunulmaz).
+    KimlikYaz: kimlik açıkça seçildi ya da verildi; yalnız o zaman kaydedilir. Kimlik alanı olmayan eski kurulumun
+    sessiz yeniden kurulumu türetilen kimliği yazmaz, hiçbir şey sormaz. ModullerVerildi: /MODULLER verildi, ön seçim
+    uygulanmaz. }
+  Kimlik, KimlikUygulanan: String;
+  KimlikYaz, ModullerVerildi: Boolean;
   ModulSayfasi: TWizardPage;
-  ModulKutusu: array[0..6] of TNewCheckBox;
+  ModulKutusu: array[0..8] of TNewCheckBox;
+  ModulAciklamasi: array[0..8] of TNewStaticText;
+  PaketBasligi, AracBasligi: TNewStaticText;
   { Seçilen modüller, virgüllü ve ortak.MODULLER sırasıyla (ör. "adliye,tapu,mask"). kur.py'ye --moduller ile geçer;
     önceki veri olarak saklanır, kurulum yeniden açılınca işaretli gelir. }
   Secim: String;
@@ -463,7 +547,7 @@ begin
   Result := True;
 end;
 
-{ Modüller ortak.MODULLER sırasıyla: dört paket, sonra Tapu, ArthurMask ve ArthurLegal Hafıza. }
+{ Modüller ortak.MODULLER sırasıyla: dört avukat paketi, Profesyonel ve Bireysel, sonra Tapu, ArthurMask ve ArthurLegal Hafıza. }
 function ModulKodu(I: Integer): String;
 begin
   case I of
@@ -471,8 +555,10 @@ begin
     1: Result := 'kurumsal';
     2: Result := 'adliye';
     3: Result := 'akademisyen';
-    4: Result := 'tapu';
-    5: Result := 'mask';
+    4: Result := 'profesyonel';
+    5: Result := 'bireysel';
+    6: Result := 'tapu';
+    7: Result := 'mask';
   else
     Result := 'hafiza';
   end;
@@ -485,8 +571,10 @@ begin
     1: Result := 'ModulKurumsal';
     2: Result := 'ModulAdliye';
     3: Result := 'ModulAkademisyen';
-    4: Result := 'ModulTapu';
-    5: Result := 'ModulMask';
+    4: Result := 'ModulProfesyonel';
+    5: Result := 'ModulBireysel';
+    6: Result := 'ModulTapu';
+    7: Result := 'ModulMask';
   else
     Result := 'ModulHafiza';
   end;
@@ -513,9 +601,9 @@ end;
 
 function DerlemedeVar(I: Integer): Boolean;
 begin
-  if I <= 3 then
+  if I <= 5 then
     Result := ListedeVar('{#Paketler}', ModulKodu(I))
-  else if I = 4 then
+  else if I = 6 then
     Result := '{#TapuVar}' = '1'
   else
     Result := True;
@@ -526,9 +614,96 @@ var
   I: Integer;
 begin
   Result := False;
-  for I := 0 to 3 do
+  for I := 0 to 5 do
     if ListedeVar(Liste, ModulKodu(I)) then
       Result := True;
+end;
+
+{ Kimlikler ortak.KIMLIKLER sırasıyla; I'inci kimliğin paketi ModulKodu(I)'dir (ortak.KIMLIK_PAKETI). Avukat olmayan iki
+  kimliğin kodu paketinin koduyla aynıdır. }
+function KimlikKodu(I: Integer): String;
+begin
+  case I of
+    0: Result := 'avukat';
+    1: Result := 'sirket';
+    2: Result := 'adliye';
+    3: Result := 'akademisyen';
+    4: Result := 'profesyonel';
+  else
+    Result := 'bireysel';
+  end;
+end;
+
+function KimlikIndeksi(const K: String): Integer;
+var
+  I: Integer;
+begin
+  Result := -1;
+  for I := 0 to KIMLIK_SAYISI - 1 do
+    if KimlikKodu(I) = K then
+      Result := I;
+end;
+
+function AvukatOlmayan(const K: String): Boolean;
+begin
+  Result := (K = 'profesyonel') or (K = 'bireysel');
+end;
+
+{ ortak.gorunen_moduller: avukat olmayan kimlik yalnız kendi paketini ve araçları (Tapu, ArthurMask, Hafıza) görür. }
+function KimligeGorunur(const K: String; I: Integer): Boolean;
+begin
+  Result := (not AvukatOlmayan(K)) or (I >= 6) or (ModulKodu(I) = K);
+end;
+
+{ ortak.secim_kimlige_uygun }
+function SecimKimligeUygun(const Liste, K: String): Boolean;
+var
+  I: Integer;
+begin
+  Result := True;
+  for I := 0 to MODUL_SAYISI - 1 do
+    if ListedeVar(Liste, ModulKodu(I)) and not KimligeGorunur(K, I) then
+      Result := False;
+end;
+
+{ ortak.kimlik_turet: ilk paketin (önce avukat paketleri) kimliği; paket yoksa boş. }
+function KimlikTuret(const Liste: String): String;
+var
+  I: Integer;
+begin
+  Result := '';
+  for I := KIMLIK_SAYISI - 1 downto 0 do
+    if ListedeVar(Liste, ModulKodu(I)) then
+      Result := KimlikKodu(I);
+end;
+
+{ ortak.kimlik_on_secimi: önceki seçim kimliğin paketini taşıyor ve ona uyuyorsa kalır. Değilse kimliğin paketi
+  işaretlenir; avukat kimliğinde önceki seçimin avukat paketleri ve araçları kalır, avukat olmayan iki paket kalkar;
+  avukat olmayan kimlikte araçlar önden işaretlenmez. }
+function KimlikOnSecimi(const K, Onceki: String): String;
+var
+  I: Integer;
+  Paket: String;
+begin
+  Paket := ModulKodu(KimlikIndeksi(K));
+  if ListedeVar(Onceki, Paket) and SecimKimligeUygun(Onceki, K) then
+  begin
+    Result := Onceki;
+    exit;
+  end;
+  if AvukatOlmayan(K) then
+  begin
+    Result := Paket;
+    exit;
+  end;
+  Result := '';
+  for I := 0 to MODUL_SAYISI - 1 do
+    if (ModulKodu(I) = Paket) or (ListedeVar(Onceki, ModulKodu(I)) and not AvukatOlmayan(ModulKodu(I))) then
+    begin
+      if Result <> '' then
+        Result := Result + ',';
+      Result := Result + ModulKodu(I);
+    end;
 end;
 
 { "Adliye, tapu;mask" gibi bir listeyi doğrular ve sıraya koyar. Bilinmeyen ad, bu derlemede olmayan modül ya da
@@ -560,12 +735,29 @@ begin
 end;
 
 { BT'nin sessiz dağıtımı için: ArthurLegal-Kurulum.exe /VERYSILENT /MODULLER=adliye,tapu,mask /ARAYUZ=klasik
-  /ASISTAN=claude|chatgpt|ikisi }
+  /ASISTAN=claude|chatgpt|ikisi /KIMLIK=avukat|sirket|adliye|akademisyen|profesyonel|bireysel. /KIMLIK verilip
+  /MODULLER verilmezse modüller kimliğin ön seçimidir; ikisi birlikte verilirse uyuşmalıdır. }
 function InitializeSetup: Boolean;
 var
   Param, Temiz: String;
 begin
   Result := True;
+  Param := Lowercase(Trim(ExpandConstant('{param:KIMLIK|}')));
+  if Param <> '' then
+  begin
+    if (KimlikIndeksi(Param) >= 0) and DerlemedeVar(KimlikIndeksi(Param)) then
+    begin
+      Kimlik := Param;
+      KimlikYaz := True;
+    end
+    else
+    begin
+      Log('Geçersiz /KIMLIK: ' + Param);
+      SuppressibleMsgBox(FmtMessage(CustomMessage('KimlikGecersiz'), [Param]), mbCriticalError, MB_OK, IDOK);
+      Result := False;
+      exit;
+    end;
+  end;
   Param := Lowercase(Trim(ExpandConstant('{param:ASISTAN|}')));
   if Param <> '' then
   begin
@@ -596,11 +788,21 @@ begin
   if Param = '' then
     exit;
   if SecimiDogrula(Param, Temiz) then
-    Secim := Temiz
+  begin
+    Secim := Temiz;
+    ModullerVerildi := True;
+  end
   else
   begin
     Log('Geçersiz /MODULLER: ' + Param);
     SuppressibleMsgBox(FmtMessage(CustomMessage('ModulGecersiz'), [Param]), mbCriticalError, MB_OK, IDOK);
+    Result := False;
+    exit;
+  end;
+  if (Kimlik <> '') and not SecimKimligeUygun(Secim, Kimlik) then
+  begin
+    Log('/MODULLER /KIMLIK ile uyuşmuyor: ' + Secim + ' / ' + Kimlik);
+    SuppressibleMsgBox(FmtMessage(CustomMessage('KimlikUyumsuz'), [Kimlik]), mbCriticalError, MB_OK, IDOK);
     Result := False;
   end;
 end;
@@ -614,48 +816,97 @@ begin
     ModulKutusu[I].Checked := not ModulKutusu[I].Checked;
 end;
 
+{ Modül ekranını seçilen kimliğe göre dizer (her açılışta; Kod: CurPageChanged): kimliğe görünmeyen kutular gizlenir ve
+  işaretleri kalkar (avukat olmayan kimlik avukat paketlerini, Courthouse'u ve öteki avukat olmayan paketi görmez),
+  görünenler yukarı kayar. Avukat olmayan kimliğin kendi paketi işaretli ve kilitlidir: ondan başka paketi yoktur.
+  ArthurMask'in açıklamasındaki UYAP Dashboard cümlesi yalnız avukat kimliklerinde görünür. }
+procedure ModulYerlesimi;
+var
+  I, Ust: Integer;
+  Gorunur, PaketGoruldu, AracGoruldu: Boolean;
+begin
+  Ust := 0;
+  PaketGoruldu := False;
+  AracGoruldu := False;
+  for I := 0 to MODUL_SAYISI - 1 do
+  begin
+    if ModulKutusu[I] = nil then
+      continue;
+    Gorunur := KimligeGorunur(Kimlik, I);
+    ModulKutusu[I].Visible := Gorunur;
+    ModulAciklamasi[I].Visible := Gorunur;
+    if not Gorunur then
+    begin
+      ModulKutusu[I].Checked := False;
+      continue;
+    end;
+    if (I <= 5) and AvukatOlmayan(Kimlik) then
+    begin
+      ModulKutusu[I].Checked := True;
+      ModulKutusu[I].Enabled := False;
+    end
+    else if I <= 5 then
+      ModulKutusu[I].Enabled := True;
+    if (I = 7) and ('{#UyapVar}' = '1') then
+    begin
+      if MaskKurulu then
+        ModulAciklamasi[I].Caption := CustomMessage('ModulMaskKuruluAciklama')
+      else
+        ModulAciklamasi[I].Caption := CustomMessage('ModulMaskAciklama');
+      if not AvukatOlmayan(Kimlik) then
+        ModulAciklamasi[I].Caption := ModulAciklamasi[I].Caption + ' ' + CustomMessage('ModulMaskUyap');
+      ModulAciklamasi[I].AdjustHeight;
+    end;
+    if ((I <= 5) and not PaketGoruldu) or ((I >= 6) and not AracGoruldu) then
+    begin
+      if Ust > 0 then
+        Ust := Ust + ScaleY(2);
+      if I <= 5 then
+      begin
+        PaketBasligi.Top := Ust;
+        Ust := Ust + PaketBasligi.Height + ScaleY(4);
+        PaketGoruldu := True;
+      end
+      else
+      begin
+        AracBasligi.Top := Ust;
+        Ust := Ust + AracBasligi.Height + ScaleY(4);
+        AracGoruldu := True;
+      end;
+    end;
+    ModulKutusu[I].Top := Ust;
+    ModulAciklamasi[I].Top := Ust + ModulKutusu[I].Height;
+    Ust := ModulAciklamasi[I].Top + ModulAciklamasi[I].Height + ScaleY(5);
+  end;
+  PaketBasligi.Visible := PaketGoruldu;
+  AracBasligi.Visible := AracGoruldu;
+  Log(Format('Modül sayfası (%s): içerik %d, yüzey %d piksel yüksekliğinde', [Kimlik, Ust, ModulSayfasi.SurfaceHeight]));
+end;
+
 { Lisanstan sonraki sayfa: her modül bir onay kutusu (kalın) ve altında kısa açıklama (gri). Açıklamaya tıklamak da
-  kutuyu işaretler. Kurulu ArthurMask işaretli ve kilitli görünür: kaldırmak bu kurulumun işi değildir. }
+  kutuyu işaretler. Kurulu ArthurMask işaretli ve kilitli görünür: kaldırmak bu kurulumun işi değildir. Yerleşim ve
+  hangi kutunun görüneceği kimliğe göre ModulYerlesimi'ndedir. }
 procedure ModulSayfasiOlustur;
 var
-  I, Ust, Girinti: Integer;
-  PaketBasligi, AracBasligi: Boolean;
-  Baslik, Aciklama: TNewStaticText;
+  I, Girinti: Integer;
+  Aciklama: TNewStaticText;
   Kutu: TNewCheckBox;
 begin
   ModulSayfasi := CreateCustomPage(AsistanSayfasi.ID, CustomMessage('ModulBaslik'), CustomMessage('ModulAciklama'));
-  Ust := 0;
   Girinti := ScaleX(18);
-  PaketBasligi := False;
-  AracBasligi := False;
+  PaketBasligi := TNewStaticText.Create(ModulSayfasi);
+  PaketBasligi.Parent := ModulSayfasi.Surface;
+  PaketBasligi.Caption := CustomMessage('ModulPaketler');
+  AracBasligi := TNewStaticText.Create(ModulSayfasi);
+  AracBasligi.Parent := ModulSayfasi.Surface;
+  AracBasligi.Caption := CustomMessage('ModulAraclar');
   for I := 0 to MODUL_SAYISI - 1 do
   begin
     if not DerlemedeVar(I) then
       continue;
-    if ((I <= 3) and not PaketBasligi) or ((I >= 4) and not AracBasligi) then
-    begin
-      if Ust > 0 then
-        Ust := Ust + ScaleY(2);
-      Baslik := TNewStaticText.Create(ModulSayfasi);
-      Baslik.Parent := ModulSayfasi.Surface;
-      Baslik.Left := 0;
-      Baslik.Top := Ust;
-      if I <= 3 then
-      begin
-        Baslik.Caption := CustomMessage('ModulPaketler');
-        PaketBasligi := True;
-      end
-      else
-      begin
-        Baslik.Caption := CustomMessage('ModulAraclar');
-        AracBasligi := True;
-      end;
-      Ust := Ust + Baslik.Height + ScaleY(4);
-    end;
     Kutu := TNewCheckBox.Create(ModulSayfasi);
     Kutu.Parent := ModulSayfasi.Surface;
     Kutu.Left := 0;
-    Kutu.Top := Ust;
     Kutu.Width := ModulSayfasi.SurfaceWidth;
     Kutu.Height := ScaleY(17);
     Kutu.Font.Style := [fsBold];
@@ -665,7 +916,6 @@ begin
     Aciklama := TNewStaticText.Create(ModulSayfasi);
     Aciklama.Parent := ModulSayfasi.Surface;
     Aciklama.Left := Girinti;
-    Aciklama.Top := Ust + Kutu.Height;
     Aciklama.Width := ModulSayfasi.SurfaceWidth - Girinti;
     Aciklama.AutoSize := False;
     Aciklama.WordWrap := True;
@@ -673,21 +923,82 @@ begin
     Aciklama.Tag := I;
     Aciklama.OnClick := @AciklamaTiklandi;
     Aciklama.Caption := CustomMessage(ModulIletisi(I) + 'Aciklama');
-    if (I = 5) and ('{#UyapVar}' = '1') then
-      Aciklama.Caption := Aciklama.Caption + ' ' + CustomMessage('ModulMaskUyap');
-    if (I = 5) and MaskKurulu then
+    if (I = 7) and MaskKurulu then
     begin
       Kutu.Caption := CustomMessage('ModulMaskKurulu');
       Aciklama.Caption := CustomMessage('ModulMaskKuruluAciklama');
-      if '{#UyapVar}' = '1' then
-        Aciklama.Caption := Aciklama.Caption + ' ' + CustomMessage('ModulMaskUyap');
       Kutu.Checked := True;
       Kutu.Enabled := False;
     end;
     Aciklama.AdjustHeight;
-    Ust := Aciklama.Top + Aciklama.Height + ScaleY(5);
+    ModulAciklamasi[I] := Aciklama;
   end;
-  Log(Format('Modül sayfası: içerik %d, yüzey %d piksel yüksekliğinde', [Ust, ModulSayfasi.SurfaceHeight]));
+  ModulYerlesimi;
+end;
+
+{ Kimlik seçilince (ya da değişince) modül ekranının işaretleri kimliğin ön seçimiyle dolar (KimlikOnSecimi). Kimlik
+  değişmediyse ya da /MODULLER verildiyse seçime dokunulmaz. }
+procedure KimligiUygula;
+var
+  I: Integer;
+begin
+  if (Kimlik = '') or (Kimlik = KimlikUygulanan) then
+    exit;
+  if not ModullerVerildi then
+    Secim := KimlikOnSecimi(Kimlik, Secim);
+  KimlikUygulanan := Kimlik;
+  for I := 0 to MODUL_SAYISI - 1 do
+    if (ModulKutusu[I] <> nil) and not ((I = 7) and MaskKurulu) then
+      ModulKutusu[I].Checked := ListedeVar(Secim, ModulKodu(I));
+end;
+
+procedure KimlikAciklamasiTiklandi(Sender: TObject);
+begin
+  KimlikSecenegi[TNewStaticText(Sender).Tag].Checked := True;
+end;
+
+{ Lisanstan hemen sonraki sayfa (T051): altı seçenek (kalın radyo düğmesi), altlarında bir satır açıklama (gri). İlk
+  kurulumda hiçbiri seçili gelmez; yeniden kurulumda önceki kimlik, kimliği kaydedilmemiş eski kurulumda paketlerden
+  türetilen kimlik seçili gelir. }
+procedure KimlikSayfasiOlustur;
+var
+  I, Ust, Girinti: Integer;
+  Secenek: TNewRadioButton;
+  Aciklama: TNewStaticText;
+begin
+  KimlikSayfasi := CreateCustomPage(wpLicense, CustomMessage('KimlikBaslik'), CustomMessage('KimlikAciklama'));
+  Ust := 0;
+  Girinti := ScaleX(18);
+  for I := 0 to KIMLIK_SAYISI - 1 do
+  begin
+    KimlikSecenegi[I] := nil;
+    if not DerlemedeVar(I) then
+      continue;  { paketi bu derlemede olmayan kimlik gösterilmez }
+    Secenek := TNewRadioButton.Create(KimlikSayfasi);
+    Secenek.Parent := KimlikSayfasi.Surface;
+    Secenek.Left := 0;
+    Secenek.Top := Ust;
+    Secenek.Width := KimlikSayfasi.SurfaceWidth;
+    Secenek.Height := ScaleY(17);
+    Secenek.Font.Style := [fsBold];
+    Secenek.Caption := CustomMessage('Kimlik_' + KimlikKodu(I));
+    Secenek.Checked := KimlikKodu(I) = Kimlik;
+    KimlikSecenegi[I] := Secenek;
+    Aciklama := TNewStaticText.Create(KimlikSayfasi);
+    Aciklama.Parent := KimlikSayfasi.Surface;
+    Aciklama.Left := Girinti;
+    Aciklama.Top := Ust + Secenek.Height;
+    Aciklama.Width := KimlikSayfasi.SurfaceWidth - Girinti;
+    Aciklama.AutoSize := False;
+    Aciklama.WordWrap := True;
+    Aciklama.Font.Color := clGrayText;
+    Aciklama.Tag := I;
+    Aciklama.OnClick := @KimlikAciklamasiTiklandi;
+    Aciklama.Caption := CustomMessage('Kimlik_' + KimlikKodu(I) + 'Aciklama');
+    Aciklama.AdjustHeight;
+    Ust := Aciklama.Top + Aciklama.Height + ScaleY(8);
+  end;
+  Log(Format('Kimlik sayfası: içerik %d, yüzey %d piksel yüksekliğinde', [Ust, KimlikSayfasi.SurfaceHeight]));
 end;
 
 procedure AsistanAciklamasiTiklandi(Sender: TObject);
@@ -698,7 +1009,7 @@ begin
   AsistanKutusu[I].Checked := not AsistanKutusu[I].Checked;
 end;
 
-{ Lisanstan sonraki sayfa (K21): Claude Desktop ve ChatGPT, iki onay kutusu (kalın) ve altlarında kısa açıklama (gri).
+{ Kimlik sayfasından sonraki sayfa (K21): Claude Desktop ve ChatGPT, iki onay kutusu (kalın) ve altlarında kısa açıklama (gri).
   Bu bilgisayarda kurulu olanın adının yanında "(kurulu)" yazar. En az biri gerekir (NextButtonClick). En altta marka
   satırı: adlar düz yazıdır, logo yoktur. }
 procedure AsistanSayfasiOlustur;
@@ -708,7 +1019,7 @@ var
   Aciklama, Marka: TNewStaticText;
   Kurulu: Boolean;
 begin
-  AsistanSayfasi := CreateCustomPage(wpLicense, CustomMessage('AsistanBaslik'), CustomMessage('AsistanAciklama'));
+  AsistanSayfasi := CreateCustomPage(KimlikSayfasi.ID, CustomMessage('AsistanBaslik'), CustomMessage('AsistanAciklama'));
   Ust := 0;
   Girinti := ScaleX(18);
   for I := 0 to 1 do
@@ -824,9 +1135,31 @@ begin
   begin
     if SecimiDogrula(GetPreviousData('Moduller', ''), Temiz) then
       Secim := Temiz
+    else if WizardSilent and (Kimlik <> '') then
+      Secim := KimlikOnSecimi(Kimlik, '')
     else if WizardSilent then
       Secim := ESKI_SECIM;
   end;
+  { /KIMLIK verilmediyse önceki kurulumun kimliği (seçime uyuyorsa). O da yoksa seçimden türetilir (kimliği kaydedilmemiş
+    eski kurulum): yeniden kurulumda o seçili gelir, sessiz kurulumda hiçbir şey sorulmaz ve türetilen kimlik yazılmaz
+    (KimlikYaz yalnız açık seçimde). İlk kurulumda kimlik boştur; sihirbaz seçim ister. /KIMLIK verilip /MODULLER
+    verilmediyse önceki seçim kimliğe uymuyorsa kimliğin ön seçimi kurulur. }
+  if Kimlik = '' then
+  begin
+    Temiz := GetPreviousData('Kimlik', '');
+    if (KimlikIndeksi(Temiz) >= 0) and SecimKimligeUygun(Secim, Temiz) then
+    begin
+      Kimlik := Temiz;
+      KimlikYaz := True;
+    end
+    else
+      Kimlik := KimlikTuret(Secim);
+    KimlikUygulanan := Kimlik;
+  end
+  else if ModullerVerildi then
+    KimlikUygulanan := Kimlik
+  else
+    KimligiUygula;
   { /ARAYUZ verilmediyse önceki kurulumun seçimi; o da yoksa (ilk kurulum, 2.7.0'dan önceki kurulum) yeni arayüz. }
   if Arayuz = '' then
     Arayuz := GetPreviousData('Arayuz', ArayuzKodu(0));
@@ -848,6 +1181,7 @@ begin
     else
       Asistan := 'claude';
   end;
+  KimlikSayfasiOlustur;
   AsistanSayfasiOlustur;
   ModulSayfasiOlustur;
   ArayuzSayfasiOlustur;
@@ -863,6 +1197,11 @@ procedure CurPageChanged(CurPageID: Integer);
 var
   Eski, Fark: Integer;
 begin
+  if CurPageID = ModulSayfasi.ID then
+  begin
+    ModulYerlesimi;
+    exit;
+  end;
   if CurPageID = wpReady then
   begin
     Eski := WizardForm.ReadyLabel.Height;
@@ -904,6 +1243,8 @@ begin
   SetPreviousData(PreviousDataKey, 'Moduller', Secim);
   SetPreviousData(PreviousDataKey, 'Arayuz', Arayuz);
   SetPreviousData(PreviousDataKey, 'Asistan', Asistan);
+  if KimlikYaz then
+    SetPreviousData(PreviousDataKey, 'Kimlik', Kimlik);
 end;
 
 function UpdateReadyMemo(Space, NewLine, MemoUserInfoInfo, MemoDirInfo, MemoTypeInfo, MemoComponentsInfo,
@@ -911,8 +1252,11 @@ function UpdateReadyMemo(Space, NewLine, MemoUserInfoInfo, MemoDirInfo, MemoType
 var
   I: Integer;
 begin
-  Result := CustomMessage('AsistanOzet') + NewLine + Space + CustomMessage('Uyg_' + Asistan) + NewLine + NewLine +
-    CustomMessage('ModulOzet');
+  Result := '';
+  if Kimlik <> '' then
+    Result := CustomMessage('KimlikOzet') + NewLine + Space + CustomMessage('Kimlik_' + Kimlik) + NewLine + NewLine;
+  Result := Result + CustomMessage('AsistanOzet') + NewLine + Space + CustomMessage('Uyg_' + Asistan) + NewLine +
+    NewLine + CustomMessage('ModulOzet');
   for I := 0 to MODUL_SAYISI - 1 do
     if ListedeVar(Secim, ModulKodu(I)) then
       Result := Result + NewLine + Space + CustomMessage(ModulIletisi(I));
@@ -956,12 +1300,38 @@ begin
   end;
 end;
 
+{ UYAP cümlesi yalnız avukat kimliklerinde (avukat olmayan kimlik UYAP'ı hiç görmez). }
+function MaskOlmadanKurMetni: String;
+begin
+  if AvukatOlmayan(Kimlik) then
+    Result := CustomMessage('MaskOlmadanKurGenel')
+  else
+    Result := CustomMessage('MaskOlmadanKur');
+end;
+
 function NextButtonClick(CurPageID: Integer): Boolean;
 var
   I: Integer;
   Liste: String;
 begin
   Result := True;
+  if CurPageID = KimlikSayfasi.ID then
+  begin
+    Liste := '';
+    for I := 0 to KIMLIK_SAYISI - 1 do
+      if KimlikSecenegi[I] <> nil then
+        if KimlikSecenegi[I].Checked then
+          Liste := KimlikKodu(I);
+    if Liste = '' then
+    begin
+      MsgBox(CustomMessage('KimlikGerekli'), mbError, MB_OK);
+      Result := False;
+      exit;
+    end;
+    Kimlik := Liste;
+    KimlikYaz := True;
+    KimligiUygula;
+  end;
   if CurPageID = AsistanSayfasi.ID then
   begin
     if AsistanKutusu[0].Checked and AsistanKutusu[1].Checked then
@@ -981,7 +1351,7 @@ begin
   begin
     Liste := '';
     for I := 0 to MODUL_SAYISI - 1 do
-      if (ModulKutusu[I] <> nil) and ModulKutusu[I].Checked then
+      if (ModulKutusu[I] <> nil) and ModulKutusu[I].Visible and ModulKutusu[I].Checked then
       begin
         if Liste <> '' then
           Liste := Liste + ',';
@@ -1003,8 +1373,8 @@ begin
       Arayuz := ArayuzKodu(0);
   end;
   if (CurPageID = wpReady) and (not WizardSilent) and ListedeVar(Secim, 'mask') and (not MaskIndir(False)) then
-    Result := MsgBox(CustomMessage('MaskIndirilmedi') + #13#10#13#10 + CustomMessage('MaskOlmadanKur'),
-      mbConfirmation, MB_YESNO) = IDYES;
+    Result := MsgBox(CustomMessage('MaskIndirilmedi') + #13#10#13#10 + MaskOlmadanKurMetni, mbConfirmation,
+      MB_YESNO) = IDYES;
 end;
 
 { Yalnız Claude Desktop kapatılır. Claude Code'un Windows ikili dosyası da claude.exe'dir;
@@ -1048,6 +1418,13 @@ begin
     ChatGPTKapat;
 end;
 
+function KimlikArgumani: String;
+begin
+  Result := '';
+  if KimlikYaz and (Kimlik <> '') then
+    Result := ' --kimlik ' + Kimlik;
+end;
+
 procedure CurStepChanged(CurStep: TSetupStep);
 var
   Sonuc: Integer;
@@ -1070,11 +1447,12 @@ begin
     --moduller: modül ekranındaki seçim; kur.py moduller.json'a yazar, kısayollar ve Claude kaydı ona göre olur.
     --arayuz: arayüz ekranındaki seçim; kur.py durum.json'a yazar, simge ve yerel sunucu ona göre açılır.
     --asistan: asistan ekranındaki seçim (claude, chatgpt, ikisi); kur.py durum.json'a yazar, ArthurLegal'i seçilen
-    uygulama(lar)a kaydeder, seçimden çıkandan siler, ChatGPT kurulu değilse Microsoft Store'dan kurmayı dener. }
+    uygulama(lar)a kaydeder, seçimden çıkandan siler, ChatGPT kurulu değilse Microsoft Store'dan kurmayı dener.
+    --kimlik: "Kimsiniz?" seçimi, yalnız açıkça seçildiyse (KimlikYaz); kur.py moduller.json'a yazar. }
   DeleteFile(ExpandConstant('{app}\aktif.txt'));
   Exec(ExpandConstant('{app}\runtime\python.exe'), '-B "' + ExpandConstant('{app}\bin\al.py') + '" kur --kurulum --kisayol --dil ' +
-       ActiveLanguage + ' --moduller ' + Secim + ' --arayuz ' + Arayuz + ' --asistan ' + Asistan, ExpandConstant('{app}'), SW_HIDE,
-       ewWaitUntilTerminated, Sonuc);
+       ActiveLanguage + ' --moduller ' + Secim + ' --arayuz ' + Arayuz + ' --asistan ' + Asistan + KimlikArgumani,
+       ExpandConstant('{app}'), SW_HIDE, ewWaitUntilTerminated, Sonuc);
   if Sonuc <> 0 then
     Log('kur --kurulum çıkış kodu ' + IntToStr(Sonuc));
 end;

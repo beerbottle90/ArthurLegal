@@ -2,7 +2,7 @@
 
 [Türkçe](katki.md) · [English](contributing.md)
 
-ArthurLegal Türkiyədəki vəkillər üçün pulsuz və açıq mənbəlidir. Masadakı iş axınları və müqavilə playbook-ları
+ArthurLegal: Türkiyədəki vəkillər və hüquqşünaslar üçün, öz işi barədə məlumat axtaran şəxslər üçün pulsuz; kommersiya deyil, açıq mənbə. Masadakı iş axınları və müqavilə playbook-ları
 vəkillərin ortaq bilik təcrübəsi ilə böyüyə bilər: siz bir iş axını və ya müqavilə mövqeyi təklif edirsiniz, maddə və
 qərar əsası rəsmi mənbədən təsdiqlənir, iş axını hamının masasına gəlir.
 

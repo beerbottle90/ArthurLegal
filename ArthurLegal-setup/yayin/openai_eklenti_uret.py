@@ -353,7 +353,7 @@ def uret(kok: Path = KOK, surum: Optional[str] = None) -> Dict[str, bytes]:
             "longDescription": ("Legislation, case law and regulator decisions from official sources in thirteen "
                                 "jurisdictions, Turkish first; %d law-firm workflows in 11 practice areas; the "
                                 "ArthurLegal desk shows the question, every research step and the answer with its "
-                                "citations checked. Free and open source for lawyers in Türkiye." % len(akis)),
+                                "citations checked. Free for lawyers and legal professionals in Türkiye, and for people seeking information about their own matters; non-commercial, open source." % len(akis)),
             "developerName": "ArthurLegal",
             "websiteURL": EK.DEPO,
             "privacyPolicyURL": EK.GIZLILIK,
@@ -410,7 +410,7 @@ Each practice-area skill lists its workflows; the full steps are in that skill's
 
 ## Notes
 
-- Free and open source for lawyers in Türkiye; non-commercial use. See `LICENSE`.
+- Free for lawyers and legal professionals in Türkiye, and for people seeking information about their own matters; non-commercial, open source. See `LICENSE`.
 - Land-registry tools that take coordinates, an address or a geometry file are not on this connection; parcels are
   found by province, district, neighbourhood, block and parcel.
 - UYAP, ArthurMask and ArthurLegal Memory run only with the ArthurLegal desktop install.

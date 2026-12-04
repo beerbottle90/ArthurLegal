@@ -2,7 +2,8 @@ ARTHURLEGAL QURAŞDIRMA PAKETİ — LİSENZİYA MÜQAVİLƏSİ
 
 Bu quraşdırma kompüterinizə aşağıdakı komponentləri quraşdırır:
 
-  • ArthurLegal Hüquq Bürosu və Korporativ Köməkçi paketləri ...... ArthurLegal Lisenziyası (1)
+  • ArthurLegal paketləri: Hüquq Bürosu, Korporativ Köməkçi, Courthouse, Akademik,
+    Peşəkar və Fərdi .............................................. ArthurLegal Lisenziyası (1)
   • ArthurLegal yerli serveri və yeniləyicisi ..................... ArthurLegal Lisenziyası (1)
   • ArthurMask yerli məxfilik qapısı (ayrıca yüklənir) ............ ArthurMask Lisenziyası (2)
   • ArthurLegal Tapu (tkgm-mcp) ................................... MIT Lisenziyası (3)
@@ -15,8 +16,17 @@ dilindəki bu xülasə yalnız məlumat məqsədi daşıyır.
 
 Quraşdırmadan əvvəl bilməli olduqlarınız:
 
-  • ArthurLegal hüquqi araşdırma və qaralama hazırlama alətidir; hüquqi məsləhət deyil. Hər
-    nəticəni bir vəkil yoxlamalıdır.
+  • ArthurLegal hüquqi araşdırma və qaralama hazırlama alətidir; hüquqi məsləhət deyil.
+    Nəticələr QARALAMADIR, hüquqi rəy deyil. Vəkil nəticəni müvəkkilə və ya məhkəməyə təqdim
+    etməzdən əvvəl yoxlayır. Vəkil olmayan istifadəçi yalnız öz işi barədə ümumi məlumat
+    alır; bu məlumata əsasən mühüm bir işdə hərəkətə keçməzdən əvvəl vəkillər kollegiyasında
+    qeydiyyatlı vəkilə müraciət etməli və ya şərtlər varsa kollegiyanın pulsuz hüquqi
+    yardımına müraciət etməlidir.
+  • İcazə verilən istifadə (e): Vəkil olmayan fiziki şəxsin və ya şirkətin, dövlət qurumunun
+    yaxud başqa təşkilatın əməkdaşının öz işinə və ya təşkilatının öz işinə tətbiq olunan
+    hüquq barədə məlumatlanmaq və həmin işin sənədlərini hazırlamaq üçün istifadəsi; proqram
+    başqasına hüquqi rəy vermək və ya başqası adına sənəd hazırlamaq üçün istifadə edilməmək
+    şərtilə.
   • ArthurMask psevdonimləşdirmə aparır, anonimləşdirmir. KVKK, Avukatlık Kanunu (Türkiyənin
     Vəkillik Qanunu) m. 36 üzrə sirr saxlama öhdəliyi və məxfilik müqavilələrindən irəli
     gələn məsuliyyət istifadəçinin üzərindədir.

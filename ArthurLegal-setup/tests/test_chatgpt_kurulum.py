@@ -173,6 +173,40 @@ class CodexAyariTesti(_Ortam, unittest.TestCase):
             self.assertEqual(sorted(p.name for p in hedef.iterdir()), ["benim-becerim"],
                              "kullanıcının kendi becerisine dokunulmaz")
 
+    def test_avukat_olmayan_kimlige_yalniz_kural_becerisi(self):
+        """T051: avukat paketi yoksa (yalnız Profesyonel ya da Bireysel) ChatGPT'ye 11 avukat iş akışı becerisi
+        kurulmaz; tek beceri 'arthurlegal' talimatı seçilen profille çağırır. Kimlik değişince uymayan beceri gider."""
+        from test_istemci import secim_yaz
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            sahte_kok(t / "kok")
+            kaynak = t / "kok" / "surumler" / "0.0.1" / "chatgpt" / "skills"
+            self.beceri(kaynak, "arthurlegal", "---\nname: arthurlegal\n---\nHukuk Bürosu kuralı")
+            self.beceri(kaynak, "arthurlegal-vergi")
+            self.beceri(t / "codex" / "skills", "benim-becerim")
+            hedef = t / "codex" / "skills"
+            kur = "import codex_ayari; print(json.dumps(codex_ayari.beceriler_kur()))"
+            secim_yaz(t / "kok", "hukuk-burosu", "tapu", kimlik="avukat")
+            self.assertEqual(self.calistir(t, kur), ["arthurlegal", "arthurlegal-vergi"])
+            secim_yaz(t / "kok", "bireysel", "hafiza", kimlik="bireysel")
+            self.assertEqual(self.calistir(t, kur), ["arthurlegal"])
+            self.assertFalse((hedef / "arthurlegal-vergi").exists(), "avukat iş akışı becerisi kaldırılır")
+            kural = (hedef / "arthurlegal" / "SKILL.md").read_text(encoding="utf-8")
+            self.assertTrue(kural.startswith("---\nname: arthurlegal\ndescription: >-\n"), "ChatGPT'nin beceri başlığı")
+            self.assertIn('`arthurlegal_talimat` aracını profil="bireysel" ile', kural)
+            self.assertNotIn("Hukuk Bürosu kuralı", kural)
+            self.assertNotIn('profil="profesyonel"', kural)
+            self.assertNotRegex(kural, r"ücret|ucret|\bfree\b|pulsuz", "Bireysel'de ücret ifadesi yok (A30)")
+            self.assertNotIn(" - ", kural.split("---\n", 2)[2], "beceri metninde tire yok")
+            secim_yaz(t / "kok", "profesyonel", kimlik="profesyonel")
+            self.assertEqual(self.calistir(t, kur), ["arthurlegal"])
+            self.assertIn('profil="profesyonel" ile', (hedef / "arthurlegal" / "SKILL.md").read_text(encoding="utf-8"))
+            secim_yaz(t / "kok", "kurumsal", "profesyonel", kimlik="sirket")
+            self.assertEqual(self.calistir(t, kur), ["arthurlegal", "arthurlegal-vergi"], "avukat kimliği: paket becerileri")
+            self.assertEqual((hedef / "arthurlegal" / "SKILL.md").read_text(encoding="utf-8"),
+                             "---\nname: arthurlegal\n---\nHukuk Bürosu kuralı")
+            self.assertTrue((hedef / "benim-becerim" / "SKILL.md").exists(), "kullanıcının kendi becerisine dokunulmaz")
+
 
 @SADECE_WINDOWS
 class AsistanSecimiTesti(_Ortam, unittest.TestCase):

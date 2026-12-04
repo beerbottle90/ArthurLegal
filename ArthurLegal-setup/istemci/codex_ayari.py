@@ -238,16 +238,71 @@ def _kurulu_beceriler() -> List[str]:
         return []
 
 
+KURAL_BECERISI = "arthurlegal"
+
+
+def avukat_paketi_var() -> bool:
+    """Seçimde dört avukat paketinden biri var mı. Yoksa (yalnız Profesyonel ya da Bireysel, T051) ChatGPT'ye avukat
+    iş akışı becerileri kurulmaz: paketteki kural becerisi Hukuk Bürosu talimatını taşır, yerine kural_becerisi_metni
+    yazılır."""
+    secim = ortak.moduller()
+    return any(p in secim for p in ortak.AVUKAT_PAKETLERI)
+
+
+def kural_becerisi_metni() -> str:
+    """Avukat paketi olmayan kurulumun tek becerisi: her hukuki soruda önce `arthurlegal_talimat` seçilen profille
+    çağrılır ve dönen talimat (Profesyonel ya da Bireysel) uygulanır. Talimatın kendisi beceride durmaz, yerel
+    sunucudan gelir; paket güncellenince beceri değişmeden yeni talimat gelir."""
+    profiller = [p for p in ortak.AVUKAT_OLMAYAN if p in ortak.moduller()] or list(ortak.AVUKAT_OLMAYAN[:1])
+    adlar = " ya da ".join(f"`{p}` ({ortak.PROFILLER[p]})" for p in profiller)
+    if len(profiller) == 1:
+        profil_cumlesi = f"profil=\"{profiller[0]}\" ile"
+    else:
+        profil_cumlesi = ("kullanıcının işine uyan profille (kendi şirketi ya da işi için `profesyonel`, kendi gündelik "
+                          "işi için `bireysel`)")
+    return (
+        "---\n"
+        f"name: {KURAL_BECERISI}\n"
+        "description: >-\n"
+        "  ArthurLegal'in çalışma kuralı: avukat olmayan kullanıcı için kendi işine dair hukuki bilgilendirme ("
+        + adlar + "). Türk hukukuyla ilgili her soruda ve kullanıcı \"ArthurLegal Masası'nı aç\" dediğinde yüklenir. "
+        "Working rule of the ArthurLegal assistant for people who are not lawyers; load before any legal question.\n"
+        "---\n\n"
+        "# ArthurLegal: çalışma kuralı\n\n"
+        f"1. Her hukuki soruda, başka hiçbir şey yapmadan önce `arthurlegal_talimat` aracını {profil_cumlesi} çağır ve "
+        "dönen metni bu sohbetin sistem talimatı olarak eksiksiz uygula. Araç bu bilgisayardaki `arthurlegal-yerel` MCP "
+        "sunucusundadır (araçları kod çalıştırarak çağırıyorsan adı `mcp__arthurlegal_yerel__arthurlegal_talimat`).\n"
+        "2. Bilgi dosyaları `arthurlegal_bilgi_ara` ve `arthurlegal_bilgi_getir` ile, mevzuat ve kararlar `tr_` önekli "
+        "araştırma araçlarıyla okunur; okumadığın kaynağı varsayma.\n"
+        "3. Kullanıcı \"ArthurLegal Masası'nı aç\" ya da \"masayı aç\" derse masayı aynı sunucunun `al_masasi` aracıyla "
+        "aç; masa açıkken her soruda önce `al_masada_basla`, en son cevabın tamamıyla `al_masaya_yaz`.\n"
+        "4. Bu araçlar görünmüyorsa kullanıcıya \"ArthurLegal yerel paketi çalışmıyor: ChatGPT'yi tamamen kapatıp "
+        "yeniden açın\" de ve kaynağı doğrulanmamış hukuki cevap verme.\n"
+    )
+
+
 def beceriler_kur() -> List[str]:
     """Paketteki becerileri ~/.codex/skills altına kurar (her klasör yeni kopyayla değişir); önceki kurulumdan kalıp
-    pakette olmayan ArthurLegal becerisini kaldırır. Başkasının becerisine dokunmaz."""
+    pakette olmayan ArthurLegal becerisini kaldırır. Başkasının becerisine dokunmaz. Avukat paketi seçilmediyse
+    (yalnız Profesyonel ya da Bireysel) yalnız kural becerisi kurulur ve profili çağırır; 11 avukat iş akışı becerisi
+    kurulmaz, önceki kurulumdan kalanlar kaldırılır (kimlik değişince uymayan beceri gider)."""
     kaynak = beceri_kaynagi()
-    if not kaynak.is_dir():
+    avukat = avukat_paketi_var()
+    if avukat and not kaynak.is_dir():
         return []
     hedef = beceri_hedefi()
     hedef.mkdir(parents=True, exist_ok=True)
     kurulan = []
-    for d in sorted(kaynak.iterdir()):
+    if not avukat:
+        yeni, gecici = hedef / KURAL_BECERISI, hedef / (KURAL_BECERISI + ".al-yeni")
+        shutil.rmtree(gecici, ignore_errors=True)
+        gecici.mkdir()
+        (gecici / "SKILL.md").write_text(kural_becerisi_metni(), encoding="utf-8")
+        if yeni.exists():
+            shutil.rmtree(yeni)
+        os.replace(gecici, yeni)
+        kurulan.append(KURAL_BECERISI)
+    for d in sorted(kaynak.iterdir()) if avukat else ():
         if not (d.is_dir() and BECERI_ADI.match(d.name) and (d / "SKILL.md").exists()):
             continue
         yeni, gecici = hedef / d.name, hedef / (d.name + ".al-yeni")

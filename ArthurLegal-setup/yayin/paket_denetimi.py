@@ -45,7 +45,7 @@ TABAN = BURASI / "tests" / "paket_denetimi_taban.json"
 
 KLASOR = re.compile(r"^ArthurLegal-(?P<ad>.+)-v(?P<surum>\d+\.\d+\.\d+)-Public-Release$")
 GORUNEN_AD = {"Law-Firm": "Hukuk Bürosu", "CorporateAssistant": "Kurumsal", "Courthouse": "Courthouse",
-              "Academician": "Akademisyen"}
+              "Academician": "Akademisyen", "Professional": "Profesyonel", "Personal": "Bireysel"}
 # Eski eklenti adları ve bugünkü karşılıkları: bu adlarla yazılmış atıf kırıktır
 ESKI_ADLAR = {
     "administrative-litigation": "administrative-legal",

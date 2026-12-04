@@ -4,7 +4,7 @@
 
 **Tek dosyalık kurulum, Windows ve macOS.** Kullanıcı indirir (Windows'ta `ArthurLegal-Kurulum.exe`, Mac'te
 `ArthurLegal-Kurulum.pkg`), çift tıklar, modül ekranında işine yarayan paketleri (Hukuk Bürosu, Kurumsal Asistan,
-Courthouse, Akademisyen) ve araçları (ArthurLegal Tapu, ArthurMask, ArthurLegal Hafıza) seçer; seçtikleri, araştırma bağlantısıyla
+Courthouse, Akademisyen; avukat olmayanlar için Profesyonel ve Bireysel) ve araçları (ArthurLegal Tapu, ArthurMask, ArthurLegal Hafıza) seçer; seçtikleri, araştırma bağlantısıyla
 birlikte seçtiği yapay zekâ uygulamasına (Claude Desktop, ChatGPT masaüstü ya da ikisi; 3.4.0) kendiliğinden bağlanır.
 Yönetici yetkisi gerekmez. Sonraki sürümler arka planda, imzası
 doğrulanarak sessizce kurulur. İki kurulum aynı paketleri, aynı modülleri ve aynı güncelleme kanalını kullanır.
@@ -15,7 +15,18 @@ doğrulanarak sessizce kurulur. İki kurulum aynı paketleri, aynı modülleri v
 
 ## Ne kurulur
 
-Lisans sayfasından sonraki **Modülleri seçin** ekranında her modül bir onay kutusu ve altında kısa açıklamadır.
+Lisans sayfasından hemen sonra **Kimsiniz?** sayfası gelir: altı seçenekten biri seçilir (Avukat, Şirket
+hukukçusu, Hâkim ve kalem, Akademisyen, Profesyonel, Bireysel). Seçim modül ekranını önden doldurur: Avukat
+`hukuk-burosu`, Şirket hukukçusu `kurumsal`, Hâkim ve kalem `adliye`, Akademisyen `akademisyen`, Profesyonel
+`profesyonel`, Bireysel `bireysel` paketini işaretler. Dört avukat kimliği modül ekranında her şeyi görür.
+Profesyonel ve Bireysel avukat olmayanlar içindir: yalnız kendi paketlerini (işaretli ve kilitli) ve Tapu, ArthurMask,
+Hafıza araçlarını görür; avukat paketleri, Courthouse ve UYAP Dashboard onlara görünmez, araçlar önden işaretlenmez.
+Kimlik `moduller.json`'da `"kimlik"` alanına yazılır. Bu alan olmayan eski kurulumun kimliği paketlerinden
+türetilir (ilk avukat paketi); sessiz güncelleme hiçbir şey sormaz, kimlik yazmaz, yeni paket ya da simge eklemez.
+macOS'ta aynı seçim Özelleştir listesinin başındaki altı kutudur ("Kimsiniz: Bireysel" gibi; biri işaretliyken
+ötekiler soluk), zip kurulumunda (`KUR.cmd`) numaralı bir sorudur.
+
+Ardından gelen **Modülleri seçin** ekranında her modül bir onay kutusu ve altında kısa açıklamadır.
 İlk kurulumda hiçbir kutu işaretli gelmez, en az bir paket gerekir; kurulum yeniden açılınca son seçim işaretli
 gelir. Seçim kurulum klasöründeki `moduller.json`'a yazılır ve güncellemelerde korunur. 2.5.0'dan önceki
 kurulumlarda bu dosya yoktur; onlar eski modülleriyle (Hukuk Bürosu, Kurumsal, Tapu, ArthurMask) sürer.
@@ -26,13 +37,16 @@ kurulumlarda bu dosya yoktur; onlar eski modülleriyle (Hukuk Bürosu, Kurumsal,
 | **Kurumsal Asistan** | `kurumsal` | ArthurLegal | Corporate paketi: şirket hukuk birimleri |
 | **Courthouse** | `adliye` | ArthurLegal · Courthouse | Hâkim ve kalem için tarafsız taslak paketi |
 | **Akademisyen** | `akademisyen` | ArthurLegal · Akademisyen | Academician paketi: hukuk akademisyenleri |
+| **Profesyonel** | `profesyonel` | ArthurLegal · Profesyonel | Professional paketi: avukat olmayanlara kendi şirketi ya da işi için bilgilendirme |
+| **Bireysel** | `bireysel` | ArthurLegal · Bireysel | Personal paketi: avukat olmayanlara kendi gündelik işi için bilgilendirme |
 | **ArthurLegal Tapu** | `tapu` | ArthurLegal · Tapu | Yerel `arthur-tapu` sunucusu (aşağıda) |
 | **ArthurMask** | `mask` | ArthurMask (kendi kurulumundan) | Kurulum sırasında indirilir; kuruluysa kutu işaretli ve kilitli görünür |
 | **ArthurLegal Hafıza** | `hafiza` | (yok; Başlat menüsünde Hafıza Klasörü) | Sohbetler arası hafıza: `arthurlegal-yerel`'in `hafiza_` araçları (aşağıda) |
 
 macOS'ta simgeler Uygulamalar klasöründe (`~/Applications`, Launchpad'de) küçük uygulamalardır; adlarında tire ve
 sürüm numarası yoktur: **ArthurLegal**, **ArthurLegal Courthouse**,
-**ArthurLegal Akademisyen**, **ArthurLegal Tapu**. Masaüstündeki takma adlar Windows kısayolları gibi sürümü taşır
+**ArthurLegal Akademisyen**, **ArthurLegal Profesyonel**, **ArthurLegal Bireysel**, **ArthurLegal Tapu**. Simge
+adları kurulumun dilindedir: İngilizcede Professional ve Personal, Azerbaycancada Peşəkar ve Fərdi. Masaüstündeki takma adlar Windows kısayolları gibi sürümü taşır
 (ör. "ArthurLegal <sürüm>"). ArthurMask'in masaüstü simgesi de bu düzendedir: adı bitişik yazılır ve
 ArthurMask'in kendi sürümünü taşır ("ArthurMask <sürüm>"). Mac'te takma adı kurulum koyar; Windows'ta ArthurMask'in
 kendi kısayolunun adı düzeltilir (eski "Arthur Mask" adı ve sürümsüz ad gider), içeriğine dokunulmaz.
@@ -96,17 +110,23 @@ paketinde iki kutu Özelleştir ekranında listenin başındadır; zip kurulumu 
    sunabilir.
 
 **Yedek yollar.** (1) Kurulum seçilen her paket için `%USERPROFILE%\ArthurLegal\` altında bir proje klasörü
-hazırlar (`Hukuk Bürosu`, `Kurumsal`, `Courthouse`, `Akademisyen`; içinde `CLAUDE.md`, `SYSTEM_PROMPT.md`,
+hazırlar (`Hukuk Bürosu`, `Kurumsal`, `Courthouse`, `Akademisyen`, `Profesyonel`, `Bireysel`; içinde `CLAUDE.md`, `SYSTEM_PROMPT.md`,
 `knowledge/`; güncelleyici her sürümde yeniler, kullanıcının kendi dosyalarına dokunmaz): Claude'da
 **Projects → New project → Use a folder** ile seçilir. (2) Başlangıç panelindeki kısa talimat bir projenin
 **Instructions** alanına yapıştırılır. (3) Sohbette **+** menüsünden `arthurlegal-yerel` altındaki paketin istemi
-(`hukuk-burosu`, `kurumsal`, `adliye`, `akademisyen`) seçilir.
+(`hukuk-burosu`, `kurumsal`, `adliye`, `akademisyen`, `profesyonel`, `bireysel`) seçilir. Profesyonel ve Bireysel
+kurulumunda ChatGPT'ye avukat iş akışı becerileri kurulmaz; tek beceri (`arthurlegal`) talimatı o profille çağırır.
+Kimlik değişince artık uymayan beceriler kaldırılır.
 
 **Sessiz kurulum.** `ArthurLegal-Kurulum.exe /VERYSILENT /SUPPRESSMSGBOXES /MODULLER=adliye,tapu,mask /ARAYUZ=klasik`.
 `/ARAYUZ=yeni|klasik` arayüzü seçer (yeni: ArthurLegal Masası; klasik: Claude Desktop'un kendi sohbeti); verilmezse
 önceki kurulumun seçimi, o da yoksa yeni arayüz kullanılır. Liste
 geçersizse (bilinmeyen ad, derlemede olmayan modül ya da hiç paket yok) kurulum hiçbir şey kurmadan durur.
 `/MODULLER` verilmezse önceki kurulumun seçimi, o da yoksa 2.5.0 öncesinin modülleri kullanılır.
+`/KIMLIK=avukat|sirket|adliye|akademisyen|profesyonel|bireysel` "Kimsiniz?" seçimidir; `/MODULLER` verilmezse
+modüller kimliğin ön seçimidir. Değer geçersizse (ya da paketi bu derlemede yoksa) veya `/MODULLER` kimliğe uymuyorsa
+(ör. `/KIMLIK=bireysel /MODULLER=hukuk-burosu`) kurulum hiçbir şey kurmadan durur. `/KIMLIK` verilmezse önceki
+kurulumun kimliği, o da yoksa paketlerden türetilen kullanılır.
 
 **Windows 11 Akıllı Uygulama Denetimi (Smart App Control) açıksa** imzasız kurulum motoru engellenir
 (`Hata 4551`). O bilgisayarda [`ArthurLegal-Kurulum.zip`](https://github.com/beerbottle90/ArthurLegal/releases/latest/download/ArthurLegal-Kurulum.zip) dosyasını indirin;

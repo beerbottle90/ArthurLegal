@@ -30,7 +30,7 @@ MASA = EV / "Desktop"
 CLAUDE = EV / "Library" / "Application Support" / "Claude" / "claude_desktop_config.json"
 AJAN = EV / "Library" / "LaunchAgents" / "com.arthurlegal.guncelleme.plist"
 BURASI = Path(__file__).resolve().parents[1]
-PAKETLER = ("hukuk-burosu", "kurumsal", "adliye", "akademisyen")
+PAKETLER = ("hukuk-burosu", "kurumsal", "adliye", "akademisyen", "profesyonel", "bireysel")
 HAFIZA = EV / "ArthurLegal-Hafiza" / "🔮 850-Companion"  # ArthurLegal Hafıza'nın kasası (Beyin düzeni)
 
 hatalar: list = []
@@ -129,11 +129,18 @@ def kurulum(secim: list, surum: str) -> None:
             f"{r.stdout.strip() or r.stderr.strip()[-300:]}")
 
     print("\n2. Modül seçimi ve sürüm")
-    moduller = json.loads((KOK / "moduller.json").read_text(encoding="utf-8")).get("moduller")
+    kayit = json.loads((KOK / "moduller.json").read_text(encoding="utf-8"))
+    moduller = kayit.get("moduller")
     denetle(moduller == secim, f"moduller.json: {moduller}")
+    # Kimsiniz? (T051): kurulum ilk paketin kimlik kutusunu da işaretler (macos-kurulum.yml); kimlik moduller.json'a,
+    # işareti onceki/'ye yazılır ki kurulum yeniden açılınca aynı kutu işaretli gelsin.
+    ilk_paket = next((m for m in secim if m not in ("tapu", "mask", "hafiza")), "")
+    kimlik = {"hukuk-burosu": "avukat", "kurumsal": "sirket"}.get(ilk_paket, ilk_paket)
+    denetle(kayit.get("kimlik") == kimlik, f"kimlik (Kimsiniz?): {kayit.get('kimlik')}")
     onceki = sorted(p.name for p in (KOK / "onceki").iterdir()) if (KOK / "onceki").is_dir() else []
-    # Uygulama işaretleri (K21: asistan-claude, asistan-chatgpt) modül değildir; ayrı denetlenir.
-    onceki_modul = [p for p in onceki if not p.startswith("asistan-")]
+    denetle([p for p in onceki if p.startswith("kimlik-")] == [f"kimlik-{kimlik}"], "önceki kimlik işareti")
+    # Uygulama (K21: asistan-claude, asistan-chatgpt) ve kimlik (kimlik-<kod>) işaretleri modül değildir; ayrı denetlenir.
+    onceki_modul = [p for p in onceki if not p.startswith(("asistan-", "kimlik-"))]
     denetle(onceki_modul == sorted(secim), f"önceki seçim (kurulum yeniden açılınca işaretli gelir): {onceki_modul}")
     denetle(not (KOK / "secim").exists(), "kurulumun seçim işaretleri temizlendi")
     ilk_durum = json.loads((KOK / "veri" / "durum.json").read_text(encoding="utf-8") or "{}")

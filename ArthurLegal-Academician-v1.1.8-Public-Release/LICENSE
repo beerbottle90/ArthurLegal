@@ -54,7 +54,13 @@ Permitted Use and does NOT constitute Commercial Use:
       create, modifications, configurations, or Derivative Works of the
       Software, where the resulting work is used solely for that person's own
       Permitted Use under (a), (b), or (c), and is not distributed to any
-      other party.
+      other party;
+  (e) Own Matters Use: use by a natural person who is not a lawyer, or by the
+      staff of a company, public body or other organisation, to inform
+      themselves about the law that applies to their own matters or their
+      organisation's own work, including preparing documents for those matters,
+      provided that the Software is not used to give legal opinions to, or to
+      prepare documents for, any other person.
 
 For clarity: the fact that a Licensee, a Licensee's employer, or a law firm's
 clients derive revenue from legal services in connection with which the Software
@@ -163,10 +169,14 @@ IN THE SOFTWARE.
 9. NO LEGAL ADVICE
 --------------------------------------------------------------------------------
 
-The Software is a drafting and research aid. Its outputs are DRAFTS and do not
-constitute legal advice. They must be reviewed by a qualified, admitted lawyer
-before being relied upon, delivered to a client, or filed with any court or
-authority. Professional responsibility remains at all times with the lawyer.
+The Software is a drafting, research and information aid. Its outputs are DRAFTS
+and do not constitute legal advice. A lawyer must review outputs before relying
+on them, delivering them to a client, or filing them with any court or
+authority; professional responsibility remains at all times with the lawyer. A
+user who is not a lawyer receives general legal information about their own
+matter only; before acting on it in a matter with significant consequences, that
+user should consult a lawyer registered with a bar, or apply to the bar's free
+legal aid service where eligible.
 
 --------------------------------------------------------------------------------
 10. LICENSE REQUESTS
@@ -196,7 +206,12 @@ Aşağıdakiler ticari kullanım SAYILMAZ ve serbesttir:
   • Gerçek kişinin kişisel kullanımı;
   • Kişinin kendi izinli kullanımı için bizzat yaptığı veya bir üçüncü kişiye
     YAPTIRDIĞI geliştirmeler, uyarlamalar ve türev çalışmalar (başkasına
-    dağıtılmamak kaydıyla).
+    dağıtılmamak kaydıyla);
+  • Avukat olmayan gerçek kişinin ya da bir şirket, kamu kurumu veya başka bir
+    kuruluşun çalışanının, kendi işine ya da kuruluşunun kendi işine uygulanan
+    hukuk hakkında bilgilenmek ve o işin belgelerini hazırlamak için kullanımı;
+    yazılım başkasına hukuki görüş vermek ya da başkası adına belge hazırlamak
+    için kullanılmamak kaydıyla.
 
 Şüpheye yer bırakmamak için: Kullanıcının, işvereninin veya büronun
 müvekkillerinin, yazılımın kullanıldığı hukuki hizmetlerden gelir elde etmesi
@@ -208,6 +223,12 @@ Yasak olan (ArthurLegal'in ayrı ve imzalı yazılı izni olmadıkça): yazılı
 satmak, lisanslamak, kiralamak, üçüncü kişilere dağıtmak veya sunmak (ücretli
 olsun olmasın), bir ürün/hizmete dahil etmek, hizmet olarak (SaaS) sunmak,
 ticari bir modeli eğitmek için kullanmak, telif/atıf bildirimlerini kaldırmak.
+
+Çıktılar TASLAKTIR, hukuki görüş değildir. Avukat, çıktıyı müvekkile ya da
+mahkemeye sunmadan önce inceler. Avukat olmayan kullanıcı yalnız kendi işi
+hakkında genel bilgi alır; sonucu önemli bir işte harekete geçmeden önce baroya
+kayıtlı bir avukata danışmalı ya da koşulları varsa baronun ücretsiz adli
+yardımına başvurmalıdır.
 
 Yazılım, Apache 2.0 lisanslı üçüncü taraf bileşenler (Anthropic
 `claude-for-legal` bilgi tabanı) içerir. Bu bileşenler kendi lisanslarına

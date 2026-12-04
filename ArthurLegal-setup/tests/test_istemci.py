@@ -235,7 +235,7 @@ class BuroSimgesiTesti(unittest.TestCase):
         # Azerbaycanca talimat (OXU.txt): Windows'un düğmeleri İngilizce adlarıyla, aynı sırayla.
         oxu = self.derle.ZIP_OXU
         self.assertLess(oxu.index("Unblock (Bloku götür)"), oxu.index("Extract All... (Hamısını çıxar...)"))
-        self.assertIn("3,5", oxu)
+        self.assertIn("3,7", oxu)
         for metin in (self.derle.ZIP_BENIOKU, self.derle.ZIP_README):
             self.assertIn("OXU.txt", metin, "öteki iki dosya Azerbaycanca talimatı gösterir")
         self.assertEqual(oxu.count("\n"), oxu.count("\r\n"), "Not Defteri için CRLF")
@@ -1745,8 +1745,29 @@ def dort_paket(kok: Path, surum="0.0.1"):
                                                "bilesenler": {"tapu": "0.5.2"}}), encoding="utf-8")
 
 
-def secim_yaz(kok: Path, *moduller):
-    (kok / "moduller.json").write_text(json.dumps({"moduller": list(moduller)}), encoding="utf-8")
+def secim_yaz(kok: Path, *moduller, kimlik=None):
+    veri = {"moduller": list(moduller), **({"kimlik": kimlik} if kimlik else {})}
+    (kok / "moduller.json").write_text(json.dumps(veri), encoding="utf-8")
+
+
+def alti_paket(kok: Path, surum="0.0.1"):
+    """dort_paket'e avukat olmayanların iki paketini (Profesyonel, Bireysel; T051) ekler: genel derlemede altısı var."""
+    dort_paket(kok, surum)
+    s = kok / "surumler" / surum
+    for profil in ("profesyonel", "bireysel"):
+        p = s / "paketler" / profil
+        (p / "knowledge").mkdir(parents=True)
+        (p / "SYSTEM_PROMPT.md").write_text(f"# SİSTEM\n{profil} talimatı.", encoding="utf-8")
+        (p / "knowledge" / f"{profil}-profili.md").write_text(f"# {profil} profili", encoding="utf-8")
+    icerik = json.loads((s / "icerik.json").read_text(encoding="utf-8"))
+    icerik["paketler"].update({"profesyonel": "1.0.0", "bireysel": "1.0.0"})
+    (s / "icerik.json").write_text(json.dumps(icerik), encoding="utf-8")
+
+
+def pascal_govdesi(iss: str, ad: str) -> str:
+    """ArthurLegal.iss'te bir Pascal işlevinin gövdesi ("function <ad>(" satırından ilk "end;" satırına)."""
+    bas = re.search(rf"^function {ad}\b", iss, re.M).start()
+    return iss[bas:iss.index("\nend;", bas)]
 
 
 class ModulTesti(unittest.TestCase):
@@ -1774,7 +1795,8 @@ class ModulTesti(unittest.TestCase):
         for kotu in ("tapu,mask", "", "adliye,uyap", "courthouse"):
             with self.subTest(kotu=kotu), self.assertRaises(ValueError):
                 ortak.secim_coz(kotu)
-        self.assertEqual(ortak.MODULLER, ("hukuk-burosu", "kurumsal", "adliye", "akademisyen", "tapu", "mask", "hafiza"))
+        self.assertEqual(ortak.MODULLER, ("hukuk-burosu", "kurumsal", "adliye", "akademisyen", "profesyonel", "bireysel",
+                                          "tapu", "mask", "hafiza"))
 
     def test_secim_dosyasi_yoksa_eski_modullerle_surer(self):
         with tempfile.TemporaryDirectory() as t:
@@ -2101,7 +2123,7 @@ class ModulTesti(unittest.TestCase):
 
     def test_zip_kurulumu_modulleri_sorar(self):
         import kur
-        cevaplar = iter(["", "6", "5", "3,5"])
+        cevaplar = iter(["", "9", "7", "3,7"])
         with contextlib.redirect_stdout(io.StringIO()) as cikti:
             self.assertEqual(kur.zip_secimi("tr", None, lambda _: next(cevaplar)), ["adliye", "tapu"])
         self.assertIn("ArthurMask bu yolla kurulamaz", cikti.getvalue())
@@ -2114,7 +2136,7 @@ class ModulTesti(unittest.TestCase):
             self.assertEqual(kur.zip_secimi("tr", None, kapali), ["hukuk-burosu", "kurumsal", "tapu"])
         self.assertEqual(list(kur.MODUL_METNI["tr"]), list(kur.ortak.MODULLER))
         # Azerbaycanca: soru, modül adları ve hata mesajı o dilde; ürün adları aynı.
-        cevaplar = iter(["9", "4,5"])
+        cevaplar = iter(["10", "4,7"])
         with contextlib.redirect_stdout(io.StringIO()) as cikti:
             self.assertEqual(kur.zip_secimi("az", ["adliye"], lambda _: next(cevaplar)), ["akademisyen", "tapu"])
         for metin in ("Hansı modullar quraşdırılsın?", "  1  Hüquq Bürosu - ", "  3  Courthouse - ", "  4  Akademik - ",
@@ -2164,7 +2186,7 @@ class ModulTesti(unittest.TestCase):
                                      "paket kartı ve talimat kartı; sayfa seçilmeyeni gizler")
                 self.assertIn('data-modul="tapu"', html)
                 self.assertIn("d.moduller", html)
-            self.assertIn("3,5", derle.ZIP_BENIOKU)
+            self.assertIn("3,7", derle.ZIP_BENIOKU)
 
     def test_kurulum_betigi_modul_ekrani(self):
         import re
@@ -2175,16 +2197,275 @@ class ModulTesti(unittest.TestCase):
         self.assertIn("ActiveLanguage + ' --moduller ' + Secim", iss)
         self.assertIn("ESKI_SECIM = 'hukuk-burosu,kurumsal,tapu,mask'", iss)
         tanimli = {dil: set(re.findall(rf"^{dil}\.(\w+)=", iss, re.M)) for dil in ("en", "tr", "az")}
-        kodlar = re.findall(r"\d: Result := '(\w+)';|else\s+Result := '(Modul\w+)';", iss)
+        kodlar = re.findall(r"\d: Result := '(\w+)';|else\s+Result := '(Modul\w+)';", pascal_govdesi(iss, "ModulIletisi"))
         iletiler = {a or b for a, b in kodlar if (a or b).startswith("Modul")}
-        self.assertEqual(len(iletiler), 7)
+        self.assertEqual(len(iletiler), 9)
         for ileti in iletiler:  # CustomMessage(ModulIletisi(I)) ve ... + 'Aciklama' çalışırken çözülür
             for dil in ("en", "tr", "az"):
                 self.assertIn(ileti, tanimli[dil])
                 self.assertIn(ileti + "Aciklama", tanimli[dil])
         import ortak
-        sira = re.findall(r"\d: Result := '([a-z-]+)';", iss) + ["hafiza"]
+        sira = re.findall(r"\d: Result := '([a-z-]+)';", pascal_govdesi(iss, "ModulKodu")) + ["hafiza"]
         self.assertEqual(tuple(sira), ortak.MODULLER, "Pascal ve Python aynı sırada")
+
+
+# Avukat olmayan kimliğin metinlerinde ücret ifadesi aranır (A30: Bireysel'de hiç yok).
+UCRET = re.compile(r"ücret|ucret|\bfree\b|pulsuz|ödənişsiz|fiyat|price|bedava", re.I)
+
+
+class KimlikTesti(unittest.TestCase):
+    """T051 "Kimsiniz?": kurulumda kullanıcı önce kim olduğunu seçer (avukat, şirket hukukçusu, hâkim ve kalem,
+    akademisyen, profesyonel, bireysel). Kimlik modül ekranını önden doldurur; avukat olmayan iki kimlik (Profesyonel,
+    Bireysel) avukat paketlerini, Courthouse'u ve UYAP Dashboard'u hiç görmez. Kimliği kaydedilmemiş eski kurulum
+    sessiz güncellemede hiçbir şey sorulmadan, yeni simge almadan sürer."""
+
+    calistir = ModulTesti.calistir
+
+    def kok(self, t, *moduller, kimlik=None):
+        sahte_kok(t / "kok")
+        alti_paket(t / "kok")
+        if moduller:
+            secim_yaz(t / "kok", *moduller, kimlik=kimlik)
+
+    def test_kimlik_paket_eslesmesi_ve_gizlenenler(self):
+        import ortak
+        self.assertEqual(ortak.KIMLIK_PAKETI, {"avukat": "hukuk-burosu", "sirket": "kurumsal", "adliye": "adliye",
+                                               "akademisyen": "akademisyen", "profesyonel": "profesyonel",
+                                               "bireysel": "bireysel"})
+        self.assertEqual(ortak.AVUKAT_PAKETLERI, ("hukuk-burosu", "kurumsal", "adliye", "akademisyen"))
+        for k in ("profesyonel", "bireysel"):
+            with self.subTest(kimlik=k):
+                gorunen = ortak.gorunen_moduller(k)
+                self.assertEqual(gorunen, (k, "tapu", "mask", "hafiza"))
+                self.assertFalse(set(gorunen) & set(ortak.AVUKAT_PAKETLERI), "avukat paketleri ve Courthouse yok")
+                self.assertFalse(set(gorunen) & set(ortak.UYAP_PAKETLERI), "UYAP Dashboard açılamaz")
+                for avukat_paketi in ortak.AVUKAT_PAKETLERI:
+                    with self.assertRaises(ValueError):
+                        ortak.secim_coz(f"{k},{avukat_paketi}", k)
+                self.assertEqual(ortak.secim_coz(f"hafiza, MASK, {k}", k), [k, "mask", "hafiza"])
+        with self.assertRaises(ValueError):
+            ortak.secim_coz("profesyonel", "bireysel")
+        for k in ("avukat", "sirket", "adliye", "akademisyen"):
+            self.assertEqual(ortak.gorunen_moduller(k), ortak.MODULLER, "avukat kimlikleri her şeyi görür")
+        self.assertEqual(ortak.kimlik_coz(" Bireysel "), "bireysel")
+        for kotu in ("hakim", "", "avukat,bireysel"):
+            with self.subTest(kotu=kotu), self.assertRaises(ValueError):
+                ortak.kimlik_coz(kotu)
+
+    def test_kimlik_on_secimi_ve_eski_kurulumun_kimligi(self):
+        import ortak
+        on = ortak.kimlik_on_secimi
+        self.assertEqual(on("bireysel", None), ["bireysel"], "avukat olmayan kimlikte araçlar önden işaretlenmez")
+        self.assertEqual(on("bireysel", ["hukuk-burosu", "tapu", "mask"]), ["bireysel"])
+        self.assertEqual(on("bireysel", ["bireysel", "hafiza"]), ["bireysel", "hafiza"], "kendi seçimi kalır")
+        self.assertEqual(on("profesyonel", ["bireysel", "tapu"]), ["profesyonel"])
+        self.assertEqual(on("avukat", ["bireysel", "tapu"]), ["hukuk-burosu", "tapu"])
+        self.assertEqual(on("adliye", ["hukuk-burosu", "mask"]), ["hukuk-burosu", "adliye", "mask"])
+        self.assertEqual(on("sirket", None), ["kurumsal"])
+        # Kimlik alanı olmayan (T051 öncesi) kurulum: ilk paketin kimliği, önce avukat paketleri.
+        self.assertEqual(ortak.kimlik_turet(ortak.ESKI_SECIM), "avukat")
+        self.assertEqual(ortak.kimlik_turet(["adliye", "tapu"]), "adliye")
+        self.assertEqual(ortak.kimlik_turet(["kurumsal", "bireysel"]), "sirket")
+        self.assertEqual(ortak.kimlik_turet(["bireysel", "hafiza"]), "bireysel")
+        self.assertEqual(ortak.kimlik_turet(["tapu"]), "")
+
+    def test_kurulum_betigi_kimlik_ekrani(self):
+        """Windows sihirbazı: lisanstan sonra "Kimsiniz?" sayfası, ardından uygulama sayfası; /KIMLIK geçersizse ya da
+        /MODULLER ona uymuyorsa kurulum durur. Pascal ve Python aynı kimlikleri aynı sırada, aynı paketle taşır."""
+        import ortak
+        iss = (BURASI / "kurulum" / "ArthurLegal.iss").read_text(encoding="utf-8-sig")
+        kimlikler = re.findall(r"\d: Result := '([a-z]+)';|else\s+Result := '([a-z]+)';", pascal_govdesi(iss, "KimlikKodu"))
+        self.assertEqual(tuple(a or b for a, b in kimlikler), ortak.KIMLIKLER, "Pascal ve Python aynı sırada")
+        moduller = re.findall(r"\d: Result := '([a-z-]+)';", pascal_govdesi(iss, "ModulKodu"))
+        self.assertEqual(dict(zip(ortak.KIMLIKLER, moduller)), ortak.KIMLIK_PAKETI, "I'inci kimliğin paketi ModulKodu(I)")
+        self.assertIn("Result := (K = 'profesyonel') or (K = 'bireysel');", pascal_govdesi(iss, "AvukatOlmayan"))
+        self.assertEqual(ortak.AVUKAT_OLMAYAN, ("profesyonel", "bireysel"))
+        self.assertIn("(I >= 6) or (ModulKodu(I) = K)", pascal_govdesi(iss, "KimligeGorunur"),
+                      "avukat olmayan kimlik yalnız kendi paketini ve araçları görür")
+        self.assertIn("CreateCustomPage(wpLicense, CustomMessage('KimlikBaslik')", iss, "kimlik lisanstan hemen sonra")
+        self.assertIn("CreateCustomPage(KimlikSayfasi.ID, CustomMessage('AsistanBaslik')", iss)
+        kurulum = pascal_govdesi(iss, "InitializeSetup")
+        self.assertIn("{param:KIMLIK|}", kurulum)
+        self.assertIn("CustomMessage('KimlikGecersiz')", kurulum)
+        self.assertIn("CustomMessage('KimlikUyumsuz')", kurulum)
+        self.assertGreaterEqual(kurulum.count("Result := False;"), 5, "her geçersiz parametre kurulumu durdurur")
+        self.assertIn("SetPreviousData(PreviousDataKey, 'Kimlik', Kimlik)", iss)
+        self.assertIn("if KimlikYaz then\n    SetPreviousData(PreviousDataKey, 'Kimlik', Kimlik)", iss,
+                      "kimlik yalnız açıkça seçildiyse kaydedilir; eski kurulumun türetilen kimliği yazılmaz")
+        self.assertIn("Result := ' --kimlik ' + Kimlik;", pascal_govdesi(iss, "KimlikArgumani"))
+        self.assertIn("+ KimlikArgumani,", iss)
+        tanimli = {dil: dict(re.findall(rf"^{dil}\.(Kimlik\w+)=(.*)$", iss, re.M)) for dil in ("en", "tr", "az")}
+        for dil in ("en", "tr", "az"):
+            for k in ortak.KIMLIKLER:
+                self.assertIn(f"Kimlik_{k}", tanimli[dil])
+                self.assertIn(f"Kimlik_{k}Aciklama", tanimli[dil])
+            for ileti in ("KimlikBaslik", "KimlikAciklama", "KimlikGerekli", "KimlikGecersiz", "KimlikUyumsuz", "KimlikOzet"):
+                self.assertIn(ileti, tanimli[dil])
+        # Zip kurulumunun konsol sorusu sihirbazla aynı adları aynı sırada söyler.
+        import kur
+        for dil in ("en", "tr", "az"):
+            self.assertEqual(list(kur.KIMLIK_METNI[dil]["secenekler"]), list(ortak.KIMLIKLER))
+            self.assertEqual({k: v[0] for k, v in kur.KIMLIK_METNI[dil]["secenekler"].items()},
+                             {k: tanimli[dil][f"Kimlik_{k}"] for k in ortak.KIMLIKLER})
+        self.assertEqual(len({tuple(v) for v in kur.KIMLIK_METNI.values()}), 1, "her dilde aynı anahtarlar")
+
+    def test_kur_kimligi_yazar_uymayani_ve_gecersizi_reddeder(self):
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            self.kok(t)
+            secim = t / "kok" / "moduller.json"
+            kur = "import kur; print(kur.main({}))"
+            self.assertEqual(self.calistir(t, kur.format(["--kaydet", "--moduller", "bireysel,hafiza", "--kimlik", "bireysel"])), 0)
+            self.assertEqual(json.loads(secim.read_text(encoding="utf-8")),
+                             {"moduller": ["bireysel", "hafiza"], "kimlik": "bireysel"})
+            self.assertEqual(self.calistir(t, "import ortak; print(json.dumps(ortak.kimlik()))"), "bireysel")
+            onceki = secim.read_bytes()
+            self.assertEqual(self.calistir(t, kur.format(["--kaydet", "--moduller", "hukuk-burosu", "--kimlik", "bireysel"])),
+                             2, "Bireysel kimliğiyle avukat paketi: kurulum durur")
+            self.assertEqual(self.calistir(t, kur.format(["--kaydet", "--kimlik", "profesyonel"])), 2,
+                             "kimlik değişti, seçim (Bireysel) yeni kimliğe uymuyor")
+            self.assertEqual(secim.read_bytes(), onceki, "geçersiz seçim öncekini bozmaz")
+            gecersiz = ("import kur\ntry:\n    r = kur.main(['--kaydet', '--kimlik', 'hakim'])\n"
+                        "except SystemExit as e:\n    r = e.code\nprint(r)")
+            self.assertEqual(self.calistir(t, gecersiz), 2, "bilinmeyen kimlik reddedilir")
+            self.assertEqual(secim.read_bytes(), onceki)
+            # Kimliksiz yeni seçim (/MODULLER tek başına) kayıtlı kimliğe uymuyorsa kimlik düşer, paketlerden türetilir.
+            self.assertEqual(self.calistir(t, kur.format(["--kaydet", "--moduller", "bireysel,adliye"])), 0)
+            self.assertEqual(json.loads(secim.read_text(encoding="utf-8")), {"moduller": ["adliye", "bireysel"]})
+            self.assertEqual(self.calistir(t, "import ortak; print(json.dumps(ortak.kimlik()))"), "adliye")
+            self.assertEqual(self.calistir(t, kur.format(["--kaydet", "--moduller", "hukuk-burosu,tapu", "--kimlik", "avukat"])), 0)
+            self.assertEqual(self.calistir(t, kur.format(["--kaydet", "--moduller", "bireysel"])), 0)
+            self.assertEqual(json.loads(secim.read_text(encoding="utf-8")), {"moduller": ["bireysel"], "kimlik": "avukat"},
+                             "avukat Bireysel paketini de seçebilir")
+            secim_yaz(t / "kok", "hukuk-burosu", kimlik="bireysel")  # elle bozulmuş dosya
+            self.assertEqual(self.calistir(t, "import ortak; print(json.dumps(ortak.kimlik()))"), "avukat",
+                             "seçime uymayan kayıtlı kimlik kullanılmaz, paketlerden türetilir")
+
+    def test_eski_kurulum_sessiz_guncellemede_sorulmaz_yeni_simge_almaz(self):
+        """Kimlik alanı olmayan kurulum (T051 öncesi) güncelleyicinin kur --kaydet adımından geçer: soru yok, seçim
+        dosyasına kimlik yazılmaz, yeni paket ya da simge gelmez."""
+        sorma = ("import builtins, kur\n"
+                 "def soruldu(*a, **k):\n    raise AssertionError('soru soruldu')\n"
+                 "builtins.input = kur.zip_kimlik = kur.zip_secimi = kur.zip_asistan = soruldu\n"
+                 "print(kur.main(['--kaydet']))")
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            self.kok(t, "hukuk-burosu", "tapu")
+            secim = t / "kok" / "moduller.json"
+            onceki = secim.read_bytes()
+            onceki_simgeler = {s[0] for s in self.calistir(t, KisayolTesti.LISTE)}
+            self.assertEqual(self.calistir(t, sorma), 0)
+            self.assertEqual(secim.read_bytes(), onceki, "kimlik yazılmaz, seçim değişmez")
+            self.assertEqual(self.calistir(t, "import ortak; print(json.dumps(ortak.kimlik()))"), "avukat")
+            simgeler = {s[0] for s in self.calistir(t, KisayolTesti.LISTE)}
+            self.assertEqual(simgeler, onceki_simgeler, "yeni simge yok")
+            self.assertFalse([a for a in simgeler if "Profesyonel" in a or "Bireysel" in a])
+        with tempfile.TemporaryDirectory() as t:  # 2.5.0 öncesi: seçim dosyası hiç yok
+            t = Path(t)
+            self.kok(t)
+            self.assertEqual(self.calistir(t, sorma), 0)
+            self.assertFalse((t / "kok" / "moduller.json").exists(), "sessiz güncelleme seçim dosyası yazmaz")
+            self.assertEqual(self.calistir(t, "import ortak; print(json.dumps(ortak.kimlik()))"), "avukat")
+
+    @SADECE_WINDOWS
+    def test_profesyonel_ve_bireysel_simgeleri_uc_dilde_surumlu(self):
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            self.kok(t, "bireysel", "hafiza", kimlik="bireysel")
+            for dil, ad in (("tr", "Bireysel"), ("en", "Personal"), ("az", "Fərdi")):
+                with self.subTest(dil=dil):
+                    self.calistir(t, f"import kur; print(kur.main(['--kaydet', '--dil', '{dil}']))")
+                    liste = self.calistir(t, KisayolTesti.LISTE)
+                    simge = [s for s in liste if s[0] == f"ArthurLegal · {ad} 0.0.1.lnk"]
+                    self.assertEqual(len(simge), 2, "masaüstü ve Başlat menüsü")
+                    self.assertTrue(all(s[2].endswith("kisayol baslat bireysel") for s in simge))
+                    adlar = {s[0] for s in liste}
+                    self.assertNotIn("ArthurLegal 0.0.1.lnk", adlar, "avukat paketi yok: ana simge yok")
+                    self.assertFalse([a for a in adlar if "UYAP" in a or "Courthouse" in a])
+            secim_yaz(t / "kok", "profesyonel", "tapu", "mask", kimlik="profesyonel")
+            for dil, ad in (("tr", "Profesyonel"), ("en", "Professional"), ("az", "Peşəkar")):
+                with self.subTest(dil=dil):
+                    self.calistir(t, f"import kur; print(kur.main(['--kaydet', '--dil', '{dil}']))")
+                    adlar = {s[0] for s in self.calistir(t, KisayolTesti.LISTE)}
+                    self.assertIn(f"ArthurLegal · {ad} 0.0.1.lnk", adlar)
+                    self.assertIn("ArthurLegal · Tapu 0.0.1.lnk", adlar)
+                    self.assertFalse([a for a in adlar if "UYAP" in a], "ArthurMask seçili ama avukat paketi yok")
+                    self.assertFalse([a for a in adlar if "Bireysel" in a or "Personal" in a or "Fərdi" in a])
+
+    def test_simge_adlari_ve_aciklamalari_uc_dilde(self):
+        """Windows ve macOS aynı sözlükten (kur.KISAYOL_METNI) ve aynı listeden (PROFIL_SIMGELERI) ad alır: Windows
+        "ArthurLegal · Bireysel 3.5.8.lnk", macOS "ArthurLegal Bireysel.app" ve masaüstünde "… 3.5.8"."""
+        import kur
+        self.assertLessEqual({"profesyonel", "bireysel"}, set(kur.PROFIL_SIMGELERI))
+        self.assertEqual({d: (m["profesyonel"], m["bireysel"]) for d, m in kur.KISAYOL_METNI.items()},
+                         {"tr": ("Profesyonel", "Bireysel"), "en": ("Professional", "Personal"), "az": ("Peşəkar", "Fərdi")})
+        for dil, m in kur.KISAYOL_METNI.items():
+            for profil in ("profesyonel", "bireysel"):
+                self.assertIn("{s}", m[profil + "_aciklama"], "açıklama sürümü taşır")
+            self.assertNotRegex(m["bireysel"] + m["bireysel_aciklama"], UCRET, "Bireysel'de ücret ifadesi yok (A30)")
+
+    def test_bireysel_metinlerinde_ucret_yok(self):
+        """A30: Bireysel'in hiçbir metninde ücret ifadesi olmaz (sihirbaz, konsol, simge, Mac kutuları)."""
+        import kur
+        iss = (BURASI / "kurulum" / "ArthurLegal.iss").read_text(encoding="utf-8-sig")
+        metinler = re.findall(r"^(?:en|tr|az)\.(?:Kimlik_bireysel|ModulBireysel)\w*=(.*)$", iss, re.M)
+        self.assertEqual(len(metinler), 12, "kimlik ve modül, başlık ve açıklama, üç dilde")
+        for dil in kur.ortak.DILLER:
+            metinler += [*kur.KIMLIK_METNI[dil]["secenekler"]["bireysel"], *kur.MODUL_METNI[dil]["bireysel"]]
+        sys.path.insert(0, str(BURASI / "yayin"))
+        import derle_macos
+        for dil, ileti in derle_macos.iletiler().items():
+            metinler += [d for a, d in ileti.items() if "bireysel" in a.lower()]
+        for metin in metinler:
+            self.assertNotRegex(metin, UCRET)
+
+    def test_proje_klasorleri(self):
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            self.kok(t, "bireysel", kimlik="bireysel")
+            self.assertEqual(self.calistir(t, "import proje; print(len(proje.esitle()))"), 1)
+            bireysel = t / "projeler" / "Bireysel"
+            self.assertIn('profil="bireysel"', (bireysel / "CLAUDE.md").read_text(encoding="utf-8"))
+            self.assertTrue((bireysel / "SYSTEM_PROMPT.md").exists())
+            self.assertEqual(sorted(p.name for p in (t / "projeler").iterdir()), ["Bireysel"],
+                             "avukat paketlerinin klasörü açılmaz")
+            secim_yaz(t / "kok", "profesyonel", kimlik="profesyonel")
+            self.calistir(t, "import proje; proje.esitle(); print(1)")
+            self.assertIn('profil="profesyonel"', (t / "projeler" / "Profesyonel" / "CLAUDE.md").read_text(encoding="utf-8"))
+            self.assertFalse((bireysel / "SYSTEM_PROMPT.md").exists(), "seçimden çıkan Bireysel boşaltılır")
+
+    def test_zip_kurulumu_kimlik_sorar_ve_listeyi_daraltir(self):
+        import kur
+        cevaplar = iter(["", "9", "x", "6"])
+        with contextlib.redirect_stdout(io.StringIO()) as cikti:
+            self.assertEqual(kur.zip_kimlik("tr", None, lambda _: next(cevaplar)), "bireysel")
+        self.assertEqual(cikti.getvalue().count("1 ile 6 arasında"), 3, "ilk kurulumda Enter'ın varsayılanı yok")
+        self.assertIn("  6  Bireysel: avukat değilim", cikti.getvalue())
+
+        def kapali(_):
+            raise EOFError
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(kur.zip_kimlik("en", "adliye", lambda _: ""), "adliye", "Enter: önceki kimlik")
+            self.assertEqual(kur.zip_kimlik("az", "sirket", kapali), "sirket")
+            self.assertEqual(kur.zip_kimlik("tr", None, kapali), "avukat")
+        # Bireysel kimliğiyle modül listesi: yalnız Bireysel, Tapu ve Hafıza (ArthurMask zip'le kurulamaz).
+        cevaplar, sorular = iter(["2", "4", "1,2"]), []
+
+        def girdi(soru):
+            sorular.append(soru)
+            return next(cevaplar)
+        with contextlib.redirect_stdout(io.StringIO()) as cikti:
+            secim = kur.zip_secimi("tr", ["hukuk-burosu", "tapu"], girdi, kimlik="bireysel")
+        self.assertEqual(secim, ["bireysel", "tapu"])
+        metin = kur.MODUL_METNI["tr"]
+        self.assertIn(f"  1  {metin['bireysel'][0]} - ", cikti.getvalue())
+        self.assertIn(f"  3  {metin['hafiza'][0]} - ", cikti.getvalue())
+        for gizli in ("hukuk-burosu", "kurumsal", "adliye", "akademisyen", "profesyonel"):
+            self.assertNotIn(metin[gizli][0], cikti.getvalue())
+        self.assertEqual(cikti.getvalue().count(kur.ZIP_METNI["tr"]["hata"]), 2, "paketsiz ve liste dışı cevap reddedilir")
+        self.assertIn("[Enter: " + metin["bireysel"][0] + "]: ", sorular[0], "önceki avukat seçimi taşınmaz")
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(kur.zip_secimi("en", None, kapali, kimlik="profesyonel"), ["profesyonel"])
 
 
 # 3.4.0'a kadarki güncelleyici: uygulama açıkken de "etkin + bir önceki" dışındaki klasörleri siler ve bunu bir kez,
@@ -2687,6 +2968,20 @@ class ArayuzTesti(unittest.TestCase):
             self.calistir(t, "import kur; print(kur.main(['--kaydet', '--arayuz', 'klasik']))")
             self.assertTrue(self.calistir(t, kod)[0], "klasik arayüzde de model kuralı talimatta")
 
+    def test_masa_verisi_kurulumun_kimligini_tasir(self):
+        """T051 adım 3: yerel sunucu kurulumun kimliğini masa verisiyle gönderir (moduller.json'daki seçim; alanı olmayan
+        eski kurulumda paketlerden türetilen). Masa avukat olmayan kimlikte UYAP'ı ve avukatın iş akışlarını gizler."""
+        kod = "import arthurlegal_sunucu as s; print(json.dumps(s.Sunucu()._masa_verisi({}).get('kimlik')))"
+        for secim, kimlik, beklenen in ((None, None, "avukat"), (("bireysel",), "bireysel", "bireysel"),
+                                        (("profesyonel", "tapu"), None, "profesyonel"),
+                                        (("kurumsal", "mask"), None, "sirket"), (("hukuk-burosu",), "avukat", "avukat")):
+            with self.subTest(secim=secim, kimlik=kimlik), tempfile.TemporaryDirectory() as t:
+                t = Path(t)
+                sahte_kok(t / "kok")
+                if secim is not None:
+                    secim_yaz(t / "kok", *secim, kimlik=kimlik)
+                self.assertEqual(self.calistir(t, kod), beklenen)
+
     def test_talimat_hafiza_acikken_2048_altinda(self):
         """T007 r3: Hafıza açıkken talimat T007 kuralıyla 2143 karaktere çıkmış, model cümlesinin sonu kesilmişti.
         Claude'da ve ChatGPT'de, Hafıza açık ve kapalı, talimat 2000 karakterin altında kalır ve tamdır."""
@@ -3054,9 +3349,42 @@ class MacKurulumTesti(unittest.TestCase):
             alan = kok.find("domains")
             self.assertEqual((alan.get("enable_currentUserHome"), alan.get("enable_localSystem"),
                               alan.get("enable_anywhere")), ("true", "false", "false"), "yönetici şifresi istemez")
+            kimlikler = [f"kimlik-{k}" for k in ortak.KIMLIKLER]
             self.assertEqual([s.get("choice") for s in kok.find("choices-outline")],
-                             ["cekirdek", "asistan-claude", "asistan-chatgpt", *moduller, "arayuz-yeni", "son"])
+                             ["cekirdek", *kimlikler, "asistan-claude", "asistan-chatgpt", *moduller, "arayuz-yeni", "son"])
             secim = {c.get("id"): c for c in kok.findall("choice")}
+            # Kimsiniz? (T051): Installer'da seçenek düğmesi yok; biri işaretliyken ötekiler soluk ve işaretsiz.
+            # Avukat olmayan kimlikte avukat paketleri gizlenir ve işaretleri düşer, kimliğin kendi paketi kilitli gelir.
+            betik = kok.find("script").text
+            for k in ortak.KIMLIKLER:
+                c = secim[f"kimlik-{k}"]
+                self.assertEqual((c.get("title"), c.get("start_selected"), c.get("enabled")),
+                                 (f"KimlikMac_{k}", f"kimlik_on('{k}')", f"!baska_kimlik('{k}')"))
+                self.assertEqual(c.get("selected"), f"my.choice.selected && !baska_kimlik('{k}')")
+                self.assertEqual(c.find("pkg-ref").get("id"), f"com.arthurlegal.kimlik.{k}")
+                for dil in ("tr", "en", "az"):
+                    self.assertIn(f"KimlikMac_{k}", ileti[dil])
+                    self.assertIn(f"KimlikMac_{k}Aciklama", ileti[dil])
+            self.assertEqual(ileti["tr"]["KimlikMac_bireysel"], "Kimsiniz: Bireysel", "Bireysel paketiyle karışmaz")
+            self.assertEqual(ileti["en"]["KimlikMac_profesyonel"], "Who you are: Professional")
+            for p in ortak.PAKETLER:
+                self.assertEqual((secim[p].get("visible"), secim[p].get("enabled")), (f"gorunur('{p}')", f"!zorunlu('{p}')"))
+                self.assertEqual(secim[p].get("selected"), f"(my.choice.selected && gorunur('{p}')) || zorunlu('{p}')")
+            for b in ortak.BILESENLER:
+                self.assertIsNone(secim[b].get("visible"), "araçlar her kimlikte görünür")
+            self.assertIn("var KIMLIK_PAKETI = {" + ", ".join(f"'{k}': '{p}'" for k, p in ortak.KIMLIK_PAKETI.items()) + "};",
+                          betik)
+            self.assertIn("var AVUKAT_OLMAYAN = ['profesyonel', 'bireysel'];", betik)
+            self.assertIn("var PAKET_SIRASI = [" + ", ".join(f"'{p}'" for p in ortak.PAKETLER) + "];", betik)
+            for fonk in ("secili_kimlik()", "baska_kimlik(k)", "gorunur(paket)", "zorunlu(paket)", "kimlik_on(k)"):
+                self.assertIn(f"function {fonk}", betik)
+            pkg = {p.get("id") for p in kok.findall("pkg-ref") if p.text}
+            self.assertLessEqual({f"com.arthurlegal.kimlik.{k}" for k in ortak.KIMLIKLER}, pkg)
+            # Derlemede paketi olmayan kimliğin kutusu yoktur.
+            derle_macos.dagitim_yaz(yol, "9.9.9", moduller, ["avukat", "adliye"])
+            kisa = ET.parse(yol).getroot()
+            self.assertEqual([s.get("choice") for s in kisa.find("choices-outline")][1:3], ["kimlik-avukat", "kimlik-adliye"])
+            self.assertIn("var KIMLIK_PAKETI = {'avukat': 'hukuk-burosu', 'adliye': 'adliye'};", kisa.find("script").text)
             for m in moduller:
                 for dil in ("tr", "en", "az"):
                     self.assertIn(secim[m].get("title"), ileti[dil])
@@ -3090,6 +3418,17 @@ class MacKurulumTesti(unittest.TestCase):
         son = (BURASI / "kurulum" / "macos" / "postinstall").read_text(encoding="utf-8")
         self.assertIn('kur --kurulum --kisayol --dil "$DIL" --moduller "$SECIM" --arayuz "$ARAYUZ"', son)
         self.assertIn('${ASISTAN:+--asistan "$ASISTAN"}', son)
+        # Kimsiniz? kutusu modül değildir: işareti listeden önce alınır ve --kimlik olarak geçer; tek değilse geçmez.
+        self.assertIn('${KIMLIK:+--kimlik "$KIMLIK"}', son)
+        self.assertLess(son.index('rm -f "$KOK"/secim/kimlik-*'), son.index('for f in "$KOK"/secim/*'),
+                        "kimlik işareti modül listesine girmez")
+        self.assertIn('[ "$KIMLIK_SAYISI" = 1 ] || KIMLIK=""', son)
+        self.assertIn(': > "$KOK/onceki/kimlik-$SONK"', son, "yeniden açılışta kimlik işaretli gelir")
+        for dil in ("tr", "en", "az"):
+            for paket in ("Profesyonel", "Bireysel") if dil == "tr" else ("Professional", "Personal") if dil == "en" \
+                    else ("Peşəkar", "Fərdi"):
+                self.assertIn(paket, derle_macos.METIN[dil]["paket_yok"], "altı paketin hepsi sayılır")
+                self.assertIn(paket, derle_macos.METIN[dil]["karsilama"])
         self.assertLess(son.index('rm -f "$KOK/secim/asistan-claude" "$KOK/secim/asistan-chatgpt"'),
                         son.index('for f in "$KOK"/secim/*'), "uygulama işaretleri modül listesine girmez")
         self.assertLess(son.index('rm -f "$KOK/secim/arayuz-yeni"'), son.index('for f in "$KOK"/secim/*'),
@@ -3102,6 +3441,9 @@ class MacKurulumTesti(unittest.TestCase):
         derleyici = (BURASI / "yayin" / "derle_macos.py").read_text(encoding="utf-8")
         self.assertIn('son.replace("{{PAKET_YOK_%s}}" % dil.upper(), METIN[dil]["paket_yok"])', derleyici)
         self.assertIn('d = kaynak / f"{dil}.lproj"', derleyici, "tr.lproj, en.lproj, az.lproj")
+        self.assertIn('kimlikler = [k for k in ortak.KIMLIKLER if ortak.KIMLIK_PAKETI[k] in moduller]', derleyici)
+        self.assertIn('(isaret / f"kimlik-{k}").write_text("", encoding="utf-8")', derleyici)
+        self.assertIn('dagitim_yaz(hazirlik / "Distribution.xml", surum, moduller, kimlikler)', derleyici)
         # Windows'taki ClaudeKapat gibi: Claude Desktop yerel sunucuları yalnız açılışta okur; kayıt (kur) ve masa
         # mesajı (kisayol baslat) ondan sonra gelir. Yalnız bu kullanıcının Claude Desktop'u, Claude Code ("claude") değil.
         kapat = son.index('/usr/bin/pkill -TERM -x -U "$KULLANICI" Claude')

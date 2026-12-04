@@ -82,6 +82,8 @@ li{margin:6px 0}footer{margin-top:44px;color:var(--soluk);font-size:14px}
 <div class="kart" data-modul="kurumsal"><b>Corporate Assistant</b> — for in-house legal teams: contract review, compliance, data protection and company law. Describe the task; the assistant picks the steps itself.</div>
 <div class="kart" data-modul="adliye"><b>Courthouse</b> — neutral drafts for judges and court clerks (Turkish procedure). <span data-asistan="claude">For example <code>/hukuk-hakim:on-inceleme</code>, <code>/hukuk-kalem:tensip-zapti</code>, <code>/ceza-hakim:hukum-taslagi</code>; for the reminders type "yarının duruşmaları" or "kesinleşme kontrolü".</span><span data-asistan="chatgpt"> In ChatGPT, describe the task (for example "ön inceleme taslağı" or "yarının duruşmaları").</span> Do not attach case documents to the chat directly; drop them into ArthurMask first. Every output is a draft for the judge or the panel to approve.</div>
 <div class="kart" data-modul="akademisyen"><b>Academician</b> — for legal academics: literature, citation checks, journal choice, publication ethics and grant applications. <span data-asistan="claude">For example type <code>/atif-kaynak:</code> or <code>/makale-yazim:</code>.</span><span data-asistan="chatgpt"> In ChatGPT, describe the task (for example citation checks or journal choice).</span> Confidential manuscripts and review material under evaluation are never given to the chat.</div>
+<div class="kart" data-modul="profesyonel"><b>Professional</b>: information and risk flags for people who are not lawyers, in their own work (occupational safety, public relations, a startup, software). Describe the task directly. The answer is information, not a legal opinion; it says when to see a lawyer.</div>
+<div class="kart" data-modul="bireysel"><b>Personal</b>: information for someone with an everyday legal matter of their own (a lease, a consumer issue, work, family, inheritance, a traffic accident, enforcement, letters to public bodies). Write your question in your own words. The answer is information, not a legal opinion; it says when to see a lawyer and about legal aid.</div>
 </div>
 
 <div data-asistan="claude">
@@ -105,7 +107,7 @@ refreshed with every update. Put your own drafts in the folder's <code>calismala
   <code>arthurlegal_talimat</code> tool. If Claude asks for permission to use the tool, choose <b>Always allow</b>.</div></div>
 
 <h2>If the assistant does not load its instructions</h2>
-<p>Occasionally the model starts answering the first question without calling the instructions tool. In that case click the <b>+</b> button next to the message box and choose the prompt named after your package under <b>arthurlegal-yerel</b> (<b>hukuk-burosu</b> = Law Firm, <b>kurumsal</b> = Corporate, <b>adliye</b> = Courthouse, <b>akademisyen</b> = Academician), or do the project step above once.</p>
+<p>Occasionally the model starts answering the first question without calling the instructions tool. In that case click the <b>+</b> button next to the message box and choose the prompt named after your package under <b>arthurlegal-yerel</b> (<b>hukuk-burosu</b> = Law Firm, <b>kurumsal</b> = Corporate, <b>adliye</b> = Courthouse, <b>akademisyen</b> = Academician, <b>profesyonel</b> = Professional, <b>bireysel</b> = Personal), or do the project step above once.</p>
 
 </div>
 
@@ -144,8 +146,8 @@ in the system tray,</span><span data-os="mac"> with <b>Cmd+Q</b></span> and open
 <code>arthur-mask</code> and <code>arthur-uyap</code> should show as running. To add or remove modules, run the installer again. The first tool list also contacts the remote research server, so it can take a few seconds.</div>
 <div class="uyari" data-asistan="chatgpt" style="margin-top:10px">If the tools do not appear in ChatGPT, quit ChatGPT <b>completely</b><span data-os="windows">, including the icon in the system tray,</span><span data-os="mac"> with <b>Cmd+Q</b></span> and open it again. On <b>Settings › Plugins › MCPs</b>, <code>arthurlegal-yerel</code> and (if you chose them) <code>arthur-tapu</code>, <code>arthur-mask</code> and <code>arthur-uyap</code> should show as turned on; the skills are on the <b>Skills</b> tab. To add or remove modules or to change the app, run the installer again.</div>
 
-<footer>{{URUN}} is a legal research and drafting tool; it does not give legal advice and does not decide. {{URUN}} is a tool for lawyers and other legal professionals; it does not give legal advice to non-lawyers. The legal professional
-using it (lawyer, judge, court clerk or academic) must verify every output. ArthurMask pseudonymises; it does not anonymise.
+<footer>{{URUN}} is a legal research and drafting tool; it does not give legal advice and does not decide. {{URUN}} is a tool for lawyers and other legal professionals; it does not give legal advice to non-lawyers. <span data-dipnot="hukukcu">The legal professional
+using it (lawyer, judge, court clerk or academic) must verify every output.</span> <span data-dipnot="bilgi" style="display:none">In Professional and Personal, the answer is information for your own matter, not a legal opinion; no document is drafted for someone else. For legal work, consult a lawyer registered with a bar or, where the conditions are met, apply for the bar's free legal aid.</span> ArthurMask pseudonymises; it does not anonymise.
 The duty of confidentiality stays with the user.</footer>
 </main>
 <script src="durum.js" onerror="void 0"></script>
@@ -193,11 +195,18 @@ The duty of confidentiality stays with the user.</footer>
       return parca;
     }).join("; ");
   };
-  var ad = {"hukuk-burosu": "Law Firm", "kurumsal": "Corporate", "adliye": "Courthouse", "akademisyen": "Academician"};
+  var ad = {"hukuk-burosu": "Law Firm", "kurumsal": "Corporate", "adliye": "Courthouse", "akademisyen": "Academician", "profesyonel": "Professional", "bireysel": "Personal"};
   // Sections of modules that were not chosen are hidden; the Courthouse or Academician icon highlights that package.
   if (d.moduller) document.querySelectorAll("[data-modul]").forEach(function (el) {
     if (d.moduller.indexOf(el.getAttribute("data-modul")) < 0) el.style.display = "none";
   });
+  // With Professional or Personal installed (T051, A28 §9), the footer shows the own matter information sentence
+  // in place of the legal professional sentence; if a legal professional package is installed too, both show.
+  if (d.moduller && ["profesyonel", "bireysel"].some(function (p) { return d.moduller.indexOf(p) >= 0; })) {
+    document.querySelectorAll('[data-dipnot="bilgi"]').forEach(function (el) { el.style.display = ""; });
+    if (!["hukuk-burosu", "kurumsal", "adliye", "akademisyen"].some(function (p) { return d.moduller.indexOf(p) >= 0; }))
+      document.querySelectorAll('[data-dipnot="hukukcu"]').forEach(function (el) { el.style.display = "none"; });
+  }
   // If the classic interface was chosen during setup, the desk paragraph is hidden.
   if (d.arayuz) document.querySelectorAll("[data-arayuz]").forEach(function (el) {
     if (el.getAttribute("data-arayuz") !== d.arayuz) el.style.display = "none";

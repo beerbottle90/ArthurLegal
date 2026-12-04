@@ -4,7 +4,8 @@
 #  1. Bilgisayarın işlemcisine uyan Python'u (Apple Silicon ya da Intel) runtime/ olarak yerine koyar.
 #  2. Seçilen uygulama açıksa kapatır: Claude Desktop (Windows kurulumundaki ClaudeKapat gibi), ChatGPT seçildiyse
 #     ya da önceki seçimde vardıysa ChatGPT.
-#  3. Seçilen modüllerin işaretlerini (secim/<kod>) kur.py'ye --moduller olarak, arayüz kutusunu (secim/arayuz-yeni)
+#  3. Seçilen modüllerin işaretlerini (secim/<kod>) kur.py'ye --moduller olarak, "Kimsiniz?" kutusunu
+#     (secim/kimlik-<kod>) --kimlik olarak, arayüz kutusunu (secim/arayuz-yeni)
 #     --arayuz olarak, uygulama kutularını (secim/asistan-claude, secim/asistan-chatgpt) --asistan olarak geçirir:
 #     Claude Desktop ve/veya ChatGPT kaydı, uygulamalar, masaüstü takma adları ve oturum açılışında güncelleme
 #     (LaunchAgent) yazılır.
@@ -54,6 +55,16 @@ elif [ -e "$KOK/secim/asistan-claude" ]; then ASISTAN=claude; fi
 rm -f "$KOK/secim/asistan-claude" "$KOK/secim/asistan-chatgpt"
 ONCEKI_CHATGPT=0
 { [ -e "$KOK/onceki/asistan-chatgpt" ] || grep -Eq '"asistan": *"(chatgpt|ikisi)"' "$KOK/veri/durum.json" 2>/dev/null; } && ONCEKI_CHATGPT=1
+
+# Kimsiniz? (T051): kimlik kutusu (secim/kimlik-<kod>) modül değildir, --kimlik olarak geçer. Hiçbiri ya da birden
+# fazlası işaretliyse geçmez: kur.py kayıtlı kimliği (seçime uyuyorsa) ya da paketlerden türetileni kullanır.
+KIMLIK=""
+KIMLIK_SAYISI=0
+for f in "$KOK"/secim/kimlik-*; do
+  [ -e "$f" ] && KIMLIK=$(basename "$f") && KIMLIK=${KIMLIK#kimlik-} && KIMLIK_SAYISI=$((KIMLIK_SAYISI + 1))
+done
+[ "$KIMLIK_SAYISI" = 1 ] || KIMLIK=""
+rm -f "$KOK"/secim/kimlik-*
 
 SECIM=""
 for f in "$KOK"/secim/*; do
@@ -105,15 +116,19 @@ fi
 
 rm -f "$KOK/aktif.txt"
 "$KOK/runtime/bin/python3" -B "$KOK/bin/al.py" kur --kurulum --kisayol --dil "$DIL" --moduller "$SECIM" --arayuz "$ARAYUZ" \
-  ${ASISTAN:+--asistan "$ASISTAN"}
+  ${ASISTAN:+--asistan "$ASISTAN"} ${KIMLIK:+--kimlik "$KIMLIK"}
 KOD=$?
-echo "kur çıkış kodu $KOD (modüller: ${SECIM:-yok}, dil: $DIL, arayüz: $ARAYUZ, uygulama: ${ASISTAN:-önceki})"
+echo "kur çıkış kodu $KOD (modüller: ${SECIM:-yok}, kimlik: ${KIMLIK:-kayıtlı ya da türetilen}, dil: $DIL, arayüz: $ARAYUZ, uygulama: ${ASISTAN:-önceki})"
 
 if [ $KOD -eq 0 ]; then
   rm -rf "$KOK/onceki"
   mkdir -p "$KOK/onceki"
   for m in ${SECIM//,/ }; do : > "$KOK/onceki/$m"; done
   [ "$ARAYUZ" = klasik ] && : > "$KOK/onceki/arayuz-klasik"
+  # Kimlik kutusu yeniden açılışta işaretli gelsin: işaret moduller.json'daki kimlikten (kur.py yazdı) yazılır.
+  # Kimliği kaydedilmemiş eski kurulumda işaret yazılmaz; sihirbaz kimliği önceki paketlerden türetir.
+  SONK=$(sed -n 's/.*"kimlik": *"\([a-z]*\)".*/\1/p' "$KOK/moduller.json" 2>/dev/null | head -1)
+  [ -n "$SONK" ] && : > "$KOK/onceki/kimlik-$SONK"
   # Uygulama kutuları boş bırakıldıysa kur.py önceki seçimle sürdü: işaret durum.json'daki seçimden yazılır.
   SON=${ASISTAN:-$(sed -n 's/.*"asistan": *"\([a-z]*\)".*/\1/p' "$KOK/veri/durum.json" 2>/dev/null | head -1)}
   case "$SON" in claude) : > "$KOK/onceki/asistan-claude" ;; chatgpt) : > "$KOK/onceki/asistan-chatgpt" ;;

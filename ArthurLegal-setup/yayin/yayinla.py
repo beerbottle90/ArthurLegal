@@ -421,7 +421,8 @@ def yayimla(depo: str, etiket: str, d: dict, on_surum: bool, public: bool, sinav
     jeton = github_jetonu()
     taban = f"https://api.github.com/repos/{depo}/releases"
     # Sürüm notu derlemedeki her paketi sayar (2.5.0'dan beri dördü de kurulumun modülüdür).
-    adlar = {"hukuk-burosu": "Hukuk Bürosu", "kurumsal": "Kurumsal", "adliye": "Courthouse", "akademisyen": "Akademisyen"}
+    adlar = {"hukuk-burosu": "Hukuk Bürosu", "kurumsal": "Kurumsal", "adliye": "Courthouse", "akademisyen": "Akademisyen",
+             "profesyonel": "Profesyonel", "bireysel": "Bireysel"}
     paketler = " · ".join(f"{adlar.get(p, p)} {s}" for p, s in d["icerik"]["paketler"].items())
     kurulum = ("Windows ArthurLegal-Kurulum.exe · macOS ArthurLegal-Kurulum.pkg" if "ArthurLegal-Kurulum.pkg" in dosyalar
                else "ArthurLegal-Kurulum.exe")

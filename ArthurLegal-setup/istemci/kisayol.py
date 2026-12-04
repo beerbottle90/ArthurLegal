@@ -3,8 +3,8 @@
     al.py kisayol baslat          ana simge: Claude Desktop'ı ArthurLegal Masası mesajı yazılmış olarak açar
                                   ve her tıklamada başlat panelini tarayıcıda açar; klasik arayüzde Claude
                                   Desktop'ı ve başlat panelini açar
-    al.py kisayol baslat adliye   Courthouse simgesi (akademisyen: Akademisyen simgesi): aynı iş; panel o paketin
-                                  kartını öne çıkarır
+    al.py kisayol baslat adliye   Courthouse simgesi (akademisyen, profesyonel, bireysel: o paketin simgesi): aynı iş;
+                                  panel o paketin kartını öne çıkarır
     al.py kisayol masa            yalnız masa bağlantısı (claude://claude.ai/new?q=…)
     al.py kisayol chatgpt-masa    ChatGPT masaüstünde masa bağlantısı (codex://new?prompt=…); kurulu değilse indirme sayfası
                                   (kurulumda ChatGPT seçildiyse ana simge de bunu açar; ikisi seçildiyse panel iki düğmeyle)
@@ -415,6 +415,6 @@ if __name__ == "__main__":
              "uyap-tarayici": uyap_tarayici, "uyap-ekran": uyap_ekran,
              "knowledge": knowledge}.get(sys.argv[1] if len(sys.argv) > 1 else "")
     if not islem:
-        sys.exit("kullanım: al.py kisayol baslat [adliye|akademisyen]|masa|chatgpt-masa|tapu|mask|uyap-tarayici|"
+        sys.exit("kullanım: al.py kisayol baslat [adliye|akademisyen|profesyonel|bireysel]|masa|chatgpt-masa|tapu|mask|uyap-tarayici|"
                  "uyap-ekran|knowledge")
     sys.exit(islem(*sys.argv[2:3]) if islem is baslat else islem())

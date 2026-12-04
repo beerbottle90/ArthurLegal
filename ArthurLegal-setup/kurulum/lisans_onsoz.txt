@@ -2,7 +2,8 @@ ARTHURLEGAL KURULUM PAKETİ — LİSANS SÖZLEŞMESİ
 
 Bu kurulum şu bileşenleri bilgisayarınıza kurar:
 
-  • ArthurLegal Hukuk Bürosu ve Kurumsal Asistan paketleri ........ ArthurLegal Lisansı (1)
+  • ArthurLegal paketleri: Hukuk Bürosu, Kurumsal Asistan, Courthouse, Akademisyen,
+    Profesyonel ve Bireysel ....................................... ArthurLegal Lisansı (1)
   • ArthurLegal yerel sunucusu ve güncelleyicisi ................... ArthurLegal Lisansı (1)
   • ArthurMask yerel gizlilik kapısı (ayrıca indirilir) ........... ArthurMask Lisansı (2)
   • ArthurLegal Tapu (tkgm-mcp) .................................... MIT Lisansı (3)
@@ -15,8 +16,16 @@ bilgilendirme amaçlıdır.
 
 Kurulumdan önce bilmeniz gerekenler:
 
-  • ArthurLegal bir hukuk araştırma ve taslak aracıdır; hukuki danışmanlık değildir. Her
-    çıktıyı bir avukat doğrulamalıdır.
+  • ArthurLegal bir hukuk araştırma ve taslak aracıdır; hukuki danışmanlık değildir.
+    Çıktılar TASLAKTIR, hukuki görüş değildir. Avukat, çıktıyı müvekkile ya da mahkemeye
+    sunmadan önce inceler. Avukat olmayan kullanıcı yalnız kendi işi hakkında genel bilgi
+    alır; sonucu önemli bir işte harekete geçmeden önce baroya kayıtlı bir avukata danışmalı
+    ya da koşulları varsa baronun ücretsiz adli yardımına başvurmalıdır.
+  • İzinli kullanım (e): Avukat olmayan gerçek kişinin ya da bir şirket, kamu kurumu veya
+    başka bir kuruluşun çalışanının, kendi işine ya da kuruluşunun kendi işine uygulanan
+    hukuk hakkında bilgilenmek ve o işin belgelerini hazırlamak için kullanımı; yazılım
+    başkasına hukuki görüş vermek ya da başkası adına belge hazırlamak için kullanılmamak
+    kaydıyla.
   • ArthurMask takma adlandırma yapar, anonim hâle getirmez. KVKK, Avukatlık Kanunu m. 36
     sır saklama yükümlülüğü ve gizlilik sözleşmelerinden doğan sorumluluk kullanıcıdadır.
   • Kurulum, Claude Desktop yapılandırmasına yerel sunucularını ekler (arthurlegal-yerel,

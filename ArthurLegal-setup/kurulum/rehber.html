@@ -82,6 +82,8 @@ li{margin:6px 0}footer{margin-top:44px;color:var(--soluk);font-size:14px}
 <div class="kart" data-modul="kurumsal"><b>Kurumsal Asistan</b> — şirket hukuk birimleri için sözleşme incelemesi, uyum, KVKK ve şirketler hukuku. İşi doğrudan anlatın; asistan uygun adımları kendisi seçer.</div>
 <div class="kart" data-modul="adliye"><b>Courthouse</b> — hâkim ve kalem için tarafsız taslak. <span data-asistan="claude">Örnek: <code>/hukuk-hakim:on-inceleme</code>, <code>/hukuk-kalem:tensip-zapti</code>, <code>/ceza-hakim:hukum-taslagi</code>; izleyiciler için "yarının duruşmaları" ya da "kesinleşme kontrolü" yazın.</span><span data-asistan="chatgpt"> ChatGPT'de işi doğrudan anlatın (ör. "ön inceleme taslağı" ya da "yarının duruşmaları").</span> Dosya belgelerini sohbete doğrudan eklemeyin, önce ArthurMask'e bırakın. Her çıktı taslaktır, hâkim ya da heyet onayından geçer.</div>
 <div class="kart" data-modul="akademisyen"><b>Akademisyen</b> — hukuk akademisyenleri için literatür, atıf doğrulama, dergi seçimi, yayın etiği ve proje başvurusu. <span data-asistan="claude">Örnek: <code>/atif-kaynak:</code> ya da <code>/makale-yazim:</code> yazın.</span><span data-asistan="chatgpt"> ChatGPT'de işi doğrudan anlatın (ör. atıf doğrulama ya da dergi seçimi).</span> Değerlendirme altındaki gizli müsvedde ve hakem materyali sohbete verilmez.</div>
+<div class="kart" data-modul="profesyonel"><b>Profesyonel</b>: hukukçu olmayan çalışanlar için kendi işinde bilgi ve risk işareti (iş güvenliği, kamu ilişkileri, girişim, yazılım). İşi doğrudan anlatın. Cevap bilgilendirmedir, hukuki görüş değildir; avukata ne zaman gidileceğini söyler.</div>
+<div class="kart" data-modul="bireysel"><b>Bireysel</b>: kendi gündelik hukuki işi olan kişi için bilgi (kira, tüketici, iş, aile, miras, trafik kazası, icra, kurumlarla yazışma). Sorunuzu kendi sözlerinizle yazın. Cevap bilgilendirmedir, hukuki görüş değildir; avukata ne zaman gidileceğini ve adli yardımı söyler.</div>
 </div>
 
 <div data-asistan="claude">
@@ -105,7 +107,7 @@ kendiliğinden yenilenir. Kendi taslaklarınızı klasördeki <code>calismalar</
   <code>arthurlegal_talimat</code> aracını çağırır. Claude araç izni sorarsa <b>Always allow</b> deyin.</div></div>
 
 <h2>Asistan talimatı yüklemezse</h2>
-<p>Nadiren model ilk soruda talimat aracını çağırmadan cevaplamaya başlayabilir. O durumda yazma kutusunun yanındaki <b>+</b> düğmesine basın, <b>arthurlegal-yerel</b> altında paketinizin adını taşıyan istemi seçin (<b>hukuk-burosu</b>, <b>kurumsal</b>, <b>adliye</b> ya da <b>akademisyen</b>); ya da yukarıdaki proje adımını bir kez yapın.</p>
+<p>Nadiren model ilk soruda talimat aracını çağırmadan cevaplamaya başlayabilir. O durumda yazma kutusunun yanındaki <b>+</b> düğmesine basın, <b>arthurlegal-yerel</b> altında paketinizin adını taşıyan istemi seçin (<b>hukuk-burosu</b>, <b>kurumsal</b>, <b>adliye</b>, <b>akademisyen</b>, <b>profesyonel</b> ya da <b>bireysel</b>); ya da yukarıdaki proje adımını bir kez yapın.</p>
 
 </div>
 
@@ -146,8 +148,8 @@ kendiliğinden yenilenir. Kendi taslaklarınızı klasördeki <code>calismalar</
 <code>arthur-mask</code> ile <code>arthur-uyap</code> çalışıyor görünmelidir. Modül eklemek ya da çıkarmak için kurulum dosyasını yeniden çalıştırın. İlk araç listesi uzak sunucuyu da yokladığı için birkaç saniye sürebilir.</div>
 <div class="uyari" data-asistan="chatgpt" style="margin-top:10px">ChatGPT'de araçlar görünmüyorsa ChatGPT'yi <span data-os="windows">sistem tepsisindeki simge dâhil <b>tamamen kapatıp</b></span><span data-os="mac"><b>Cmd+Q</b> ile tamamen kapatıp</span> yeniden açın. <b>Settings › Plugins › MCPs</b> sayfasında <code>arthurlegal-yerel</code> ve (seçtiyseniz) <code>arthur-tapu</code>, <code>arthur-mask</code> ile <code>arthur-uyap</code> açık görünmelidir; beceriler <b>Skills</b> sekmesindedir. Modül eklemek, çıkarmak ya da uygulamayı değiştirmek için kurulum dosyasını yeniden çalıştırın.</div>
 
-<footer>{{URUN}} bir hukuk araştırma ve taslak aracıdır; hukuki danışmanlık değildir ve karar vermez. {{URUN}} avukatın ve hukukçunun aracıdır; avukat olmayanlara hukuki danışmanlık vermez. Her çıktıyı onu kullanan
-hukukçu (avukat, hâkim, kalem ya da akademisyen) doğrulamalıdır. ArthurMask takma adlandırma yapar, anonim hâle getirmez;
+<footer>{{URUN}} bir hukuk araştırma ve taslak aracıdır; hukuki danışmanlık değildir ve karar vermez. {{URUN}} avukatın ve hukukçunun aracıdır; avukat olmayanlara hukuki danışmanlık vermez. <span data-dipnot="hukukcu">Her çıktıyı onu kullanan
+hukukçu (avukat, hâkim, kalem ya da akademisyen) doğrulamalıdır.</span> <span data-dipnot="bilgi" style="display:none">Profesyonel ve Bireysel'de cevap kendi işiniz için bilgilendirmedir, hukuki görüş değildir; başkası için belge hazırlanmaz. Hukuki iş için baroya kayıtlı bir avukata danışın ya da koşulları varsa baronun ücretsiz adli yardımına başvurun.</span> ArthurMask takma adlandırma yapar, anonim hâle getirmez;
 gizlilik ve sır saklama sorumluluğu kullanıcıdadır.</footer>
 </main>
 <script src="durum.js" onerror="void 0"></script>
@@ -167,11 +169,18 @@ gizlilik ve sır saklama sorumluluğu kullanıcıdadır.</footer>
   var uygAd = asist.map(function (a) { return {claude: "Claude Desktop", chatgpt: "ChatGPT"}[a]; }).join(" ya da ");
   document.querySelectorAll(".uyg-adi").forEach(function (el) { el.textContent = uygAd; });
   if (!window.ARTHURLEGAL_DURUM) return;
-  var ad = {"hukuk-burosu": "Hukuk Bürosu", "kurumsal": "Kurumsal", "adliye": "Courthouse", "akademisyen": "Akademisyen"};
+  var ad = {"hukuk-burosu": "Hukuk Bürosu", "kurumsal": "Kurumsal", "adliye": "Courthouse", "akademisyen": "Akademisyen", "profesyonel": "Profesyonel", "bireysel": "Bireysel"};
   // Seçilmeyen modüllerin bölümleri gizlenir; Courthouse ya da Akademisyen simgesi o paketin kartını öne çıkarır.
   if (d.moduller) document.querySelectorAll("[data-modul]").forEach(function (el) {
     if (d.moduller.indexOf(el.getAttribute("data-modul")) < 0) el.style.display = "none";
   });
+  // Profesyonel ya da Bireysel kuruluysa (T051, A28 §9): altbilgide hukukçu cümlesinin yerine kendi işi için bilgi
+  // cümlesi gelir; aynı bilgisayarda hukukçu paketi de kuruluysa iki cümle birlikte görünür.
+  if (d.moduller && ["profesyonel", "bireysel"].some(function (p) { return d.moduller.indexOf(p) >= 0; })) {
+    document.querySelectorAll('[data-dipnot="bilgi"]').forEach(function (el) { el.style.display = ""; });
+    if (!["hukuk-burosu", "kurumsal", "adliye", "akademisyen"].some(function (p) { return d.moduller.indexOf(p) >= 0; }))
+      document.querySelectorAll('[data-dipnot="hukukcu"]').forEach(function (el) { el.style.display = "none"; });
+  }
   // Kurulumda klasik arayüz seçildiyse masa paragrafı gizlenir.
   if (d.arayuz) document.querySelectorAll("[data-arayuz]").forEach(function (el) {
     if (el.getAttribute("data-arayuz") !== d.arayuz) el.style.display = "none";

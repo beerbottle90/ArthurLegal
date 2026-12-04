@@ -599,7 +599,7 @@ skills in ChatGPT and refreshes them with every update. In ChatGPT the desk does
 
 ---
 
-> **Proprietary — Non-Commercial Use Only. All Rights Reserved. See [LICENSE](LICENSE).**
+> **Open source, non-commercial. License: ArthurLegal Proprietary Non-Commercial License; the binding text is [LICENSE](LICENSE).**
 
 **Multi-jurisdiction legal AI assistant packages that run in Claude Desktop and in the ChatGPT desktop app (one
 installer, Windows and Mac), opened as one panel inside the app: [ArthurLegal Masası](#masa).** They also run as [Claude.ai Projects](https://claude.ai/projects):
@@ -2754,9 +2754,10 @@ relevant package.
 
 Copyright (c) 2026 ArthurLegal. All rights reserved.
 
-This repository is **source-available but not open source**. **Commercial use is
-prohibited.** Within that limit, you are permitted to use, run, and modify the
-Software for non-commercial purposes.
+Free for lawyers and legal professionals in Türkiye, and for people seeking
+information about their own matters; **non-commercial, open source**. **Commercial
+use is prohibited.** Within that limit, you are permitted to use, run, and
+modify the Software for non-commercial purposes.
 
 The following are expressly **not** commercial use:
 
@@ -2767,7 +2768,13 @@ The following are expressly **not** commercial use:
   firm's clients;
 - **personal use** by a natural person;
 - **modifications** a person makes, or commissions a third party to make, for
-  their own permitted use (and does not distribute).
+  their own permitted use (and does not distribute);
+- **own matters use** by a natural person who is not a lawyer, or by the staff
+  of a company, public body or other organisation, to inform themselves about the
+  law that applies to their own matters or their organisation's own work,
+  including preparing documents for those matters, provided that the Software is
+  not used to give legal opinions to, or to prepare documents for, any other
+  person.
 
 Revenue earned from the *legal services* in which the Software is used does not
 make that use commercial. What is prohibited is commercializing **the Software
@@ -2786,16 +2793,17 @@ See the [LICENSE](LICENSE) file for the full and binding terms.
 
 ## Türkçe — lisans
 
-> **Tescilli (Proprietary) — Yalnızca ticari olmayan kullanım. Tüm hakları saklıdır. Bkz. [LICENSE](LICENSE).**
+> **Açık kaynak, ticari değil. Lisans: ArthurLegal Proprietary Non-Commercial License; bağlayıcı metin [LICENSE](LICENSE) dosyasıdır.**
 
 *Aşağıdaki metin kolaylık sağlamak için sunulmuştur; bağlayıcı olan [LICENSE](LICENSE)
 dosyasındaki İngilizce koşullardır.*
 
 Telif Hakkı (c) 2026 ArthurLegal. Tüm hakları saklıdır.
 
-Bu depo **kaynağı görünür ancak açık kaynak değildir.** **Ticari kullanım
-yasaktır.** Bu sınır içinde yazılımı ticari olmayan amaçlarla kullanabilir,
-çalıştırabilir ve değiştirebilirsiniz.
+Türkiye'deki avukatlar ve hukukçular için, kendi işi için bilgi arayan kişiler
+için ücretsiz; **ticari değil, açık kaynak.** **Ticari kullanım yasaktır.** Bu sınır
+içinde yazılımı ticari olmayan amaçlarla kullanabilir, çalıştırabilir ve
+değiştirebilirsiniz.
 
 Aşağıdakiler ticari kullanım **sayılmaz**:
 
@@ -2806,7 +2814,12 @@ Aşağıdakiler ticari kullanım **sayılmaz**:
   çalışmalar dahil;
 - Gerçek kişinin **kişisel kullanımı**;
 - Kişinin kendi izinli kullanımı için bizzat yaptığı veya bir üçüncü kişiye
-  **yaptırdığı geliştirmeler** (başkasına dağıtılmamak kaydıyla).
+  **yaptırdığı geliştirmeler** (başkasına dağıtılmamak kaydıyla);
+- Avukat olmayan gerçek kişinin ya da bir şirket, kamu kurumu veya başka bir
+  kuruluşun çalışanının, **kendi işine** ya da kuruluşunun kendi işine uygulanan
+  hukuk hakkında bilgilenmek ve o işin belgelerini hazırlamak için kullanımı;
+  yazılım başkasına hukuki görüş vermek ya da başkası adına belge hazırlamak için
+  kullanılmamak kaydıyla.
 
 Yazılımın kullanıldığı *hukuki hizmetlerden* gelir elde edilmesi, o kullanımı
 ticari hâle getirmez. Yasak olan, **yazılımın kendisinin** ticarileştirilmesidir
