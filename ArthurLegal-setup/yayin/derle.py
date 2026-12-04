@@ -437,7 +437,7 @@ ZIP_OXU = (
 
 
 def varlik_uret() -> None:
-    """Pixel art simge ve görseller (varlik/gorseller.py)."""
+    """Logo görselleri: simge, afiş ve sihirbaz (varlik/gorseller.py)."""
     sonuc = subprocess.run([sys.executable, str(BURASI / "varlik" / "gorseller.py")], capture_output=True, text=True,
                            encoding="utf-8", env={**os.environ, "PYTHONIOENCODING": "utf-8"})
     if sonuc.returncode:

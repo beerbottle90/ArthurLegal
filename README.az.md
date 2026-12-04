@@ -1,3 +1,5 @@
+<p align="center"><img src="ArthurLegal-setup/varlik/banner.png" width="360" alt="ArthurLegal loqosu"></p>
+
 <h1 id="indir-az">ArthurLegal</h1>
 
 **Dil:** Azərbaycan dili · [Türkçe](README.md#kurulum) · [English](README.md#download)

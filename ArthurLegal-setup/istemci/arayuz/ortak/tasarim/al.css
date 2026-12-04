@@ -3,7 +3,7 @@
    Açık tema (varsayılan): beyaz zemin, siyah yazı; renkler ArthurLegal Kullanıcı Rehberi'nden.
    Koyu tema: AL lacivertinin üstünde kırık beyaz yazı, altın aynı kalır.
    Renkler 30.10.2026'da canlandı: lacivert maviye kaymadan doygun (#12285a), altın parlak (#f7c948);
-   arma simge.py'den (#183064→#071230 zemin, #FFE48A→#F7BE2D altın).
+   arma simge.py'den: ince lacivert (#0A1736) ve altın (#FBAE17) çerçeve, beyaz iç, lacivert "Arthur" (04.12.2026).
    Biçim: Apple/Microsoft gibi yumuşak yüzeyler, kapsül düğmeler, cihazın sistem yazı tipi.
    Tema seçimi al.js'tedir: <html data-tema="acik|koyu">. */
 
@@ -117,6 +117,7 @@ body {
 
 /* ---- Kimlik ---- */
 .arma { flex: none; width: 30px; height: 30px; border-radius: 8px; display: block; box-shadow: 0 0 0 0.5px var(--cizgi); }
+.arma.arthur { border-radius: 0; box-shadow: none; }   /* yeni logo kendi çerçevesini taşır (04.12.2026) */
 .marka { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; white-space: nowrap; color: var(--metin); }
 .marka span { color: var(--altin-metin); }
 
