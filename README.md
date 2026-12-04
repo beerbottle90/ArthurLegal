@@ -2669,7 +2669,7 @@ desktop; open it from Claude Desktop.
 and registers the `arthur-mask` connector in Claude Desktop. It is not code-signed, so
 SmartScreen may warn ("More info" → "Run anyway"); the SHA-256 checksum is on the
 [ArthurMask release page](https://github.com/beerbottle90/ArthurLegal/releases/tag/arthur-mask). ArthurMask is covered by the same
-proprietary non-commercial license (not an open-source license); its source can be read at
+ArthurLegal Proprietary Non-Commercial License: open source, non commercial; the binding text is [LICENSE](LICENSE). Its source can be read at
 [beerbottle90/arthur-mask](https://github.com/beerbottle90/arthur-mask). Notices for the
 open-source components it bundles ship inside the installation folder.
 

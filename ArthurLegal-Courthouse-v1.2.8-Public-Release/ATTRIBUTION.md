@@ -14,7 +14,7 @@ Bu paket, ArthurLegal **Law-Firm** ve **Corporate** paketlerinin iskeletinden t�
 
 ArthurMask, ArthurLegal GitHub'daki [`arthur-mask` sürümüne](https://github.com/beerbottle90/ArthurLegal/releases/tag/arthur-mask) eklenen `ArthurMask-Kurulum.exe` kurulum
 dosyasıyla dağıtılan yerel gizlilik kapısıdır. ArthurMask'in kendisi bu paketle aynı
-**ArthurLegal Proprietary Non-Commercial License** kapsamındadır (açık kaynak lisansı değildir); kaynak kodu
+**ArthurLegal Proprietary Non-Commercial License** kapsamındadır: açık kaynak, ticari olmayan kullanım; bağlayıcı metin [LICENSE](LICENSE) dosyasıdır. Kaynak kodu
 [beerbottle90/arthur-mask](https://github.com/beerbottle90/arthur-mask) adresinde incelenebilir.
 
 Kurulum dosyası aşağıdaki üçüncü taraf açık kaynak bileşenleri içerir. Bu bileşenler kendi

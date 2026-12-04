@@ -10,9 +10,10 @@ Semver: [Semantic Versioning 2.0](https://semver.org/lang/tr/).
 > **Bakım sürümü.** Sistem talimatında yalnız sürüm satırları değişti; talimat metni 1.2.7 ile aynı. `LICENSE` değişti.
 
 ### Değişti
-1. **Lisans.** `LICENSE` §2'ye (e) kendi işi için kullanım eklendi ve §9 yenilendi (A28): avukat olmayan kullanıcı yalnız kendi işi hakkında genel bilgi alır; önemli bir işte önce baroya kayıtlı bir avukata danışır ya da koşulları varsa baronun ücretsiz adli yardımına başvurur.
+1. **Lisans.** `LICENSE` §2'ye (e) kendi işi için kullanım eklendi ve §9 yenilendi (A28): avukat olmayan kullanıcı yalnız kendi işi hakkında genel bilgi alır; önemli bir işte önce baroya kayıtlı bir avukata danışır ya da koşulları varsa baronun ücretsiz adli yardımına başvurur. §5'te "açık kaynak lisansı" ifadesi "OSI onaylı açık kaynak lisansı" oldu (A35).
+2. **ArthurMask satırı.** `ATTRIBUTION.md`, `ARTHUR-MASK.md` ve `arthur-mask-rehberi.md` ArthurMask'i "açık kaynak, ticari olmayan kullanım" olarak anlatır; bağlayıcı metin `LICENSE` dosyasıdır (A35).
 
-Değişen dosyalar: `LICENSE`, `SYSTEM_PROMPT.md` (sürüm satırları), `README.md`, `KURULUM.md`, `VERSION.md`, `ATTRIBUTION.md`.
+Değişen dosyalar: `LICENSE`, `SYSTEM_PROMPT.md` (sürüm satırları), `README.md`, `KURULUM.md`, `VERSION.md`, `ATTRIBUTION.md`, `ARTHUR-MASK.md`; rehber `arthur-mask`.
 
 ## [1.2.7] · 2026-12-02 · *ArthurMask Mac'te de; Gerekçe Etiketi; Haftalık Denetim Düzeltmeleri*
 

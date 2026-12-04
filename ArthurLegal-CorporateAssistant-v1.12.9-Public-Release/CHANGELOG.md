@@ -10,11 +10,12 @@ Semver: [Semantic Versioning 2.0](https://semver.org/lang/tr/).
 > **Bakım sürümü.** Sistem talimatında yalnız sürüm satırları değişti; talimat metni 1.12.8 ile aynı. Bilgi dosyaları ve `LICENSE` değişti.
 
 ### Değişti
-1. **Lisans.** `LICENSE` §2'ye (e) kendi işi için kullanım eklendi ve §9 yenilendi (A28): avukat olmayan kullanıcı yalnız kendi işi hakkında genel bilgi alır; önemli bir işte önce baroya kayıtlı bir avukata danışır ya da koşulları varsa baronun ücretsiz adli yardımına başvurur.
+1. **Lisans.** `LICENSE` §2'ye (e) kendi işi için kullanım eklendi ve §9 yenilendi (A28): avukat olmayan kullanıcı yalnız kendi işi hakkında genel bilgi alır; önemli bir işte önce baroya kayıtlı bir avukata danışır ya da koşulları varsa baronun ücretsiz adli yardımına başvurur. §5'te "açık kaynak lisansı" ifadesi "OSI onaylı açık kaynak lisansı" oldu (A35).
 2. **Bağlantı paragrafları.** Yabancı kaynak rehberleri (`at-ris-mcp`, `de-eli-mcp`, `eqanun-mcp`, `es-boe-mcp`, `fi-finlex-mcp`, `ie-statutebook-mcp`, `lex-scholar`, `nl-rechtspraak-mcp`, `pl-sejm-mcp`, `resourcecontracts`) ayrı connector kurulumu anlatmaz: araçlar ArthurLegal MCP bağlantısıyla gelir (yerel kurulum, Claude eklentisi ya da KURULUM Adım 4).
 3. **Kurulum komutları.** `abd-atif-dogrulama-rehberi.md`, `echr-hudoc-rehberi.md`, `france-dila-rehberi.md`, `pii-redaksiyon-rehberi.md` ve `references/MCP-ROADMAP.md` üçüncü taraf araçlar için kabuk komutu vermez; kurulum her projenin kendi sayfasına bırakılır (Claude eklentisi dizin incelemesi bulguları).
+4. **ArthurMask satırı.** `ATTRIBUTION.md`, `ARTHUR-MASK.md` ve `arthur-mask-rehberi.md` ArthurMask'i "açık kaynak, ticari olmayan kullanım" olarak anlatır; bağlayıcı metin `LICENSE` dosyasıdır (A35).
 
-Değişen dosyalar: `LICENSE`, `SYSTEM_PROMPT.md` (sürüm satırları), `README.md`, `KURULUM.md`, `VERSION.md`, `ATTRIBUTION.md`; rehberler `abd-atif-dogrulama`, `at-ris-mcp`, `de-eli-mcp`, `echr-hudoc`, `eqanun-mcp`, `es-boe-mcp`, `fi-finlex-mcp`, `france-dila`, `ie-statutebook-mcp`, `lex-scholar`, `nl-rechtspraak-mcp`, `pii-redaksiyon`, `pl-sejm-mcp`, `resourcecontracts`; `references/MCP-ROADMAP.md`.
+Değişen dosyalar: `LICENSE`, `SYSTEM_PROMPT.md` (sürüm satırları), `README.md`, `KURULUM.md`, `VERSION.md`, `ATTRIBUTION.md`, `ARTHUR-MASK.md`; rehberler `abd-atif-dogrulama`, `arthur-mask`, `at-ris-mcp`, `de-eli-mcp`, `echr-hudoc`, `eqanun-mcp`, `es-boe-mcp`, `fi-finlex-mcp`, `france-dila`, `ie-statutebook-mcp`, `lex-scholar`, `nl-rechtspraak-mcp`, `pii-redaksiyon`, `pl-sejm-mcp`, `resourcecontracts`; `references/MCP-ROADMAP.md`.
 
 ## [1.12.8] · 2026-12-02 · *TBB ve KVKK Rehberleri, Sözleşme Türleri, Genel Web Kuralı, Fransa Canlı Araçları*
 
