@@ -413,9 +413,12 @@ var
   Asistan: String;
   OncekiAsistan: String;
 
+{ ArthurMask iki klasörden birinde olabilir: yeni sürümler bitişik adlı "ArthurMask" klasörüne kurar, önceki sürümler
+  "Arthur Mask" klasöründedir (T029, T052; istemci ortak.mask_koku ile aynı sıra). }
 function MaskKurulu: Boolean;
 begin
-  Result := FileExists(ExpandConstant('{localappdata}\Programs\Arthur Mask\runtime\python.exe'));
+  Result := FileExists(ExpandConstant('{localappdata}\Programs\ArthurMask\runtime\python.exe')) or
+            FileExists(ExpandConstant('{localappdata}\Programs\Arthur Mask\runtime\python.exe'));
 end;
 
 function PaketKlasoruVar(const Desen: String): Boolean;

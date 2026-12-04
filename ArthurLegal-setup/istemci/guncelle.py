@@ -494,6 +494,7 @@ def mask_bekci(sure: float = BEKCI_SURE, aralik: float = BEKCI_ARALIK) -> str:
                 son = r
                 if r.endswith(" kuruldu"):
                     ortak.durum_guncelle(son_sonuc=r)
+                    _mask_sonrasi_kayitlar()
                 break
             if time.time() >= bitis:
                 break
@@ -502,6 +503,20 @@ def mask_bekci(sure: float = BEKCI_SURE, aralik: float = BEKCI_ARALIK) -> str:
         kilit.unlink(missing_ok=True)
         ortak.gunluk("guncelle", f"ArthurMask bekçisi bitti: {son}")
     return son
+
+
+def _mask_sonrasi_kayitlar() -> None:
+    """Bekçi ArthurMask'i kurduktan hemen sonra (T052): UYAP köprüsünün Claude Desktop kaydı (bütün aday ayar
+    dosyaları: klasik, MSIX, Claude-Data) ile ChatGPT'deki ArthurMask ve UYAP girdileri, ArthurMask'in şimdi bulunduğu
+    klasörün Python'una yeniden yazılır (kur --kaydet; ortak.mask_koku). ArthurMask yeni sürümünde "ArthurMask"
+    klasörüne taşınıp eski "Arthur Mask"i silince eski yol boşa düşmesin diye (T029). Doğrudan güncellemede main bunu
+    her çalıştırmada zaten yapar. Claude'daki arthur-mask girdisine dokunulmaz: onu ArthurMask'in kendi kurulumu yazar
+    (claude_ayari.ADLAR). Hata bekçiyi düşürmez; bir sonraki güncelleme denetimi kaydı yeniden yazar."""
+    try:
+        _claude_kaydet()
+        ortak.gunluk("guncelle", "ArthurMask kurulumundan sonra Claude ve ChatGPT kayıtları yenilendi")
+    except (OSError, subprocess.SubprocessError) as e:
+        ortak.gunluk("guncelle", f"ArthurMask kurulumundan sonra Claude ve ChatGPT kayıtları yenilenemedi: {e!r}")
 
 
 def _claude_kaydet(guncellendi: bool = False) -> None:
