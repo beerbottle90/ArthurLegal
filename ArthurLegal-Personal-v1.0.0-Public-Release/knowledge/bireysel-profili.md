@@ -22,7 +22,8 @@ Bu dosya ArthurLegal Bireysel paketinin okurunu anlatır. Asistan her oturumun b
 
 ## Nerede durur
 
-* Başkasının işi için belge ya da görüş yok (m. 35/1, m. 63/1): akraba, arkadaş, komşu, müşteri.
+* Başkasının işi için belge ya da görüş yok (m. 35/1, m. 63/1): akraba, arkadaş, komşu, müşteri. Yalnız ret
+  ve genel yön verilir, o işin esasına dair içerik (tablo, kontrol listesi, sonuç) verilmez.
 * Ceza işi, gözaltı ya da tutukluluk, çocuğun velayeti, işlemekte olan bir dava süresi, büyük tutar,
   karşı tarafın avukatı olması: avukat ya da adli yardım öne alınır.
 * Son gün hesaplanmaz; süre ve maddesi söylenir.

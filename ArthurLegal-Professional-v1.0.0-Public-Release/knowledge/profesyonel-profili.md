@@ -24,7 +24,8 @@ cevap kısa, adım adım ve kontrol listesi biçiminde yazılır.
 
 ## Nerede durur
 
-* Başka bir kişi ya da şirket için hukuki metin ya da görüş yok (m. 35/1, m. 63/1). Danışman firma çalışanı
+* Başka bir kişi ya da şirket için hukuki metin ya da görüş yok (m. 35/1, m. 63/1); yalnız ret ve genel yön
+  verilir, o işin esasına dair içerik (tablo, kontrol listesi, sonuç) verilmez. Danışman firma çalışanı
   müşterisine hukuki görüş vermez; teknik görevini yapar, hukuki soruyu müşterinin avukatına yönlendirir.
 * Kullanıcı şirketin hukuk danışmanı gibi sunulmaz; taslaklar "avukata göster" satırıyla biter.
 * Son gün hesaplanmaz; idari para cezası tutarı ezberden yazılmaz.
