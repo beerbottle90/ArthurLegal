@@ -1,4 +1,4 @@
-# Atıf: ArthurLegal Claude Law Firm Assistant v1.12.9
+# Atıf: ArthurLegal Claude Law Firm Assistant v1.12.10
 
 ## Yapı
 
@@ -7,7 +7,7 @@
 | **Author** (kod & içerik üretimi) | Claude (Anthropic) — Opus 4.7 (`claude-opus-4-7`) |
 | **Designer** (proje tasarımı & domain bilgisi) | Ertuğ Demir |
 | **Knowledge base** (temel hukuk asistanı paketi) | Anthropic — [claude-for-legal](https://github.com/anthropics/claude-for-legal) (Apache 2.0) |
-| **Kardeş paket** | ArthurLegal Claude Corporate Assistant v1.12.8 (in-house tarafı; aynı metodoloji) |
+| **Kardeş paket** | ArthurLegal Claude Corporate Assistant v1.12.9 (in-house tarafı; aynı metodoloji) |
 
 ## Türk Mevzuat & Yargı entegrasyonu
 
@@ -103,7 +103,7 @@ Bu pakette yeni olarak (Corporate paketinde olmayan) 9 hukuk bürosu spesifik re
 
 ArthurMask, ArthurLegal GitHub'daki [`arthur-mask` sürümüne](https://github.com/beerbottle90/ArthurLegal/releases/tag/arthur-mask) eklenen `ArthurMask-Kurulum.exe` kurulum
 dosyasıyla dağıtılan yerel gizlilik kapısıdır. ArthurMask'in kendisi bu paketle aynı
-**ArthurLegal Proprietary Non-Commercial License** kapsamındadır (açık kaynak lisansı değildir); kaynak kodu
+**ArthurLegal Proprietary Non-Commercial License** kapsamındadır: açık kaynak, ticari olmayan kullanım; bağlayıcı metin [LICENSE](LICENSE) dosyasıdır. Kaynak kodu
 [beerbottle90/arthur-mask](https://github.com/beerbottle90/arthur-mask) adresinde incelenebilir.
 
 Kurulum dosyası aşağıdaki üçüncü taraf açık kaynak bileşenleri içerir. Bu bileşenler kendi

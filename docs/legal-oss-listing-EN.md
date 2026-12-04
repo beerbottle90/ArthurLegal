@@ -98,7 +98,7 @@ Anthropic's cloud and cannot reach a program on the user's computer. Masking is
 pseudonymisation, not anonymisation, and detection is probabilistic. The installer
 (`ArthurMask-Kurulum.exe`) is a direct download from the
 [ArthurMask release](https://github.com/beerbottle90/ArthurLegal/releases/tag/arthur-mask); ArthurMask
-is covered by the proprietary package license (not an open-source license); its source can be read at
+is open source and non commercial under the package license, the ArthurLegal Proprietary Non-Commercial License; the binding text is [LICENSE](https://github.com/beerbottle90/ArthurLegal/blob/main/LICENSE). Its source can be read at
 [beerbottle90/arthur-mask](https://github.com/beerbottle90/arthur-mask).
 
 **v1.6.1 (2026-09-04)** collapsed ten separate MCP connectors into one hosted
