@@ -40,7 +40,7 @@ try:   # masada dosya (3.5.0): kopyada al_arayuz.py'nin yanında; eski kopyada y
 except ImportError:   # pragma: no cover
     al_dosya = None
 
-SURUM = "3.5.7"
+SURUM = "3.6.0"
 
 # ortak/ bu dosyanın bir üstünde (depo) ya da yanında (dağıtım paketi).
 _BURASI = os.path.dirname(os.path.abspath(__file__))
@@ -190,7 +190,22 @@ def veri_anahtarlari() -> List[str]:
     for h in o["olcum"]["hucreler"]:
         out.setdefault(h["not"], None)
         out.setdefault(h["olcum"], None)
+    # Hesap kartlarında sunucudan (hesap_kalemleri ve hesap sonucu) Türkçe gelen metinler (Ö18).
+    for m in hesap_metinleri():
+        out.setdefault(m, None)
     return list(out)
+
+
+_HESAP_METINLERI: Optional[List[str]] = None
+
+
+def hesap_metinleri() -> List[str]:
+    """Hesap kartlarının işlem, kutu, seçenek ve kalem adları (araclar/hesap_metinleri.py arthurlegal-mcp'den yazar).
+    Tarihler {0}, {1} kalıbındadır; masa ekrana yazarken aynı kuralla eşler (hesapCev)."""
+    global _HESAP_METINLERI
+    if _HESAP_METINLERI is None:
+        _HESAP_METINLERI = json.loads(_oku("tasarim", "hesap-metinleri.json"))["metinler"]
+    return _HESAP_METINLERI
 
 
 def sozluk() -> Dict[str, Dict[str, str]]:
