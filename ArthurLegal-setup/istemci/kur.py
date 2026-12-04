@@ -365,16 +365,57 @@ def _mac_kisayol_listesi() -> list:
 # ArthurMask'in masaüstü simgesi. Windows'ta simgeyi ArthurMask'in kendi kurulumu koyar: sürümsüz ("ArthurMask"),
 # 1.1.2 ve öncesinde ayrı yazılmış eski adla. Bu kurulum onu öteki simgeler gibi adlandırır: "ArthurMask <sürüm>"
 # (ArthurMask'in kendi sürümü). Kısayolun içeriğine dokunulmaz: hedef ve simge ArthurMask'in kısayolundan kopyalanır,
-# yalnız ad değişir. Başlat menüsündeki eski adlı kısayollar da yeni ada çevrilir.
-MASK_KURULUM_ADLARI = ("Arthur Mask.lnk", "ArthurMask.lnk")  # ArthurMask kurulumunun koyduğu (eski ad, yeni ad)
-MASK_MENU_ESKI_ADLARI = (("Arthur Mask.lnk", "ArthurMask.lnk"),
-                         ("Arthur Mask Kullanım Notları.lnk", "ArthurMask Kullanım Notları.lnk"))
+# yalnız ad değişir.
+# Başlat menüsü (T050, karar A23 "sürümlü olsun"): ArthurMask 1.5.1 kurulumundan beri kendi iki kısayolunu sürümlü yazar
+# ("ArthurMask <sürüm>", "ArthurMask Kullanım Notları <sürüm>"; arthur-mask T049). 1.5.0 ve öncesi sürümsüz ya da ayrı
+# yazılmış eski adla yazar: bu kurulum onları kurulu sürümün adına çevirir, öteki adlarını siler. Sürümsüz ad hiç yazılmaz.
+MASK_KURULUM_ADLARI = ("Arthur Mask.lnk", "ArthurMask.lnk")  # 1.5.0 ve öncesi kurulumun masaüstüne koyduğu adlar
+MASK_MENU_KISAYOLLARI = (("ArthurMask", "Arthur Mask"),  # (bugünkü kök ad, 1.1.2 ve öncesindeki ayrı yazılmış ad)
+                         ("ArthurMask Kullanım Notları", "Arthur Mask Kullanım Notları"))
+
+
+def _mask_adi_surumu() -> str | None:
+    """Kısayol adına yazılacak ArthurMask sürümü; okunamıyorsa None (ad uydurulmaz)."""
+    s = ortak.mask_surumu()
+    return s if s and s != "0.0.0" else None
 
 
 def _mask_masa_adi() -> str:
     """Masaüstü simgesinin adı: "ArthurMask <sürüm>.lnk"; sürüm okunamadıysa sürümsüz."""
-    s = ortak.mask_surumu()
-    return f"ArthurMask {s}.lnk" if s and s != "0.0.0" else "ArthurMask.lnk"
+    s = _mask_adi_surumu()
+    return f"ArthurMask {s}.lnk" if s else "ArthurMask.lnk"
+
+
+def _mask_menu_adlari(kok: str, eski: str) -> list:
+    """Başlat menüsünde tek bir ArthurMask kısayolunun bulunan bütün adları: sürümlü, sürümsüz ve eski ayrı yazılmış."""
+    programlar = _programlar()
+    if not programlar.is_dir():
+        return []
+    return sorted({y for desen in (f"{kok}.lnk", f"{eski}.lnk", f"{kok} [0-9]*.lnk") for y in programlar.glob(desen)},
+                  key=lambda y: (ortak.surum_demeti(y.stem[len(kok):]), y.name))
+
+
+def _mask_menu_plani() -> list:
+    """Başlat menüsünde yapılacaklar: [(kaynak, hedef, silinecekler)], yalnız değişecek kısayollar. Sürüm okunuyorsa
+    hedef "<ad> <sürüm>.lnk"; kaynak önce o ad, sonra sürümsüz ad, eski ayrı yazılmış ad, en yeni sürümlü ad.
+    Sürüm okunamıyorsa yeni ad yazılmaz: bulunan bugünkü adlardan biri kalır, eski ayrı yazılmış ad silinir."""
+    s = _mask_adi_surumu()
+    programlar = _programlar()
+    plan = []
+    for kok, eski in MASK_MENU_KISAYOLLARI:
+        mevcut = _mask_menu_adlari(kok, eski)
+        if not mevcut:
+            continue
+        if s:
+            hedef = programlar / f"{kok} {s}.lnk"
+            sira = (hedef, programlar / f"{kok}.lnk", programlar / f"{eski}.lnk", *reversed(mevcut))
+            kaynak = next(p for p in sira if p in mevcut)
+        else:
+            hedef = kaynak = next((p for p in reversed(mevcut) if p.name != f"{eski}.lnk"), mevcut[0])
+        sil = [p for p in mevcut if p not in (kaynak, hedef)]
+        if kaynak != hedef or sil:
+            plan.append((kaynak, hedef, sil))
+    return plan
 
 
 def _mask_masa_kisayollari() -> list:
@@ -386,21 +427,30 @@ def _mask_masa_kisayollari() -> list:
 
 
 def mask_kisayolu_eski_mi() -> bool:
-    """Masaüstündeki ArthurMask simgesi beklenen addan başka bir ad mı taşıyor (eski ad, sürümsüz, önceki sürüm)?
-    Kullanıcının sildiği simge eksik sayılmaz. ArthurMask kaldırıldıysa bizim yazdığımız sürümlü simge artıktır."""
+    """Masaüstündeki ya da Başlat menüsündeki ArthurMask kısayolu beklenen addan başka bir ad mı taşıyor (eski ad,
+    sürümsüz, önceki sürüm)? Kullanıcının sildiği simge eksik sayılmaz. ArthurMask kaldırıldıysa bizim yazdığımız ya
+    da adını çevirdiğimiz sürümlü kısayollar artıktır."""
     if ortak.MAC:
         return False
     mevcut = _mask_masa_kisayollari()
     if not ortak.mask_python():
-        return any(y.name not in MASK_KURULUM_ADLARI for y in mevcut)
+        return any(y.name not in MASK_KURULUM_ADLARI for y in mevcut) or bool(_mask_menu_surumluler())
     beklenen = _mask_masa_adi()
-    return any(y.name != beklenen for y in mevcut) or any((_programlar() / e).exists() for e, _ in MASK_MENU_ESKI_ADLARI)
+    return any(y.name != beklenen for y in mevcut) or bool(_mask_menu_plani())
+
+
+def _mask_menu_surumluler() -> list:
+    programlar = _programlar()
+    if not programlar.is_dir():
+        return []
+    return [y for kok, _ in MASK_MENU_KISAYOLLARI for y in programlar.glob(f"{kok} [0-9]*.lnk")]
 
 
 def mask_kisayolu_esitle() -> None:
-    """Windows: masaüstündeki ArthurMask simgesini "ArthurMask <sürüm>" yapar, eski adlıları siler; Başlat
-    menüsündeki eski adı yeni ada çevirir. Masaüstünde hiç simge yoksa yalnız ArthurMask bu kurulumda seçildiyse
-    ekler. ArthurMask kaldırıldıysa bizim yazdığımız sürümlü simgeyi siler."""
+    """Windows: Başlat menüsündeki iki ArthurMask kısayolunu kurulu sürümün adına çevirir ("ArthurMask <sürüm>",
+    "ArthurMask Kullanım Notları <sürüm>"), öteki adlarını siler; masaüstündeki simgeyi de "ArthurMask <sürüm>" yapar,
+    eski adlıları siler. Masaüstünde hiç simge yoksa yalnız ArthurMask bu kurulumda seçildiyse ekler. ArthurMask
+    kaldırıldıysa bizim yazdığımız sürümlü kısayolları siler. Sürümsüz Başlat menüsü kısayolu hiç yazılmaz."""
     if ortak.MAC:
         return
     masa, programlar = _masaustu(), _programlar()
@@ -410,19 +460,21 @@ def mask_kisayolu_esitle() -> None:
             for y in mevcut:
                 if y.name not in MASK_KURULUM_ADLARI:
                     y.unlink(missing_ok=True)
+            for y in _mask_menu_surumluler():
+                y.unlink(missing_ok=True)
             return
-        for eski, yeni in MASK_MENU_ESKI_ADLARI:
-            e, y = programlar / eski, programlar / yeni
-            if e.exists():
-                if y.exists():
-                    e.unlink()
-                else:
-                    e.rename(y)
+        for kaynak, hedef, sil in _mask_menu_plani():
+            if kaynak != hedef:
+                kaynak.rename(hedef)
+            for y in sil:
+                y.unlink(missing_ok=True)
         if not mevcut and "mask" not in ortak.moduller():
             return
         hedef = masa / _mask_masa_adi()
         # Kaynak önce Başlat menüsündeki kısayol: ArthurMask her kurulumunda onu yeniden yazar.
-        kaynak = next((p for p in (programlar / "ArthurMask.lnk", *mevcut) if p.exists()), None)
+        s = _mask_adi_surumu()
+        menu = ((programlar / f"ArthurMask {s}.lnk",) if s else ()) + (programlar / "ArthurMask.lnk",)
+        kaynak = next((p for p in (*menu, *mevcut) if p.exists()), None)
         if kaynak is None:
             return
         if kaynak != hedef:
