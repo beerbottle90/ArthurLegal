@@ -30,8 +30,9 @@ VERI = KOK / "veri"
 RUNTIME = KOK / "runtime"
 AL = KOK / "bin" / "al.py"
 FIRMA = KOK / "firma"
-# ArthurMask'in Windows kurulum klasörü teknik yoldur; ürün adı bitişik yazılsa da klasör adı değişmez.
-MASK_KOK = Path(os.environ.get("LOCALAPPDATA", "")) / "Programs" / "Arthur Mask"
+# ArthurMask'in Windows kurulum klasörü (%LOCALAPPDATA%\Programs altında): yeni sürümler bitişik adlı "ArthurMask"
+# klasörüne taşınır, önceki sürümler "Arthur Mask" klasöründedir (T029). İkisi de aranır, yeni ad önce (mask_koku).
+MASK_KLASOR_ADLARI = ("ArthurMask", "Arthur Mask")
 MASK_KAYIT = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\{8F3C2B7E-4D1A-4E7B-9C55-A7D1E0B3F412}_is1"
 MASK_UYGULAMA_ADLARI = ("ArthurMask.app", "Arthur Mask.app")  # yeni ad, Mask 1.1.2 ve öncesinin adı
 PENCERESIZ = 0x08000000 if sys.platform == "win32" else 0  # CREATE_NO_WINDOW
@@ -587,12 +588,28 @@ def mask_uygulamasi() -> Path | None:
     return None
 
 
+def mask_kokleri() -> list:
+    """Windows'ta ArthurMask'in olası kurulum klasörleri, arama sırasıyla: önce yeni "ArthurMask", sonra eski
+    "Arthur Mask" (T029, T052). %LOCALAPPDATA% yoksa boş liste: göreli bir yol hiç aranmaz."""
+    yerel = os.environ.get("LOCALAPPDATA", "")
+    return [Path(yerel) / "Programs" / ad for ad in MASK_KLASOR_ADLARI] if yerel else []
+
+
+def mask_koku() -> Path | None:
+    """Kurulu ArthurMask'in klasörü: içinde runtime\\python.exe bulunan ilk aday (ikisi de varsa yeni ad kazanır;
+    ArthurMask taşınırken eski klasörü ancak yeni kurulum tutunca siler). Hiçbiri yoksa None."""
+    for kok in mask_kokleri():
+        if (kok / "runtime" / "python.exe").exists():
+            return kok
+    return None
+
+
 def mask_python() -> Path | None:
     if MAC:
         app = mask_uygulamasi()
         return app / "Contents" / "Resources" / "runtime" / "bin" / "python3" if app else None
-    yol = MASK_KOK / "runtime" / "python.exe"
-    return yol if yol.exists() else None
+    kok = mask_koku()
+    return kok / "runtime" / "python.exe" if kok else None
 
 
 def mask_surumu() -> str | None:
@@ -619,12 +636,15 @@ def mask_surumu() -> str | None:
 def mask_calisiyor() -> bool:
     """ArthurMask'in kendisi (inceleme penceresi ya da köprüsü) açık mı: kurulumu süreçlerini zorla kapatır
     (ArthurMask.iss CloseApplications=force), açık belge kaybolmasın diye beklenir. Yalnız Windows; emin olunamıyorsa
-    açık sayılır."""
+    açık sayılır. İki kurulum klasörü de bakılır (taşıma sırasında eski klasördeki ArthurMask açık olabilir)."""
     if sys.platform != "win32":
         return False
-    kok = str(MASK_KOK).replace("'", "''")
-    komut = (f"@(Get-Process -ErrorAction SilentlyContinue | Where-Object {{ $_.Path -and $_.Path.StartsWith('{kok}\\', "
-             "[StringComparison]::OrdinalIgnoreCase) }).Count")
+    kokler = [k for k in mask_kokleri() if k.is_dir()]
+    if not kokler:
+        return False   # hiçbir klasör yok: oradan çalışan bir süreç de olamaz
+    onekler = ", ".join("'" + (str(k) + "\\").replace("'", "''") + "'" for k in kokler)
+    komut = (f"$k = @({onekler}); @(Get-Process -ErrorAction SilentlyContinue | Where-Object {{ $y = $_.Path; "
+             "$y -and @($k | Where-Object { $y.StartsWith($_, [StringComparison]::OrdinalIgnoreCase) }).Count }).Count")
     try:
         r = subprocess.run(["powershell", "-NoProfile", "-Command", komut], capture_output=True,
                            creationflags=PENCERESIZ, timeout=60)
