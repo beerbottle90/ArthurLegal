@@ -48,4 +48,6 @@ Projede şunu yazın: *Ev sahibim kiraya yüzde 60 zam istiyor, kabul etmek zoru
 
 **Model:** Minimum Opus 5.5 · Medium / High effort tavsiye ederiz, bağlayıcı değildir.
 
+Kurucular, profesyonel tarafta ideal sonuçlar için Opus 5.5 Extra efor öneriyor.
+
 Güncelleme: yeni sürümde `SYSTEM_PROMPT.md` ve `knowledge/` dosyalarını değiştirin, kendi profil dosyanızı koruyun. Sürüm notları: [CHANGELOG.md](CHANGELOG.md)

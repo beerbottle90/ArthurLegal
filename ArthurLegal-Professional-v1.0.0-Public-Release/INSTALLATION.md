@@ -12,4 +12,6 @@
 
 **Model:** Minimum Opus 5.5 · Medium / High effort tavsiye ederiz, bağlayıcı değildir.
 
+Kurucular, profesyonel tarafta ideal sonuçlar için Opus 5.5 Extra efor öneriyor.
+
 Updating: replace `SYSTEM_PROMPT.md` and `knowledge/` with the new version and keep your own profile file. Release notes: [CHANGELOG.md](CHANGELOG.md)

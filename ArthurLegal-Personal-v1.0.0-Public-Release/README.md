@@ -50,4 +50,6 @@ Installation: [INSTALLATION.md](INSTALLATION.md)
 
 **Model:** Minimum Opus 5.5 · Medium / High effort tavsiye ederiz, bağlayıcı değildir.
 
+Kurucular, profesyonel tarafta ideal sonuçlar için Opus 5.5 Extra efor öneriyor.
+
 Bu paket hiçbir API anahtarı ve gerçek kişi verisi içermez. · This package contains no API keys and no real personal data.

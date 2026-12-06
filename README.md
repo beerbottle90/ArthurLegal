@@ -140,7 +140,11 @@ başlangıç sayfası ve seçtiğiniz uygulama açılır.
 <a id="model"></a>
 
 > [!TIP]
-> **Model ve effort.** Minimum Opus 5.5 · Medium / High effort tavsiye ederiz, bağlayıcı değildir. Claude'un yazma
+> **Model ve effort.** Minimum Opus 5.5 · Medium / High effort tavsiye ederiz, bağlayıcı değildir.
+>
+> Kurucular, profesyonel tarafta ideal sonuçlar için Opus 5.5 Extra efor öneriyor.
+>
+> Claude'un yazma
 > kutusundaki model adına tıklayıp modeli ve effort'u bir kez seçin; Claude hatırlar.
 > Masa tam ekrandayken bu menü görünmez: masanın **Model ve effort** ekranındaki **Model menüsünü göster** düğmesi masayı küçültür. ArthurLegal'in ölçümünde
 > (23 zor soru) küçük modeller süre, usul ve yeni değişen mevzuat sorularında daha çok ağır hata yaptı; hiçbir
@@ -377,7 +381,11 @@ classic interface the start page and the app you chose open.
 <a id="model-en"></a>
 
 > [!TIP]
-> **Model and effort.** We recommend at least Opus 5.5 with Medium / High effort; this is not binding. Click the
+> **Model and effort.** We recommend at least Opus 5.5 with Medium / High effort; this is not binding.
+>
+> The founders recommend Opus 5.5 with Extra effort for ideal results on the professional side.
+>
+> Click the
 > model name in Claude's message box and choose the model and effort once; Claude remembers.
 > While the desk is full screen this menu is hidden: the **Show the model menu** button on the desk's **Model ve effort** screen makes the desk smaller. In ArthurLegal's
 > measurement (23 hard questions) the smaller models made more critical errors on deadlines, procedure and
