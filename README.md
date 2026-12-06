@@ -833,8 +833,7 @@ applies to the zip setup and the Mac installer.
 
 **Desk.** The desk opens in Claude Desktop with a one line message. The Model screen and the start page also show the
 Opus 5.5 Extra effort recommendation for ideal results. The board decisions and Monitoring screens know all 19
-institutions on the server; Workflows add a board decision search for one institution, also in the Claude and ChatGPT
-plugins.
+institutions on the server. Workflows add an institution and board decision research flow; it works with every institution on the server and is also in the Claude and ChatGPT plugins.
 
 Desk 3.6.1. How it arrives: the updater installs 3.6.1 on Windows and on a Mac by itself; installed packages stay the
 same and the update asks nothing; the change applies after Claude Desktop is restarted.
@@ -844,7 +843,7 @@ tekerleği, kaydırma çubuğu ve klavyeyle kayan tek bir listedir. Tapu, Arthur
 açılışta önden işaretli gelir; istemediğinizin işaretini kaldırırsınız, kurulmaz. Zip kurulumu ve Mac kurulumu da aynı
 kurala uyar. Masa Claude Desktop'ta tek satırlık mesajla açılır. Model ekranı ve başlangıç sayfası ideal sonuç için
 Opus 5.5 Extra efor önerisini de gösterir. Kurul kararları ve İzleme ekranları sunucudaki 19 kurumun hepsini tanır;
-İş akışlarına tek kurumun kurul kararı araştırması eklendi, Claude ve ChatGPT eklentisinde de. Masa 3.6.1.
+İş akışlarına kurum ve kurul kararı araştırması akışı eklendi; sunucudaki bütün kurumlarla çalışır, Claude ve ChatGPT eklentisinde de var. Masa 3.6.1.
 Güncelleyici 3.6.1 sürümünü Windows'ta ve Mac'te kendisi kurar; paketleriniz aynı kalır, güncelleme soru sormaz;
 değişiklik Claude Desktop yeniden açılınca geçerli olur.
 
@@ -853,8 +852,7 @@ artıq siçan təkəri, sürüşdürmə zolağı və klaviatura ilə sürüşən
 kimlikdə və hər açılışda əvvəlcədən işarəli gəlir; istəmədiyinizin işarəsini götürürsünüz, quraşdırılmır. Zip
 quraşdırması və Mac quraşdırması da eyni qaydaya uyur. Masa Claude Desktop'da bir sətirlik mesajla açılır. Model
 ekranı və başlanğıc səhifəsi ideal nəticə üçün Opus 5.5 Extra səy tövsiyəsini də göstərir. Qurum qərarları və İzləmə
-ekranları serverdəki 19 qurumun hamısını tanıyır; İş axınlarına bir qurumun qərarları üzrə araşdırma əlavə edildi,
-Claude və ChatGPT plaginində də. Masa 3.6.1. Yeniləyici 3.6.1 versiyasını Windows və Mac üzərində özü quraşdırır;
+ekranları serverdəki 19 qurumun hamısını tanıyır; İş axınlarına qurum qərarları üzrə araşdırma axını əlavə edildi; serverdəki bütün qurumlarla işləyir, Claude və ChatGPT plaginində də var. Masa 3.6.1. Yeniləyici 3.6.1 versiyasını Windows və Mac üzərində özü quraşdırır;
 paketləriniz eyni qalır, yeniləmə sual vermir; dəyişiklik Claude Desktop yenidən açılanda qüvvəyə minir.
 
 <a id="setup-360"></a>
