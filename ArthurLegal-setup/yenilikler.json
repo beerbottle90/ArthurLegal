@@ -1,4 +1,24 @@
 {
+ "3.6.1": {
+  "tr": [
+   "Düzeltildi: kurulumun modül ekranı sığmıyordu, liste artık kayar. Tapu, ArthurMask ve Hafıza her kimlikte önden işaretli gelir; istemediğinizin işaretini kaldırırsınız.",
+   "Masa Claude Desktop'ta tek satırlık mesajla açılır. Model ekranı ve başlangıç sayfası ideal sonuç için Opus 5.5 Extra efor önerisini de gösterir.",
+   "Masanın kurul kararları ve İzleme ekranları sunucudaki 19 kurumun hepsini tanır.",
+   "İş akışlarında yeni: tek kurumun kurul kararı araştırması (İdare ve düzenleyici kurumlar); Claude ve ChatGPT eklentisinde de."
+  ],
+  "az": [
+   "Düzəldildi: quraşdırmanın modul ekranı sığmırdı, siyahı artıq sürüşür. Tapu, ArthurMask və Yaddaş hər kimlikdə əvvəlcədən işarəli gəlir; istəmədiyinizin işarəsini götürürsünüz.",
+   "Masa Claude Desktop'da bir sətirlik mesajla açılır. Model ekranı və başlanğıc səhifəsi ideal nəticə üçün Opus 5.5 Extra səy tövsiyəsini də göstərir.",
+   "Masanın qurum qərarları və İzləmə ekranları serverdəki 19 qurumun hamısını tanıyır.",
+   "İş axınlarında yeni: bir qurumun qərarları üzrə araşdırma (İdarə və tənzimləyici qurumlar); Claude və ChatGPT plaginində də."
+  ],
+  "en": [
+   "Fixed: the setup module screen did not fit; the list now scrolls. Tapu, ArthurMask and Memory come preselected for every identity; untick what you do not want.",
+   "The desk opens in Claude Desktop with a one line message. The Model screen and the start page also show the Opus 5.5 Extra effort recommendation for ideal results.",
+   "The desk's board decisions and Monitoring screens know all 19 institutions on the server.",
+   "New in Workflows: a board decision search for one institution (Administration and regulators); also in the Claude and ChatGPT plugins."
+  ]
+ },
  "3.6.0": {
   "tr": [
    "Kimsiniz? ekranı: kurulum paketinizi önden seçer. Hukukçu olmayanlar için Profesyonel ve Bireysel: kendi işiniz için bilgi, avukata ne zaman gidileceği ve adli yardım bağlantısı.",

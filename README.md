@@ -822,6 +822,41 @@ same as a working source.
 Plus `references/MCP-ROADMAP.md` — an evidence-based ranking of which jurisdictions
 justify building an MCP server, and which already have a good enough public API.
 
+<a id="setup-361"></a>
+
+## Setup 3.6.1: the module screen scrolls, tools come preselected, 19 institutions on the desk (2026-12-06)
+
+**Fixed: module screen.** In 3.6.0 the setup module screen did not fit and the last row was cut off. The screen is now
+one list that scrolls with the mouse wheel, the scroll bar and the keyboard. Tapu, ArthurMask and Memory come
+preselected for every identity and on every run; untick what you do not want and it is not installed. The same rule
+applies to the zip setup and the Mac installer.
+
+**Desk.** The desk opens in Claude Desktop with a one line message. The Model screen and the start page also show the
+Opus 5.5 Extra effort recommendation for ideal results. The board decisions and Monitoring screens know all 19
+institutions on the server; Workflows add a board decision search for one institution, also in the Claude and ChatGPT
+plugins.
+
+Desk 3.6.1. How it arrives: the updater installs 3.6.1 on Windows and on a Mac by itself; installed packages stay the
+same and the update asks nothing; the change applies after Claude Desktop is restarted.
+
+**Türkçe:** Düzeltildi: 3.6.0'da kurulumun modül ekranı sığmıyordu, son satır kesiliyordu. Ekran artık fare
+tekerleği, kaydırma çubuğu ve klavyeyle kayan tek bir listedir. Tapu, ArthurMask ve Hafıza her kimlikte ve her
+açılışta önden işaretli gelir; istemediğinizin işaretini kaldırırsınız, kurulmaz. Zip kurulumu ve Mac kurulumu da aynı
+kurala uyar. Masa Claude Desktop'ta tek satırlık mesajla açılır. Model ekranı ve başlangıç sayfası ideal sonuç için
+Opus 5.5 Extra efor önerisini de gösterir. Kurul kararları ve İzleme ekranları sunucudaki 19 kurumun hepsini tanır;
+İş akışlarına tek kurumun kurul kararı araştırması eklendi, Claude ve ChatGPT eklentisinde de. Masa 3.6.1.
+Güncelleyici 3.6.1 sürümünü Windows'ta ve Mac'te kendisi kurar; paketleriniz aynı kalır, güncelleme soru sormaz;
+değişiklik Claude Desktop yeniden açılınca geçerli olur.
+
+**Azərbaycanca:** Düzəldildi: 3.6.0 versiyasında quraşdırmanın modul ekranı sığmırdı, son sətir kəsilirdi. Ekran
+artıq siçan təkəri, sürüşdürmə zolağı və klaviatura ilə sürüşən tək siyahıdır. Tapu, ArthurMask və Yaddaş hər
+kimlikdə və hər açılışda əvvəlcədən işarəli gəlir; istəmədiyinizin işarəsini götürürsünüz, quraşdırılmır. Zip
+quraşdırması və Mac quraşdırması da eyni qaydaya uyur. Masa Claude Desktop'da bir sətirlik mesajla açılır. Model
+ekranı və başlanğıc səhifəsi ideal nəticə üçün Opus 5.5 Extra səy tövsiyəsini də göstərir. Qurum qərarları və İzləmə
+ekranları serverdəki 19 qurumun hamısını tanıyır; İş axınlarına bir qurumun qərarları üzrə araşdırma əlavə edildi,
+Claude və ChatGPT plaginində də. Masa 3.6.1. Yeniləyici 3.6.1 versiyasını Windows və Mac üzərində özü quraşdırır;
+paketləriniz eyni qalır, yeniləmə sual vermir; dəyişiklik Claude Desktop yenidən açılanda qüvvəyə minir.
+
 <a id="setup-360"></a>
 
 ## Setup 3.6.0: Who are you? screen, Professional and Personal for non lawyers, a new logo (2026-12-05)
