@@ -7,30 +7,35 @@
 #
 #   1. Kaynaklar kaynaklar.json'un beklediği yerlere alınır: bu depo, public arthurlegal-mcp (Tapu, master),
 #      public arthur-mask (yalnız LICENSE) ve private arthur-uyap (UYAP köprüsü, main).
-#   2. arthur-uyap salt okunur bir dağıtım anahtarıyla (deploy key) alınır. Anahtar depo sırrıdır
-#      (UYAP_OKUMA_ANAHTARI) ve bir yönetici tarafından eklenir. Sır yoksa iş "UYAP kaynağı" adımında açık bir
-#      hatayla durur; UYAP'sız bir kurulum dosyası hiçbir zaman üretilmez ya da saklanmaz.
+#   2. arthur-uyap salt okunur bir dağıtım anahtarıyla (deploy key) alınır. Anahtar, yalnız main dalında ve v*
+#      sürüm etiketlerinde açılan "derleme" ortamının sırrıdır (UYAP_OKUMA_ANAHTARI); depo sırrı değildir. Bu yüzden
+#      "derle" işi yalnız main ve v* için çalışır ve "derleme" ortamını ister: başka bir dalda (elle başlatma dâhil)
+#      iş atlanır; iş akışı değiştirilip koşul kaldırılsa da GitHub ortamın dal ve etiket kuralıyla işi reddeder.
+#      Sır yoksa iş "UYAP kaynağı" adımında açık bir hatayla durur; UYAP'sız bir kurulum dosyası hiçbir zaman
+#      üretilmez ya da saklanmaz.
 #   3. Inno Setup 6, sabit sürüm ve SHA256 denetimiyle kurulur.
 #   4. İstemci testleri, derleme, çıktının commit'e bağlanması ve SHA256 listesi.
-#   5. Paket iş çıktısı olarak saklanır (30 gün), sonra aynı bilgisayarda sessiz kurulur, denetlenir, kaldırılır,
-#      yeniden kurulur ve yeniden kaldırılır (tests/win_kurulum_denetimi.py).
+#   5. Paket aynı bilgisayarda sessiz kurulur, denetlenir, kaldırılır, yeniden kurulur ve yeniden kaldırılır
+#      (tests/win_kurulum_denetimi.py). Yalnız bu denetim geçerse iş çıktısı olarak saklanır (30 gün).
 #   6. Ayrı bir iş, indirilen dosyaları SHA256 listesine karşı denetler ve derleme kökeni kaydı (build provenance
 #      attestation) üretir: gh attestation verify <dosya> -R beerbottle90/ArthurLegal
 #
-# Elle başlatırken "uyapsiz_deneme" seçilirse ayrıca UYAP'sız bir deneme işi çalışır: sırrı kullanmaz, aynı derleme
-# ve kurulum denetimini UYAP köprüsü olmadan yapar ve yalnız metin raporu saklar (kurulum dosyası saklamaz).
+# Elle başlatırken "uyapsiz_deneme" seçilirse ayrıca UYAP'sız bir deneme işi çalışır (her dalda): sırrı ve
+# "derleme" ortamını kullanmaz, aynı derleme ve kurulum denetimini UYAP köprüsü olmadan yapar ve yalnız metin raporu
+# saklar (kurulum dosyası saklamaz).
 #
-# Bir yöneticinin bir kez yapacağı iş (sır): arthur-uyap için salt okunur dağıtım anahtarı. İki depoda da yönetici
-# yetkisi gerekir (depo sahibinin hesabı). Anahtar ekrana hiç yazdırılmaz:
-#   a. Geçici bir klasörde, parolasız, yalnız bu iş için yeni anahtar çifti:
+# Bir yöneticinin bir kez yapacağı iş (depo sahibinin hesabı; anahtar ekrana hiç yazdırılmaz):
+#   a. "derleme" ortamı, yalnız main dalı ve v* etiketleri için (özel dağıtım dalı kuralı).
+#   b. v* etiketlerini yalnız yöneticinin oluşturup değiştirip silebildiği bir etiket kuralı (ruleset).
+#   c. Geçici bir klasörde, parolasız, yalnız bu iş için yeni anahtar çifti:
 #        ssh-keygen -t ed25519 -N "" -C "ArthurLegal CI arthur-uyap salt okunur" -f arthur-uyap-ci
-#   b. Açık kısmı arthur-uyap'a yazma izni OLMADAN dağıtım anahtarı olarak eklenir:
+#   d. Açık kısmı arthur-uyap'a yazma izni OLMADAN dağıtım anahtarı olarak eklenir:
 #        gh repo deploy-key add arthur-uyap-ci.pub -R beerbottle90/arthur-uyap -t "ArthurLegal CI (salt okunur)"
-#   c. Gizli kısmı bu depoya sır olarak girilir (dosyadan okunur, ekrana yazılmaz):
-#        gh secret set UYAP_OKUMA_ANAHTARI -R beerbottle90/ArthurLegal < arthur-uyap-ci
-#   d. İki anahtar dosyası silinir: rm arthur-uyap-ci arthur-uyap-ci.pub (Windows: Remove-Item arthur-uyap-ci*)
-#   Denetim: gh repo deploy-key list -R beerbottle90/arthur-uyap (Read only) ve gh secret list -R beerbottle90/ArthurLegal.
-#   Anahtar değiştirilecekse a'dan d'ye yeniden yapılır ve eski dağıtım anahtarı silinir (gh repo deploy-key delete).
+#   e. Gizli kısmı "derleme" ortamının sırrı olarak girilir (dosyadan okunur, ekrana yazılmaz; depo sırrı OLMAZ):
+#        gh secret set UYAP_OKUMA_ANAHTARI --env derleme -R beerbottle90/ArthurLegal < arthur-uyap-ci
+#   f. İki anahtar dosyası silinir: rm arthur-uyap-ci arthur-uyap-ci.pub (Windows: Remove-Item arthur-uyap-ci*)
+#   Komutlar ve her adımın denetimi: PR #145 ve T080 görev dosyası. Anahtar değiştirilecekse c'den f'ye yeniden
+#   yapılır ve eski dağıtım anahtarı silinir (gh repo deploy-key delete).
 # Sır, çatal (fork) depolardan gelen işlere verilmez; bu iş pull request'te hiç çalışmaz.
 
 name: Windows kurulumu
@@ -61,12 +66,18 @@ env:
   INNO_SURUM: "6.7.4"
   # GitHub'ın jrsoftware/issrc yayınındaki varlık özeti (innosetup-6.7.4.exe).
   INNO_SHA256: "a549929319f9120716677c685535ca4671e4b937b5fdc87e2585f32d8eb30e8c"
+  # uv sabit sürüm; özet astral-sh/uv 0.13.13 yayınındaki (değiştirilemez) uv-x86_64-pc-windows-msvc.zip varlığından.
+  UV_SURUM: "0.13.13"
+  UV_SHA256: "b656d0fee47bfac6d2656743c74131b248aaadcfa7359fa0b0c05b07d8ed576a"
   PYTHONIOENCODING: utf-8
   PYTHONUTF8: "1"
 
 jobs:
   derle:
     name: Derle (UYAP'lı), kur, denetle
+    # UYAP anahtarı yalnız main ve v* etiketlerinde: başka bir dalda bu iş hiç başlamaz (ortamı da istemez).
+    if: ${{ github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v') }}
+    environment: derleme
     runs-on: windows-2025
     timeout-minutes: 75
     permissions:
@@ -107,7 +118,7 @@ jobs:
           ANAHTAR_VAR: ${{ secrets.UYAP_OKUMA_ANAHTARI != '' }}
         run: |
           if ($env:ANAHTAR_VAR -ne 'true') {
-            Write-Output "::error title=UYAP anahtarı yok::UYAP_OKUMA_ANAHTARI depo sırrı tanımlı değil. Private arthur-uyap alınamaz; UYAP'sız kurulum üretilmez. Bir yönetici salt okunur dağıtım anahtarını ekleyince (.github/workflows/windows-kurulum.yml başındaki a-d adımları) iş yeniden çalıştırılır."
+            Write-Output "::error title=UYAP anahtarı yok::UYAP_OKUMA_ANAHTARI, derleme ortamının sırrı olarak tanımlı değil. Private arthur-uyap alınamaz; UYAP'sız kurulum üretilmez. Bir yönetici salt okunur dağıtım anahtarını ortama ekleyince (.github/workflows/windows-kurulum.yml başındaki a-f adımları) iş yeniden çalıştırılır."
             exit 1
           }
           Write-Output "UYAP_OKUMA_ANAHTARI tanımlı."
@@ -144,6 +155,8 @@ jobs:
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
         with:
           enable-cache: false
+          version: ${{ env.UV_SURUM }}
+          checksum: ${{ env.UV_SHA256 }}
 
       - name: derle.py'nin kullanacağı ISCC sabit sürüm mü
         run: |
@@ -167,6 +180,10 @@ jobs:
         id: muhur
         run: uv run --no-project --python 3.12 python yayin/ci_muhur.py windows --uyap-beklenir
 
+      - name: Sessiz kur, denetle, kaldır, yeniden kur, kaldır (Courthouse, Tapu, Hafıza)
+        run: uv run --no-project --python 3.12 python tests/win_kurulum_denetimi.py yayin/cikti/ArthurLegal-Kurulum.exe adliye,tapu,hafiza --uyap-var
+
+      # Yalnız kurulum denetimi geçtiyse: denetimi geçmemiş bir paket yayın adıyla saklanmaz.
       - name: Paketi sakla
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -174,9 +191,6 @@ jobs:
           path: ArthurLegal/ArthurLegal-setup/yayin/cikti/teslim/
           if-no-files-found: error
           retention-days: 30
-
-      - name: Sessiz kur, denetle, kaldır, yeniden kur, kaldır (Courthouse, Tapu, Hafıza)
-        run: uv run --no-project --python 3.12 python tests/win_kurulum_denetimi.py yayin/cikti/ArthurLegal-Kurulum.exe adliye,tapu,hafiza --uyap-var
 
       - name: Günlükler
         if: ${{ always() }}
@@ -266,6 +280,8 @@ jobs:
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
         with:
           enable-cache: false
+          version: ${{ env.UV_SURUM }}
+          checksum: ${{ env.UV_SHA256 }}
 
       # GitHub'ın Windows bilgisayarında TEMP kısa adlı (C:\Users\RUNNER~1\...). Yolları uzun adla karşılaştıran bir
       # test (test_istemci.KisayolTesti.test_ekran_kisayolu_ve_acilisi) bu yüzden düşer; testler kısa adı olmayan

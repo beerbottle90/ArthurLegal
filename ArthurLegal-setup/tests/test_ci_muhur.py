@@ -15,7 +15,7 @@ import ci_muhur  # noqa: E402
 COMMIT = "0123456789abcdef0123456789abcdef01234567"
 KAYNAKLAR = {"surum": "9.9.9", "dallar": {"tapu": "origin/master", "uyap": "origin/main"}}
 ORTAM = {"GITHUB_SERVER_URL": "https://github.com", "GITHUB_REPOSITORY": "o/d", "GITHUB_RUN_ID": "42",
-         "INNO_SURUM": "6.7.4", "ImageOS": "win25"}
+         "GITHUB_REF": "refs/heads/main", "INNO_SURUM": "6.7.4", "ImageOS": "win25"}
 
 
 def ozet(yol: Path) -> str:
@@ -44,9 +44,12 @@ class Muhur(unittest.TestCase):
                    "kurulum": {a: ozet(self.cikti / a) for a in ("ArthurLegal-Kurulum.exe", "ArthurLegal-Kurulum.zip")}}
         (self.cikti / "derleme.json").write_text(json.dumps(derleme), encoding="utf-8")
 
-    def _muhurle(self, kirli=(), izinli=(), uyap_beklenir=True, platform="windows"):
+    def _muhurle(self, kirli=(), izinli=(), uyap_beklenir=True, platform="windows", ref="refs/heads/main"):
         return ci_muhur.muhurle(platform, self.cikti, KAYNAKLAR, COMMIT, list(kirli), set(izinli), uyap_beklenir,
-                                ORTAM)
+                                {**ORTAM, "GITHUB_REF": ref})
+
+    def _kayit(self, platform="windows"):
+        return json.loads((self.cikti / "teslim" / f"derleme-{platform}-ci.json").read_text(encoding="utf-8"))
 
     def test_teslim_ve_sha256_listesi(self):
         self._windows()
@@ -67,6 +70,29 @@ class Muhur(unittest.TestCase):
         self.assertEqual(kayit["kosu"]["adres"], "https://github.com/o/d/actions/runs/42")
         self.assertEqual(kayit["kosu"]["isletim"], "win25")
         self.assertIn("ArthurLegal-Kurulum.zip\t5\tsurum.txt", (teslim / "dosya-listesi.txt").read_text(encoding="utf-8"))
+
+    def test_yayina_aday_yalniz_main_ve_surum_etiketinde(self):
+        # Dal, çekme isteği ya da v ile başlamayan etiket: paket derlenir ama yayına aday değildir.
+        beklenen = {"refs/heads/main": True, "refs/tags/v3.6.0": True, "refs/tags/v3.6.0-rc1": True,
+                    "refs/heads/task/T080-ci-derleme": False, "refs/heads/main-deneme": False,
+                    "refs/heads/kurulum/deneme": False, "refs/tags/deneme": False, "refs/pull/145/merge": False,
+                    "": False}
+        for ref, aday in beklenen.items():
+            with self.subTest(ref=ref):
+                self._windows()
+                self._muhurle(ref=ref)
+                kayit = self._kayit()
+                self.assertIs(kayit["yayina_aday"], aday)
+                self.assertEqual(kayit["kosu"]["ref"], ref)
+                (self.cikti / "ArthurLegal-Kurulum.pkg").write_bytes(b"xar!")
+                self._macos_derleme()
+                self._muhurle(platform="macos", uyap_beklenir=False, ref=ref)
+                self.assertIs(self._kayit("macos")["yayina_aday"], aday)
+
+    def test_uyapsiz_windows_mainde_de_aday_degil(self):
+        self._windows(uyap=False)
+        self._muhurle(uyap_beklenir=False)
+        self.assertFalse(self._kayit()["yayina_aday"])
 
     def test_baska_commit_durur(self):
         self._windows(al="fedcba987")
@@ -109,12 +135,15 @@ class Muhur(unittest.TestCase):
         with self.assertRaisesRegex(ci_muhur.MuhurHatasi, "eksik"):
             self._muhurle()
 
-    def test_macos(self):
-        (self.cikti / "ArthurLegal-Kurulum.pkg").write_bytes(b"xar!")
+    def _macos_derleme(self):
         (self.cikti / "derleme-macos.json").write_text(json.dumps({
             "surum": "9.9.9", "icerik": {"bilesenler": {"tapu": "1.0"}},
             "kaynak": {"ArthurLegal": {"commit": COMMIT[:7], "ref": "HEAD"}},
             "kurulum": {"ArthurLegal-Kurulum.pkg": ozet(self.cikti / "ArthurLegal-Kurulum.pkg")}}), encoding="utf-8")
+
+    def test_macos(self):
+        (self.cikti / "ArthurLegal-Kurulum.pkg").write_bytes(b"xar!")
+        self._macos_derleme()
         ad = self._muhurle(platform="macos", uyap_beklenir=False)
         self.assertEqual(ad, f"ArthurLegal-Kurulum-macos-9.9.9-{COMMIT}")
         self.assertEqual(sorted(y.name for y in (self.cikti / "teslim").iterdir()),

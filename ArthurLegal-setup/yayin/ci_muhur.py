@@ -10,6 +10,8 @@ biçimi) yazar. Durur, eğer: derlemenin sürümü kaynaklar.json'dakiyle aynı 
 koşunun commit'i (GITHUB_SHA) değilse, depoda izinli olmayan commitlenmemiş bir dosya varsa, kaynak dalları
 kaynaklar.json'dakiler değilse ya da UYAP köprüsü beklendiği gibi derlemede değilse. İş çıktısının adını
 GITHUB_OUTPUT'a `ad=ArthurLegal-Kurulum-<platform>-<sürüm>-<commit>` olarak yazar.
+Kayıttaki `yayina_aday` yalnız main dalından ya da v* sürüm etiketinden derlenen (Windows'ta UYAP'lı) derlemede
+doğrudur; başka bir daldan derlenen paket yayına aday değildir.
 Ağa çıkmaz, anahtar ya da sır okumaz.
 """
 from __future__ import annotations
@@ -68,6 +70,11 @@ def denetle(platform: str, derleme: dict, kaynaklar: dict, commit: str, kirli: l
     return sorunlar
 
 
+def yayin_refi_mi(ref: str) -> bool:
+    """Yayına girebilecek derlemeler yalnız main dalından ya da v* sürüm etiketinden çıkar."""
+    return ref == "refs/heads/main" or ref.startswith("refs/tags/v")
+
+
 def zip_listesi(yol: Path) -> list:
     with zipfile.ZipFile(yol) as z:
         return [f"{yol.name}\t{b.file_size}\t{b.filename}" for b in sorted(z.infolist(), key=lambda b: b.filename)
@@ -102,7 +109,7 @@ def muhurle(platform: str, cikti: Path, kaynaklar: dict, commit: str, kirli: lis
     ortam = {k.upper(): v for k, v in ortam.items()}  # Windows ortam adlarını büyük harfle verir (ImageOS → IMAGEOS)
     kayit = {
         "platform": platform, "surum": surum, "commit": commit,
-        "yayina_aday": platform == "macos" or uyap,
+        "yayina_aday": yayin_refi_mi(ortam.get("GITHUB_REF", "")) and (platform == "macos" or uyap),
         "uyap": uyap, "commitlenmemis_izinli": sorted(set(kirli) & izinli),
         "kaynak": derleme.get("kaynak") or {},
         "kosu": {k: ortam.get(v, "") for k, v in (
