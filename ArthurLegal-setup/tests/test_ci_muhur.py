@@ -15,7 +15,7 @@ import ci_muhur  # noqa: E402
 COMMIT = "0123456789abcdef0123456789abcdef01234567"
 KAYNAKLAR = {"surum": "9.9.9", "dallar": {"tapu": "origin/master", "uyap": "origin/main"}}
 ORTAM = {"GITHUB_SERVER_URL": "https://github.com", "GITHUB_REPOSITORY": "o/d", "GITHUB_RUN_ID": "42",
-         "INNO_SURUM": "6.7.4"}
+         "INNO_SURUM": "6.7.4", "ImageOS": "win25"}
 
 
 def ozet(yol: Path) -> str:
@@ -65,6 +65,7 @@ class Muhur(unittest.TestCase):
         self.assertEqual((kayit["commit"], kayit["surum"], kayit["uyap"], kayit["yayina_aday"]),
                          (COMMIT, "9.9.9", True, True))
         self.assertEqual(kayit["kosu"]["adres"], "https://github.com/o/d/actions/runs/42")
+        self.assertEqual(kayit["kosu"]["isletim"], "win25")
         self.assertIn("ArthurLegal-Kurulum.zip\t5\tsurum.txt", (teslim / "dosya-listesi.txt").read_text(encoding="utf-8"))
 
     def test_baska_commit_durur(self):

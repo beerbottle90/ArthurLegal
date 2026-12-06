@@ -99,6 +99,7 @@ def muhurle(platform: str, cikti: Path, kaynaklar: dict, commit: str, kirli: lis
     if liste:
         (teslim / "dosya-listesi.txt").write_text("\n".join(liste) + "\n", encoding="utf-8")
     uyap = "uyap" in ((derleme.get("icerik") or {}).get("bilesenler") or {})
+    ortam = {k.upper(): v for k, v in ortam.items()}  # Windows ortam adlarını büyük harfle verir (ImageOS → IMAGEOS)
     kayit = {
         "platform": platform, "surum": surum, "commit": commit,
         "yayina_aday": platform == "macos" or uyap,
@@ -107,7 +108,7 @@ def muhurle(platform: str, cikti: Path, kaynaklar: dict, commit: str, kirli: lis
         "kosu": {k: ortam.get(v, "") for k, v in (
             ("depo", "GITHUB_REPOSITORY"), ("ref", "GITHUB_REF"), ("olay", "GITHUB_EVENT_NAME"),
             ("is_akisi", "GITHUB_WORKFLOW_REF"), ("no", "GITHUB_RUN_ID"), ("deneme", "GITHUB_RUN_ATTEMPT"),
-            ("isletim", "ImageOS"), ("goruntu", "ImageVersion"), ("inno_setup", "INNO_SURUM"))},
+            ("isletim", "IMAGEOS"), ("goruntu", "IMAGEVERSION"), ("inno_setup", "INNO_SURUM"))},
     }
     if ortam.get("GITHUB_SERVER_URL") and ortam.get("GITHUB_RUN_ID"):
         kayit["kosu"]["adres"] = (f"{ortam['GITHUB_SERVER_URL']}/{ortam.get('GITHUB_REPOSITORY', '')}"
