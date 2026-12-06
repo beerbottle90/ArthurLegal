@@ -223,19 +223,25 @@ def kimlik_turet(secim) -> str:
     return next((k for k, p in KIMLIK_PAKETI.items() if p in secim), "")
 
 
+def araclari_ekle(secim) -> list:
+    """Seçime araçlar (Tapu, ArthurMask, Hafıza) eklenir; sıra MODULLER'in sırasıdır. Pascal karşılığı: ArthurLegal.iss
+    AraclariEkle."""
+    return [m for m in MODULLER if m in (secim or []) or m in BILESENLER]
+
+
 def kimlik_on_secimi(kimlik: str, onceki=None) -> list:
-    """Kimlik seçilince modül ekranının önden dolan hâli. Önceki seçim kimliğin paketini taşıyor ve kimliğe uyuyorsa
+    """Kimlik seçilince modül ekranının önden dolan hâli. Araçlar her kimlikte önden işaretlidir (A77, T073); kullanıcı
+    işareti kaldırabilir, kaldırdığı araç kurulmaz. Önceki seçim kimliğin paketini taşıyor ve kimliğe uyuyorsa paketleri
     olduğu gibi kalır (kurulumu yeniden çalıştıran kullanıcının kendi seçimi). Değilse kimliğin paketi işaretlenir;
-    avukat kimliğinde önceki seçimin avukat paketleri ve araçları da kalır, avukat olmayan iki paket kalkar. Avukat
-    olmayan kimlikte araçlar önden işaretlenmez (ArthurMask yaklaşık 1 GB). Pascal karşılığı: ArthurLegal.iss
-    KimlikOnSecimi."""
+    avukat kimliğinde önceki seçimin avukat paketleri de kalır, avukat olmayan iki paket kalkar. Pascal karşılığı:
+    ArthurLegal.iss KimlikOnSecimi."""
     paket = KIMLIK_PAKETI[kimlik]
     onceki = [m for m in MODULLER if m in (onceki or [])]
     if paket in onceki and secim_kimlige_uygun(kimlik, onceki):
-        return onceki
+        return araclari_ekle(onceki)
     if kimlik in AVUKAT_OLMAYAN:
-        return [paket]
-    return [m for m in MODULLER if m == paket or (m in onceki and m not in AVUKAT_OLMAYAN)]
+        return araclari_ekle([paket])
+    return araclari_ekle([m for m in PAKETLER if m == paket or (m in onceki and m not in AVUKAT_OLMAYAN)])
 
 
 def secim_coz(metin: str, kimlik: str | None = None) -> list:

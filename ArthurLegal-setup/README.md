@@ -20,15 +20,18 @@ hukukçusu, Hâkim ve kalem, Akademisyen, Profesyonel, Bireysel). Seçim modül 
 `hukuk-burosu`, Şirket hukukçusu `kurumsal`, Hâkim ve kalem `adliye`, Akademisyen `akademisyen`, Profesyonel
 `profesyonel`, Bireysel `bireysel` paketini işaretler. Dört avukat kimliği modül ekranında her şeyi görür.
 Profesyonel ve Bireysel avukat olmayanlar içindir: yalnız kendi paketlerini (işaretli ve kilitli) ve Tapu, ArthurMask,
-Hafıza araçlarını görür; avukat paketleri, Courthouse ve UYAP Dashboard onlara görünmez, araçlar önden işaretlenmez.
+Hafıza araçlarını görür; avukat paketleri, Courthouse ve UYAP Dashboard onlara görünmez.
 Kimlik `moduller.json`'da `"kimlik"` alanına yazılır. Bu alan olmayan eski kurulumun kimliği paketlerinden
 türetilir (ilk avukat paketi); sessiz güncelleme hiçbir şey sormaz, kimlik yazmaz, yeni paket ya da simge eklemez.
 macOS'ta aynı seçim Özelleştir listesinin başındaki altı kutudur ("Kimsiniz: Bireysel" gibi; biri işaretliyken
 ötekiler soluk), zip kurulumunda (`KUR.cmd`) numaralı bir sorudur.
 
-Ardından gelen **Modülleri seçin** ekranında her modül bir onay kutusu ve altında kısa açıklamadır.
-İlk kurulumda hiçbir kutu işaretli gelmez, en az bir paket gerekir; kurulum yeniden açılınca son seçim işaretli
-gelir. Seçim kurulum klasöründeki `moduller.json`'a yazılır ve güncellemelerde korunur. 2.5.0'dan önceki
+Ardından gelen **Modülleri seçin** ekranı "Paketler" ve "Araçlar" başlıklı tek bir listedir; her satırda onay
+kutusu, modül adı ve altında kısa açıklama vardır. Liste ekrana sığmazsa kendisi kayar (fare tekerleği,
+kaydırma çubuğu, klavye oklarıyla); kimliğe görünmeyen modül listeye hiç girmez, boşluk bırakmaz. Paketlerden
+kimliğin paketi, kurulum yeniden açılınca son seçimin paketleri işaretli gelir; en az bir paket gerekir. Araçlar
+(Tapu, ArthurMask, Hafıza) her kimlikte ve her açılışta önden işaretli gelir (A77); kullanıcı işareti kaldırabilir,
+işareti kaldırılan araç kurulmaz. Kurulu ArthurMask işaretli ve kilitlidir. Seçim kurulum klasöründeki `moduller.json`'a yazılır ve güncellemelerde korunur. 2.5.0'dan önceki
 kurulumlarda bu dosya yoktur; onlar eski modülleriyle (Hukuk Bürosu, Kurumsal, Tapu, ArthurMask) sürer.
 
 | Modül | Kod | Masaüstü simgesi | Ne yapar |
@@ -124,7 +127,7 @@ Kimlik değişince artık uymayan beceriler kaldırılır.
 geçersizse (bilinmeyen ad, derlemede olmayan modül ya da hiç paket yok) kurulum hiçbir şey kurmadan durur.
 `/MODULLER` verilmezse önceki kurulumun seçimi, o da yoksa 2.5.0 öncesinin modülleri kullanılır.
 `/KIMLIK=avukat|sirket|adliye|akademisyen|profesyonel|bireysel` "Kimsiniz?" seçimidir; `/MODULLER` verilmezse
-modüller kimliğin ön seçimidir. Değer geçersizse (ya da paketi bu derlemede yoksa) veya `/MODULLER` kimliğe uymuyorsa
+modüller kimliğin ön seçimidir (kimliğin paketi ve araçlar; ArthurMask indirilerek kurulur). Değer geçersizse (ya da paketi bu derlemede yoksa) veya `/MODULLER` kimliğe uymuyorsa
 (ör. `/KIMLIK=bireysel /MODULLER=hukuk-burosu`) kurulum hiçbir şey kurmadan durur. `/KIMLIK` verilmezse önceki
 kurulumun kimliği, o da yoksa paketlerden türetilen kullanılır.
 
@@ -149,7 +152,8 @@ macOS 11 ve sonrası; Apple Silicon ve Intel için tek paket. Resimli anlatım
   **Sistem Ayarları → Gizlilik ve Güvenlik → Yine de Aç** ile izin verilir.
 - **Sihirbaz.** macOS Installer: karşılama, lisans, **Yükleme Türü** ekranında modüller (Windows sihirbazıyla aynı
   ad ve açıklamalar, `kurulum/ArthurLegal.iss`'ten), kurulum, bitiş. Kurulum yalnız kullanıcının ev klasörüne
-  yapılır, yönetici şifresi istemez. Yeniden açılınca son seçim işaretli gelir.
+  yapılır, yönetici şifresi istemez. Yeniden açılınca paketlerde son seçim işaretli gelir; araçlar her açılışta
+  işaretlidir (ArthurMask yalnız bu Mac'e uygunsa), kullanıcı kaldırabilir.
 - **Nereye.** `~/Library/Application Support/ArthurLegal` (Windows'taki `%LOCALAPPDATA%\Programs\ArthurLegal`'ın
   karşılığı; içinde `runtime/bin/python3`, `bin/al.py`, `surumler/`). Claude Desktop kaydı
   `~/Library/Application Support/Claude/claude_desktop_config.json`'a, proje klasörleri `~/ArthurLegal`'a yazılır.
