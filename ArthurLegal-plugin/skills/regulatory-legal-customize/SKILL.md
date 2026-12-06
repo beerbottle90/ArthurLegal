@@ -36,7 +36,7 @@ Kullanıcı profilindeki bir şeyi — izlenen bir kurumu, önemlilik eşiğini,
 
 4. **Değişikliği yap.** Mevcut değeri göster, yenisini al, aşağı akış etkisini açıkla, onay al, yaz. Örnekler:
    - *Kurum ekleme (EPDK, elektrik):* "Satıra neden ve akış yazılır: `tr_kurum_karari_ara(kurum="epdk", market="elektrik")` + `tr_resmi_gazete_tara(konu="enerji", query=…)`. `reg-feed-watcher` bir sonraki taramada bu kurumu süzer; `/arthurlegal:regulatory-legal-policy-diff` bu kurumdan gelen düzenlemeyi girdi olarak kabul eder. Dayanak: lisanslı piyasa faaliyetleri 6446 s. Kanun m. 4/1."
-   - *Kullanıcı KİK, Sayıştay, TÜRKPATENT ya da İSTAÇ eklemek istiyor:* "ArthurLegal'da bu kaynaklar yok (resmî uçları cevap vermiyor). Satırı `Feed source: manual` ile ekleyebilirim; RG'de yayımlanan yönetmelik ve tebliğleri `tr_resmi_gazete_tara(query=…)` yakalar, kurul kararları için kurumun sitesini ya da RSS adresini siz verirsiniz."
+   - *Kullanıcı KİK, TÜRKPATENT ya da İSTAÇ eklemek istiyor:* "ArthurLegal'da bu kaynaklar yok (resmî uçları cevap vermiyor). Satırı `Feed source: manual` ile ekleyebilirim; RG'de yayımlanan yönetmelik ve tebliğleri `tr_resmi_gazete_tara(query=…)` yakalar, kurul kararları için kurumun sitesini ya da RSS adresini siz verirsiniz."
    - *Ödeme kuruluşu için BDDK ekleme talebi:* "Ödeme kuruluşu faaliyet iznini Merkez Bankası verir (6493 s. Kanun m. 3/1-b, m. 15/1); doğru satır TCMB'dir ve akışı RG'dir. BDDK'yı da tutalım mı?"
    - *Eşiği sıkılaştırma:* "Haftalık özet kısalır; yeni eşiğin altındaki kalemler özetten düşer ama aranabilir kalır."
    - *Sıklık haftalık → günlük:* "`reg-change-monitor` her gün çalışır; RG taraması gün başına bir istek atar ve tek seferde en çok 60 günlük aralık tarar."
