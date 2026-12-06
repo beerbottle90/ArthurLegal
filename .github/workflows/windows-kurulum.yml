@@ -8,7 +8,7 @@
 #   1. Kaynaklar kaynaklar.json'un beklediği yerlere alınır: bu depo, public arthurlegal-mcp (Tapu, master),
 #      public arthur-mask (yalnız LICENSE) ve private arthur-uyap (UYAP köprüsü, main).
 #   2. arthur-uyap salt okunur bir dağıtım anahtarıyla (deploy key) alınır. Anahtar depo sırrıdır
-#      (ARTHUR_UYAP_DEPLOY_KEY) ve bir yönetici tarafından eklenir. Sır yoksa iş "UYAP kaynağı" adımında açık bir
+#      (UYAP_OKUMA_ANAHTARI) ve bir yönetici tarafından eklenir. Sır yoksa iş "UYAP kaynağı" adımında açık bir
 #      hatayla durur; UYAP'sız bir kurulum dosyası hiçbir zaman üretilmez ya da saklanmaz.
 #   3. Inno Setup 6, sabit sürüm ve SHA256 denetimiyle kurulur.
 #   4. İstemci testleri, derleme, çıktının commit'e bağlanması ve SHA256 listesi.
@@ -20,15 +20,17 @@
 # Elle başlatırken "uyapsiz_deneme" seçilirse ayrıca UYAP'sız bir deneme işi çalışır: sırrı kullanmaz, aynı derleme
 # ve kurulum denetimini UYAP köprüsü olmadan yapar ve yalnız metin raporu saklar (kurulum dosyası saklamaz).
 #
-# Bir yöneticinin bir kez yapacağı iş (sır): arthur-uyap için salt okunur dağıtım anahtarı.
-#   a. Kendi bilgisayarında yeni bir anahtar çifti üretir; parola boş, anahtar yalnız bu iş içindir:
+# Bir yöneticinin bir kez yapacağı iş (sır): arthur-uyap için salt okunur dağıtım anahtarı. İki depoda da yönetici
+# yetkisi gerekir (depo sahibinin hesabı). Anahtar ekrana hiç yazdırılmaz:
+#   a. Geçici bir klasörde, parolasız, yalnız bu iş için yeni anahtar çifti:
 #        ssh-keygen -t ed25519 -N "" -C "ArthurLegal CI arthur-uyap salt okunur" -f arthur-uyap-ci
-#   b. github.com/beerbottle90/arthur-uyap → Settings → Deploy keys → Add deploy key: başlık "ArthurLegal CI (salt
-#      okunur)", içerik arthur-uyap-ci.pub, "Allow write access" İŞARETSİZ.
-#   c. github.com/beerbottle90/ArthurLegal → Settings → Secrets and variables → Actions → New repository secret:
-#      ad ARTHUR_UYAP_DEPLOY_KEY, değer arthur-uyap-ci dosyasının tamamı (BEGIN ve END satırları dâhil).
-#   d. Gizli anahtar dosyasını (arthur-uyap-ci) bilgisayardan siler. Anahtar değiştirilecekse a'dan d'ye yeniden
-#      yapılır ve eski deploy key silinir.
+#   b. Açık kısmı arthur-uyap'a yazma izni OLMADAN dağıtım anahtarı olarak eklenir:
+#        gh repo deploy-key add arthur-uyap-ci.pub -R beerbottle90/arthur-uyap -t "ArthurLegal CI (salt okunur)"
+#   c. Gizli kısmı bu depoya sır olarak girilir (dosyadan okunur, ekrana yazılmaz):
+#        gh secret set UYAP_OKUMA_ANAHTARI -R beerbottle90/ArthurLegal < arthur-uyap-ci
+#   d. İki anahtar dosyası silinir: rm arthur-uyap-ci arthur-uyap-ci.pub (Windows: Remove-Item arthur-uyap-ci*)
+#   Denetim: gh repo deploy-key list -R beerbottle90/arthur-uyap (Read only) ve gh secret list -R beerbottle90/ArthurLegal.
+#   Anahtar değiştirilecekse a'dan d'ye yeniden yapılır ve eski dağıtım anahtarı silinir (gh repo deploy-key delete).
 # Sır, çatal (fork) depolardan gelen işlere verilmez; bu iş pull request'te hiç çalışmaz.
 
 name: Windows kurulumu
@@ -102,13 +104,13 @@ jobs:
 
       - name: "UYAP kaynağı: salt okunur anahtar var mı"
         env:
-          ANAHTAR_VAR: ${{ secrets.ARTHUR_UYAP_DEPLOY_KEY != '' }}
+          ANAHTAR_VAR: ${{ secrets.UYAP_OKUMA_ANAHTARI != '' }}
         run: |
           if ($env:ANAHTAR_VAR -ne 'true') {
-            Write-Output "::error title=UYAP anahtarı yok::ARTHUR_UYAP_DEPLOY_KEY depo sırrı tanımlı değil. Private arthur-uyap alınamaz; UYAP'sız kurulum üretilmez. Bir yönetici salt okunur dağıtım anahtarını ekleyince (.github/workflows/windows-kurulum.yml başındaki a-d adımları) iş yeniden çalıştırılır."
+            Write-Output "::error title=UYAP anahtarı yok::UYAP_OKUMA_ANAHTARI depo sırrı tanımlı değil. Private arthur-uyap alınamaz; UYAP'sız kurulum üretilmez. Bir yönetici salt okunur dağıtım anahtarını ekleyince (.github/workflows/windows-kurulum.yml başındaki a-d adımları) iş yeniden çalıştırılır."
             exit 1
           }
-          Write-Output "ARTHUR_UYAP_DEPLOY_KEY tanımlı."
+          Write-Output "UYAP_OKUMA_ANAHTARI tanımlı."
 
       - name: UYAP kaynağı (private arthur-uyap, main, salt okunur anahtarla)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -116,7 +118,7 @@ jobs:
           repository: beerbottle90/arthur-uyap
           ref: main
           path: arthur-uyap
-          ssh-key: ${{ secrets.ARTHUR_UYAP_DEPLOY_KEY }}
+          ssh-key: ${{ secrets.UYAP_OKUMA_ANAHTARI }}
           persist-credentials: false
 
       - name: Kaynak dalları (kaynaklar.json "dallar")
