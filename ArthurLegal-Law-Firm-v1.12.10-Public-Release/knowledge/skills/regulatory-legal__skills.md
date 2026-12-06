@@ -433,7 +433,7 @@ ArthurLegal MCP ✗ ise: "Türk kaynakları için otomatik akış yok; yalnız y
 
 `konu` bir ön elemedir, kapsam garantisi değildir; yayım teyidi için `query` ve fihrist kullanılır.
 
-**ArthurLegal'da olmayanlar:** KİK, Sayıştay, TÜRKPATENT ve İSTAÇ için kaynak yok (resmî uçları cevap vermiyor). Kullanıcı bunları sayarsa açıkça söyle; RG'de yayımlanan yönetmelik ve tebliğleri `tr_resmi_gazete_tara` ile yakalayabileceğini, kurul kararları için kurumun sitesinden manuel izleme ya da RSS adresi gerektiğini ekle. Sonuç uydurma.
+**ArthurLegal'da olmayanlar:** KİK, TÜRKPATENT ve İSTAÇ için kaynak yok (resmî uçları cevap vermiyor). Sayıştay yalnız Temyiz Kurulu kararlarıyla vardır (`tr_kurum_karari_ara(kurum="sayistay")`); güncel kaynak listesi `tr_kurum_listesi`. Kullanıcı bunları sayarsa açıkça söyle; RG'de yayımlanan yönetmelik ve tebliğleri `tr_resmi_gazete_tara` ile yakalayabileceğini, kurul kararları için kurumun sitesinden manuel izleme ya da RSS adresi gerektiğini ekle. Sonuç uydurma.
 
 **Yabancı rejimler** — varsayma; AB'ye ihracat, AB'de şube, AB'li müşteri, yabancı halka arz var mı, sor.
 - **AB:** `eu_search_eu_law(query="…")`, metin `eu_get_document_text(celex=…)`. **Birleşik Krallık:** `uk_search_legislation`, değişiklik etkileri `uk_get_effects`. **Almanya:** yeni yayımlar `de_recent_changes(since_iso=…)`. **Finlandiya** `fi_recent_changes`, **İspanya** günlük resmî gazete `es_get_daily_gazette`; **Hollanda, Polonya, Avusturya, İrlanda, Japonya, Azerbaycan:** ilgili önekli arama aracı (`nl_`, `pl_`, `at_`, `ie_`, `jp_`, `az_`).
@@ -569,7 +569,7 @@ Kaynak etiketi: `[ArthurLegal TR — <citation> — GG.AA.YYYY]`; araç veri get
 ## Hata kalıpları
 
 - **Kurumu kanunla eşleştirmeden listeye alma.** Her satırın bir "neden"i olsun; dayanak maddeyi `tr_mevzuat_madde_getir` ile çek.
-- **Ödeme kuruluşunu BDDK'ya, Sigorta Tahkim'i düzenleyiciye yazma; ArthurLegal'da olmayan kurum (KİK, Sayıştay, TÜRKPATENT, İSTAÇ) için araç önerme.**
+- **Ödeme kuruluşunu BDDK'ya, Sigorta Tahkim'i düzenleyiciye yazma; ArthurLegal'da olmayan kurum (KİK, TÜRKPATENT, İSTAÇ) için araç önerme.**
 - **`konu` ön elemesini kapsam garantisi sayma.** "Bu hafta başka bir şey çıkmadı" deme; elenen ve belirsiz sayısını yaz.
 - **Kurul kararı numarasını ya da para cezası tutarını ezberden yazma.** Yalnız araçtan dönen `citation` alanı.
 
@@ -749,7 +749,7 @@ Kullanıcı profilindeki bir şeyi — izlenen bir kurumu, önemlilik eşiğini,
 
 4. **Değişikliği yap.** Mevcut değeri göster, yenisini al, aşağı akış etkisini açıkla, onay al, yaz. Örnekler:
    - *Kurum ekleme (EPDK, elektrik):* "Satıra neden ve akış yazılır: `tr_kurum_karari_ara(kurum="epdk", market="elektrik")` + `tr_resmi_gazete_tara(konu="enerji", query=…)`. `reg-feed-watcher` bir sonraki taramada bu kurumu süzer; `/regulatory-legal:policy-diff` bu kurumdan gelen düzenlemeyi girdi olarak kabul eder. Dayanak: lisanslı piyasa faaliyetleri 6446 s. Kanun m. 4/1."
-   - *Kullanıcı KİK, Sayıştay, TÜRKPATENT ya da İSTAÇ eklemek istiyor:* "ArthurLegal'da bu kaynaklar yok (resmî uçları cevap vermiyor). Satırı `Feed source: manual` ile ekleyebilirim; RG'de yayımlanan yönetmelik ve tebliğleri `tr_resmi_gazete_tara(query=…)` yakalar, kurul kararları için kurumun sitesini ya da RSS adresini siz verirsiniz."
+   - *Kullanıcı KİK, TÜRKPATENT ya da İSTAÇ eklemek istiyor:* "ArthurLegal'da bu kaynaklar yok (resmî uçları cevap vermiyor). Satırı `Feed source: manual` ile ekleyebilirim; RG'de yayımlanan yönetmelik ve tebliğleri `tr_resmi_gazete_tara(query=…)` yakalar, kurul kararları için kurumun sitesini ya da RSS adresini siz verirsiniz."
    - *Ödeme kuruluşu için BDDK ekleme talebi:* "Ödeme kuruluşu faaliyet iznini Merkez Bankası verir (6493 s. Kanun m. 3/1-b, m. 15/1); doğru satır TCMB'dir ve akışı RG'dir. BDDK'yı da tutalım mı?"
    - *Eşiği sıkılaştırma:* "Haftalık özet kısalır; yeni eşiğin altındaki kalemler özetten düşer ama aranabilir kalır."
    - *Sıklık haftalık → günlük:* "`reg-change-monitor` her gün çalışır; RG taraması gün başına bir istek atar ve tek seferde en çok 60 günlük aralık tarar."
@@ -1633,7 +1633,7 @@ Karar ağacı yukarıdaki çıktı şablonunun içindedir. Seçenekleri taslağ�
 ---
 name: reg-feed-watcher
 description: >
-  Düzenleyici akışları şimdi kontrol eder (Resmî Gazete, mevzuat, sekiz düzenleyici kurumun
+  Düzenleyici akışları şimdi kontrol eder (Resmî Gazete, mevzuat, kurum ve kurul
   kararları, AYM norm denetimi, izlenen yabancı yargı çevreleri) ve son kontrolden bu yana
   yeni olanı önemlilik eşiğine göre süzerek raporlar. "Akışları kontrol et", "yeni ne var",
   "mevzuat güncellemesi", "bu haftanın Resmî Gazete'si" denince, zamanlanmış ajan
@@ -1731,6 +1731,8 @@ Genel kurallar:
    | Sigorta Tahkim | `tr_kurum_karari_ara(kurum="sigorta_tahkim", issue=<dergi sayısı>)` | Hakem kararı dergisi. |
 
    Arşivde ya da tarih aralığında konu araması: `tr_semantik_ara(kurum="<kurum>", query="<konu>", date_from="YYYY-AA-GG")`. Tam metin: `tr_kurum_karari_getir(kurum="<kurum>", id="<id>")`. Filtreleri görmek için `tr_kurum_listesi`.
+
+   Tabloda olmayan kaynaklar (bugün TİHEK, TBB Disiplin Kurulu, RTÜK, Sayıştay Temyiz Kurulu, Reklam Kurulu, YSK, Kamu Görevlileri Etik Kurulu, HSK, AİHM Türkçe çevirileri, TBMM ve İBK dizini) ve parametreleri `tr_kurum_listesi`'ndedir; watchlist'te varsa aynı araçla, yalnız o kaynağın `search_params` alanıyla çekilir. Kaynağa özgü notlar ve adımlar: `/administrative-legal:kurum-karari-arastirma`.
 4. **AYM norm denetimi** (watchlist'in dayandığı temel kanunlar için): `tr_aym_ara(kind="norm", query="6446 sayılı Elektrik Piyasası Kanunu")`. İptal kararları RG'de de yayımlanır; RG taramasında `query="Anayasa Mahkemesi"` ile yakalanır. İptal hükmü yayım tarihinde ya da AYM'nin belirlediği ileri tarihte yürürlükten kalkar (Anayasa m. 153/3); bu tarihi ayrıca yaz.
 5. **Yabancı yargı çevreleri** (yalnız watchlist'te varsa):
    - AB: `eu_search_eu_law(query="electricity market", date_from="2026-10-01")`
@@ -1739,7 +1741,7 @@ Genel kurallar:
    - Finlandiya: `fi_recent_changes()` (yalnız son değişen beş akt)
    - Hollanda, Polonya, Avusturya, İrlanda, İspanya, Japonya, Azerbaycan: kendi arama araçlarıyla (`nl_`, `pl_`, `at_`, `ie_`, `es_`, `jp_`, `az_`).
    - Listede olmayan ülke: "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
-6. **Araç dışı kaynaklar.** KİK, Sayıştay, TÜRKPATENT ve İSTAÇ ArthurLegal'da yoktur (resmî uçları cevap vermiyor); bunlar için araç önerme, sonuç uydurma. TBMM'deki kanun teklifleri, KAP bildirimleri, kurumların taslak duyuruları, MASAK, KGK ve bakanlık duyuruları da araçlarda yoktur. Profilde sayfa adresi tanımlıysa (ajanda WebFetch ile) oku ve `[kurum sitesi]` etiketi koy; tanımlı değilse kullanıcının manuel girişine bırak. Yaptırım listeleri (OFAC, AB, Birleşik Krallık) için `source-catalog.md`.
+6. **Araç dışı kaynaklar.** KİK, TÜRKPATENT ve İSTAÇ ArthurLegal'da yoktur (resmî uçları cevap vermiyor); bunlar için araç önerme, sonuç uydurma. KAP bildirimleri, kurumların taslak duyuruları, MASAK, KGK ve bakanlık duyuruları da araçlarda yoktur. Profilde sayfa adresi tanımlıysa (ajanda WebFetch ile) oku ve `[kurum sitesi]` etiketi koy; tanımlı değilse kullanıcının manuel girişine bırak. Yaptırım listeleri (OFAC, AB, Birleşik Krallık) için `source-catalog.md`.
 
 **Tier 2 — Ek bağlayıcılar (`**Paid feeds (if configured):**`)**
 
@@ -1771,7 +1773,7 @@ Her kalem profildeki `## Materiality threshold` kademelerinden birine girer: `**
 | AYM iptal kararı; Danıştay yürütmeyi durdurma ya da iptal kararı | İzlenen kuralı etkiliyorsa Always material. Bu bir durum değişikliğidir: ilgili açıkların `status_verified` alanını yeniden değerlendir (`/regulatory-legal:gaps`). |
 | Görüşe açılan düzenleme taslağı | Genelde Review-worthy; görüş son tarihini her zaman kaydet (`item_type: draft`). |
 | Taslaksız istişare, tartışma metni, görüş çağrısı | Uyum için değil strateji için Review-worthy (`item_type: consultation`). |
-| TBMM'ye sunulan kanun teklifi | İzleme (`item_type: bill`). ArthurLegal'da TBMM kaynağı yok; teklif metnini kullanıcı verir. |
+| TBMM'ye sunulan kanun teklifi | İzleme (`item_type: bill`). `tr_kurum_karari_ara(kurum="tbmm", params={"tur": "teklif"})` ile bulunur; teklif yürürlükte değildir, yürürlük yalnız Resmî Gazete'den. |
 | Bireysel Kurul kararı, idari para cezası | Sektör eşleşmesi → material; benzer uygulama → Review-worthy; ikisi de yoksa FYI ya da atla. |
 | Kılavuz, rehber, ilke kararı, duyuru | Review-worthy. |
 | Konuşma, sunum, basın açıklaması | Eşiğe göre FYI ya da atla. |

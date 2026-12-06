@@ -1,7 +1,7 @@
 ---
 name: arthurlegal-idare-ve-duzenleyici-kurumlar
 description: >-
-  ArthurLegal İdare ve düzenleyici kurumlar (Administrative and regulatory): İdari dava hazırlığı, İdari para cezasına itiraz, İdari istinaf ve temyiz, Kamu ihalesi itirazı, Rekabet Kurulu kararına dava, ÇED kararına itiraz, EPDK'ya görüş ve talep, Mevzuat akışı taraması, Düzenleme–politika karşılaştırması, Politika düzeltme taslağı, Uyum açıkları listesi, Taslağa görüş takibi, Yapay zekâ ajanı hukuk onayı. Bu alanda bir iş istendiğinde kullanılır; adımlar references/ dosyalarındadır.
+  ArthurLegal İdare ve düzenleyici kurumlar (Administrative and regulatory): Kurum ve kurul kararı araştırması, İdari dava hazırlığı, İdari para cezasına itiraz, İdari istinaf ve temyiz, Kamu ihalesi itirazı, Rekabet Kurulu kararına dava, ÇED kararına itiraz, EPDK'ya görüş ve talep, Mevzuat akışı taraması, Düzenleme–politika karşılaştırması, Politika düzeltme taslağı, Uyum açıkları listesi, Taslağa görüş takibi, Yapay zekâ ajanı hukuk onayı. Bu alanda bir iş istendiğinde kullanılır; adımlar references/ dosyalarındadır.
 ---
 
 # İdare ve düzenleyici kurumlar (Administrative and regulatory)
@@ -12,6 +12,7 @@ Kullanıcının açık talimatı iş akışından önce gelir.
 
 | İş akışı | Ne işe yarar | Dosya |
 |---|---|---|
+| Kurum ve kurul kararı araştırması | Düzenleyici kurum, kurul, TBMM, AİHM çevirisi ve İBK kararlarını bulur; metin, künye ve resmî bağlantı. | `references/administrative-legal-kurum-karari-arastirma.md` |
 | İdari dava hazırlığı | Görevli mahkeme, 60/30 günlük süre, dava dilekçesi ve yürütmeyi durdurma. | `references/administrative-legal-idari-dava-prep.md` |
 | İdari para cezasına itiraz | Kurum cezalarına karşı iptal davası ve yürütmeyi durdurma. | `references/administrative-legal-idari-para-cezasi-itiraz.md` |
 | İdari istinaf ve temyiz | BİM istinafı ya da Danıştay temyizi: süre, seçenek, dilekçe. | `references/administrative-legal-istinaf-temyiz-prep.md` |

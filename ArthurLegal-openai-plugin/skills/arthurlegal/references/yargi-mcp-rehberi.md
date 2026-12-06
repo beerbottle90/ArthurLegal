@@ -24,7 +24,7 @@
 | `tr_aym_getir` | AYM karar tam metni | `id` (aramadan, UUID), `kind`, `page` |
 | `tr_uyusmazlik_ara` | Uyuşmazlık Mahkemesi kararları (adli, idari görev uyuşmazlığı) | `query`, `scope` (`All`, `EsasNo`, `KararNo`), `page` |
 | `tr_uyusmazlik_getir` | Karar PDF metni | `document_url` (aramadan) |
-| `tr_kurum_karari_ara` | Sekiz düzenleyici kurumun kararlarında arama, tek arayüz | `kurum` (zorunlu), `query`, kuruma özgü filtreler (aşağıda) |
+| `tr_kurum_karari_ara` | Kurum ve kurul kararlarında arama, tek arayüz (bugün 19 kaynak; güncel liste `tr_kurum_listesi`) | `kurum` (zorunlu), `query`, kuruma özgü filtreler (aşağıda) |
 | `tr_kurum_karari_getir` | Kurum kararı veya belgesi tam metni, sayfalı | `kurum`, `id` (aramadan), `page` |
 | `tr_kurum_listesi` | Kurumlar, kapsamları, canlı veya yerel durumu, arama parametreleri | parametre yok |
 | `tr_spk_bulten_icinde_ara` | Bir SPK haftalık bülteni içinde bölüm bazında arama | `bulten` (`2026/27` biçimi), `query`, `limit` |
@@ -32,9 +32,12 @@
 | `tr_belge_getir` | Yerel indeksteki belgenin tam metni | `ref` (semantik aramadan) |
 | `tr_hukuk_arastirma_rehberi` | Sunucunun kendi yönlendirme kılavuzu | parametre yok; sohbette en çok bir kez |
 
-`kurum` değerleri: `rekabet` (Rekabet Kurulu), `epdk` (EPDK Kurul kararları), `spk` (SPK haftalık bültenleri), `bddk` (BDDK Kurul kararları), `kvkk` (KVK Kurulu karar özetleri), `btk` (BTK Kurul kararları), `gib` (GİB özelgeleri), `sigorta_tahkim` (Hakem Karar Dergisi).
+`kurum` değerleri (06.12.2026; kaynak listesinin doğrusu her zaman `tr_kurum_listesi`, yeni kaynak oradan görünür):
+* Piyasa ve düzenleyici kurumlar: `rekabet` (Rekabet Kurulu), `epdk` (EPDK Kurul kararları), `spk` (SPK haftalık bültenleri), `bddk` (BDDK Kurul kararları), `btk` (BTK Kurul kararları), `rtuk` (RTÜK Üst Kurul kararları), `reklam_kurulu` (Ticaret Bakanlığı Reklam Kurulu toplantı bültenleri), `sigorta_tahkim` (Hakem Karar Dergisi), `gib` (GİB özelgeleri).
+* Haklar, meslek ve disiplin: `kvkk` (KVK Kurulu karar özetleri), `tihek` (TİHEK Kurul ve Daire kararları), `aihm_ceviri` (Türkiye hakkındaki AİHM kararlarının Adalet Bakanlığı Türkçe çevirileri), `tbb_disiplin` (TBB Disiplin Kurulu kararları), `hsk` (HSK örnek disiplin kararları ve ilke kararları), `etik_kurulu` (Kamu Görevlileri Etik Kurulu kararları).
+* Yasama, seçim, denetim ve içtihadı birleştirme: `tbmm` (kanun teklifleri, komisyon raporları, kabul edilen kanunlar), `ysk` (YSK kararları ve ilke kararları), `sayistay` (Sayıştay Temyiz Kurulu kararları), `ibk` (Resmî Gazete'de yayımlanmış Yargıtay ve Danıştay içtihadı birleştirme kararları dizini).
 
-Bu connector'da olmayanlar ve neden: KİK (EKAP v2 imzalı API 500 döndürüyor), Sayıştay (WAF her sorguya 418 veriyor), TÜRKPATENT (karar veritabanı yok, portal reCAPTCHA'lı), İSTAÇ (site erişilemez), AİHM, Reklam Kurulu, KDK, TBB, HSK (kapsam dışı). Bunlar için isteğe bağlı ikinci connector TR Legal MCP (yargi-mcp-pro, OAuth) kurulmuşsa oradaki `aihm_ictihat_ara` ve `kurum_karari_ara(kurum="kik" | "sayistay" | "reklam" | "kdk" | "tbb" | "hsk")` kullanılır; kurulu değilse kaynak web erişimi ile veya hiç çekilemez ve çıktıda "çekilmedi" denir. Çalışmayan kaynak çalışıyormuş gibi gösterilmez.
+Bu connector'da olmayanlar ve neden: KİK (EKAP v2 imzalı API 500 döndürüyor), TÜRKPATENT (karar veritabanı yok, portal reCAPTCHA'lı), İSTAÇ (site erişilemez), KDK (kapsam dışı); Sayıştay daire ve Genel Kurul kararları (yalnız Temyiz Kurulu var); AİHM'in özgün İngilizce ve Fransızca kararları (yalnız Türkçe çeviriler var, bağlayıcı metin HUDOC'ta). Bunlar için isteğe bağlı ikinci connector TR Legal MCP (yargi-mcp-pro, OAuth) kurulmuşsa oradaki `aihm_ictihat_ara` ve `kurum_karari_ara(kurum="kik" | "kdk")` kullanılır; kurulu değilse kaynak web erişimi ile veya hiç çekilemez ve çıktıda "çekilmedi" denir. Çalışmayan kaynak çalışıyormuş gibi gösterilmez.
 
 ## 2. Arama diyalekti
 
@@ -70,6 +73,17 @@ Hız sınırı: Bedesten IP başına 30 saniyede 10 istek kabul eder; sunucu ist
 | `btk` | Karar BAŞLIĞI | `query`, `decision_no`, `decision_date`, `date_from`, `date_to`, `unit`, `page` | `pdf_url` | kararlar; neredeyse tamamında tam metin, kalanında başlık (taranmış PDF) |
 | `gib` | Özelge metni (18.000'den fazla) | `query`, `ozelge_no`, `kanun_id`, `date_from`, `date_to`, `page` | `ozelge_no` | yok; yalnız canlı |
 | `sigorta_tahkim` | Tek dergi sayısının metni | `query`, `issue` (sayı, varsayılan son), `limit` | `"<sayı>:<karar başlığı>"` | dergi sayıları ve kararları, tam metin |
+| `tihek` | Karar başlığı ve özeti; tam metin PDF'ten | `query`, `year`, `year_from`, `year_to`, `sonuc`, `page`, `limit` | `id` | yok; yalnız canlı |
+| `tbb_disiplin` | Konu, karar no ve esas no; sayfa başına 10 | `query`, `year`, `page` | `id` | yok; yalnız canlı |
+| `rtuk` | Karar metni; form ilk 30 eşleşmeyi verir | `query`, `konu`, `toplanti_no`, `decision_no`, `date_from`, `date_to`, `serh`, `page`, `limit` | `id` | yok; yalnız canlı |
+| `sayistay` | Temyiz Kurulu karar metni; liste tutanak numarası vermez | `query`, `daire`, `year` (hesap yılı), `dosya_no`, `tutanak_no`, `page`, `limit` | `id` | yok; yalnız canlı |
+| `reklam_kurulu` | Canlı arama yok: yalnız yerel indeks (toplantı bültenleri, 2008'den beri); `query` zorunlu | `query`, `date_from`, `date_to`, `limit` | `id` | bültenler, tam metin |
+| `ysk` | Karar listesi (konu, numara, özet, kavram); tam metin PDF'ten | `query`, `tur` (`ilke`), `karar_no`, `year`, `date_from`, `date_to`, `page`, `limit` | `id` | taranan kararlar |
+| `etik_kurulu` | Liste (konu, anahtar kelimeler); kurulun yayımladığı seçki | `query`, `tur` (`ilke`, `ihlal`), `year`, `page`, `limit` | `id` | kararlar, tam metin |
+| `hsk` | Örnek disiplin kararları ve ilke kararları; seçki, tam arşiv değil | `query`, `tur` (`ilke`, `disiplin`), `page`, `limit` | `id` | kararlar, tam metin |
+| `aihm_ceviri` | Çevirinin dava adı (konu metni değil) | `query`, `year`, `date_from`, `date_to`, `page`, `limit` | `id` | çeviriler, tam metin |
+| `tbmm` | Teklif, rapor (sıra sayısı) ve kabul edilen kanun | `query`, `tur` (`teklif`, `rapor`, `kanun`), `donem`, `kanun_no`, `gecmis_donem`, `page`, `limit` | `id` | yok; yalnız canlı |
+| `ibk` | Canlı arama yok: Resmî Gazete'den süzülen yerel dizin; `query` zorunlu; dizin geriye doğru dolar | `query` | `id` | İBK dizini; dizinde yoksa `tr_resmi_gazete_tara(tur="ibk", date_from, date_to)` canlı bakar |
 
 Belge sayıları burada yazılmaz, çünkü her taramada artar: güncel toplam ve kurum başına sayı `status` → `local_index` (`documents`, `by_kurum`) alanındadır. Arşiv dönemsel tazelenir ve yalnız yeni kararlar eklenir; `status` çıktısındaki `local_index` güncel sayıları, son tarama tarihini (`last_crawl`) ve her kurumun son karar tarihini verir.
 
@@ -79,7 +93,8 @@ Bu tablonun söylediği şey: bir kararın METNİNE dair soru her kurumda aynı 
 2. Rekabet: metin iki tarafta da aranır. Canlı arama (`tr_kurum_karari_ara(kurum="rekabet", query=…)`) karar PDF'inin içinde arar. Yerel arşiv de kararların metnini taşır (vektörler başlık ve metnin ilk 8.000 karakterinden): `tr_semantik_ara(kurum="rekabet")` gerekçede de arar. Arşivde çıkmayan bir sonucu "karar yok" diye kapatma; canlı aramayı da dene.
 3. KVKK, SPK ve Sigorta Tahkim: başlıklar bilgi taşımaz ("KVKK Kurul Kararı <yıl/sıra>", bülten bölüm adı, K numarası); soru her zaman metne sorulur, `tr_semantik_ara` ve `tr_spk_bulten_icinde_ara` bunun içindir.
 4. EPDK: `market` ve `category` en güçlü süzgeçtir; metni indekslenmemiş kararlar için `tr_kurum_karari_getir` ile belgeyi aç.
-5. Kurum zaten konudur: `kurum="epdk"` enerji, `kurum="kvkk"` kişisel veri demektir. Resmî Gazete ve mevzuattaki `konu` süzgeci (enerji, rekabet, vergi, icra) kurum kararlarında yoktur ve gerekmez; ölçüldü, kurum kararı başlıklarında bu dört konunun kelimeleri kurumun kendi alanı dışında yüzde 2'nin altında geçiyor.
+5. Kaynağa özgü statü (cevapta yerinde söylenir): GİB özelgesi bağlayıcı değildir, idarenin görüşüdür. TBMM'de kanun teklifi ve komisyon raporu yürürlükte değildir; kabul edilen kanun da Resmî Gazete'de yayımlanınca, yayım tarihinde ya da metninde belirtilen tarihte yürürlüğe girer, yürürlük yalnız Resmî Gazete'den okunur. AİHM Türkçe çevirisinin bağlayıcı metni HUDOC'taki İngilizce ya da Fransızca metindir; çeviri notu aynen verilir. İçtihadı birleştirme kararları bağlayıcıdır; dizinde olmaması kararın olmadığı demek değildir. Etik Kurulu ve HSK kararları kurumun yayımladığı seçkidir. Reklam Kurulu ve İBK yalnız yerel indekstir: en yeni bülten ya da karar indekse gecikmeli girer.
+6. Kurum zaten konudur: `kurum="epdk"` enerji, `kurum="kvkk"` kişisel veri demektir. Resmî Gazete ve mevzuattaki `konu` süzgeci (enerji, rekabet, vergi, icra) kurum kararlarında yoktur ve gerekmez; ölçüldü, kurum kararı başlıklarında bu dört konunun kelimeleri kurumun kendi alanı dışında yüzde 2'nin altında geçiyor.
 
 ## 5. Tipik kullanım
 
@@ -206,7 +221,15 @@ Araç çıktısında `source_url` varsa atıfa eklenir; yoksa URL uydurulmaz. Ç
 | Adli ve idari yargı görev uyuşmazlığı | `tr_uyusmazlik_ara` |
 | ÇED ve çevre cezası | `tr_ictihat_ara`, `D14` ve `D10` |
 | Bir dönemde belirli bir kanunu değiştiren düzenlemeler | `tr_mevzuat_ara(types=["KANUN"], rg_date_from=…, konu=…)`; `mevzuat-mcp-rehberi.md` bölüm 4 |
-| İhale itirazı (KİK), Sayıştay, AİHM, Reklam Kurulu | Bu connector'da yok; isteğe bağlı TR Legal MCP veya web erişimi, aksi hâlde "çekilmedi" |
+| Kamu zararı ve Sayıştay Temyiz Kurulu | `tr_kurum_karari_ara(kurum="sayistay", query=…)`, metin için `tr_kurum_karari_getir` |
+| Avukatlık disiplini, reklam yasağı | `tr_kurum_karari_ara(kurum="tbb_disiplin", query=…)` |
+| Yayın ihlali yaptırımı | `tr_kurum_karari_ara(kurum="rtuk", query=…)` |
+| Aldatıcı reklam, haksız ticari uygulama | `tr_kurum_karari_ara(kurum="reklam_kurulu", query=…)` (yerel indeks) |
+| Ayrımcılık başvurusu | `tr_kurum_karari_ara(kurum="tihek", query=…)` |
+| Türkiye hakkında AİHM kararı (Türkçe) | `tr_kurum_karari_ara(kurum="aihm_ceviri", query=<dava adı>)`; bağlayıcı metin HUDOC |
+| Kanun teklifinin durumu, gerekçe | `tr_kurum_karari_ara(kurum="tbmm", query=…, params={"tur": "teklif"})`; yürürlük RG'den |
+| İçtihadı birleştirme kararı | `tr_kurum_karari_ara(kurum="ibk", query=…)`; dizinde yoksa `tr_resmi_gazete_tara(tur="ibk")` |
+| İhale itirazı (KİK) | Bu connector'da yok; isteğe bağlı TR Legal MCP veya web erişimi, aksi hâlde "çekilmedi" |
 
 ## 9. Sınırlar
 
@@ -218,4 +241,4 @@ Araç çıktısında `source_url` varsa atıfa eklenir; yoksa URL uydurulmaz. Ç
 6. Yerel indeks (`tr_semantik_ara`) taranmış kadarıyla vardır ve kurumdan kuruma derinliği farklıdır (bölüm 4); kapsamı `status` söyler.
 7. İçtihatta konu süzgeci yoktur. Bedesten karar listesi metin taşımaz; yerel bir modelin eleyeceği bir girdi bulunmaz. Konuya göre daraltma `chamber` ve `query` ile yapılır.
 
-*Son güncelleme: 18.11.2026: `tr_ictihat_ara` sıralaması (`sort`: `ilgi`, `yeni`, `eski`) ve `tr_ictihat_semantik_ara`'nın `uyari` alanı arthur-tr-hukuk-mcp 0.8.0'a göre işlendi (bölüm 1 ve 2). Önceki: 23.09.2026: araç adları ve örnek çağrı parametreleri 0.5.0'ın canlı şemasıyla karşılaştırıldı, EPDK örneğinde `category` `params` içine alındı. Önceki: 20.09.2026. Araç listesi ve parametreler arthur-tr-hukuk-mcp (eski adı ArthurLegalTR) 0.4.0 kaynak kodu, 33 çevrimdışı test ve canlı Bedesten, BTK ve GİB çağrılarıyla doğrulandı.*
+*Son güncelleme: 06.12.2026: kurum kaynakları 19'a çıktı (bölüm 1 ve 4, `tr_kurum_listesi` ile canlı okundu); kaynağa özgü statü notları ve tipik başvurular eklendi. Önceki: 18.11.2026: `tr_ictihat_ara` sıralaması (`sort`: `ilgi`, `yeni`, `eski`) ve `tr_ictihat_semantik_ara`'nın `uyari` alanı arthur-tr-hukuk-mcp 0.8.0'a göre işlendi (bölüm 1 ve 2). Önceki: 23.09.2026: araç adları ve örnek çağrı parametreleri 0.5.0'ın canlı şemasıyla karşılaştırıldı, EPDK örneğinde `category` `params` içine alındı. Önceki: 20.09.2026. Araç listesi ve parametreler arthur-tr-hukuk-mcp (eski adı ArthurLegalTR) 0.4.0 kaynak kodu, 33 çevrimdışı test ve canlı Bedesten, BTK ve GİB çağrılarıyla doğrulandı.*
