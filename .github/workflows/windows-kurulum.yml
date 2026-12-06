@@ -151,7 +151,13 @@ jobs:
           Write-Output "derle.py ISCC: $yol"
           if ($yol -ne (Join-Path $env:LOCALAPPDATA 'Programs\Inno Setup 6\ISCC.exe')) { Write-Output "::error::derle.py başka bir ISCC buldu"; exit 1 }
 
+      # GitHub'ın Windows bilgisayarında TEMP kısa adlı (C:\Users\RUNNER~1\...). Yolları uzun adla karşılaştıran bir
+      # test (test_istemci.KisayolTesti.test_ekran_kisayolu_ve_acilisi) bu yüzden düşer; testler kısa adı olmayan
+      # RUNNER_TEMP altında çalışır. Testin kendisi ayrı bir iş (yolları resolve ederek karşılaştırmalı).
       - name: Testler
+        env:
+          TEMP: ${{ runner.temp }}
+          TMP: ${{ runner.temp }}
         run: uv run --no-project --python 3.12 python -m unittest discover -s tests
 
       - name: Derle
@@ -261,7 +267,13 @@ jobs:
         with:
           enable-cache: false
 
+      # GitHub'ın Windows bilgisayarında TEMP kısa adlı (C:\Users\RUNNER~1\...). Yolları uzun adla karşılaştıran bir
+      # test (test_istemci.KisayolTesti.test_ekran_kisayolu_ve_acilisi) bu yüzden düşer; testler kısa adı olmayan
+      # RUNNER_TEMP altında çalışır. Testin kendisi ayrı bir iş (yolları resolve ederek karşılaştırmalı).
       - name: Testler
+        env:
+          TEMP: ${{ runner.temp }}
+          TMP: ${{ runner.temp }}
         run: uv run --no-project --python 3.12 python -m unittest discover -s tests
 
       - name: UYAP'ı yalnız bu bilgisayarda kapat (kaynaklar.json, commitlenmez)
