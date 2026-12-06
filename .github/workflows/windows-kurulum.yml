@@ -42,7 +42,7 @@ name: Windows kurulumu
 
 on:
   push:
-    branches: [main, "task/T080-ci-derleme"]  # GEÇİCİ: dalda deneme; birleşmeden önce geri alınır
+    branches: [main]
     tags: ["v*"]
     paths:
       - "ArthurLegal-setup/**"
@@ -230,7 +230,7 @@ jobs:
 
   uyapsiz-deneme:
     name: UYAP'sız deneme (sır kullanmaz, kurulum dosyası saklamaz)
-    if: ${{ (github.event_name == 'workflow_dispatch' && inputs.uyapsiz_deneme) || github.ref == 'refs/heads/task/T080-ci-derleme' }}  # GEÇİCİ
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.uyapsiz_deneme }}
     runs-on: windows-2025
     timeout-minutes: 75
     permissions:
