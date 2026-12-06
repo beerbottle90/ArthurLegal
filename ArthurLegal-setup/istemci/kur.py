@@ -619,14 +619,47 @@ def kisayollar_yaz() -> None:
 
 def kaldir_cmd_metni() -> str:
     """KALDIR.cmd: kayıtları siler (kur --kaldir; masa geçmişini sorar, varsayılan kalır), sonra kurulum klasörünü
-    siler. Masa geçmişi kurulum klasörünün dışındadır (ortak.MASA_GECMISI): rmdir ona dokunmaz (T078)."""
+    siler. Masa geçmişi kurulum klasörünün dışındadır (ortak.MASA_GECMISI): rmdir ona dokunmaz (T078).
+    Kurulum klasörü yalnız kur 0 döndüyse ve eski yerde (veri\\masa-gecmisi) 2*.json kalmadıysa silinir (T078 F4, F6)."""
     kok = "%LOCALAPPDATA%\\Programs\\ArthurLegal"
-    # kur --kaldir 3 dönerse (kurulum klasöründe taşınamayan masa kaydı var, T078 F4) klasör silinmez: kullanıcı
-    # konsoldaki açıklamayı okur, pencere bir tuşla kapanır.
+    # 3: kurulum klasöründe taşınamayan masa kaydı var (T078 F4); kur nedenini konsola kendi dilinde yazdı, hiçbir şey
+    # silmedi. Python yoksa, başka bir kodla bittiyse (çöktü) ya da eski yerde yine kayıt varsa (Inno EskiGecmisKaldi
+    # gibi dosyaya bakılır) klasör silinmez; Python'a güvenilemediği için neden .cmd'nin kendisinden, üç dilde ASCII
+    # yazımıyla gelir (F6). %errorlevel% her satırda ayrı açılır; eksi çıkış kodları (Windows çökmesi) da yakalanır.
     return ("@echo off\r\nchcp 65001 >nul\r\n"
+            f'if not exist "{kok}\\runtime\\python.exe" goto durdu\r\n'
             f'"{kok}\\runtime\\python.exe" -B "{kok}\\bin\\al.py" kur --kaldir --gecmisi-sor\r\n'
-            "if errorlevel 3 (pause & exit /b 3)\r\n"
-            f'start "" cmd /c "timeout /t 3 >nul & rmdir /s /q "{kok}""\r\n')
+            "if %errorlevel% equ 3 (pause & exit /b 3)\r\n"
+            "if %errorlevel% neq 0 goto durdu\r\n"
+            f'if exist "{kok}\\veri\\masa-gecmisi\\2*.json" goto durdu\r\n'
+            f'start "" cmd /c "timeout /t 3 >nul & rmdir /s /q "{kok}""\r\n'
+            "exit /b 0\r\n"
+            ":durdu\r\n"
+            + "".join(_echo_satirlari(ortak.KALDIRMA_YARIDA[d].format(yol=f"{kok}\\veri\\masa-gecmisi")) + "echo.\r\n"
+                      for d in ("tr", "az", "en"))
+            + "pause\r\nexit /b 3\r\n")
+
+
+# KALDIR.cmd ASCII yazılır (cmd.exe dosyayı açılıştaki kod sayfasıyla okur; chcp 65001 satırı ondan sonra gelir).
+# Türkçe ve Azerbaycanca harfler en yakın Latin harfine iner: ı i, ş s, ğ g, ç c, ö o, ü u, ə e, â a (T078 F6).
+_ASCII_YAZIM = str.maketrans("ıİşŞğĞçÇöÖüÜəƏâÂîÎûÛ", "iIsSgGcCoOuUeEaAiIuU")
+
+
+def ascii_yazim(metin: str) -> str:
+    """Metni KALDIR.cmd'ye yazılabilir ASCII'ye indirir; eşlenmeyen bir harf kalırsa UnicodeEncodeError (test yakalar)."""
+    sonuc = metin.translate(_ASCII_YAZIM)
+    sonuc.encode("ascii")
+    return sonuc
+
+
+def _echo_satirlari(metin: str) -> str:
+    """Çok satırlı metni cmd echo satırlarına çevirir: boş satır echo., cmd'nin özel karakterleri ^ ile kaçışlı."""
+    satirlar = []
+    for satir in ascii_yazim(metin).split("\n"):
+        for c in "^&|<>":
+            satir = satir.replace(c, "^" + c)
+        satirlar.append(f"echo {satir}\r\n" if satir else "echo.\r\n")
+    return "".join(satirlar)
 
 
 GECMIS_EVET = {"tr": ("e", "evet"), "en": ("y", "yes"), "az": ("b", "bəli", "beli")}

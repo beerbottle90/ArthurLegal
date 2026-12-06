@@ -488,11 +488,66 @@ class GuvenceTesti(unittest.TestCase):
                 self.assertEqual(kur.main(["--gecmisi-tasi"]), 0)
             self.assertEqual(liste(t / "ev" / "masa-gecmisi"), ["Taşınamayan"])
 
-    def test_kaldir_cmd_3te_klasoru_silmez(self):
-        satirlar = kur.kaldir_cmd_metni().split("\r\n")
-        dur = satirlar.index("if errorlevel 3 (pause & exit /b 3)")
-        self.assertIn("kur --kaldir --gecmisi-sor", satirlar[dur - 1])
-        self.assertIn("rmdir /s /q", satirlar[dur + 1], "rmdir yalnız kapıdan sonra")
+    def test_kaldir_cmd_kapilari_rmdirden_once(self):
+        """F4 ve F6: rmdir'e yalnız Python var, kur 0 döndü ve eski yerde 2*.json yok iken varılır. Python yoksa, kur
+        çöktüyse (1, eksi kod) ya da kayıt kaldıysa .cmd kendisi üç dilde (ASCII) nedenini yazar, 3 ile biter."""
+        metin = kur.kaldir_cmd_metni()
+        metin.encode("ascii")
+        satirlar = metin.split("\r\n")
+        kok = "%LOCALAPPDATA%\\Programs\\ArthurLegal"
+        calistir = next(i for i, s in enumerate(satirlar) if s.endswith("kur --kaldir --gecmisi-sor"))
+        rmdir = next(i for i, s in enumerate(satirlar) if "rmdir /s /q" in s)
+        durdu = satirlar.index(":durdu")
+        self.assertEqual(satirlar[:calistir + 4], [
+            "@echo off", "chcp 65001 >nul",
+            f'if not exist "{kok}\\runtime\\python.exe" goto durdu',
+            satirlar[calistir],
+            "if %errorlevel% equ 3 (pause & exit /b 3)",
+            "if %errorlevel% neq 0 goto durdu",
+            f'if exist "{kok}\\veri\\masa-gecmisi\\2*.json" goto durdu'])
+        self.assertEqual(rmdir, calistir + 4, "rmdir yalnız üç kapıdan sonra")
+        self.assertEqual(satirlar[rmdir + 1:durdu], ["exit /b 0"], "rmdir'den sonra :durdu'ya düşülmez")
+        self.assertEqual(satirlar[-3:], ["pause", "exit /b 3", ""])
+        self.assertNotIn("rmdir", "\n".join(satirlar[durdu:]))
+        neden = "\n".join(satirlar[durdu:])
+        for d in ("tr", "az", "en"):
+            for satir in kur.ascii_yazim(ortak.KALDIRMA_YARIDA[d]).split("\n"):
+                if satir and "{yol}" not in satir:
+                    self.assertIn("echo " + satir, neden, d)
+        self.assertIn(f"echo {kok}\\veri\\masa-gecmisi", neden)
+        self.assertLess(neden.index("Kaldirma durduruldu"), neden.index("Silme dayandirildi"))
+        self.assertLess(neden.index("Silme dayandirildi"), neden.index("Uninstall stopped"))
+
+    def test_ascii_yazim(self):
+        self.assertEqual(kur.ascii_yazim("Kaldırma şöyle: İğne, çğü; ə Ə, hâlâ"), "Kaldirma soyle: Igne, cgu; e E, hala")
+        for metin in (ortak.KALDIRMA_YARIDA, ortak.GECMIS_TASINAMADI, ortak.GECMIS_SORUSU):
+            for d in ortak.DILLER:
+                kur.ascii_yazim(metin[d]).encode("ascii")   # eşlenmeyen harf kalmaz
+        self.assertEqual(kur._echo_satirlari("a & b | c < d > e ^ f\n\ng"), "echo a ^& b ^| c ^< d ^> e ^^ f\r\necho.\r\necho g\r\n")
+
+    @unittest.skipUnless(os.name == "posix" and os.geteuid() != 0, "dosya izinleri: macOS ve Linux, root değil")
+    def test_okunamayan_eski_klasor_kayit_kalmis_sayilir(self):
+        """F7: eski yer okunamıyorsa içinde kayıt kalmış olabilir; kur --kaldir ve --gecmisi-tasi 3 döner."""
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            eski = t / "kok" / "veri" / "masa-gecmisi"
+            kayit_yaz(eski, "Okunamayan")
+            self.assertEqual(ortak.eski_gecmis_sayisi(t / "yok"), 0, "klasör yoksa kayıt yok")
+            (t / "dosya").write_text("x", encoding="utf-8")
+            self.assertEqual(ortak.eski_gecmis_sayisi(t / "dosya"), 0, "klasör değilse kayıt yok")
+            eski.chmod(0)
+            try:
+                self.assertEqual(ortak.eski_gecmis_sayisi(eski), 1)
+                with mock.patch.object(ortak, "ESKI_MASA_GECMISI", eski), \
+                        mock.patch.object(ortak, "MASA_GECMISI", t / "ev" / "masa-gecmisi"), \
+                        mock.patch.object(ortak, "gunluk"), mock.patch.object(ortak, "dil", return_value="tr"), \
+                        mock.patch.object(kur, "asistan_kayitlari") as kayitlar, mock.patch("builtins.print"):
+                    self.assertEqual(kur.main(["--kaldir"]), 3)
+                    self.assertEqual(kur.main(["--gecmisi-tasi"]), 3)
+                    kayitlar.assert_not_called()
+            finally:
+                eski.chmod(0o700)
+            self.assertEqual(liste(eski), ["Okunamayan"])
 
     def test_iss_kaldirma_kapisi(self):
         iss = ISS.read_bytes().decode("utf-8-sig")
@@ -558,6 +613,99 @@ class GuvenceTesti(unittest.TestCase):
             self.assertIn("Kaldırma durduruldu; hiçbir şey silinmedi.", goruntu)
             self.assertIn(str(kok / "veri" / "masa-gecmisi"), goruntu)
             self.assertNotIn("notification", goruntu, "\"kaldırıldı\" bildirimi çıkmaz")
+
+
+    def _mac_betigini_calistir(self, t: Path, al_py: str | None, python_var: bool = True, eski_kayit: int = 2,
+                               eski_izin: int | None = None):
+        """KALDIR.command'ı gerçek sh ile geçici ev ve kökte çalıştırır; onay "Kaldır", geçmiş sorusu "Evet, sil".
+        al_py None ise gerçek kur.main çalışır. Dönüş: (sonuç, pencere metinleri, kök, eski yer, geçmiş)."""
+        ev, kok = t / "ev", t / "kok"
+        gecmis = ev / ".arthurlegal" / "masa-gecmisi"
+        eski = kok / "veri" / "masa-gecmisi"
+        kayit_yaz(gecmis, "Yeni yerde")
+        for i in range(eski_kayit):
+            kayit_yaz(eski, f"3.6.0'dan kalan {i + 1}")
+        (kok / "runtime" / "bin").mkdir(parents=True)
+        if python_var:
+            os.symlink(sys.executable, kok / "runtime" / "bin" / "python3")
+        (kok / "bin").mkdir()
+        (kok / "bin" / "al.py").write_text(al_py if al_py is not None else (
+            "import sys\n"
+            f"sys.path.insert(0, {str(BURASI / 'istemci')!r})\n"
+            "import kur\nkur.run_anahtari = lambda yaz: None\n"
+            "assert sys.argv[1] == 'kur'\nsys.exit(kur.main(sys.argv[2:]))\n"), encoding="utf-8")
+        pencereler = t / "pencereler.txt"
+        sahte = t / "osascript"
+        sahte.write_text(
+            "#!/bin/sh\n"
+            f'printf "%s\\n---\\n" "$2" >> {shlex_quote(str(pencereler))}\n'
+            'case "$2" in\n'
+            '  *"Masa geçmişi de silinsin mi"*) echo "Evet, sil" ;;\n'
+            '  *"Kaldırma durduruldu"*) echo "Tamam" ;;\n'
+            '  *notification*) ;;\n'
+            '  *) echo "Kaldır" ;;\n'
+            "esac\n", encoding="utf-8")
+        sahte.chmod(0o755)
+        betik = mac.kaldirma_betigi(kok, "ArthurLegal", "tr", gecmis).replace("/usr/bin/osascript", str(sahte))
+        env = {**ENV, "HOME": str(ev), "USERPROFILE": str(ev), "ARTHURLEGAL_KOK": str(kok),
+               "CODEX_HOME": str(t / "codex"), "ARTHURLEGAL_PROJE_KOKU": str(t / "projeler")}
+        if eski_izin is not None:
+            eski.chmod(eski_izin)
+        try:
+            r = subprocess.run(["sh", "-c", betik], env=env, capture_output=True, text=True, encoding="utf-8")
+        finally:
+            if eski.exists() or eski_izin is not None:
+                eski.chmod(0o700)
+        goruntu = pencereler.read_text(encoding="utf-8") if pencereler.exists() else ""
+        return r, goruntu, kok, eski, gecmis
+
+    def _durdu_hicbir_kayit_silinmedi(self, r, goruntu, kok, eski, gecmis, eski_kayit=2, pencere=None):
+        self.assertEqual(r.returncode, 3, r.stdout + r.stderr)
+        self.assertTrue((kok / "bin" / "al.py").exists(), "kurulum klasörü silinmedi")
+        self.assertEqual(len(liste(eski)) if eski.is_dir() else 0, eski_kayit, "eski kayıtlar yerinde")
+        self.assertEqual(liste(gecmis), ["Yeni yerde"], "\"sil\" denmiş olsa da geçmiş klasörü silinmedi")
+        self.assertIn(pencere or ortak.KALDIRMA_YARIDA["tr"].splitlines()[0], goruntu, "neden penceresi")
+        self.assertIn(str(eski), goruntu)
+        self.assertNotIn("notification", goruntu, "\"kaldırıldı\" bildirimi çıkmaz")
+
+    @unittest.skipUnless(os.name == "posix" and os.geteuid() != 0, "sh ve dosya izinleri: macOS ve Linux, root değil")
+    def test_mac_betigi_f4b_eski_klasor_okunamazsa_durur(self):
+        """F4b (F7): eski yer okunamıyor (chmod 000), 2 kayıt. Gerçek kur 3 döner (Python kapısı), betik durur."""
+        with tempfile.TemporaryDirectory() as t:
+            sonuc = self._mac_betigini_calistir(Path(t), None, eski_izin=0)
+            self._durdu_hicbir_kayit_silinmedi(*sonuc, pencere="Kaldırma durduruldu; hiçbir şey silinmedi.")
+
+    @unittest.skipUnless(os.name == "posix", "sh: macOS ve Linux")
+    def test_mac_betigi_f4c_python_yoksa_durur(self):
+        """F4c: kurulum klasöründe Python yok (sh 127), 2 eski kayıt: kurulum klasörü ve kayıtlar yerinde."""
+        with tempfile.TemporaryDirectory() as t:
+            sonuc = self._mac_betigini_calistir(Path(t), None, python_var=False)
+            self.assertIn("python3", sonuc[0].stderr)
+            self._durdu_hicbir_kayit_silinmedi(*sonuc)
+
+    @unittest.skipUnless(os.name == "posix", "sh: macOS ve Linux")
+    def test_mac_betigi_f4d_kur_cokerse_durur(self):
+        """F4d: kur taşımadan önce çöker (çıkış 1), 2 eski kayıt: kurulum klasörü ve kayıtlar yerinde."""
+        with tempfile.TemporaryDirectory() as t:
+            sonuc = self._mac_betigini_calistir(Path(t), "raise RuntimeError('kur çöktü')\n")
+            self.assertIn("RuntimeError", sonuc[0].stderr)
+            self._durdu_hicbir_kayit_silinmedi(*sonuc)
+
+    @unittest.skipUnless(os.name == "posix", "sh: macOS ve Linux")
+    def test_mac_betigi_kur_cokerse_eski_yer_yoksa_da_durur(self):
+        """F6, sıfır olmayan çıkış katmanı: kur çöktü, eski yer hiç yok. Betik kur'un nerede kaldığını bilemez;
+        kurulum klasörü silinmez (yeniden kurulum Python'u ve kayıtları onarır)."""
+        with tempfile.TemporaryDirectory() as t:
+            sonuc = self._mac_betigini_calistir(Path(t), "import sys\nsys.exit(1)\n", eski_kayit=0)
+            self._durdu_hicbir_kayit_silinmedi(*sonuc, eski_kayit=0)
+
+    @unittest.skipUnless(os.name == "posix" and os.geteuid() != 0, "sh ve dosya izinleri: macOS ve Linux, root değil")
+    def test_mac_betigi_kendi_denetimi_kur_sifir_donse_de_durur(self):
+        """F6, dosya katmanı (Python'a dayanmaz): kur 0 döndü ama eski yerde 2*.json var ya da klasör okunamıyor."""
+        for ad, izin in (("kayıt kaldı", None), ("okunamıyor", 0)):
+            with self.subTest(ad), tempfile.TemporaryDirectory() as t:
+                sonuc = self._mac_betigini_calistir(Path(t), "import sys\nsys.exit(0)\n", eski_izin=izin)
+                self._durdu_hicbir_kayit_silinmedi(*sonuc)
 
 
 def shlex_quote(metin: str) -> str:

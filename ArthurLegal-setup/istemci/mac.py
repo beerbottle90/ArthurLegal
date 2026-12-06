@@ -113,6 +113,9 @@ def kaldirma_betigi(kok: Path, urun: str, dil: str, gecmis: Path | None = None) 
     (ortak.MASA_GECMISI, T078): ikinci pencere "Masa geçmişi de silinsin mi?" diye sorar, varsayılan düğme "kalsın";
     yalnız açık "sil" cevabında ve yalnız o klasör silinir. kur --kaldir eski yerdeki geçmişi önce oraya taşır;
     taşınamayan kayıt kurulum klasöründe kaldıysa 3 döner ve betik hiçbir şey silmeden nedenini gösterir (T078 F4).
+    kur başka bir sıfır olmayan kodla biterse (Python yok, çöktü) ya da betiğin kendi denetimi kurulum klasöründe
+    eski kayıt (2*.json, Inno EskiGecmisKaldi gibi) veya okunamayan geçmiş klasörü bulursa da kurulum klasörü
+    silinmez, betik ortak.KALDIRMA_YARIDA'yı gösterip 3 ile biter (T078 F6).
     Ev klasörü bulunamadıysa (ortak.MASA_GECMISI None) geçmiş sorulmaz ve silinmez."""
     gecmis = gecmis or ortak.MASA_GECMISI
     if dil == "en":
@@ -133,6 +136,8 @@ def kaldirma_betigi(kok: Path, urun: str, dil: str, gecmis: Path | None = None) 
     tamam = {"tr": "Tamam", "en": "OK", "az": "OK"}[d]
     durdu_as = 'display dialog {} buttons {{{}}} default button 1 with icon stop'.format(
         _as(ortak.GECMIS_TASINAMADI[d].format(yol=kok / "veri" / "masa-gecmisi")), _as(tamam))
+    yarida_as = 'display dialog {} buttons {{{}}} default button 1 with icon stop'.format(
+        _as(ortak.KALDIRMA_YARIDA[d].format(yol=kok / "veri" / "masa-gecmisi")), _as(tamam))
     soru_blogu = (
         "if [ -d \"$GECMIS\" ] || [ -d \"$KOK/veri/masa-gecmisi\" ]; then\n"
         f"  CEVAP=$(/usr/bin/osascript -e {shlex.quote(gecmis_as)} 2>/dev/null)\n"
@@ -150,9 +155,23 @@ def kaldirma_betigi(kok: Path, urun: str, dil: str, gecmis: Path | None = None) 
         "GECMISI_SIL=0\n"
         + soru_blogu +
         "\"$KOK/runtime/bin/python3\" -B \"$KOK/bin/al.py\" kur --kaldir\n"
+        "DURUM=$?\n"
         "# 3: kurulum klasöründe taşınamayan masa kaydı var; klasör silinseydi kayıtlar da giderdi. Hiçbir şey silinmez.\n"
-        "if [ $? -eq 3 ]; then\n"
+        "if [ $DURUM -eq 3 ]; then\n"
         f"  /usr/bin/osascript -e {shlex.quote(durdu_as)} >/dev/null 2>&1\n"
+        "  exit 3\n"
+        "fi\n"
+        "# kur çalışmadıysa (Python yok, çöktü) ya da eski yerde kayıt kaldıysa veya klasör okunamıyorsa kurulum klasörü\n"
+        "# silinmez: kayıtlar onunla giderdi. Denetim Python'a dayanmaz (Inno EskiGecmisKaldi gibi dosyaya bakar).\n"
+        "ESKI=\"$KOK/veri/masa-gecmisi\"\n"
+        "KALDI=0\n"
+        "[ $DURUM -ne 0 ] && KALDI=1\n"
+        "if [ -d \"$ESKI\" ]; then\n"
+        "  /bin/ls \"$ESKI\" >/dev/null 2>&1 || KALDI=1\n"
+        "  for KAYIT in \"$ESKI\"/2*.json; do [ -e \"$KAYIT\" ] && KALDI=1; break; done\n"
+        "fi\n"
+        "if [ $KALDI = 1 ]; then\n"
+        f"  /usr/bin/osascript -e {shlex.quote(yarida_as)} >/dev/null 2>&1\n"
         "  exit 3\n"
         "fi\n"
         "rm -rf \"$KOK\"\n"

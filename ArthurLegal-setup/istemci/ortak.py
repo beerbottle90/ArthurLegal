@@ -395,6 +395,27 @@ GECMIS_TASINAMADI = {
           "yer açın, qovluğun icazələrini düzəldin və ya kompüteri yenidən başladın; sonra ArthurLegal-ı yenidən silin. "
           "İstəsəniz, qeydləri əvvəlcə başqa yerə köçürün.",
 }
+# Kaldırma betiği kendisi durduğunda (T078 F6): kur --kaldir çalışamadı (Python yok, çöktü, sıfır olmayan çıkış) ya da
+# betiğin kendi denetimi kurulum klasöründe eski kayıt (2*.json) ya da okunamayan geçmiş klasörü buldu. kur bazı
+# kayıtları silmiş olabilir; kurulum klasörü silinmez. KALDIR.command penceresi bu metni gösterir, KALDIR.cmd ise
+# Python'a güvenemediği için üç dili ASCII yazımıyla kendisi yazar (kur.kaldir_cmd_metni).
+KALDIRMA_YARIDA = {
+    "tr": "Kaldırma durduruldu; kurulum klasörü silinmedi.\n\nKaldırma adımı tamamlanamadı (ArthurLegal'in Python'u "
+          "bulunamadı ya da hata verdi) ya da masa geçmişinin eski kayıtları hâlâ kurulum klasöründe:\n{yol}\n\n"
+          "Kurulum klasörü silinseydi bu kayıtlar da silinebilirdi. ArthurLegal'i aynı sürümle yeniden kurun (kurulum "
+          "eksik dosyaları tamamlar ve kayıtları yeni yerine taşır), sonra yeniden kaldırın. İsterseniz kayıtları önce "
+          "başka bir yere kopyalayın.",
+    "en": "Uninstall stopped; the installation folder was not deleted.\n\nThe uninstall step could not finish "
+          "(ArthurLegal's Python was not found or failed), or old desk history records are still in the installation "
+          "folder:\n{yol}\n\nDeleting the installation folder could have deleted them too. Install ArthurLegal again "
+          "with the same version (the installer restores missing files and moves the records to their new place), "
+          "then uninstall it again. If you like, copy the records somewhere else first.",
+    "az": "Silmə dayandırıldı; quraşdırma qovluğu silinmədi.\n\nSilmə addımı başa çatmadı (ArthurLegal-ın Python-u "
+          "tapılmadı və ya xəta verdi) və ya masanın tarixçəsinin köhnə qeydləri hələ quraşdırma qovluğundadır:\n{yol}"
+          "\n\nQuraşdırma qovluğu silinsəydi, bu qeydlər də silinə bilərdi. ArthurLegal-ı eyni versiya ilə yenidən "
+          "quraşdırın (quraşdırma çatışmayan faylları bərpa edir və qeydləri yeni yerinə köçürür), sonra yenidən silin. "
+          "İstəsəniz, qeydləri əvvəlcə başqa yerə köçürün.",
+}
 
 
 def _gecmis_dizini(klasor: Path):
@@ -497,11 +518,14 @@ def masa_gecmisini_tasi(eski: Path | None = None, yeni: Path | None = None) -> d
 
 def eski_gecmis_sayisi(eski: Path | None = None) -> int:
     """Eski yerde (kurulum kökü, veri/masa-gecmisi) kalan masa kaydı sayısı. Sıfır değilse kaldırıcılar kurulum
-    klasörünü silmez (kur --kaldir ve kur --gecmisi-tasi 3 döner; T078 F4)."""
+    klasörünü silmez (kur --kaldir ve kur --gecmisi-tasi 3 döner; T078 F4). Klasör yoksa 0. Var ama okunamıyorsa
+    (izin, disk hatası) içinde kayıt kalmış olabilir: 1 sayılır, kaldırma durur (T078 F7)."""
     try:
         return sum(1 for a in os.listdir(eski or ESKI_MASA_GECMISI) if _GECMIS_KAYDI.match(a))
-    except OSError:
+    except (FileNotFoundError, NotADirectoryError):
         return 0
+    except OSError:
+        return 1
 
 
 _ACIK_ANAHTAR = re.compile(r"[0-9a-fA-F]{64}")
