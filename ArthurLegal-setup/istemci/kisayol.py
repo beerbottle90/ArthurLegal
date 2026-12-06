@@ -39,9 +39,8 @@ MASA_ISTEMI = "ArthurLegal Masası'nı aç"
 # masada geçmiş kalıcı değil, Beyin, ArthurMask ve UYAP Dashboard çalışmaz. Mesaj yerel sunucuyu ve aracı adıyla söyler
 # (ChatGPT'deki gibi). Sohbete yazılan ifade çevrilmez (kurulum dilinden bağımsız aynı kalır).
 CLAUDE_MASA_ISTEMI = MASA_ISTEMI + ": bu bilgisayardaki arthurlegal-yerel sunucusunun al_masasi aracını çağır."
-# Bağlantı modeli ya da effort'u seçemez (claude://claude.ai/new yalnız metin taşır). Mesajın ikinci satırı kullanıcıya,
-# Enter'a basmadan önce, tam model menüsünün yanında hatırlatır; Claude son seçimi hatırladığı için bir kez seçmek yeter.
-MODEL_ONERISI = Path(__file__).resolve().parent / "arayuz" / "ortak" / "tasarim" / "model-onerisi.json"
+# 06.12.2026 (A77, T073): mesaj yalnız bu satırdır. 24.11'de eklenen parantezli ikinci satır (model ve effort önerisi)
+# kaldırıldı; öneri başlangıç sayfasında ve masanın Model ekranında durur (model-onerisi.json).
 
 TAPU_ADRES = ("127.0.0.1", 8765)
 
@@ -166,27 +165,9 @@ def durum_yaz(claude_durumu: str | None = None, odak: str = "", chatgpt: str | N
     return yol
 
 
-def model_notu() -> str:
-    """Önerilen model ve effort, masanın okuduğu dosyadan (arayuz/ortak/tasarim/model-onerisi.json). Dosya yoksa
-    ya da okunamıyorsa (eski arayüz kopyası) not eklenmez: mesaj eskisi gibi tek satırdır."""
-    try:
-        o = json.loads(MODEL_ONERISI.read_text(encoding="utf-8"))
-        cumle, cumle_en = str(o["cumle"]), str(o["cumle_en"])
-        cumle_az = str(o.get("cumle_az") or "")  # eski arayüz kopyasında yoksa Azerbaycanca kurulumda Türkçesi yazılır
-    except (OSError, ValueError, KeyError, TypeError):
-        return ""
-    # Öneri tavsiyedir, bağlayıcı değildir: cümle dosyadaki hâliyle (kullanıcının kesinleştirdiği metin) yazılır.
-    return ortak.metin(
-        f"({cumle} Bu kutudaki model menüsünden bir kez seçmeniz yeter; Claude hatırlar.)",
-        f"({cumle_en} Choose once in the model menu of this box; Claude remembers.)",
-        f"({cumle_az} Bu qutudakı model menyusundan bir dəfə seçməyiniz kifayətdir; Claude yadda saxlayır.)"
-        if cumle_az else None)
-
-
 def masa_adresi() -> str:
-    hatirlatma = model_notu()
-    return "claude://claude.ai/new?q=" + urllib.parse.quote(CLAUDE_MASA_ISTEMI + ("\n\n" + hatirlatma if hatirlatma else ""),
-                                                            safe="")
+    """Claude Desktop'un masa bağlantısı: mesaj yalnız CLAUDE_MASA_ISTEMI (parantezli model satırı yok, A77)."""
+    return "claude://claude.ai/new?q=" + urllib.parse.quote(CLAUDE_MASA_ISTEMI, safe="")
 
 
 def chatgpt_masa_istemi() -> str:

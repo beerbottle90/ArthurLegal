@@ -320,10 +320,15 @@ def dagitim_yaz(yol: Path, surum: str, moduller: list, kimlikler: list | None = 
         ek = ' start_enabled="mask_uygun()"' if m == "mask" else ""
         if m in ortak.PAKETLER:
             # Avukat olmayan kimlikte yalnız kendi paketi görünür (işaretli, kilitli); öteki paketler listeden kalkar ve
-            # işaretleri düşer (ortak.gorunen_moduller). Araçların (Tapu, ArthurMask, Hafıza) davranışı değişmez.
+            # işaretleri düşer (ortak.gorunen_moduller).
             ek += (f' visible="gorunur(\'{m}\')" enabled="!zorunlu(\'{m}\')"'
                    f' selected="(my.choice.selected &amp;&amp; gorunur(\'{m}\')) || zorunlu(\'{m}\')"')
-        secili = f"onceki('{m}') &amp;&amp; mask_uygun()" if m == "mask" else f"onceki('{m}')"
+        # Araçlar (Tapu, ArthurMask, Hafıza) her kimlikte ve her açılışta önden işaretli gelir (A77, T073); kullanıcı
+        # kaldırabilir. ArthurMask yalnız bu Mac'e uygunsa (Apple Silicon, macOS 14). Paketler önceki seçimden gelir.
+        if m in ortak.BILESENLER:
+            secili = "mask_uygun()" if m == "mask" else "true"
+        else:
+            secili = f"onceki('{m}')"
         secimler.append(f'  <choice id="{m}" title="{MODUL_ILETISI[m]}" description="{MODUL_ILETISI[m]}Aciklama" '
                         f'start_selected="{secili}"{ek}>\n    <pkg-ref id="{KIMLIK}.modul.{m}"/>\n  </choice>')
     # Arayüz kutusu ilk kurulumda işaretli gelir; önceki kurulumda klasik seçildiyse işaretsiz.

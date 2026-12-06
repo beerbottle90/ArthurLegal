@@ -552,17 +552,14 @@ class KisayolTesti(unittest.TestCase):
             acilan, adres = self.calistir(t, self.BASLAT)
             # Başlangıç sayfası önce: masa mesajı araçlar Claude'a ulaşınca gelir ve Claude öne çıkar (24.11.2026).
             self.assertEqual(acilan, ["rehber", "masa", "rehber", "masa"], "başlangıç sayfası her tıklamada açılır")
-            # İlk satır hep aynı mesaj; ikinci satır model ve effort hatırlatması (bağlantı model seçemez).
             self.assertTrue(adres.startswith("claude://claude.ai/new?q=ArthurLegal%20Masas%C4%B1%27n%C4%B1%20a%C3%A7"))
             import urllib.parse
             mesaj = urllib.parse.unquote(adres.split("?q=", 1)[1])
             # 21.11.2026: düz mesajla Claude masayı uzak bağlayıcıdan açıyordu; mesaj yerel sunucuyu adıyla söyler.
-            self.assertEqual(mesaj.splitlines()[0],
-                             "ArthurLegal Masası'nı aç: bu bilgisayardaki arthurlegal-yerel sunucusunun al_masasi aracını çağır.")
-            oneri = json.loads((BURASI / "istemci" / "arayuz" / "ortak" / "tasarim" / "model-onerisi.json").read_text(encoding="utf-8"))
-            self.assertIn(oneri["cumle"], mesaj, "kesin öneri cümlesi aynen yazılır")
-            self.assertIn("bağlayıcı değildir", mesaj, "öneri tavsiyedir")
-            self.assertIn("Claude hatırlar", mesaj)
+            # 06.12.2026 (A77, T073): mesaj yalnız bu satırdır; parantezli model satırı kalktı.
+            self.assertEqual(mesaj, "ArthurLegal Masası'nı aç: bu bilgisayardaki arthurlegal-yerel sunucusunun al_masasi aracını çağır.")
+            for eski in ("(", "Opus", "Claude hatırlar", "bağlayıcı değildir"):
+                self.assertNotIn(eski, mesaj, "parantezli model satırı yok")
             self.assertLess(len(adres), 2000, "bağlantı kısa kalır")
 
     def test_masa_mesaji_yerel_araclar_claudea_ulasinca_acilir(self):
@@ -833,16 +830,14 @@ class KisayolTesti(unittest.TestCase):
             (t / "kok" / "rehber" / "baslangic-az.html").unlink()
             self.assertEqual(self.calistir(t, "import ortak; print(json.dumps(ortak.rehber_dosyasi().name))"),
                              "baslangic.html")
-            # Masa bağlantısının ikinci satırı: kesin öneri cümlesi Azerbaycanca hâliyle (model-onerisi.json cumle_az).
+            # Masa bağlantısı Azerbaycanca kurulumda da yalnız aynı satırdır (A77, T073: parantezli model satırı yok).
             import urllib.parse
             adres = self.calistir(t, "import kisayol; print(json.dumps(kisayol.masa_adresi()))")
             mesaj = urllib.parse.unquote(adres.split("?q=", 1)[1])
-            self.assertEqual(mesaj.splitlines()[0],
-                             "ArthurLegal Masası'nı aç: bu bilgisayardaki arthurlegal-yerel sunucusunun al_masasi aracını çağır.",
+            self.assertEqual(mesaj, "ArthurLegal Masası'nı aç: bu bilgisayardaki arthurlegal-yerel sunucusunun al_masasi aracını çağır.",
                              "sohbete yazılan ifade çevrilmez; yerel sunucuyu adıyla söyler (21.11.2026)")
-            self.assertIn("(Minimum Opus 5.5 · Medium / High effort tövsiyə edirik, məcburi deyil. ", mesaj)
-            self.assertIn("Claude yadda saxlayır", mesaj)
-            self.assertNotIn("bağlayıcı değildir", mesaj)
+            for eski in ("(", "Opus", "Claude yadda saxlayır", "məcburi deyil"):
+                self.assertNotIn(eski, mesaj, "parantezli model satırı yok")
             self.assertLess(len(adres), 2000, "bağlantı kısa kalır")
             # Simgelerin konsol mesajları (ArthurMask'in Başlat menüsü kısayolu ve UYAP tarayıcı betiği burada yok).
             self.assertEqual(self.calistir(t, "import kisayol; c = []; kisayol.print = lambda m: c.append(m); "
@@ -2255,13 +2250,19 @@ class KimlikTesti(unittest.TestCase):
     def test_kimlik_on_secimi_ve_eski_kurulumun_kimligi(self):
         import ortak
         on = ortak.kimlik_on_secimi
-        self.assertEqual(on("bireysel", None), ["bireysel"], "avukat olmayan kimlikte araçlar önden işaretlenmez")
-        self.assertEqual(on("bireysel", ["hukuk-burosu", "tapu", "mask"]), ["bireysel"])
-        self.assertEqual(on("bireysel", ["bireysel", "hafiza"]), ["bireysel", "hafiza"], "kendi seçimi kalır")
-        self.assertEqual(on("profesyonel", ["bireysel", "tapu"]), ["profesyonel"])
-        self.assertEqual(on("avukat", ["bireysel", "tapu"]), ["hukuk-burosu", "tapu"])
-        self.assertEqual(on("adliye", ["hukuk-burosu", "mask"]), ["hukuk-burosu", "adliye", "mask"])
-        self.assertEqual(on("sirket", None), ["kurumsal"])
+        arac = ["tapu", "mask", "hafiza"]
+        # A77 (T073): araçlar her kimlikte ve her açılışta önden işaretli; paket kuralı aynı.
+        self.assertEqual(on("bireysel", None), ["bireysel"] + arac, "avukat olmayan kimlikte de araçlar önden işaretli")
+        self.assertEqual(on("bireysel", ["hukuk-burosu", "tapu", "mask"]), ["bireysel"] + arac)
+        self.assertEqual(on("bireysel", ["bireysel", "hafiza"]), ["bireysel"] + arac, "kendi paketi kalır, araçlar eklenir")
+        self.assertEqual(on("profesyonel", ["bireysel", "tapu"]), ["profesyonel"] + arac)
+        self.assertEqual(on("avukat", ["bireysel", "tapu"]), ["hukuk-burosu"] + arac)
+        self.assertEqual(on("adliye", ["hukuk-burosu", "mask"]), ["hukuk-burosu", "adliye"] + arac)
+        self.assertEqual(on("sirket", None), ["kurumsal"] + arac)
+        for kimlik in ortak.KIMLIKLER:
+            with self.subTest(kimlik=kimlik):
+                self.assertEqual(on(kimlik, None)[-3:], arac, "her kimlikte araçlar")
+        self.assertEqual(ortak.araclari_ekle(["kurumsal", "mask"]), ["kurumsal"] + arac)
         # Kimlik alanı olmayan (T051 öncesi) kurulum: ilk paketin kimliği, önce avukat paketleri.
         self.assertEqual(ortak.kimlik_turet(ortak.ESKI_SECIM), "avukat")
         self.assertEqual(ortak.kimlik_turet(["adliye", "tapu"]), "adliye")
@@ -2463,9 +2464,10 @@ class KimlikTesti(unittest.TestCase):
         for gizli in ("hukuk-burosu", "kurumsal", "adliye", "akademisyen", "profesyonel"):
             self.assertNotIn(metin[gizli][0], cikti.getvalue())
         self.assertEqual(cikti.getvalue().count(kur.ZIP_METNI["tr"]["hata"]), 2, "paketsiz ve liste dışı cevap reddedilir")
-        self.assertIn("[Enter: " + metin["bireysel"][0] + "]: ", sorular[0], "önceki avukat seçimi taşınmaz")
+        self.assertIn("[Enter: " + ", ".join(metin[m][0] for m in ("bireysel", "tapu", "hafiza")) + "]: ", sorular[0],
+                      "önceki avukat seçimi taşınmaz; araçlar önden işaretli (A77)")
         with contextlib.redirect_stdout(io.StringIO()):
-            self.assertEqual(kur.zip_secimi("en", None, kapali, kimlik="profesyonel"), ["profesyonel"])
+            self.assertEqual(kur.zip_secimi("en", None, kapali, kimlik="profesyonel"), ["profesyonel", "tapu", "hafiza"])
 
 
 # 3.4.0'a kadarki güncelleyici: uygulama açıkken de "etkin + bir önceki" dışındaki klasörleri siler ve bunu bir kez,
@@ -3389,9 +3391,14 @@ class MacKurulumTesti(unittest.TestCase):
                 for dil in ("tr", "en", "az"):
                     self.assertIn(secim[m].get("title"), ileti[dil])
                     self.assertIn(secim[m].get("description"), ileti[dil])
+                if m in ortak.BILESENLER:
+                    continue
                 self.assertIn(f"onceki('{m}')", secim[m].get("start_selected"), "önceki seçim işaretli gelir")
+            # A77, T073: araçlar her kimlikte ve her açılışta önden işaretli; ArthurMask yalnız bu Mac'e uygunsa.
+            self.assertEqual(secim["tapu"].get("start_selected"), "true")
+            self.assertEqual(secim["hafiza"].get("start_selected"), "true")
             self.assertEqual(secim["mask"].get("start_enabled"), "mask_uygun()")
-            self.assertEqual(secim["mask"].get("start_selected"), "onceki('mask') && mask_uygun()")
+            self.assertEqual(secim["mask"].get("start_selected"), "mask_uygun()")
             self.assertIn("compareVersions(system.version.ProductVersion, '14.0')", kok.find("script").text)
             self.assertIn("Apple Silicon", ileti["tr"]["ModulMaskAciklama"], "Mac'teki koşul modül açıklamasında")
             # Arayüz: Windows'taki iki seçeneğin karşılığı tek kutu; ilk kurulumda işaretli, klasik seçildiyse işaretsiz.

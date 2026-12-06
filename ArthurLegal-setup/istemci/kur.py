@@ -734,7 +734,8 @@ def zip_secimi(dil: str, onceki: list | None = None, girdi=input, kimlik: str | 
     """Zip kurulumunda modül seçimi, konsolda numarayla. ArthurMask bu yolla kurulamaz (Akıllı Uygulama Denetimi imzasız
     kurulumu engeller), sorulmaz. Enter: önceki seçim. Konsol yoksa (girdi okunamıyorsa) önceki seçim, o da yoksa 2.5.0
     öncesinin modülleri; kurulum yarıda kalmaz. Kimlik verildiyse ("Kimsiniz?" sorusu, zip_kimlik) liste o kimliğin
-    gördükleridir (ortak.gorunen_moduller) ve Enter'ın seçimi kimliğin ön seçimidir (ortak.kimlik_on_secimi)."""
+    gördükleridir (ortak.gorunen_moduller) ve Enter'ın seçimi kimliğin ön seçimidir (ortak.kimlik_on_secimi; araçlar,
+    Tapu ve Hafıza, her kimlikte içindedir, A77)."""
     secenekler = [m for m in (ortak.gorunen_moduller(kimlik) if kimlik else ortak.MODULLER) if m != "mask"]
     if kimlik:
         onceki = ortak.kimlik_on_secimi(kimlik, onceki)

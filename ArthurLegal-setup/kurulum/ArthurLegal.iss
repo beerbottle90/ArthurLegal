@@ -70,8 +70,9 @@ UninstallDisplayName={#UrunAd} {#Surum}
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
-; Modern sihirbazın varsayılanı 120,120. Modül ekranındaki yedi modül (2.6.7) 120'de sığmıyordu (içerik 323, yüzey 309
-; piksel; ModulSayfasiOlustur günlüğe yazar): pencere yalnız dikeyde uzar.
+; Modern sihirbazın varsayılanı 120,120; pencere yalnız dikeyde uzar. Modül ekranı yüksekliğe güvenmez (T073): dokuz
+; modül 3.6.0'da 130'da da taştı, ArthurMask yarıda kesildi. Modüller kendiliğinden kayan bir listededir (ModulYerlesimi);
+; liste yüzeyden uzunsa kaydırma çubuğu ve fare tekerleği çalışır, ölçek ve ekran boyu ne olursa olsun.
 WizardSizePercent=120,130
 ; Dil her kurulumda sorulur; Windows'un arayüz diline uyan dil seçili gelir, uymuyorsa ilk dil (İngilizce).
 ShowLanguageDialog=yes
@@ -478,9 +479,12 @@ var
   Kimlik, KimlikUygulanan: String;
   KimlikYaz, ModullerVerildi: Boolean;
   ModulSayfasi: TWizardPage;
-  ModulKutusu: array[0..8] of TNewCheckBox;
-  ModulAciklamasi: array[0..8] of TNewStaticText;
-  PaketBasligi, AracBasligi: TNewStaticText;
+  { Modül ekranı (T073): sayfa yüzeyini dolduran, kendiliğinden kayan onay listesi (TNewCheckListBox; tekerlek, çubuk
+    ve klavye Windows'un). ModulSatiri: I'inci modülün listedeki satırı, görünmüyorsa ya da derlemede yoksa -1.
+    ModulIsaretli: modülün işareti; liste her yerleşimde bundan yeniden kurulur, sayfadan çıkarken listeden okunur. }
+  ModulListesi: TNewCheckListBox;
+  ModulSatiri: array[0..8] of Integer;
+  ModulIsaretli: array[0..8] of Boolean;
   { Seçilen modüller, virgüllü ve ortak.MODULLER sırasıyla (ör. "adliye,tapu,mask"). kur.py'ye --moduller ile geçer;
     önceki veri olarak saklanır, kurulum yeniden açılınca işaretli gelir. }
   Secim: String;
@@ -677,9 +681,25 @@ begin
       Result := KimlikKodu(I);
 end;
 
-{ ortak.kimlik_on_secimi: önceki seçim kimliğin paketini taşıyor ve ona uyuyorsa kalır. Değilse kimliğin paketi
-  işaretlenir; avukat kimliğinde önceki seçimin avukat paketleri ve araçları kalır, avukat olmayan iki paket kalkar;
-  avukat olmayan kimlikte araçlar önden işaretlenmez. }
+{ ortak.araclari_ekle: seçime araçlar (Tapu, ArthurMask, Hafıza) eklenir, sıra ortak.MODULLER'in sırasıdır. Bu
+  derlemede olmayan araç eklenmez. }
+function AraclariEkle(const Liste: String): String;
+var
+  I: Integer;
+begin
+  Result := '';
+  for I := 0 to MODUL_SAYISI - 1 do
+    if ListedeVar(Liste, ModulKodu(I)) or ((I >= 6) and DerlemedeVar(I)) then
+    begin
+      if Result <> '' then
+        Result := Result + ',';
+      Result := Result + ModulKodu(I);
+    end;
+end;
+
+{ ortak.kimlik_on_secimi (A77): araçlar her kimlikte önden işaretlidir. Önceki seçim kimliğin paketini taşıyor ve ona
+  uyuyorsa paketleri kalır. Değilse kimliğin paketi işaretlenir; avukat kimliğinde önceki seçimin avukat paketleri de
+  kalır, avukat olmayan iki paket kalkar. Kullanıcı aracın işaretini kaldırabilir; kaldırdığı araç kurulmaz. }
 function KimlikOnSecimi(const K, Onceki: String): String;
 var
   I: Integer;
@@ -688,22 +708,23 @@ begin
   Paket := ModulKodu(KimlikIndeksi(K));
   if ListedeVar(Onceki, Paket) and SecimKimligeUygun(Onceki, K) then
   begin
-    Result := Onceki;
+    Result := AraclariEkle(Onceki);
     exit;
   end;
   if AvukatOlmayan(K) then
   begin
-    Result := Paket;
+    Result := AraclariEkle(Paket);
     exit;
   end;
   Result := '';
-  for I := 0 to MODUL_SAYISI - 1 do
+  for I := 0 to 5 do
     if (ModulKodu(I) = Paket) or (ListedeVar(Onceki, ModulKodu(I)) and not AvukatOlmayan(ModulKodu(I))) then
     begin
       if Result <> '' then
         Result := Result + ',';
       Result := Result + ModulKodu(I);
     end;
+  Result := AraclariEkle(Result);
 end;
 
 { "Adliye, tapu;mask" gibi bir listeyi doğrular ve sıraya koyar. Bilinmeyen ad, bu derlemede olmayan modül ya da
@@ -807,149 +828,114 @@ begin
   end;
 end;
 
-procedure AciklamaTiklandi(Sender: TObject);
+{ Seçim listesinden modül işaretleri (ModulIsaretli). Kurulu ArthurMask her zaman işaretlidir. }
+procedure IsaretleriYaz;
 var
   I: Integer;
 begin
-  I := TNewStaticText(Sender).Tag;
-  if (ModulKutusu[I] <> nil) and ModulKutusu[I].Enabled then
-    ModulKutusu[I].Checked := not ModulKutusu[I].Checked;
+  for I := 0 to MODUL_SAYISI - 1 do
+    ModulIsaretli[I] := ListedeVar(Secim, ModulKodu(I)) or ((I = 7) and MaskKurulu);
 end;
 
-{ Modül ekranını seçilen kimliğe göre dizer (her açılışta; Kod: CurPageChanged): kimliğe görünmeyen kutular gizlenir ve
-  işaretleri kalkar (avukat olmayan kimlik avukat paketlerini, Courthouse'u ve öteki avukat olmayan paketi görmez),
-  görünenler yukarı kayar. Avukat olmayan kimliğin kendi paketi işaretli ve kilitlidir: ondan başka paketi yoktur.
-  ArthurMask'in açıklamasındaki UYAP Dashboard cümlesi yalnız avukat kimliklerinde görünür. }
+{ Listedeki işaretler ModulIsaretli'ye (sayfadan İleri ya da Geri ile çıkarken). }
+procedure IsaretleriOku;
+var
+  I: Integer;
+begin
+  for I := 0 to MODUL_SAYISI - 1 do
+    if ModulSatiri[I] >= 0 then
+      ModulIsaretli[I] := ModulListesi.Checked[ModulSatiri[I]];
+end;
+
+{ Bir modülün liste satırı: kalın olmayan ad, alt satırda kısa açıklama. ArthurMask kuruluysa adı ve açıklaması
+  "kurulu" biçimidir; açıklamasındaki UYAP Dashboard cümlesi yalnız avukat kimliklerinde görünür. }
+function ModulSatirMetni(I: Integer): String;
+var
+  Ad, Aciklama: String;
+begin
+  Ad := CustomMessage(ModulIletisi(I));
+  Aciklama := CustomMessage(ModulIletisi(I) + 'Aciklama');
+  if (I = 7) and MaskKurulu then
+  begin
+    Ad := CustomMessage('ModulMaskKurulu');
+    Aciklama := CustomMessage('ModulMaskKuruluAciklama');
+  end;
+  if (I = 7) and ('{#UyapVar}' = '1') and not AvukatOlmayan(Kimlik) then
+    Aciklama := Aciklama + ' ' + CustomMessage('ModulMaskUyap');
+  Result := Ad + #13#10 + Aciklama;
+end;
+
+{ Modül ekranını seçilen kimliğe göre kurar (her açılışta; Kod: CurPageChanged). Liste boşaltılır ve yalnız kimliğe
+  görünen modüller eklenir: gizlenen satır boşluk bırakmaz, işareti kalkar (avukat olmayan kimlik avukat paketlerini,
+  Courthouse'u ve öteki avukat olmayan paketi görmez). Avukat olmayan kimliğin kendi paketi işaretli ve kilitlidir:
+  ondan başka paketi yoktur. Kurulu ArthurMask işaretli ve kilitlidir: kaldırmak bu kurulumun işi değildir. Liste
+  yüzeyden uzunsa kendisi kayar (T073); günlüğe içerik ve yüzey yüksekliği yazılır. }
 procedure ModulYerlesimi;
 var
-  I, Ust: Integer;
-  Gorunur, PaketGoruldu, AracGoruldu: Boolean;
+  I, Satir, Icerik: Integer;
+  Gorunur, Kilitli, PaketGoruldu, AracGoruldu: Boolean;
 begin
-  Ust := 0;
   PaketGoruldu := False;
   AracGoruldu := False;
+  ModulListesi.Items.Clear;
+  for I := 0 to MODUL_SAYISI - 1 do
+    ModulSatiri[I] := -1;
   for I := 0 to MODUL_SAYISI - 1 do
   begin
-    if ModulKutusu[I] = nil then
-      continue;
-    Gorunur := KimligeGorunur(Kimlik, I);
-    ModulKutusu[I].Visible := Gorunur;
-    ModulAciklamasi[I].Visible := Gorunur;
+    Gorunur := DerlemedeVar(I) and KimligeGorunur(Kimlik, I);
     if not Gorunur then
     begin
-      ModulKutusu[I].Checked := False;
+      ModulIsaretli[I] := False;
       continue;
-    end;
-    if (I <= 5) and AvukatOlmayan(Kimlik) then
-    begin
-      ModulKutusu[I].Checked := True;
-      ModulKutusu[I].Enabled := False;
-    end
-    else if I <= 5 then
-      ModulKutusu[I].Enabled := True;
-    if (I = 7) and ('{#UyapVar}' = '1') then
-    begin
-      if MaskKurulu then
-        ModulAciklamasi[I].Caption := CustomMessage('ModulMaskKuruluAciklama')
-      else
-        ModulAciklamasi[I].Caption := CustomMessage('ModulMaskAciklama');
-      if not AvukatOlmayan(Kimlik) then
-        ModulAciklamasi[I].Caption := ModulAciklamasi[I].Caption + ' ' + CustomMessage('ModulMaskUyap');
-      ModulAciklamasi[I].AdjustHeight;
     end;
     if ((I <= 5) and not PaketGoruldu) or ((I >= 6) and not AracGoruldu) then
     begin
-      if Ust > 0 then
-        Ust := Ust + ScaleY(2);
       if I <= 5 then
-      begin
-        PaketBasligi.Top := Ust;
-        Ust := Ust + PaketBasligi.Height + ScaleY(4);
-        PaketGoruldu := True;
-      end
+        Satir := ModulListesi.AddGroup(CustomMessage('ModulPaketler'), '', 0, nil)
       else
-      begin
-        AracBasligi.Top := Ust;
-        Ust := Ust + AracBasligi.Height + ScaleY(4);
-        AracGoruldu := True;
-      end;
+        Satir := ModulListesi.AddGroup(CustomMessage('ModulAraclar'), '', 0, nil);
+      ModulListesi.ItemFontStyle[Satir] := [fsBold];
+      PaketGoruldu := PaketGoruldu or (I <= 5);
+      AracGoruldu := AracGoruldu or (I >= 6);
     end;
-    ModulKutusu[I].Top := Ust;
-    ModulAciklamasi[I].Top := Ust + ModulKutusu[I].Height;
-    Ust := ModulAciklamasi[I].Top + ModulAciklamasi[I].Height + ScaleY(5);
+    Kilitli := ((I <= 5) and AvukatOlmayan(Kimlik)) or ((I = 7) and MaskKurulu);
+    if Kilitli then
+      ModulIsaretli[I] := True;
+    ModulSatiri[I] := ModulListesi.AddCheckBox(ModulSatirMetni(I), '', 1, ModulIsaretli[I], not Kilitli, False,
+      False, nil);
   end;
-  PaketBasligi.Visible := PaketGoruldu;
-  AracBasligi.Visible := AracGoruldu;
-  Log(Format('Modül sayfası (%s): içerik %d, yüzey %d piksel yüksekliğinde', [Kimlik, Ust, ModulSayfasi.SurfaceHeight]));
+  Icerik := 0;
+  for I := 0 to ModulListesi.Items.Count - 1 do
+    Icerik := Icerik + SendMessage(ModulListesi.Handle, $01A1, I, 0);
+  Log(Format('Modül sayfası (%s): içerik %d, yüzey %d piksel yüksekliğinde; liste %d satır, kendisi kayar', [Kimlik,
+    Icerik, ModulSayfasi.SurfaceHeight, ModulListesi.Items.Count]));
 end;
 
-{ Lisanstan sonraki sayfa: her modül bir onay kutusu (kalın) ve altında kısa açıklama (gri). Açıklamaya tıklamak da
-  kutuyu işaretler. Kurulu ArthurMask işaretli ve kilitli görünür: kaldırmak bu kurulumun işi değildir. Yerleşim ve
-  hangi kutunun görüneceği kimliğe göre ModulYerlesimi'ndedir. }
+{ Lisanstan sonraki sayfa: üstte "Asistan paketleri", altta "Araçlar" başlığıyla her modül bir onay satırı, altında kısa
+  açıklama. Satırın her yerine tıklamak işaretler. Liste sayfa yüzeyini doldurur ve uzarsa kayar. Hangi satırın
+  görüneceği kimliğe göre ModulYerlesimi'ndedir. }
 procedure ModulSayfasiOlustur;
-var
-  I, Girinti: Integer;
-  Aciklama: TNewStaticText;
-  Kutu: TNewCheckBox;
 begin
   ModulSayfasi := CreateCustomPage(AsistanSayfasi.ID, CustomMessage('ModulBaslik'), CustomMessage('ModulAciklama'));
-  Girinti := ScaleX(18);
-  PaketBasligi := TNewStaticText.Create(ModulSayfasi);
-  PaketBasligi.Parent := ModulSayfasi.Surface;
-  PaketBasligi.Caption := CustomMessage('ModulPaketler');
-  AracBasligi := TNewStaticText.Create(ModulSayfasi);
-  AracBasligi.Parent := ModulSayfasi.Surface;
-  AracBasligi.Caption := CustomMessage('ModulAraclar');
-  for I := 0 to MODUL_SAYISI - 1 do
-  begin
-    if not DerlemedeVar(I) then
-      continue;
-    Kutu := TNewCheckBox.Create(ModulSayfasi);
-    Kutu.Parent := ModulSayfasi.Surface;
-    Kutu.Left := 0;
-    Kutu.Width := ModulSayfasi.SurfaceWidth;
-    Kutu.Height := ScaleY(17);
-    Kutu.Font.Style := [fsBold];
-    Kutu.Caption := CustomMessage(ModulIletisi(I));
-    Kutu.Checked := ListedeVar(Secim, ModulKodu(I));
-    ModulKutusu[I] := Kutu;
-    Aciklama := TNewStaticText.Create(ModulSayfasi);
-    Aciklama.Parent := ModulSayfasi.Surface;
-    Aciklama.Left := Girinti;
-    Aciklama.Width := ModulSayfasi.SurfaceWidth - Girinti;
-    Aciklama.AutoSize := False;
-    Aciklama.WordWrap := True;
-    Aciklama.Font.Color := clGrayText;
-    Aciklama.Tag := I;
-    Aciklama.OnClick := @AciklamaTiklandi;
-    Aciklama.Caption := CustomMessage(ModulIletisi(I) + 'Aciklama');
-    if (I = 7) and MaskKurulu then
-    begin
-      Kutu.Caption := CustomMessage('ModulMaskKurulu');
-      Aciklama.Caption := CustomMessage('ModulMaskKuruluAciklama');
-      Kutu.Checked := True;
-      Kutu.Enabled := False;
-    end;
-    Aciklama.AdjustHeight;
-    ModulAciklamasi[I] := Aciklama;
-  end;
+  ModulListesi := TNewCheckListBox.Create(ModulSayfasi);
+  ModulListesi.Parent := ModulSayfasi.Surface;
+  ModulListesi.SetBounds(0, 0, ModulSayfasi.SurfaceWidth, ModulSayfasi.SurfaceHeight);
+  ModulListesi.Anchors := [akLeft, akTop, akRight, akBottom];
+  IsaretleriYaz;
   ModulYerlesimi;
 end;
 
 { Kimlik seçilince (ya da değişince) modül ekranının işaretleri kimliğin ön seçimiyle dolar (KimlikOnSecimi). Kimlik
   değişmediyse ya da /MODULLER verildiyse seçime dokunulmaz. }
 procedure KimligiUygula;
-var
-  I: Integer;
 begin
   if (Kimlik = '') or (Kimlik = KimlikUygulanan) then
     exit;
   if not ModullerVerildi then
     Secim := KimlikOnSecimi(Kimlik, Secim);
   KimlikUygulanan := Kimlik;
-  for I := 0 to MODUL_SAYISI - 1 do
-    if (ModulKutusu[I] <> nil) and not ((I = 7) and MaskKurulu) then
-      ModulKutusu[I].Checked := ListedeVar(Secim, ModulKodu(I));
+  if ModulListesi <> nil then
+    IsaretleriYaz;
 end;
 
 procedure KimlikAciklamasiTiklandi(Sender: TObject);
@@ -1129,12 +1115,17 @@ procedure InitializeWizard;
 var
   Temiz: String;
 begin
-  { /MODULLER verilmediyse önceki kurulumun seçimi işaretli gelir. İlk kurulumda hiçbir kutu işaretli değildir;
-    yalnız seçimsiz sessiz kurulum 2.5.0 öncesinin modülleriyle sürer. }
+  { /MODULLER verilmediyse önceki kurulumun seçimi işaretli gelir; sihirbazda araçlar her açılışta yeniden önden
+    işaretlenir (A77, T073): kullanıcı kaldırabilir. Sessiz yeniden kurulum önceki seçime dokunmaz. İlk kurulumda
+    paketi kimlik seçer (KimlikOnSecimi); yalnız seçimsiz sessiz kurulum 2.5.0 öncesinin modülleriyle sürer. }
   if Secim = '' then
   begin
     if SecimiDogrula(GetPreviousData('Moduller', ''), Temiz) then
-      Secim := Temiz
+    begin
+      Secim := Temiz;
+      if not WizardSilent then
+        Secim := AraclariEkle(Secim);
+    end
     else if WizardSilent and (Kimlik <> '') then
       Secim := KimlikOnSecimi(Kimlik, '')
     else if WizardSilent then
@@ -1236,6 +1227,14 @@ begin
     EnterHatirlatmasi.Caption := CustomMessage('Enter_' + Asistan);
   EnterHatirlatmasi.AdjustHeight;
   WizardForm.RunList.Top := EnterHatirlatmasi.Top + EnterHatirlatmasi.Height + ScaleY(12);
+end;
+
+{ Modül ekranından Geri ile çıkılınca işaretler saklanır: kimlik değişmezse ekran döndüğünde aynı gelir. }
+function BackButtonClick(CurPageID: Integer): Boolean;
+begin
+  Result := True;
+  if CurPageID = ModulSayfasi.ID then
+    IsaretleriOku;
 end;
 
 procedure RegisterPreviousData(PreviousDataKey: Integer);
@@ -1349,9 +1348,10 @@ begin
   end;
   if CurPageID = ModulSayfasi.ID then
   begin
+    IsaretleriOku;
     Liste := '';
     for I := 0 to MODUL_SAYISI - 1 do
-      if (ModulKutusu[I] <> nil) and ModulKutusu[I].Visible and ModulKutusu[I].Checked then
+      if (ModulSatiri[I] >= 0) and ModulIsaretli[I] then
       begin
         if Liste <> '' then
           Liste := Liste + ',';
