@@ -1,0 +1,339 @@
+# Windows kurulum dosyası (ArthurLegal-Kurulum.exe), GitHub'ın Windows bilgisayarında tek commit'ten.
+#
+# Bir yöneticinin bilgisayarındaki `python yayin\derle.py` ile aynı çıktıyı üretir: ArthurLegal-Kurulum.exe,
+# ArthurLegal-Kurulum.zip, arthurlegal-paket-<sürüm>.zip ve derleme.json. Yanına bu koşunun kaydı
+# (derleme-windows-ci.json) ve bütün dosyaların SHA256 listesi (SHA256SUMS.txt) eklenir. Paket imzasız çıkar;
+# imzalama ve yayın (yayin/yayinla.py) bu işin dışındadır.
+#
+#   1. Kaynaklar kaynaklar.json'un beklediği yerlere alınır: bu depo, public arthurlegal-mcp (Tapu, master),
+#      public arthur-mask (yalnız LICENSE) ve private arthur-uyap (UYAP köprüsü, main).
+#   2. arthur-uyap salt okunur bir dağıtım anahtarıyla (deploy key) alınır. Anahtar, yalnız main dalında ve v*
+#      sürüm etiketlerinde açılan "derleme" ortamının sırrıdır (UYAP_OKUMA_ANAHTARI); depo sırrı değildir. Bu yüzden
+#      "derle" işi yalnız main ve v* için çalışır ve "derleme" ortamını ister: başka bir dalda (elle başlatma dâhil)
+#      iş atlanır; iş akışı değiştirilip koşul kaldırılsa da GitHub ortamın dal ve etiket kuralıyla işi reddeder.
+#      Sır yoksa iş "UYAP kaynağı" adımında açık bir hatayla durur; UYAP'sız bir kurulum dosyası hiçbir zaman
+#      üretilmez ya da saklanmaz.
+#   3. Inno Setup 6, sabit sürüm ve SHA256 denetimiyle kurulur.
+#   4. İstemci testleri, derleme, çıktının commit'e bağlanması ve SHA256 listesi.
+#   5. Paket aynı bilgisayarda sessiz kurulur, denetlenir, kaldırılır, yeniden kurulur ve yeniden kaldırılır
+#      (tests/win_kurulum_denetimi.py). Yalnız bu denetim geçerse iş çıktısı olarak saklanır (30 gün).
+#   6. Ayrı bir iş, indirilen dosyaları SHA256 listesine karşı denetler ve derleme kökeni kaydı (build provenance
+#      attestation) üretir: gh attestation verify <dosya> -R beerbottle90/ArthurLegal
+#
+# Elle başlatırken "uyapsiz_deneme" seçilirse ayrıca UYAP'sız bir deneme işi çalışır (her dalda): sırrı ve
+# "derleme" ortamını kullanmaz, aynı derleme ve kurulum denetimini UYAP köprüsü olmadan yapar ve yalnız metin raporu
+# saklar (kurulum dosyası saklamaz).
+#
+# Bir yöneticinin bir kez yapacağı iş (depo sahibinin hesabı; anahtar ekrana hiç yazdırılmaz):
+#   a. "derleme" ortamı, yalnız main dalı ve v* etiketleri için (özel dağıtım dalı kuralı).
+#   b. v* etiketlerini yalnız yöneticinin oluşturup değiştirip silebildiği bir etiket kuralı (ruleset).
+#   c. Geçici bir klasörde, parolasız, yalnız bu iş için yeni anahtar çifti:
+#        ssh-keygen -t ed25519 -N "" -C "ArthurLegal CI arthur-uyap salt okunur" -f arthur-uyap-ci
+#   d. Açık kısmı arthur-uyap'a yazma izni OLMADAN dağıtım anahtarı olarak eklenir:
+#        gh repo deploy-key add arthur-uyap-ci.pub -R beerbottle90/arthur-uyap -t "ArthurLegal CI (salt okunur)"
+#   e. Gizli kısmı "derleme" ortamının sırrı olarak girilir (dosyadan okunur, ekrana yazılmaz; depo sırrı OLMAZ):
+#        gh secret set UYAP_OKUMA_ANAHTARI --env derleme -R beerbottle90/ArthurLegal < arthur-uyap-ci
+#   f. İki anahtar dosyası silinir: rm arthur-uyap-ci arthur-uyap-ci.pub (Windows: Remove-Item arthur-uyap-ci*)
+#   Komutlar ve her adımın denetimi: PR #145 ve T080 görev dosyası. Anahtar değiştirilecekse c'den f'ye yeniden
+#   yapılır ve eski dağıtım anahtarı silinir (gh repo deploy-key delete).
+# Sır, çatal (fork) depolardan gelen işlere verilmez; bu iş pull request'te hiç çalışmaz.
+
+name: Windows kurulumu
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+    paths:
+      - "ArthurLegal-setup/**"
+      - "ArthurLegal-*-Public-Release/**"
+      - "ArthurLegal-openai-plugin/**"
+      - ".github/workflows/windows-kurulum.yml"
+  workflow_dispatch:
+    inputs:
+      uyapsiz_deneme:
+        description: "UYAP'sız deneme işini de çalıştır (yalnız metin raporu saklar)"
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: windows-kurulum-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  INNO_SURUM: "6.7.4"
+  # GitHub'ın jrsoftware/issrc yayınındaki varlık özeti (innosetup-6.7.4.exe).
+  INNO_SHA256: "a549929319f9120716677c685535ca4671e4b937b5fdc87e2585f32d8eb30e8c"
+  # uv sabit sürüm; özet astral-sh/uv 0.13.13 yayınındaki (değiştirilemez) uv-x86_64-pc-windows-msvc.zip varlığından.
+  UV_SURUM: "0.13.13"
+  UV_SHA256: "b656d0fee47bfac6d2656743c74131b248aaadcfa7359fa0b0c05b07d8ed576a"
+  PYTHONIOENCODING: utf-8
+  PYTHONUTF8: "1"
+
+jobs:
+  derle:
+    name: Derle (UYAP'lı), kur, denetle
+    # UYAP anahtarı yalnız main ve v* etiketlerinde: başka bir dalda bu iş hiç başlamaz (ortamı da istemez).
+    if: ${{ github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v') }}
+    environment: derleme
+    runs-on: windows-2025
+    timeout-minutes: 75
+    permissions:
+      contents: read
+    outputs:
+      ad: ${{ steps.muhur.outputs.ad }}
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: ArthurLegal/ArthurLegal-setup
+    steps:
+      - name: Bu depo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: ArthurLegal
+          persist-credentials: false
+
+      - name: Tapu kaynağı (public arthurlegal-mcp, master)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: beerbottle90/arthurlegal-mcp
+          ref: master
+          path: arthurlegal-mcp
+          persist-credentials: false
+
+      - name: ArthurMask lisansı (public arthur-mask, main)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: beerbottle90/arthur-mask
+          ref: main
+          path: arthur-mask
+          sparse-checkout: LICENSE
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: "UYAP kaynağı: salt okunur anahtar var mı"
+        env:
+          ANAHTAR_VAR: ${{ secrets.UYAP_OKUMA_ANAHTARI != '' }}
+        run: |
+          if ($env:ANAHTAR_VAR -ne 'true') {
+            Write-Output "::error title=UYAP anahtarı yok::UYAP_OKUMA_ANAHTARI, derleme ortamının sırrı olarak tanımlı değil. Private arthur-uyap alınamaz; UYAP'sız kurulum üretilmez. Bir yönetici salt okunur dağıtım anahtarını ortama ekleyince (.github/workflows/windows-kurulum.yml başındaki a-f adımları) iş yeniden çalıştırılır."
+            exit 1
+          }
+          Write-Output "UYAP_OKUMA_ANAHTARI tanımlı."
+
+      - name: UYAP kaynağı (private arthur-uyap, main, salt okunur anahtarla)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: beerbottle90/arthur-uyap
+          ref: main
+          path: arthur-uyap
+          ssh-key: ${{ secrets.UYAP_OKUMA_ANAHTARI }}
+          persist-credentials: false
+
+      - name: Kaynak dalları (kaynaklar.json "dallar")
+        working-directory: .
+        run: |
+          git -C arthurlegal-mcp rev-parse --verify origin/master
+          git -C arthur-uyap rev-parse --verify origin/main
+          git -C ArthurLegal rev-parse HEAD
+
+      - name: Inno Setup ${{ env.INNO_SURUM }} (sabit sürüm, SHA256 denetimli)
+        run: |
+          $kur = Join-Path $env:RUNNER_TEMP "innosetup-$env:INNO_SURUM.exe"
+          $etiket = "is-" + ($env:INNO_SURUM -replace '\.', '_')
+          Invoke-WebRequest -Uri "https://github.com/jrsoftware/issrc/releases/download/$etiket/innosetup-$env:INNO_SURUM.exe" -OutFile $kur
+          $ozet = (Get-FileHash $kur -Algorithm SHA256).Hash.ToLower()
+          if ($ozet -ne $env:INNO_SHA256) { Write-Output "::error::Inno Setup özeti uyuşmuyor: $ozet"; exit 1 }
+          $dizin = Join-Path $env:LOCALAPPDATA 'Programs\Inno Setup 6'
+          $p = Start-Process $kur -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/SP-', '/CURRENTUSER', "/DIR=`"$dizin`"" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { Write-Output "::error::Inno Setup kurulamadı ($($p.ExitCode))"; exit 1 }
+          $iscc = Join-Path $dizin 'ISCC.exe'
+          Write-Output "ISCC: $iscc $((Get-Item $iscc).VersionInfo.ProductVersion)"
+
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          enable-cache: false
+          version: ${{ env.UV_SURUM }}
+          checksum: ${{ env.UV_SHA256 }}
+
+      - name: derle.py'nin kullanacağı ISCC sabit sürüm mü
+        run: |
+          $yol = uv run --no-project --python 3.12 python -c "import sys; sys.path.insert(0, 'yayin'); import derle; print(derle.iscc_bul())"
+          Write-Output "derle.py ISCC: $yol"
+          if ($yol -ne (Join-Path $env:LOCALAPPDATA 'Programs\Inno Setup 6\ISCC.exe')) { Write-Output "::error::derle.py başka bir ISCC buldu"; exit 1 }
+
+      # GitHub'ın Windows bilgisayarında TEMP kısa adlı (C:\Users\RUNNER~1\...). Yolları uzun adla karşılaştıran bir
+      # test (test_istemci.KisayolTesti.test_ekran_kisayolu_ve_acilisi) bu yüzden düşer; testler kısa adı olmayan
+      # RUNNER_TEMP altında çalışır. Testin kendisi ayrı bir iş (yolları resolve ederek karşılaştırmalı).
+      - name: Testler
+        env:
+          TEMP: ${{ runner.temp }}
+          TMP: ${{ runner.temp }}
+        run: uv run --no-project --python 3.12 python -m unittest discover -s tests
+
+      - name: Derle
+        run: uv run --no-project --python 3.12 python yayin/derle.py
+
+      - name: Çıktıyı commit'e bağla, SHA256 listesi
+        id: muhur
+        run: uv run --no-project --python 3.12 python yayin/ci_muhur.py windows --uyap-beklenir
+
+      - name: Sessiz kur, denetle, kaldır, yeniden kur, kaldır (Courthouse, Tapu, Hafıza)
+        run: uv run --no-project --python 3.12 python tests/win_kurulum_denetimi.py yayin/cikti/ArthurLegal-Kurulum.exe adliye,tapu,hafiza --uyap-var
+
+      # Yalnız kurulum denetimi geçtiyse: denetimi geçmemiş bir paket yayın adıyla saklanmaz.
+      - name: Paketi sakla
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.muhur.outputs.ad }}
+          path: ArthurLegal/ArthurLegal-setup/yayin/cikti/teslim/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Günlükler
+        if: ${{ always() }}
+        working-directory: .
+        run: |
+          $d = Join-Path $env:RUNNER_TEMP 'al-kurulum-gunlukleri'
+          Get-ChildItem $d -ErrorAction SilentlyContinue | ForEach-Object { "== $($_.Name)"; Get-Content $_.FullName -Tail 40 }
+          exit 0
+
+  koken:
+    name: Özet denetimi ve derleme kökeni kaydı
+    needs: derle
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    steps:
+      - name: Paketi indir
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ needs.derle.outputs.ad }}
+          path: teslim
+
+      - name: SHA256 listesini denetle
+        working-directory: teslim
+        run: |
+          ls -la
+          sha256sum -c SHA256SUMS.txt
+          test "$(wc -l < SHA256SUMS.txt)" -eq "$(ls -1 | grep -vc '^SHA256SUMS.txt$')"
+
+      - name: Derleme kökeni kaydı
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-checksums: teslim/SHA256SUMS.txt
+
+  uyapsiz-deneme:
+    name: UYAP'sız deneme (sır kullanmaz, kurulum dosyası saklamaz)
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.uyapsiz_deneme }}
+    runs-on: windows-2025
+    timeout-minutes: 75
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: ArthurLegal/ArthurLegal-setup
+    steps:
+      - name: Bu depo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: ArthurLegal
+          persist-credentials: false
+
+      - name: Tapu kaynağı (public arthurlegal-mcp, master)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: beerbottle90/arthurlegal-mcp
+          ref: master
+          path: arthurlegal-mcp
+          persist-credentials: false
+
+      - name: ArthurMask lisansı (public arthur-mask, main)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: beerbottle90/arthur-mask
+          ref: main
+          path: arthur-mask
+          sparse-checkout: LICENSE
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Inno Setup ${{ env.INNO_SURUM }} (sabit sürüm, SHA256 denetimli)
+        run: |
+          $kur = Join-Path $env:RUNNER_TEMP "innosetup-$env:INNO_SURUM.exe"
+          $etiket = "is-" + ($env:INNO_SURUM -replace '\.', '_')
+          Invoke-WebRequest -Uri "https://github.com/jrsoftware/issrc/releases/download/$etiket/innosetup-$env:INNO_SURUM.exe" -OutFile $kur
+          $ozet = (Get-FileHash $kur -Algorithm SHA256).Hash.ToLower()
+          if ($ozet -ne $env:INNO_SHA256) { Write-Output "::error::Inno Setup özeti uyuşmuyor: $ozet"; exit 1 }
+          $dizin = Join-Path $env:LOCALAPPDATA 'Programs\Inno Setup 6'
+          $p = Start-Process $kur -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/SP-', '/CURRENTUSER', "/DIR=`"$dizin`"" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { Write-Output "::error::Inno Setup kurulamadı ($($p.ExitCode))"; exit 1 }
+          $iscc = Join-Path $dizin 'ISCC.exe'
+          Write-Output "ISCC: $iscc $((Get-Item $iscc).VersionInfo.ProductVersion)"
+
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          enable-cache: false
+          version: ${{ env.UV_SURUM }}
+          checksum: ${{ env.UV_SHA256 }}
+
+      # GitHub'ın Windows bilgisayarında TEMP kısa adlı (C:\Users\RUNNER~1\...). Yolları uzun adla karşılaştıran bir
+      # test (test_istemci.KisayolTesti.test_ekran_kisayolu_ve_acilisi) bu yüzden düşer; testler kısa adı olmayan
+      # RUNNER_TEMP altında çalışır. Testin kendisi ayrı bir iş (yolları resolve ederek karşılaştırmalı).
+      - name: Testler
+        env:
+          TEMP: ${{ runner.temp }}
+          TMP: ${{ runner.temp }}
+        run: uv run --no-project --python 3.12 python -m unittest discover -s tests
+
+      - name: UYAP'ı yalnız bu bilgisayarda kapat (kaynaklar.json, commitlenmez)
+        run: |
+          uv run --no-project --python 3.12 python -c "import json, pathlib; p = pathlib.Path('kaynaklar.json'); k = json.loads(p.read_text(encoding='utf-8')); k['bilesenler']['uyap'] = False; p.write_text(json.dumps(k, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')"
+          git diff --stat
+
+      - name: Derle (UYAP'sız)
+        run: uv run --no-project --python 3.12 python yayin/derle.py
+
+      - name: Çıktıyı commit'e bağla, SHA256 listesi
+        id: muhur
+        run: uv run --no-project --python 3.12 python yayin/ci_muhur.py windows --izinli kaynaklar.json
+
+      - name: SHA256 listesini denetle
+        working-directory: ArthurLegal/ArthurLegal-setup/yayin/cikti/teslim
+        run: |
+          $hata = 0
+          foreach ($satir in Get-Content SHA256SUMS.txt) {
+            $ozet, $ad = $satir -split '  ', 2
+            if ((Get-FileHash $ad -Algorithm SHA256).Hash.ToLower() -ne $ozet) { Write-Output "::error::$ad özeti uyuşmuyor"; $hata = 1 }
+            else { Write-Output "tamam  $ad" }
+          }
+          exit $hata
+
+      - name: Sessiz kur, denetle, kaldır, yeniden kur, kaldır (Courthouse, Tapu, Hafıza)
+        run: uv run --no-project --python 3.12 python tests/win_kurulum_denetimi.py yayin/cikti/ArthurLegal-Kurulum.exe adliye,tapu,hafiza
+
+      # Yalnız metin: kurulum dosyası, zip ve paket saklanmaz (UYAP'sız derleme yayına giremez).
+      - name: Deneme raporunu sakla (yalnız metin)
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: DENEME-uyapsiz-yayinlanamaz-${{ github.sha }}
+          path: |
+            ArthurLegal/ArthurLegal-setup/yayin/cikti/teslim/*.json
+            ArthurLegal/ArthurLegal-setup/yayin/cikti/teslim/*.txt
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Günlükler
+        if: ${{ always() }}
+        working-directory: .
+        run: |
+          $d = Join-Path $env:RUNNER_TEMP 'al-kurulum-gunlukleri'
+          Get-ChildItem $d -ErrorAction SilentlyContinue | ForEach-Object { "== $($_.Name)"; Get-Content $_.FullName -Tail 40 }
+          exit 0
