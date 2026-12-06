@@ -9,14 +9,17 @@
 #   4. Denetim (ArthurLegal-setup/tests/mac_kurulum_denetimi.py): Python, Claude Desktop kaydı, uygulamalar,
 #      masaüstü simgeleri, oturum açılışında güncelleme, yerel sunucu ve Tapu; ArthurMask'in indirilip
 #      kurulması; kaldırma
-# Paket ve derleme-macos.json işin çıktısıdır (Artifacts). Yayına yayin/yayinla.py ile girer, yalnız Windows
-# derlemesiyle aynı sürümden ve aynı commit'ten derlendiyse.
+# Paket ve derleme-macos.json işin çıktısıdır (Artifacts); yanlarında bu koşunun kaydı (derleme-macos-ci.json) ve
+# SHA256 listesi (SHA256SUMS.txt) durur (yayin/ci_muhur.py). Ayrı bir iş, indirilen dosyaları listeye karşı denetler
+# ve derleme kökeni kaydı (build provenance attestation) üretir. Yayına yayin/yayinla.py ile girer, yalnız Windows
+# derlemesiyle (.github/workflows/windows-kurulum.yml) aynı sürümden ve aynı commit'ten derlendiyse.
 
 name: macOS kurulumu
 
 on:
   push:
     branches: [main, "kurulum/**"]
+    tags: ["v*"]
     paths:
       - "ArthurLegal-setup/**"
       - "ArthurLegal-*-Public-Release/**"
@@ -28,8 +31,7 @@ on:
         type: boolean
         default: true
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
   group: macos-kurulum-${{ github.ref }}
@@ -40,11 +42,17 @@ jobs:
     name: Derle, kur, denetle
     runs-on: macos-15
     timeout-minutes: 75
+    permissions:
+      contents: read
+    outputs:
+      ad: ${{ steps.muhur.outputs.ad }}
     defaults:
       run:
         working-directory: ArthurLegal-setup
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: macOS arayüz metinleri (README'deki Mac çizimleri için)
         working-directory: .
@@ -55,7 +63,9 @@ jobs:
         working-directory: .
         run: git clone --quiet https://github.com/beerbottle90/arthurlegal-mcp.git "$GITHUB_WORKSPACE/../arthurlegal-mcp"
 
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          enable-cache: false
 
       # Not: macOS 15'in "Python yerel ağdaki aygıtları bulmak istiyor" penceresini bu testler açar (iş bilgisayarına
       # özgü; kurulu ürünün adımlarında çıkmaz). Ekran görüntülerinde arkada görünebilir.
@@ -65,13 +75,15 @@ jobs:
       - name: Derle
         run: uv run --no-project --python 3.12 python yayin/derle_macos.py
 
+      - name: Çıktıyı commit'e bağla, SHA256 listesi
+        id: muhur
+        run: uv run --no-project --python 3.12 python yayin/ci_muhur.py macos
+
       - name: Paketi sakla
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: ArthurLegal-Kurulum-macos-${{ github.sha }}
-          path: |
-            ArthurLegal-setup/yayin/cikti/ArthurLegal-Kurulum.pkg
-            ArthurLegal-setup/yayin/cikti/derleme-macos.json
+          name: ${{ steps.muhur.outputs.ad }}
+          path: ArthurLegal-setup/yayin/cikti/teslim/
           if-no-files-found: error
           retention-days: 30
 
@@ -145,7 +157,7 @@ jobs:
       - name: Ekran görüntülerini sakla
         if: ${{ always() }}
         continue-on-error: true
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ekran-goruntuleri-${{ github.sha }}
           path: ${{ runner.temp }}/ekran
@@ -160,3 +172,31 @@ jobs:
           for f in "$KOK"/veri/gunluk/*.log; do echo "== $f"; tail -n 80 "$f"; done 2>/dev/null || true
           echo "== /var/log/install.log (ArthurLegal)"
           grep -i "arthurlegal\|postinstall\|preinstall" /var/log/install.log | tail -n 80 || true
+
+  koken:
+    name: Özet denetimi ve derleme kökeni kaydı
+    needs: derle
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    steps:
+      - name: Paketi indir
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ needs.derle.outputs.ad }}
+          path: teslim
+
+      - name: SHA256 listesini denetle
+        working-directory: teslim
+        run: |
+          ls -la
+          sha256sum -c SHA256SUMS.txt
+          test "$(wc -l < SHA256SUMS.txt)" -eq "$(ls -1 | grep -vc '^SHA256SUMS.txt$')"
+
+      - name: Derleme kökeni kaydı
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-checksums: teslim/SHA256SUMS.txt
