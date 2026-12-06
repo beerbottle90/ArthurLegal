@@ -2949,6 +2949,49 @@ class ArayuzTesti(unittest.TestCase):
             self.assertIn(cumle, html)
             self.assertIn(cumle, readme)
 
+    KURUCU_NOTU = {
+        "tr": "Kurucular, profesyonel tarafta ideal sonuçlar için Opus 5.5 Extra efor öneriyor.",
+        "en": "The founders recommend Opus 5.5 with Extra effort for ideal results on the professional side.",
+        "az": "Təsisçilər peşəkar tərəfdə ideal nəticələr üçün Opus 5.5 Extra effort tövsiyə edir.",
+    }
+
+    def test_kurucu_notu_kesin_cumlenin_hemen_altinda(self):
+        """A77 (06.12, T074): kurucuların cümlesi model önerisinin göründüğü her kullanıcı yüzeyinde kesin cümlenin hemen
+        altında, kendi dilinde; ChatGPT kartında yok (orada Opus seçilemez). Kesin cümle aynen kalır."""
+        oneri = json.loads((BURASI / "istemci" / "arayuz" / "ortak" / "tasarim" / "model-onerisi.json").read_text(encoding="utf-8"))
+        if "kurucu_notu" in oneri:   # masa kopyası yayın zincirinde app4all'dan eşitlenir (esitle.py)
+            for dil, alan in (("tr", "kurucu_notu"), ("en", "kurucu_notu_en"), ("az", "kurucu_notu_az")):
+                self.assertEqual(oneri[alan], self.KURUCU_NOTU[dil])
+        for notu in self.KURUCU_NOTU.values():
+            for tire in ("-", "–", "—"):
+                self.assertNotIn(tire, notu, "metinde tire yok")
+        kesin = {"tr": oneri["cumle"], "en": oneri["cumle_en"], "az": oneri["cumle_az"]}
+
+        def hemen_altinda(metin, dil, yer):
+            i = metin.find(kesin[dil])
+            self.assertGreaterEqual(i, 0, "%s: kesin cümle aynen kalır" % yer)
+            j = metin.find(self.KURUCU_NOTU[dil], i)
+            self.assertTrue(0 < j - i - len(kesin[dil]) < 80, "%s: kurucuların cümlesi kesin cümlenin hemen altında" % yer)
+
+        for ad, dil in (("rehber.html", "tr"), ("rehber-en.html", "en"), ("rehber-az.html", "az")):
+            html = (BURASI / "kurulum" / ad).read_text(encoding="utf-8")
+            claude = html[html.index('id="model-efor" data-asistan="claude"'):html.index('id="model-chatgpt"')]
+            hemen_altinda(claude, dil, ad)
+            chatgpt = html[html.index('id="model-chatgpt"'):]
+            chatgpt = chatgpt[:chatgpt.index("</div>")]
+            self.assertNotIn("Opus", chatgpt, ad + ": ChatGPT kartında Opus cümlesi yok")
+        kok = BURASI.parent
+        readme = (kok / "README.md").read_text(encoding="utf-8")
+        hemen_altinda(readme, "tr", "README.md")
+        hemen_altinda(readme, "en", "README.md")
+        hemen_altinda((kok / "README.az.md").read_text(encoding="utf-8"), "az", "README.az.md")
+        for paket in ("ArthurLegal-Professional-v1.0.0-Public-Release", "ArthurLegal-Personal-v1.0.0-Public-Release"):
+            for dosya in ("README.md", "KURULUM.md", "INSTALLATION.md"):
+                hemen_altinda((kok / paket / dosya).read_text(encoding="utf-8"), "tr", paket + "/" + dosya)
+        # Sürüm sınavı yalnız Hukuk Bürosu SYSTEM_PROMPT'u değişince koşar: o talimata bu cümle girmez.
+        hb = next(kok.glob("ArthurLegal-Law-Firm-v*-Public-Release")) / "SYSTEM_PROMPT.md"
+        self.assertNotIn("Kurucular", hb.read_text(encoding="utf-8"))
+
     def test_model_kurali_talimatta_ve_masa_modeli_tasir(self):
         """Sunucu Claude'un modelini değiştiremez: kural talimata girer (klasik arayüzde de), masa Claude'un bildirdiği
         modeli ölçüme dayalı öneriyle karşılaştırır ve ölçümde yetersiz kalan modelde Claude'a bir kez söyletir."""

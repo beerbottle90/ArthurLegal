@@ -150,7 +150,11 @@ tətbiqi seçmisinizsə, başlanğıc səhifəsi açılır. Klassikdə başlanğ
 <a id="model-az"></a>
 
 > [!TIP]
-> **Model və effort.** Minimum Opus 5.5 · Medium / High effort tövsiyə edirik, məcburi deyil. Claude-un mesaj
+> **Model və effort.** Minimum Opus 5.5 · Medium / High effort tövsiyə edirik, məcburi deyil.
+>
+> Təsisçilər peşəkar tərəfdə ideal nəticələr üçün Opus 5.5 Extra effort tövsiyə edir.
+>
+> Claude-un mesaj
 > qutusundakı model adına klikləyib modeli və effort-u bir dəfə seçin; Claude yadda saxlayır.
 > Masa tam ekranda olarkən bu menyu görünmür: masanın **Model və effort** ekranındakı **Model menyusunu göstər** düyməsi masanı kiçildir. ArthurLegal-ın
 > apardığı ölçmədə (23 çətin sual) kiçik modellər müddətlər, prosessual qaydalar və yeni dəyişmiş qanunvericiliklə
