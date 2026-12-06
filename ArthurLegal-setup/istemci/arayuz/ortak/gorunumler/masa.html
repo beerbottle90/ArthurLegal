@@ -865,8 +865,9 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
   }
 
   // Geçmişin kalıcı olduğu tek yer bilgisayardaki kurulumun diskidir; hiçbir sunucuya yazılmaz. Depolar:
-  //  - disk: yerel AL sunucusu al_gecmis veriyorsa bu bilgisayarın diski (veri/masa-gecmisi, sürüm klasörünün dışında):
-  //    oturumdan ve ArthurLegal sürümünden bağımsız, 90 gün;
+  //  - disk: yerel AL sunucusu al_gecmis veriyorsa bu bilgisayarın diski (ev klasöründe ~/.arthurlegal/masa-gecmisi,
+  //    kurulum klasörünün dışında; 3.6.1'den beri kaldırıp yeniden kurmak da silmez, T078): oturumdan ve
+  //    ArthurLegal sürümünden bağımsız, 90 gün;
   //  - cihaz: yoksa (uzak bağlantı: Claude Desktop'taki uzak bağlayıcı, web, telefon) masanın tarayıcı deposu. KALICI
   //    DEĞİLDİR: Claude masa pencerelerine her sohbette yeni bir köken verir (10.11.2026 ölçümü: 14 günde 29 köken),
   //    depo yalnız aynı sohbetin pencereleri arasında ortaktır. Ekran bunu "bu sohbetin geçmişi" diye söyler ve

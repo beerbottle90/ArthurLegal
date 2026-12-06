@@ -2,7 +2,8 @@
 resmî bağlantıyla teyit edildiğini bu bilgisayardaki masa geçmişinden okur; Markdown, CSV ya da Word (.docx) dosyası
 olarak yazar. Avukat dökümü dosyasına koyar ya da büronun yapay zekâ politikasındaki kullanım kaydına ekler.
 
-Kaynak, masa geçmişidir (al_arayuz.Gecmis: veri/masa-gecmisi, kayıt başına bir JSON). Üç kayıt türü atıf taşır:
+Kaynak, masa geçmişidir (al_arayuz.Gecmis: ortak.MASA_GECMISI, kurulum klasörünün dışında; kayıt başına bir JSON).
+Üç kayıt türü atıf taşır:
 - "atif": Mevzuat ekranındaki atıf teyidi. anlik.satirlar = [{kanun, madde, ok, baslik, citation, hata}].
 - "cevap": masaya teslim edilen cevap. Masa cevaptaki atıfları kendisi teyit eder (anlik.teyit.satirlar, aynı biçim);
   Claude'un dayandığı kaynaklar anlik.kaynaklar = [{baslik, atif, url}].
