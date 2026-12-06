@@ -358,20 +358,48 @@ def gecmis_once() -> list:
     return sorted(beklenen + ["kaldırma anında eski yerde"])
 
 
+def secim_xml(isaretler: list) -> bytes:
+    """Kurulum sihirbazının seçimleri (installer -applyChoiceChangesXML): onceki/ işaretleri (modül, kimlik-<kod>,
+    asistan-<ad>) işaretli, arayuz-klasik işareti varsa yeni arayüz kutusu işaretsiz. İş akışının ilk kurulumundaki
+    secim.xml ile aynı biçim."""
+    secimler = [{"choiceIdentifier": i, "choiceAttribute": "selected", "attributeSetting": 1}
+                for i in isaretler if i != "arayuz-klasik"]
+    if "arayuz-klasik" in isaretler:
+        secimler.append({"choiceIdentifier": "arayuz-yeni", "choiceAttribute": "selected", "attributeSetting": 0})
+    return plistlib.dumps(secimler)
+
+
 def gecmis_sonra(beklenen: list) -> None:
     """KALDIR.command'ın kalanı (kurulum klasörü silinir; geçmiş sorusuna cevap verilmedi: kalır) ve yeniden kurulum:
-    Geçmiş ekranı aynı kayıtları gösterir (görev T078, ölçülmüş test kalemi d)."""
+    Geçmiş ekranı aynı kayıtları gösterir (görev T078, ölçülmüş test kalemi d).
+
+    Yeniden kurulum, kullanıcının önceki seçimini sihirbazda yeniden işaretlemesidir. Paketler yalnız kurulum
+    klasöründeki onceki/ işaretlerinden önden işaretli gelir; tam kaldırma onları da siler, yeniden kurulum ilk kurulum
+    gibi seçim ister. Seçimsiz "installer -pkg" hiçbir paket seçmez, kur "en az bir paket seçilmeli" der ve kayıt
+    yazmaz (iş akışının ilk kurulumu da bu yüzden secim.xml verir). Burada seçim, silinmeden önceki onceki/'den gelir."""
     print("\n10b. Masa geçmişi (T078): kaldır ve yeniden kur")
     denetle(not list(ESKI_GECMIS.glob("2*.json")), "kur --kaldir eski yerdeki kaydı kurulum klasörü silinmeden taşıdı")
+    isaretler = sorted(p.name for p in (KOK / "onceki").iterdir()) if (KOK / "onceki").is_dir() else []
+    denetle(any(i in PAKETLER for i in isaretler), f"önceki seçim (onceki/): {isaretler}")
     calistir(["rm", "-rf", KOK])
     denetle(not KOK.exists() and len(list(GECMIS.glob("2*.json"))) == len(beklenen),
             f"kurulum klasörü silindi, geçmiş kaldı: {len(list(GECMIS.glob('2*.json')))} kayıt")
     if not PKG.exists():
         denetle(False, f"yeniden kurulum için paket yok: {PKG}")
         return
-    r = calistir(["installer", "-pkg", PKG, "-target", "CurrentUserHomeDirectory"], zaman=600)
-    denetle(r.returncode == 0, "yeniden kurulum" + ("" if r.returncode == 0 else f": {(r.stdout + r.stderr)[-300:]}"))
+    xml = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "secim-yeniden.xml"
+    xml.write_bytes(secim_xml(isaretler))
+    r = calistir(["installer", "-pkg", PKG, "-target", "CurrentUserHomeDirectory", "-applyChoiceChangesXML", xml],
+                 zaman=600)
+    denetle(r.returncode == 0, "yeniden kurulum (önceki seçimle)"
+            + ("" if r.returncode == 0 else f": {(r.stdout + r.stderr)[-300:]}"))
     if r.returncode:
+        return
+    sunucular = json.loads(CLAUDE.read_text(encoding="utf-8")).get("mcpServers", {}) if CLAUDE.exists() else {}
+    if not denetle("arthurlegal-yerel" in sunucular, f"yeniden kurulum Claude Desktop'a kaydetti: {sorted(sunucular)}"):
+        gunluk = KOK / "veri" / "gunluk" / "kurulum-pkg.log"
+        if gunluk.exists():
+            print("    kurulum-pkg.log: " + gunluk.read_text(encoding="utf-8", errors="replace")[-600:].replace("\n", "\n    "))
         return
     s = _yerel_sunucu()
     try:

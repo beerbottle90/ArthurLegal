@@ -111,7 +111,9 @@ def kaldirma_betigi(kok: Path, urun: str, dil: str, gecmis: Path | None = None) 
     """KALDIR.command: onay sorar; Claude Desktop kaydını, kısayolları, oturum açılışını ve kurulum klasörünü siler.
     Proje klasörlerinde kullanıcının kendi dosyaları kalır (kur --kaldir). Masa geçmişi kurulum klasörünün dışındadır
     (ortak.MASA_GECMISI, T078): ikinci pencere "Masa geçmişi de silinsin mi?" diye sorar, varsayılan düğme "kalsın";
-    yalnız açık "sil" cevabında ve yalnız o klasör silinir. kur --kaldir eski yerdeki geçmişi önce oraya taşır."""
+    yalnız açık "sil" cevabında ve yalnız o klasör silinir. kur --kaldir eski yerdeki geçmişi önce oraya taşır;
+    taşınamayan kayıt kurulum klasöründe kaldıysa 3 döner ve betik hiçbir şey silmeden nedenini gösterir (T078 F4).
+    Ev klasörü bulunamadıysa (ortak.MASA_GECMISI None) geçmiş sorulmaz ve silinmez."""
     gecmis = gecmis or ortak.MASA_GECMISI
     if dil == "en":
         soru = f"Remove {urun} from this Mac? Your own files in the project folders are kept."
@@ -127,7 +129,15 @@ def kaldirma_betigi(kok: Path, urun: str, dil: str, gecmis: Path | None = None) 
     soru_as = 'button returned of (display dialog {} buttons {{{}, {}}} default button {} with icon caution)'.format(
         _as(soru), _as(hayir), _as(evet), _as(hayir))
     gecmis_as = 'button returned of (display dialog {} buttons {{{}, {}}} default button {} with icon caution)'.format(
-        _as(ortak.GECMIS_SORUSU[d].format(yol=gecmis)), _as(sil), _as(kalsin), _as(kalsin))
+        _as(ortak.GECMIS_SORUSU[d].format(yol=gecmis)), _as(sil), _as(kalsin), _as(kalsin)) if gecmis else ""
+    tamam = {"tr": "Tamam", "en": "OK", "az": "OK"}[d]
+    durdu_as = 'display dialog {} buttons {{{}}} default button 1 with icon stop'.format(
+        _as(ortak.GECMIS_TASINAMADI[d].format(yol=kok / "veri" / "masa-gecmisi")), _as(tamam))
+    soru_blogu = (
+        "if [ -d \"$GECMIS\" ] || [ -d \"$KOK/veri/masa-gecmisi\" ]; then\n"
+        f"  CEVAP=$(/usr/bin/osascript -e {shlex.quote(gecmis_as)} 2>/dev/null)\n"
+        f"  [ \"$CEVAP\" = {shlex.quote(sil)} ] && GECMISI_SIL=1\n"
+        "fi\n") if gecmis else ""
     bitti_as = "display notification {} with title {}".format(_as(bitti), _as(urun))
     return (
         "#!/bin/sh\n"
@@ -135,16 +145,18 @@ def kaldirma_betigi(kok: Path, urun: str, dil: str, gecmis: Path | None = None) 
         f"CEVAP=$(/usr/bin/osascript -e {shlex.quote(soru_as)} 2>/dev/null)\n"
         f"[ \"$CEVAP\" = {shlex.quote(evet)} ] || exit 0\n"
         f"KOK={shlex.quote(str(kok))}\n"
-        f"GECMIS={shlex.quote(str(gecmis))}\n"
+        f"GECMIS={shlex.quote(str(gecmis or ''))}\n"
         "# Masa geçmişi kurulum klasörünün dışındadır; yalnız açık \"sil\" cevabında silinir (pencere açılmazsa kalır).\n"
         "GECMISI_SIL=0\n"
-        "if [ -d \"$GECMIS\" ] || [ -d \"$KOK/veri/masa-gecmisi\" ]; then\n"
-        f"  CEVAP=$(/usr/bin/osascript -e {shlex.quote(gecmis_as)} 2>/dev/null)\n"
-        f"  [ \"$CEVAP\" = {shlex.quote(sil)} ] && GECMISI_SIL=1\n"
-        "fi\n"
+        + soru_blogu +
         "\"$KOK/runtime/bin/python3\" -B \"$KOK/bin/al.py\" kur --kaldir\n"
+        "# 3: kurulum klasöründe taşınamayan masa kaydı var; klasör silinseydi kayıtlar da giderdi. Hiçbir şey silinmez.\n"
+        "if [ $? -eq 3 ]; then\n"
+        f"  /usr/bin/osascript -e {shlex.quote(durdu_as)} >/dev/null 2>&1\n"
+        "  exit 3\n"
+        "fi\n"
         "rm -rf \"$KOK\"\n"
-        "[ \"$GECMISI_SIL\" = 1 ] && rm -rf \"$GECMIS\"\n"
+        "[ \"$GECMISI_SIL\" = 1 ] && [ -n \"$GECMIS\" ] && rm -rf \"$GECMIS\"\n"
         f"/usr/bin/osascript -e {shlex.quote(bitti_as)} 2>/dev/null\n"
         "exit 0\n"
     )

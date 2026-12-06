@@ -230,11 +230,12 @@ class KaldirmaTesti(unittest.TestCase):
         self.assertEqual(PureWindowsPath(".arthurlegal", "masa-gecmisi").parts, ortak.MASA_GECMISI.parts[-2:])
 
     def test_iss_sorusu_uc_dilde_ortakla_ayni(self):
-        for d in ortak.DILLER:
-            m = re.search(rf"^{d}\.GecmisSilinsinMi=(.+)$", self.iss, re.M)
-            self.assertIsNotNone(m, d)
-            beklenen = ortak.GECMIS_SORUSU[d].format(yol="%1").replace("\n", "%n")
-            self.assertEqual(m.group(1), beklenen, d)
+        for ad, metin in (("GecmisSilinsinMi", ortak.GECMIS_SORUSU), ("GecmisTasinamadi", ortak.GECMIS_TASINAMADI)):
+            for d in ortak.DILLER:
+                m = re.search(rf"^{d}\.{ad}=(.+)$", self.iss, re.M)
+                self.assertIsNotNone(m, (ad, d))
+                beklenen = metin[d].format(yol="%1").replace("\n", "%n")
+                self.assertEqual(m.group(1), beklenen, (ad, d))
 
     def test_kaldir_cmd_yalniz_kurulum_klasorunu_siler_ve_sorar(self):
         metin = kur.kaldir_cmd_metni()
@@ -283,7 +284,7 @@ class KaldirmaTesti(unittest.TestCase):
             self.assertIn(f'default button "{kalsin}"', metin, d)
             self.assertIn(ortak.GECMIS_SORUSU[d].splitlines()[0], metin)
             silen = [s for s in metin.splitlines() if "rm -rf" in s]
-            self.assertEqual(silen, ['rm -rf "$KOK"', '[ "$GECMISI_SIL" = 1 ] && rm -rf "$GECMIS"'], d)
+            self.assertEqual(silen, ['rm -rf "$KOK"', '[ "$GECMISI_SIL" = 1 ] && [ -n "$GECMIS" ] && rm -rf "$GECMIS"'], d)
             self.assertLess(metin.index("kur --kaldir"), metin.index('rm -rf "$KOK"'), "önce eski kayıtlar taşınır")
             self.assertIn("GECMISI_SIL=0\n", metin)
             self.assertEqual(metin.count("GECMISI_SIL=1"), 1)
@@ -390,6 +391,178 @@ class SunucuGecmisTesti(unittest.TestCase):
                                env={**env, "ARTHURLEGAL_KOK": str(kok)}, capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(r.returncode, 0, r.stderr)
             self.assertEqual(json.loads(r.stdout), 3)
+
+
+class GuvenceTesti(unittest.TestCase):
+    """QA r1 bulguları. F3: ev klasörü değişkeni boşsa (macOS HOME="", Windows USERPROFILE="") geçmişin yeri kök ya da
+    göreli bir yol olmaz; taşıma hiçbir şey yazmadan güvenle başarısız olur. F4: taşımadan sonra kurulum klasöründe
+    (veri/masa-gecmisi) kayıt kalırsa kaldırma hiçbir şey silmez: kur --kaldir ve kur --gecmisi-tasi 3 döner,
+    KALDIR.cmd ve KALDIR.command kurulum klasörünü silmez, Inno kaldırıcısı InitializeUninstall'da durur."""
+
+    def test_gecerli_ev(self):
+        from pathlib import PurePosixPath
+        for ham in ("", "/", "~", "~kimse", "goreli/ev"):
+            self.assertIsNone(ortak.gecerli_ev(ham, PurePosixPath), ham)
+        for ham in ("", "C:\\", "C:", ".", ".arthurlegal", "\\Users\\a", "~"):
+            self.assertIsNone(ortak.gecerli_ev(ham, PureWindowsPath), ham)
+        self.assertEqual(ortak.gecerli_ev("/Users/a b", PurePosixPath), PurePosixPath("/Users/a b"))
+        self.assertEqual(ortak.gecerli_ev("C:\\Users\\a", PureWindowsPath), PureWindowsPath("C:\\Users\\a"))
+
+    def test_bos_ev_degiskeninde_yer_yok(self):
+        """Gerçek süreç: HOME ve USERPROFILE boş. macOS'ta Python bunu "/" yapar, Windows'ta boş dizge."""
+        with tempfile.TemporaryDirectory() as t:
+            env = {**ENV, "HOME": "", "USERPROFILE": "", "ARTHURLEGAL_KOK": t}
+            r = subprocess.run([sys.executable, "-c", f"import sys; sys.path.insert(0, {str(BURASI / 'istemci')!r}); "
+                                "import ortak; print(ortak.MASA_GECMISI)"],
+                               env=env, capture_output=True, text=True, encoding="utf-8", cwd=t)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(r.stdout.strip(), "None")
+
+    def test_yer_yoksa_tasima_hicbir_sey_yazmaz(self):
+        with tempfile.TemporaryDirectory() as t, mock.patch.object(ortak, "MASA_GECMISI", None):
+            eski = Path(t) / "kok" / "veri" / "masa-gecmisi"
+            kayit_yaz(eski, "Eski kayıt")
+            once = sorted(os.listdir(eski))
+            onceki_cwd = os.getcwd()
+            os.chdir(t)
+            try:
+                sonuc = ortak.masa_gecmisini_tasi(eski)
+            finally:
+                os.chdir(onceki_cwd)
+            self.assertEqual(sonuc["kalan"], 1)
+            self.assertEqual(sorted(os.listdir(eski)), once, "eski kayıtlar yerinde")
+            self.assertEqual(sorted(os.listdir(t)), ["kok"], "çalışma klasörüne (göreli yol) bir şey yazılmadı")
+            self.assertEqual(ortak.eski_gecmis_sayisi(eski), 1)
+
+    def test_yeni_yer_acilamazsa_tasima_hata_vermeden_kalir(self):
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            eski = t / "kok" / "veri" / "masa-gecmisi"
+            kayit_yaz(eski, "Eski kayıt")
+            (t / "dosya").write_text("x", encoding="utf-8")
+            sonuc = ortak.masa_gecmisini_tasi(eski, t / "dosya" / "masa-gecmisi")
+            self.assertEqual(sonuc["kalan"], 1)
+            self.assertEqual(liste(eski), ["Eski kayıt"])
+
+    def test_yer_yoksa_sorulmaz_silinmez_ve_masa_eski_yere_yazar(self):
+        with mock.patch.object(ortak, "MASA_GECMISI", None):
+            sorulan = []
+            self.assertFalse(kur.gecmisi_sor(lambda istem: sorulan.append(istem) or "e", sorulan.append))
+            self.assertEqual(sorulan, [])
+            from pathlib import PurePosixPath
+            metin = mac.kaldirma_betigi(PurePosixPath("/k"), "ArthurLegal", "tr")
+            self.assertIn("GECMIS=''\n", metin)
+            self.assertNotIn(ortak.GECMIS_SORUSU["tr"].splitlines()[0], metin, "soru penceresi yok")
+            self.assertIn('[ -n "$GECMIS" ] && rm -rf "$GECMIS"', metin)
+            import arthurlegal_sunucu as sunucu
+            with tempfile.TemporaryDirectory() as t, mock.patch.object(sunucu, "_GECMIS", None), \
+                    mock.patch.object(ortak, "ESKI_MASA_GECMISI", Path(t) / "masa-gecmisi"), \
+                    mock.patch.object(ortak, "gunluk"):
+                self.assertEqual(sunucu.masa_gecmisi().klasor, str(Path(t) / "masa-gecmisi"),
+                                 "ev klasörü yoksa masa eski yere yazar; kaldırıcı o zaman durur (F4)")
+
+    def test_kaldir_kayit_kalirsa_hicbir_sey_silmez_ve_3_doner(self):
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            eski = t / "kok" / "veri" / "masa-gecmisi"
+            kayit_yaz(eski, "Taşınamayan")
+            (t / "dosya").write_text("x", encoding="utf-8")
+            for dil in ortak.DILLER:
+                with self.subTest(dil=dil), mock.patch.object(ortak, "ESKI_MASA_GECMISI", eski), \
+                        mock.patch.object(ortak, "MASA_GECMISI", t / "dosya" / "masa-gecmisi"), \
+                        mock.patch.object(ortak, "gunluk"), mock.patch.object(ortak, "dil", return_value=dil), \
+                        mock.patch.object(kur, "asistan_kayitlari") as kayitlar, \
+                        mock.patch.object(kur, "kisayollar_sil") as kisayollar, \
+                        mock.patch("builtins.print") as yazilan:
+                    self.assertEqual(kur.main(["--kaldir", "--gecmisi-sor"]), 3)
+                    self.assertEqual(kur.main(["--gecmisi-tasi"]), 3)
+                    kayitlar.assert_not_called()
+                    kisayollar.assert_not_called()
+                    metin = yazilan.call_args_list[0].args[0]
+                    self.assertEqual(metin, ortak.GECMIS_TASINAMADI[dil].format(yol=eski))
+                    self.assertEqual(liste(eski), ["Taşınamayan"])
+            # Yer düzelince taşınır ve kapı açılır.
+            with mock.patch.object(ortak, "ESKI_MASA_GECMISI", eski), \
+                    mock.patch.object(ortak, "MASA_GECMISI", t / "ev" / "masa-gecmisi"), \
+                    mock.patch.object(ortak, "gunluk"):
+                self.assertEqual(kur.main(["--gecmisi-tasi"]), 0)
+            self.assertEqual(liste(t / "ev" / "masa-gecmisi"), ["Taşınamayan"])
+
+    def test_kaldir_cmd_3te_klasoru_silmez(self):
+        satirlar = kur.kaldir_cmd_metni().split("\r\n")
+        dur = satirlar.index("if errorlevel 3 (pause & exit /b 3)")
+        self.assertIn("kur --kaldir --gecmisi-sor", satirlar[dur - 1])
+        self.assertIn("rmdir /s /q", satirlar[dur + 1], "rmdir yalnız kapıdan sonra")
+
+    def test_iss_kaldirma_kapisi(self):
+        iss = ISS.read_bytes().decode("utf-8-sig")
+        kod = iss[iss.index("function InitializeUninstall"):]
+        kod = kod[:kod.index("\nend;\n") + 6]
+        self.assertIn("kur --gecmisi-tasi", kod)
+        self.assertRegex(kod, r"(?s)if EskiGecmisKaldi then\s+begin.*SuppressibleMsgBox\(FmtMessage\(CustomMessage\("
+                              r"'GecmisTasinamadi'\).*Result := False;", "kayıt kalırsa kaldırma başlamaz")
+        self.assertIn("FindFirst(ExpandConstant('{app}\\veri\\masa-gecmisi\\2*.json')", iss)
+        # [Code] içindeki { } açıklamaları iç içe olamaz: açıklamada '{app}' yazmak açıklamayı erken kapatır.
+        govde = re.sub(r"'[^'\n]*'", "''", iss[iss.index("[Code]"):])
+        derinlik = 0
+        for c in govde:
+            if c == "{":
+                self.assertEqual(derinlik, 0, "iç içe { } açıklaması")
+                derinlik += 1
+            elif c == "}":
+                derinlik = 0
+
+    @unittest.skipUnless(os.name == "posix" and os.geteuid() != 0, "sh ve dosya izinleri: macOS ve Linux, root değil")
+    def test_mac_betigi_kayit_kalirsa_hicbir_sey_silmez(self):
+        """KALDIR.command gerçek sh ile: yeni yer yazılamıyor (izin), eski yerde kayıt var, geçmiş sorusuna "sil"
+        denmiş. kur --kaldir 3 döner; kurulum klasörü, eski kayıt ve geçmiş klasörü yerinde; neden penceresi çıkar."""
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            ev, kok = t / "ev", t / "kok"
+            gecmis = ev / ".arthurlegal" / "masa-gecmisi"
+            kayit_yaz(gecmis, "Yeni yerde")
+            kayit_yaz(kok / "veri" / "masa-gecmisi", "3.6.0'dan kalan")
+            (kok / "runtime" / "bin").mkdir(parents=True)
+            os.symlink(sys.executable, kok / "runtime" / "bin" / "python3")
+            (kok / "bin").mkdir()
+            (kok / "bin" / "al.py").write_text(
+                "import sys\n"
+                f"sys.path.insert(0, {str(BURASI / 'istemci')!r})\n"
+                "import kur\nkur.run_anahtari = lambda yaz: None\n"
+                "assert sys.argv[1] == 'kur'\nsys.exit(kur.main(sys.argv[2:]))\n", encoding="utf-8")
+            pencereler = t / "pencereler.txt"
+            sahte = t / "osascript"
+            sahte.write_text(
+                "#!/bin/sh\n"
+                f'printf "%s\\n---\\n" "$2" >> {shlex_quote(str(pencereler))}\n'
+                'case "$2" in\n'
+                '  *"Masa geçmişi de silinsin mi"*) echo "Evet, sil" ;;\n'
+                '  *"Kaldırma durduruldu"*) echo "Tamam" ;;\n'
+                '  *notification*) ;;\n'
+                '  *) echo "Kaldır" ;;\n'
+                "esac\n", encoding="utf-8")
+            sahte.chmod(0o755)
+            betik = mac.kaldirma_betigi(kok, "ArthurLegal", "tr", gecmis).replace("/usr/bin/osascript", str(sahte))
+            env = {**ENV, "HOME": str(ev), "USERPROFILE": str(ev), "ARTHURLEGAL_KOK": str(kok),
+                   "CODEX_HOME": str(t / "codex"), "ARTHURLEGAL_PROJE_KOKU": str(t / "projeler")}
+            gecmis.chmod(0o500)
+            try:
+                r = subprocess.run(["sh", "-c", betik], env=env, capture_output=True, text=True, encoding="utf-8")
+            finally:
+                gecmis.chmod(0o700)
+            self.assertEqual(r.returncode, 3, r.stdout + r.stderr)
+            self.assertTrue((kok / "bin" / "al.py").exists(), "kurulum klasörü silinmedi")
+            self.assertEqual(liste(kok / "veri" / "masa-gecmisi"), ["3.6.0'dan kalan"])
+            self.assertEqual(liste(gecmis), ["Yeni yerde"], "\"sil\" denmiş olsa da geçmiş klasörü silinmedi")
+            goruntu = pencereler.read_text(encoding="utf-8")
+            self.assertIn("Kaldırma durduruldu; hiçbir şey silinmedi.", goruntu)
+            self.assertIn(str(kok / "veri" / "masa-gecmisi"), goruntu)
+            self.assertNotIn("notification", goruntu, "\"kaldırıldı\" bildirimi çıkmaz")
+
+
+def shlex_quote(metin: str) -> str:
+    import shlex
+    return shlex.quote(metin)
 
 
 if __name__ == "__main__":

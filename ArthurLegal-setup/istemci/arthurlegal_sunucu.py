@@ -814,7 +814,11 @@ def masa_gecmisi():
                 ortak.gunluk("gecmis", f"eski yerden taşındı: {sonuc}")
         except OSError as e:
             ortak.gunluk("gecmis", f"eski yerden taşınamadı: {e!r}")
-        _GECMIS = al_arayuz.Gecmis(str(ortak.MASA_GECMISI))
+        yer = ortak.MASA_GECMISI
+        if yer is None:   # ev klasörü bulunamadı (ortak.gecerli_ev): masa eski yere yazar; kaldırıcı o zaman durur
+            ortak.gunluk("gecmis", "ev klasörü bulunamadı; masa geçmişi kurulum klasöründe (veri/masa-gecmisi)")
+            yer = ortak.ESKI_MASA_GECMISI
+        _GECMIS = al_arayuz.Gecmis(str(yer))
     return _GECMIS
 
 

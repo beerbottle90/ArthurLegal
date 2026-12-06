@@ -422,6 +422,9 @@ az.Baglaniyor_ikisi=Claude Desktop-a və ChatGPT-yə qoşulur...
 en.GecmisSilinsinMi=Delete the desk history too?%n%nThe questions, answers and research on the History screen of the ArthurLegal desk are kept in a separate folder on this computer:%n%1%n%nIf you answer No, they stay and appear on the History screen when you install ArthurLegal again. If you answer Yes, only this folder is deleted; this cannot be undone.
 tr.GecmisSilinsinMi=Masa geçmişi de silinsin mi?%n%nArthurLegal Masası'nın Geçmiş ekranındaki sorular, cevaplar ve araştırmalar bu bilgisayarda ayrı bir klasörde durur:%n%1%n%nHayır derseniz kalır; ArthurLegal'i yeniden kurduğunuzda Geçmiş ekranında görünür. Evet derseniz yalnız bu klasör silinir; geri alınamaz.
 az.GecmisSilinsinMi=Masanın tarixçəsi də silinsin?%n%nArthurLegal Masasının Tarixçə ekranındakı suallar, cavablar və araşdırmalar bu kompüterdə ayrıca qovluqda saxlanılır:%n%1%n%nXeyr desəniz, qalır; ArthurLegal-ı yenidən quraşdırdığınızda Tarixçə ekranında görünür. Bəli desəniz, yalnız bu qovluq silinir; geri qaytarıla bilməz.
+en.GecmisTasinamadi=Uninstall stopped; nothing was deleted.%n%nSome desk history records could not be moved to their new place and are still in the installation folder:%n%1%n%nDeleting the installation folder would have deleted them too. Free some disk space, fix the folder's permissions or restart the computer, then uninstall ArthurLegal again. If you like, copy the records somewhere else first.
+tr.GecmisTasinamadi=Kaldırma durduruldu; hiçbir şey silinmedi.%n%nMasa geçmişindeki bazı kayıtlar yeni yerine taşınamadı ve hâlâ kurulum klasöründe:%n%1%n%nKurulum klasörü silinseydi bu kayıtlar da silinirdi. Diskte yer açın, klasörün izinlerini düzeltin ya da bilgisayarı yeniden başlatın; sonra ArthurLegal'i yeniden kaldırın. İsterseniz kayıtları önce başka bir yere kopyalayın.
+az.GecmisTasinamadi=Silmə dayandırıldı; heç nə silinmədi.%n%nMasanın tarixçəsindəki bəzi qeydlər yeni yerinə köçürülə bilmədi və hələ quraşdırma qovluğundadır:%n%1%n%nQuraşdırma qovluğu silinsəydi, bu qeydlər də silinərdi. Diskdə yer açın, qovluğun icazələrini düzəldin və ya kompüteri yenidən başladın; sonra ArthurLegal-ı yenidən silin. İstəsəniz, qeydləri əvvəlcə başqa yerə köçürün.
 
 [Files]
 Source: "{#Kaynak}\runtime\*"; DestDir: "{app}\runtime"; Flags: ignoreversion recursesubdirs createallsubdirs
@@ -1497,5 +1500,39 @@ begin
       Log('Masa geçmişi silindi (kullanıcı istedi)')
     else
       Log('Masa geçmişi silinemedi');
+  end;
+end;
+
+{ Kaldırma kapısı (T078 F4): kurulum klasörünün veri\masa-gecmisi'nde 3.6.0 ve öncesinin kaydı varsa önce
+  kur --gecmisi-tasi onları yeni yere taşır. Taşınamayan kayıt kalırsa (klasör silinince onlar da giderdi) kaldırma hiç başlamaz: hiçbir şey
+  silinmez, neden ve klasör gösterilir (sessiz kaldırmada /SUPPRESSMSGBOXES ile gösterilmeden). Bu kod yalnız bu
+  kaldırıcıdadır; güncelleyiciyle gelen sürümlerde eski unins000.exe kalır (bilinen sınır). }
+function EskiGecmisKaldi: Boolean;
+var
+  Bulunan: TFindRec;
+begin
+  Result := FindFirst(ExpandConstant('{app}\veri\masa-gecmisi\2*.json'), Bulunan);
+  if Result then
+    FindClose(Bulunan);
+end;
+
+function InitializeUninstall(): Boolean;
+var
+  Sonuc: Integer;
+begin
+  Result := True;
+  if not EskiGecmisKaldi then
+    Exit;
+  if Exec(ExpandConstant('{app}\runtime\python.exe'), '-B "' + ExpandConstant('{app}\bin\al.py') + '" kur --gecmisi-tasi',
+          '', SW_HIDE, ewWaitUntilTerminated, Sonuc) then
+    Log('kur --gecmisi-tasi çıkış kodu ' + IntToStr(Sonuc))
+  else
+    Log('kur --gecmisi-tasi çalışmadı');
+  if EskiGecmisKaldi then
+  begin
+    Log('Kaldırma durdu: kurulum klasöründe taşınamayan masa kaydı var');
+    SuppressibleMsgBox(FmtMessage(CustomMessage('GecmisTasinamadi'), [ExpandConstant('{app}\veri\masa-gecmisi')]),
+                       mbCriticalError, MB_OK, IDOK);
+    Result := False;
   end;
 end;

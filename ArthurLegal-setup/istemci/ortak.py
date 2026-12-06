@@ -340,12 +340,27 @@ def uyap_ozeti() -> dict:
     return sonuc
 
 
+def gecerli_ev(ham: str, yol_sinifi=Path) -> Path | None:
+    """Ev klasörü (os.path.expanduser("~")) güvenilir mi: boşsa, çözülmediyse ("~"), göreliyse ya da diskin köküyse None.
+    macOS'ta HOME="" kökü ("/"), Windows'ta USERPROFILE="" boş dizgeyi (çalışma klasörüne göreli yol) verir; masa geçmişi
+    o zaman yeni yere taşınmaz ve silinmez (T078 F3)."""
+    if not ham or ham.startswith("~"):
+        return None
+    ev = yol_sinifi(ham)
+    if not ev.is_absolute() or ev == yol_sinifi(ev.anchor):
+        return None
+    return ev
+
+
 # Masa geçmişi (al_gecmis, al_masaya_yaz, doğrulama kaydı; T078, A85): kurulum klasörünün DIŞINDA, kullanıcının ev
 # klasöründe, UYAP verisinin yanında. Kaldırıcı ({app}, KALDIR.cmd, KALDIR.command) kurulum kökünü siler, bunu silmez;
 # silmek isteyen avukat kaldırırken açıkça "Evet" der. AppData altında değil: Claude Desktop'un Windows paketi (MSIX)
 # AppData'ya yazılanı kendi klasörüne yönlendirebilir (2026-11-24); Hafıza kasası da ev klasöründedir ve çalışır.
 # 3.6.0 ve öncesi kurulum kökündeki veri/masa-gecmisi'ne yazıyordu (ESKI_MASA_GECMISI); masa_gecmisini_tasi oradan alır.
-MASA_GECMISI = Path.home() / ".arthurlegal" / "masa-gecmisi"
+_EV = gecerli_ev(os.path.expanduser("~"))
+# Ev klasörü bulunamazsa None: taşıma yapılmaz (kayıtlar eski yerde kalır), masa eski yere yazar, kaldırıcılar kurulum
+# klasöründe kayıt kaldığı için durur (eski_gecmis_sayisi), "sil" cevabı hiçbir şey silmez.
+MASA_GECMISI = _EV / ".arthurlegal" / "masa-gecmisi" if _EV else None
 ESKI_MASA_GECMISI = VERI / "masa-gecmisi"
 _GECMIS_KAYDI = re.compile(r"^\d{8}-\d{6}-[0-9a-f]{6}\.json$")   # al_arayuz.Gecmis'in kayıt dosyası adı
 # Kaldırırken sorulan soru (KALDIR.cmd konsolu, macOS KALDIR.command penceresi; Windows kaldırıcısındaki karşılığı
@@ -364,6 +379,22 @@ GECMIS_SORUSU = {
 }
 GECMIS_DUGMELERI = {"tr": ("Hayır, kalsın", "Evet, sil"), "en": ("No, keep it", "Yes, delete"),
                     "az": ("Xeyr, qalsın", "Bəli, sil")}   # (varsayılan, sil)
+# Kaldırma durduğunda (T078 F4): kur --kaldir taşımadan sonra kurulum klasöründe (eski yer) kayıt kalırsa hiçbir şey
+# silinmez. KALDIR.cmd konsolu ve KALDIR.command penceresi bunu gösterir; Inno karşılığı [CustomMessages] GecmisTasinamadi.
+GECMIS_TASINAMADI = {
+    "tr": "Kaldırma durduruldu; hiçbir şey silinmedi.\n\nMasa geçmişindeki bazı kayıtlar yeni yerine taşınamadı ve "
+          "hâlâ kurulum klasöründe:\n{yol}\n\nKurulum klasörü silinseydi bu kayıtlar da silinirdi. Diskte yer açın, "
+          "klasörün izinlerini düzeltin ya da bilgisayarı yeniden başlatın; sonra ArthurLegal'i yeniden kaldırın. "
+          "İsterseniz kayıtları önce başka bir yere kopyalayın.",
+    "en": "Uninstall stopped; nothing was deleted.\n\nSome desk history records could not be moved to their new place "
+          "and are still in the installation folder:\n{yol}\n\nDeleting the installation folder would have deleted "
+          "them too. Free some disk space, fix the folder's permissions or restart the computer, then uninstall "
+          "ArthurLegal again. If you like, copy the records somewhere else first.",
+    "az": "Silmə dayandırıldı; heç nə silinmədi.\n\nMasanın tarixçəsindəki bəzi qeydlər yeni yerinə köçürülə bilmədi "
+          "və hələ quraşdırma qovluğundadır:\n{yol}\n\nQuraşdırma qovluğu silinsəydi, bu qeydlər də silinərdi. Diskdə "
+          "yer açın, qovluğun icazələrini düzəldin və ya kompüteri yenidən başladın; sonra ArthurLegal-ı yenidən silin. "
+          "İstəsəniz, qeydləri əvvəlcə başqa yerə köçürün.",
+}
 
 
 def _gecmis_dizini(klasor: Path):
@@ -405,7 +436,7 @@ def masa_gecmisini_tasi(eski: Path | None = None, yeni: Path | None = None) -> d
     dosyalarından yeniden kurar. (3) eski yerde yalnız doğrulanmış kayıt silinir, dizin en son. Yarıda kesilirse bir
     sonraki çağrı kaldığı yerden tamamlar: her adım tekrarlanabilir. 90 gün ve 2.000 kayıt sınırını Gecmis uygular.
     Sonuç yalnız sayılardır (günlüğe yazılabilir; kayıt içeriği yoktur)."""
-    eski, yeni = Path(eski or ESKI_MASA_GECMISI), Path(yeni or MASA_GECMISI)
+    eski, yeni = Path(eski or ESKI_MASA_GECMISI), yeni or MASA_GECMISI
     sonuc = {"tasinan": 0, "ayni": 0, "korunan": 0, "kalan": 0}
     try:
         adlar = sorted(a for a in os.listdir(eski) if _GECMIS_KAYDI.match(a))
@@ -413,10 +444,18 @@ def masa_gecmisini_tasi(eski: Path | None = None, yeni: Path | None = None) -> d
         return sonuc
     if not adlar and not (eski / "dizin.json").exists():
         return sonuc
+    if yeni is None:   # ev klasörü bulunamadı (gecerli_ev): hiçbir şey yazılmaz, eski kayıtlar yerinde kalır
+        sonuc["kalan"] = len(adlar)
+        return sonuc
+    yeni = Path(yeni)
     if eski.resolve() == yeni.resolve():
         return sonuc
-    yeni.mkdir(parents=True, exist_ok=True)
-    onceden_vardi = any(_GECMIS_KAYDI.match(a) for a in os.listdir(yeni))
+    try:
+        yeni.mkdir(parents=True, exist_ok=True)
+        onceden_vardi = any(_GECMIS_KAYDI.match(a) for a in os.listdir(yeni))
+    except OSError:    # yeni yer yazılamıyor: eski kayıtlar yerinde kalır, bir sonraki çağrı yeniden dener
+        sonuc["kalan"] = len(adlar)
+        return sonuc
     dogrulanan = []
     for ad in adlar:
         kaynak, hedef, kimlik = eski / ad, yeni / ad, ad[:-5]
@@ -454,6 +493,15 @@ def masa_gecmisini_tasi(eski: Path | None = None, yeni: Path | None = None) -> d
         except OSError:
             pass
     return sonuc
+
+
+def eski_gecmis_sayisi(eski: Path | None = None) -> int:
+    """Eski yerde (kurulum kökü, veri/masa-gecmisi) kalan masa kaydı sayısı. Sıfır değilse kaldırıcılar kurulum
+    klasörünü silmez (kur --kaldir ve kur --gecmisi-tasi 3 döner; T078 F4)."""
+    try:
+        return sum(1 for a in os.listdir(eski or ESKI_MASA_GECMISI) if _GECMIS_KAYDI.match(a))
+    except OSError:
+        return 0
 
 
 _ACIK_ANAHTAR = re.compile(r"[0-9a-fA-F]{64}")

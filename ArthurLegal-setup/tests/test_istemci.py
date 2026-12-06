@@ -3516,7 +3516,8 @@ class MacKurulumTesti(unittest.TestCase):
         import mac
         metin = mac.kaldirma_betigi(PurePosixPath("/Users/a b/Library/Application Support/ArthurLegal"), 'Örnek "Büro"', "tr")
         self.assertIn("KOK='/Users/a b/Library/Application Support/ArthurLegal'", metin)
-        self.assertIn('kur --kaldir\nrm -rf "$KOK"\n', metin)
+        # kur --kaldir 3 dönerse (kurulum klasöründe taşınamayan masa kaydı, T078 F4) klasör silinmez.
+        self.assertRegex(metin, r'(?s)kur --kaldir\n(#[^\n]*\n)?if \[ \$\? -eq 3 \]; then\n.*?\n  exit 3\nfi\nrm -rf "\$KOK"\n')
         self.assertIn('Örnek \\"Büro\\"', metin, "AppleScript dizgesinde tırnak kaçışlı")
         self.assertIn("Kaldır", metin)
         self.assertIn("Uninstall", mac.kaldirma_betigi(PurePosixPath("/k"), "ArthurLegal", "en"))
