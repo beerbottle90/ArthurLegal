@@ -67,7 +67,7 @@ Talep şart, otomatik gelmez. **İki şart birlikte:**
 tr_ictihat_ara(query="<konu> iptal yürütmenin durdurulması",
   chamber="13. Daire" /* EPDK/Rekabet */ veya "10. Daire"/"14. Daire" /* ÇED/çevre */,
   date_from="2022-01-01")
-tr_kurum_karari_ara (kurum="rekabet") / tr_kurum_karari_ara (kurum="kvkk")  /* kurum birincil; KİK kararları Arthur MCP'de YOK: kullanıcıya söyle, karar metnini iste */
+tr_kurum_karari_ara (kurum="rekabet") / tr_kurum_karari_ara (kurum="kvkk")  /* kurum birincil; KİK yalnız resmî bağlantı: tr_kurum_karari_ara(kurum="kik") EKAP sorgu bağlantısını verir, karar metnini kullanıcıdan iste (A123) */
 ```
 Yalnızca çekileni dilekçeye işle: `[Arthur TR — Danıştay 13.D — Esas/Karar — GG.AA.YYYY]`.
 

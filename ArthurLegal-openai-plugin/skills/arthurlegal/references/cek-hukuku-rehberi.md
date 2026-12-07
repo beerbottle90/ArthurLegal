@@ -1,4 +1,4 @@
-# Çek Cumhuriyeti Hukuku: Kullanım Rehberi (yalnız bağlantı)
+# Çek Cumhuriyeti Hukuku: Kullanım Rehberi (mevzuat ve mahkeme kararları canlı)
 
 > **[Müvekkil] neden gerekli?** Çek Cumhuriyeti AB üyesi; Çek hukukunu governing law seçen
 > sözleşmeler, Çek şirket yapıları (s.r.o. / a.s.), Prague ICC/SAC tahkimi, Çek enerji
@@ -6,19 +6,30 @@
 
 ---
 
-## Durum: yalnız bağlantı (07.12.2026)
+## Durum: mevzuat ve alt derece mahkeme kararları canlı, yüksek mahkemeler yalnız bağlantı (07.12.2026)
 
-Bu yargı çevresinde Arthur metin getirmez. 07.12.2026 canlı denemesinde rehberin dayandığı üçüncü kişi bağlayıcısı (`sbirka-mcp.fastmcp.app`, Arthur'un değil) 401 "Bearer token required" döndü; resmî portal `e-sbirka.cz` adresinden `e-sbirka.gov.cz`'ye taşınmış ve sayfalar JavaScript kabuğu; bağlı veri sayfasında Občanský zákoník § 2910 metni iki adımda gelmedi; Anayasa Mahkemesi arama sistemi (NALUS) form gönderimi istiyor. Portalın kendi `llms.txt` dosyası yapay zekâ istemcilerini resmî REST API'ye (anahtar başvuruyla) ve gecelik açık veriye yönlendiriyor. Bu yüzden çevre "Rehberle" kapsam listesinden çıktı (karar A111); bu dosya yalnız bağlantı ve kavramsal not olarak durur.
+**Canlı araçlar.** Arthur MCP üç araçla resmî açık veriden metni sorgu anında getirir (v3.7.0, A112; 07.12.2026'da `/mcp` ve `/openai/mcp` araç listesinde üçü de var):
 
-Soru bu çevreye dokunduğunda model:
-1. Resmî bağlantıyı verir:
-   * Mevzuat: https://e-sbirka.gov.cz/
-   * Anayasa Mahkemesi: https://nalus.usoud.cz/
-2. Şu satırı aynen yazar: `UYARI: veri çekilemedi, teyidiniz gerekli: https://e-sbirka.gov.cz/`
-3. Kullanıcıdan ilgili kanun maddesini ya da karar metnini sohbete yapıştırmasını ister; analizi yalnız yapıştırılan metne dayandırır.
-4. Model bilgisinden madde metni ya da karar alıntısı yazmaz; web erişimi ile bu portalları denemez, sayfa açılsa bile metin gelmediyse "açıldı" demez.
+| Araç | Kaynak | Ne yapar |
+|---|---|---|
+| `cz_get_act` | e-Sbírka (İçişleri Bakanlığı, Kanunlar Derlemesi), açık veri SPARQL ucu | Yıl ve numarayla kanun (89/2012 Sb. için `year=2012`, `number=89`): resmî künye, bütün sürümler ve yürürlük tarihleri, bugün (ya da `in_force_on` tarihinde, ya da adı verilen `version`) yürürlükte olan sürüm, ELI ve e-Sbírka bağlantısı; kanunun tamamı ya da tek paragraf (`paragraph="2910"`). Açık veri her sürümün metnini taşımaz; taşımıyorsa cevap bunu uyarıyla söyler. |
+| `cz_court_decisions_by_date` | rozhodnuti.justice.cz (Adalet Bakanlığı açık verisi) | Bir günde yayımlanan ilçe (okresní), bölge (krajský) ve vrchní mahkeme kararları, sayfa başına 100; o sayfada mahkeme adı, anahtar kelime ve atıf yapılan hüküm (`provision='89/2012'`) ile süzülür. Kaynakta serbest metin araması yok. Her kayıt esas no, mahkeme, ECLI, konu ve `decision_id` taşır. |
+| `cz_get_court_decision` | aynı kaynak | `decision_id` ile kararın anonimleştirilmiş tam metni (başlık, hüküm, gerekçe); uzun metin dilimlerle gelir. |
 
-Üçüncü kişi bağlayıcısı (Sbírka MCP) kullanıcı kendi model hesabına eklemişse onun araçları kullanılabilir; Arthur bu bağlayıcıyı kurmaz ve önermez.
+Akış:
+1. Kanun maddesi: `cz_get_act(year, number, paragraph)`; atıfta aracın `citation` alanını (ör. "89/2012 Sb., § 2910, ve znění účinném od 1. 1. 2026") ve `source_url` bağlantısını aynen kullanın. Derlenmiş sürüm bilgilendirme amaçlıdır (informativní znění); bağlayıcı metin Sbírka zákonů'de yayımlanandır, bunu aracın notu gibi kullanıcıya söyleyin.
+2. Mahkeme kararı: tarih bilinmeden arama yapılamaz; kullanıcıdan karar ya da yayım tarihini alın, `cz_court_decisions_by_date` ile süzün, `cz_get_court_decision` ile metni okuyun.
+3. Araç hata ya da `found: false` döndürürse metni model bilgisinden yazmayın; aracın `uyari` satırını ve bağlantısını aynen verin.
+
+**Yüksek mahkemeler (yalnız bağlantı).** Anayasa Mahkemesi (NALUS), Yargıtay (Nejvyšší soud) ve Yüksek İdare Mahkemesi (Nejvyšší správní soud) kararları için Arthur'da araç yok; NALUS form gönderimi istiyor (07.12.2026, karar A111). Bu kararlarda model:
+1. Resmî bağlantıyı verir: https://nalus.usoud.cz/
+2. Şu satırı aynen yazar: `UYARI: veri çekilemedi, teyidiniz gerekli: https://nalus.usoud.cz/`
+3. Kullanıcıdan karar metnini sohbete yapıştırmasını ister; analizi yalnız yapıştırılan metne dayandırır.
+4. Model bilgisinden karar alıntısı yazmaz; web erişimi ile portalı denemez.
+
+Arthur MCP bağlı değilse (araçlar görünmüyorsa) mevzuat için de aynı dört adım uygulanır, bağlantı https://e-sbirka.gov.cz/ olur.
+
+Eski rehberin dayandığı üçüncü kişi bağlayıcısı (`sbirka-mcp.fastmcp.app`, Arthur'un değil) 07.12.2026'da 401 döndü; Arthur bu bağlayıcıyı kurmaz ve önermez, resmî kaynağı kendi `cz_` araçlarıyla okur (A112, A113).
 
 Aşağıdaki notlar bağlam içindir, kaynak değildir.
 
@@ -40,7 +51,7 @@ Aşağıdaki notlar bağlam içindir, kaynak değildir.
 ## Örnek kanun numaraları
 
 Kanunlar `{numara}/{yıl} Sb.` biçiminde anılır (ör. 89/2012 Sb. Medeni Kanun, 90/2012 Sb. Şirketler Kanunu).
-Bağlantı kalıbı: `https://e-sbirka.gov.cz/eli/cz/sb/{yıl}/{numara}` (kullanıcı tarayıcıda açar).
+Metin için `cz_get_act(year={yıl}, number={numara})`. Bağlantı kalıbı: `https://e-sbirka.gov.cz/eli/cz/sb/{yıl}/{numara}` (kullanıcı tarayıcıda açar).
 
 ---
 
@@ -61,10 +72,12 @@ Bağlantı kalıbı: `https://e-sbirka.gov.cz/eli/cz/sb/{yıl}/{numara}` (kullan
 
 ## Atıf disiplini
 
+- `cz_get_act` ile: `[CZ Mevzuat, Arthur (e-Sbírka), {aracın citation alanı}, GG.AA.YYYY]`
+- `cz_get_court_decision` ile: `[CZ Mahkeme, Arthur (rozhodnuti.justice.cz), {mahkeme}, {esas no}, {ECLI}, GG.AA.YYYY]`
 - `[CZ Mevzuat — kullanıcı sağladı (e-Sbírka) — Zákon č. {no}/Sb. § {madde} — GG.AA.YYYY]`
 - `[CZ Anayasa Mah. — kullanıcı sağladı (NALUS) — Nález {ref} — GG.AA.YYYY]`
 
-**Asla:** Kullanıcının yapıştırmadığı Çek mevzuatını `[CZ Mevzuat]` etiketiyle gösterme →
+**Asla:** Araçla çekilmemiş ya da kullanıcının yapıştırmadığı Çek mevzuatını `[CZ Mevzuat]` etiketiyle gösterme;
 `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` kullan.
 
 ---
@@ -72,8 +85,9 @@ Bağlantı kalıbı: `https://e-sbirka.gov.cz/eli/cz/sb/{yıl}/{numara}` (kullan
 ## Sınırlamalar
 
 - **Yalnızca Çekçe:** Tam metin çeviri modele kalır; kritik metinlerde `[review]` ekle.
-- **Metin yolu yok:** resmî portal JavaScript kabuğu; web erişimi denenmez.
-- **Güncellik:** e-Sbírka resmî kaynaktır; kullanıcının yapıştırdığı metnin tarihini sor.
+- **web erişimi yok:** resmî portal JavaScript kabuğu; metin yalnız `cz_` araçlarıyla ya da kullanıcıdan gelir.
+- **Karar araması tarihe bağlı:** kaynakta serbest metin araması yok; Anayasa Mahkemesi, Yargıtay ve Yüksek İdare Mahkemesi kararları kapsam dışı.
+- **Güncellik:** e-Sbírka resmî kaynaktır; aracın döndürdüğü sürüm tarihini, kullanıcının yapıştırdığı metinde de tarihini belirt.
 
 ---
 
@@ -81,7 +95,8 @@ Bağlantı kalıbı: `https://e-sbirka.gov.cz/eli/cz/sb/{yıl}/{numara}` (kullan
 
 - Bu rehber **v1.2.0** (*Sırbistan + Çek Cumhuriyeti Entegrasyonu*) ile eklendi.
 - 07.12.2026 canlı denemesi: üçüncü kişi bağlayıcısı 401, portal yeni adreste JS kabuğu; yalnız bağlantıya çevrildi (A111, T091).
+- 07.12.2026, v3.7.0: Arthur'un kendi `cz_` araçları (e-Sbírka açık verisi ve rozhodnuti.justice.cz) canlıda; mevzuat ve alt derece mahkeme kararları canlı, yüksek mahkemeler yalnız bağlantı (A112).
 
 ---
 
-*Son güncelleme: 31.05.2026, v1.2.0. 07.12.2026'da yalnız bağlantı.*
+*Son güncelleme: 07.12.2026, v3.7.0 `cz_` araçları.*

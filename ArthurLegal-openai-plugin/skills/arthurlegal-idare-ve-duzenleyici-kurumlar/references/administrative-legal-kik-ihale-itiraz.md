@@ -119,7 +119,8 @@ Ekler:
 ### 4. Arthur MCP (`tr_`)
 
 ```
-# KİK Arthur MCP'de YOK (EKAP v2 API 500 döndürüyor); yalnız isteğe bağlı TR Legal MCP kuruluysa:
+# KİK karar metni Arthur MCP'de yok: tr_kurum_karari_ara(kurum="kik") yalnız EKAP sorgu bağlantılarını verir (A123).
+# Karar metni yalnız isteğe bağlı TR Legal MCP kuruluysa:
 kurum_karari_ara(
   kurum="kik",
   keywords="<konu>",
