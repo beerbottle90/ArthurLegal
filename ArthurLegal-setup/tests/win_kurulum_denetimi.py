@@ -206,7 +206,9 @@ def baslangic_ve_simgeleri_denetle() -> None:
                                                         "baslangic-en.html", "baslangic-az.html")),
             "Inter dosyaları, OFL lisansı ve AZ, EN sayfaları yerinde")
     masa = _bizim_simgeler(MASAUSTU)
-    denetle(any(a.startswith("Arthur ") and "·" not in a for a in masa), f"masaüstünde ana simge Arthur: {masa}")
+    # Ana simgenin adı pakete göre: Hukuk Bürosu ve Kurumsal "Arthur <sürüm>", Hâkim ve kalem "Arthur · Courthouse".
+    denetle(bool(masa) and all(a.startswith("Arthur ") for a in masa),
+            f"masaüstünde Arthur adlı simgeler: {masa}")
     denetle(not [a for a in masa if a.startswith("ArthurLegal")], "masaüstünde ArthurLegal adlı simge yok")
     denetle(_bizim_simgeler(PROGRAMLAR / "Arthur"), f"Başlat menüsü klasörü: {PROGRAMLAR / 'Arthur'}")
     denetle(not (PROGRAMLAR / "ArthurLegal").exists(), "ArthurLegal adlı Başlat menüsü klasörü yok")
