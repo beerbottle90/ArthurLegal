@@ -5,6 +5,8 @@ hata verir. GitHub Actions'ta (.github/workflows/macos-kurulum.yml) çalışır;
     python3 tests/mac_kurulum_denetimi.py adliye,tapu,mask --mask     ArthurMask'i kurar ve denetler (~1,2 GB indirir)
     python3 tests/mac_kurulum_denetimi.py adliye,tapu,mask --kaldir   kaldırır ve geride bir şey kalmadığını denetler;
                                                                        masa geçmişi kaldırıp yeniden kurunca durur (T078)
+    python3 tests/mac_kurulum_denetimi.py --on-secim                  kurulumdan önce: ilk kurulumun ön seçimini
+                                                                       Installer'ın kendisine sorar (A107, T086)
 
 Denetlenenler: kurulum günlüğü, işlemciye uyan Python ve HTTPS, modül seçimi, Claude Desktop kaydı, uygulamalar ve
 masaüstü takma adları, kaldırma betiği, oturum açılışı güncellemesi (LaunchAgent), başlangıç sayfası, Courthouse
@@ -32,6 +34,7 @@ CLAUDE = EV / "Library" / "Application Support" / "Claude" / "claude_desktop_con
 AJAN = EV / "Library" / "LaunchAgents" / "com.arthurlegal.guncelleme.plist"
 BURASI = Path(__file__).resolve().parents[1]
 PAKETLER = ("hukuk-burosu", "kurumsal", "adliye", "akademisyen", "profesyonel", "bireysel")
+KIMLIKLER = ("avukat", "sirket", "adliye", "akademisyen", "profesyonel", "bireysel")  # ortak.KIMLIKLER
 HAFIZA = EV / "ArthurLegal-Hafiza" / "🔮 850-Companion"  # ArthurLegal Hafıza'nın kasası (Beyin düzeni)
 GECMIS = EV / ".arthurlegal" / "masa-gecmisi"   # masa geçmişi, kurulum klasörünün dışında (ortak.MASA_GECMISI, T078)
 ESKI_GECMIS = KOK / "veri" / "masa-gecmisi"     # 3.6.0 ve öncesinin yeri
@@ -364,9 +367,12 @@ def gecmis_once() -> list:
 def secim_xml(isaretler: list) -> bytes:
     """Kurulum sihirbazının seçimleri (installer -applyChoiceChangesXML): onceki/ işaretleri (modül, kimlik-<kod>,
     asistan-<ad>) işaretli, arayuz-klasik işareti varsa yeni arayüz kutusu işaretsiz. İş akışının ilk kurulumundaki
-    secim.xml ile aynı biçim."""
-    secimler = [{"choiceIdentifier": i, "choiceAttribute": "selected", "attributeSetting": 1}
-                for i in isaretler if i != "arayuz-klasik"]
+    secim.xml ile aynı biçim. Önce işaretsiz kalacak kimlik ve paket kutuları yazılır: ilk kurulumda Avukat ve Hukuk
+    Bürosu önden işaretli gelir (A107, T086) ve önden seçili kimlik işaretliyken öteki kimlik kutuları soluktur."""
+    secimler = [{"choiceIdentifier": i, "choiceAttribute": "selected", "attributeSetting": 0}
+                for i in [f"kimlik-{k}" for k in KIMLIKLER] + list(PAKETLER) if i not in isaretler]
+    secimler += [{"choiceIdentifier": i, "choiceAttribute": "selected", "attributeSetting": 1}
+                 for i in isaretler if i != "arayuz-klasik"]
     if "arayuz-klasik" in isaretler:
         secimler.append({"choiceIdentifier": "arayuz-yeni", "choiceAttribute": "selected", "attributeSetting": 0})
     return plistlib.dumps(secimler)
@@ -432,13 +438,48 @@ def kaldir(secim: list) -> None:
     gecmis_sonra(beklenen)
 
 
+def on_secim() -> None:
+    """İlk kurulumun ön seçimi (A107, T086): önceki seçim yokken Installer Distribution.xml'i kendisi değerlendirir.
+    Kimsiniz? ekranında Avukat, modüllerde Hukuk Bürosu ve araçlar işaretli gelir; ArthurMask yalnız Apple Silicon ve
+    macOS 14 ve üstünde. Seçimsiz "installer -pkg" de böylece paket seçer, kurulum paket yok diye durmaz."""
+    import platform
+    print("\nİlk kurulumun ön seçimi (installer -showChoicesXML)", flush=True)
+    if not denetle(not (KOK / "onceki").exists(), "önceki seçim yok (ilk kurulum)"):
+        return
+    r = calistir(["installer", "-showChoicesXML", "-pkg", PKG, "-target", "CurrentUserHomeDirectory"], zaman=300)
+    if not denetle(r.returncode == 0, "installer -showChoicesXML"
+                   + ("" if r.returncode == 0 else f": {(r.stdout + r.stderr)[-300:]}")):
+        return
+    secili: dict = {}
+
+    def gez(ogeler):
+        for o in ogeler:
+            if isinstance(o, dict):
+                if "choiceIdentifier" in o:
+                    secili[o["choiceIdentifier"]] = bool(o.get("choiceIsSelected"))
+                gez(o.get("childItems") or [])
+    gez(plistlib.loads(r.stdout.encode("utf-8")))
+    surum = tuple(int(x) for x in (platform.mac_ver()[0] or "0").split(".")[:2])
+    mask_uygun = platform.machine() == "arm64" and surum >= (14, 0)
+    beklenen = {f"kimlik-{k}": k == "avukat" for k in KIMLIKLER}
+    beklenen.update({p: p == "hukuk-burosu" for p in PAKETLER})
+    beklenen.update({"tapu": True, "hafiza": True, "mask": mask_uygun})
+    for zorunlu in ("kimlik-avukat", "hukuk-burosu"):
+        denetle(zorunlu in secili, f"Distribution'da {zorunlu} kutusu var")
+    for kutu, deger in beklenen.items():
+        if kutu in secili:
+            denetle(secili[kutu] == deger, f"{kutu}: {'işaretli' if deger else 'işaretsiz'} (Installer: {secili[kutu]})")
+
+
 def main(argv: list) -> int:
     secim = (argv[0] if argv and not argv[0].startswith("--") else "adliye,tapu,mask").split(",")
     surum = json.loads((BURASI / "kaynaklar.json").read_text(encoding="utf-8"))["surum"]
     print(f"ArthurLegal {surum} macOS kurulumu denetleniyor: {KOK} (modüller: {', '.join(secim)}; "
           f"denetimin Python'u: {sys.executable})")
     try:
-        if "--mask" in argv:
+        if "--on-secim" in argv:
+            on_secim()
+        elif "--mask" in argv:
             mask(surum)
         elif "--kaldir" in argv:
             kaldir(secim)

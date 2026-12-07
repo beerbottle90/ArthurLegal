@@ -3947,6 +3947,91 @@ console.log(JSON.stringify(durumlar.map(d => new Function('system', 'choices', b
             with self.subTest(**d):
                 self.assertEqual({k: sonuc[k] for k in b}, b)
 
+    @unittest.skipUnless(shutil.which("node"), "Node.js yok")
+    def test_mac_betikli_kurulum_secimi(self):
+        """Betikli kurulum (installer -applyChoiceChangesXML): Installer'ın davranışı Node'da taklit edilir. Başlangıç
+        işaretleri start_selected'dan, her değişiklikten sonra selected ifadeleri sabitlenene kadar yeniden hesaplanır.
+        Soluk (enabled false) kutuya yazılan değişikliğin uygulanıp uygulanmadığı Apple belgesinde açık değil: iki
+        varsayımda da iş akışının secim.xml'i ve denetimin yeniden kurulum seçimi aynı sonucu verir (önce önden seçili
+        Avukat ve Hukuk Bürosu düşer, sonra Hâkim ve kalem seçilir). Yalnız işaret yazan eski biçimde açıkça işaretlenen
+        kimlik üstün gelir (secili_kimlik)."""
+        import importlib.util
+        import plistlib
+        import textwrap
+        import xml.etree.ElementTree as ET
+        sys.path.insert(0, str(BURASI / "yayin"))
+        import derle_macos
+        import ortak
+        with tempfile.TemporaryDirectory() as t:
+            yol = Path(t) / "Distribution.xml"
+            derle_macos.dagitim_yaz(yol, "9.9.9", list(ortak.MODULLER))
+            kok = ET.parse(yol).getroot()
+        betik = kok.find("script").text
+        ifadeler = [{c.get("id"): c.get(a) for c in kok.findall("choice") if c.get(a)}
+                    for a in ("start_selected", "selected", "enabled")]
+        akis = (BURASI.parent / ".github" / "workflows" / "macos-kurulum.yml").read_text(encoding="utf-8")
+        ci = akis[akis.index('cat > "$RUNNER_TEMP/secim.xml"'):]
+        ci = textwrap.dedent(ci[ci.index("<?xml"):ci.index("</plist>") + len("</plist>")].replace("\r\n", "\n"))
+        ci = [[d["choiceIdentifier"], d["attributeSetting"]] for d in plistlib.loads(ci.encode("utf-8"))]
+        tanim = importlib.util.spec_from_file_location("mac_denetim", BURASI / "tests" / "mac_kurulum_denetimi.py")
+        mac_denetim = importlib.util.module_from_spec(tanim)
+        tanim.loader.exec_module(mac_denetim)
+        onceki = ["adliye", "asistan-claude", "hafiza", "kimlik-adliye", "mask", "tapu"]
+        yeniden = [[d["choiceIdentifier"], d["attributeSetting"]] for d in plistlib.loads(mac_denetim.secim_xml(onceki))]
+        eski_bicim = [[i, v] for i, v in ci if v]
+        node = r"""
+const [betik, [bas, sec, acik], durumlar] = JSON.parse(require('fs').readFileSync(0, 'utf8'));
+const surum = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) { const f = (x[i] || 0) - (y[i] || 0); if (f) return f > 0 ? 1 : -1; }
+  return 0; };
+console.log(JSON.stringify(durumlar.map(d => {
+  const isaret = {}, choices = {};
+  const kutular = new Set([...Object.keys(bas), ...Object.keys(sec), ...Object.keys(acik)]);
+  for (const k of kutular) choices[k] = {get selected() { return !!isaret[k]; }};
+  const system = {env: {HOME: '/ev'}, version: {ProductVersion: '15.1'}, compareVersions: surum,
+    sysctl: a => (a == 'hw.optional.arm64' ? 1 : 0),
+    files: {fileExistsAtPath: y => d.onceki.some(o => y == '/ev/Library/Application Support/ArthurLegal/onceki/' + o)}};
+  const yap = harita => new Function('system', 'choices', betik + '\nreturn {' + Object.entries(harita).map(([k, v]) =>
+    JSON.stringify(k) + ': function (my) { return (' + v + '); }').join(', ') + '};')(system, choices);
+  const B = yap(bas), S = yap(sec), A = yap(acik);
+  const my = k => ({choice: {selected: !!isaret[k]}});
+  for (const k of kutular) isaret[k] = k in B ? !!B[k](my(k)) : false;
+  const sabitle = () => {
+    for (let n = 0; n < 20; n++) {
+      let degisti = false;
+      for (const k in S) { const v = !!S[k](my(k)); if (v !== !!isaret[k]) { isaret[k] = v; degisti = true; } }
+      if (!degisti) return;
+    }
+    throw new Error('seçim sabitlenmedi');
+  };
+  sabitle();
+  for (const [k, v] of d.xml) {
+    if (d.soluk_da_degisir || !(k in A) || A[k](my(k))) isaret[k] = !!v;
+    sabitle();
+  }
+  return isaret;
+})));
+"""
+
+        def secili(sonuc):
+            return ([k for k in ortak.KIMLIKLER if sonuc.get(f"kimlik-{k}")], [p for p in ortak.PAKETLER if sonuc.get(p)])
+        durumlar = []
+        for soluk in (False, True):
+            durumlar += [
+                ({"onceki": [], "xml": [], "soluk_da_degisir": soluk}, (["avukat"], ["hukuk-burosu"])),
+                ({"onceki": [], "xml": ci, "soluk_da_degisir": soluk}, (["adliye"], ["adliye"])),
+                ({"onceki": [], "xml": yeniden, "soluk_da_degisir": soluk}, (["adliye"], ["adliye"])),
+                ({"onceki": onceki, "xml": yeniden, "soluk_da_degisir": soluk}, (["adliye"], ["adliye"])),
+            ]
+        durumlar.append(({"onceki": [], "xml": eski_bicim, "soluk_da_degisir": True}, (["adliye"], ["hukuk-burosu", "adliye"])))
+        r = subprocess.run(["node", "-e", node], input=json.dumps([betik, ifadeler, [d for d, _ in durumlar]]),
+                           capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        for (d, b), sonuc in zip(durumlar, json.loads(r.stdout)):
+            with self.subTest(onceki=d["onceki"], xml=len(d["xml"]), soluk_da_degisir=d["soluk_da_degisir"]):
+                self.assertEqual(secili(sonuc), b)
+                self.assertTrue(sonuc["tapu"] and sonuc["hafiza"] and sonuc["mask"])
+
     def test_baslangic_sayfasi_her_dilde_turkce(self):
         import ortak
         from unittest import mock

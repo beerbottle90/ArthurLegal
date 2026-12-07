@@ -397,10 +397,18 @@ function ilk() {{
 function ilk_paket(paket) {{
   return ILK_KIMLIK != '' && KIMLIK_PAKETI[ILK_KIMLIK] == paket && ilk();
 }}
+// Seçili kimlik. Betikli kurulumda (installer -applyChoiceChangesXML) önden seçili kimlikle birlikte başka bir kimlik
+// de işaretlenebilir: açıkça işaretlenen üstün gelir, önden seçili kutu kendiliğinden düşer (T086). Sihirbazda ikisi
+// birlikte işaretlenemez (öteki kutular soluk).
 function secili_kimlik() {{
+  var bas = '';
   for (var k in KIMLIK_PAKETI)
-    try {{ if (choices['kimlik-' + k].selected) return k; }} catch (e) {{}}
-  return '';
+    try {{
+      if (!choices['kimlik-' + k].selected) continue;
+      if (!kimlik_on(k)) return k;
+      if (bas == '') bas = k;
+    }} catch (e) {{}}
+  return bas;
 }}
 function baska_kimlik(k) {{
   var s = secili_kimlik();
