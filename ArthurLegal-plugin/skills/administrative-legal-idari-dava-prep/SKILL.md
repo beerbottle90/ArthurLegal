@@ -139,7 +139,10 @@ tr_ictihat_ara(
 
 # İdari kurum birincil kararları
 tr_kurum_karari_ara(kurum="rekabet", query="<konu>")
-# KİK kararları Arthur MCP'de YOK (kurum="kik" geçersiz): kullanıcıya söyle, karar metnini iste
+# KİK: Arthur MCP'de yalnız resmî bağlantı kaynağı (A123). tr_kurum_karari_ara(kurum="kik") karar metni getirmez,
+# EKAP sorgu bağlantılarını verir (Kurul kararları, karar tutanakları, itirazen şikâyet ve yasak sorgulama;
+# EKAP insan doğrulaması arkasında, sorguyu kullanıcı kendi tarayıcısında açar). Karar metnini kullanıcıdan iste.
+# Resmî Gazete'de yayımlanan düzenleyici Kurul kararları: tr_resmi_gazete_tara(query="Kamu İhale Kurulu")
 tr_kurum_karari_ara(kurum="kvkk", query="<konu>")
 ```
 
