@@ -14,7 +14,7 @@
 ; Büroya özel kurulumda ürün adı ve simge büronun markasından gelir (derle.py, ortak.urun_adi):
 ; programlar listesi, Başlat menüsü ve kaldırma kısayolu bu adı taşır. Kurulum klasörü değişmez.
 #ifndef UrunAd
-  #define UrunAd "ArthurLegal"
+  #define UrunAd "Arthur"
 #endif
 #ifndef Simge
   #define Simge "arthurlegal.ico"
@@ -30,10 +30,10 @@
   #define TapuVar "1"
 #endif
 ; kur.py'deki _kaldir_adi ile aynı olmalı (üç dil).
-#if UrunAd == "ArthurLegal"
-  #define KaldirAdiTr "ArthurLegal'i Kaldır"
-  #define KaldirAdiEn "Uninstall ArthurLegal"
-  #define KaldirAdiAz "ArthurLegal-ı Sil"
+#if UrunAd == "Arthur"
+  #define KaldirAdiTr "Arthur'u Kaldır"
+  #define KaldirAdiEn "Uninstall Arthur"
+  #define KaldirAdiAz "Arthur-u Sil"
 #else
   #define KaldirAdiTr UrunAd + " - Kaldır"
   #define KaldirAdiEn UrunAd + " - Uninstall"
@@ -45,7 +45,7 @@ AppId={{5B7A1E2C-9D4F-4C8B-A6E3-2F1D0C9B8A71}
 AppName={#UrunAd}
 AppVersion={#Surum}
 AppVerName={#UrunAd} {#Surum}
-AppPublisher=ArthurLegal
+AppPublisher=Arthur
 AppPublisherURL=https://github.com/beerbottle90/ArthurLegal
 AppSupportURL=https://github.com/beerbottle90/ArthurLegal/issues
 VersionInfoVersion={#Surum}
@@ -103,9 +103,9 @@ en.ReadyLabel1={#UrunAd} is ready to install ({#FirmaAd}) with the modules below
 tr.ReadyLabel1={#UrunAd} kurulmaya hazır ({#FirmaAd}): aşağıdaki modüller ve araştırma bağlantısı.
 az.ReadyLabel1={#UrunAd} quraşdırılmağa hazırdır ({#FirmaAd}): aşağıdakı modullar və araşdırma bağlantısı.
 #else
-en.ReadyLabel1=Setup is ready to install ArthurLegal with the modules below and the research connector.
-tr.ReadyLabel1=Kurulum, ArthurLegal'i kurmaya hazır: aşağıdaki modüller ve araştırma bağlantısı.
-az.ReadyLabel1=Quraşdırma ArthurLegal-ı quraşdırmağa hazırdır: aşağıdakı modullar və araşdırma bağlantısı.
+en.ReadyLabel1=Setup is ready to install Arthur with the modules below and the research connector.
+tr.ReadyLabel1=Kurulum, Arthur'u kurmaya hazır: aşağıdaki modüller ve araştırma bağlantısı.
+az.ReadyLabel1=Quraşdırma Arthur-u quraşdırmağa hazırdır: aşağıdakı modullar və araşdırma bağlantısı.
 #endif
 en.ReadyLabel2a=Click Install. If you chose ArthurMask and it is not installed yet, it is downloaded (about 1 GB, a few minutes). Claude Desktop is closed if it is open, so send any message you are typing first. No administrator rights are needed; from now on updates install themselves in the background.
 en.ReadyLabel2b=Click Install. If you chose ArthurMask and it is not installed yet, it is downloaded (about 1 GB, a few minutes). Claude Desktop is closed if it is open, so send any message you are typing first. No administrator rights are needed; from now on updates install themselves in the background.
@@ -113,17 +113,18 @@ tr.ReadyLabel2a=Kur düğmesine tıklayın. ArthurMask'i seçtiyseniz ve bilgisa
 tr.ReadyLabel2b=Kur düğmesine tıklayın. ArthurMask'i seçtiyseniz ve bilgisayarda kurulu değilse indirilir (yaklaşık 1 GB, birkaç dakika). Claude Desktop açıksa kapatılır; yazdığınız bir mesaj varsa önce gönderin. Yönetici yetkisi gerekmez; güncellemeler bundan sonra arka planda kendiliğinden kurulur.
 az.ReadyLabel2a=Quraşdır düyməsinə klikləyin. ArthurMask-ı seçmisinizsə və o, kompüterdə quraşdırılmayıbsa, yüklənir (təxminən 1 GB, bir neçə dəqiqə). Claude Desktop açıqdırsa, bağlanır; yazdığınız mesaj varsa, əvvəlcə göndərin. Administrator hüquqları tələb olunmur; bundan sonra yeniləmələr arxa planda özü quraşdırılır.
 az.ReadyLabel2b=Quraşdır düyməsinə klikləyin. ArthurMask-ı seçmisinizsə və o, kompüterdə quraşdırılmayıbsa, yüklənir (təxminən 1 GB, bir neçə dəqiqə). Claude Desktop açıqdırsa, bağlanır; yazdığınız mesaj varsa, əvvəlcə göndərin. Administrator hüquqları tələb olunmur; bundan sonra yeniləmələr arxa planda özü quraşdırılır.
-en.FinishedLabel={#UrunAd} is installed.%n%nThe package icons on the desktop ({#UrunAd}, Courthouse, Academician) open the interface you chose: with the new interface, Claude Desktop with 'ArthurLegal Masası'nı aç' typed (press Enter); with the classic one, Claude Desktop and the start panel. You can also open a new chat in Claude Desktop and type your question. When Claude asks for permission the first time it uses a tool, choose 'Always allow'.%n%nTo add or remove modules or to change the interface, run this setup again.
-tr.FinishedLabel={#UrunAd} kuruldu.%n%nMasaüstündeki paket simgeleri ({#UrunAd}, Courthouse, Akademisyen) seçtiğiniz arayüzü açar: yeni arayüzde Claude Desktop 'ArthurLegal Masası'nı aç' yazılı gelir (Enter'a basın), klasikte Claude Desktop ve başlangıç paneli açılır. Claude Desktop'ta yeni bir sohbet açıp sorunuzu doğrudan da yazabilirsiniz. Claude bir aracı ilk kez kullanırken izin sorarsa 'Always allow' (Her zaman izin ver) seçin.%n%nModül eklemek, çıkarmak ya da arayüzü değiştirmek için bu kurulumu yeniden çalıştırın.
-az.FinishedLabel={#UrunAd} quraşdırıldı.%n%nİş masasındakı paket nişanları ({#UrunAd}, Courthouse, Akademik) seçdiyiniz interfeysi açır: yeni interfeysdə Claude Desktop 'ArthurLegal Masası'nı aç' yazılmış halda açılır (Enter düyməsini basın), klassikdə Claude Desktop və başlanğıc paneli açılır. Claude Desktop-da yeni söhbət açıb sualınızı birbaşa da yaza bilərsiniz. Claude hər hansı aləti ilk dəfə istifadə edərkən icazə soruşsa, 'Always allow' (Həmişə icazə ver) seçin.%n%nModul əlavə etmək, çıxarmaq və ya interfeysi dəyişmək üçün bu quraşdırmanı yenidən işə salın.
+en.FinishedLabel={#UrunAd} is installed.%n%nThe package icons on the desktop ({#UrunAd}, Courthouse, Academician) open the interface you chose: with the new interface, Claude Desktop with 'Arthur Masası'nı aç' typed (press Enter); with the classic one, Claude Desktop and the start panel. You can also open a new chat in Claude Desktop and type your question. When Claude asks for permission the first time it uses a tool, choose 'Always allow'.%n%nTo add or remove modules or to change the interface, run this setup again.
+tr.FinishedLabel={#UrunAd} kuruldu.%n%nMasaüstündeki paket simgeleri ({#UrunAd}, Courthouse, Akademisyen) seçtiğiniz arayüzü açar: yeni arayüzde Claude Desktop 'Arthur Masası'nı aç' yazılı gelir (Enter'a basın), klasikte Claude Desktop ve başlangıç paneli açılır. Claude Desktop'ta yeni bir sohbet açıp sorunuzu doğrudan da yazabilirsiniz. Claude bir aracı ilk kez kullanırken izin sorarsa 'Always allow' (Her zaman izin ver) seçin.%n%nModül eklemek, çıkarmak ya da arayüzü değiştirmek için bu kurulumu yeniden çalıştırın.
+az.FinishedLabel={#UrunAd} quraşdırıldı.%n%nİş masasındakı paket nişanları ({#UrunAd}, Courthouse, Akademik) seçdiyiniz interfeysi açır: yeni interfeysdə Claude Desktop 'Arthur Masası'nı aç' yazılmış halda açılır (Enter düyməsini basın), klassikdə Claude Desktop və başlanğıc paneli açılır. Claude Desktop-da yeni söhbət açıb sualınızı birbaşa da yaza bilərsiniz. Claude hər hansı aləti ilk dəfə istifadə edərkən icazə soruşsa, 'Always allow' (Həmişə icazə ver) seçin.%n%nModul əlavə etmək, çıxarmaq və ya interfeysi dəyişmək üçün bu quraşdırmanı yenidən işə salın.
 
 [CustomMessages]
 en.KaldirAdi={#KaldirAdiEn}
 tr.KaldirAdi={#KaldirAdiTr}
 az.KaldirAdi={#KaldirAdiAz}
-en.RehberDosyasi=baslangic-en.html
+; Başlangıç sayfası her dilde Türkçe açılır; AZ ve EN sayfalarına bayraklı bağlantı verir (A107, T086).
+en.RehberDosyasi=baslangic.html
 tr.RehberDosyasi=baslangic.html
-az.RehberDosyasi=baslangic-az.html
+az.RehberDosyasi=baslangic.html
 en.RehberAc=Open the start guide (last step)
 tr.RehberAc=Başlangıç rehberini aç (son adım)
 az.RehberAc=Başlanğıc bələdçisini aç (son addım)
@@ -139,16 +140,16 @@ az.MaskAciklama=Müvəkkil sənədlərini kompüterinizdə maskalayan məxfilik 
 en.MaskIndirilmedi=ArthurMask could not be downloaded, or the download was stopped.
 tr.MaskIndirilmedi=ArthurMask indirilemedi ya da indirme durduruldu.
 az.MaskIndirilmedi=ArthurMask yüklənə bilmədi və ya yükləmə dayandırıldı.
-en.MaskOlmadanKur=Install ArthurLegal without ArthurMask for now? The UYAP bridge needs ArthurMask; ArthurMask is downloaded again in the background at the next update check.
-tr.MaskOlmadanKur=ArthurLegal şimdilik ArthurMask olmadan kurulsun mu? UYAP bağlantısı ArthurMask ister; ArthurMask bir sonraki güncelleme denetiminde arka planda yeniden indirilir.
-az.MaskOlmadanKur=ArthurLegal hələlik ArthurMask olmadan quraşdırılsın? UYAP bağlantısı üçün ArthurMask lazımdır; ArthurMask növbəti yeniləmə yoxlamasında arxa planda yenidən yüklənir.
+en.MaskOlmadanKur=Install Arthur without ArthurMask for now? The UYAP bridge needs ArthurMask; ArthurMask is downloaded again in the background at the next update check.
+tr.MaskOlmadanKur=Arthur şimdilik ArthurMask olmadan kurulsun mu? UYAP bağlantısı ArthurMask ister; ArthurMask bir sonraki güncelleme denetiminde arka planda yeniden indirilir.
+az.MaskOlmadanKur=Arthur hələlik ArthurMask olmadan quraşdırılsın? UYAP bağlantısı üçün ArthurMask lazımdır; ArthurMask növbəti yeniləmə yoxlamasında arxa planda yenidən yüklənir.
 en.MaskKuruluyor=Installing ArthurMask (this may take a few minutes)...
 tr.MaskKuruluyor=ArthurMask kuruluyor (birkaç dakika sürebilir)...
 az.MaskKuruluyor=ArthurMask quraşdırılır (bir neçə dəqiqə çəkə bilər)...
 ; Son sayfada kalın hatırlatma (yalnız yeni arayüz; Kod: CurPageChanged). Mesaj yazılı gelir ama gönderilmez.
-en.MasaEnterHatirlatma=Important: when Claude Desktop opens, 'ArthurLegal Masası'nı aç' is already typed in the message box. Press Enter to open the desk; the message is not sent by itself. The same happens every time you click the desktop icon.
-tr.MasaEnterHatirlatma=Önemli: Claude Desktop açıldığında yazma kutusunda 'ArthurLegal Masası'nı aç' yazılı gelir. Masanın açılması için Enter'a basın; mesaj kendiliğinden gönderilmez. Masaüstündeki simgeyle her açılışta da böyledir.
-az.MasaEnterHatirlatma=Vacib: Claude Desktop açılanda mesaj qutusunda 'ArthurLegal Masası'nı aç' (ArthurLegal Masasını aç) yazılmış olur. Masanın açılması üçün Enter düyməsini basın; mesaj öz-özünə göndərilmir. İş masasındakı nişanla hər açılışda da belədir.
+en.MasaEnterHatirlatma=Important: when Claude Desktop opens, 'Arthur Masası'nı aç' is already typed in the message box. Press Enter to open the desk; the message is not sent by itself. The same happens every time you click the desktop icon.
+tr.MasaEnterHatirlatma=Önemli: Claude Desktop açıldığında yazma kutusunda 'Arthur Masası'nı aç' yazılı gelir. Masanın açılması için Enter'a basın; mesaj kendiliğinden gönderilmez. Masaüstündeki simgeyle her açılışta da böyledir.
+az.MasaEnterHatirlatma=Vacib: Claude Desktop açılanda mesaj qutusunda 'Arthur Masası'nı aç' (Arthur Masasını aç) yazılmış olur. Masanın açılması üçün Enter düyməsini basın; mesaj öz-özünə göndərilmir. İş masasındakı nişanla hər açılışda da belədir.
 ; Modül ekranı. Kısa açıklamalar istemci/kur.py'deki MODUL_METNI ile aynı tutulur (zip kurulumunun sorusu).
 en.ModulBaslik=Choose modules
 tr.ModulBaslik=Modülleri seçin
@@ -198,9 +199,9 @@ az.ModulBireysel=Fərdi
 en.ModulBireyselAciklama=For non lawyers, their own everyday matters: rent, consumer, work, family, inheritance, enforcement.
 tr.ModulBireyselAciklama=Avukat olmayanlar için kendi gündelik işi: kira, tüketici, iş, aile, miras, icra.
 az.ModulBireyselAciklama=Vəkil olmayanlar üçün öz gündəlik işi: kirayə, istehlakçı, əmək, ailə, miras, icra.
-en.ModulTapu=ArthurLegal Tapu
-tr.ModulTapu=ArthurLegal Tapu
-az.ModulTapu=ArthurLegal Tapu
+en.ModulTapu=ArthurTapu
+tr.ModulTapu=ArthurTapu
+az.ModulTapu=ArthurTapu
 en.ModulTapuAciklama=Live Turkish land-registry parcels (TKGM) by block/parcel or place name, with sketch.
 tr.ModulTapuAciklama=Ada/parsel ya da yer adıyla TKGM'den canlı parsel bilgisi, kroki ve harç.
 az.ModulTapuAciklama=Ada/parsel və ya yer adı ilə TKGM-dən (Türkiyənin tapu-kadastr idarəsi) canlı parsel məlumatı, kroki və rüsum.
@@ -210,9 +211,9 @@ az.ModulMask=ArthurMask
 en.ModulMaskAciklama=Masks documents on this computer before the AI sees them; about 1 GB download.
 tr.ModulMaskAciklama=Belgeleri yapay zekâya vermeden önce bu bilgisayarda maskeler; yaklaşık 1 GB indirilir.
 az.ModulMaskAciklama=Sənədləri süni intellektə verməzdən əvvəl bu kompüterdə maskalayır; təxminən 1 GB yüklənir.
-en.ModulHafiza=ArthurLegal Memory
-tr.ModulHafiza=ArthurLegal Hafıza
-az.ModulHafiza=ArthurLegal Yaddaş
+en.ModulHafiza=Arthur Memory
+tr.ModulHafiza=Arthur Hafıza
+az.ModulHafiza=Arthur Yaddaş
 en.ModulHafizaAciklama=Keeps your preferences, corrections and last session across chats, in a folder on this computer.
 tr.ModulHafizaAciklama=Tercihlerinizi, düzeltmelerinizi ve son oturumu sohbetler arasında bu bilgisayardaki bir klasörde tutar.
 az.ModulHafizaAciklama=Seçimlərinizi, düzəlişlərinizi və son sessiyanı söhbətlər arasında bu kompüterdəki bir qovluqda saxlayır.
@@ -239,15 +240,15 @@ az.ModulOzet=Modullar:
 en.ArayuzBaslik=Choose the interface
 tr.ArayuzBaslik=Arayüzü seçin
 az.ArayuzBaslik=İnterfeysi seçin
-en.ArayuzAciklama=How should ArthurLegal open? Run setup again later to change.
-tr.ArayuzAciklama=ArthurLegal nasıl açılsın? Sonra kurulumu yeniden çalıştırıp değiştirebilirsiniz.
-az.ArayuzAciklama=ArthurLegal necə açılsın? Sonra quraşdırmanı yenidən işə salıb dəyişə bilərsiniz.
-en.ArayuzYeni=ArthurLegal new interface
-tr.ArayuzYeni=ArthurLegal yeni arayüz
-az.ArayuzYeni=ArthurLegal yeni interfeys
-en.ArayuzYeniAciklama=The desktop icon opens ArthurLegal Masası inside the app you chose (Claude Desktop or ChatGPT): modules on the left, the steps in the middle; results come as ArthurLegal cards. Recommended.
-tr.ArayuzYeniAciklama=Masaüstündeki simge ArthurLegal Masası'nı seçtiğiniz uygulamanın (Claude Desktop ya da ChatGPT) içinde açar: solda modüller, ortada iş adımları; sonuçlar ArthurLegal kartlarıyla gelir. Önerilen.
-az.ArayuzYeniAciklama=İş masasındakı nişan ArthurLegal Masasını seçdiyiniz tətbiqin (Claude Desktop və ya ChatGPT) içində açır: solda modullar, ortada iş addımları; nəticələr ArthurLegal kartları ilə gəlir. Tövsiyə olunur.
+en.ArayuzAciklama=How should Arthur open? Run setup again later to change.
+tr.ArayuzAciklama=Arthur nasıl açılsın? Sonra kurulumu yeniden çalıştırıp değiştirebilirsiniz.
+az.ArayuzAciklama=Arthur necə açılsın? Sonra quraşdırmanı yenidən işə salıb dəyişə bilərsiniz.
+en.ArayuzYeni=Arthur new interface
+tr.ArayuzYeni=Arthur yeni arayüz
+az.ArayuzYeni=Arthur yeni interfeys
+en.ArayuzYeniAciklama=The desktop icon opens Arthur Masası inside the app you chose (Claude Desktop or ChatGPT): modules on the left, the steps in the middle; results come as Arthur cards. Recommended.
+tr.ArayuzYeniAciklama=Masaüstündeki simge Arthur Masası'nı seçtiğiniz uygulamanın (Claude Desktop ya da ChatGPT) içinde açar: solda modüller, ortada iş adımları; sonuçlar Arthur kartlarıyla gelir. Önerilen.
+az.ArayuzYeniAciklama=İş masasındakı nişan Arthur Masasını seçdiyiniz tətbiqin (Claude Desktop və ya ChatGPT) içində açır: solda modullar, ortada iş addımları; nəticələr Arthur kartları ilə gəlir. Tövsiyə olunur.
 en.ArayuzKlasik=The app's own chat (classic)
 tr.ArayuzKlasik=Uygulamanın kendi sohbeti (klasik)
 az.ArayuzKlasik=Tətbiqin öz söhbəti (klassik)
@@ -257,17 +258,17 @@ az.ArayuzKlasikAciklama=Seçdiyiniz tətbiq həmişəki kimi açılır, sualın�
 en.ArayuzOzet=Interface:
 tr.ArayuzOzet=Arayüz:
 az.ArayuzOzet=İnterfeys:
-en.ArayuzGecersiz=Invalid /ARAYUZ value: %1%n%nUse yeni (ArthurLegal new interface) or klasik (the app's own chat).
-tr.ArayuzGecersiz=Geçersiz /ARAYUZ değeri: %1%n%nyeni (ArthurLegal yeni arayüz) ya da klasik (uygulamanın kendi sohbeti) yazın.
-az.ArayuzGecersiz=Yanlış /ARAYUZ dəyəri: %1%n%nyeni (ArthurLegal yeni interfeys) və ya klasik (tətbiqin öz söhbəti) yazın.
+en.ArayuzGecersiz=Invalid /ARAYUZ value: %1%n%nUse yeni (Arthur new interface) or klasik (the app's own chat).
+tr.ArayuzGecersiz=Geçersiz /ARAYUZ değeri: %1%n%nyeni (Arthur yeni arayüz) ya da klasik (uygulamanın kendi sohbeti) yazın.
+az.ArayuzGecersiz=Yanlış /ARAYUZ dəyəri: %1%n%nyeni (Arthur yeni interfeys) və ya klasik (tətbiqin öz söhbəti) yazın.
 ; Bitiş sayfasındaki kutu, seçilen uygulamaya göre (Kod: MasaAcMetni). İkisi seçildiyse simge başlangıç panelini açar,
 ; masa oradaki iki düğmeyle seçilen uygulamada açılır (K29).
-en.MasaAc_claude=Open ArthurLegal Masası in Claude Desktop
-tr.MasaAc_claude=ArthurLegal Masası'nı Claude Desktop'ta aç
-az.MasaAc_claude=ArthurLegal Masasını Claude Desktop-da aç
-en.MasaAc_chatgpt=Open ArthurLegal Masası in ChatGPT
-tr.MasaAc_chatgpt=ArthurLegal Masası'nı ChatGPT'de aç
-az.MasaAc_chatgpt=ArthurLegal Masasını ChatGPT-də aç
+en.MasaAc_claude=Open Arthur Masası in Claude Desktop
+tr.MasaAc_claude=Arthur Masası'nı Claude Desktop'ta aç
+az.MasaAc_claude=Arthur Masasını Claude Desktop-da aç
+en.MasaAc_chatgpt=Open Arthur Masası in ChatGPT
+tr.MasaAc_chatgpt=Arthur Masası'nı ChatGPT'de aç
+az.MasaAc_chatgpt=Arthur Masasını ChatGPT-də aç
 en.MasaAc_ikisi=Open the start panel (the desk opens in Claude Desktop or ChatGPT)
 tr.MasaAc_ikisi=Başlangıç panelini aç (masa Claude Desktop'ta ya da ChatGPT'de açılır)
 az.MasaAc_ikisi=Başlanğıc panelini aç (masa Claude Desktop-da və ya ChatGPT-də açılır)
@@ -280,9 +281,9 @@ az.ChatGPTBaslat=ChatGPT-ni başlat
 en.KimlikBaslik=Who are you?
 tr.KimlikBaslik=Kimsiniz?
 az.KimlikBaslik=Siz kimsiniz?
-en.KimlikAciklama=ArthurLegal is installed for your choice. Choose one; run setup again later to change.
-tr.KimlikAciklama=ArthurLegal seçiminize göre kurulur. Birini seçin; sonra kurulumu yeniden çalıştırıp değiştirebilirsiniz.
-az.KimlikAciklama=ArthurLegal seçiminizə görə quraşdırılır. Birini seçin; sonra quraşdırmanı yenidən işə salıb dəyişə bilərsiniz.
+en.KimlikAciklama=Arthur is installed for your choice. Choose one; run setup again later to change.
+tr.KimlikAciklama=Arthur seçiminize göre kurulur. Birini seçin; sonra kurulumu yeniden çalıştırıp değiştirebilirsiniz.
+az.KimlikAciklama=Arthur seçiminizə görə quraşdırılır. Birini seçin; sonra quraşdırmanı yenidən işə salıb dəyişə bilərsiniz.
 en.Kimlik_avukat=Lawyer
 tr.Kimlik_avukat=Avukat
 az.Kimlik_avukat=Vəkil
@@ -331,17 +332,17 @@ az.KimlikUyumsuz=/MODULLER /KIMLIK=%1 ilə uyğun gəlmir.%n%nprofesyonel və bi
 en.KimlikOzet=Who you are:
 tr.KimlikOzet=Kimsiniz:
 az.KimlikOzet=Siz kimsiniz:
-en.MaskOlmadanKurGenel=Install ArthurLegal without ArthurMask for now? ArthurMask is downloaded again in the background at the next update check.
-tr.MaskOlmadanKurGenel=ArthurLegal şimdilik ArthurMask olmadan kurulsun mu? ArthurMask bir sonraki güncelleme denetiminde arka planda yeniden indirilir.
-az.MaskOlmadanKurGenel=ArthurLegal hələlik ArthurMask olmadan quraşdırılsın? ArthurMask növbəti yeniləmə yoxlamasında arxa planda yenidən yüklənir.
+en.MaskOlmadanKurGenel=Install Arthur without ArthurMask for now? ArthurMask is downloaded again in the background at the next update check.
+tr.MaskOlmadanKurGenel=Arthur şimdilik ArthurMask olmadan kurulsun mu? ArthurMask bir sonraki güncelleme denetiminde arka planda yeniden indirilir.
+az.MaskOlmadanKurGenel=Arthur hələlik ArthurMask olmadan quraşdırılsın? ArthurMask növbəti yeniləmə yoxlamasında arxa planda yenidən yüklənir.
 ; Asistan ekranı (16.11.2026, K21): lisanstan sonra, modüllerden önce (Kod: AsistanSayfasiOlustur). Bu bilgisayarda
 ; kurulu olan önden işaretli gelir; en az biri gerekir. macOS kurulumu da Asistan* metinlerini okur.
 en.AsistanBaslik=Choose your AI app
 tr.AsistanBaslik=Yapay zekâ uygulamanızı seçin
 az.AsistanBaslik=Süni intellekt tətbiqinizi seçin
-en.AsistanAciklama=ArthurLegal works inside the app you choose. Tick at least one; run setup again later to change.
-tr.AsistanAciklama=ArthurLegal seçtiğiniz uygulamanın içinde çalışır. En az birini işaretleyin; sonra kurulumu yeniden çalıştırıp değiştirebilirsiniz.
-az.AsistanAciklama=ArthurLegal seçdiyiniz tətbiqin içində işləyir. Ən azı birini işarələyin; sonra quraşdırmanı yenidən işə salıb dəyişə bilərsiniz.
+en.AsistanAciklama=Arthur works inside the app you choose. Tick at least one; run setup again later to change.
+tr.AsistanAciklama=Arthur seçtiğiniz uygulamanın içinde çalışır. En az birini işaretleyin; sonra kurulumu yeniden çalıştırıp değiştirebilirsiniz.
+az.AsistanAciklama=Arthur seçdiyiniz tətbiqin içində işləyir. Ən azı birini işarələyin; sonra quraşdırmanı yenidən işə salıb dəyişə bilərsiniz.
 en.AsistanClaude=Claude Desktop
 tr.AsistanClaude=Claude Desktop
 az.AsistanClaude=Claude Desktop
@@ -394,19 +395,19 @@ en.HazirMetni=Click Install. If you chose ArthurMask and it is not installed yet
 tr.HazirMetni=Kur düğmesine tıklayın. ArthurMask'i seçtiyseniz ve bilgisayarda kurulu değilse indirilir (yaklaşık 1 GB, birkaç dakika). %1 açıksa kapatılır; yazdığınız bir mesaj varsa önce gönderin. Yönetici yetkisi gerekmez; güncellemeler bundan sonra arka planda kendiliğinden kurulur.
 az.HazirMetni=Quraşdır düyməsinə klikləyin. ArthurMask-ı seçmisinizsə və o, kompüterdə quraşdırılmayıbsa, yüklənir (təxminən 1 GB, bir neçə dəqiqə). %1 açıqdırsa, bağlanır; yazdığınız mesaj varsa, əvvəlcə göndərin. Administrator hüquqları tələb olunmur; bundan sonra yeniləmələr arxa planda özü quraşdırılır.
 ; Bitiş sayfası, ChatGPT ya da ikisi seçildiyse (Kod: CurPageChanged); yalnız Claude'da [Messages] FinishedLabel.
-en.Bitti_chatgpt={#UrunAd} is installed.%n%nThe package icons on the desktop ({#UrunAd}, Courthouse, Academician) open the interface you chose: with the new interface, ChatGPT with 'ArthurLegal Masası'nı aç' typed (press Enter); with the classic one, ChatGPT and the start panel. You can also open a new chat in ChatGPT and type your question. If ChatGPT asks for permission the first time it uses a tool, allow it.%n%nTo add or remove modules, or to change the app or the interface, run this setup again.
-tr.Bitti_chatgpt={#UrunAd} kuruldu.%n%nMasaüstündeki paket simgeleri ({#UrunAd}, Courthouse, Akademisyen) seçtiğiniz arayüzü açar: yeni arayüzde ChatGPT 'ArthurLegal Masası'nı aç' yazılı gelir (Enter'a basın), klasikte ChatGPT ve başlangıç paneli açılır. ChatGPT'de yeni bir sohbet açıp sorunuzu doğrudan da yazabilirsiniz. ChatGPT bir aracı ilk kez kullanırken izin sorarsa izin verin.%n%nModül eklemek, çıkarmak, uygulamayı ya da arayüzü değiştirmek için bu kurulumu yeniden çalıştırın.
-az.Bitti_chatgpt={#UrunAd} quraşdırıldı.%n%nİş masasındakı paket nişanları ({#UrunAd}, Courthouse, Akademik) seçdiyiniz interfeysi açır: yeni interfeysdə ChatGPT 'ArthurLegal Masası'nı aç' yazılmış halda açılır (Enter düyməsini basın), klassikdə ChatGPT və başlanğıc paneli açılır. ChatGPT-də yeni söhbət açıb sualınızı birbaşa da yaza bilərsiniz. ChatGPT hər hansı aləti ilk dəfə istifadə edərkən icazə soruşsa, icazə verin.%n%nModul əlavə etmək, çıxarmaq, tətbiqi və ya interfeysi dəyişmək üçün bu quraşdırmanı yenidən işə salın.
-en.Bitti_ikisi={#UrunAd} is installed.%n%nThe package icons on the desktop ({#UrunAd}, Courthouse, Academician) open the start panel. Its two buttons open ArthurLegal in Claude Desktop or in ChatGPT: with the new interface, 'ArthurLegal Masası'nı aç' is typed (press Enter). If the app asks for permission the first time it uses a tool, allow it ('Always allow' in Claude Desktop).%n%nTo add or remove modules, or to change the apps or the interface, run this setup again.
-tr.Bitti_ikisi={#UrunAd} kuruldu.%n%nMasaüstündeki paket simgeleri ({#UrunAd}, Courthouse, Akademisyen) başlangıç panelini açar. Paneldeki iki düğme ArthurLegal'i Claude Desktop'ta ya da ChatGPT'de açar: yeni arayüzde 'ArthurLegal Masası'nı aç' yazılı gelir (Enter'a basın). Uygulama bir aracı ilk kez kullanırken izin sorarsa izin verin (Claude Desktop'ta 'Always allow').%n%nModül eklemek, çıkarmak, uygulamaları ya da arayüzü değiştirmek için bu kurulumu yeniden çalıştırın.
-az.Bitti_ikisi={#UrunAd} quraşdırıldı.%n%nİş masasındakı paket nişanları ({#UrunAd}, Courthouse, Akademik) başlanğıc panelini açır. Paneldəki iki düymə ArthurLegal-ı Claude Desktop-da və ya ChatGPT-də açır: yeni interfeysdə 'ArthurLegal Masası'nı aç' yazılmış olur (Enter düyməsini basın). Tətbiq hər hansı aləti ilk dəfə istifadə edərkən icazə soruşsa, icazə verin (Claude Desktop-da 'Always allow').%n%nModul əlavə etmək, çıxarmaq, tətbiqləri və ya interfeysi dəyişmək üçün bu quraşdırmanı yenidən işə salın.
+en.Bitti_chatgpt={#UrunAd} is installed.%n%nThe package icons on the desktop ({#UrunAd}, Courthouse, Academician) open the interface you chose: with the new interface, ChatGPT with 'Arthur Masası'nı aç' typed (press Enter); with the classic one, ChatGPT and the start panel. You can also open a new chat in ChatGPT and type your question. If ChatGPT asks for permission the first time it uses a tool, allow it.%n%nTo add or remove modules, or to change the app or the interface, run this setup again.
+tr.Bitti_chatgpt={#UrunAd} kuruldu.%n%nMasaüstündeki paket simgeleri ({#UrunAd}, Courthouse, Akademisyen) seçtiğiniz arayüzü açar: yeni arayüzde ChatGPT 'Arthur Masası'nı aç' yazılı gelir (Enter'a basın), klasikte ChatGPT ve başlangıç paneli açılır. ChatGPT'de yeni bir sohbet açıp sorunuzu doğrudan da yazabilirsiniz. ChatGPT bir aracı ilk kez kullanırken izin sorarsa izin verin.%n%nModül eklemek, çıkarmak, uygulamayı ya da arayüzü değiştirmek için bu kurulumu yeniden çalıştırın.
+az.Bitti_chatgpt={#UrunAd} quraşdırıldı.%n%nİş masasındakı paket nişanları ({#UrunAd}, Courthouse, Akademik) seçdiyiniz interfeysi açır: yeni interfeysdə ChatGPT 'Arthur Masası'nı aç' yazılmış halda açılır (Enter düyməsini basın), klassikdə ChatGPT və başlanğıc paneli açılır. ChatGPT-də yeni söhbət açıb sualınızı birbaşa da yaza bilərsiniz. ChatGPT hər hansı aləti ilk dəfə istifadə edərkən icazə soruşsa, icazə verin.%n%nModul əlavə etmək, çıxarmaq, tətbiqi və ya interfeysi dəyişmək üçün bu quraşdırmanı yenidən işə salın.
+en.Bitti_ikisi={#UrunAd} is installed.%n%nThe package icons on the desktop ({#UrunAd}, Courthouse, Academician) open the start panel. Its two buttons open Arthur in Claude Desktop or in ChatGPT: with the new interface, 'Arthur Masası'nı aç' is typed (press Enter). If the app asks for permission the first time it uses a tool, allow it ('Always allow' in Claude Desktop).%n%nTo add or remove modules, or to change the apps or the interface, run this setup again.
+tr.Bitti_ikisi={#UrunAd} kuruldu.%n%nMasaüstündeki paket simgeleri ({#UrunAd}, Courthouse, Akademisyen) başlangıç panelini açar. Paneldeki iki düğme Arthur'u Claude Desktop'ta ya da ChatGPT'de açar: yeni arayüzde 'Arthur Masası'nı aç' yazılı gelir (Enter'a basın). Uygulama bir aracı ilk kez kullanırken izin sorarsa izin verin (Claude Desktop'ta 'Always allow').%n%nModül eklemek, çıkarmak, uygulamaları ya da arayüzü değiştirmek için bu kurulumu yeniden çalıştırın.
+az.Bitti_ikisi={#UrunAd} quraşdırıldı.%n%nİş masasındakı paket nişanları ({#UrunAd}, Courthouse, Akademik) başlanğıc panelini açır. Paneldəki iki düymə Arthur-u Claude Desktop-da və ya ChatGPT-də açır: yeni interfeysdə 'Arthur Masası'nı aç' yazılmış olur (Enter düyməsini basın). Tətbiq hər hansı aləti ilk dəfə istifadə edərkən icazə soruşsa, icazə verin (Claude Desktop-da 'Always allow').%n%nModul əlavə etmək, çıxarmaq, tətbiqləri və ya interfeysi dəyişmək üçün bu quraşdırmanı yenidən işə salın.
 ; Son sayfadaki kalın hatırlatma, ChatGPT ya da ikisi seçildiyse (yalnız Claude'da MasaEnterHatirlatma).
-en.Enter_chatgpt=Important: when ChatGPT opens, 'ArthurLegal Masası'nı aç' is already typed in the message box. Press Enter to open the desk; the message is not sent by itself. The same happens every time you click the desktop icon.
-tr.Enter_chatgpt=Önemli: ChatGPT açıldığında yazma kutusunda 'ArthurLegal Masası'nı aç' yazılı gelir. Masanın açılması için Enter'a basın; mesaj kendiliğinden gönderilmez. Masaüstündeki simgeyle her açılışta da böyledir.
-az.Enter_chatgpt=Vacib: ChatGPT açılanda mesaj qutusunda 'ArthurLegal Masası'nı aç' (ArthurLegal Masasını aç) yazılmış olur. Masanın açılması üçün Enter düyməsini basın; mesaj öz-özünə göndərilmir. İş masasındakı nişanla hər açılışda da belədir.
-en.Enter_ikisi=Important: click the Claude Desktop or ChatGPT button on the start panel; the app opens with 'ArthurLegal Masası'nı aç' typed in the message box. Press Enter to open the desk; the message is not sent by itself.
-tr.Enter_ikisi=Önemli: Başlangıç panelindeki Claude Desktop ya da ChatGPT düğmesine tıklayın; uygulama yazma kutusunda 'ArthurLegal Masası'nı aç' yazılı açılır. Masanın açılması için Enter'a basın; mesaj kendiliğinden gönderilmez.
-az.Enter_ikisi=Vacib: başlanğıc panelindəki Claude Desktop və ya ChatGPT düyməsinə klikləyin; tətbiq mesaj qutusunda 'ArthurLegal Masası'nı aç' yazılmış halda açılır. Masanın açılması üçün Enter düyməsini basın; mesaj öz-özünə göndərilmir.
+en.Enter_chatgpt=Important: when ChatGPT opens, 'Arthur Masası'nı aç' is already typed in the message box. Press Enter to open the desk; the message is not sent by itself. The same happens every time you click the desktop icon.
+tr.Enter_chatgpt=Önemli: ChatGPT açıldığında yazma kutusunda 'Arthur Masası'nı aç' yazılı gelir. Masanın açılması için Enter'a basın; mesaj kendiliğinden gönderilmez. Masaüstündeki simgeyle her açılışta da böyledir.
+az.Enter_chatgpt=Vacib: ChatGPT açılanda mesaj qutusunda 'Arthur Masası'nı aç' (Arthur Masasını aç) yazılmış olur. Masanın açılması üçün Enter düyməsini basın; mesaj öz-özünə göndərilmir. İş masasındakı nişanla hər açılışda da belədir.
+en.Enter_ikisi=Important: click the Claude Desktop or ChatGPT button on the start panel; the app opens with 'Arthur Masası'nı aç' typed in the message box. Press Enter to open the desk; the message is not sent by itself.
+tr.Enter_ikisi=Önemli: Başlangıç panelindeki Claude Desktop ya da ChatGPT düğmesine tıklayın; uygulama yazma kutusunda 'Arthur Masası'nı aç' yazılı açılır. Masanın açılması için Enter'a basın; mesaj kendiliğinden gönderilmez.
+az.Enter_ikisi=Vacib: başlanğıc panelindəki Claude Desktop və ya ChatGPT düyməsinə klikləyin; tətbiq mesaj qutusunda 'Arthur Masası'nı aç' yazılmış halda açılır. Masanın açılması üçün Enter düyməsini basın; mesaj öz-özünə göndərilmir.
 ; Kurulumun son adımında durum satırı (Kod: CurStepChanged).
 en.Baglaniyor_claude=Connecting to Claude Desktop...
 tr.Baglaniyor_claude=Claude Desktop'a bağlanıyor...
@@ -419,12 +420,12 @@ tr.Baglaniyor_ikisi=Claude Desktop'a ve ChatGPT'ye bağlanıyor...
 az.Baglaniyor_ikisi=Claude Desktop-a və ChatGPT-yə qoşulur...
 ; Kaldırırken (Kod: CurUninstallStepChanged; T078). %1: masa geçmişinin klasörü. Varsayılan düğme Hayır: geçmiş kalır.
 ; Metin istemci ortak.GECMIS_SORUSU ile aynıdır (KALDIR.cmd ve macOS penceresi; test_istemci denetler).
-en.GecmisSilinsinMi=Delete the desk history too?%n%nThe questions, answers and research on the History screen of the ArthurLegal desk are kept in a separate folder on this computer:%n%1%n%nIf you answer No, they stay and appear on the History screen when you install ArthurLegal again. If you answer Yes, only this folder is deleted; this cannot be undone.
-tr.GecmisSilinsinMi=Masa geçmişi de silinsin mi?%n%nArthurLegal Masası'nın Geçmiş ekranındaki sorular, cevaplar ve araştırmalar bu bilgisayarda ayrı bir klasörde durur:%n%1%n%nHayır derseniz kalır; ArthurLegal'i yeniden kurduğunuzda Geçmiş ekranında görünür. Evet derseniz yalnız bu klasör silinir; geri alınamaz.
-az.GecmisSilinsinMi=Masanın tarixçəsi də silinsin?%n%nArthurLegal Masasının Tarixçə ekranındakı suallar, cavablar və araşdırmalar bu kompüterdə ayrıca qovluqda saxlanılır:%n%1%n%nXeyr desəniz, qalır; ArthurLegal-ı yenidən quraşdırdığınızda Tarixçə ekranında görünür. Bəli desəniz, yalnız bu qovluq silinir; geri qaytarıla bilməz.
-en.GecmisTasinamadi=Uninstall stopped; nothing was deleted.%n%nSome desk history records could not be moved to their new place and are still in the installation folder:%n%1%n%nDeleting the installation folder would have deleted them too. Free some disk space, fix the folder's permissions or restart the computer, then uninstall ArthurLegal again. If you like, copy the records somewhere else first.
-tr.GecmisTasinamadi=Kaldırma durduruldu; hiçbir şey silinmedi.%n%nMasa geçmişindeki bazı kayıtlar yeni yerine taşınamadı ve hâlâ kurulum klasöründe:%n%1%n%nKurulum klasörü silinseydi bu kayıtlar da silinirdi. Diskte yer açın, klasörün izinlerini düzeltin ya da bilgisayarı yeniden başlatın; sonra ArthurLegal'i yeniden kaldırın. İsterseniz kayıtları önce başka bir yere kopyalayın.
-az.GecmisTasinamadi=Silmə dayandırıldı; heç nə silinmədi.%n%nMasanın tarixçəsindəki bəzi qeydlər yeni yerinə köçürülə bilmədi və hələ quraşdırma qovluğundadır:%n%1%n%nQuraşdırma qovluğu silinsəydi, bu qeydlər də silinərdi. Diskdə yer açın, qovluğun icazələrini düzəldin və ya kompüteri yenidən başladın; sonra ArthurLegal-ı yenidən silin. İstəsəniz, qeydləri əvvəlcə başqa yerə köçürün.
+en.GecmisSilinsinMi=Delete the desk history too?%n%nThe questions, answers and research on the History screen of the Arthur desk are kept in a separate folder on this computer:%n%1%n%nIf you answer No, they stay and appear on the History screen when you install Arthur again. If you answer Yes, only this folder is deleted; this cannot be undone.
+tr.GecmisSilinsinMi=Masa geçmişi de silinsin mi?%n%nArthur Masası'nın Geçmiş ekranındaki sorular, cevaplar ve araştırmalar bu bilgisayarda ayrı bir klasörde durur:%n%1%n%nHayır derseniz kalır; Arthur'u yeniden kurduğunuzda Geçmiş ekranında görünür. Evet derseniz yalnız bu klasör silinir; geri alınamaz.
+az.GecmisSilinsinMi=Masanın tarixçəsi də silinsin?%n%nArthur Masasının Tarixçə ekranındakı suallar, cavablar və araşdırmalar bu kompüterdə ayrıca qovluqda saxlanılır:%n%1%n%nXeyr desəniz, qalır; Arthur-u yenidən quraşdırdığınızda Tarixçə ekranında görünür. Bəli desəniz, yalnız bu qovluq silinir; geri qaytarıla bilməz.
+en.GecmisTasinamadi=Uninstall stopped; nothing was deleted.%n%nSome desk history records could not be moved to their new place and are still in the installation folder:%n%1%n%nDeleting the installation folder would have deleted them too. Free some disk space, fix the folder's permissions or restart the computer, then uninstall Arthur again. If you like, copy the records somewhere else first.
+tr.GecmisTasinamadi=Kaldırma durduruldu; hiçbir şey silinmedi.%n%nMasa geçmişindeki bazı kayıtlar yeni yerine taşınamadı ve hâlâ kurulum klasöründe:%n%1%n%nKurulum klasörü silinseydi bu kayıtlar da silinirdi. Diskte yer açın, klasörün izinlerini düzeltin ya da bilgisayarı yeniden başlatın; sonra Arthur'u yeniden kaldırın. İsterseniz kayıtları önce başka bir yere kopyalayın.
+az.GecmisTasinamadi=Silmə dayandırıldı; heç nə silinmədi.%n%nMasanın tarixçəsindəki bəzi qeydlər yeni yerinə köçürülə bilmədi və hələ quraşdırma qovluğundadır:%n%1%n%nQuraşdırma qovluğu silinsəydi, bu qeydlər də silinərdi. Diskdə yer açın, qovluğun icazələrini düzəldin və ya kompüteri yenidən başladın; sonra Arthur-u yenidən silin. İstəsəniz, qeydləri əvvəlcə başqa yerə köçürün.
 
 [Files]
 Source: "{#Kaynak}\runtime\*"; DestDir: "{app}\runtime"; Flags: ignoreversion recursesubdirs createallsubdirs
@@ -662,6 +663,18 @@ end;
 function AvukatOlmayan(const K: String): Boolean;
 begin
   Result := (K = 'profesyonel') or (K = 'bireysel');
+end;
+
+{ ortak.ilk_kurulum_kimligi (A107, T086): ilk kurulumda önden seçili kimlik Avukat; paketi bu derlemede yoksa paketi
+  derlemede olan ilk kimlik. }
+function VarsayilanKimlik: String;
+var
+  I: Integer;
+begin
+  Result := '';
+  for I := KIMLIK_SAYISI - 1 downto 0 do
+    if DerlemedeVar(I) then
+      Result := KimlikKodu(I);
 end;
 
 { ortak.gorunen_moduller: avukat olmayan kimlik yalnız kendi paketini ve araçları (Tapu, ArthurMask, Hafıza) görür. }
@@ -955,8 +968,8 @@ begin
 end;
 
 { Lisanstan hemen sonraki sayfa (T051): altı seçenek (kalın radyo düğmesi), altlarında bir satır açıklama (gri). İlk
-  kurulumda hiçbiri seçili gelmez; yeniden kurulumda önceki kimlik, kimliği kaydedilmemiş eski kurulumda paketlerden
-  türetilen kimlik seçili gelir. }
+  kurulumda Avukat seçili gelir (A107, VarsayilanKimlik); yeniden kurulumda önceki kimlik, kimliği kaydedilmemiş eski
+  kurulumda paketlerden türetilen kimlik seçili gelir. }
 procedure KimlikSayfasiOlustur;
 var
   I, Ust, Girinti: Integer;
@@ -1144,8 +1157,8 @@ begin
   end;
   { /KIMLIK verilmediyse önceki kurulumun kimliği (seçime uyuyorsa). O da yoksa seçimden türetilir (kimliği kaydedilmemiş
     eski kurulum): yeniden kurulumda o seçili gelir, sessiz kurulumda hiçbir şey sorulmaz ve türetilen kimlik yazılmaz
-    (KimlikYaz yalnız açık seçimde). İlk kurulumda kimlik boştur; sihirbaz seçim ister. /KIMLIK verilip /MODULLER
-    verilmediyse önceki seçim kimliğe uymuyorsa kimliğin ön seçimi kurulur. }
+    (KimlikYaz yalnız açık seçimde). /KIMLIK verilip /MODULLER verilmediyse önceki seçim kimliğe uymuyorsa kimliğin ön
+    seçimi kurulur. }
   if Kimlik = '' then
   begin
     Temiz := GetPreviousData('Kimlik', '');
@@ -1162,6 +1175,19 @@ begin
     KimlikUygulanan := Kimlik
   else
     KimligiUygula;
+  { İlk kurulumda (önceki seçim yok) sihirbaz Avukat'ı ve onun ön seçimini, yani Hukuk Bürosu paketini ve bütün araçları,
+    önden işaretli getirir (A107, T086); kullanıcı değiştirebilir. Kimlik ve paket birlikte kurulur, modül ekranı paketsiz
+    kalmaz. Kimlik yalnız İleri'ye basılınca yazılır (KimlikYaz). Sessiz ilk kurulum değişmez (ESKI_SECIM). }
+  if (Secim = '') and not WizardSilent then
+  begin
+    if Kimlik = '' then
+      Kimlik := VarsayilanKimlik;
+    if Kimlik <> '' then
+    begin
+      Secim := KimlikOnSecimi(Kimlik, '');
+      KimlikUygulanan := Kimlik;
+    end;
+  end;
   { /ARAYUZ verilmediyse önceki kurulumun seçimi; o da yoksa (ilk kurulum, 2.7.0'dan önceki kurulum) yeni arayüz. }
   if Arayuz = '' then
     Arayuz := GetPreviousData('Arayuz', ArayuzKodu(0));

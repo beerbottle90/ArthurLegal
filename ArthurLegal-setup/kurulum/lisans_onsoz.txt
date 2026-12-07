@@ -2,11 +2,11 @@ ARTHURLEGAL KURULUM PAKETİ — LİSANS SÖZLEŞMESİ
 
 Bu kurulum şu bileşenleri bilgisayarınıza kurar:
 
-  • ArthurLegal paketleri: Hukuk Bürosu, Kurumsal Asistan, Courthouse, Akademisyen,
+  • Arthur paketleri: Hukuk Bürosu, Kurumsal Asistan, Courthouse, Akademisyen,
     Profesyonel ve Bireysel ....................................... ArthurLegal Lisansı (1)
-  • ArthurLegal yerel sunucusu ve güncelleyicisi ................... ArthurLegal Lisansı (1)
+  • Arthur yerel sunucusu ve güncelleyicisi ........................ ArthurLegal Lisansı (1)
   • ArthurMask yerel gizlilik kapısı (ayrıca indirilir) ........... ArthurMask Lisansı (2)
-  • ArthurLegal Tapu (tkgm-mcp) .................................... MIT Lisansı (3)
+  • ArthurTapu (tkgm-mcp) .......................................... MIT Lisansı (3)
   • Üçüncü taraf içerik ............................................ Apache 2.0 bildirimi (4)
   • Python 3.12 çalışma ortamı ...................................... PSF Lisansı (runtime\LICENSE.txt)
 
@@ -16,7 +16,7 @@ bilgilendirme amaçlıdır.
 
 Kurulumdan önce bilmeniz gerekenler:
 
-  • ArthurLegal bir hukuk araştırma ve taslak aracıdır; hukuki danışmanlık değildir.
+  • Arthur bir hukuk araştırma ve taslak aracıdır; hukuki danışmanlık değildir.
     Çıktılar TASLAKTIR, hukuki görüş değildir. Avukat, çıktıyı müvekkile ya da mahkemeye
     sunmadan önce inceler. Avukat olmayan kullanıcı yalnız kendi işi hakkında genel bilgi
     alır; sonucu önemli bir işte harekete geçmeden önce baroya kayıtlı bir avukata danışmalı
@@ -33,7 +33,7 @@ Kurulumdan önce bilmeniz gerekenler:
     değiştirmeden önce yapılandırmanın yedeğini alır.
   • Güncellemeler GitHub'daki ArthurLegal yayınlarından arka planda kurulur. Her güncelleme
     ArthurLegal yayın anahtarıyla imzalıdır; imzası doğrulanmayan dosya kurulmaz.
-  • Araştırma araçları, Claude'un yazdığı arama sorgularını ArthurLegal araştırma sunucusuna
+  • Araştırma araçları, Claude'un yazdığı arama sorgularını Arthur araştırma sunucusuna
     (arthurlegal-mcp.fly.dev) iletir. Bu sorgulara müvekkil adı veya gizli bilgi yazılmamalıdır.
   • UYAP köprüsü ayrı dağıtılır. Kuruluysa salt okunurdur; UYAP'a hiçbir şey göndermez ve
     verileri maskelemeden modele vermez.
