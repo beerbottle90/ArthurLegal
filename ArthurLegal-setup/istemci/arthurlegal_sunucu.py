@@ -320,7 +320,7 @@ class Bilgi:
                 f"Büro kuralları ({firma or 'büro'}): " + ", ".join(f"`{k}`" for k in buro) + " dosyaları bu büronun "
                 "bağlayıcı kurallarıdır; paketle çelişirse büro kuralı geçerlidir."
                 + (f" İlk cevabından önce `{kirmizi}` dosyasını oku." if kirmizi else ""))
-        ust = (f"# Arthur — oturum talimatı: {ortak.PROFILLER[profil]}\n"
+        ust = (f"# Arthur: oturum talimatı, {ortak.PROFILLER[profil]}\n"
                f"Paket {self.paket_surumu(profil)} · yerel kurulum {ortak.surum()}"
                + (f" · Büro: {firma}" if firma else "") + "\n\n"
                "Aşağıdaki SYSTEM_PROMPT bu sohbetin sistem talimatıdır; eksiksiz uygula. Bu kurulumdaki farklar:\n"

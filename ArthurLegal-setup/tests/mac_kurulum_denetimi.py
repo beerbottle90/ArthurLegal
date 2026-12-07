@@ -246,11 +246,11 @@ def kurulum(secim: list, surum: str) -> None:
         uzak = [a for a in araclar if a.startswith("tr_")]
         denetle(uzak, f"uzak araçlar (arthurlegal-mcp): {len(araclar)} araç, {len(uzak)} tr_", yalniz_uyari=True)
         metin = s.iste("tools/call", {"name": "arthurlegal_talimat", "arguments": {}})["result"]["content"][0]["text"]
-        denetle(metin.splitlines()[0].startswith("# ArthurLegal"), f"talimat: {metin.splitlines()[0]}")
+        denetle(metin.splitlines()[0].startswith("# Arthur: oturum talimatı, "), f"talimat: {metin.splitlines()[0]}")
         # AL Masası: araç listede ve görünüm paketin içinden okunuyor (arayuz/ yalnız .py değil, HTML ile kuruldu).
         denetle("al_masasi" in araclar, "AL Masası aracı listede")
         masa = s.iste("resources/read", {"uri": "ui://arthurlegal/masa.html"}).get("result", {}).get("contents") or [{}]
-        denetle("ArthurLegal Masası" in masa[0].get("text", "") and "/*AL:" not in masa[0].get("text", ""),
+        denetle("<title>Arthur Masası</title>" in masa[0].get("text", "") and "/*AL:" not in masa[0].get("text", ""),
                 "masa görünümü kurulu pakette eksiksiz")
         if "hafiza" in secim:
             denetle({"hafiza_baslangic", "hafiza_yaz", "hafiza_oturum_karti"} <= set(araclar), "hafıza araçları listede")

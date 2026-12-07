@@ -2113,7 +2113,7 @@ class ModulTesti(unittest.TestCase):
             profiller, varsayilan, talimat, secenek, aciklama = self.calistir(t, kod)
             self.assertEqual((profiller, varsayilan, secenek), (["adliye"], "adliye", ["adliye"]),
                              "yalnız Courthouse seçilmiş: varsayılan Courthouse")
-            self.assertTrue(talimat.startswith("# Arthur — oturum talimatı: Courthouse (Adliye)"))
+            self.assertTrue(talimat.startswith("# Arthur: oturum talimatı, Courthouse (Adliye)"))
             self.assertIn("knowledge/mahkeme-profili.md", talimat)
             self.assertIn("knowledge/profiles/", talimat)
             self.assertIn("UYARI: veri çekilemedi, teyidiniz gerekli: https://parselsorgu.tkgm.gov.tr/", talimat,
