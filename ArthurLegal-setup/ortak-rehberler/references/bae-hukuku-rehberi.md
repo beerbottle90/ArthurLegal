@@ -1,14 +1,28 @@
 # BAE Hukuku (onshore + DIFC/ADGM) — Kullanım Rehberi
 
-> **Custom MCP server YOK ve resmi portallar agent'lara KAPALI.** uaelegislation.gov.ae,
-> DIFC legal database ve ADGM (Thomson Reuters) siteleri WebFetch'e **403** döner
-> (test 12.06.2026). Bu yargı çevresi **manuel-tarayıcı + kullanıcı-yapıştırma** modeliyle
-> çalışır; agent çıktılarında `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` disiplini en katı burada uygulanır.
->
 > **Ne zaman gerekir?** BAE karşı taraflı iş varsa (ör. yenilenebilir enerji ortaklığı ya da paket
 > sözleşmesi): BAE karşı taraf hukuku ve DIFC/ADGM seçimli uyuşmazlık çözümü gündeme gelir.
 
 ---
+
+## Durum: yalnız bağlantı (07.12.2026)
+
+Bu yargı çevresinde Arthur metin getirmez. 07.12.2026 canlı denemesinde federal portal (`uaelegislation.gov.ae`) 403 güvenlik engeli, Adalet Bakanlığı e-laws zaman aşımı, DIFC hukuk veri tabanı 429 güvenlik denetimi, ADGM (Thomson Reuters) 403 verdi; WIPO Lex BAE profili yalnız fikri mülkiyet mevzuatını içeriyor. DIFC ve ADGM kullanım koşulları otomatik erişimi yasaklıyor. Bu yüzden çevre "Rehberle" kapsam listesinden çıktı (karar A111); bu dosya yalnız bağlantı ve kavramsal not olarak durur.
+
+Soru bu çevreye dokunduğunda model:
+1. Resmî bağlantıyı verir:
+   * Federal mevzuat: https://uaelegislation.gov.ae/en
+   * DIFC: https://www.difc.ae/business/laws-and-regulations/legal-database/
+   * ADGM: https://en.adgm.thomsonreuters.com/
+   * DIFC Courts: https://www.difccourts.ae/
+2. Şu satırı aynen yazar: `UYARI: veri çekilemedi, teyidiniz gerekli: https://uaelegislation.gov.ae/en`
+3. Kullanıcıdan ilgili kanun maddesini ya da karar metnini sohbete yapıştırmasını ister; analizi yalnız yapıştırılan metne dayandırır.
+4. Model bilgisinden madde metni ya da karar alıntısı yazmaz; WebFetch ile bu portalları denemez, sayfa açılsa bile metin gelmediyse "açıldı" demez.
+
+Aşağıdaki notlar bağlam içindir, kaynak değildir.
+
+---
+
 
 ## Kritik kavramsal ayrım — üç hukuk düzeni
 
@@ -22,14 +36,14 @@
 
 ## Kaynak haritası
 
-| Kaynak | İçerik | Durum (12.06.2026) |
+| Kaynak | İçerik | Durum (07.12.2026) |
 |--------|--------|--------------------|
-| uaelegislation.gov.ae | Resmi federal mevzuat (EN çevirili) | ❌ 403 — tarayıcı manuel |
-| difc.ae → Legal Database | DIFC kanun/regülasyonları (EN) | ❌ 403 — tarayıcı manuel |
-| en.adgm.thomsonreuters.com | ADGM mevzuat külliyatı (EN) | ❌ 403 — tarayıcı manuel |
-| elaws.moj.gov.ae | Adalet Bakanlığı e-laws | ❌ ECONNREFUSED |
-| WIPO Lex → UAE profili | Temel kanun çevirileri | ✅ giriş çalışır — kapsam sınırlı |
-| Kullanıcı yapıştırması | Her şey | ✅ önerilen birincil yol |
+| uaelegislation.gov.ae | Resmi federal mevzuat (EN çevirili) | ❌ 403 · yalnız bağlantı |
+| difc.ae → Legal Database | DIFC kanun ve regülasyonları (EN) | ❌ 429 · yalnız bağlantı |
+| en.adgm.thomsonreuters.com | ADGM mevzuat külliyatı (EN) | ❌ 403 · yalnız bağlantı |
+| elaws.moj.gov.ae | Adalet Bakanlığı e-laws | ❌ zaman aşımı |
+| WIPO Lex → UAE profili | Yalnız fikri mülkiyet mevzuatı | bağlantı; Medeni Kanun yok |
+| Kullanıcı yapıştırması | Her şey | ✅ tek yol |
 
 **Çalışma kuralı:** BAE hukuku sorusunda önce kullanıcıdan ilgili kanun/kloz metnini iste;
 yapıştırılamıyorsa analizini `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` etiketiyle ver ve doğrulama
@@ -57,9 +71,10 @@ adımını (hangi portal, hangi kanun no) açıkça tarif et.
 
 - Fiilen çekilemediği için varsayılan: `{kanun no/yıl}` ardından `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>`
 - Kullanıcı metin yapıştırdıysa: `[AE Mevzuat — kullanıcı sağladı — {kanun} — GG.AA.YYYY]`
-- WIPO Lex'ten çekildiyse: `[AE Mevzuat — WIPO Lex — {kanun} — GG.AA.YYYY]`
+- WIPO Lex (yalnız fikri mülkiyet kanunları) kullanıcı tarafından açılıp yapıştırıldıysa: `[AE Mevzuat — WIPO Lex — {kanun} — GG.AA.YYYY]`
 
 ---
 
 *Test: 12.06.2026 — resmi portallar agent erişimine kapalı (403/ECONNREFUSED); rehber
 manuel-doğrulama modeliyle yazıldı. Sürüm: v1.11.0.*
+*Canlı deneme 07.12.2026: bütün portallar kapalı; yalnız bağlantı (A111, T091).*
