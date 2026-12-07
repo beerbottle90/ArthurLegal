@@ -195,8 +195,8 @@ UYAP Avukat Portalı üzerinden:
 ## Atıf disiplini
 
 - Madde atfı: `tr_mevzuat_madde_getir` yanıtındaki `citation` alanı birebir
-- `[ArthurLegal TR — Av. K. m. 41 / 56 / 171 / 174 — GG.AA.YYYY]`
-- `[ArthurLegal TR — HMK m. 74-77 — GG.AA.YYYY]`
+- `[Arthur TR — Av. K. m. 41 / 56 / 171 / 174 — GG.AA.YYYY]`
+- `[Arthur TR — HMK m. 74-77 — GG.AA.YYYY]`
 - `[Noter onaylı vekaletname — yevmiye no — GG.AA.YYYY]`
 - `[UYAP — dosya işlemi no — GG.AA.YYYY HH:MM]`
 

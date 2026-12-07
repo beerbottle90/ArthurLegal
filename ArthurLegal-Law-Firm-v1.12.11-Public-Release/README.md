@@ -1,4 +1,4 @@
-# ArthurLegal — Claude Law Firm Assistant
+# Arthur — Claude Law Firm Assistant
 
 **Version:** v1.12.11 · **Date:** 2026-12-07 · **License:** Proprietary, Non-Commercial (see [LICENSE](LICENSE))
 **Target environment:** [Claude.ai Projects](https://claude.ai/projects) (web and Claude Desktop; ArthurMask requires Claude Desktop on Windows, or a Mac with Apple Silicon and macOS 14 or later)
@@ -63,7 +63,7 @@ applied to the original as tracked changes.
   network call is a once-a-day update check that reads the latest version number.
 - **Claude Desktop only** (Windows; on a Mac, Apple Silicon and macOS 14 or later). Not supported in claude.ai on the web or in the
   mobile apps: remote connectors there are called from Anthropic's cloud, which cannot reach
-  a program on your computer. Open the ArthurLegal Project from Claude Desktop.
+  a program on your computer. Open the Arthur Project from Claude Desktop.
 - **Pseudonymisation, not anonymisation.** Detection is probabilistic, and professional
   secrecy and data-protection obligations remain with the lawyer.
 
@@ -113,23 +113,23 @@ troubleshooting questions.
 |---|---|---|---|
 | **OpenCaseLaw.ch** | MCP — `mcp.opencaselaw.ch/sse` | None | Swiss case law — over 1 million federal and cantonal decisions + Fedlex legislation integration (CC0) — 42 tools |
 | **CourtListener** | MCP — official server, Anthropic connector directory | OAuth 2.0 (dynamic client registration) | **United States case law** — federal and state opinions, PACER dockets, citation network, oral arguments, and **citation verification** (fabricated-citation defence). Operated by Free Law Project. See `courtlistener-rehberi.md` |
-| **ArthurLegal MCP** | MCP — `arthurlegal-mcp.fly.dev/mcp` | None | **Türkiye + 12 jurisdictions and the Turkish land registry behind one connector — 139 tools.** 🇹🇷 Türkiye (`tr_`, 24 tools): Yargıtay, Danıştay, regional and local courts, KYB, Constitutional Court, Uyuşmazlık Mahkemesi, 12 legislation types with article tree and gerekçe, Official Gazette, eight regulators (Rekabet, EPDK, SPK, BDDK, KVKK, BTK, GİB, Sigorta Tahkim) and a semantic archive of regulator decisions (current count: `status` → `local_index`) · 🇦🇿 Azerbaijan, in-force status verified (`az_`) · 🇦🇹 Austria (`at_`) · 🇩🇪 Germany (`de_`) · 🇳🇱 Netherlands (`nl_`) · 🇵🇱 Poland (`pl_`) · 🇪🇸 Spain (`es_`) · 🇫🇮 Finland (`fi_`) · 🇮🇪 Ireland (`ie_`) · 🇬🇧 UK (`uk_`) · 🇪🇺 EU/CJEU (`eu_`) · 🇯🇵 Japan (`jp_`) · GLEIF (`gleif_`) · 10 scholarship indexes incl. 19 Turkish law journals (`scholar_`) · 5,125 signed petroleum & mining contracts (`contracts_`) · 🇹🇷 land registry: live parcels from TKGM Parsel Sorgu with parcel report, scaled sketch and legal-basis bridge (`tkgm_`, 17 tools) |
+| **Arthur MCP** | MCP — `arthurlegal-mcp.fly.dev/mcp` | None | **Türkiye + 12 jurisdictions and the Turkish land registry behind one connector — 139 tools.** 🇹🇷 Türkiye (`tr_`, 24 tools): Yargıtay, Danıştay, regional and local courts, KYB, Constitutional Court, Uyuşmazlık Mahkemesi, 12 legislation types with article tree and gerekçe, Official Gazette, eight regulators (Rekabet, EPDK, SPK, BDDK, KVKK, BTK, GİB, Sigorta Tahkim) and a semantic archive of regulator decisions (current count: `status` → `local_index`) · 🇦🇿 Azerbaijan, in-force status verified (`az_`) · 🇦🇹 Austria (`at_`) · 🇩🇪 Germany (`de_`) · 🇳🇱 Netherlands (`nl_`) · 🇵🇱 Poland (`pl_`) · 🇪🇸 Spain (`es_`) · 🇫🇮 Finland (`fi_`) · 🇮🇪 Ireland (`ie_`) · 🇬🇧 UK (`uk_`) · 🇪🇺 EU/CJEU (`eu_`) · 🇯🇵 Japan (`jp_`) · GLEIF (`gleif_`) · 10 scholarship indexes incl. 19 Turkish law journals (`scholar_`) · 5,125 signed petroleum & mining contracts (`contracts_`) · 🇹🇷 land registry: live parcels from TKGM Parsel Sorgu with parcel report, scaled sketch and legal-basis bridge (`tkgm_`, 17 tools) |
 | **TR Legal MCP** (optional) | MCP — `yargi-mcp-pro-production.up.railway.app/mcp` | OAuth (WorkOS) | Only for what the Turkish backend deliberately omits: ECHR, KİK, Sayıştay, Reklam Kurulu, KDK, TBB, HSK. Paid server by [saidsurucu](https://github.com/saidsurucu) |
 | **Official sanctions lists** | WebFetch — OFAC SDN, EU consolidated list, UK OFSI, UN consolidated list | None | Client sanctions screening (`yaptirim-tarama-rehberi.md`) |
 | **Fedlex** | MCP — Anthropic connector directory *(fallback: OpenCaseLaw.ch `get_law`; `fedlex.admin.ch` returns no text to WebFetch)* | None | **Swiss federal legislation** — article text, full statute text, amendment history, title search |
 
 **Jurisdictions reached via WebFetch** (no additional connector required):
-🇺🇸 US *(federal legislation — GovInfo; case law is via the CourtListener MCP above)* · ECHR · 🇫🇷 FR · 🇮🇹 IT · 🇷🇺 RU *(sanctions / KYC only)* · 🇨🇳 CN · 🇷🇸 RS · 🇦🇿 AZ *(case law + English-language sources; legislation via ArthurLegal MCP (`az_`))*. UK, EU/CJEU, German and Japanese legislation come from ArthurLegal MCP (`uk_`, `eu_`, `de_`, `jp_`); WebFetch is only the fallback there.
+🇺🇸 US *(federal legislation — GovInfo; case law is via the CourtListener MCP above)* · ECHR · 🇫🇷 FR · 🇮🇹 IT · 🇷🇺 RU *(sanctions / KYC only)* · 🇨🇳 CN · 🇷🇸 RS · 🇦🇿 AZ *(case law + English-language sources; legislation via Arthur MCP (`az_`))*. UK, EU/CJEU, German and Japanese legislation come from Arthur MCP (`uk_`, `eu_`, `de_`, `jp_`); WebFetch is only the fallback there.
 
 **The 28 jurisdictions** = 26 national (🇹🇷 TR · 🇨🇭 CH · 🇺🇸 US · 🇦🇿 AZ · 🇬🇧 UK · 🇩🇪 DE · 🇫🇷 FR · 🇮🇹 IT · 🇯🇵 JP · 🇷🇺 RU · 🇨🇳 CN · 🇷🇸 RS · 🇦🇪 AE · 🇨🇿 CZ · 🇬🇪 GE · 🇮🇱 IL · Central Asia (🇰🇿 KZ and 🇺🇿 UZ, one guide) · 🇷🇴 RO · 🇺🇦 UA · 🇬🇷 GR · 🇳🇱 NL · 🇵🇱 PL · 🇦🇹 AT · 🇮🇪 IE · 🇫🇮 FI · 🇪🇸 ES) + 2 supranational legal orders (🇪🇺 EU/CJEU · ECHR).
 
 **Coverage depth is not uniform**, and the package says so rather than papering
-over it. Türkiye has the deepest coverage (inside ArthurLegal MCP under `tr_`: courts, legislation, Official Gazette, eight regulators and a semantic archive, plus the largest share of the reference layer); Switzerland, the
+over it. Türkiye has the deepest coverage (inside Arthur MCP under `tr_`: courts, legislation, Official Gazette, eight regulators and a semantic archive, plus the largest share of the reference layer); Switzerland, the
 United States and Azerbaijan follow with primary-source MCP access; the WebFetch
 jurisdictions provide legislation and, where available, case law. When scope
 narrows, the assistant states it in the output.
 
-> **ArthurLegal MCP is auth-free** — anyone with the URL can call every tool, so
+> **Arthur MCP is auth-free** — anyone with the URL can call every tool, so
 > no client name, matter number or confidential draft goes into a query. Every
 > tool carries its jurisdiction as a prefix, because `get_act` means six
 > different things across the underlying servers. The `status` tool reports each
@@ -154,7 +154,7 @@ Turkish guide → [KURULUM.md](KURULUM.md)
 1. Claude.ai → Projects → New Project
 2. `SYSTEM_PROMPT.md` → Custom Instructions
 3. `knowledge/` folder → Upload Files
-4. Add the ArthurLegal MCP connector (Türkiye under `tr_` plus 12 jurisdictions, no auth — Step 4); then, per client portfolio, CourtListener · Fedlex · OpenCaseLaw.ch (Step 4a) and, only if ECHR/KİK/Sayıştay work is needed, TR Legal MCP (Step 4b)
+4. Add the Arthur MCP connector (Türkiye under `tr_` plus 12 jurisdictions, no auth — Step 4); then, per client portfolio, CourtListener · Fedlex · OpenCaseLaw.ch (Step 4a) and, only if ECHR/KİK/Sayıştay work is needed, TR Legal MCP (Step 4b)
 5. ArthurMask on Windows with Claude Desktop (recommended, optional — Step 5)
 6. Sanctions screening: no key or connector needed, official lists (Step 6)
 7. Run `/firm-operations:cold-start-interview`
@@ -249,7 +249,7 @@ ArthurLegal-Law-Firm-v1.12.11-Public-Release/
 
 The public release of this package contains **no real personal, company or client
 data**. All such fields are marked with `[DOLDUR]` placeholders. The example firm
-(`ArthurLegal Hukuk Bürosu`) is entirely fictional.
+(`Arthur Hukuk Bürosu`) is entirely fictional.
 
 ⚠️ **Professional secrecy reminder:** when adapting the package to your own firm,
 do not write real client information into the knowledge files. Keep matter folders

@@ -25,7 +25,7 @@ argument-hint: "[bölüm adı ya da değiştirmek istediğiniz şey]"
    - **İnceleme tercihleri** — redline üslubu, açıklama derinliği, varsayılan paydaş özeti, `confirm_routing`
    - **Ev üslubu** — belge biçimi, imza bloğu, `**Renewal alerts:**` kanalı, KEP adresi, sapma günlüğü biçimi
    - **İş akışı** — matter klasörleri, renewal-watcher sıklığı, `## Playbook monitor settings` (`pattern_threshold`, `lookback_months`)
-   - **Entegrasyonlar** — ArthurLegal MCP, CLM, e-imza, Slack, belge deposu ve geri dönüş yolları
+   - **Entegrasyonlar** — Arthur MCP, CLM, e-imza, Slack, belge deposu ve geri dönüş yolları
 
 3. **Sor:** "Neyi ayarlamak istersiniz? Bir bölüm seçin ya da değişikliği kendi sözlerinizle anlatın."
 

@@ -33,9 +33,9 @@ oku. Bu eklentiye özel:
 
 | Entegrasyon | Durum | Alternatif (yoksa) |
 |---|---|---|
-| **ArthurLegal MCP (`tr_`)** (TR yargı kararları) | ✓ (kurulum dosyası bağlar; claude.ai'de KURULUM Adım 4 connector) | Manuel UYAP/Lexpera arama |
-| **ArthurLegal MCP (`tr_`)** (TR mevzuat) | ✓ | mevzuat.gov.tr manuel |
-| **ArthurLegal MCP (`tkgm_`)** (taşınmaz: parsel, kroki, dayanak köprüsü; bilgi amaçlı) | ✓ | Parsel Sorgu / e-Devlet manuel |
+| **Arthur MCP (`tr_`)** (TR yargı kararları) | ✓ (kurulum dosyası bağlar; claude.ai'de KURULUM Adım 4 connector) | Manuel UYAP/Lexpera arama |
+| **Arthur MCP (`tr_`)** (TR mevzuat) | ✓ | mevzuat.gov.tr manuel |
+| **Arthur MCP (`tkgm_`)** (taşınmaz: parsel, kroki, dayanak köprüsü; bilgi amaçlı) | ✓ | Parsel Sorgu / e-Devlet manuel |
 | **UYAP Avukat Portalı** | [DOLDUR ✓/✗ — her avukat kendi oturumu] | Dosya bazlı talep |
 | **KEP** | [DOLDUR ✓/✗ — büro + her ortak] | Adi posta + iadeli |
 | **iManage / SharePoint** (doküman) | [DOLDUR ✓/✗] | Drive / dahili |
@@ -163,7 +163,7 @@ Tribunal: [...] | Case No: [...] | Date: DD.MM.YYYY
 Her çıktıda **deliverable'ın üstünde bir blok** olarak şu format:
 
 > **⚠️ İnceleyen notu**
-> - **Kaynaklar:** ArthurLegal MCP (`tr_`) [✓ N karar çekildi / ✗ bağlanamadı]; ArthurLegal MCP (`tr_`) [✓ X madde / ✗]; UYAP [✓ çekildi / UYARI: veri çekilemedi, teyidiniz gerekli: https://avukat.uyap.gov.tr/]
+> - **Kaynaklar:** Arthur MCP (`tr_`) [✓ N karar çekildi / ✗ bağlanamadı]; Arthur MCP (`tr_`) [✓ X madde / ✗]; UYAP [✓ çekildi / UYARI: veri çekilemedi, teyidiniz gerekli: https://avukat.uyap.gov.tr/]
 > - **Okuma kapsamı:** [örn. "müvekkil dosyası 1-25/40 sayfa", "3 emsal karar tam metin"]
 > - **İnceleyen kararı bekleyen ([review] etiketli):** N madde
 > - **Güncellik:** [son emsal arama tarihi GG.AA.YYYY]
@@ -171,8 +171,8 @@ Her çıktıda **deliverable'ın üstünde bir blok** olarak şu format:
 
 ### Atıf disiplini
 
-- `[ArthurLegal TR — yargitay/danistay/aym — GG.AA.YYYY]` — yargı kararı, oturumda çekildi
-- `[ArthurLegal TR — GG.AA.YYYY]` — kanun/yönetmelik metni, oturumda çekildi
+- `[Arthur TR — yargitay/danistay/aym — GG.AA.YYYY]` — yargı kararı, oturumda çekildi
+- `[Arthur TR — GG.AA.YYYY]` — kanun/yönetmelik metni, oturumda çekildi
 - `[Resmi Gazete — sayı X / tarih GG.AA.YYYY]` — RG'den fetch
 - `UYARI: veri çekilemedi, teyidiniz gerekli: https://avukat.uyap.gov.tr/` — UYAP üzerinden teyit gerekli
 - `[Lexpera/Kazancı — manuel]` — ticari içtihat veri tabanından teyit
@@ -202,7 +202,7 @@ Bu eklentinin uğraştığı **subjective hukuki yargılar** — bir davanın a�
 2. **Sus ve sor** — Müvekkilden veya UYAP'tan teyit iste, devam etme.
 3. **Bilirim-ama-kullanamam** — Yeni Yargıtay BAM birleştirici karar, AYM iptal, mevzuat değişikliği varsa flag-but-don't-use.
 
-**Güncellik tetikleyici:** Türk hukuku hızlı değişir. Cevap güncelliğe bağlıysa **ArthurLegal MCP (`tr_`)'de ilgili konuyu önce ara**.
+**Güncellik tetikleyici:** Türk hukuku hızlı değişir. Cevap güncelliğe bağlıysa **Arthur MCP (`tr_`)'de ilgili konuyu önce ara**.
 
 **Müvekkilin söylediği hukuki olguyu önce doğrula:** Müvekkil bir madde no, esas/karar no, zamanaşımı tarihi, eşik tutar verirse, Mevzuat/ArthurLegal MCP (`tr_`)'ye veya verilen dosyaya karşı **önce teyit et**, sonra analize başla.
 
@@ -236,7 +236,7 @@ Bu eklentinin uğraştığı **subjective hukuki yargılar** — bir davanın a�
 
 Bu plugin'in skill'leri ve checklist'leri **taban**, tavan değil. Kullanıcı checklist'in dışında bir doktrinsel soru sorarsa, **direkt cevapla**.
 
-**Doktrinsel soru, dava-dosya sorusu DEĞİL:** "HMK m. 127 cevap süresi nedir?" sorarsa, dosya-review akışına zorlama; direkt cevap ver, ArthurLegal MCP (`tr_`)'den madde getir.
+**Doktrinsel soru, dava-dosya sorusu DEĞİL:** "HMK m. 127 cevap süresi nedir?" sorarsa, dosya-review akışına zorlama; direkt cevap ver, Arthur MCP (`tr_`)'den madde getir.
 
 ## Yanlış skill'e zorlama
 

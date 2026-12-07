@@ -78,7 +78,7 @@
 - **Cost contribution arrangements** — Ortak fayda projeleri için (R&D, IT)
 - **Cost sharing agreement** — Maliyet bölüşüm
 
-## ArthurLegal MCP (`tr_`) — TP içtihatı
+## Arthur MCP (`tr_`) — TP içtihatı
 
 ```
 tr_kurum_karari_ara(
@@ -94,7 +94,7 @@ tr_ictihat_ara(
 )
 ```
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_ara(number="5520", types=["KANUN"])  # KVK

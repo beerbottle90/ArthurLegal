@@ -217,11 +217,11 @@ CMK m. 233-242:
 
 ## Atıf disiplini
 
-- `[ArthurLegal TR — CMK m. X — GG.AA.YYYY]`
-- `[ArthurLegal TR — Av. K. m. 35 — GG.AA.YYYY]`
+- `[Arthur TR — CMK m. X — GG.AA.YYYY]`
+- `[Arthur TR — Av. K. m. 35 — GG.AA.YYYY]`
 - `[Adalet Bakanlığı CMK Tarifesi — yıl — RG sayı/tarih]`
 - `[Baro CMK atama no — GG.AA.YYYY]`
-- `[ArthurLegal TR — yargitay ceza dairesi — emsal — GG.AA.YYYY]`
+- `[Arthur TR — yargitay ceza dairesi — emsal — GG.AA.YYYY]`
 
 ---
 

@@ -36,15 +36,15 @@ def _claude_md(profil: str, surum: str, firma: str) -> str:
     ad = ortak.PROFILLER[profil]
     buro = ("\nBüro kuralları `buro/` klasöründedir; paketle çelişirse büro kuralı geçerlidir.\n" if firma else "")
     return (
-        f"# ArthurLegal — {ad}\n\n"
-        f"Bu klasör ArthurLegal {ad} asistanının proje klasörüdür (paket {surum}"
+        f"# Arthur — {ad}\n\n"
+        f"Bu klasör Arthur {ad} asistanının proje klasörüdür (paket {surum}"
         + (f", büro: {firma}" if firma else "") + ").\n\n"
         "1. `arthurlegal_talimat` aracı görünüyorsa, cevap vermeden önce onu "
         f"profil=\"{profil}\" ile çağır ve dönen metni bu projenin sistem talimatı olarak uygula.\n"
         "2. Araç görünmüyorsa bu klasördeki `SYSTEM_PROMPT.md` dosyasını oku ve sistem talimatı olarak uygula.\n"
         "3. Talimatta adı geçen `knowledge/...` dosyaları bu klasörün `knowledge/` alt klasöründedir; "
         "gerektiğinde oradan oku, okumadığın dosyanın içeriğini varsayma.\n"
-        "4. `CLAUDE.md`, `SYSTEM_PROMPT.md`, `knowledge/` ve `buro/` ArthurLegal güncelleyicisi tarafından "
+        "4. `CLAUDE.md`, `SYSTEM_PROMPT.md`, `knowledge/` ve `buro/` Arthur güncelleyicisi tarafından "
         "yönetilir ve her sürümde yenilenir; bunları değiştirme. Taslak ve çalışma dosyalarını `calismalar/` "
         "alt klasörüne yaz.\n" + buro
     )

@@ -73,12 +73,12 @@ Seçimi bekle. **Hızlı yol:** yalnız Bölüm 0 ve modül seçimi; diğer her 
 ### Ne bağlı?
 
 Yapılandırılmış ile **çalışan** bağlantıyı karıştırma.
-- **ArthurLegal MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="6102", madde_no="390")`. Cevap geldiyse ✓.
+- **Arthur MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="6102", madde_no="390")`. Cevap geldiyse ✓.
 - **Tüzel kişi/LEI (`gleif_`)** — yabancı ana şirket ya da bağlı şirket varsa: `gleif_autocomplete` ile dene.
 - **Yabancı ülke araçları** (`uk_`, `de_`, `nl_`, `eu_` …) — yalnız yabancı bağlı şirket varsa; önce `status`.
 - **Veri odası (Intralinks, Datasite, Box), YK portalı, belge deposu, takvim, Slack** — deneyebiliyorsan dene; deneyemiyorsan ⚪.
 
-Raporla: ✓ bağlı (denendi) · ⚪ yapılandırılmış, doğrulanmadı — MCP ayarlarından teyit edin · ✗ yok — [özellik] [manuel yönteme] düşer, nasıl bağlanır (ör. "Box bağlı değil. Cowork: Ayarlar → Bağlayıcılar → Box. Claude Code: `/mcp`. Belgeleri yapıştırarak da çalışır."), sonra `--check-integrations`. "Hepsine gerek yok; çekirdek özellikler dosya erişimiyle çalışır." ArthurLegal MCP ✗ ise: "Her madde ve karar atfı 'doğrulanmadı' işaretlenir ve UYARI satırı taşır."
+Raporla: ✓ bağlı (denendi) · ⚪ yapılandırılmış, doğrulanmadı — MCP ayarlarından teyit edin · ✗ yok — [özellik] [manuel yönteme] düşer, nasıl bağlanır (ör. "Box bağlı değil. Cowork: Ayarlar → Bağlayıcılar → Box. Claude Code: `/mcp`. Belgeleri yapıştırarak da çalışır."), sonra `--check-integrations`. "Hepsine gerek yok; çekirdek özellikler dosya erişimiyle çalışır." Arthur MCP ✗ ise: "Her madde ve karar atfı 'doğrulanmadı' işaretlenir ve UYARI satırı taşır."
 
 ### Pratik ortamı
 
@@ -184,7 +184,7 @@ Sicile, deftere ya da karşı tarafa gidecek karar, tutanak ve açıklama listel
 
 > **Neler yapabildiğimi görmek ister misiniz?** Veri odasından bulgu çıkarma (`/arthurlegal:corporate-legal-diligence-issue-extraction`), önemli sözleşmeler listesi (`/arthurlegal:corporate-legal-material-contract-schedule`), elden dolaştırma kararı (`/arthurlegal:corporate-legal-written-consent`), YK kararı ve GK tutanağı (`/arthurlegal:corporate-legal-board-minutes`), şirket uyum takvimi (`/arthurlegal:corporate-legal-entity-compliance`), kapanış listesi (`/arthurlegal:corporate-legal-closing-checklist`), kapanış sonrası entegrasyon (`/arthurlegal:corporate-legal-integration-management`). **Önerim:** canlı işlem varsa `/arthurlegal:corporate-legal-closing-checklist`; yoksa yaklaşan olağan GK için `/arthurlegal:corporate-legal-entity-compliance --report`.
 
-Kullanıcı somut bir iş söylediyse listeyi atla. Sonra etkin modülleri ve kontrol edilecekleri göster: zayıf/belirsiz cevaplar; M&A etkin ve seed yoksa "talep listesi ve bulgu raporunu gönderince bölümü güncellerim"; M&A etkinse "yeni işlemde `--new-deal`"; Board etkinse written-consent ve board-minutes hazır; Entities etkinse `/arthurlegal:corporate-legal-entity-compliance --init`; Public etkinse "bu modülün skill'leri sonraki sürümde; profil bölümü hazır". ArthurLegal MCP bağlı değilse: "Bağlarsanız madde atıflarını canlı doğrularım."
+Kullanıcı somut bir iş söylediyse listeyi atla. Sonra etkin modülleri ve kontrol edilecekleri göster: zayıf/belirsiz cevaplar; M&A etkin ve seed yoksa "talep listesi ve bulgu raporunu gönderince bölümü güncellerim"; M&A etkinse "yeni işlemde `--new-deal`"; Board etkinse written-consent ve board-minutes hazır; Entities etkinse `/arthurlegal:corporate-legal-entity-compliance --init`; Public etkinse "bu modülün skill'leri sonraki sürümde; profil bölümü hazır". Arthur MCP bağlı değilse: "Bağlarsanız madde atıflarını canlı doğrularım."
 
 **Kapanış:**
 > "Profiliniz `~/.claude/plugins/config/claude-for-legal/corporate-legal/CLAUDE.md` dosyasında — düz metin, doğrudan düzenleyebilirsiniz. Tam yeniden görüşme `--redo`, tek modül `--module [m&a | board | public | entities]`, bağlantı kontrolü `--check-integrations`, tek değişiklik `/arthurlegal:corporate-legal-customize`. En sık ayarlananlar: M&A önemlilik eşikleri, açıklama listesi ve bulgu raporu biçimi, şirket takvimi sıklığı.

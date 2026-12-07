@@ -49,7 +49,7 @@ Bu kaynaklardan gelen her künye `UYARI: veri çekilemedi, teyidiniz gerekli: <b
 
 ## Asistanın davranışı
 
-1. Kullanıcı "Lexpera'dan şu kararı bul" derse: erişimi olmadığını söyler; ArthurLegal MCP (`tr_`)'yi
+1. Kullanıcı "Lexpera'dan şu kararı bul" derse: erişimi olmadığını söyler; Arthur MCP (`tr_`)'yi
    dener; bulamazsa `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` verir.
 2. Bir doktrin görüşünü "Lexpera'da şöyle deniyor" diye **sunmaz**.
 3. Abonelik veritabanından geldiği söylenen künyeyi **doğrulamadan** kabul etmez;

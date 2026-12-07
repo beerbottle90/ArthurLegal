@@ -168,8 +168,8 @@ TOPLAM: [TL]
 
 ### Atıf disiplini
 
-- `[ArthurLegal TR — 4857 m. X / 5510 m. X / 6356 m. X — GG.AA.YYYY]`
-- `[ArthurLegal TR — yargitay 9./22. HD — GG.AA.YYYY]` (iş davası)
+- `[Arthur TR — 4857 m. X / 5510 m. X / 6356 m. X — GG.AA.YYYY]`
+- `[Arthur TR — yargitay 9./22. HD — GG.AA.YYYY]` (iş davası)
 - `[Kıdem tavanı — GG.AA.YYYY — Maliye Bakanlığı duyurusu]`
 - `[Bordro/SGK kaydı — GG.AA.YYYY]` (müvekkil dosyası)
 
@@ -191,7 +191,7 @@ TOPLAM: [TL]
 
 **İş hukuku özel:**
 - **Bordro + SGK + İŞKUR kayıtları** her hesaplama için kontrol — `[müvekkil dosyası]` veya `[SGK belgesi]` atıfı
-- **Yargıtay 9. ve 22. Hukuk Daireleri** — iş davası içtihadı; ArthurLegal MCP (`tr_`)'de daire filtresi şart
+- **Yargıtay 9. ve 22. Hukuk Daireleri** — iş davası içtihadı; Arthur MCP (`tr_`)'de daire filtresi şart
 - **KVKK iş ilişkisi** — işveren müvekkillerin VERBİS sicili + işçi aydınlatma metinleri **`/firm-operations`** ile koordine
 
 ---

@@ -1,6 +1,6 @@
 # VERSION
 
-**Paket:** ArthurLegal Professional (Profesyonel)
+**Paket:** Arthur Professional (Profesyonel)
 **Sürüm:** 1.0.1
 **Tarih:** 2026-12-07
 **Hedef ortam:** Claude.ai Projects (web) ve Claude Desktop
@@ -21,4 +21,4 @@ Kullanıcıya dönük metinler üç dilli (TR, AZ, EN); cevap kullanıcının ya
 
 ## MCP bağlayıcıları
 
-ArthurLegal MCP (`tr_` Türkiye mevzuatı, içtihadı, Resmî Gazete, kurum kararları; auth yok) · ArthurTapu (isteğe bağlı)
+Arthur MCP (`tr_` Türkiye mevzuatı, içtihadı, Resmî Gazete, kurum kararları; auth yok) · ArthurTapu (isteğe bağlı)

@@ -22,7 +22,7 @@ Enerji sektörü M&A durum tespiti — EPDK lisans, ÇED, yaptırım, vergi borc
 - Lisans devri için EPDK izni gerekiyor mu? (genellikle gerekli)
 - Ön bildirim süresi ve koşulları
 - Aktif soruşturma / yaptırım prosedürü var mı?
-- ArthurLegal MCP (`tr_`): `tr_kurum_karari_ara(kurum="epdk", query="<lisans sahibi ya da ceza konusu>")` çek; enerji piyasasında rekabet ihlali için ayrıca `tr_kurum_karari_ara(kurum="rekabet", query="<şirket ya da pazar>")`
+- Arthur MCP (`tr_`): `tr_kurum_karari_ara(kurum="epdk", query="<lisans sahibi ya da ceza konusu>")` çek; enerji piyasasında rekabet ihlali için ayrıca `tr_kurum_karari_ara(kurum="rekabet", query="<şirket ya da pazar>")`
 
 **ÇED ve çevre:**
 - ÇED izni mevcut mu? Kapsamı yeterli mi?
@@ -43,7 +43,7 @@ Enerji sektörü M&A durum tespiti — EPDK lisans, ÇED, yaptırım, vergi borc
 
 ## Adım 3 — Vergi durum tespiti
 
-- Vergi borcunun tespiti: hedef şirketten vergi dairesinin "borcu yoktur" yazısı ya da borç dökümü istenir (ArthurLegal MCP'de borç sorgusu yoktur). Vergi pozisyonuna ilişkin GİB görüşleri (özelge) için `tr_kurum_karari_ara(kurum="gib", query="<konu>")`
+- Vergi borcunun tespiti: hedef şirketten vergi dairesinin "borcu yoktur" yazısı ya da borç dökümü istenir (Arthur MCP'de borç sorgusu yoktur). Vergi pozisyonuna ilişkin GİB görüşleri (özelge) için `tr_kurum_karari_ara(kurum="gib", query="<konu>")`
 - Aktif vergi uyuşmazlıkları: vergi mahkemesi, bölge idare mahkemesi ve Danıştay aşamasındaki davalar, uzlaşma başvuruları, kesinleşmemiş tarhiyatlar
 - Transfer pricing pozisyonu (intra-group bağlantı varsa özel dikkat)
 - KDV iade alacakları — devralma sonrası talep edilebilir mi?

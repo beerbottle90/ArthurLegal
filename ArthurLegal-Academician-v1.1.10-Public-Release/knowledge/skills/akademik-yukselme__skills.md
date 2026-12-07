@@ -218,5 +218,5 @@ user-invocable: true
 ## Yapma
 
 - Bir üniversitenin ölçütlerini **ezberden** söyleme.
-- Süre ve sayı gibi mevzuat değerlerini doğrulamadan kesinleştirme; ArthurLegal MCP (`tr_`)'den çek
+- Süre ve sayı gibi mevzuat değerlerini doğrulamadan kesinleştirme; Arthur MCP (`tr_`)'den çek
   veya `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` işaretle.

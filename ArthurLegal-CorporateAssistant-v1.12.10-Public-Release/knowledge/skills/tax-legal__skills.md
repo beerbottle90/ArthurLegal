@@ -141,8 +141,8 @@ Argümansız çağrılırsa sor:
 
 ## --check-integrations
 
-1. **ArthurLegal MCP (`tr_`)** — test: `tr_kurum_karari_ara(kurum="gib", query="transfer fiyatlandırma")` → cevap geliyor mu?
-2. **ArthurLegal MCP (`tr_`)** — test: `tr_mevzuat_ara(number="213", types=["KANUN"])` → VUK dönüyor mu?
+1. **Arthur MCP (`tr_`)** — test: `tr_kurum_karari_ara(kurum="gib", query="transfer fiyatlandırma")` → cevap geliyor mu?
+2. **Arthur MCP (`tr_`)** — test: `tr_mevzuat_ara(number="213", types=["KANUN"])` → VUK dönüyor mu?
 3. **iManage** — test
 4. **(SAP ERP)** — bağlantı raporu
 
@@ -156,7 +156,7 @@ Rapor formatı litigation-legal'daki ile aynı.
 name: gib-ozelge-request
 description: >
   GİB (Gelir İdaresi Başkanlığı) özelge (mukteza) talep dilekçesi hazırlama: VUK m.
-  413 + Genel Tebliğ formatı, benzer özelgeleri ArthurLegal MCP (`tr_`)'den çekme, talep dilekçesi
+  413 + Genel Tebliğ formatı, benzer özelgeleri Arthur MCP (`tr_`)'den çekme, talep dilekçesi
   taslağı, beklenen cevap süresi (6-9 ay) ve risk yönetimi.
 user-invocable: true
 ---
@@ -186,11 +186,11 @@ Vergi mevzuatında belirsiz bir konuda idarenin **yazılı görüşünü** almak
 Sor:
 
 > Bu konu için özelge talep etmek istiyorsun. Önce:
-> 1. Konuda zaten var olan bir özelge var mı? → ArthurLegal MCP (`tr_`)'den ara
+> 1. Konuda zaten var olan bir özelge var mı? → Arthur MCP (`tr_`)'den ara
 > 2. Cevap olumsuz çıkarsa ne kaybedersin? (özelge'siz pozisyon koru → kovuşturma riski; ya da farklı yaklaş)
 > 3. Süre kritik mi? (6-9 ay beklemek mümkün mü?)
 
-### 2. ArthurLegal MCP (`tr_`) — benzer özelge tarama
+### 2. Arthur MCP (`tr_`) — benzer özelge tarama
 
 ```
 tr_kurum_karari_ara(
@@ -248,7 +248,7 @@ Ekler:
 3. [Benzer GİB özelge örnekleri — bizim pozisyonumuzu destekler]
 ```
 
-### 4. ArthurLegal MCP (`tr_`) — Danıştay vergi içtihatı
+### 4. Arthur MCP (`tr_`) — Danıştay vergi içtihatı
 
 Eğer özelge red gelirse dava açılır → şimdiden Danıştay eğilimini bil:
 
@@ -283,12 +283,12 @@ tr_ictihat_ara(
 
 ## ⚠️ İnceleyen notu
 - **Tavsiye:** Özelge TALEP EDİLSİN / EDİLMESİN / FARKLI YOL
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) (benzer özelge [N]); ArthurLegal MCP (`tr_`) (madde [N])
+- **Kaynaklar:** Arthur MCP (`tr_`) (benzer özelge [N]); Arthur MCP (`tr_`) (madde [N])
 - **Olumlu/olumsuz cevap olasılığı:** [tahmin]
 - **Süre tahmini:** [6-9 ay]
 - **Reviewer karar bekleyen:** N adet
 
-## Mevcut özelge taraması (ArthurLegal MCP (`tr_`)'den)
+## Mevcut özelge taraması (Arthur MCP (`tr_`)'den)
 [tablo: özelge no, tarih, konu, sonuç, bizim için anlamı]
 
 ## Özelge talep dilekçesi taslağı
@@ -428,7 +428,7 @@ user-invocable: true
 - [ ] EPDK lisans bilgileri (lisans kapsam uyumu)
 - [ ] Müşteri sözleşmeleri (ilişkili-bağımsız ayrım)
 
-### 5. ArthurLegal MCP (`tr_`) — emsal arama
+### 5. Arthur MCP (`tr_`) — emsal arama
 
 ```
 # KDV iade reddi davaları
@@ -483,7 +483,7 @@ tr_kurum_karari_ara(
 - **Beklenen tutar:** [TL]
 - **Tavsiye:** İade talep tamamla / İtiraz dilekçesi sun / Dava aç / Bekleme kabul
 - **Süre kalan:** [N gün — dava açılacaksa İYUK m. 7]
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) (Danıştay [N], GİB özelge [N])
+- **Kaynaklar:** Arthur MCP (`tr_`) (Danıştay [N], GİB özelge [N])
 - **KAP:** [N/A / hazırlanıyor]
 - **Reviewer bekleyen:** N adet
 
@@ -494,7 +494,7 @@ tr_kurum_karari_ara(
 [gerekçe + savunma argümanı]
 
 ## Emsal Danıştay kararları
-[ArthurLegal MCP (`tr_`)'den]
+[Arthur MCP (`tr_`)'den]
 
 ## Mali etki ve karar matrisi
 [bekletme / dava / itiraz karşılaştırma]
@@ -601,7 +601,7 @@ II. HUKUKİ DAYANAĞIMIZ
 A. Tarhiyatın hukuki dayanaktan yoksun olduğu
    [Argüman 1] — Dayanak: [VUK m. X, KVK m. Y, KDVK m. Z]
 
-B. [Argüman 2] — [Emsal Danıştay kararı: `[ArthurLegal MCP (`tr_`) — danistay — esas/karar — GG.AA.YYYY]`]
+B. [Argüman 2] — [Emsal Danıştay kararı: `[Arthur MCP (`tr_`) — danistay — esas/karar — GG.AA.YYYY]`]
 
 C. [Argüman 3 — yedek]
 
@@ -648,7 +648,7 @@ Yürütmenin durdurulması şartları (m. 27/2), ikisi birlikte:
 
 **Ödeme emri (6183 m. 58)** — vergi tahsil aşamasına girdiyse ayrı bir paralel yol: ödeme emrine karşı tebliğden itibaren 15 gün içinde dava açılır (6183 uygulamasına ilişkin vergi davalarında görevli mahkeme vergi mahkemesidir, 2576 m. 6/b). Tahsilat işleminden doğan bu dava tahsili kendiliğinden durdurmaz; yürütmenin durdurulması ayrıca istenir (İYUK m. 27/4).
 
-### 4. ArthurLegal MCP (`tr_`) — emsal Danıştay kararları
+### 4. Arthur MCP (`tr_`) — emsal Danıştay kararları
 
 ```
 tr_ictihat_ara(
@@ -697,7 +697,7 @@ tr_ictihat_ara(
 - **Dava süresi sonu:** GG.AA.YYYY (kalan: N gün) 🔴 🟠 🟡
 - **Görevli mahkeme:** [İL] ( ). Vergi Mahkemesi — kanun yolu: [BİM istinafı / kesin] → [Danıştay temyizi: m. 46'ya göre açık mı?]
 - **Tahsil kendiliğinden durdu mu (m. 27/4):** [evet / hayır — istisna: …] · **YD talebi:** [yalnız istisnada]
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) (Danıştay [N] emsal); ArthurLegal MCP (`tr_`) (VUK/KDVK m. [N])
+- **Kaynaklar:** Arthur MCP (`tr_`) (Danıştay [N] emsal); Arthur MCP (`tr_`) (VUK/KDVK m. [N])
 - **Eskalasyon zinciri:** [tetiklendi?]
 - **KAP açıklama:** [N/A / hazırlanıyor]
 - **Reviewer bekleyen:** N adet
@@ -718,7 +718,7 @@ tr_ictihat_ara(
 [telafisi güç zarar + hukuka aykırılık]
 
 ## Emsal Danıştay kararları
-[ArthurLegal MCP (`tr_`)'den çıkan tablolar]
+[Arthur MCP (`tr_`)'den çıkan tablolar]
 
 ## Sonraki adımlar
 
@@ -808,7 +808,7 @@ KVK m. 13/3 ve OECD TPG:
 
 **Sorun:** Bu veri tabanlarına [ŞİRKET ADI]'ın **lisans abonelikleri** var mı? — `[DOLDUR]`. Yoksa Büyük 4 firma genelde abone ve raporu hazırlar.
 
-### 4. ArthurLegal MCP (`tr_`) — GİB özelge + Danıştay emsali
+### 4. Arthur MCP (`tr_`) — GİB özelge + Danıştay emsali
 
 ```
 tr_kurum_karari_ara(
@@ -871,7 +871,7 @@ Her intra-group işlem için:
 ## ⚠️ İnceleyen notu
 - **Kapsam:** Yıllık dokümantasyon / Spesifik işlem / Maliye inceleme cevabı
 - **Risk seviyesi:** 🔴/🟠/🟡/🟢
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) (GİB özelge [N], Danıştay [N]); OECD TPG referansları
+- **Kaynaklar:** Arthur MCP (`tr_`) (GİB özelge [N], Danıştay [N]); OECD TPG referansları
 - **Mali İşler koordinasyon:** [✓/✗ + kim]
 - **CFO bilgi:** [✓/✗]
 - **Reviewer karar bekleyen:** N adet
@@ -990,7 +990,7 @@ user-invocable: true
 | Vergi davası (kaybederse) | %100 vergi + %100 ceza + gecikme + dava masrafı + vekalet |
 | Karma — uzlaş + dava | [kombinasyon] |
 
-**Kazanma olasılığı tahmini:** ArthurLegal MCP (`tr_`)'den emsal kararlara bakarak.
+**Kazanma olasılığı tahmini:** Arthur MCP (`tr_`)'den emsal kararlara bakarak.
 
 ```
 tr_ictihat_ara(
@@ -1059,7 +1059,7 @@ Tarih: GG.AA.YYYY
 - **Tavsiye:** UZLAŞMA ÖNERİLİR / ÖNERİLMEZ / KARMA STRATEJİ
 - **Kabul edilebilir aralık:** [TL min - TL max]
 - **Yetki:** [Counsel/Direktör/CFO/CEO]
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) (Danıştay [N] emsal); ArthurLegal MCP (`tr_`)
+- **Kaynaklar:** Arthur MCP (`tr_`) (Danıştay [N] emsal); Arthur MCP (`tr_`)
 - **KAP:** [N/A / gerekli]
 - **Reviewer bekleyen:** N adet
 
@@ -1194,7 +1194,7 @@ Bu aşama **kritik**. Raporda önerilen tarhiyat fiilen yapılmadan önce:
 - [ ] **Veya dava** — 30 gün içinde vergi mahkemesine → `/tax-legal:tax-litigation-prep`
 - [ ] **Veya ikisi** — uzlaşma başvur; uzlaşma vaki olmadıkça o ceza için dava açılamaz (VUK ek m. 7/1). Uzlaşılmazsa dava, tutanağın tebliğinden itibaren genel hükümlere göre açılır; süre bitmiş veya 15 günden az kalmışsa tutanağın tebliğinden itibaren 15 gün olarak uzar (VUK ek m. 7/4) — yine de süre kısalabileceğinden derhal aksiyon al.
 
-### ArthurLegal MCP (`tr_`) — emsal arama
+### Arthur MCP (`tr_`) — emsal arama
 
 ```
 tr_ictihat_ara(

@@ -1,6 +1,6 @@
 # Dava Dilekçesi Yazım Teknikleri – Pratik Rehber
 
-> **Durum:** 📐 Tasarım referansı — `advocacy-legal` plugin'inin 3 dilekçe skill'ini destekler: **özel hukuk dava dilekçesi** (HMK), **idari dava dilekçesi** (İYUK), **ceza dilekçeleri** (CMK — şikâyet/iddia, savunma, kanun yolu). Bu rehber skill'ler için ortak iskelet, zorunlu unsur ve atıf disiplinini sabitler. Mevzuat ve emsal her zaman **ArthurLegal MCP (`tr_`)** (ArthurLegal MCP (`tr_`) + ArthurLegal MCP (`tr_`)) üzerinden doğrulanır — ezbere madde/karar yazılmaz.
+> **Durum:** 📐 Tasarım referansı — `advocacy-legal` plugin'inin 3 dilekçe skill'ini destekler: **özel hukuk dava dilekçesi** (HMK), **idari dava dilekçesi** (İYUK), **ceza dilekçeleri** (CMK — şikâyet/iddia, savunma, kanun yolu). Bu rehber skill'ler için ortak iskelet, zorunlu unsur ve atıf disiplinini sabitler. Mevzuat ve emsal her zaman **Arthur MCP (`tr_`)** (Arthur MCP (`tr_`) + Arthur MCP (`tr_`)) üzerinden doğrulanır — ezbere madde/karar yazılmaz.
 
 ## Üç dilekçe türü hangi skill'e
 
@@ -52,7 +52,7 @@
    Kronolojik, yalın, çelişkisiz. Hukuki niteleme bu bölümde değil, "hukuki sebepler"de.
 
 5. HUKUKİ SEBEPLER
-   Dayanılan mevzuat (kanun + madde) + emsal içtihat. (ArthurLegal MCP (`tr_`) ile doğrula.)
+   Dayanılan mevzuat (kanun + madde) + emsal içtihat. (Arthur MCP (`tr_`) ile doğrula.)
 
 6. DELİLLER
    Belge, tanık, bilirkişi, keşif, yemin, isticvap... "ve sair her türlü yasal delil"
@@ -97,7 +97,7 @@
 - Saldırgan/hakaret içeren üslup yok; karşı tarafa saygı, mahkemeye "Sayın Mahkeme".
 - Talep sonucu **emir kipinde ve sayısal olarak net**: kalemleri tek tek say (asıl alacak, faiz türü+başlangıcı, yargılama gideri, vekâlet ücreti).
 
-## Atıf disiplini (ArthurLegal MCP (`tr_`))
+## Atıf disiplini (Arthur MCP (`tr_`))
 
 Mevzuat ve emsal **doğrulanmadan** dilekçeye girmez.
 
@@ -105,7 +105,7 @@ Mevzuat ve emsal **doğrulanmadan** dilekçeye girmez.
 # Mevzuat maddesi
 tr_mevzuat_ara(number="6100", types=["KANUN"])
 tr_mevzuat_icindekiler(mevzuat_id=<id>)
-→ Atıf: [ArthurLegal TR — HMK m. 119 — GG.AA.YYYY]
+→ Atıf: [Arthur TR — HMK m. 119 — GG.AA.YYYY]
 
 # Emsal içtihat (Yargıtay / Danıştay / BAM-BİM)
 tr_ictihat_ara(
@@ -114,7 +114,7 @@ tr_ictihat_ara(
   chamber="HGK",      # en bağlayıcı; idari için "IDDK"/ilgili Danıştay dairesi
   date_from="2022-01-01"
 )
-→ Atıf: [ArthurLegal MCP (`tr_`) — Yargıtay HGK E.YYYY/.. K.YYYY/.. — GG.AA.YYYY]
+→ Atıf: [Arthur MCP (`tr_`) — Yargıtay HGK E.YYYY/.. K.YYYY/.. — GG.AA.YYYY]
 ```
 
 - Emsal kararı **esas/karar no + daire + tarih** ile göster; gerekçeden alıntı yapıyorsan birebir tırnak içinde ver.

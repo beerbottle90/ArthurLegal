@@ -1,10 +1,10 @@
-<img src="varlik/banner.png" alt="ArthurLegal logosu" width="360">
+<img src="varlik/banner.png" alt="Arthur logosu" width="360">
 
-# ArthurLegal Setup v3.6.1
+# Arthur Setup v3.6.1
 
 **Tek dosyalık kurulum, Windows ve macOS.** Kullanıcı indirir (Windows'ta `ArthurLegal-Kurulum.exe`, Mac'te
 `ArthurLegal-Kurulum.pkg`), çift tıklar, modül ekranında işine yarayan paketleri (Hukuk Bürosu, Kurumsal Asistan,
-Courthouse, Akademisyen; avukat olmayanlar için Profesyonel ve Bireysel) ve araçları (ArthurLegal Tapu, ArthurMask, ArthurLegal Hafıza) seçer; seçtikleri, araştırma bağlantısıyla
+Courthouse, Akademisyen; avukat olmayanlar için Profesyonel ve Bireysel) ve araçları (ArthurTapu, ArthurMask, Arthur Hafıza) seçer; seçtikleri, araştırma bağlantısıyla
 birlikte seçtiği yapay zekâ uygulamasına (Claude Desktop, ChatGPT masaüstü ya da ikisi; 3.4.0) kendiliğinden bağlanır.
 Yönetici yetkisi gerekmez. Sonraki sürümler arka planda, imzası
 doğrulanarak sessizce kurulur. İki kurulum aynı paketleri, aynı modülleri ve aynı güncelleme kanalını kullanır.
@@ -36,21 +36,21 @@ kurulumlarda bu dosya yoktur; onlar eski modülleriyle (Hukuk Bürosu, Kurumsal,
 
 | Modül | Kod | Masaüstü simgesi | Ne yapar |
 |---|---|---|---|
-| **Hukuk Bürosu** | `hukuk-burosu` | ArthurLegal | Law Firm paketi: avukatlar ve hukuk büroları |
-| **Kurumsal Asistan** | `kurumsal` | ArthurLegal | Corporate paketi: şirket hukuk birimleri |
-| **Courthouse** | `adliye` | ArthurLegal · Courthouse | Hâkim ve kalem için tarafsız taslak paketi |
-| **Akademisyen** | `akademisyen` | ArthurLegal · Akademisyen | Academician paketi: hukuk akademisyenleri |
-| **Profesyonel** | `profesyonel` | ArthurLegal · Profesyonel | Professional paketi: avukat olmayanlara kendi şirketi ya da işi için bilgilendirme |
-| **Bireysel** | `bireysel` | ArthurLegal · Bireysel | Personal paketi: avukat olmayanlara kendi gündelik işi için bilgilendirme |
-| **ArthurLegal Tapu** | `tapu` | ArthurLegal · Tapu | Yerel `arthur-tapu` sunucusu (aşağıda) |
+| **Hukuk Bürosu** | `hukuk-burosu` | Arthur | Law Firm paketi: avukatlar ve hukuk büroları |
+| **Kurumsal Asistan** | `kurumsal` | Arthur | Corporate paketi: şirket hukuk birimleri |
+| **Courthouse** | `adliye` | Arthur · Courthouse | Hâkim ve kalem için tarafsız taslak paketi |
+| **Akademisyen** | `akademisyen` | Arthur · Akademisyen | Academician paketi: hukuk akademisyenleri |
+| **Profesyonel** | `profesyonel` | Arthur · Profesyonel | Professional paketi: avukat olmayanlara kendi şirketi ya da işi için bilgilendirme |
+| **Bireysel** | `bireysel` | Arthur · Bireysel | Personal paketi: avukat olmayanlara kendi gündelik işi için bilgilendirme |
+| **ArthurTapu** | `tapu` | Arthur · Tapu | Yerel `arthur-tapu` sunucusu (aşağıda) |
 | **ArthurMask** | `mask` | ArthurMask (kendi kurulumundan) | Kurulum sırasında indirilir; kuruluysa kutu işaretli ve kilitli görünür |
-| **ArthurLegal Hafıza** | `hafiza` | (yok; Başlat menüsünde Hafıza Klasörü) | Sohbetler arası hafıza: `arthurlegal-yerel`'in `hafiza_` araçları (aşağıda) |
+| **Arthur Hafıza** | `hafiza` | (yok; Başlat menüsünde Hafıza Klasörü) | Sohbetler arası hafıza: `arthurlegal-yerel`'in `hafiza_` araçları (aşağıda) |
 
 macOS'ta simgeler Uygulamalar klasöründe (`~/Applications`, Launchpad'de) küçük uygulamalardır; adlarında tire ve
-sürüm numarası yoktur: **ArthurLegal**, **ArthurLegal Courthouse**,
-**ArthurLegal Akademisyen**, **ArthurLegal Profesyonel**, **ArthurLegal Bireysel**, **ArthurLegal Tapu**. Simge
+sürüm numarası yoktur: **Arthur**, **Arthur Courthouse**,
+**Arthur Akademisyen**, **Arthur Profesyonel**, **Arthur Bireysel**, **ArthurTapu**. Simge
 adları kurulumun dilindedir: İngilizcede Professional ve Personal, Azerbaycancada Peşəkar ve Fərdi. Masaüstündeki takma adlar Windows kısayolları gibi sürümü taşır
-(ör. "ArthurLegal <sürüm>"). ArthurMask'in masaüstü simgesi de bu düzendedir: adı bitişik yazılır ve
+(ör. "Arthur <sürüm>"). ArthurMask'in masaüstü simgesi de bu düzendedir: adı bitişik yazılır ve
 ArthurMask'in kendi sürümünü taşır ("ArthurMask <sürüm>"). Mac'te takma adı kurulum koyar; Windows'ta ArthurMask'in
 kendi kısayolunun adı düzeltilir (eski "Arthur Mask" adı ve sürümsüz ad gider), içeriğine dokunulmaz.
 
@@ -58,11 +58,11 @@ Bileşenler:
 
 | Bileşen | Nerede çalışır | Ne yapar |
 |---|---|---|
-| **arthurlegal-yerel** | Claude Desktop ve/veya ChatGPT · kurulumun Python 3.12'si | Seçilen paketlerin sistem talimatını ve bilgi dosyalarını araç olarak sunar; `arthurlegal-mcp.fly.dev` araştırma araçlarını (TR + 12 yargı çevresi, 100+ araç; `tkgm_` dışındakiler) köprüler. Ayrıca connector eklemeye gerek kalmaz. Kurulumda yeni arayüz seçildiyse ArthurLegal Masası'nı da sunar (`al_masasi`, `al_modul_ac`; klasik arayüzde masa ve kartlar kapalıdır, sonuçlar metin gelir). Tek paket seçildiyse o varsayılandır; birden çoksa talimat, hangi işte hangi profilin çağrılacağını söyler |
+| **arthurlegal-yerel** | Claude Desktop ve/veya ChatGPT · kurulumun Python 3.12'si | Seçilen paketlerin sistem talimatını ve bilgi dosyalarını araç olarak sunar; `arthurlegal-mcp.fly.dev` araştırma araçlarını (TR + 12 yargı çevresi, 100+ araç; `tkgm_` dışındakiler) köprüler. Ayrıca connector eklemeye gerek kalmaz. Kurulumda yeni arayüz seçildiyse Arthur Masası'nı da sunar (`al_masasi`, `al_modul_ac`; klasik arayüzde masa ve kartlar kapalıdır, sonuçlar metin gelir). Tek paket seçildiyse o varsayılandır; birden çoksa talimat, hangi işte hangi profilin çağrılacağını söyler |
 | **arthur-tapu** | Claude Desktop + masaüstü kısayolu | Yalnız Tapu seçildiyse. tkgm-mcp 0.6.1: TKGM Parsel Sorgu'dan canlı parsel (il/ilçe/mahalle listeden, ada/parsel ayrı kutularda) (dakikada en çok 30 istek, sohbet başına onay kartı), parsel raporu, kroki, harç, tapu kaydı maskeleme, Word/Excel çıktı, yerel tarayıcı arayüzü |
 | **arthur-mask** | Claude Desktop + kendi arayüzü | Müvekkil ya da dosya belgelerini bilgisayarda maskeleyen gizlilik kapısı. Seçildiyse kurulum sırasında indirilir (≈1 GB); seçilmediyse güncelleyici de indirmez |
-| **hafiza_ araçları** | `arthurlegal-yerel` içinde | Yalnız ArthurLegal Hafıza seçildiyse (2.6.7, `istemci/hafiza.py`). Kasa `~/ArthurLegal-Hafiza` (ayar.json → `hafiza_dizini` ile var olan bir Beyin kasası da verilebilir); düzen [Beyin](https://github.com/avenoxai/avenoxbeyin)'inkidir: `🔮 850-Companion/` (Core, Kurallar, Last-Session, Threads, Journal), `knowledge/`, `Projeler/<dosya kodu>/`. Beş araç: `hafiza_baslangic`, `hafiza_ara`, `hafiza_getir` (salt okunur), `hafiza_yaz`, `hafiza_oturum_karti` (yazar; Claude Desktop izin sorar). Yazmadan önce kişisel veri kapısı: T.C. kimlik numarası, IBAN, telefon, e-posta reddedilir. Devir kartları 3.000 karakteri aşınca eskileri `Arşiv/`'e taşınır, silinmez. Kaldırma kasayı silmez |
-| **arthur-uyap** | Claude Desktop + UYAP Dashboard (yalnız Windows; ArthurMask'in Python'u) | 3.0.0'dan beri genel kurulumda: Windows'ta Hukuk Bürosu ya da Kurumsal ile ArthurMask seçildiyse kaydedilir ve masaüstüne ile Başlat menüsüne UYAP için tek simge ekler: "ArthurLegal · UYAP Dashboard" (`ortak.uyap_acik`). Köprü 2.0.0 gözlem kanalıyla çalışır: avukatın UYAP'ta açtığı listeleri okur, kalibrasyon istemez, UYAP'a ek istek göndermez; sınırlar ana README'nin UYAP Dashboard bölümünde. Masanın UYAP ekranı köprünün `durum-ozeti.json` ve `hiz.json` dosyalarını okur (`ortak.uyap_ozeti`; kişisel veri yok). macOS paketinde yoktur |
+| **hafiza_ araçları** | `arthurlegal-yerel` içinde | Yalnız Arthur Hafıza seçildiyse (2.6.7, `istemci/hafiza.py`). Kasa `~/ArthurLegal-Hafiza` (ayar.json → `hafiza_dizini` ile var olan bir Beyin kasası da verilebilir); düzen [Beyin](https://github.com/avenoxai/avenoxbeyin)'inkidir: `🔮 850-Companion/` (Core, Kurallar, Last-Session, Threads, Journal), `knowledge/`, `Projeler/<dosya kodu>/`. Beş araç: `hafiza_baslangic`, `hafiza_ara`, `hafiza_getir` (salt okunur), `hafiza_yaz`, `hafiza_oturum_karti` (yazar; Claude Desktop izin sorar). Yazmadan önce kişisel veri kapısı: T.C. kimlik numarası, IBAN, telefon, e-posta reddedilir. Devir kartları 3.000 karakteri aşınca eskileri `Arşiv/`'e taşınır, silinmez. Kaldırma kasayı silmez |
+| **arthur-uyap** | Claude Desktop + UYAP Dashboard (yalnız Windows; ArthurMask'in Python'u) | 3.0.0'dan beri genel kurulumda: Windows'ta Hukuk Bürosu ya da Kurumsal ile ArthurMask seçildiyse kaydedilir ve masaüstüne ile Başlat menüsüne UYAP için tek simge ekler: "Arthur · UYAP Dashboard" (`ortak.uyap_acik`). Köprü 2.0.0 gözlem kanalıyla çalışır: avukatın UYAP'ta açtığı listeleri okur, kalibrasyon istemez, UYAP'a ek istek göndermez; sınırlar ana README'nin UYAP Dashboard bölümünde. Masanın UYAP ekranı köprünün `durum-ozeti.json` ve `hiz.json` dosyalarını okur (`ortak.uyap_ozeti`; kişisel veri yok). macOS paketinde yoktur |
 
 Claude Desktop kurulu değilse Windows'ta `winget` ile kullanıcı kapsamında kurulur; Mac'te başlangıç paneli
 [claude.ai/download](https://claude.ai/download) adresini gösterir.
@@ -82,7 +82,7 @@ paketinde iki kutu Özelleştir ekranında listenin başındadır; zip kurulumu 
 | ChatGPT | `~/.codex/config.toml`'a yerel sunucular ve `~/.codex/skills`'e kural + 11 alan becerisi (`istemci/codex_ayari.py`) | ChatGPT'yi masa mesajıyla açar (`codex://new?prompt=…`); masa ChatGPT'nin yan panelinde |
 | İkisi | İkisini de | Yalnız başlangıç panelini açar; panelde "Claude Desktop'ta aç" ve "ChatGPT'de aç" düğmeleri |
 
-- `codex_ayari.py` TOML dosyasında yalnız ArthurLegal'in tablolarını (`[mcp_servers.arthurlegal-yerel]`, `arthur-tapu`,
+- `codex_ayari.py` TOML dosyasında yalnız Arthur'un tablolarını (`[mcp_servers.arthurlegal-yerel]`, `arthur-tapu`,
   `arthur-uyap`, `arthur-mask`) yazar; öteki satırlar bayt bayt kalır, önce yedek alınır (son 5), kullanıcının
   ChatGPT'de kapattığı sunucu kapalı kalır, bozuk dosyaya dokunulmaz. Yerel sunucu ChatGPT'de `AL_EV=chatgpt` ile
   açılır (masa model sormaz; ChatGPT modelleri ölçülmedi). ArthurMask'in kendi kurulumu yalnız Claude Desktop'a
@@ -90,7 +90,7 @@ paketinde iki kutu Özelleştir ekranında listenin başındadır; zip kurulumu 
 - ChatGPT kurulu değilse Windows'ta Microsoft Store'dan (`winget install --id 9PLM9XGG6VKS --source msstore`) kurulmaya
   çalışılır; olmazsa simge resmî indirme sayfasını ([chatgpt.com/download](https://chatgpt.com/download/)) açar. Mac'te
   kurulum ChatGPT'yi kurmaz.
-- Seçim değişirse işareti kaldırılan uygulamadan ArthurLegal sunucuları (ChatGPT'de becerileri de) silinir; yalnız seçim
+- Seçim değişirse işareti kaldırılan uygulamadan Arthur sunucuları (ChatGPT'de becerileri de) silinir; yalnız seçim
   kurulumda açıkça yapıldıysa (seçim kaydı olmayan eski kurulumlarda güncelleyici elle yapılmış ayara dokunmaz).
 - Güncelleyici her sürümde ikisini de tazeler (`kur --kaydet`); ArthurMask güncellemesi seçilen uygulama(lar) açıkken
   bekler. ChatGPT seçildiyse kurulum ChatGPT'yi de kapatır (yerel sunucu dosyaları tutmasın).
@@ -122,7 +122,7 @@ kurulumunda ChatGPT'ye avukat iş akışı becerileri kurulmaz; tek beceri (`art
 Kimlik değişince artık uymayan beceriler kaldırılır.
 
 **Sessiz kurulum.** `ArthurLegal-Kurulum.exe /VERYSILENT /SUPPRESSMSGBOXES /MODULLER=adliye,tapu,mask /ARAYUZ=klasik`.
-`/ARAYUZ=yeni|klasik` arayüzü seçer (yeni: ArthurLegal Masası; klasik: Claude Desktop'un kendi sohbeti); verilmezse
+`/ARAYUZ=yeni|klasik` arayüzü seçer (yeni: Arthur Masası; klasik: Claude Desktop'un kendi sohbeti); verilmezse
 önceki kurulumun seçimi, o da yoksa yeni arayüz kullanılır. Liste
 geçersizse (bilinmeyen ad, derlemede olmayan modül ya da hiç paket yok) kurulum hiçbir şey kurmadan durur.
 `/MODULLER` verilmezse önceki kurulumun seçimi, o da yoksa 2.5.0 öncesinin modülleri kullanılır.
@@ -139,7 +139,7 @@ kurulumu imzalı Python ile yapar, modülleri konsolda numarayla sorar (ArthurMa
 açıkken ArthurMask kurulamaz; güncelleyici onu indirmeye çalışmaz (2.4.4). Denetim durumu:
 `(Get-MpComputerStatus).SmartAppControlState`.
 
-Kaldırma: **Ayarlar → Uygulamalar → ArthurLegal**, ya da zip yoluyla kurulduysa kurulum klasöründeki
+Kaldırma: **Ayarlar → Uygulamalar → Arthur**, ya da zip yoluyla kurulduysa kurulum klasöründeki
 `KALDIR.cmd`.
 
 ## macOS
@@ -159,12 +159,12 @@ macOS 11 ve sonrası; Apple Silicon ve Intel için tek paket. Resimli anlatım
   `~/Library/Application Support/Claude/claude_desktop_config.json`'a, proje klasörleri `~/ArthurLegal`'a yazılır.
   Paket iki Python taşır (Apple Silicon ve Intel); kurulumun son adımı bilgisayara uyanı bırakır.
 - **Güncelleme.** Oturum açılışında ve altı saatte bir `~/Library/LaunchAgents/com.arthurlegal.guncelleme.plist`
-  çalıştırır; paket ve imza denetimi Windows'takiyle aynıdır. Elle: Uygulamalar → ArthurLegal →
+  çalıştırır; paket ve imza denetimi Windows'takiyle aynıdır. Elle: Uygulamalar → Arthur →
   **Güncellemeleri Denetle**.
 - **ArthurMask.** Seçildiyse kurulumdan sonra güncelleyici disk görüntüsünü (≈1,2 GB) indirir, sha256'sını imzalı
   manifestle doğrular, Uygulamalar'a kopyalar ve Claude Desktop'a kaydettirir; bitince bildirim gelir. ArthurMask'in
   Mac sürümü Apple Silicon ve macOS 14 ister; öteki Mac'lerde seçenek soluk gelir.
-- **Kaldırma.** Uygulamalar → ArthurLegal → **ArthurLegal'i Kaldır**: onay sorar; Claude Desktop kaydını,
+- **Kaldırma.** Uygulamalar → Arthur → **Arthur'u Kaldır**: onay sorar; Claude Desktop kaydını,
   uygulamaları, masaüstü takma adlarını, oturum açılışı görevini ve kurulum klasörünü siler. Proje klasörlerindeki
   kendi dosyalarınız kalır.
 - **Sessiz kurulum.** `installer -pkg ArthurLegal-Kurulum.pkg -target CurrentUserHomeDirectory
@@ -212,7 +212,7 @@ eski sürümün üzerine kurar, sonraki güncellemeler yine sessiz gelir.
 
 - Paket dosyaları, büro katmanı ve tapu kayıtları bilgisayardan çıkmaz; yerel sunucular yalnız
   stdio üzerinden Claude Desktop ile konuşur.
-- Araştırma araçları, modelin yazdığı arama sorgularını ArthurLegal araştırma sunucusuna iletir.
+- Araştırma araçları, modelin yazdığı arama sorgularını Arthur araştırma sunucusuna iletir.
   Bu sorgulara müvekkil adı veya gizli bilgi yazılmaz; talimat bunu ayrıca hatırlatır.
 - Bulut tarafındaki `tkgm_` araçları kuruluma dahil edilmez: tapu kaydı metni yalnız yereldeki
   `arthur-tapu` ile işlenir.
@@ -243,7 +243,7 @@ yenileri testi kırar (rapor: `python yayin/paket_denetimi.py --ayrinti`).
 yapar ([`macos-kurulum.yml`](../.github/workflows/macos-kurulum.yml)): her derlemede paketi Apple Silicon bir Mac'te
 kurar (Courthouse, Tapu ve ArthurMask seçili), `tests/mac_kurulum_denetimi.py` ile denetler, kaldırır ve paketi iş
 çıktısı olarak saklar. Yayında `.pkg`'yi `yayin/cikti`'ye koymak yeter: `yayinla.py` onu yalnız Windows derlemesiyle
-aynı sürümün ve aynı commit'lerin (ArthurLegal, Tapu) derlemesiyse yükler.
+aynı sürümün ve aynı commit'lerin (Arthur, Tapu) derlemesiyse yükler.
 
 **Yayın sonrası deneme (kurulum sağlığı).** Otomatik testler kodun doğru olduğunu söyler, kullanıcının bilgisayarında
 paketin yüklendiğini söylemez. Yayın notu `Yayın sonrası deneme: Win … Mac … ChatGPT …` satırıyla açılır ve
@@ -284,7 +284,7 @@ oluşturup `python yayin/derle.py --firma <kod>` derlerseniz büro profiliniz ku
 paketteki boş şablonun yerine geçer; güncellemeler onu ezmez. `firma/<kod>/marka/simge.ico` konursa
 kurulum dosyası, kısayollar ve kaldırma girdisi büronun simgesini taşır; güncellemeler onu da ezmez.
 `firma/<kod>/marka/tema.json` bir `urun` adı veriyorsa kısayollar, Başlat menüsü, başlangıç sayfası ve
-programlar listesi ArthurLegal yerine o adı taşır. Simge kısayollara adı içeriğinin özetini taşıyan bir
+programlar listesi Arthur yerine o adı taşır. Simge kısayollara adı içeriğinin özetini taşıyan bir
 dosyayla (`bin/buro-<özet>.ico`) verilir: Windows simgeleri dosya yoluna göre önbelleğe aldığı için simge
 değiştiğinde eski resim kalmaz.
 İsterseniz kendi kurulumunuzu private
@@ -306,18 +306,18 @@ kalkar. Bu yüzden sertifika bir kez alınır ve değiştirilmez.
 
 ## Lisans
 
-ArthurLegal paketleri ve bu kurulum: deponun kökündeki [LICENSE](../LICENSE) (hukuk bürolarında
+Arthur paketleri ve bu kurulum: deponun kökündeki [LICENSE](../LICENSE) (hukuk bürolarında
 kullanım, ücretli müvekkil işi dâhil, serbesttir; ürün veya hizmet olarak yeniden dağıtım ayrı yazılı
-izne bağlıdır). ArthurLegal Tapu MIT, gömülü Python PSF lisanslıdır; kurulumdaki lisans sayfası
+izne bağlıdır). ArthurTapu MIT, gömülü Python PSF lisanslıdır; kurulumdaki lisans sayfası
 hepsini birlikte gösterir.
 
 ---
 
-**English.** One-click installer for the ArthurLegal legal-AI packages, for Windows (`ArthurLegal-Kurulum.exe`)
+**English.** One-click installer for the Arthur legal-AI packages, for Windows (`ArthurLegal-Kurulum.exe`)
 and macOS (`ArthurLegal-Kurulum.pkg`, Apple Silicon and Intel), in English, Turkish and Azerbaijani (on Windows the
 language is asked at start, on a Mac it follows the system; shortcut names and the start guide follow it). It installs a
 private Python 3.12, registers local MCP servers with Claude Desktop (package knowledge + a bridge to
-the public ArthurLegal research endpoint, plus the Turkish land-registry tools), optionally installs
+the public Arthur research endpoint, plus the Turkish land-registry tools), optionally installs
 the ArthurMask local privacy gate, and keeps itself up to date from signed GitHub releases
 (Ed25519). No admin rights. No Project and no pasting are needed: the `arthurlegal_talimat` tool loads the package
 instructions when a legal question is asked. Build it yourself with `python yayin/derle.py`.

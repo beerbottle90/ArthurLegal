@@ -116,7 +116,7 @@ Tutuklama **istisnai** ve **ölçülü** olmak zorundadır (AY m. 19, AİHS m. 5
    - Delilleri karartma / tanık-mağdur üzerinde baskı
    - Katalog suçlar (m. 100/3) — varsayılan neden (yine de somutlaştır)
 3. **Ölçülülük (m. 100/1 son):** işin önemi + beklenen ceza/tedbir ile orantı; adli kontrol yeterli mi (m. 109).
-4. **Gerekçe zorunluluğu (m. 101/2):** somut olgularla; matbu gerekçe 🔴 bozma/ihlal sebebi (AYM bireysel başvuru içtihadı — ArthurLegal MCP (`tr_`)'den teyit).
+4. **Gerekçe zorunluluğu (m. 101/2):** somut olgularla; matbu gerekçe 🔴 bozma/ihlal sebebi (AYM bireysel başvuru içtihadı — Arthur MCP (`tr_`)'den teyit).
 5. **Süre & ölçülü süre** — soruşturma/kovuşturma azami süreleri.
 
 ## Çıktı

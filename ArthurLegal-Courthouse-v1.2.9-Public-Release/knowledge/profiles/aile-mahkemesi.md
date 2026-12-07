@@ -1,6 +1,6 @@
 # Mahkeme Türü Profili — Aile Mahkemesi
 
-> `mahkeme-profili.md` ile birlikte okunur. Madde numaraları 27.09.2026'da ArthurLegal MCP ile çekilen metne dayanır; karar gövdesine girmeden önce yeniden çekilir. Bu mahkeme türünde çocuk ve şiddet mağduru verisi yoğundur; veri hassasiyeti bölümü her çıktıda uygulanır.
+> `mahkeme-profili.md` ile birlikte okunur. Madde numaraları 27.09.2026'da Arthur MCP ile çekilen metne dayanır; karar gövdesine girmeden önce yeniden çekilir. Bu mahkeme türünde çocuk ve şiddet mağduru verisi yoğundur; veri hassasiyeti bölümü her çıktıda uygulanır.
 
 ## Kim kullanır
 
@@ -89,4 +89,4 @@ Nafaka, soybağı, velayet ve vesayet işleri adli tatilde de görülür (HMK m.
 - Bağlı BAM hukuk dairesi: [DOLDUR]
 
 ---
-*Madde kontrolü (27.09.2026, ArthurLegal MCP): 4787 s.K. m. 2, 4, 5, 6, 7; TMK m. 169, 184, 339, 397; 6284 s.K. m. 2, 4, 5, 8, 9, 13; HMK m. 28, 103, 302, 316, 345, 367, 398; HUAK m. 1; 5395 s.K. m. 4; KVKK m. 6.*
+*Madde kontrolü (27.09.2026, Arthur MCP): 4787 s.K. m. 2, 4, 5, 6, 7; TMK m. 169, 184, 339, 397; 6284 s.K. m. 2, 4, 5, 8, 9, 13; HMK m. 28, 103, 302, 316, 345, 367, 398; HUAK m. 1; 5395 s.K. m. 4; KVKK m. 6.*

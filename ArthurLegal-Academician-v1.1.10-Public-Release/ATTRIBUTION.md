@@ -1,6 +1,6 @@
 # Atıf
 
-## ArthurLegal Academician Assistant
+## Arthur Academician Assistant
 
 - **Author** (kod & içerik üretimi): Claude (Anthropic) — Opus 4.8 (`claude-opus-4-8`)
 - **Designer** (proje tasarımı & domain bilgisi): Ertuğ Demir
@@ -8,7 +8,7 @@
 
 ## Türetme notu
 
-Bu paket, ArthurLegal **Law-Firm**, **Corporate** ve **Courthouse** paketlerinin
+Bu paket, Arthur **Law-Firm**, **Corporate** ve **Courthouse** paketlerinin
 iskeletinden türetilmiştir; paylaşılan referanslar (MCP entegrasyon rehberleri, kanun
 kısaltmaları, atıf disiplini) o paketlerden devralınmıştır.
 
@@ -59,11 +59,11 @@ paket yalnızca **atıf yapar ve yönlendirir**. Güncel metinler ilgili kurumda
 
 ## Veri kaynakları
 
-**MCP:** ArthurLegal MCP — Türkiye backend'i [`arthur-tr-hukuk-mcp`](https://github.com/beerbottle90/arthurlegal-mcp/tree/master/arthur-tr-hukuk-mcp) (MIT; uç bilgisi [saidsurucu](https://github.com/saidsurucu)'nun yargi-mcp ve mevzuat-mcp projelerinden) · CourtListener (Free Law Project) · Fedlex ·
+**MCP:** Arthur MCP — Türkiye backend'i [`arthur-tr-hukuk-mcp`](https://github.com/beerbottle90/arthurlegal-mcp/tree/master/arthur-tr-hukuk-mcp) (MIT; uç bilgisi [saidsurucu](https://github.com/saidsurucu)'nun yargi-mcp ve mevzuat-mcp projelerinden) · CourtListener (Free Law Project) · Fedlex ·
 OpenCaseLaw.ch · TR Legal MCP (isteğe bağlı)
 
 **Tapu-kadastro:**
-- **TKGM Parsel Sorgu** (`parselsorgu.tkgm.gov.tr`) — herkese açık parsel verisi (bilgi amaçlı; malik, şerh, rehin içermez), ArthurLegal Tapu (`tkgm-mcp`, MIT) üzerinden canlı ve hız sınırlı; tasarım: `arthurlegal-mcp/tkgm-mcp/docs/MANIFESTO.md`.
+- **TKGM Parsel Sorgu** (`parselsorgu.tkgm.gov.tr`) — herkese açık parsel verisi (bilgi amaçlı; malik, şerh, rehin içermez), ArthurTapu (`tkgm-mcp`, MIT) üzerinden canlı ve hız sınırlı; tasarım: `arthurlegal-mcp/tkgm-mcp/docs/MANIFESTO.md`.
 - **OpenStreetMap Nominatim** — yer adı araması (`tkgm_yer_bul`); © OpenStreetMap katkıcıları, ODbL.
 
 **Ücretsiz REST:** Crossref · OpenAlex · Semantic Scholar · DOAJ · ORCID · EUR-Lex · HUDOC

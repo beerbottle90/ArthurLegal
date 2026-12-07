@@ -1,11 +1,11 @@
 # Damga Vergisi – Sözleşme Maliyeti Hesabı (Hızlı Rehber)
 
 > 488 sayılı Damga Vergisi Kanunu (DVK) + (1) sayılı Tablo.
-> **2026 oranları için ArthurLegal MCP (`tr_`)'den teyit alın.**
+> **2026 oranları için Arthur MCP (`tr_`)'den teyit alın.**
 
 ## Temel oran (B2B sözleşmeleri)
 
-**Genel sözleşmeler:** binde 9,48 (2025 — 2026 için ArthurLegal MCP (`tr_`) teyit)
+**Genel sözleşmeler:** binde 9,48 (2025 — 2026 için Arthur MCP (`tr_`) teyit)
 **Hesap:** Sözleşme bedeli × 0,00948 = Damga vergisi
 
 **Örnek:**
@@ -27,7 +27,7 @@ DVK (2) sayılı Tablo bazı işlemleri muaf tutar:
 - Bazı kredi sözleşmeleri (BSMV ile değişim)
 - Yargı süreci belgeleri (mahkeme kararı ayrı vergi)
 
-**Pratik:** Bir sözleşmeyi imzalamadan önce DVK (1) ve (2) tablolarına bakmadan "muaf" deme. ArthurLegal MCP (`tr_`)'den `tr_mevzuat_ara(number="488", types=["KANUN"])` ile teyit.
+**Pratik:** Bir sözleşmeyi imzalamadan önce DVK (1) ve (2) tablolarına bakmadan "muaf" deme. Arthur MCP (`tr_`)'den `tr_mevzuat_ara(number="488", types=["KANUN"])` ile teyit.
 
 ## En sık sözleşme türleri ve oranları
 
@@ -69,11 +69,11 @@ Paylaşım: [Eşit / Karşı taraf / Bizim]
 
 ## 2026 yılı güncel parametreler
 
-Aşağıdaki tutarlar yıllık güncellenir — **her yıl Ocak'ta ArthurLegal MCP (`tr_`)'den teyit:**
+Aşağıdaki tutarlar yıllık güncellenir — **her yıl Ocak'ta Arthur MCP (`tr_`)'den teyit:**
 
 - Damga vergisi azami had (her bir kağıt için): UYARI: veri çekilemedi, teyidiniz gerekli: https://www.gib.gov.tr/
 - Genel oran (binde): UYARI: veri çekilemedi, teyidiniz gerekli: https://www.gib.gov.tr/
-- 488 (1) sayılı Tablo güncel tutarları: [ArthurLegal TR — tr_mevzuat_ara(number="488", types=["KANUN"])]
+- 488 (1) sayılı Tablo güncel tutarları: [Arthur TR — tr_mevzuat_ara(number="488", types=["KANUN"])]
 
 ---
 
@@ -87,7 +87,7 @@ Aşağıdaki tutarlar yıllık güncellenir — **her yıl Ocak'ta ArthurLegal M
 - Sözleşme TR'de mi düzenleniyor? → **EVET ise** damga konusu (sözleşme yeri TR — DVK m. 1)
 - Yabancı para → günün TCMB kuruyla TL'ye çevrilir
 - 200M USD × 35 TL/USD (örnek) = 7 milyar TL
-- 7 milyar TL × 0,00948 = 66.360.000 TL hesaplanır; **ama** kâğıt başına vergi DVK m. 14'teki azami tutarı aşamaz, yani ödenecek damga o yılın azami tutarıdır (2023 için 10.732.371,80 TL; tutar her yıl yeniden değerleme oranıyla artar, güncel tutar doğrulanmadı — ArthurLegal MCP (`tr_`) ile teyit)
+- 7 milyar TL × 0,00948 = 66.360.000 TL hesaplanır; **ama** kâğıt başına vergi DVK m. 14'teki azami tutarı aşamaz, yani ödenecek damga o yılın azami tutarıdır (2023 için 10.732.371,80 TL; tutar her yıl yeniden değerleme oranıyla artar, güncel tutar doğrulanmadı — Arthur MCP (`tr_`) ile teyit)
 - Nispi vergide nüsha sayısı damgayı çoğaltmaz (DVK m. 5)
 
 **Pratik:** Bu büyüklükte damga eskalasyon eşiğini aşar — Hukuk Direktörü + Counsel + CFO koordinasyonu zorunlu. Alternatifler:

@@ -68,7 +68,7 @@ class OpenAIEklentisi(unittest.TestCase):
     def test_masa_cumlesi_ve_hafiza_kurali(self):
         kural = self.metin["skills/arthurlegal/SKILL.md"]
         aciklama = ONBILGI.match(kural).group(2)
-        self.assertIn("ArthurLegal Masası'nı aç", aciklama)                     # K24
+        self.assertIn("Arthur Masası'nı aç", aciklama)                     # K24
         self.assertIn("al_masasi", aciklama)
         self.assertIn("hafiza_yaz", kural)                                      # K26
         self.assertIn("ChatGPT modelleriyle henüz ölçüm yapmadık", kural)         # K14
@@ -82,7 +82,7 @@ class OpenAIEklentisi(unittest.TestCase):
         self.assertRegex(m["version"], r"^\d+\.\d+\.\d+$")
         self.assertTrue(m["description"])
         arayuz = m["extensions"]["com.openai"]["interface"]
-        self.assertEqual(arayuz["displayName"], "ArthurLegal")
+        self.assertEqual(arayuz["displayName"], "Arthur")
         self.assertNotIn("GPT", json.dumps(arayuz))                            # OpenAI marka kuralı (K16)
         for alan in ("composerIcon", "logo"):
             self.assertTrue(arayuz[alan].startswith("./assets/"))

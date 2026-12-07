@@ -1,4 +1,4 @@
-> **Durum:** ✅ Açık — ArthurLegal MCP (`tr_`) `tr_kurum_karari_ara (kurum="rekabet")` + mevzuat araçları; rekabet.gov.tr WebFetch. Bu rehber 4054 sayılı Kanun'un esas/usul çatısını ve sektörel/örnek senaryoları derler. Bağlantılı skill'ler: `administrative-legal:rekabet-kurulu-itiraz`, `energy-finance:ma-diligence-energy`.
+> **Durum:** ✅ Açık — Arthur MCP (`tr_`) `tr_kurum_karari_ara (kurum="rekabet")` + mevzuat araçları; rekabet.gov.tr WebFetch. Bu rehber 4054 sayılı Kanun'un esas/usul çatısını ve sektörel/örnek senaryoları derler. Bağlantılı skill'ler: `administrative-legal:rekabet-kurulu-itiraz`, `energy-finance:ma-diligence-energy`.
 
 # Rekabet Hukuku — Pratik Rehber (4054 sayılı Kanun)
 
@@ -44,7 +44,7 @@
 - **Dikey anlaşmalar:** uzun vadeli PPA/tedarik münhasırlığı → grup muafiyeti (2002/2) self-assessment.
 - **Hakim durum:** bölgesel/ürün pazarında pay yüksekse m.6 hassasiyeti.
 
-## 6. Kaynak erişimi (ArthurLegal MCP (`tr_`))
+## 6. Kaynak erişimi (Arthur MCP (`tr_`))
 
 ```
 # Rekabet Kurulu kararı arama (kartel, hakim durum, birleşme emsali)
@@ -52,7 +52,7 @@ tr_kurum_karari_ara(kurum="rekabet", query="<konu — örn. elektrik toptan bilg
 # 4054 ve tebliğ metinleri
 tr_mevzuat_ara(number="4054")   # + Tebliğ 2010/4, 2002/2
 ```
-Atıf: `[Rekabet Kurulu — karar no/tarih — GG.AA.YYYY]` (MCP'den çekildiyse `[ArthurLegal TR — rekabet — ...]`); mevzuat → `[ArthurLegal TR — GG.AA.YYYY]`. Çekmediğin karara atıf yapma.
+Atıf: `[Rekabet Kurulu — karar no/tarih — GG.AA.YYYY]` (MCP'den çekildiyse `[Arthur TR — rekabet — ...]`); mevzuat → `[Arthur TR — GG.AA.YYYY]`. Çekmediğin karara atıf yapma.
 
 ## Tipik hatalar
 - Birleşme eşiğini güncel olmayan rakamla hesaplamak (2022 TL eşikleri); **teknoloji teşebbüsü istisnasını** atlamak.
@@ -63,4 +63,4 @@ Atıf: `[Rekabet Kurulu — karar no/tarih — GG.AA.YYYY]` (MCP'den çekildiyse
 ## Bağlantılı referanslar
 `idari-yargi-yapisi-rehberi.md` · `iyuk-rehberi.md` · `kanun-kisaltmalar.md` · `yargi-mcp-rehberi.md` · `mevzuat-mcp-rehberi.md`
 
-*Son güncelleme: 25.06.2026 — Enerji sektörü (üretim + toptan satış + M&A) rekabet bağlamı; 2022 birleşme ciro eşikleri ve uzlaşma/de minimis (2021) dâhil. Güncel eşik/oranları ArthurLegal MCP (`tr_`)'den teyit edin.*
+*Son güncelleme: 25.06.2026 — Enerji sektörü (üretim + toptan satış + M&A) rekabet bağlamı; 2022 birleşme ciro eşikleri ve uzlaşma/de minimis (2021) dâhil. Güncel eşik/oranları Arthur MCP (`tr_`)'den teyit edin.*

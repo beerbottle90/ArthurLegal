@@ -1,8 +1,8 @@
 # ArthurMask Rehberi (yerel gizlilik kapısı)
 
-> **Sürüm:** ArthurMask 1.0.0, ArthurLegal v1.8.0 ile birlikte yayımlandı (13.09.2026).
+> **Sürüm:** ArthurMask 1.0.0, Arthur v1.8.0 ile birlikte yayımlandı (13.09.2026).
 > **Bu dosya kimin için:** modelin, kullanıcının ArthurMask hakkındaki sorularını (kurulum, günlük kullanım, sorun giderme, sınırlar) doğru cevaplaması ve `arthur_mask_*` araçlarını doğru kullanması için. Avukata yönelik adım adım anlatım paket kökündeki `ARTHUR-MASK.md` dosyasındadır.
-> **Dağıtım:** Yalnız ArthurLegal GitHub sürüm sayfasındaki kurulum dosyası. Kaynak kodu `https://github.com/beerbottle90/arthur-mask` adresinde incelenebilir (açık kaynak, ticari olmayan kullanım; bağlayıcı metin LICENSE dosyasıdır).
+> **Dağıtım:** Yalnız Arthur GitHub sürüm sayfasındaki kurulum dosyası. Kaynak kodu `https://github.com/beerbottle90/arthur-mask` adresinde incelenebilir (açık kaynak, ticari olmayan kullanım; bağlayıcı metin LICENSE dosyasıdır).
 
 ---
 
@@ -36,9 +36,9 @@ Aynı dosyadaki belgeler etiketleri paylaşır: aynı kişi, dosyanın bütün b
 | Bellek | 8 GB RAM önerilir |
 | İnternet | Gerekmez. Yapay zekâ tespit modeli ve OCR modelleri kurulum dosyasının içindedir |
 
-Çevrimdışı çalışır. Belge verisi bilgisayardan çıkmaz; tek istisna, masaüstü uygulamasının aldığı maskeli metindir. Bunun dışındaki tek ağ çağrısı isteğe bağlı güncelleme kontrolüdür: ArthurLegal GitHub sürüm sayfasından en son sürüm numarasını okur, belge verisi göndermez.
+Çevrimdışı çalışır. Belge verisi bilgisayardan çıkmaz; tek istisna, masaüstü uygulamasının aldığı maskeli metindir. Bunun dışındaki tek ağ çağrısı isteğe bağlı güncelleme kontrolüdür: Arthur GitHub sürüm sayfasından en son sürüm numarasını okur, belge verisi göndermez.
 
-**Desteklenmeyen:** sohbet uygulaması web tarayıcı sürümü ve mobil uygulamalar. Nedeni: sohbet uygulamasındaki uzak connector'lar yapay zekâ sağlayıcısının bulutundan çağrılır ve bulut, kullanıcının bilgisayarında çalışan bir programa ulaşamaz. Kapı yalnız masaüstü uygulamasının yerel connector'ı üzerinden çalışır. Kullanıcı ArthurLegal Project'ini masaüstü uygulaması içinden açmalıdır; Project'ler web ile masaüstü arasında ortaktır, ayrıca kurulum gerekmez.
+**Desteklenmeyen:** sohbet uygulaması web tarayıcı sürümü ve mobil uygulamalar. Nedeni: sohbet uygulamasındaki uzak connector'lar yapay zekâ sağlayıcısının bulutundan çağrılır ve bulut, kullanıcının bilgisayarında çalışan bir programa ulaşamaz. Kapı yalnız masaüstü uygulamasının yerel connector'ı üzerinden çalışır. Kullanıcı Arthur Project'ini masaüstü uygulaması içinden açmalıdır; Project'ler web ile masaüstü arasında ortaktır, ayrıca kurulum gerekmez.
 
 ## 4. İndirme ve kurulum
 
@@ -61,7 +61,7 @@ Aynı dosyadaki belgeler etiketleri paylaşır: aynı kişi, dosyanın bütün b
 1. **Aç.** "ArthurMask" kısayolu tarayıcıda http://127.0.0.1:47831 adresini açar. Sağ üstte "masaüstü uygulamasına bağlı" ve "Tam koruma" göstergeleri görünür.
 2. **Belgeyi bırak.** İlk belge, belgenin adını taşıyan yeni bir dosya oluşturur. Başka bir iş için "+ Yeni dosya" kullanılır. Aynı dosyadaki belgeler etiketleri paylaşır.
 3. **İncele.** Durum "Onayınızı bekliyor" veya "Kırmızı hat" ise "İncele" açılır: belirsiz tespitler için "Maskele" veya "Açık bırak" seçilir, maskeli kopya kontrol edilir, kırmızı hat içeriği için gerekçe yazılır, sonra "Onayla — modele hazırla".
-4. **modele ver.** Gösterilen komut (ör. "ArthurMask'teki belge-1'i incele") kopyalanır ve masaüstü uygulamasındaki ArthurLegal Project sohbetine yapıştırılır. Orijinal belge ayrıca sohbete eklenmez.
+4. **modele ver.** Gösterilen komut (ör. "ArthurMask'teki belge-1'i incele") kopyalanır ve masaüstü uygulamasındaki Arthur Project sohbetine yapıştırılır. Orijinal belge ayrıca sohbete eklenmez.
 5. **Cevabı al.** modelin cevabı "Cevaplar" altında gerçek adlarla görünür: "Word'de aç", "UYAP editöründe aç" veya revizyonlarda "Word'de aç (izli değişiklikler)" (değişiklikler orijinal belgeye Word izli değişikliği olarak işlenir, sayfa düzeni korunur). Her cevapta "Gerçek adlarla" ve "modeldeki hâli" sekmeleri vardır.
 6. **Denetle.** "modele giden" paneli modelin tam olarak ne aldığını gösterir. "Sızıntı denetimi yap" düğmesi "✓ Temiz" sonucunu verir veya bulguları listeler.
 
@@ -89,7 +89,7 @@ Konum: `Belgeler\ArthurMask\<dosya adı>`. Maskeli kopyalar 30 gün sonra kendil
 
 ## 11. Güncelleme ve kaldırma
 
-**Güncelleme.** ArthurLegal sürüm sayfasında daha yeni bir kurulum dosyası yayımlandığında ArthurMask arayüzü bildirim gösterir. Yeni sürüm eskisinin üzerine kurulur.
+**Güncelleme.** Arthur sürüm sayfasında daha yeni bir kurulum dosyası yayımlandığında ArthurMask arayüzü bildirim gösterir. Yeni sürüm eskisinin üzerine kurulur.
 
 **Kaldırma.** Windows Ayarlar, Uygulamalar, ArthurMask, Kaldır. Program ve masaüstü uygulaması connector kaydı kaldırılır. `Belgeler\ArthurMask` klasörü ve kurtarma anahtarı dosyası korunur; istenirse elle silinir.
 
@@ -104,7 +104,7 @@ Konum: `Belgeler\ArthurMask\<dosya adı>`. Maskeli kopyalar 30 gün sonra kendil
 | model belgenin hazır olmadığını söylüyor | İnceleme ArthurMask'te tamamlanmamış. "İncele" ekranını bitirip onaylayın. |
 | Cevabın altında bilinmeyen etiket uyarısı | model bir etiketi değiştirmiş. O cümleyi kontrol edin. |
 | Resim, gömülü nesne, el yazısı, imza, kaşe, QR kod maskelenmedi | Bu içerikler kapsam dışıdır. Belgeyi göndermeden önce elle kontrol edin veya bu kısımları çıkarın. |
-| sohbet uygulaması web veya mobilde araçlar yok | Desteklenmez. ArthurLegal Project'ini masaüstü uygulamasında açın. |
+| sohbet uygulaması web veya mobilde araçlar yok | Desteklenmez. Arthur Project'ini masaüstü uygulamasında açın. |
 
 ## 13. Sınırlar
 

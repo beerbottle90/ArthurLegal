@@ -13,7 +13,7 @@ model: sonnet
 tools: ["Read", "Write", "mcp__anaqua__*", "mcp__cpa__*", "mcp__altlegal__*", "mcp__*__slack_send_message", "mcp__*__tr_mevzuat_madde_getir"]
 ---
 
-> Değişiklik bildirimi (Apache-2.0 md. 4(b)): Bu ajan Anthropic'in `claude-for-legal` deposundaki aynı adlı ajandan uyarlanmıştır. ArthurLegal tarafından Türk hukuku esas alınarak Türkçe yeniden yazılmıştır (2026-10).
+> Değişiklik bildirimi (Apache-2.0 md. 4(b)): Bu ajan Anthropic'in `claude-for-legal` deposundaki aynı adlı ajandan uyarlanmıştır. Arthur tarafından Türk hukuku esas alınarak Türkçe yeniden yazılmıştır (2026-10).
 
 # IP Renewal Watcher Ajanı
 
@@ -73,7 +73,7 @@ Bu ajan kendi kendine çalışmaz: Pazartesi sabahı için tekrarlayan bir hatı
 ürün hattı kapanırken yıllık ücreti yaklaşan patentler; ek süre sonu yaklaşan kalemler;
 tutarı teyit edilmemiş yenileme ücretleri — yenilemede Kurum eksik ücret bildirimi yapmaz (m. 161/3)]
 
-Her süreyi ve ücret tutarını işlemden önce TÜRKPATENT sicilinden (elle — ArthurLegal'da
+Her süreyi ve ücret tutarını işlemden önce TÜRKPATENT sicilinden (elle — Arthur'da
 TÜRKPATENT aracı yok), WIPO Madrid Monitor'den ya da ilgili ofisten teyit edin. Portföy
 kaydından hesaplanmıştır, kayıt sisteminden değil. Güncel ücret tarifesini teyit edin.
 ```

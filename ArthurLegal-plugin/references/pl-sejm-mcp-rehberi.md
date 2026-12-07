@@ -15,17 +15,17 @@
 
 | Alan | Değer |
 |------|-------|
-| **MCP endpoint** | `https://arthurlegal-mcp.fly.dev/mcp` — ArthurLegal MCP (Türkiye ve diğer yargı çevreleri tek uçta; güncel liste için `status`) |
+| **MCP endpoint** | `https://arthurlegal-mcp.fly.dev/mcp` — Arthur MCP (Türkiye ve diğer yargı çevreleri tek uçta; güncel liste için `status`) |
 | **Araç öneki** | `pl_` |
 | **Transport** | Streamable HTTP (`POST /mcp`) · stdio da destekli |
 | **Auth** | **Yok** |
 | **Sunucu kaynağı** | `github.com/beerbottle90/arthurlegal-mcp/tree/master/pl-sejm-mcp` |
 | **Sürüm** | `pl-sejm-mcp` v1.1.0 — 5 araç |
 
-**Bağlantı:** Bu araçlar ArthurLegal MCP bağlantısıyla gelir (önek `pl_`): masaüstü kurulumunda yerel `arthurlegal-yerel` sunucusundan,
-Claude eklentisinde eklentinin kendi ArthurLegal bağlantısından. Bu kaynak için ayrı connector eklenmez.
+**Bağlantı:** Bu araçlar Arthur MCP bağlantısıyla gelir (önek `pl_`): masaüstü kurulumunda yerel `arthurlegal-yerel` sunucusundan,
+Claude eklentisinde eklentinin kendi Arthur bağlantısından. Bu kaynak için ayrı connector eklenmez.
 
-> ⚠️ **Araç öneki sabittir.** Bu sunucu artık ArthurLegal MCP toplayıcısının
+> ⚠️ **Araç öneki sabittir.** Bu sunucu artık Arthur MCP toplayıcısının
 > arkasında; araçları **`pl_`** önekiyle çağır. Önek connector adına göre
 > değişmez — alttaki sunucularda `get_act` altı ayrı şey demek, önek doğru
 > yargı çevresine yönlendiren tek şeydir.

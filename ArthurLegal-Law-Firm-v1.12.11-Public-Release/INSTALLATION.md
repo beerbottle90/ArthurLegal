@@ -1,4 +1,4 @@
-# ArthurLegal Law Firm Assistant — Installation Guide
+# Arthur Law Firm Assistant — Installation Guide
 
 **Version:** 1.12.11 | **Updated:** 2026-12-07
 
@@ -9,7 +9,7 @@
 | Requirement | Details |
 |---|---|
 | Claude.ai account | Pro or Team plan (required for Projects feature) |
-| ArthurLegal MCP | `https://arthurlegal-mcp.fly.dev/mcp` — one connector, Türkiye + 12 jurisdictions + land registry, 139 tools, no auth (Step 4) |
+| Arthur MCP | `https://arthurlegal-mcp.fly.dev/mcp` — one connector, Türkiye + 12 jurisdictions + land registry, 139 tools, no auth (Step 4) |
 | TR Legal MCP | yargi-mcp-pro connector — only for ECHR, KİK, Sayıştay, Reklam Kurulu, KDK, TBB, HSK (optional — Step 4b) |
 | ArthurMask | Local privacy gate that masks documents on your computer; Windows 10/11 64-bit + Claude Desktop (recommended, optional — Step 5) |
 
@@ -104,7 +104,7 @@ knowledge/references/mesleki-sir-rehberi.md
 knowledge/references/karsilastirmali-hukuk-rehberi.md
 ```
 
-**Source-layer MCP guides (v1.4.0 — ArthurLegal MCP, Step 4):**
+**Source-layer MCP guides (v1.4.0 — Arthur MCP, Step 4):**
 ```
 knowledge/references/eqanun-mcp-rehberi.md          <- AZ legislation (PRIMARY)
 knowledge/references/lex-scholar-rehberi.md         <- legal scholarship + DergiPark (SECONDARY)
@@ -150,7 +150,7 @@ knowledge/references/karsilastirmali-hukuk-rehberi.md
 
 ---
 
-## Step 4 — Connect ArthurLegal MCP (Türkiye + 12 jurisdictions, one endpoint)
+## Step 4 — Connect Arthur MCP (Türkiye + 12 jurisdictions, one endpoint)
 
 Project → **Customize** → **Connectors** → **+ Add custom connector**
 
@@ -253,13 +253,13 @@ Add these where your client portfolio touches the jurisdiction.
 🇫🇷 FR · 🇮🇹 IT · 🇯🇵 JP · 🇷🇺 RU *(sanctions / KYC only)* · 🇨🇳 CN · 🇷🇸 RS ·
 🇦🇿 AZ *(case law / English sources — legislation via Step 4)*
 
-UK, EU/CJEU, German and Japanese legislation come from ArthurLegal MCP (`uk_`, `eu_`, `de_`, `jp_`; Step 4); WebFetch is only the fallback there.
+UK, EU/CJEU, German and Japanese legislation come from Arthur MCP (`uk_`, `eu_`, `de_`, `jp_`; Step 4); WebFetch is only the fallback there.
 
 ---
 
 ## Step 4b — TR Legal MCP (optional: ECHR, KİK, Sayıştay, Reklam Kurulu, KDK, TBB, HSK)
 
-The Turkish backend of ArthurLegal MCP deliberately does not carry these sources, because
+The Turkish backend of Arthur MCP deliberately does not carry these sources, because
 their official endpoints do not answer reliably or they are out of scope: **KİK** (the signed
 EKAP v2 API returns 500), **Sayıştay** (its WAF answers 418 to every query), **TÜRKPATENT**
 (no decision database; the portal is reCAPTCHA-gated), **İSTAÇ** (site unreachable), **ECHR**,
@@ -287,7 +287,7 @@ back into real names locally and opened in Word or as a UDF file. The app works 
 
 > ⚠️ **Claude Desktop only** (Windows; on a Mac, Apple Silicon and macOS 14 or later). It does not work in claude.ai on the web or in the
 > mobile apps: remote connectors on claude.ai are called from Anthropic's cloud, which cannot
-> reach a program on your computer. Open your ArthurLegal Project from Claude Desktop; Projects
+> reach a program on your computer. Open your Arthur Project from Claude Desktop; Projects
 > are shared between web and desktop.
 
 **Requirements:** Windows 10 or 11 (64-bit), or a Mac with Apple Silicon and macOS 14 or later · [Claude Desktop](https://claude.ai/download) ·
@@ -310,7 +310,7 @@ about 4 GB free disk · 8 GB RAM recommended.
    safely → **Sakladım**. Never type the key into Claude.
 
 **Test:** drop a sample document into ArthurMask, approve the review, and paste the command it
-shows (`ArthurMask'teki belge-1'i incele`) into the ArthurLegal Project chat in Claude Desktop.
+shows (`ArthurMask'teki belge-1'i incele`) into the Arthur Project chat in Claude Desktop.
 Do not also attach the original document.
 
 Everyday use, red line, leak check and troubleshooting: [ARTHUR-MASK-EN.md](ARTHUR-MASK-EN.md).
@@ -406,25 +406,25 @@ A: Type `/<plugin>:` — the assistant will list all available skills for that p
 
 ## Update Notes
 
-This is version **1.12.11**. Upgrading from 1.12.10: `SYSTEM_PROMPT.md` changed only in its version lines, so there is no need to paste it again. In Project knowledge, replace the files listed in the CHANGELOG entry for 1.12.11. The local ArthurLegal installation refreshes package files on its own.
+This is version **1.12.11**. Upgrading from 1.12.10: `SYSTEM_PROMPT.md` changed only in its version lines, so there is no need to paste it again. In Project knowledge, replace the files listed in the CHANGELOG entry for 1.12.11. The local Arthur installation refreshes package files on its own.
 
-Upgrading from 1.12.5 to 1.12.6: the weekly audit fixes touched most of the package (16 skill books, 72 guides, 9 profiles, 7 agents and `firm-profile.md`; the list is in `CHANGELOG.md`). Upload this version's `knowledge/` folder to Project knowledge afresh. `SYSTEM_PROMPT.md` changed; paste it again. The local ArthurLegal installation refreshes package files on its own.
+Upgrading from 1.12.5 to 1.12.6: the weekly audit fixes touched most of the package (16 skill books, 72 guides, 9 profiles, 7 agents and `firm-profile.md`; the list is in `CHANGELOG.md`). Upload this version's `knowledge/` folder to Project knowledge afresh. `SYSTEM_PROMPT.md` changed; paste it again. The local Arthur installation refreshes package files on its own.
 
-Upgrading from 1.12.4 to 1.12.5: a guide was removed, so upload this version's `knowledge/` folder to Project knowledge afresh (four skill books, `firm-profile.md`, two profiles, 14 guides and `oss-source-catalog.json` changed; the list is in `CHANGELOG.md`). The sanctions row in section 6 and section 13 changed in `SYSTEM_PROMPT.md`; paste it again. Sanctions screening no longer needs an API key; you can delete the environment variable you set for it earlier. The local ArthurLegal installation refreshes package files on its own.
+Upgrading from 1.12.4 to 1.12.5: a guide was removed, so upload this version's `knowledge/` folder to Project knowledge afresh (four skill books, `firm-profile.md`, two profiles, 14 guides and `oss-source-catalog.json` changed; the list is in `CHANGELOG.md`). The sanctions row in section 6 and section 13 changed in `SYSTEM_PROMPT.md`; paste it again. Sanctions screening no longer needs an API key; you can delete the environment variable you set for it earlier. The local Arthur installation refreshes package files on its own.
 
-Upgrading from 1.12.3 to 1.12.4: replace `knowledge/skills/ip-legal__skills.md` and `knowledge/profiles/ip-advisory.md` in Project knowledge. Only the version lines changed in `SYSTEM_PROMPT.md`; pasting it again is not required. The local ArthurLegal installation refreshes package files on its own.
+Upgrading from 1.12.3 to 1.12.4: replace `knowledge/skills/ip-legal__skills.md` and `knowledge/profiles/ip-advisory.md` in Project knowledge. Only the version lines changed in `SYSTEM_PROMPT.md`; pasting it again is not required. The local Arthur installation refreshes package files on its own.
 
-Upgrading from 1.12.2 to 1.12.3: many files changed, so upload this version's `knowledge/` folder to Project knowledge afresh (eight skill books, seven agents, `firm-profile.md`, three profiles and 26 guides; the list is in `CHANGELOG.md`). One phrase in section 8 and the version lines changed in `SYSTEM_PROMPT.md`; pasting it again is recommended. The local ArthurLegal installation refreshes package files on its own.
+Upgrading from 1.12.2 to 1.12.3: many files changed, so upload this version's `knowledge/` folder to Project knowledge afresh (eight skill books, seven agents, `firm-profile.md`, three profiles and 26 guides; the list is in `CHANGELOG.md`). One phrase in section 8 and the version lines changed in `SYSTEM_PROMPT.md`; pasting it again is recommended. The local Arthur installation refreshes package files on its own.
 
 Upgrading from 1.12.1 to 1.12.2: paste `SYSTEM_PROMPT.md` into Custom Instructions again (section 8: connector tool count) and replace `knowledge/references/mevzuat-mcp-rehberi.md` and `knowledge/profiles/legal-research.md` in Project knowledge.
 
-Upgrading from 1.12.0 to 1.12.1: replace these eight guides in Project knowledge: `knowledge/references/azerbaycan-hukuk-rehberi.md`, `knowledge/references/cek-hukuku-rehberi.md`, `knowledge/references/epdk-rehberi.md`, `knowledge/references/karsilastirmali-hukuk-rehberi.md`, `knowledge/references/sirbistan-hukuku-rehberi.md`, `knowledge/references/smk-rehberi.md`, `knowledge/references/turkpatent-rehberi.md`, `knowledge/references/udrp-domain-rehberi.md`. Only the version lines changed in `SYSTEM_PROMPT.md`; pasting it again is not required. The local ArthurLegal installation refreshes package files on its own.
+Upgrading from 1.12.0 to 1.12.1: replace these eight guides in Project knowledge: `knowledge/references/azerbaycan-hukuk-rehberi.md`, `knowledge/references/cek-hukuku-rehberi.md`, `knowledge/references/epdk-rehberi.md`, `knowledge/references/karsilastirmali-hukuk-rehberi.md`, `knowledge/references/sirbistan-hukuku-rehberi.md`, `knowledge/references/smk-rehberi.md`, `knowledge/references/turkpatent-rehberi.md`, `knowledge/references/udrp-domain-rehberi.md`. Only the version lines changed in `SYSTEM_PROMPT.md`; pasting it again is not required. The local Arthur installation refreshes package files on its own.
 
-Upgrading from 1.11.0 to 1.12.0: paste `SYSTEM_PROMPT.md` into Custom Instructions again (section 4, rule 10: case citation gate) and upload the `knowledge/` folder again, since many guides and skill books changed (see `CHANGELOG.md`); `knowledge/references/tr-atif-dogrulama-rehberi.md` is new. The local ArthurLegal installation refreshes package files on its own.
+Upgrading from 1.11.0 to 1.12.0: paste `SYSTEM_PROMPT.md` into Custom Instructions again (section 4, rule 10: case citation gate) and upload the `knowledge/` folder again, since many guides and skill books changed (see `CHANGELOG.md`); `knowledge/references/tr-atif-dogrulama-rehberi.md` is new. The local Arthur installation refreshes package files on its own.
 
-Upgrading from 1.10.1 to 1.11.0: paste `SYSTEM_PROMPT.md` into Custom Instructions again (section 5 plugin table) and replace these Project knowledge files: `knowledge/skills/regulatory-legal__skills.md` (new `/regulatory-legal:ai-ajan-onayi`, an AI agent go-live review), `knowledge/references/yargi-mcp-rehberi.md` (case number search), `knowledge/skills/administrative-legal__skills.md` and `knowledge/skills/tax-legal__skills.md` (placeholders in examples). The local ArthurLegal installation refreshes package files on its own. See `CHANGELOG.md` for what changed.
+Upgrading from 1.10.1 to 1.11.0: paste `SYSTEM_PROMPT.md` into Custom Instructions again (section 5 plugin table) and replace these Project knowledge files: `knowledge/skills/regulatory-legal__skills.md` (new `/regulatory-legal:ai-ajan-onayi`, an AI agent go-live review), `knowledge/references/yargi-mcp-rehberi.md` (case number search), `knowledge/skills/administrative-legal__skills.md` and `knowledge/skills/tax-legal__skills.md` (placeholders in examples). The local Arthur installation refreshes package files on its own. See `CHANGELOG.md` for what changed.
 
-Upgrading from 1.9.1: paste `SYSTEM_PROMPT.md` into Custom Instructions again (sections 5 to 8: the `tkgm_` land-registry tools, Türkiye 0.5.0). Add `knowledge/references/tapu-kadastro-rehberi.md` to Project knowledge and replace `knowledge/references/yargi-mcp-rehberi.md` and `knowledge/references/mevzuat-mcp-rehberi.md`. Do not overwrite the `firm-profile.md` and `profiles/` files you have filled in; add the ArthurLegal Tapu (`tkgm_`) line by hand if you want it. The ArthurLegal local installer (2.1.0) refreshes the package files itself.
+Upgrading from 1.9.1: paste `SYSTEM_PROMPT.md` into Custom Instructions again (sections 5 to 8: the `tkgm_` land-registry tools, Türkiye 0.5.0). Add `knowledge/references/tapu-kadastro-rehberi.md` to Project knowledge and replace `knowledge/references/yargi-mcp-rehberi.md` and `knowledge/references/mevzuat-mcp-rehberi.md`. Do not overwrite the `firm-profile.md` and `profiles/` files you have filled in; add the ArthurTapu (`tkgm_`) line by hand if you want it. The Arthur local installer (2.1.0) refreshes the package files itself.
 
 Upgrading from 1.8.1: paste `SYSTEM_PROMPT.md` into Custom Instructions again (sections 6 and 7: the `konu` topic filter, date ranges, what the local archive really holds). Replace these five files in Project knowledge: `knowledge/references/mevzuat-mcp-rehberi.md`, `knowledge/references/yargi-mcp-rehberi.md`, `knowledge/references/reg-feed-haftalik-sablon.md`, `knowledge/references/source-catalog.md`, `knowledge/skills/regulatory-legal__skills.md`. The connector address is unchanged; after connecting call `status` — `backend_status.tr.version` must be 0.4.0 or later.
 

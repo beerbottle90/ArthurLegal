@@ -72,7 +72,7 @@ Rafineriye giriş →
 - **Danıştay** temyiz aşamasıdır (ilgili vergi dava dairesi; temyiz yalnız İYUK m. 46'daki hallerde)
 - **Yürütmenin durdurulması** talep et (bekletme zarara yol açıyorsa)
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 tr_ictihat_ara(
@@ -85,7 +85,7 @@ tr_kurum_karari_ara(kurum="gib", query="ÖTV mahsup rafineri"
 )
 ```
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_ara(number="4760", types=["KANUN"])  # ÖTV K.
@@ -97,4 +97,4 @@ tr_mevzuat_ara(number="5015", types=["KANUN"])  # Petrol Piyasası K.
 - [VUK rehberi](vuk-rehberi.md)
 - [GİB özelge rehberi](gib-ozelge-rehberi.md)
 - [Vergi yargısı rehberi](vergi-yargisi-rehberi.md)
-- [ArthurLegal MCP TR mevzuat rehberi](mevzuat-mcp-rehberi.md)
+- [Arthur MCP TR mevzuat rehberi](mevzuat-mcp-rehberi.md)

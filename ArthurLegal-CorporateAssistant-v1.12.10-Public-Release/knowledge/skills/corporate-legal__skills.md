@@ -1,6 +1,6 @@
 # corporate-legal - Skill Referans Kitapcigi
 
-> Değişiklik bildirimi (Apache-2.0 md. 4(b)): Bu kitapçık Anthropic'in `claude-for-legal` deposundaki aynı adlı eklentiden uyarlanmıştır. ArthurLegal tarafından Türk hukuku esas alınarak Türkçe yeniden yazılmıştır (2026-10); yabancı yargı çevreleri için yalnız ArthurLegal MCP araçlarına yönlendirir. Üst kaynak ve sürüm izi: ATTRIBUTION.md.
+> Değişiklik bildirimi (Apache-2.0 md. 4(b)): Bu kitapçık Anthropic'in `claude-for-legal` deposundaki aynı adlı eklentiden uyarlanmıştır. Arthur tarafından Türk hukuku esas alınarak Türkçe yeniden yazılmıştır (2026-10); yabancı yargı çevreleri için yalnız Arthur MCP araçlarına yönlendirir. Üst kaynak ve sürüm izi: ATTRIBUTION.md.
 
 > Alan: Kurumsal ve M&A - due diligence, board, entity
 > Toplam skill: 13
@@ -450,7 +450,7 @@ Tescil edilen hususlar TTSG'de ilanı izleyen iş gününden itibaren üçüncü
 - **Rekabet:** kontrolde kalıcı değişiklik yaratan işlem birleşme/devralma sayılır (Tebliğ 2010/4 m. 5); izne tabiyet ciro eşiklerine bağlıdır (m. 7 — **güncel eşikleri Tebliğ'den teyit et**; teknoloji teşebbüsü istisnası m. 7/2). İzne tabi işlem karar verilmeden hukuken geçerlilik kazanamaz (Tebliğ m. 10/4); Kurul ön incelemeyi bildirimden itibaren 15 günde yapar, nihai incelemeye alırsa işlem askıdadır; süresinde cevap yoksa bildirimden 30 gün sonra geçerlilik kazanır (4054 m. 10). Bildirim, eksiksiz bilgiler Kurul kayıtlarına girdiğinde yapılmış sayılır (Tebliğ m. 11) — süre hesabını buna göre yap. İzinsiz kapanış: idari para cezası (4054 m. 16/1-b; alt sınır yıllık güncellenir — teyit et) ve m. 11 tedbirleri. Emsal için `tr_kurum_karari_ara(kurum="rekabet", decision_type="birlesme_devralma", query="[pazar / taraf]")` — dönen künyeyi birebir kullan.
 - **Sektör:** EPDK, BDDK, SPK, BTK, sigortacılık onayları → `tr_mevzuat_ara` + `tr_kurum_karari_ara`; çekemediğinde "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/".
 - **Halka açık hedef:** önemli nitelikte işlem usulü ve ayrılma hakkı (6362 m. 23-24), yönetim kontrolü edinilirse pay alım teklifi (m. 26); KAP açıklama takvimi.
-- **Yabancı unsur:** AB birleşme kontrolü `eu_search_eu_law(query="Council Regulation 139/2004 control of concentrations")`; diğer ülkeler için `uk_`, `de_`, `nl_`, `pl_`, `at_`, `ie_`, `fi_`, `es_`, `jp_`, `az_`; listede olmayan ülke: "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+- **Yabancı unsur:** AB birleşme kontrolü `eu_search_eu_law(query="Council Regulation 139/2004 control of concentrations")`; diğer ülkeler için `uk_`, `de_`, `nl_`, `pl_`, `at_`, `ie_`, `fi_`, `es_`, `jp_`, `az_`; listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
 **MAC / esaslı olumsuz değişiklik koşulu.** Tanımı sözleşmeden al — müzakere edilmiş bir metindir, standart değildir. Türk hukukunda kanuni MAC tanımı yoktur; aşırı ifa güçlüğü (TBK m. 138: öngörülemeyen olağanüstü durumda uyarlama, olmazsa dönme/fesih) ayrı bir kurumdur ve sözleşmedeki MAC klozuyla ilişkisi **tartışmalı — içtihadı kontrol et**. Sözleşme yabancı hukuka tabiyse o hukukun yorumunu araçla çek; bir olayı MAC tetikleyicisi diye işaretlemeden önce yap.
 
@@ -644,12 +644,12 @@ Seçimi bekle. **Hızlı yol:** yalnız Bölüm 0 ve modül seçimi; diğer her 
 ### Ne bağlı?
 
 Yapılandırılmış ile **çalışan** bağlantıyı karıştırma.
-- **ArthurLegal MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="6102", madde_no="390")`. Cevap geldiyse ✓.
+- **Arthur MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="6102", madde_no="390")`. Cevap geldiyse ✓.
 - **Tüzel kişi/LEI (`gleif_`)** — yabancı ana şirket ya da bağlı şirket varsa: `gleif_autocomplete` ile dene.
 - **Yabancı ülke araçları** (`uk_`, `de_`, `nl_`, `eu_` …) — yalnız yabancı bağlı şirket varsa; önce `status`.
 - **Veri odası (Intralinks, Datasite, Box), YK portalı, belge deposu, takvim, Slack** — deneyebiliyorsan dene; deneyemiyorsan ⚪.
 
-Raporla: ✓ bağlı (denendi) · ⚪ yapılandırılmış, doğrulanmadı — MCP ayarlarından teyit edin · ✗ yok — [özellik] [manuel yönteme] düşer, nasıl bağlanır (ör. "Box bağlı değil. Cowork: Ayarlar → Bağlayıcılar → Box. Claude Code: `/mcp`. Belgeleri yapıştırarak da çalışır."), sonra `--check-integrations`. "Hepsine gerek yok; çekirdek özellikler dosya erişimiyle çalışır." ArthurLegal MCP ✗ ise: "Her madde ve karar atfı 'doğrulanmadı' işaretlenir ve UYARI satırı taşır."
+Raporla: ✓ bağlı (denendi) · ⚪ yapılandırılmış, doğrulanmadı — MCP ayarlarından teyit edin · ✗ yok — [özellik] [manuel yönteme] düşer, nasıl bağlanır (ör. "Box bağlı değil. Cowork: Ayarlar → Bağlayıcılar → Box. Claude Code: `/mcp`. Belgeleri yapıştırarak da çalışır."), sonra `--check-integrations`. "Hepsine gerek yok; çekirdek özellikler dosya erişimiyle çalışır." Arthur MCP ✗ ise: "Her madde ve karar atfı 'doğrulanmadı' işaretlenir ve UYARI satırı taşır."
 
 ### Pratik ortamı
 
@@ -755,7 +755,7 @@ Sicile, deftere ya da karşı tarafa gidecek karar, tutanak ve açıklama listel
 
 > **Neler yapabildiğimi görmek ister misiniz?** Veri odasından bulgu çıkarma (`/corporate-legal:diligence-issue-extraction`), önemli sözleşmeler listesi (`/corporate-legal:material-contract-schedule`), elden dolaştırma kararı (`/corporate-legal:written-consent`), YK kararı ve GK tutanağı (`/corporate-legal:board-minutes`), şirket uyum takvimi (`/corporate-legal:entity-compliance`), kapanış listesi (`/corporate-legal:closing-checklist`), kapanış sonrası entegrasyon (`/corporate-legal:integration-management`). **Önerim:** canlı işlem varsa `/corporate-legal:closing-checklist`; yoksa yaklaşan olağan GK için `/corporate-legal:entity-compliance --report`.
 
-Kullanıcı somut bir iş söylediyse listeyi atla. Sonra etkin modülleri ve kontrol edilecekleri göster: zayıf/belirsiz cevaplar; M&A etkin ve seed yoksa "talep listesi ve bulgu raporunu gönderince bölümü güncellerim"; M&A etkinse "yeni işlemde `--new-deal`"; Board etkinse written-consent ve board-minutes hazır; Entities etkinse `/corporate-legal:entity-compliance --init`; Public etkinse "bu modülün skill'leri sonraki sürümde; profil bölümü hazır". ArthurLegal MCP bağlı değilse: "Bağlarsanız madde atıflarını canlı doğrularım."
+Kullanıcı somut bir iş söylediyse listeyi atla. Sonra etkin modülleri ve kontrol edilecekleri göster: zayıf/belirsiz cevaplar; M&A etkin ve seed yoksa "talep listesi ve bulgu raporunu gönderince bölümü güncellerim"; M&A etkinse "yeni işlemde `--new-deal`"; Board etkinse written-consent ve board-minutes hazır; Entities etkinse `/corporate-legal:entity-compliance --init`; Public etkinse "bu modülün skill'leri sonraki sürümde; profil bölümü hazır". Arthur MCP bağlı değilse: "Bağlarsanız madde atıflarını canlı doğrularım."
 
 **Kapanış:**
 > "Profiliniz `~/.claude/plugins/config/claude-for-legal/corporate-legal/CLAUDE.md` dosyasında — düz metin, doğrudan düzenleyebilirsiniz. Tam yeniden görüşme `--redo`, tek modül `--module [m&a | board | public | entities]`, bağlantı kontrolü `--check-integrations`, tek değişiklik `/corporate-legal:customize`. En sık ayarlananlar: M&A önemlilik eşikleri, açıklama listesi ve bulgu raporu biçimi, şirket takvimi sıklığı.
@@ -809,7 +809,7 @@ argument-hint: "[bölüm adı ya da değiştirmek istediğiniz şey]"
    - **Public Company** — KAP açıklama süreci, SPK finansal raporlama takvimi, kurumsal yönetim komiteleri
    - **Entity Management** — şirket tablosu, mali müşavir / yerel ajan, ülkeler, `compliance-tracker.yaml` rapor sıklığı
    - **İş akışı** — matter klasörleri, `closing-checklist.yaml` yeri, dataroom-watcher sıklığı
-   - **Entegrasyonlar** — ArthurLegal MCP, `gleif_`, Box / Intralinks / Datasite, takvim, Slack ve geri dönüş yolları
+   - **Entegrasyonlar** — Arthur MCP, `gleif_`, Box / Intralinks / Datasite, takvim, Slack ve geri dönüş yolları
 
 3. **Sor:** "Neyi ayarlamak istersiniz? Bir bölüm seçin ya da değişikliği kendi sözlerinizle anlatın."
 
@@ -937,7 +937,7 @@ Brifing tekrarlayan ise (CLAUDE.md takvimi) değişenle başla: son brifingten b
 
 ## Kaynak disiplini
 
-Brifing yeni hukuki tespit üretmez; bulgulardaki etiketleri (`[ArthurLegal TR — 6102 m. X — GG.AA.YYYY]`, `[kullanıcı verdi]`, `[model bilgisi — doğrula]`) taşır, silmez. Yönetici katmanında madde numarasını sadeleştirebilirsin ama `doğrula` etiketli bir dayanağa dayanan bulguyu "doğrulanmadı" notuyla ver. Tartışmalı işaretli noktalar (ör. birleşmede devir yasağının uygulanması) karar kalemi olarak görünür, kesin sonuç gibi değil.
+Brifing yeni hukuki tespit üretmez; bulgulardaki etiketleri (`[Arthur TR — 6102 m. X — GG.AA.YYYY]`, `[kullanıcı verdi]`, `[model bilgisi — doğrula]`) taşır, silmez. Yönetici katmanında madde numarasını sadeleştirebilirsin ama `doğrula` etiketli bir dayanağa dayanan bulguyu "doğrulanmadı" notuyla ver. Tartışmalı işaretli noktalar (ör. birleşmede devir yasağının uygulanması) karar kalemi olarak görünür, kesin sonuç gibi değil.
 
 ## Aktarımlar
 
@@ -1032,7 +1032,7 @@ Eşik CLAUDE.md'den, işleme özgü fark deal-context.md'den gelir. Eşik "yıll
 - **Olağandışı yükler:** sınırsız sorumluluk, tazmin, cezai şart, şirket kefaleti/garantisi.
 - **Kira:** kiracı kira ilişkisini kiraya verenin yazılı rızası olmadan devredemez; işyeri kirasında kiraya veren haklı sebep olmadıkça rızadan kaçınamaz; devreden işyeri kiracısı sözleşme bitimine kadar, en fazla 2 yıl müteselsil sorumlu kalır (TBK m. 323; maddenin dipnotundaki 8 yıllık uygulanmama dönemi 1/7/2020'de doldu). Pay devrinde kiracı değişmez — CoC klozuna bak.
 - **Kamu ihale sözleşmeleri:** zorunlu hâllerde ihale yetkilisinin yazılı izniyle devredilir; izinsiz devirde fesih ve yaptırım (4735 m. 16) → malvarlığı devrinde 🔴 adayı.
-- **Uygulanacak hukuk / uyuşmazlık çözümü:** yabancı hukuk, yabancı mahkeme ya da yabancı tahkim yeri → tanıma-tenfiz (MÖHUK, New York Sözleşmesi) etkisi; analiz `/commercial-legal:governing-law-review`'da. Yabancı kural ezberden yazılmaz: `uk_search_legislation`, `de_gesetz_ara` / `de_norm_getir`, `eu_search_eu_law`, `nl_`, `pl_`, `at_`, `ie_`, `fi_`, `es_`, `jp_`, `az_`; ABD için yalnız kuruluysa CourtListener (`references/courtlistener-rehberi.md`); listede olmayan ülke: "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+- **Uygulanacak hukuk / uyuşmazlık çözümü:** yabancı hukuk, yabancı mahkeme ya da yabancı tahkim yeri → tanıma-tenfiz (MÖHUK, New York Sözleşmesi) etkisi; analiz `/commercial-legal:governing-law-review`'da. Yabancı kural ezberden yazılmaz: `uk_search_legislation`, `de_gesetz_ara` / `de_norm_getir`, `eu_search_eu_law`, `nl_`, `pl_`, `at_`, `ie_`, `fi_`, `es_`, `jp_`, `az_`; ABD için yalnız kuruluysa CourtListener (`references/courtlistener-rehberi.md`); listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
 **Şirket ve ortaklık yapısı:**
 - **Pay sahipliği zinciri:** esas sözleşme ve değişiklikleri, ticaret sicili kayıtları ve TTSG ilanları (sicil herkese açıktır, onaylı suret alınabilir — TTK m. 35), pay defteri. Şirketle ilişkide yalnız pay defterinde kayıtlı kişi pay sahibi sayılır (AŞ, TTK m. 499/4; Ltd. pay defteri m. 594). Defter, sicil ve TTSG arasındaki tutarsızlık 🔴 adayıdır.
@@ -1047,7 +1047,7 @@ Eşik CLAUDE.md'den, işleme özgü fark deal-context.md'den gelir. Eşik "yıll
 **Fikrî ve sınai haklar:**
 - Sahiplik zinciri (kurucu, çalışan, yüklenici devirleri). Sınai mülkiyet hakkının devri yazılı ve noter onaylı olmalı; sicile kaydedilmeyen işlemden doğan haklar iyiniyetli üçüncü kişilere karşı ileri sürülemez (SMK m. 148/4-5). Telif (yazılım dahil) için FSEK'teki devir şekil şartlarını `tr_mevzuat_madde_getir(number="5846", ...)` ile çek; ayrıntı `/ip-legal:ip-clause-review`.
 - Üründe açık kaynak (copyleft) → `/ip-legal:oss-review`. Kilit hak lisanslı mı, sahip olunan mı; lisansta devir/CoC.
-- TÜRKPATENT sicil durumu: ArthurLegal'da TÜRKPATENT aracı yok — kaydı kurumun kendi sisteminden teyit ettir. Bekleyen ya da tehdit edilen uyuşmazlıklar.
+- TÜRKPATENT sicil durumu: Arthur'da TÜRKPATENT aracı yok — kaydı kurumun kendi sisteminden teyit ettir. Bekleyen ya da tehdit edilen uyuşmazlıklar.
 
 **İş hukuku:**
 - Kontrol değişikliğine bağlı ikramiye/tazminat (yönetici sözleşmeleri) ve maliyeti; kilit çalışan kaybı; rekabet yasağı geçerliliği → `/employment-legal:hiring-review`.
@@ -1063,7 +1063,7 @@ Eşik CLAUDE.md'den, işleme özgü fark deal-context.md'den gelir. Eşik "yıll
 
 ### Adım 4: Her bulguyu yaz
 
-> **Kaynak etiketi.** Kanun, içtihat ya da kurum kararına dayanan her bulguda kaynağı etiketle: `[ArthurLegal TR — 6102 m. X — GG.AA.YYYY]`, `[ArthurLegal TR — Rekabet Kurulu kararı künyesi — GG.AA.YYYY]`, `[web — doğrula]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]` (VDR, işlem ekibi notu, dış avukat görüşü). Belge kaynağında VDR yolu ve dosya adı kalır. `doğrula` etiketliler önce kontrol edilir; etiketleri silme. Karar numarası ezberden yazılmaz; araçtan dönen künye birebir kullanılır.
+> **Kaynak etiketi.** Kanun, içtihat ya da kurum kararına dayanan her bulguda kaynağı etiketle: `[Arthur TR — 6102 m. X — GG.AA.YYYY]`, `[Arthur TR — Rekabet Kurulu kararı künyesi — GG.AA.YYYY]`, `[web — doğrula]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]` (VDR, işlem ekibi notu, dış avukat görüşü). Belge kaynağında VDR yolu ve dosya adı kalır. `doğrula` etiketliler önce kontrol edilir; etiketleri silme. Karar numarası ezberden yazılmaz; araçtan dönen künye birebir kullanılır.
 >
 > **Kullanıcının atfettiği maddeye katılmıyorsan metni getir.** Kullanıcı, işlem ekibi notu ya da satıcı açıklaması bir maddeyi senin beklemediğin bir önerme için atfediyorsa maddenin ne dediğini tahminle anlatma: `tr_mevzuat_madde_getir` ile çek ve alıntıla; çekemiyorsan "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/" yaz ya da metni kullanıcıdan iste. Gerçek bir maddenin kendinden emin yanlış tarifi, "bilmiyorum"dan kötüdür.
 >
@@ -1104,7 +1104,7 @@ Kategori içinde ciddiyete göre sırala. Başa CLAUDE.md `## Outputs` başlığ
 **Bulgular:** [N]🔴 [N]🟠 [N]🟡 [N]🟢
 
 ## ⚠️ İnceleyen notu
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) — [madde sayısı]; doğrulanamayan: [liste]
+- **Kaynaklar:** Arthur MCP (`tr_`) — [madde sayısı]; doğrulanamayan: [liste]
 - **Tartışmalı noktalar:** [liste]
 
 ## Sonuç
@@ -1158,7 +1158,7 @@ description: >
   finansal tablolar ve faaliyet raporu (m. 514), defter açılış/kapanış onayları (m. 64/3),
   denetçi seçimi (m. 399), bağlılık raporu (m. 199), YK görev süresi (m. 362), tescil ve
   ilan, pay edinim bildirimleri (m. 198); 30/60/90 gün içinde ne var gösterir. Yabancı
-  bağlı şirketler için ArthurLegal MCP araçlarına yönlendirir. Kullanıcı "şirket uyumu",
+  bağlı şirketler için Arthur MCP araçlarına yönlendirir. Kullanıcı "şirket uyumu",
   "genel kurul takvimi", "defter onayı ne zaman", "tescil son günleri", "şirket
   takibi", "entity compliance", "good standing" dediğinde kullan.
 argument-hint: "[--init | --report [--days N] | --update [--from-report] | --sweep | --audit | --export [--format csv|table]]"
@@ -1207,8 +1207,8 @@ Takip, her şirket için kayıtlı kuruluş ülkesine göre hesaplar. Gerçek ay
 - Almanya: `de_norm_getir(kanun="HGB", norm="325")` (yıllık hesapların açıklanması — teyit et), GmbH için `de_norm_getir(kanun="GmbHG", norm="[madde]")`.
 - Hollanda: `nl_search_legislation(query="Burgerlijk Wetboek Boek 2")`. AB düzeyi: `eu_search_eu_law(query="Directive (EU) 2017/1132 company law")`.
 - Azerbaycan, İrlanda, Polonya, Avusturya, İspanya, Finlandiya, Japonya: `az_`, `ie_`, `pl_`, `at_`, `es_`, `fi_`, `jp_` araçları.
-- Listede olmayan ülke: "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu ya da yerel sicil ajanı görüşü alın."
-- **ABD bağlı ortaklığı (karşılaştırmalı not):** eyalet ve tür (corporation / LLC / LP) ayrımı takvimi ve vergiyi değiştirir; registered agent takvimi esastır. ArthurLegal'da ABD eyalet şirket sicili kaynağı yok.
+- Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu ya da yerel sicil ajanı görüşü alın."
+- **ABD bağlı ortaklığı (karşılaştırmalı not):** eyalet ve tür (corporation / LLC / LP) ayrımı takvimi ve vergiyi değiştirir; registered agent takvimi esastır. Arthur'da ABD eyalet şirket sicili kaynağı yok.
 
 ## Takip dosyası
 
@@ -1511,7 +1511,7 @@ Standart kalemleri üret, sözleşme yükümlülüklerini ekle, kapanış listes
 
 **Day 30 — hukuk yürütür:**
 - Gerekli Onaylar ilk dalgası: tüm karşı taraflarla temas, temas kaydı [critical]
-- Sınai mülkiyet devir/lisanslarının TÜRKPATENT siciline kaydı — kaydedilmeyen işlem iyiniyetli üçüncü kişiye karşı ileri sürülemez (SMK m. 148/5). ArthurLegal'da TÜRKPATENT aracı yok; durumu kurumun sisteminden teyit et [high]
+- Sınai mülkiyet devir/lisanslarının TÜRKPATENT siciline kaydı — kaydedilmeyen işlem iyiniyetli üçüncü kişiye karşı ileri sürülemez (SMK m. 148/5). Arthur'da TÜRKPATENT aracı yok; durumu kurumun sisteminden teyit et [high]
 - Yabancı sicillerdeki fikrî haklar: ülkesine göre yerel avukat [medium]
 - Önemli sözleşmeler: katman 1 ve 2 devir analizini bitir [high]
 - Sigorta poliçelerinde sigortalı/lehtar değişikliği [high]

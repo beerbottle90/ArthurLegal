@@ -1,7 +1,7 @@
 # Karşı Görüş Rehberi — Taslağı En Güçlü Karşı Argümanla Sınamak
 
 > Kullanan: `yargi-arastirma:karsi-gorus-taramasi`, `yargi-arastirma:emsal-tarama`, `istinaf-hakim` skill'leri, heyet müzakeresine hazırlık.
-> Amaç taraf tutmak değil, esaslı iddiaların karşılıksız kalmamasını ve gözden kaçmış bağlayıcı içtihadın bulunmasını sağlamaktır. Hangi görüşün doğru olduğuna hâkim veya heyet karar verir. Madde içerikleri 27.09.2026'da ArthurLegal MCP ile çekilen metne dayanır.
+> Amaç taraf tutmak değil, esaslı iddiaların karşılıksız kalmamasını ve gözden kaçmış bağlayıcı içtihadın bulunmasını sağlamaktır. Hangi görüşün doğru olduğuna hâkim veya heyet karar verir. Madde içerikleri 27.09.2026'da Arthur MCP ile çekilen metne dayanır.
 
 ## 1. Neden
 
@@ -62,4 +62,4 @@ Not: sonuç bulunmaması karşı görüşün olmadığı anlamına gelmez (Bedes
 - Kişi adı içeren karar başlıklarını aktarmaz; künye esas ve karar numarasıyla, AYM bireysel kararları başvuru numarası ve tarihle verilir.
 
 ---
-*Madde kontrolü (27.09.2026, ArthurLegal MCP): HMK m. 27, 298, 373; CMK m. 34, 307; İYUK m. 24, 50; 2797 s.K. m. 15, 16, 45; 2575 s.K. m. 40; 5235 s.K. m. 35; AY m. 153. AYM B. No: 2015/439 kararı `tr_aym_getir` ile okundu.*
+*Madde kontrolü (27.09.2026, Arthur MCP): HMK m. 27, 298, 373; CMK m. 34, 307; İYUK m. 24, 50; 2797 s.K. m. 15, 16, 45; 2575 s.K. m. 40; 5235 s.K. m. 35; AY m. 153. AYM B. No: 2015/439 kararı `tr_aym_getir` ile okundu.*

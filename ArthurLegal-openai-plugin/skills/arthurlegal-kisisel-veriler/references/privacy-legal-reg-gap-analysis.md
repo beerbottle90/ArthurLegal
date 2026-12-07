@@ -84,7 +84,7 @@ Metni ezberden özetleme; çek:
 
 Profildeki `## Outputs` üst başlığını ekle (role göre değişir).
 
-**Araştırma bağlantısı ön kontrolü.** Planı yazmadan önce bu oturumda ArthurLegal MCP'nin cevap verip vermediğini kontrol et. Vermediyse inceleyen notunun **Kaynaklar:** satırına yaz: "ArthurLegal MCP bağlı değil — atıflar model bilgisinden; önce yürürlük/geçiş tarihlerini, madde-fıkra-bent numaralarını ve Kurul kararı künyelerini kontrol edin." Satır içi etiketler kalır; çıktının üstüne ayrı afiş koyma.
+**Araştırma bağlantısı ön kontrolü.** Planı yazmadan önce bu oturumda Arthur MCP'nin cevap verip vermediğini kontrol et. Vermediyse inceleyen notunun **Kaynaklar:** satırına yaz: "Arthur MCP bağlı değil — atıflar model bilgisinden; önce yürürlük/geçiş tarihlerini, madde-fıkra-bent numaralarını ve Kurul kararı künyelerini kontrol edin." Satır içi etiketler kalır; çıktının üstüne ayrı afiş koyma.
 
 ```markdown
 [ÜST BAŞLIK — ## Outputs]
@@ -111,7 +111,7 @@ Profildeki `## Outputs` üst başlığını ekle (role göre değişir).
 ## Kaynak etiketleri ve sessiz tamamlama yasağı
 
 Her atfı kaynağıyla etiketle; etiketleri silme ya da birleştirme:
-- `[ArthurLegal TR — <citation> — GG.AA.YYYY]` — `tr_` aracından birebir.
+- `[Arthur TR — <citation> — GG.AA.YYYY]` — `tr_` aracından birebir.
 - `[eu_ — CELEX <no>]`, `[uk_ — <citation>]` — yabancı rejim araçlarından.
 - `[kullanıcı verdi]` — kullanıcının sağladığı metin.
 - `[model bilgisi — doğrula]` — araçla doğrulanamayan; tarih, eşik, yürürlük, Kurul kararı.
@@ -125,7 +125,7 @@ Her atfı kaynağıyla etiketle; etiketleri silme ya da birleştirme:
 Yalnız haritada varsa ve araçla:
 - **GDPR:** `eu_search_eu_law(query="General Data Protection Regulation")` → CELEX 32016R0679; metin `eu_get_document_text(celex="32016R0679", offset=..., max_chars=...)` (~350.000 karakter; `next_offset` ile ilerle). Madde numarasını dönen metinden al.
 - **Birleşik Krallık:** `uk_search_legislation(title="Data Protection", year="2018", type="ukpga")`, `uk_get_section(year="2018", number="12", section="...")`; alıntıdan önce `uk_get_effects` ile güncelliği kontrol et.
-- **ABD (karşılaştırmalı not):** eyalet gizlilik yasaları için ArthurLegal'da mevzuat kaynağı yok; yerel hukukçu görüşü al. Yalnız yapı benzetmesi yapılabilir (ör. "çoğu yeni eyalet yasası tek bir temel modelin varyantıdır; farkı çıkar") — kural olarak atıf yapma.
+- **ABD (karşılaştırmalı not):** eyalet gizlilik yasaları için Arthur'da mevzuat kaynağı yok; yerel hukukçu görüşü al. Yalnız yapı benzetmesi yapılabilir (ör. "çoğu yeni eyalet yasası tek bir temel modelin varyantıdır; farkı çıkar") — kural olarak atıf yapma.
 
 ## Tartışmalı — içtihadı ve Kurul kararlarını kontrol et
 

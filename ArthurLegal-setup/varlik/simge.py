@@ -1,4 +1,4 @@
-"""ArthurLegal logosu: ince lacivert ve altın çerçeve, beyaz iç, lacivert "Arthur" yazısı (04.12.2026, ofis kararı
+"""Arthur logosu: ince lacivert ve altın çerçeve, beyaz iç, lacivert "Arthur" yazısı (04.12.2026, ofis kararı
 A24; 3.0.0'dan beri kullanılan lacivert kare üzerinde altın "A"nın yerine).
 
     python varlik/simge.py [boyut]          # simge-onizleme.png (kare, varsayılan 512 px)
@@ -451,7 +451,7 @@ def _svg(en: float, boy: float, bicim: str, sinif: str, etiket: str, ondalik: in
 
 def arma_svg() -> str:
     """Masadaki arma (istemci/arayuz/ortak/tasarim/arma.svg): kare logo, 100 birimlik kutu."""
-    return _svg(100, 100, "kare", "arma arthur", "ArthurLegal arması", 1)
+    return _svg(100, 100, "kare", "arma arthur", "Arthur arması", 1)
 
 
 def kare_svg() -> str:

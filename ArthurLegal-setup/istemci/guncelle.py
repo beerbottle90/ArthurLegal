@@ -1,4 +1,4 @@
-"""ArthurLegal sessiz güncelleyici.
+"""Arthur sessiz güncelleyici.
 
 Oturum açılışında (HKCU Run) ve yerel sunucu açıkken 6 saatte bir çalışır:
 1. En son GitHub Release'teki arthurlegal-manifest.json ve .sig indirilir; imza güvenilen
@@ -339,7 +339,7 @@ def _mask_kurulumu_calistir(exe: Path, surum: str, kurulu) -> str:
 
 def _mask_kurulumundan_sonra(surum: str) -> None:
     """Başarılı ArthurMask kurulumunun ardından (doğrudan ya da bekçiyle, T047). ArthurMask'in kendi kurulumu masaüstüne
-    sürümsüz "ArthurMask" koyar; bekçi yolu ArthurLegal kurulumunu çalıştırmadığından ad orada düzelmiyordu (F1).
+    sürümsüz "ArthurMask" koyar; bekçi yolu Arthur kurulumunu çalıştırmadığından ad orada düzelmiyordu (F1).
     Kurulumun yaptığının aynısı yapılır (kur.mask_kisayolu_esitle): masaüstünde "ArthurMask <sürüm>", eski adlılar
     silinir; Başlat menüsünde de kurulu sürümün adı kalır (T050, karar A23: 1.5.1 ve sonrası onu kendisi yazar, 1.5.0
     ve öncesinin sürümsüz kısayolu bu ada çevrilir). Sonra kurulan ve daha eski kurulum dosyaları silinir (F4)."""
@@ -757,7 +757,7 @@ def tani() -> dict:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="ArthurLegal güncelleyici")
+    ap = argparse.ArgumentParser(description="Arthur güncelleyici")
     ap.add_argument("--sessiz", action="store_true", help="arka plan çalıştırması")
     ap.add_argument("--mask-yok", action="store_true", help="ArthurMask'e dokunma")
     ap.add_argument("--mask-bekle", action="store_true", help="bekleyen ArthurMask kurulumunun bekçisi (T027)")

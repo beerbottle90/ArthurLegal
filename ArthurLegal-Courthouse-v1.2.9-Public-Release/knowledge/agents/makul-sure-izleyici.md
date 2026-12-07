@@ -101,4 +101,4 @@ Tarih: GG.AA.YYYY · [N] derdest dosya · Kaynak: [liste, GG.AA.YYYY]
 - Taraf adları ve dava konusu ayrıntıları özetlenmez; dosya numarası ve aşama yeterlidir.
 
 ---
-*Madde kontrolü (27.09.2026, ArthurLegal MCP): AY m. 36, 141; HMK m. 30, 147, 149, 150, 294, 320; CMK m. 102, 232; İYUK m. 20, 20/A, 24, 27; İİK m. 18; 4857 s.K. m. 20; 6384 s.K. m. 2, 5/A, 7, 8; 7201 s.K. m. 10. AYM B. No: 2014/176 kararı `tr_aym_getir` ile okundu.*
+*Madde kontrolü (27.09.2026, Arthur MCP): AY m. 36, 141; HMK m. 30, 147, 149, 150, 294, 320; CMK m. 102, 232; İYUK m. 20, 20/A, 24, 27; İİK m. 18; 4857 s.K. m. 20; 6384 s.K. m. 2, 5/A, 7, 8; 7201 s.K. m. 10. AYM B. No: 2014/176 kararı `tr_aym_getir` ile okundu.*

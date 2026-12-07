@@ -1,4 +1,4 @@
-# ArthurLegal Hukuk Bürosu Asistanı — Kurulum Rehberi
+# Arthur Hukuk Bürosu Asistanı — Kurulum Rehberi
 
 **Versiyon:** 1.12.11 | **Güncelleme:** 2026-12-07
 
@@ -9,9 +9,9 @@
 | Gereksinim | Açıklama |
 |---|---|
 | Claude.ai hesabı | Pro veya Team plan (Projects özelliği için) |
-| ArthurLegal MCP | `https://arthurlegal-mcp.fly.dev/mcp` — tek connector, Türkiye + 12 yargı çevresi, auth yok (Adım 4) |
+| Arthur MCP | `https://arthurlegal-mcp.fly.dev/mcp` — tek connector, Türkiye + 12 yargı çevresi, auth yok (Adım 4) |
 | TR Legal MCP | yargi-mcp-pro connector — yalnız AİHM, KİK, Sayıştay, Reklam Kurulu, KDK, TBB, HSK için (isteğe bağlı, Adım 4d) |
-| e-qanun / LexScholar / ResourceContracts | ArthurLegal MCP'nin `az_`, `scholar_`, `contracts_` önekleri; ayrı kurulum gerekmez (Adım 4) |
+| e-qanun / LexScholar / ResourceContracts | Arthur MCP'nin `az_`, `scholar_`, `contracts_` önekleri; ayrı kurulum gerekmez (Adım 4) |
 | ArthurMask | Belgeleri bilgisayarınızda maskeleyen yerel gizlilik kapısı; Windows 10/11 64 bit + Claude Desktop (önerilir, isteğe bağlı, Adım 5) |
 
 ---
@@ -105,7 +105,7 @@ knowledge/references/mesleki-sir-rehberi.md
 knowledge/references/karsilastirmali-hukuk-rehberi.md
 ```
 
-**Kaynak katmanı MCP rehberleri (v1.4.0 — ArthurLegal MCP, Adım 4):**
+**Kaynak katmanı MCP rehberleri (v1.4.0 — Arthur MCP, Adım 4):**
 ```
 knowledge/references/eqanun-mcp-rehberi.md          ← AZ mevzuatı (BİRİNCİL)
 knowledge/references/lex-scholar-rehberi.md         ← akademik doktrin + DergiPark (İKİNCİL)
@@ -151,9 +151,9 @@ knowledge/references/karsilastirmali-hukuk-rehberi.md
 
 ---
 
-## Adım 4 — ArthurLegal MCP Connector Ekle (Türkiye + 12 yargı çevresi, tek uç)
+## Adım 4 — Arthur MCP Connector Ekle (Türkiye + 12 yargı çevresi, tek uç)
 
-> **Kurulum dosyasıyla (Claude Desktop) kurduysanız bu adımı atlayın.** Yerel köprü (`arthurlegal-yerel`) araştırma araçlarını zaten getirir; aynı uç bir de connector olarak eklenirse araçlar iki kez görünür. Bu adım yalnız claude.ai web ve mobil içindir. Yerel kurulumda tapu araçları, seçildiyse ayrı ArthurLegal Tapu (`arthur-tapu`) sunucusundan öneksiz gelir.
+> **Kurulum dosyasıyla (Claude Desktop) kurduysanız bu adımı atlayın.** Yerel köprü (`arthurlegal-yerel`) araştırma araçlarını zaten getirir; aynı uç bir de connector olarak eklenirse araçlar iki kez görünür. Bu adım yalnız claude.ai web ve mobil içindir. Yerel kurulumda tapu araçları, seçildiyse ayrı ArthurTapu (`arthur-tapu`) sunucusundan öneksiz gelir.
 
 **Customize → Connectors → + Add custom connector**
 
@@ -208,7 +208,7 @@ Türkiye satırında sekiz kurumun kaçar belgesinin indekslendiği görünür.
 **Kaynak:** `github.com/beerbottle90/arthurlegal-mcp` (Türkiye backend'i: `github.com/beerbottle90/arthurlegal-mcp/tree/master/arthur-tr-hukuk-mcp`) — Fly.io'da barındırılıyor,
 indeksler image'a gömülü, semantik arama Voyage AI (`voyage-4-lite`) ile.
 
-> **Paket kullanmadan doğrudan bağlanmak.** Aynı uç, ArthurLegal paketi yüklemeden herhangi bir MCP
+> **Paket kullanmadan doğrudan bağlanmak.** Aynı uç, Arthur paketi yüklemeden herhangi bir MCP
 > istemcisinde tek başına çalışır (Streamable HTTP, auth yok):
 > - **Claude (claude.ai / Claude Desktop):** Settings → Connectors → Add custom connector, URL `https://arthurlegal-mcp.fly.dev/mcp`
 > - **Claude Code:** `claude mcp add --transport http arthurlegal https://arthurlegal-mcp.fly.dev/mcp`
@@ -255,13 +255,13 @@ Müvekkil portföyünüz o yargı çevresine temas ediyorsa ekleyin.
 🇫🇷 FR · 🇮🇹 IT · 🇯🇵 JP · 🇷🇺 RU *(yalnız yaptırım/KYC)* · 🇨🇳 CN · 🇷🇸 RS ·
 🇦🇿 AZ *(içtihat/EN — mevzuat için Adım 4)*
 
-🇬🇧 UK, 🇪🇺 AB/CJEU, 🇩🇪 Almanya ve 🇯🇵 Japonya mevzuatı ArthurLegal MCP'dedir (`uk_`, `eu_`, `de_`, `jp_`; Adım 4); WebFetch yolu bunlar için yalnız yedektir.
+🇬🇧 UK, 🇪🇺 AB/CJEU, 🇩🇪 Almanya ve 🇯🇵 Japonya mevzuatı Arthur MCP'dedir (`uk_`, `eu_`, `de_`, `jp_`; Adım 4); WebFetch yolu bunlar için yalnız yedektir.
 
 ---
 
 ## Adım 4d — TR Legal MCP (isteğe bağlı: AİHM, KİK, Sayıştay, Reklam Kurulu, KDK, TBB, HSK)
 
-ArthurLegal MCP'nin Türkiye backend'i şu kaynakları bilinçli olarak taşımaz, çünkü
+Arthur MCP'nin Türkiye backend'i şu kaynakları bilinçli olarak taşımaz, çünkü
 resmî uçları güvenilir cevap vermiyor ya da kapsam dışı: **KİK** (EKAP v2 imzalı API 500
 döndürüyor), **Sayıştay** (WAF her sorguya 418 veriyor), **TÜRKPATENT** (karar veritabanı yok,
 portal reCAPTCHA'lı), **İSTAÇ** (site erişilemez), **AİHM**, **Reklam Kurulu**, **KDK**,
@@ -291,7 +291,7 @@ bilgisayarınızda gerçek adlarla Word veya UDF olarak açılır. Program çevr
 
 > ⚠️ **Yalnız Claude Desktop (Windows; Mac'te Apple Silicon ve macOS 14 ya da sonrası).** claude.ai web sürümünde ve mobil uygulamalarda
 > çalışmaz: claude.ai'deki connector'lar Anthropic'in bulutundan çağrılır ve bulut,
-> bilgisayarınızdaki programa ulaşamaz. ArthurLegal Project'inizi Claude Desktop'tan açın;
+> bilgisayarınızdaki programa ulaşamaz. Arthur Project'inizi Claude Desktop'tan açın;
 > Project'ler web ile masaüstü arasında ortaktır.
 
 **Gereksinim:** Windows 10 veya 11 (64 bit) ya da Apple Silicon Mac (macOS 14 ya da sonrası) · [Claude Desktop](https://claude.ai/download) ·
@@ -313,7 +313,7 @@ yaklaşık 4 GB boş disk · 8 GB RAM önerilir.
    güvenli yerde saklayın → **Sakladım**. Anahtarı Claude'a yazmayın.
 
 **Test:** ArthurMask'e bir örnek belge bırakın, incelemeyi onaylayın, gösterilen komutu
-(`ArthurMask'teki belge-1'i incele`) Claude Desktop'taki ArthurLegal Project sohbetine
+(`ArthurMask'teki belge-1'i incele`) Claude Desktop'taki Arthur Project sohbetine
 yapıştırın. Orijinal belgeyi sohbete ayrıca eklemeyin.
 
 Günlük kullanım, kırmızı hat, sızıntı denetimi ve sorun giderme: [ARTHUR-MASK.md](ARTHUR-MASK.md).
@@ -409,27 +409,27 @@ A: `/<plugin>:` yazın — asistan o plugin'in tüm mevcut skill'lerini listeler
 
 ## Güncelleme notları
 
-Bu versiyon **v1.12.11**'dir. v1.12.10'dan geçiş: `SYSTEM_PROMPT.md` yalnız sürüm satırlarında değişti, yeniden yapıştırmak gerekmez. Project knowledge'da CHANGELOG'un 1.12.11 girdisindeki dosyalar yenilenir. ArthurLegal yerel kurulumu paket dosyalarını kendiliğinden yeniler.
+Bu versiyon **v1.12.11**'dir. v1.12.10'dan geçiş: `SYSTEM_PROMPT.md` yalnız sürüm satırlarında değişti, yeniden yapıştırmak gerekmez. Project knowledge'da CHANGELOG'un 1.12.11 girdisindeki dosyalar yenilenir. Arthur yerel kurulumu paket dosyalarını kendiliğinden yeniler.
 
-v1.12.5'ten v1.12.6'ya geçiş: haftalık denetim düzeltmeleri paketin büyük bölümüne dokundu (16 skill kitapçığı, 72 rehber, 9 profil, 7 agent ve `firm-profile.md`; liste `CHANGELOG.md`'de). Project knowledge'ı bu sürümün `knowledge/` klasörüyle baştan yükleyin. `SYSTEM_PROMPT.md` değişti; yeniden yapıştırın. ArthurLegal yerel kurulumu paket dosyalarını kendiliğinden yeniler.
+v1.12.5'ten v1.12.6'ya geçiş: haftalık denetim düzeltmeleri paketin büyük bölümüne dokundu (16 skill kitapçığı, 72 rehber, 9 profil, 7 agent ve `firm-profile.md`; liste `CHANGELOG.md`'de). Project knowledge'ı bu sürümün `knowledge/` klasörüyle baştan yükleyin. `SYSTEM_PROMPT.md` değişti; yeniden yapıştırın. Arthur yerel kurulumu paket dosyalarını kendiliğinden yeniler.
 
-v1.12.4'ten v1.12.5'e geçiş: bir rehber kaldırıldığı için Project knowledge'ı bu sürümün `knowledge/` klasörüyle baştan yükleyin (dört skill kitapçığı, `firm-profile.md`, iki profil, 14 rehber ve `oss-source-catalog.json` değişti; liste `CHANGELOG.md`'de). `SYSTEM_PROMPT.md`'de bölüm 6'daki yaptırım satırı ve bölüm 13 değişti; yeniden yapıştırın. Yaptırım taraması artık API anahtarı istemez; daha önce bu iş için tanımladığınız ortam değişkenini silebilirsiniz. ArthurLegal yerel kurulumu paket dosyalarını kendiliğinden yeniler.
+v1.12.4'ten v1.12.5'e geçiş: bir rehber kaldırıldığı için Project knowledge'ı bu sürümün `knowledge/` klasörüyle baştan yükleyin (dört skill kitapçığı, `firm-profile.md`, iki profil, 14 rehber ve `oss-source-catalog.json` değişti; liste `CHANGELOG.md`'de). `SYSTEM_PROMPT.md`'de bölüm 6'daki yaptırım satırı ve bölüm 13 değişti; yeniden yapıştırın. Yaptırım taraması artık API anahtarı istemez; daha önce bu iş için tanımladığınız ortam değişkenini silebilirsiniz. Arthur yerel kurulumu paket dosyalarını kendiliğinden yeniler.
 
-v1.12.3'ten v1.12.4'e geçiş: Project knowledge'da `knowledge/skills/ip-legal__skills.md` ve `knowledge/profiles/ip-advisory.md` yenilenir. `SYSTEM_PROMPT.md`'de yalnız sürüm satırları değişti; yeniden yapıştırmak gerekmez. ArthurLegal yerel kurulumu paket dosyalarını kendiliğinden yeniler.
+v1.12.3'ten v1.12.4'e geçiş: Project knowledge'da `knowledge/skills/ip-legal__skills.md` ve `knowledge/profiles/ip-advisory.md` yenilenir. `SYSTEM_PROMPT.md`'de yalnız sürüm satırları değişti; yeniden yapıştırmak gerekmez. Arthur yerel kurulumu paket dosyalarını kendiliğinden yeniler.
 
-v1.12.2'den v1.12.3'e geçiş: değişen dosya çok olduğu için Project knowledge'ı bu sürümün `knowledge/` klasörüyle baştan yükleyin (sekiz skill kitapçığı, yedi ajan, `firm-profile.md`, üç profil ve 26 rehber; liste `CHANGELOG.md`'de). `SYSTEM_PROMPT.md`'de bölüm 8'de bir ifade ve sürüm satırları değişti; yeniden yapıştırmak önerilir. ArthurLegal yerel kurulumu paket dosyalarını kendiliğinden yeniler.
+v1.12.2'den v1.12.3'e geçiş: değişen dosya çok olduğu için Project knowledge'ı bu sürümün `knowledge/` klasörüyle baştan yükleyin (sekiz skill kitapçığı, yedi ajan, `firm-profile.md`, üç profil ve 26 rehber; liste `CHANGELOG.md`'de). `SYSTEM_PROMPT.md`'de bölüm 8'de bir ifade ve sürüm satırları değişti; yeniden yapıştırmak önerilir. Arthur yerel kurulumu paket dosyalarını kendiliğinden yeniler.
 
 v1.12.1'den v1.12.2'ye geçiş: `SYSTEM_PROMPT.md` yeniden yapıştırılır (bölüm 8: connector araç sayısı) ve Project knowledge'da `knowledge/references/mevzuat-mcp-rehberi.md` ile `knowledge/profiles/legal-research.md` yenilenir.
 
-v1.12.0'dan v1.12.1'e geçiş: Project knowledge'da şu sekiz rehberi yenileyin: `knowledge/references/azerbaycan-hukuk-rehberi.md`, `knowledge/references/cek-hukuku-rehberi.md`, `knowledge/references/epdk-rehberi.md`, `knowledge/references/karsilastirmali-hukuk-rehberi.md`, `knowledge/references/sirbistan-hukuku-rehberi.md`, `knowledge/references/smk-rehberi.md`, `knowledge/references/turkpatent-rehberi.md`, `knowledge/references/udrp-domain-rehberi.md`. `SYSTEM_PROMPT.md`'de yalnız sürüm satırları değişti; yeniden yapıştırmak gerekmez. ArthurLegal yerel kurulumu paket dosyalarını kendiliğinden yeniler.
+v1.12.0'dan v1.12.1'e geçiş: Project knowledge'da şu sekiz rehberi yenileyin: `knowledge/references/azerbaycan-hukuk-rehberi.md`, `knowledge/references/cek-hukuku-rehberi.md`, `knowledge/references/epdk-rehberi.md`, `knowledge/references/karsilastirmali-hukuk-rehberi.md`, `knowledge/references/sirbistan-hukuku-rehberi.md`, `knowledge/references/smk-rehberi.md`, `knowledge/references/turkpatent-rehberi.md`, `knowledge/references/udrp-domain-rehberi.md`. `SYSTEM_PROMPT.md`'de yalnız sürüm satırları değişti; yeniden yapıştırmak gerekmez. Arthur yerel kurulumu paket dosyalarını kendiliğinden yeniler.
 
-v1.11.0'dan v1.12.0'a geçiş: `SYSTEM_PROMPT.md` yeniden yapıştırılır (bölüm 4 madde 10: karar künyesi kapısı) ve birçok rehber ile skill kitapçığı değiştiği için `knowledge/` klasörü baştan yüklenir (değişenler `CHANGELOG.md`'de); `knowledge/references/tr-atif-dogrulama-rehberi.md` yenidir. ArthurLegal yerel kurulumu paket dosyalarını kendiliğinden yeniler.
+v1.11.0'dan v1.12.0'a geçiş: `SYSTEM_PROMPT.md` yeniden yapıştırılır (bölüm 4 madde 10: karar künyesi kapısı) ve birçok rehber ile skill kitapçığı değiştiği için `knowledge/` klasörü baştan yüklenir (değişenler `CHANGELOG.md`'de); `knowledge/references/tr-atif-dogrulama-rehberi.md` yenidir. Arthur yerel kurulumu paket dosyalarını kendiliğinden yeniler.
 
-v1.10.1'den v1.11.0'a geçiş: `SYSTEM_PROMPT.md` yeniden yapıştırılır (bölüm 5 eklenti tablosu). Project knowledge'da şu dosyaları yenileyin: `knowledge/skills/regulatory-legal__skills.md` (yeni `/regulatory-legal:ai-ajan-onayi`), `knowledge/references/yargi-mcp-rehberi.md` (esas numarasıyla arama), `knowledge/skills/administrative-legal__skills.md` ve `knowledge/skills/tax-legal__skills.md` (örneklerde yer tutucu). ArthurLegal yerel kurulumu paket dosyalarını kendiliğinden yeniler.
+v1.10.1'den v1.11.0'a geçiş: `SYSTEM_PROMPT.md` yeniden yapıştırılır (bölüm 5 eklenti tablosu). Project knowledge'da şu dosyaları yenileyin: `knowledge/skills/regulatory-legal__skills.md` (yeni `/regulatory-legal:ai-ajan-onayi`), `knowledge/references/yargi-mcp-rehberi.md` (esas numarasıyla arama), `knowledge/skills/administrative-legal__skills.md` ve `knowledge/skills/tax-legal__skills.md` (örneklerde yer tutucu). Arthur yerel kurulumu paket dosyalarını kendiliğinden yeniler.
 
 v1.10.0'dan v1.10.1'e geçiş: `SYSTEM_PROMPT.md` yeniden yapıştırılır (canlı veri uyarısı). Değişiklikler için `CHANGELOG.md` dosyasına bakın.
 
-v1.9.1'den geçiş: `SYSTEM_PROMPT.md` Custom Instructions alanına yeniden yapıştırılır (bölüm 5 ile 8: tapu-kadastro `tkgm_` araçları, Türkiye 0.5.0). Project knowledge'a `knowledge/references/tapu-kadastro-rehberi.md` eklenir; `knowledge/references/yargi-mcp-rehberi.md` ve `knowledge/references/mevzuat-mcp-rehberi.md` yenilenir. Doldurduğunuz `firm-profile.md` ve `profiles/` dosyalarını değiştirmeyin; isterseniz mevzuat takip kanallarına ve kaynak tablolarına ArthurLegal Tapu (`tkgm_`) satırını elle ekleyin. ArthurLegal yerel kurulumu (2.1.0) paket dosyalarını kendiliğinden yeniler.
+v1.9.1'den geçiş: `SYSTEM_PROMPT.md` Custom Instructions alanına yeniden yapıştırılır (bölüm 5 ile 8: tapu-kadastro `tkgm_` araçları, Türkiye 0.5.0). Project knowledge'a `knowledge/references/tapu-kadastro-rehberi.md` eklenir; `knowledge/references/yargi-mcp-rehberi.md` ve `knowledge/references/mevzuat-mcp-rehberi.md` yenilenir. Doldurduğunuz `firm-profile.md` ve `profiles/` dosyalarını değiştirmeyin; isterseniz mevzuat takip kanallarına ve kaynak tablolarına ArthurTapu (`tkgm_`) satırını elle ekleyin. Arthur yerel kurulumu (2.1.0) paket dosyalarını kendiliğinden yeniler.
 
 v1.8.1'den geçiş: `SYSTEM_PROMPT.md` Custom Instructions alanına yeniden yapıştırılır (bölüm 6 ve 7: `konu` taraması, tarih aralığı, arşiv kapsamı). Project knowledge'da şu beş dosyayı yenileyin: `knowledge/references/mevzuat-mcp-rehberi.md`, `knowledge/references/yargi-mcp-rehberi.md`, `knowledge/references/reg-feed-haftalik-sablon.md`, `knowledge/references/source-catalog.md`, `knowledge/skills/regulatory-legal__skills.md`. Connector adresi değişmedi; bağlandıktan sonra `status` çağırın, `backend_status.tr.version` 0.4.0 veya üstü olmalıdır.
 

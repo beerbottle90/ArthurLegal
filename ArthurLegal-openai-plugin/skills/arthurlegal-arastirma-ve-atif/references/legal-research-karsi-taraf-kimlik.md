@@ -17,7 +17,7 @@ belirgin) üretir. Taraf önce tescilli kimliğine indirgenir, sonra taranır.
 
 ## Araçlar
 
-ArthurLegal MCP `gleif_` araçları (`gleif_autocomplete`, `gleif_search_entities`, `gleif_get_entity`,
+Arthur MCP `gleif_` araçları (`gleif_autocomplete`, `gleif_search_entities`, `gleif_get_entity`,
 `gleif_get_group_structure`; yedek: GLEIF REST API `api.gleif.org`, web erişimi) + resmî yaptırım listeleri
 (web erişimi; `yaptirim-tarama-rehberi.md`).
 

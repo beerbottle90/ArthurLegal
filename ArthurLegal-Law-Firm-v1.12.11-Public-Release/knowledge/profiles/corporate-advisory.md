@@ -92,7 +92,7 @@
 - **R&W sigortası** sınırlı — pazar küçük, prim yüksek
 - **Earn-out** tartışmalı — Türk mahkemelerinde uygulama deneyimi sınırlı
 - **Foreign investment screening** — Doğrudan Yabancı Yatırımlar Kanunu (4875): yatırım serbesttir (m. 3/a), izin ve onay sistemi bilgilendirme sistemine dönüşmüştür (m. 1, m. 4); sektörel lisans ve izinler ayrıca kontrol edilir
-- **Rekabet Kurumu onayı** — 2010/4 sayılı Tebliğ eşikleri (doğrulanmadı — güncel TL eşiklerini ArthurLegal MCP'den teyit edin); eşik altında onay yok
+- **Rekabet Kurumu onayı** — 2010/4 sayılı Tebliğ eşikleri (doğrulanmadı — güncel TL eşiklerini Arthur MCP'den teyit edin); eşik altında onay yok
 
 ---
 
@@ -133,8 +133,8 @@ Bulgu sınıflandırma: 🔴 N – 🟠 N – 🟡 N – 🟢 N (toplam N bulgu)
 
 ### Atıf disiplini
 
-- `[ArthurLegal TR — TTK m. X — GG.AA.YYYY]`
-- `[ArthurLegal TR — yargitay 11. HD — GG.AA.YYYY]` (ticari)
+- `[Arthur TR — TTK m. X — GG.AA.YYYY]`
+- `[Arthur TR — yargitay 11. HD — GG.AA.YYYY]` (ticari)
 - `[TTSG — Türkiye Ticaret Sicili Gazetesi — sayı/tarih]`
 - `[Müvekkil esas sözleşme — onay tarihi]`
 

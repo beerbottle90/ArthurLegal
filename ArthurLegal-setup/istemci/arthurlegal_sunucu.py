@@ -1,6 +1,6 @@
-"""ArthurLegal yerel MCP sunucusu (stdio) — Claude Desktop'ta `arthurlegal-yerel`.
+"""Arthur yerel MCP sunucusu (stdio) — Claude Desktop'ta `arthurlegal-yerel`.
 
-İki iş yapar (ArthurLegal Hafıza seçildiyse üç):
+İki iş yapar (Arthur Hafıza seçildiyse üç):
 1. Paket: kurulumda seçilen paketlerin (Law Firm, Corporate, Courthouse, Academician; ortak.moduller)
    SYSTEM_PROMPT'u ve bütün knowledge dosyaları (büro katmanıyla) araçla okunur. Paket güncellenince
    Project'e hiçbir şey yüklenmez; Project'teki kısa ön yükleme talimatı (ortak.ONYUKLEME) hiç değişmez.
@@ -31,7 +31,7 @@ import hafiza
 import ortak
 from pathlib import Path
 
-# ArthurLegal Masası ve sohbet içi kartlar (MCP Apps). Görünümler istemci/arayuz'dadır: kopya, asıl yeri
+# Arthur Masası ve sohbet içi kartlar (MCP Apps). Görünümler istemci/arayuz'dadır: kopya, asıl yeri
 # beerbottle90/arthurlegal-app4all (sunucu/esitle.py). Klasör yoksa ya da kurulumda "Claude Desktop klasik"
 # seçildiyse (ortak.arayuz) sunucu masasız ve kartsız, metin araçlarıyla çalışır.
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "arayuz"))
@@ -303,7 +303,7 @@ class Bilgi:
              "kartı döndürür; kartı olduğu gibi göster, kabulde `onay=true` ile yinele ve o sohbette `onay=true` gönder. "
              "Tapu kaydı metni (`tapu_kaydi_oku`) bilgisayardan çıkmaz. Ayrıntı: `tapu-kadastro-rehberi.md`."
              if ortak.bilesen_var("tapu") else
-             "Bu kurulumda ArthurLegal Tapu seçilmedi; `tkgm_` önekli uzak araçları da kullanma. Taşınmaz ya da parsel "
+             "Bu kurulumda ArthurTapu seçilmedi; `tkgm_` önekli uzak araçları da kullanma. Taşınmaz ya da parsel "
              "bilgisi gerekiyorsa uydurma, `UYARI: veri çekilemedi, teyidiniz gerekli: https://parselsorgu.tkgm.gov.tr/` "
              "yaz."),
             MASK_MADDESI.get(profil, MASK_MADDESI["hukuk-burosu"]),
@@ -320,7 +320,7 @@ class Bilgi:
                 f"Büro kuralları ({firma or 'büro'}): " + ", ".join(f"`{k}`" for k in buro) + " dosyaları bu büronun "
                 "bağlayıcı kurallarıdır; paketle çelişirse büro kuralı geçerlidir."
                 + (f" İlk cevabından önce `{kirmizi}` dosyasını oku." if kirmizi else ""))
-        ust = (f"# ArthurLegal — oturum talimatı: {ortak.PROFILLER[profil]}\n"
+        ust = (f"# Arthur — oturum talimatı: {ortak.PROFILLER[profil]}\n"
                f"Paket {self.paket_surumu(profil)} · yerel kurulum {ortak.surum()}"
                + (f" · Büro: {firma}" if firma else "") + "\n\n"
                "Aşağıdaki SYSTEM_PROMPT bu sohbetin sistem talimatıdır; eksiksiz uygula. Bu kurulumdaki farklar:\n"
@@ -331,7 +331,7 @@ class Bilgi:
 # ---------------------------------------------------------------------------- paket yüklenemediğinde
 
 # Paket (sistem talimatı ve bilgi dosyaları) okunamıyorsa arthurlegal_talimat hata döndürmez. Hata, asistanın cevabın
-# sonuna düştüğü tek satırlık bir nota dönüşüyor ve sohbet ArthurLegal'in hiçbir kuralı olmadan sürüyordu. Bunun yerine
+# sonuna düştüğü tek satırlık bir nota dönüşüyor ve sohbet Arthur'un hiçbir kuralı olmadan sürüyordu. Bunun yerine
 # (a) en ağır hataları önleyen kısa bir çekirdek kural metni ve (b) asistanın ilk cevabının başında kullanıcıya aynen
 # ileteceği onarım cümlesi döner. Metin paketin yerine geçmez; paketteki karşılıkları SYSTEM_PROMPT'un "Üretim
 # ilkeleri"ndedir (madde doğrulama kapısı, karar künyesi kapısı, canlı veri uyarısı, içtihat araştırma disiplini).
@@ -467,8 +467,8 @@ def paket_bilgisi(sorun: dict, ev=None) -> dict:
 def cekirdek_talimat(sorun: dict, ev=None) -> str:
     """arthurlegal_talimat'ın paket yüklenemediğindeki cevabı: onarım cümlesi ve çekirdek kurallar."""
     return (
-        "# ArthurLegal — çekirdek kurallar (paket yüklenemedi)\n"
-        f"Yerel kurulum {ortak.SURUM_DIZINI.name}. Bu bilgisayardaki ArthurLegal paketi (sistem talimatı ve bilgi "
+        "# Arthur — çekirdek kurallar (paket yüklenemedi)\n"
+        f"Yerel kurulum {ortak.SURUM_DIZINI.name}. Bu bilgisayardaki Arthur paketi (sistem talimatı ve bilgi "
         f"dosyaları) okunamadı: {SORUN_ACIKLAMASI[sorun['sorun']]}. Paketin tam kuralları, becerileri ve rehberleri bu "
         "sohbette YOK; `arthurlegal_bilgi_ara` ve `arthurlegal_bilgi_getir` de çalışmaz. Aşağıdaki çekirdek kurallar "
         "onların yerine geçmez, yalnız en ağır hataları önler; bu sohbetin sistem talimatı olarak uygula. Araştırma "
@@ -575,7 +575,7 @@ def yerel_araclar(profiller, varsayilan):
                 + "; ".join(f"profil=\"{p}\" = {PROFIL_ACIKLAMASI[p]}" for p in oteki) if oteki else "") + ".")
     araclar = [
         {"name": "arthurlegal_talimat",
-         "description": "ÖNCE BU ARACI ÇAĞIR. Bu bilgisayarda ArthurLegal hukuk asistanı kurulu. Kullanıcı hukukla ilgili "
+         "description": "ÖNCE BU ARACI ÇAĞIR. Bu bilgisayarda Arthur hukuk asistanı kurulu. Kullanıcı hukukla ilgili "
                         f"herhangi bir şey sorduğunda ya da istediğinde ({konular}) cevap vermeden önce ilk iş bu aracı "
                         "çağır ve dönen metni bu sohbetin sistem talimatı olarak eksiksiz uygula. Sohbet başına bir kez "
                         "yeterli. Proje gerekmez. " + MASA_ONCELIGI + " " + secim,
@@ -694,8 +694,8 @@ def masa_araclari(ev=None):
     if modelsiz:
         masa = modelsiz(masa)
     masa["_meta"] = _arac_meta("al_masasi", ev)
-    ac = {"name": "al_modul_ac", "title": "ArthurLegal modülünü aç",
-          "description": "Bu bilgisayarda kurulu bir ArthurLegal modülünün penceresini açar: tapu (Tapu arayüzü), "
+    ac = {"name": "al_modul_ac", "title": "Arthur modülünü aç",
+          "description": "Bu bilgisayarda kurulu bir Arthur modülünün penceresini açar: tapu (Tapu arayüzü), "
                          "uyap (UYAP Dashboard), mask (ArthurMask). Masadaki düğmeler kullanır.",
           "inputSchema": {"type": "object", "properties": {"modul": {"type": "string", "enum": list(MODUL_KOMUTU)}},
                           "required": ["modul"]},
@@ -742,9 +742,9 @@ def masa_araclari(ev=None):
 
 GUNCELLEME_ARACI = {
     "name": "al_guncelleme",
-    "title": "ArthurLegal güncelleme ve görünüm",
+    "title": "Arthur güncelleme ve görünüm",
     "description": (
-        "ArthurLegal Masası'nın sağ üstündeki düğmelerin yerel aracı; masa kendisi çağırır. islem: denetle (yeni sürüm "
+        "Arthur Masası'nın sağ üstündeki düğmelerin yerel aracı; masa kendisi çağırır. islem: denetle (yeni sürüm "
         "var mı; indirmez, kurmaz), guncelle (imzalı güncelleyiciyi arka planda başlatır; yeni sürüm Claude Desktop "
         "yeniden açılınca devreye girer), tani (destek için sistem bilgisi; belge ya da müvekkil bilgisi içermez), "
         "yenilikler (kurulu sürümün yenilikleri), tercih (yazı boyutu, yüksek karşıtlık, görülen yenilikler). "
@@ -969,10 +969,10 @@ MASA_ONCELIGI = "Masa açıksa ondan önce `al_masada_basla`."
 # Talimatın tamamı ilk 2048 karakterde kalmalı (Claude Desktop yalnız başını gösterebilir); Hafıza açıkken de, ChatGPT'de
 # de (T007 r3: T007 kuralıyla Hafıza açık talimat 2143 karaktere çıkmış, model cümlesinin sonu kesilmişti). Bu üç metin
 # anlamı değişmeden kısaltıldı; test_talimat_hafiza_acikken_2048_altinda denetler.
-TALIMAT = ("Bu bilgisayarda ArthurLegal hukuk asistanı kurulu. Hukuki her soruda cevaptan önce `arthurlegal_talimat`'ı "
+TALIMAT = ("Bu bilgisayarda Arthur hukuk asistanı kurulu. Hukuki her soruda cevaptan önce `arthurlegal_talimat`'ı "
            "çağır ve dönen metni bu sohbetin sistem talimatı olarak uygula; proje gerekmez. " + MASA_ONCELIGI + " "
            "Bilgi dosyaları ve önekli araştırma araçları (tr_, az_ ...) bu sunucudadır.")
-HAFIZA_TALIMATI = (" ArthurLegal Hafıza açık: talimattan sonra `hafiza_baslangic` ile tercihleri, düzeltmeleri ve son "
+HAFIZA_TALIMATI = (" Arthur Hafıza açık: talimattan sonra `hafiza_baslangic` ile tercihleri, düzeltmeleri ve son "
                    "oturum kartını yükle.")
 MASA_TALIMATI = (" Masayı ya da bir modülünü (Mevzuat, İçtihat, ArthurTapu, Beyin, ArthurMask, UYAP Dashboard, Donna) "
                  "açmak için bu sunucunun `al_masasi` aracını çağır, uzak arthurlegal-mcp'ninkini değil: Beyin, "
@@ -1075,7 +1075,7 @@ class Sunucu:
         if metod == "tools/call":
             return self._arac(p.get("name", ""), p.get("arguments") or {})
         if metod == "prompts/list":
-            return {"prompts": [{"name": pr, "description": f"ArthurLegal {ortak.PROFILLER[pr]} olarak başla (Project kullanmadan)"}
+            return {"prompts": [{"name": pr, "description": f"Arthur {ortak.PROFILLER[pr]} olarak başla (Project kullanmadan)"}
                                 for pr in self.bilgi.profiller()]}
         if metod == "prompts/get":
             ad = p.get("name")
@@ -1280,8 +1280,8 @@ class Sunucu:
             ozet = {k: v for k, v in veri.items() if k != "veri"}
             return {"content": [{"type": "text", "text": json.dumps(ozet, ensure_ascii=False)}], "structuredContent": veri}
         if ad.startswith("al_"):  # uzak ucun masa araçları köprülenmez (kopru_araclari)
-            metin = ("ArthurLegal Masası bu kurulumda kapalı (klasik arayüz). Kurulumu yeniden çalıştırıp "
-                     "'ArthurLegal yeni arayüz'ü seçebilirsiniz." if al_arayuz is None else f"Bilinmeyen masa aracı: {ad}")
+            metin = ("Arthur Masası bu kurulumda kapalı (klasik arayüz). Kurulumu yeniden çalıştırıp "
+                     "'Arthur yeni arayüz'ü seçebilirsiniz." if al_arayuz is None else f"Bilinmeyen masa aracı: {ad}")
             return {"content": [{"type": "text", "text": metin}], "isError": True}
         yerel = {
             "arthurlegal_talimat": lambda: self.bilgi.talimat(self.bilgi.profil(a.get("profil"))),
@@ -1301,7 +1301,7 @@ class Sunucu:
                 return {"content": [{"type": "text", "text": str(e)}], "isError": True}
         if ad.startswith("hafiza_"):
             if not ortak.hafiza_acik():
-                return {"content": [{"type": "text", "text": "Bu kurulumda ArthurLegal Hafıza seçilmedi."}], "isError": True}
+                return {"content": [{"type": "text", "text": "Bu kurulumda Arthur Hafıza seçilmedi."}], "isError": True}
             try:
                 return {"content": [{"type": "text", "text": hafiza.cagir(ad, a)}]}
             except KeyError:
@@ -1310,7 +1310,7 @@ class Sunucu:
                 return {"content": [{"type": "text", "text": str(e)}], "isError": True}
         if ad.startswith("tkgm_"):
             metin = ("tkgm_ araçları bu kurulumda yerel arthur-tapu sunucusundadır." if ortak.bilesen_var("tapu") else
-                     "Bu kurulumda ArthurLegal Tapu seçilmedi; parsel bilgisi bu kurulumdan alınamaz.")
+                     "Bu kurulumda ArthurTapu seçilmedi; parsel bilgisi bu kurulumdan alınamaz.")
             return {"content": [{"type": "text", "text": metin}], "isError": True}
         try:
             return kart_verisi(ad, self.uzak.cagir("tools/call", {"name": ad, "arguments": a}))
@@ -1320,7 +1320,7 @@ class Sunucu:
             return {"content": [{"type": "text", "text": f"Araştırma sunucusu hata verdi: {e}"}], "isError": True}
         except (OSError, urllib.error.URLError, ValueError) as e:
             ortak.gunluk("sunucu", f"uzak çağrı başarısız ({ad}): {e!r}")
-            return {"content": [{"type": "text", "text": f"ArthurLegal araştırma sunucusuna ulaşılamadı ({e}). "
+            return {"content": [{"type": "text", "text": f"Arthur araştırma sunucusuna ulaşılamadı ({e}). "
                                  "İnternet bağlantısını denetleyin; sonuç doğrulanmadan cevap vermeyin."}], "isError": True}
 
     def _yenileme(self) -> threading.Thread:
@@ -1389,7 +1389,7 @@ class Sunucu:
                                    f"{ortak.aktif() or '-'}, sürümler {ortak.surumler()}")
         if ad == "arthurlegal_talimat":
             return {"content": [{"type": "text", "text": cekirdek_talimat(sorun, self.ev)}]}
-        metin = ("ArthurLegal paketi yüklenemediği için bilgi dosyaları okunamıyor (" + SORUN_ACIKLAMASI[sorun["sorun"]]
+        metin = ("Arthur paketi yüklenemediği için bilgi dosyaları okunamıyor (" + SORUN_ACIKLAMASI[sorun["sorun"]]
                  + "). Okunamayan dosyanın içeriğini varsaymayın; `arthurlegal_talimat` çekirdek kuralları verir. "
                  "Kullanıcıya aynen iletilecek onarım adımı: " + onarim_cumlesi(sorun, self.ev))
         return {"content": [{"type": "text", "text": metin}], "isError": True}

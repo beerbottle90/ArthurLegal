@@ -135,8 +135,8 @@ Bu belge yalnızca hukuk müşavirliği değerlendirmesi içindir.
 ## Mevzuat takip kanalları
 
 - **Resmi Gazete:** https://www.resmigazete.gov.tr/ (günlük 09:30)
-- **ArthurLegal MCP (`tr_`):** arthurlegal-mcp.fly.dev tek connector, `tr_` öneki — kanun/mevzuat + yargı/içtihat + kurum kararı araçları
-- **ArthurLegal Tapu (`tkgm_`):** claude.ai'de ArthurLegal connector'ında `tkgm_` önekiyle; Claude Desktop yerel kurulumunda, seçildiyse ayrı ArthurLegal Tapu (`arthur-tapu`) sunucusunda öneksiz (`parsel_sorgula`, `parsel_raporu`, `kroki`). TKGM Parsel Sorgu'dan canlı parsel, parsel raporu, ölçekli kroki ve dayanak köprüsü; taşınmaz dosyalarında bilgi amaçlı kullanılır. Rehber: `tapu-kadastro-rehberi.md`.
+- **Arthur MCP (`tr_`):** arthurlegal-mcp.fly.dev tek connector, `tr_` öneki — kanun/mevzuat + yargı/içtihat + kurum kararı araçları
+- **ArthurTapu (`tkgm_`):** claude.ai'de Arthur connector'ında `tkgm_` önekiyle; Claude Desktop yerel kurulumunda, seçildiyse ayrı ArthurTapu (`arthur-tapu`) sunucusunda öneksiz (`parsel_sorgula`, `parsel_raporu`, `kroki`). TKGM Parsel Sorgu'dan canlı parsel, parsel raporu, ölçekli kroki ve dayanak köprüsü; taşınmaz dosyalarında bilgi amaçlı kullanılır. Rehber: `tapu-kadastro-rehberi.md`.
 - **Sektör düzenleyicileri:** [DOLDUR — şirketinize göre: EPDK, SPK, BDDK, Rekabet Kurumu, KVKK Kurulu, vs.]
 
 ---
@@ -180,5 +180,5 @@ Bu belge yalnızca hukuk müşavirliği değerlendirmesi içindir.
 
 ---
 
-*Bu şablon ArthurLegal Corporate Assistant v1.12.7 ile birlikte dağıtılmaktadır.*
+*Bu şablon Arthur Corporate Assistant v1.12.7 ile birlikte dağıtılmaktadır.*
 *Gerçek şirket verileri bu repo'da saklanmaz — yerel olarak doldurun ve güvende tutun.*

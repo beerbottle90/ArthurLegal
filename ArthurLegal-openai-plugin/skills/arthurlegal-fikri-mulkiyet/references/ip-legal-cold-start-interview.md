@@ -39,7 +39,7 @@
 - **Uzun cevapta bekle:** "Bu soru yazılı cevap istiyor — bekliyorum." Yüklemede: "Yapıştırın, dosya yolu verin ya da 'şimdilik geç' deyin; geçerseniz profilde boşluğu işaretlerim."
 - **Yazmadan önce açıkları say:** "Profili yazmadan önce açık kalanlar: [liste — özellikle uygulama duruşu, onay matrisi, portföy]. Şimdi mi dolduralım, yer tutucu mu kalsın?" Sessiz boşluk bırakma.
 - **Duraklat/devam:** "dur", "sonra devam" denirse kısmi profili `<!-- SETUP PAUSED AT: [bölüm] — devam için `ip-legal-cold-start-interview` iş akışı (`arthurlegal-fikri-mulkiyet` becerisi, `../arthurlegal-fikri-mulkiyet/references/ip-legal-cold-start-interview.md`) -->` notuyla ve cevapsız alanlarda `[PENDING]` ile yaz. Dönüşte: "Hoş geldiniz, [bölüm]de kalmıştınız. Devam mı, baştan mı?" Cevaplanmışı tekrar sorma.
-- **Kullanıcının söylediği hukuki olguyu doğrula.** Madde, süre, eşik söylenirse `tr_mevzuat_madde_getir` ile çek ve karşılaştır; çelişirse: "[X] dediniz; madde metni [Y] diyor — profile hangisi girsin? `[premise flagged — verify]`" Örnek: "Bülten itirazı için üç ayımız var" — marka başvurusunun yayımından itibaren itiraz süresi **iki aydır**, yazılı ve gerekçeli yapılır ve ücret aynı süre içinde ödenir (SMK m. 18). Tescil numarası söylenirse: TÜRKPATENT kayıtları ArthurLegal MCP'de yoktur; numarayı kullanıcının TÜRKPATENT dökümünden al, araçla "doğruladım" deme. Ücret ve harç tutarlarını sabit yazma — "güncel tutarı teyit et (dönemsel güncellenir)".
+- **Kullanıcının söylediği hukuki olguyu doğrula.** Madde, süre, eşik söylenirse `tr_mevzuat_madde_getir` ile çek ve karşılaştır; çelişirse: "[X] dediniz; madde metni [Y] diyor — profile hangisi girsin? `[premise flagged — verify]`" Örnek: "Bülten itirazı için üç ayımız var" — marka başvurusunun yayımından itibaren itiraz süresi **iki aydır**, yazılı ve gerekçeli yapılır ve ücret aynı süre içinde ödenir (SMK m. 18). Tescil numarası söylenirse: TÜRKPATENT kayıtları Arthur MCP'de yoktur; numarayı kullanıcının TÜRKPATENT dökümünden al, araçla "doğruladım" deme. Ücret ve harç tutarlarını sabit yazma — "güncel tutarı teyit et (dönemsel güncellenir)".
 
 ## Bölüm 0 — Kim kullanıyor, ne bağlı
 
@@ -85,12 +85,12 @@ Her seçim için alt odağı yaz ("patent — başvuru ve lisans, dava yok"). Bu
 ### Ne bağlı?
 
 Yapılandırılmış ile **çalışan** bağlantıyı karıştırma.
-- **ArthurLegal MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="6769", madde_no="7")`. Cevap geldiyse ✓. SMK, FSEK, 5651 maddeleri ve Yargıtay içtihadı buradan doğrulanır.
-- **TÜRKPATENT** — ArthurLegal MCP'de **yoktur** (resmî uç çalışmıyor); marka/patent arama, bülten ve sicil **elle** yapılır. Bunun için araç önerme; profile "TÜRKPATENT: manuel — turkpatent.gov.tr" yaz.
+- **Arthur MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="6769", madde_no="7")`. Cevap geldiyse ✓. SMK, FSEK, 5651 maddeleri ve Yargıtay içtihadı buradan doğrulanır.
+- **TÜRKPATENT** — Arthur MCP'de **yoktur** (resmî uç çalışmıyor); marka/patent arama, bülten ve sicil **elle** yapılır. Bunun için araç önerme; profile "TÜRKPATENT: manuel — turkpatent.gov.tr" yaz.
 - **Yabancı kaynaklar** — AB (`eu_`), Birleşik Krallık (`uk_`), Almanya (`de_`) vb.; yalnız yurt dışı portföy ya da uyuşmazlık varsa; önce `status`.
 - **Fikri mülkiyet yönetim sistemi** (Anaqua, CPA Global, Clarivate vb.), **belge deposu** (Drive, SharePoint, Box), **Slack** — deneyebiliyorsan dene, deneyemiyorsan ⚪. KEP için MCP yoktur; KEP adresi varsa `## Company profile`'a not et.
 
-Raporla: ✓ bağlı (denendi) · ⚪ yapılandırılmış, doğrulanmadı — MCP ayarlarından teyit edin · ✗ yok — [özellik] [manuel yönteme] düşer; nasıl bağlanır (masaüstü uygulaması: Ayarlar → Bağlayıcılar; masaüstü uygulaması: `/mcp`); sonra `--check-integrations`. Örnek: "Yönetim sistemi bağlı değil; portföy `portfolio.yaml`'da tutulur ve elle güncellenir; bağlarsanız renewal-watcher kaydı kendisi çeker." "Hepsine gerek yok; çekirdek özellikler dosya erişimiyle çalışır." ArthurLegal MCP ✗ ise: "Her madde ve karar atfı 'doğrulanmadı' işaretlenir ve UYARI satırı taşır."
+Raporla: ✓ bağlı (denendi) · ⚪ yapılandırılmış, doğrulanmadı — MCP ayarlarından teyit edin · ✗ yok — [özellik] [manuel yönteme] düşer; nasıl bağlanır (masaüstü uygulaması: Ayarlar → Bağlayıcılar; masaüstü uygulaması: `/mcp`); sonra `--check-integrations`. Örnek: "Yönetim sistemi bağlı değil; portföy `portfolio.yaml`'da tutulur ve elle güncellenir; bağlarsanız renewal-watcher kaydı kendisi çeker." "Hepsine gerek yok; çekirdek özellikler dosya erişimiyle çalışır." Arthur MCP ✗ ise: "Her madde ve karar atfı 'doğrulanmadı' işaretlenir ve UYARI satırı taşır."
 
 **Hemen yaz:** `## Who's using this` ve `## Available integrations` bölümlerini `## Company profile`'dan hemen sonra yaz; `## Outputs` üst başlığını role göre kur.
 
@@ -176,7 +176,7 @@ Yazmadan önce paylaşılan belgeleri yeniden oku; hafızaya güvenme. Profil av
 ## Available integrations
 | Integration | Status | Fallback if unavailable |
 |---|---|---|
-| ArthurLegal MCP (`tr_`) | [✓/⚪/✗] | Atıflar "doğrulanmadı" + UYARI satırı |
+| Arthur MCP (`tr_`) | [✓/⚪/✗] | Atıflar "doğrulanmadı" + UYARI satırı |
 | TÜRKPATENT | manuel | turkpatent.gov.tr — elle arama, kaynak ve tarih damgası |
 | IP yönetim sistemi | [✓/⚪/✗] | `portfolio.yaml` elle |
 | Belge deposu | [✓/⚪/✗] | Her işte dosya yüklenir |
@@ -228,7 +228,7 @@ Portföy dökümü varsa `portfolio.yaml`'ı tohumla (her kayıt: tür, ad/başl
 
 > **Neler yapabildiğimi görmek ister misiniz?** Marka adayı araştırması (``ip-legal-clearance` iş akışı (`arthurlegal-fikri-mulkiyet` becerisi, `../arthurlegal-fikri-mulkiyet/references/ip-legal-clearance.md`)`), ihlal triyajı — platform bildirimi mi, ihtarname mi, izleme mi (``ip-legal-infringement-triage` iş akışı (`arthurlegal-fikri-mulkiyet` becerisi, `../arthurlegal-fikri-mulkiyet/references/ip-legal-infringement-triage.md`)`), FTO ön değerlendirmesi (``ip-legal-fto-triage` iş akışı (`arthurlegal-fikri-mulkiyet` becerisi, `../arthurlegal-fikri-mulkiyet/references/ip-legal-fto-triage.md`)`), ihtarname ya da içerik kaldırma taslağı (``ip-legal-cease-desist` iş akışı (`arthurlegal-fikri-mulkiyet` becerisi, `../arthurlegal-fikri-mulkiyet/references/ip-legal-cease-desist.md`)`, ``ip-legal-takedown` iş akışı (`arthurlegal-fikri-mulkiyet` becerisi, `../arthurlegal-fikri-mulkiyet/references/ip-legal-takedown.md`)`), açık kaynak uyumu (``ip-legal-oss-review` iş akışı (`arthurlegal-fikri-mulkiyet` becerisi, `../arthurlegal-fikri-mulkiyet/references/ip-legal-oss-review.md`)`), sözleşmedeki fikri mülkiyet klozları (``ip-legal-ip-clause-review` iş akışı (`arthurlegal-fikri-mulkiyet` becerisi, `../arthurlegal-fikri-mulkiyet/references/ip-legal-ip-clause-review.md`)`), portföy yenileme durumu (``ip-legal-portfolio` iş akışı (`arthurlegal-fikri-mulkiyet` becerisi, `../arthurlegal-fikri-mulkiyet/references/ip-legal-portfolio.md`)`). **Önerim:** ``ip-legal-portfolio` iş akışı (`arthurlegal-fikri-mulkiyet` becerisi, `../arthurlegal-fikri-mulkiyet/references/ip-legal-portfolio.md`)` — eklentideki kaydın gerçek portföyle örtüşüp örtüşmediğini en hızlı gösterir.
 
-Kullanıcı somut bir iş söylediyse listeyi atla. Acıya göre öner: uygulama yavaşsa ihtarname taslağı; yenilemeler gözden kaçıyorsa önümüzdeki 90 gün; açık kaynak dağınıksa bir depo taraması. ArthurLegal MCP bağlı değilse: "Bağlarsanız madde atıflarını canlı doğrularım; bağlanmadıkça her atıf doğrulanmadı işareti taşır."
+Kullanıcı somut bir iş söylediyse listeyi atla. Acıya göre öner: uygulama yavaşsa ihtarname taslağı; yenilemeler gözden kaçıyorsa önümüzdeki 90 gün; açık kaynak dağınıksa bir depo taraması. Arthur MCP bağlı değilse: "Bağlarsanız madde atıflarını canlı doğrularım; bağlanmadıkça her atıf doğrulanmadı işareti taşır."
 
 **Kapanış:**
 > "Tamam. Profiliniz `Hafıza › Pratik/ip-legal/PROFIL.md` dosyasında — düz metin, doğrudan düzenleyebilirsiniz. Tam yeniden görüşme `--redo`, bağlantı kontrolü `--check-integrations`, tek değişiklik ``ip-legal-customize` iş akışı (`arthurlegal-fikri-mulkiyet` becerisi, `../arthurlegal-fikri-mulkiyet/references/ip-legal-customize.md`)`. En sık ayarlananlar: **uygulama duruşu** (gerçek tetikleyicinin yazılandan farklı olduğu çıkar), **tescil coğrafyası** (yeni başvuru, düşen tescil) ve **izlenen markalar**.

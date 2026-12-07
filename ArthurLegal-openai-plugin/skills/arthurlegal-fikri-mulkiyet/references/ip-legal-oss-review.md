@@ -37,7 +37,7 @@ Bağımlılık ağacında hangi lisanslar var, dağıtım modelinde hangi yükü
 - **Kullanıcı hakları:** yasal edinen kişinin yükleme, çalıştırma, hata düzeltme ve yedek kopya hakkı sözleşmeyle önlenemez; araişlerlik için kod çevirisi şartlı serbesttir (m. 38/4-7).
 - **Uygulanacak hukuk:** hak, koruma talep edilen ülkenin hukukuna tabidir (MÖHUK m. 23/1). Yabancı lisans yorumu için: AB yazılım direktifi `eu_search_eu_law(query="legal protection of computer programs")`; EUPL için `eu_search_eu_law(query="European Union Public Licence")`.
 
-**Ev örneği:** ArthurLegal kendi kaynak kataloğunda (`knowledge/references/oss-source-catalog.json`) her lisansı **kaynağında** doğrular, doğrulama tarihini yazar ve AGPL/ticari olmayan (NC) lisansları "izolasyon ya da karar gerektirir" diye ayırır. Aynı disiplini uygula: her bulgu = lisans adı + nereden okunduğu + okuma tarihi.
+**Ev örneği:** Arthur kendi kaynak kataloğunda (`knowledge/references/oss-source-catalog.json`) her lisansı **kaynağında** doğrular, doğrulama tarihini yazar ve AGPL/ticari olmayan (NC) lisansları "izolasyon ya da karar gerektirir" diye ayırır. Aynı disiplini uygula: her bulgu = lisans adı + nereden okunduğu + okuma tarihi.
 
 ## Akış
 
@@ -115,7 +115,7 @@ Başa `## Outputs` üst başlığı. Not ve bağımlılık listesi gizli olabili
 
 > **Sessiz tamamlama yok.** Araç bir kural için az sonuç döndürürse (AGPL ağ tetikleyicisinin bir ülkede uygulanabilirliği, GPL-3.0 patent hükmünün kapsamı, yakın zamanda lisansı değişen paketin güncel metni) bulduğunu bildir ve dur; seçenek sun.
 >
-> **Kaynak etiketi:** `[OSI]`, `[SPDX]`, `[FSF]`, `[SFC/SFLC]`, araç adı, `[kullanıcı verdi]` (depodan okunan lisans metni), `[model bilgisi — doğrula]`, `[web araması — doğrula]`. Türk mevzuatı için `[ArthurLegal TR — 5846 FSEK m. X — GG.AA.YYYY]`. Etiketleri silme.
+> **Kaynak etiketi:** `[OSI]`, `[SPDX]`, `[FSF]`, `[SFC/SFLC]`, araç adı, `[kullanıcı verdi]` (depodan okunan lisans metni), `[model bilgisi — doğrula]`, `[web araması — doğrula]`. Türk mevzuatı için `[Arthur TR — 5846 FSEK m. X — GG.AA.YYYY]`. Etiketleri silme.
 
 ```markdown
 [ÜST BAŞLIK — profil ## Outputs]

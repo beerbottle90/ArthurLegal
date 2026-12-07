@@ -1,6 +1,6 @@
 # Mahkeme Türü Profili — İcra Hukuk Mahkemesi
 
-> `mahkeme-profili.md` ile birlikte okunur. Madde numaraları 27.09.2026'da ArthurLegal MCP ile çekilen metne dayanır; karar gövdesine girmeden önce yeniden çekilir. İcra ceza işleri bu profilin kapsamı dışındadır; yalnız şikâyet süresi notu vardır.
+> `mahkeme-profili.md` ile birlikte okunur. Madde numaraları 27.09.2026'da Arthur MCP ile çekilen metne dayanır; karar gövdesine girmeden önce yeniden çekilir. İcra ceza işleri bu profilin kapsamı dışındadır; yalnız şikâyet süresi notu vardır.
 
 ## Kim kullanır
 
@@ -84,4 +84,4 @@ Süre hesabında ilk gün sayılmaz; hafta ile belirlenen süre son haftanın ka
 - Bağlı BAM hukuk dairesi: [DOLDUR]
 
 ---
-*Madde kontrolü (27.09.2026, ArthurLegal MCP): İİK m. 4, 16, 17, 18, 19, 33, 68, 71, 72, 114, 134, 168, 169/a, 170, 347, 363, 364, ek m. 1; 7201 s.K. m. 7/a.*
+*Madde kontrolü (27.09.2026, Arthur MCP): İİK m. 4, 16, 17, 18, 19, 33, 68, 71, 72, 114, 134, 168, 169/a, 170, 347, 363, 364, ek m. 1; 7201 s.K. m. 7/a.*

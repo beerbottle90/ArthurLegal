@@ -31,11 +31,11 @@
 
 | Entegrasyon | Durum | Alternatif |
 |---|---|---|
-| **ArthurLegal MCP (`tr_`) — Danıştay** | ✓ | UYAP/Lexpera |
-| **ArthurLegal MCP (`tr_`) — KVKK/Rekabet/BDDK** | ✓ | Kurum siteleri |
-| **Sayıştay kararları** | ✗ (ArthurLegal MCP'de yok) | Sayıştay sitesi |
-| **ArthurLegal MCP (`tr_`)** (özellikle İYUK, sektör mevzuatı) | ✓ | mevzuat.gov.tr |
-| **ArthurLegal MCP (`tkgm_`)** (kamulaştırma, imar, kadastro: parsel ve koridor kesişimi; bilgi amaçlı) | ✓ | Parsel Sorgu manuel |
+| **Arthur MCP (`tr_`) — Danıştay** | ✓ | UYAP/Lexpera |
+| **Arthur MCP (`tr_`) — KVKK/Rekabet/BDDK** | ✓ | Kurum siteleri |
+| **Sayıştay kararları** | ✗ (Arthur MCP'de yok) | Sayıştay sitesi |
+| **Arthur MCP (`tr_`)** (özellikle İYUK, sektör mevzuatı) | ✓ | mevzuat.gov.tr |
+| **Arthur MCP (`tkgm_`)** (kamulaştırma, imar, kadastro: parsel ve koridor kesişimi; bilgi amaçlı) | ✓ | Parsel Sorgu manuel |
 | **UYAP** (İdare Mh. + Danıştay) | [DOLDUR ✓/✗] | E-tebligat takip |
 | Sektör kurumu sistemleri (EPDK EPYS, EKAP, BDDK e-rapor) | [DOLDUR — sektör bazlı] | Müvekkilden talep |
 
@@ -150,9 +150,9 @@ Hazırlayan: Claude – avukat incelemesi öncesi
 
 ### Atıf disiplini
 
-- `[ArthurLegal TR — danistay — [Daire] — GG.AA.YYYY]`
-- `[ArthurLegal TR — kvkk-kurulu / rekabet / bddk — GG.AA.YYYY]`
-- `[ArthurLegal TR — İYUK m. X — GG.AA.YYYY]`
+- `[Arthur TR — danistay — [Daire] — GG.AA.YYYY]`
+- `[Arthur TR — kvkk-kurulu / rekabet / bddk — GG.AA.YYYY]`
+- `[Arthur TR — İYUK m. X — GG.AA.YYYY]`
 - `[Resmi Gazete — sayı/tarih]`
 - `[Sektör kurumu — EPDK/BDDK — karar no — GG.AA.YYYY]` (kurum sitesinden çekildiyse)
 

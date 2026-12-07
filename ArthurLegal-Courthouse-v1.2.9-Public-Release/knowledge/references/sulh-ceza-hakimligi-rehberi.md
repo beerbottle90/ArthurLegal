@@ -23,7 +23,7 @@
 ## Ölçülülük & gerekçe (kritik)
 
 - Koruma tedbirleri **istisnai** ve **ölçülü**dir (AY m. 13, 19, 20-22).
-- **Somut gerekçe zorunlu** — matbu/soyut gerekçe AYM bireysel başvuruda ihlal/bozma sebebi (ArthurLegal MCP (`tr_`)'den AYM içtihadı teyidi).
+- **Somut gerekçe zorunlu** — matbu/soyut gerekçe AYM bireysel başvuruda ihlal/bozma sebebi (Arthur MCP (`tr_`)'den AYM içtihadı teyidi).
 - Temel hak sınırlaması ancak kanunla + ölçülü + somut olguyla.
 
 ## İtiraz (CMK m. 267-271)

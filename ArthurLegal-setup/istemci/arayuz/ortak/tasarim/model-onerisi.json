@@ -13,7 +13,7 @@
   "asgari": {"aile": "opus", "model": "Opus 5.5", "efor": "medium"},
   "aileler": [
     {"aile": "haiku", "ad": "Haiku 5.5", "duzey": "dusuk",
-     "uyari": "ArthurLegal'in vaka ölçümünde bu model 23 zor sorunun 5'inde ağır hata yaptı (yanlış süre, yanlış başvuru yolu, yürürlükten kalkmış kural)"},
+     "uyari": "Arthur'un vaka ölçümünde bu model 23 zor sorunun 5'inde ağır hata yaptı (yanlış süre, yanlış başvuru yolu, yürürlükten kalkmış kural)"},
     {"aile": "sonnet", "ad": "Sonnet 5.5", "duzey": "yeterli"},
     {"aile": "opus", "ad": "Opus 5.5", "duzey": "onerilen"},
     {"aile": "fable", "ad": "Fable 5.2", "duzey": "onerilen", "takma": ["mythos"]}
@@ -36,10 +36,10 @@
     {"ad": "Pro",
      "not": "Opus 5.5 bu pakette de kullanılır; aynı soruda Sonnet 5.5'in yaklaşık iki katı kota harcar. Kotanız daralırsa madde, künye ve hesap işlerini Sonnet 5.5 ile yapabilirsiniz (ölçümde fark çıkmadı); süre, usul ve görüş işlerinde Opus 5.5'te kalın. Sonnet'te effort'u High'a almak Opus'un yerini tutmaz."},
     {"ad": "Max",
-     "not": "Opus 5.5 ile gün boyu rahat çalışılır; ArthurLegal için önerilen paket. Fable 5.2 en zor dosyada seçilebilir, kotayı Opus'un iki katından hızlı tüketir."}
+     "not": "Opus 5.5 ile gün boyu rahat çalışılır; Arthur için önerilen paket. Fable 5.2 en zor dosyada seçilebilir, kotayı Opus'un iki katından hızlı tüketir."}
   ],
   "olcum": {
-    "ozet": "23 zor vaka sorusunda (ArthurLegal bağlı, effort Medium) 100 üzerinden: Haiku 5.5 70, Sonnet 5.5 78, Opus 5.5 92, Fable 5.2 96. Ağır hata sayısı sırasıyla 5, 3, 1, 0. Effort High'da Sonnet 83 (3 ağır hata), Opus 92 (1 ağır hata): High, Sonnet'i Opus düzeyine çıkarmadı, Opus'ta fark yaratmadı. Aynı sorularda ArthurLegal'siz Sonnet 33 ve 13 ağır hata. Madde ve künye testinde (39 soru, 12 koşu) hiçbir model ve effort uydurma künye yazmadı. Tek koşu; yanılma payı vardır.",
+    "ozet": "23 zor vaka sorusunda (Arthur bağlı, effort Medium) 100 üzerinden: Haiku 5.5 70, Sonnet 5.5 78, Opus 5.5 92, Fable 5.2 96. Ağır hata sayısı sırasıyla 5, 3, 1, 0. Effort High'da Sonnet 83 (3 ağır hata), Opus 92 (1 ağır hata): High, Sonnet'i Opus düzeyine çıkarmadı, Opus'ta fark yaratmadı. Aynı sorularda Arthur'suz Sonnet 33 ve 13 ağır hata. Madde ve künye testinde (39 soru, 12 koşu) hiçbir model ve effort uydurma künye yazmadı. Tek koşu; yanılma payı vardır.",
     "hucreler": [
       {"aile": "haiku", "efor": "low", "sonuc": "dusuk",
        "not": "Sohbetin ana modeli olarak önerilmez. Madde getirme ve künye teyidi gibi mekanik işlerde sorunsuz.",
@@ -66,7 +66,7 @@
        "not": "Low effort hukuki iş için önerilmez; madde ve künye teyidinde sonuç iyi, ama muhakeme gerektiren işte ölçülmedi.",
        "olcum": "madde 19/19, bozuk künye 10/10, 1 gereksiz alarm; vaka testi bu ayarda koşulmadı"},
       {"aile": "opus", "efor": "medium", "sonuc": "onerilen",
-       "not": "ArthurLegal'in ölçülen en dengeli ayarı: zor sorularda tek ağır hata (soruda verilen tarihi atlamak), uydurma atıf yok.",
+       "not": "Arthur'un ölçülen en dengeli ayarı: zor sorularda tek ağır hata (soruda verilen tarihi atlamak), uydurma atıf yok.",
        "olcum": "vaka 92/100, 23 soruda 1 ağır hata; künye testi bu ayarda koşulmadı"},
       {"aile": "opus", "efor": "high", "sonuc": "onerilen",
        "not": "Zor vaka sorularında Medium ile aynı sonucu verdi (aynı tek ağır hata); soru başına kota yaklaşık yüzde 30 arttı. Tavsiye Medium ya da High; dilekçe ve zor dosyada High seçilebilir.",

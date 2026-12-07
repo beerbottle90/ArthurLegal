@@ -84,10 +84,10 @@ Etkilenen politika bölümünün işaretli hâli.
 - Eklenen metin: **eklenen metin**
 - Her değişiklik NEDENİNİ açıklayan satır içi yorum taşır — kural, atıf, kapanan açık:
 
-  > `[Değişiklik: standart sözleşmenin Kuruma bildirimi eklendi — imzaların tamamlanmasından itibaren beş iş günü; bildirim tarafı sözleşmede belirlenmemişse veri aktaran (Kişisel Verilerin Yurt Dışına Aktarılmasına İlişkin Usul ve Esaslar Hakkında Yönetmelik m. 14/5) [ArthurLegal TR — tr_mevzuat_madde_getir — GG.AA.YYYY]]`
+  > `[Değişiklik: standart sözleşmenin Kuruma bildirimi eklendi — imzaların tamamlanmasından itibaren beş iş günü; bildirim tarafı sözleşmede belirlenmemişse veri aktaran (Kişisel Verilerin Yurt Dışına Aktarılmasına İlişkin Usul ve Esaslar Hakkında Yönetmelik m. 14/5) [Arthur TR — tr_mevzuat_madde_getir — GG.AA.YYYY]]`
 
 - Model bilgisinden ya da doğrulanmamış kaynaktan gelen her yürürlük tarihi, eşik, atıf ya da gereklilik satır içinde `[doğrula]` etiketi alır; yalnız değişiklik özetinde değil.
-- Karşılaştırmadan gelen kaynak etiketlerini taşı: `[ArthurLegal TR — <araç> — GG.AA.YYYY]`, `[web araması — doğrula]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`. Karşılaştırmadan taslağa geçerken silme.
+- Karşılaştırmadan gelen kaynak etiketlerini taşı: `[Arthur TR — <araç> — GG.AA.YYYY]`, `[web araması — doğrula]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`. Karşılaştırmadan taslağa geçerken silme.
 
 ### Kapsam disiplini
 
@@ -101,7 +101,7 @@ Taslağı yazarken ikinci bir açık görürsen (kuralla açıkça uyumsuz ama a
 [ÜST BAŞLIK — ## Outputs; role göre]
 
 > **⚠️ İnceleyen notu**
-> - **Kaynaklar:** [ArthurLegal MCP (`tr_`) ✓ doğrulandı | bağlı değil — atıflar model bilgisinden, dayanmadan önce doğrula]
+> - **Kaynaklar:** [Arthur MCP (`tr_`) ✓ doğrulandı | bağlı değil — atıflar model bilgisinden, dayanmadan önce doğrula]
 > - **Okunan:** [politikanın incelenen bölümleri; okunmayanlar]
 > - **Takdirinize bırakılan:** [satır içinde `[incele]` işaretli N kalem | yok]
 > - **Güncellik:** [kural durumu [kaynak], [tarih] itibarıyla doğrulandı | doğrulanmadı — yukarıdaki başlığa bakın]
@@ -126,8 +126,8 @@ Taslağı yazarken ikinci bir açık görürsen (kuralla açıkça uyumsuz ama a
 
 | # | Hüküm | Mevcut | Önerilen | Neden | Kaynak |
 |---|---|---|---|---|---|
-| 1 | §3.2 Yurt dışı aktarım dayanağı | "…kişisel verileri ilgili kişinin açık rızasıyla yurt dışına aktarırız…" | "…yeterlilik kararı bulunan ülkelere; yoksa Kurulun ilan ettiği standart sözleşme gibi uygun güvencelerden biriyle; bunlar da yoksa yalnız arızi hâllerde aktarırız…" | 7499 s. Kanunla değişen KVKK m. 9: yeterlilik kararı → uygun güvence → arızi istisna (m. 9/1, 9/4, 9/6) | `[ArthurLegal TR — tr_mevzuat_madde_getir — GG.AA.YYYY]` |
-| 2 | §3.5 Bildirim | (yok) | "Standart sözleşme değiştirilmeden kullanılır ve imzaların tamamlanmasından itibaren beş iş günü içinde Kuruma bildirilir." | KVKK m. 9/5; Yönetmelik m. 14/3, 14/5 | `[ArthurLegal TR — tr_mevzuat_madde_getir — GG.AA.YYYY]` |
+| 1 | §3.2 Yurt dışı aktarım dayanağı | "…kişisel verileri ilgili kişinin açık rızasıyla yurt dışına aktarırız…" | "…yeterlilik kararı bulunan ülkelere; yoksa Kurulun ilan ettiği standart sözleşme gibi uygun güvencelerden biriyle; bunlar da yoksa yalnız arızi hâllerde aktarırız…" | 7499 s. Kanunla değişen KVKK m. 9: yeterlilik kararı → uygun güvence → arızi istisna (m. 9/1, 9/4, 9/6) | `[Arthur TR — tr_mevzuat_madde_getir — GG.AA.YYYY]` |
+| 2 | §3.5 Bildirim | (yok) | "Standart sözleşme değiştirilmeden kullanılır ve imzaların tamamlanmasından itibaren beş iş günü içinde Kuruma bildirilir." | KVKK m. 9/5; Yönetmelik m. 14/3, 14/5 | `[Arthur TR — tr_mevzuat_madde_getir — GG.AA.YYYY]` |
 | 3 | §6.1 İdari para cezası | "[tutar] TL'ye kadar" | "kanunda öngörülen idari para cezası" | Tutar dönemsel güncellenir; politikaya sabit yazılmaz | `[doğrula — güncel tutar]` |
 
 ### Uygulamadan önce — kontrol listesi

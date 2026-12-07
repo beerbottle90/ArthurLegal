@@ -180,10 +180,10 @@ Profilin `## Escalation` bölümüne göre, en az şu hâllerde:
 - **AB (GDPR):** `eu_get_document_text(celex="32016R0679")` ile süre ve uzatma (Art. 12), haklar (Art. 15–22) ve sınırlamalar (Art. 23) metnini çek; ezberden yazma. KVKK ile birlikte uygulanıyorsa her hak ve süre için iki rejimi yan yana koy, farkı iç notta yaz.
 - **İngiltere:** `uk_search_legislation(title="Data Protection Act", type="ukpga", year="2018")`, ardından `uk_get_section`.
 - **Almanya ek kuralları:** `de_gesetz_ara(sorgu="Bundesdatenschutzgesetz")`.
-- Listede olmayan ülke: "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+- Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 - *Karşılaştırmalı not:* ABD eyalet gizlilik yasalarının kendi cevap süreleri ve uzatma mekanizmaları vardır; yalnız CourtListener bağlayıcısı kuruluysa `courtlistener-rehberi.md` üzerinden araştırılır, ezberden yazılmaz.
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_madde_getir(number="6698", madde_no=["3","7","11","13","14","15","28"])
@@ -197,7 +197,7 @@ tr_kurum_karari_ara(kurum="kvkk", query="başvuru")   ← yalnız son ~30 özeti
 tr_kurum_karari_getir(kurum="kvkk", id=<sonuçtaki id>)
 ```
 
-Dönen kararın künyesini birebir kullan; karar numarası ezberden yazılmaz. Sonuç azsa sessizce doldurma: "[araç] [N] sonuç döndü; kapsam ince. Seçenekler: (1) sorguyu genişlet, (2) başka araç, (3) web — `[web — doğrula]` etiketiyle, (4) burada dur ve avukat teyidine işaretle." Araç veri getiremezse: "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/" (Kurul kararında https://www.kvkk.gov.tr/). Atıf etiketi: `[ArthurLegal TR — 6698 m. X — GG.AA.YYYY]`, ezberden gelen için `[model bilgisi — doğrula]`, kullanıcıdan gelen için `[kullanıcı verdi]`.
+Dönen kararın künyesini birebir kullan; karar numarası ezberden yazılmaz. Sonuç azsa sessizce doldurma: "[araç] [N] sonuç döndü; kapsam ince. Seçenekler: (1) sorguyu genişlet, (2) başka araç, (3) web — `[web — doğrula]` etiketiyle, (4) burada dur ve avukat teyidine işaretle." Araç veri getiremezse: "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/" (Kurul kararında https://www.kvkk.gov.tr/). Atıf etiketi: `[Arthur TR — 6698 m. X — GG.AA.YYYY]`, ezberden gelen için `[model bilgisi — doğrula]`, kullanıcıdan gelen için `[kullanıcı verdi]`.
 
 ## Çıktı (iç not — mektuplardan ayrı)
 
@@ -210,7 +210,7 @@ Dönen kararın künyesini birebir kullan; karar numarası ezberden yazılmaz. S
 - **Talep:** [m. 11/1 bentleri]
 - **Süre:** başvuru GG.AA.YYYY → son gün GG.AA.YYYY 🔴/🟠/🟡
 - **Kimlik:** [teyit edildi / bekliyor — adım]
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) — [madde sayısı, Kurul kararı sayısı]; doğrulanamayan: [liste]
+- **Kaynaklar:** Arthur MCP (`tr_`) — [madde sayısı, Kurul kararı sayısı]; doğrulanamayan: [liste]
 - **Tartışmalı noktalar:** [liste]
 - **Eskalasyon:** [yok / [isim] — neden]
 

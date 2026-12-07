@@ -1,12 +1,12 @@
 ---
 name: arthurlegal-arastirma-ve-atif
 description: >-
-  ArthurLegal Araştırma ve atıf (Research and citations): Kaynak seçimi, Türk karar künyesi doğrulama, Doktrin araştırması, Karşı taraf kimliği, AB mevzuatı ve ABAD, AİHM içtihadı, Azerbaycan mevzuatı, Alman hukuku, Birleşik Krallık mevzuatı, Fransız mevzuatı, Japon mevzuatı, ABD atıf doğrulama, Petrol ve maden sözleşme emsali. Bu alanda bir iş istendiğinde kullanılır; adımlar references/ dosyalarındadır.
+  Arthur Araştırma ve atıf (Research and citations): Kaynak seçimi, Türk karar künyesi doğrulama, Doktrin araştırması, Karşı taraf kimliği, AB mevzuatı ve ABAD, AİHM içtihadı, Azerbaycan mevzuatı, Alman hukuku, Birleşik Krallık mevzuatı, Fransız mevzuatı, Japon mevzuatı, ABD atıf doğrulama, Petrol ve maden sözleşme emsali. Bu alanda bir iş istendiğinde kullanılır; adımlar references/ dosyalarındadır.
 ---
 
 # Araştırma ve atıf (Research and citations)
 
-ArthurLegal'in bu alandaki iş akışları. Önce `arthurlegal` kural becerisini uygula (atıf doğrulama, UYARI satırı, masa).
+Arthur'un bu alandaki iş akışları. Önce `arthurlegal` kural becerisini uygula (atıf doğrulama, UYARI satırı, masa).
 İstenen işe uyan iş akışını aşağıdan seç, dosyasını oku ve adımlarını izle; okumadığın dosyanın içeriğini varsayma.
 Kullanıcının açık talimatı iş akışından önce gelir.
 

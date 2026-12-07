@@ -1,6 +1,6 @@
 # employment-legal-international-expansion
 
-Referans: sınır ötesi işe alım için uygulama planı çerçevesi — iki yön: (A) Türk işverenin yurt dışında işe alımı ya da personel göndermesi, (B) yabancı işverenin Türkiye'de işe alımı. Yapı seçeneklerinin çerçevelenmesi (Türkiye'de ABD tarzı EOR yerine İş K. m. 7 sınırları), Türkiye ilk gün yükümlülükleri (sözleşme, SGK, çalışma izni, KVKK aktarımı), ArthurLegal MCP ile yabancı mevzuat araması, vergi/finans/İK soruları, yerel avukat brif talebi ve kalıcı takip dosyası. /expansion-kickoff ve /expansion-update tarafından yüklenir; doğrudan çağrılmaz.
+Referans: sınır ötesi işe alım için uygulama planı çerçevesi — iki yön: (A) Türk işverenin yurt dışında işe alımı ya da personel göndermesi, (B) yabancı işverenin Türkiye'de işe alımı. Yapı seçeneklerinin çerçevelenmesi (Türkiye'de ABD tarzı EOR yerine İş K. m. 7 sınırları), Türkiye ilk gün yükümlülükleri (sözleşme, SGK, çalışma izni, KVKK aktarımı), Arthur MCP ile yabancı mevzuat araması, vergi/finans/İK soruları, yerel avukat brif talebi ve kalıcı takip dosyası. /expansion-kickoff ve /expansion-update tarafından yüklenir; doğrudan çağrılmaz.
 
 # Uluslararası Genişleme — Ortak Çerçeve
 
@@ -12,7 +12,7 @@ Uygulama PROFIL.md'sinde `## Matter workspaces` bölümüne bak. `Enabled` `✗`
 
 Sınır ötesi işe alım dağınık yürür: hukuk iş hukuku sorularını bilir ama vergi bakımından işyeri riskini bilmez; finans maliyeti bilir ama çalışma izni süresini bilmez; İK ücreti bilir ama ilk gün tescil yükümlülüklerini bilmez. Bu skill haritayı çıkarır, her paydaşa doğru soruyu taslaklar, yerel avukata brif hazırlar ve oturumlar arası süren bir takip dosyası kurar. Genişleme kararı verilmiş varsayılır; "genişlemeli miyiz?" çerçevesi değildir.
 
-**Kaynak kuralı.** Türkiye kuralları `tr_mevzuat_madde_getir` ile doğrulanmış maddelere dayanır; uygularken metni yeniden çek ve değişiklik dipnotlarını oku. Yabancı ülke kuralı **ezberden yazılmaz**: ArthurLegal MCP'nin ulaştığı ülkelerde araçla aranır; diğerlerinde "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al". Araç sonucu olsa bile her ülke için yerel avukat brifi gönderilir — uygulama bilgisi ve güncellik onunla teyit edilir.
+**Kaynak kuralı.** Türkiye kuralları `tr_mevzuat_madde_getir` ile doğrulanmış maddelere dayanır; uygularken metni yeniden çek ve değişiklik dipnotlarını oku. Yabancı ülke kuralı **ezberden yazılmaz**: Arthur MCP'nin ulaştığı ülkelerde araçla aranır; diğerlerinde "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al". Araç sonucu olsa bile her ülke için yerel avukat brifi gönderilir — uygulama bilgisi ve güncellik onunla teyit edilir.
 
 ## Bağlam ve üst başlık
 
@@ -109,7 +109,7 @@ Satış, iş geliştirme, müşteri yönetimi ya da şirket adına sözleşme m�
 
 **B yönünde Türk hukuku ekibi:** Adım 4B kontrol listesi.
 
-## Adım 4A — Yabancı ülke: önce ArthurLegal, sonra yerel avukat
+## Adım 4A — Yabancı ülke: önce Arthur, sonra yerel avukat
 
 | Ülke | Önek | Başlangıç çağrısı |
 |---|---|---|
@@ -124,7 +124,7 @@ Satış, iş geliştirme, müşteri yönetimi ya da şirket adına sözleşme m�
 | İspanya | `es_` | `es_search_legislation(query="Estatuto de los Trabajadores", only_in_force=true)` → `es_get_act_text(boe_id=...)` |
 | Japonya | `jp_` | `jp_search_laws(keyword="労働基準法")` (law_id `322AC0000000049`) → `jp_get_article(law_id="322AC0000000049", article=...)`; ayrıca `jp_search_laws(keyword="労働契約法")` |
 | Azerbaycan | `az_` | `az_search_acts(query="Əmək Məcəlləsi", types=[107])` → `az_get_act_fulltext(act_id=...)` |
-| Diğer tüm ülkeler (ABD, BAE, İsviçre, Rusya …) | — | **ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al.** (ABD için yalnız kuruluysa üçüncü taraf CourtListener bağlayıcısı.) |
+| Diğer tüm ülkeler (ABD, BAE, İsviçre, Rusya …) | — | **Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al.** (ABD için yalnız kuruluysa üçüncü taraf CourtListener bağlayıcısı.) |
 
 Kurallar: sonuç ince görünürse önce `status` çağır (yüklenmemiş kaynak ≠ boş sonuç). Dizin kapsamı yıl aralığıyla sınırlı araçlarda (`ie_`, `fi_`, `pl_search_indexed`) kapsamı rapora yaz. Aracın döndürdüğü atıf ve bağlantıyı birebir kullan; veri gelmezse "UYARI: veri çekilemedi, teyidiniz gerekli: <aracın source_url'si>". Sağlayıcı ya da grup şirketi kimliği için `gleif_search_entities(name="[tam unvan]", jurisdiction="[ISO kodu]")`.
 
@@ -201,19 +201,19 @@ acik_kalemler:
 
 ## Adım 6 — Çıktı
 
-> **Yargı çevresi varsayımı.** Bu plan ön görüşmedeki tek ülke ve yön içindir. Yerel iş hukuku, vergi, çalışan temsili ve veri koruma kuralları ülkeye, bölgeye, sektöre ve kişi sayısına göre değişir ve sık değişir. Yabancı ülkeye ilişkin esaslı cevap ArthurLegal araç sonucundan ve yerel avukat brifinden gelir; bu skill'in kendi bilgisinden gelmez. Plan başka ülkeye uyarlanırsa brifi yeniden gönder.
+> **Yargı çevresi varsayımı.** Bu plan ön görüşmedeki tek ülke ve yön içindir. Yerel iş hukuku, vergi, çalışan temsili ve veri koruma kuralları ülkeye, bölgeye, sektöre ve kişi sayısına göre değişir ve sık değişir. Yabancı ülkeye ilişkin esaslı cevap Arthur araç sonucundan ve yerel avukat brifinden gelir; bu skill'in kendi bilgisinden gelmez. Plan başka ülkeye uyarlanırsa brifi yeniden gönder.
 
 ```markdown
 [ÜST BAŞLIK — PROFIL.md ## Outputs]
 ## Uluslararası Genişleme: [Ülke] ([yön]) — [Tarih]
 **İlk işe alım hedefi:** [tarih] · **12 ay:** [N] kişi · **Roller:** [liste]
-**ArthurLegal kaynağı:** [önek | yok — yerel hukukçu] · **Takip dosyası:** [yol]
+**Arthur kaynağı:** [önek | yok — yerel hukukçu] · **Takip dosyası:** [yol]
 ⚠️ İnceleyen notu: doğrulanamayan madde / çekilemeyen yabancı kaynak: [liste | yok] · tartışmalı: [liste]
 
 ### Yapı seçenekleri — [Adım 2 tablosu; B yönünde m. 7 notu; işyeri riski işareti]
 ### Uygulanacak hukuk ve yetki — [MÖHUK m. 27 / m. 44 özeti; önerilen klozun ana hatları]
 ### Kimler devreye girmeli — Vergi [N] soru · Finans/bordro [N] · İK [N] · Yerel avukat (brif aşağıda)
-### [A yönü] ArthurLegal notları + yerel avukat brifi — [çağrılar, dönen atıflar; brifin tamamı]
+### [A yönü] Arthur notları + yerel avukat brifi — [çağrılar, dönen atıflar; brifin tamamı]
 ### [B yönü] Türkiye ilk gün kontrol listesi — [Adım 4B tablosu, doğrulama tarihiyle]
 ### Açık kalemler ([N])
 | # | Kalem | Sahibi | Durum | Son tarih |
@@ -224,10 +224,10 @@ Kalemler kapandıkça ``employment-legal-expansion-update` iş akışı (`arthur
 
 ## Bu skill ne yapmaz
 
-- Yabancı ülkenin iş hukuku hakkında kendi bilgisinden kural söylemez — ArthurLegal aracı ve yerel avukat brifi üzerinden gider.
+- Yabancı ülkenin iş hukuku hakkında kendi bilgisinden kural söylemez — Arthur aracı ve yerel avukat brifi üzerinden gider.
 - Yapı kararını vermez — doğru karar vericiler için çerçeveler.
 - Yerel iş sözleşmesini yazmaz — yerel avukatın yazması gerektiğini işaretler. (B yönünde Türk iş sözleşmesi için ``employment-legal-hiring-review` iş akışı (`arthurlegal-is-hukuku` becerisi, `../arthurlegal-is-hukuku/references/employment-legal-hiring-review.md`)`.)
-- Yerel avukatın yerini tutmaz — ArthurLegal'ın kaynağı olan ülkelerde de her yeni ülke yerel teyit ister.
+- Yerel avukatın yerini tutmaz — Arthur'un kaynağı olan ülkelerde de her yeni ülke yerel teyit ister.
 
 ---
 

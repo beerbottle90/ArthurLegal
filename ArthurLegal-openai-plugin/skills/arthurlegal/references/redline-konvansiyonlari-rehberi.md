@@ -4,7 +4,7 @@
 
 ## 1. Ortam ve çıktı biçimi
 
-1. Dosya üretimi açık olan her ortamda (model.ai'da dosya oluşturma, masaüstü uygulaması) redline gerçek izlenen değişiklik içeren `.docx` olarak verilir: `w:ins` ve `w:del` öğeleri, `w:author="ArthurLegal"`, tarih o günün tarihi; yorumlar `w:comment` ile `w:author="ArthurLegal"`, `w:initials="AL"`. python-docx ile `core_properties.author` ve `core_properties.last_modified_by` de `ArthurLegal` olur.
+1. Dosya üretimi açık olan her ortamda (model.ai'da dosya oluşturma, masaüstü uygulaması) redline gerçek izlenen değişiklik içeren `.docx` olarak verilir: `w:ins` ve `w:del` öğeleri, `w:author="Arthur"`, tarih o günün tarihi; yorumlar `w:comment` ile `w:author="Arthur"`, `w:initials="AL"`. python-docx ile `core_properties.author` ve `core_properties.last_modified_by` de `Arthur` olur.
 2. Dosya üretimi kapalıysa redline metin olarak verilir: silinen kısım `[silinen: ...]`, eklenen kısım `[eklenen: ...]`. Üstü çizili, kalın ve renk kullanılmaz. Kullanıcıya "Word'de Değişiklikleri İzle açıkken uygulayın" notu düşülür.
 3. Dosya adı alt çizgili ve Türkçe karaktersizdir: `hizmet_sozlesmesi_redline_05092026.docx`.
 4. Kullanıcının yüklediği belgede var olan biçim korunur; değiştirilen bölümler belgenin kendi biçimini izler.
@@ -66,7 +66,7 @@ Her çıktı taslaktır; imza öncesi onay zinciri: [Baş Hukuk Müşaviri], yü
 3. Örnekler mal ve hizmet alan tarafın lehine kuruludur. Satıcıyı ya da hizmet vereni temsil ederken denge tersine kurulur: ceza koşulu ve fesih hakları karşılıklı yapılır, sorumluluğa tavan konur, tek taraflı askıya alma, değiştirme ve sebepsiz fesih yetkileri daraltılır ya da bir bedele bağlanır.
 4. Bilinmeyen değer `[DOLDUR: ...]` biçiminde bırakılır; kullanıcının belgesi `[●]` kullanıyorsa o korunur. Seçenekli ifade köşeli ayraç içinde eğik çizgiyle yazılır: `[ilk 3 faturadan eşit oranda / ilk faturadan tamamı]`.
 5. İşe uymayan fıkra çıkarılır (avans yoksa avans maddesi ve tanımı; teminat yoksa teminatı irat kaydetmeye ilişkin bütün ifadeler), ardından bütün iç atıflar yeniden kontrol edilir. Numaranın korunması gerekiyorsa fıkranın yerine `[KULLANILMADI]` yazılır.
-6. Kullanıcıya bırakılan taslak notu belge gövdesine değil Word yorumuna yazılır (yazar ArthurLegal, AL); bölüm 2'deki sırayı izler, yalnız bilgi veren not "Düşük:" ile başlar.
+6. Kullanıcıya bırakılan taslak notu belge gövdesine değil Word yorumuna yazılır (yazar Arthur, AL); bölüm 2'deki sırayı izler, yalnız bilgi veren not "Düşük:" ile başlar.
 
 ## 8. Belge türleri ve iskeletler
 
@@ -126,7 +126,7 @@ Aşağıdaki her kalem için taslakta bir karar ya da `[DOLDUR: ...]` bulunur. P
 6. Çift dilli belgede iki sütunlu, çerçevesiz tablo kullanılır: sol sütun Türkçe, sağ sütun İngilizce, her satırda aynı fıkra; numaralar iki sütunda birebir aynıdır. İki metin çeliştiğinde hangisinin üstün olduğu yazılır.
 7. Kapanış cümlesi madde ve nüsha sayısını söyler: "İşbu Sözleşme [DOLDUR: ...] maddeden ibaret olup [DOLDUR: ...] tarihinde 2 (iki) nüsha olarak imzalanmıştır." Güvenli elektronik imza kullanılıyorsa nüsha yerine bu yazılır. İmza bloğunda taraf unvanı, yetkilinin adı ve unvanı bulunur.
 8. Ekler sözleşmenin sonunda numaralı listeyle sayılır (Ek 1 Teknik Şartname gibi); kullanılmayan ek "[KULLANILMADI]" olarak bırakılır ki ek numaraları ve atıflar bozulmasın.
-9. Dosya adı ve yazar bölüm 1'e göredir: `hizmet_sozlesmesi_taslak_22112026.docx`, yazar ArthurLegal.
+9. Dosya adı ve yazar bölüm 1'e göredir: `hizmet_sozlesmesi_taslak_22112026.docx`, yazar Arthur.
 
 ## Bağlantılı referanslar
 

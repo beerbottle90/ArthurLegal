@@ -78,7 +78,7 @@ Karşı tarafa tebligat **UYAP/UETS (e-Tebligat — Tebligat K. m. 7/a)** üzeri
 | Karşı taraf vekili UYAP üzerinden değil fiziksel sunmuş | Mahkemenin kabulu vardır ama dış vekilimiz fiziksel kopyaya da bakmalı |
 | e-Duruşma talep ettik ama mahkeme reddetti | Fiziksel duruşma gerekli; dış vekil İstanbul'dan [TESİS LOKASYONU]'ya gidiyor — maliyet artar |
 
-## ArthurLegal MCP (`tr_`) — emsal karar arşivi
+## Arthur MCP (`tr_`) — emsal karar arşivi
 
 `tr_ictihat_ara`, Bedesten'deki yerel hukuk ve istinaf (BAM) hukuk kararlarını arar; UYAP'a bağlanmaz:
 
@@ -102,4 +102,4 @@ Bu **karar arşividir**, dava durum sorgulama değildir. Dava durum için her za
 
 - [HMK rehberi](hmk-rehberi.md)
 - [İSG dava rehberi](isg-dava-rehberi.md)
-- [ArthurLegal MCP TR rehberi](yargi-mcp-rehberi.md)
+- [Arthur MCP TR rehberi](yargi-mcp-rehberi.md)

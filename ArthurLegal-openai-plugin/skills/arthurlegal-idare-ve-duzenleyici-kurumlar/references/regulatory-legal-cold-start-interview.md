@@ -86,7 +86,7 @@ Sonra eskalasyonu sade sor: "Bir inceleme üst onay gerektiren bir şey bulduğu
 ### Ne bağlı?
 
 Yapılandırılmış ile **çalışan** bağlantı farklıdır.
-- **ArthurLegal MCP (`tr_`)** — dene: `tr_resmi_gazete_fihrist()` (bugünün fihristi) ve izlenecek kurumlardan biri için `tr_kurum_karari_ara(kurum="rekabet", query="birleşme", limit=3)`. Cevap geldiyse ✓. Sonuç ince gelirse önce `status`: yüklenememiş kaynak "karar yok" demek değildir.
+- **Arthur MCP (`tr_`)** — dene: `tr_resmi_gazete_fihrist()` (bugünün fihristi) ve izlenecek kurumlardan biri için `tr_kurum_karari_ara(kurum="rekabet", query="birleşme", limit=3)`. Cevap geldiyse ✓. Sonuç ince gelirse önce `status`: yüklenememiş kaynak "karar yok" demek değildir.
 - **Yabancı ülke araçları** (`eu_`, `uk_`, `de_` …) — yalnız yabancı rejim izlenecekse dene.
 - **Thomson Reuters Regulatory Intelligence** (ücretli, isteğe bağlı), **belge deposu** (Google Drive, SharePoint, Box), **Slack** — deneyebiliyorsan dene; deneyemiyorsan ⚪.
 
@@ -95,7 +95,7 @@ Rapor:
 > - ⚪ [Bağlantı] — yapılandırılmış, doğrulanmadı; MCP ayarlarınızdan teyit edin
 > - ✗ [Bağlantı] — yok; [özellik] [manuel yönteme] düşer. Sonra bağlarsanız `--check-integrations` çalıştırın.
 
-ArthurLegal MCP ✗ ise: "Türk kaynakları için otomatik akış yok; yalnız yapıştırdığınız metinle çalışırım ve her atıf 'doğrulanmadı' işaretiyle, UYARI satırıyla gelir."
+Arthur MCP ✗ ise: "Türk kaynakları için otomatik akış yok; yalnız yapıştırdığınız metinle çalışırım ve her atıf 'doğrulanmadı' işaretiyle, UYARI satırıyla gelir."
 
 **Hemen yaz:** `## Who's using this`, `## Available integrations` ve `## Outputs` (role göre üst başlık).
 
@@ -107,7 +107,7 @@ ArthurLegal MCP ✗ ise: "Türk kaynakları için otomatik akış yok; yalnız y
 
 Önce sor: "Mevcut bir izleme tablonuz, uyum takviminiz ya da eski bir açık analizi notunuz var mı? Yapıştırın; kurumları ve önemlilik ölçütlerini ben çıkarayım." Yoksa satır satır kur (her kurum için **neden** izlendiğini de yaz):
 
-| Kurum | Ne zaman izlenir (doğrulanmış dayanak) | ArthurLegal aracı |
+| Kurum | Ne zaman izlenir (doğrulanmış dayanak) | Arthur aracı |
 |---|---|---|
 | **EPDK** | Elektrik piyasasında üretim, iletim, dağıtım, toptan ve perakende satış, piyasa işletim, ithalat, ihracat ve toplayıcılık lisans almak koşuluyla yürütülür (6446 s. Kanun m. 4/1). Doğal gaz, petrol, LPG lisansı varsa ilgili kanunu `tr_mevzuat_ara(query="Doğal Gaz Piyasası", types=["KANUN"])` ile bul, maddeyi ilk konuda çek. | `tr_kurum_karari_ara(kurum="epdk", market="elektrik"\|"dogalgaz"\|"petrol"\|"lpg")` — yalnız yapısal Kurul kararları; bireysel lisans işlemleri RG fihristinde. RG: `tr_resmi_gazete_tara(konu="enerji", query=…)` |
 | **BDDK** | Mevduat, katılım, kalkınma ve yatırım bankaları, yabancı bankaların Türkiye şubeleri ve finansal holding şirketleri Bankacılık Kanununa tabidir (5411 s. Kanun m. 2); Kurul ikincil düzenleme yapar (m. 88/a). | `tr_kurum_karari_ara(kurum="bddk", query=…)` (başlıkta arar); metin için `tr_semantik_ara(kurum="bddk", query=…)` |
@@ -123,11 +123,11 @@ ArthurLegal MCP ✗ ise: "Türk kaynakları için otomatik akış yok; yalnız y
 
 `konu` bir ön elemedir, kapsam garantisi değildir; yayım teyidi için `query` ve fihrist kullanılır.
 
-**ArthurLegal'da olmayanlar:** KİK, TÜRKPATENT ve İSTAÇ için kaynak yok (resmî uçları cevap vermiyor). Sayıştay yalnız Temyiz Kurulu kararlarıyla vardır (`tr_kurum_karari_ara(kurum="sayistay")`); güncel kaynak listesi `tr_kurum_listesi`. Kullanıcı bunları sayarsa açıkça söyle; RG'de yayımlanan yönetmelik ve tebliğleri `tr_resmi_gazete_tara` ile yakalayabileceğini, kurul kararları için kurumun sitesinden manuel izleme ya da RSS adresi gerektiğini ekle. Sonuç uydurma.
+**Arthur'da olmayanlar:** KİK, TÜRKPATENT ve İSTAÇ için kaynak yok (resmî uçları cevap vermiyor). Sayıştay yalnız Temyiz Kurulu kararlarıyla vardır (`tr_kurum_karari_ara(kurum="sayistay")`); güncel kaynak listesi `tr_kurum_listesi`. Kullanıcı bunları sayarsa açıkça söyle; RG'de yayımlanan yönetmelik ve tebliğleri `tr_resmi_gazete_tara` ile yakalayabileceğini, kurul kararları için kurumun sitesinden manuel izleme ya da RSS adresi gerektiğini ekle. Sonuç uydurma.
 
 **Yabancı rejimler** — varsayma; AB'ye ihracat, AB'de şube, AB'li müşteri, yabancı halka arz var mı, sor.
 - **AB:** `eu_search_eu_law(query="…")`, metin `eu_get_document_text(celex=…)`. **Birleşik Krallık:** `uk_search_legislation`, değişiklik etkileri `uk_get_effects`. **Almanya:** yeni yayımlar `de_recent_changes(since_iso=…)`. **Finlandiya** `fi_recent_changes`, **İspanya** günlük resmî gazete `es_get_daily_gazette`; **Hollanda, Polonya, Avusturya, İrlanda, Japonya, Azerbaycan:** ilgili önekli arama aracı (`nl_`, `pl_`, `at_`, `ie_`, `jp_`, `az_`).
-- **ABD ve listede olmayan ülkeler:** "ArthurLegal'da bu ülkenin kaynağı yok; ABD kurumu izlenecekse Federal Register API (herkese açık uç) ya da kurumun RSS adresi `Free feeds` tablosuna yazılır; yorum için o ülkenin hukukçusu."
+- **ABD ve listede olmayan ülkeler:** "Arthur'da bu ülkenin kaynağı yok; ABD kurumu izlenecekse Federal Register API (herkese açık uç) ya da kurumun RSS adresi `Free feeds` tablosuna yazılır; yorum için o ülkenin hukukçusu."
 
 Sonda: "İzlemediğiniz ama belki izlemeniz gereken bir kurum var mı?" ve izleme listesi yüklenmediyse: "Bunu ekibe dağıtabileceğiniz ayrı bir izleme listesi notu olarak da yazayım mı?"
 
@@ -161,7 +161,7 @@ Dizin yüklenmediyse sonda öner: "Yeni gelen hukuk müdürü ya da uyum yöneti
 
 ## Bölüm 4 — Akışlar, sıklık, alıcılar (2-3 dk)
 
-**Adım 1 — Ücretsiz akışlar (her zaman etkin):** ArthurLegal MCP bağlıysa izleme listesindeki her Türk kurumu için yukarıdaki araç; RG için `tr_resmi_gazete_tara`. Kurumun duyuru sayfası ya da RSS adresini kullanıcıdan al — adresler değişir, ezberden adres yazma. Akışı olmayan kurum için: "Bu kurumu şimdi nasıl takip ediyorsunuz?" diye sor ve manuel girişi kaydet.
+**Adım 1 — Ücretsiz akışlar (her zaman etkin):** Arthur MCP bağlıysa izleme listesindeki her Türk kurumu için yukarıdaki araç; RG için `tr_resmi_gazete_tara`. Kurumun duyuru sayfası ya da RSS adresini kullanıcıdan al — adresler değişir, ezberden adres yazma. Akışı olmayan kurum için: "Bu kurumu şimdi nasıl takip ediyorsunuz?" diye sor ve manuel girişi kaydet.
 
 **Adım 2 — Ücretli abonelikler (ek, zorunlu değil):** Thomson Reuters Regulatory Intelligence var mı, hangi uyarılar? Ticari mevzuat veri tabanı aboneliği varsa uyarı e-postaları manuel girişle işlenir. CourtListener ücretli değildir; ABD izleniyorsa abonelik aranmadan kullanılır (`courtlistener-rehberi.md`).
 
@@ -189,7 +189,7 @@ Dizin yüklenmediyse sonda öner: "Yeni gelen hukuk müdürü ya da uyum yöneti
 ## Available integrations
 | Integration | Status | Fallback if unavailable |
 |---|---|---|
-| ArthurLegal MCP (tr_) | [✓/⚪/✗] | Yapıştırılan metin; atıflar UYARI satırıyla |
+| Arthur MCP (tr_) | [✓/⚪/✗] | Yapıştırılan metin; atıflar UYARI satırıyla |
 | Thomson Reuters Regulatory Intelligence | [✓/⚪/✗] | Ücretsiz akışlar + manuel giriş |
 | Document storage | [✓/⚪/✗] | Yerel klasörden dizin |
 | Slack | [✓/⚪/✗] | Özet yalnız dosya olarak |
@@ -224,7 +224,7 @@ Dizin yüklenmediyse sonda öner: "Yeni gelen hukuk müdürü ya da uyum yöneti
 **Free feeds (always active):**
 | Regulator | Source | URL/method |
 |---|---|---|
-| [kurum] | ArthurLegal tr_ / RSS / manual | [araç çağrısı, adres ya da "manual entry"] |
+| [kurum] | Arthur tr_ / RSS / manual | [araç çağrısı, adres ya da "manual entry"] |
 
 **Paid feeds (if configured):**
 | Service | Subscription | Alerts |
@@ -243,7 +243,7 @@ Dizin yüklenmediyse sonda öner: "Yeni gelen hukuk müdürü ya da uyum yöneti
 **Enabled:** [✓/✗] · **Active matter:** none · **Cross-matter context:** off
 ```
 
-Kaynak etiketi: `[ArthurLegal TR — <citation> — GG.AA.YYYY]`; araç veri getiremezse "UYARI: veri çekilemedi, teyidiniz gerekli: <aracın source_url'si ya da kaynağın resmî giriş sayfası>".
+Kaynak etiketi: `[Arthur TR — <citation> — GG.AA.YYYY]`; araç veri getiremezse "UYARI: veri çekilemedi, teyidiniz gerekli: <aracın source_url'si ya da kaynağın resmî giriş sayfası>".
 
 ## Yazdıktan sonra
 
@@ -259,7 +259,7 @@ Kaynak etiketi: `[ArthurLegal TR — <citation> — GG.AA.YYYY]`; araç veri get
 ## Hata kalıpları
 
 - **Kurumu kanunla eşleştirmeden listeye alma.** Her satırın bir "neden"i olsun; dayanak maddeyi `tr_mevzuat_madde_getir` ile çek.
-- **Ödeme kuruluşunu BDDK'ya, Sigorta Tahkim'i düzenleyiciye yazma; ArthurLegal'da olmayan kurum (KİK, TÜRKPATENT, İSTAÇ) için araç önerme.**
+- **Ödeme kuruluşunu BDDK'ya, Sigorta Tahkim'i düzenleyiciye yazma; Arthur'da olmayan kurum (KİK, TÜRKPATENT, İSTAÇ) için araç önerme.**
 - **`konu` ön elemesini kapsam garantisi sayma.** "Bu hafta başka bir şey çıkmadı" deme; elenen ve belirsiz sayısını yaz.
 - **Kurul kararı numarasını ya da para cezası tutarını ezberden yazma.** Yalnız araçtan dönen `citation` alanı.
 

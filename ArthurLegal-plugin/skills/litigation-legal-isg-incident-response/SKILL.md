@@ -184,7 +184,7 @@ Her biri için ön-strateji:
 - İdari ceza itirazı (idare mahkemesi, 30 gün — Çevre K. m. 25)
 - EPDK lisans savunması (düzeltici aksiyon ispatı)
 
-#### 11. ArthurLegal MCP (`tr_`) — emsal kararlar
+#### 11. Arthur MCP (`tr_`) — emsal kararlar
 
 ```
 tr_ictihat_ara(
@@ -242,7 +242,7 @@ D = küçük olay / ramak kala. Bildirim checklist + iç dosyalama yeterli:
 ## ⚠️ İnceleyen notu
 - **Olay seviyesi:** 🔴/🟠/🟡/🟢
 - **Tetiklenen runbook:** Tam / Sadeleştirilmiş / Sadece raporlama
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) [✓ N emsal / not yet]; ArthurLegal MCP (`tr_`) [✓ X madde]
+- **Kaynaklar:** Arthur MCP (`tr_`) [✓ N emsal / not yet]; Arthur MCP (`tr_`) [✓ X madde]
 - **Acil aksiyonlar (sonraki 1 saat):** [liste]
 - **Acil aksiyonlar (sonraki 24 saat):** [liste]
 - **KAP açıklama:** [N/A / hazırlanıyor / tamamlandı]
@@ -279,7 +279,7 @@ D = küçük olay / ramak kala. Bildirim checklist + iç dosyalama yeterli:
 | Çevre | [...] | [...] | [...] |
 | KAP/SPK | [...] (halka açık iştirak ilgili ise) | [...] | [...] |
 
-## Emsal içtihat (ArthurLegal MCP (`tr_`))
+## Emsal içtihat (Arthur MCP (`tr_`))
 
 [İlgili Yargıtay/Danıştay emsal kararları]
 

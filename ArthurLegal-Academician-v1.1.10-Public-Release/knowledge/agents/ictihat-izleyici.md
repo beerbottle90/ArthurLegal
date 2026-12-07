@@ -22,11 +22,11 @@ iptal kararıyla **geçersizleşebilir**. Yayın öncesi ve sonrası izleme şar
 
 ## Adımlar
 
-1. **ArthurLegal MCP (`tr_`)** üzerinden anahtar kelimelerle tara:
+1. **Arthur MCP (`tr_`)** üzerinden anahtar kelimelerle tara:
    - Yargıtay (daireler + Hukuk/Ceza Genel Kurulu + İçtihadı Birleştirme)
    - Danıştay (daireler + İDDK/VDDK)
    - AYM (norm denetimi + bireysel başvuru)
-2. **ArthurLegal MCP (`tr_`)** üzerinden ilgili kanun/yönetmelik değişikliklerini tara.
+2. **Arthur MCP (`tr_`)** üzerinden ilgili kanun/yönetmelik değişikliklerini tara.
 3. Karşılaştırmalı ilgi varsa: EUR-Lex (CELEX), HUDOC (App. no), CourtListener,
    OpenCaseLaw.ch.
 4. Her kaydı **verbatim** çek; esas/karar numarasını **asla** kendin kurma.
@@ -47,13 +47,13 @@ iptal kararıyla **geçersizleşebilir**. Yayın öncesi ve sonrası izleme şar
 İÇTİHAT & MEVZUAT İZLEME — [tarih aralığı]
 Anahtar kelimeler: [...]
 
-🔴 [ArthurLegal TR — Yargıtay HGK — E. 2025/… K. 2026/… — GG.AA.YYYY]
+🔴 [Arthur TR — Yargıtay HGK — E. 2025/… K. 2026/… — GG.AA.YYYY]
    Özet: …
    Etkilediği çalışmanız: "…" (2024), s. 45'teki argüman
    Yapılacak: …
 
 ⚠️ Kapsam beyanı
-Taranan: ArthurLegal MCP (`tr_`) (Yargıtay/Danıştay/AYM/Emsal), ArthurLegal MCP (`tr_`)
+Taranan: Arthur MCP (`tr_`) (Yargıtay/Danıştay/AYM/Emsal), Arthur MCP (`tr_`)
 Taranmayan: Lexpera, Kazancı, Legalbank; basılı doktrin
 Bu tarama eksiktir.
 ```

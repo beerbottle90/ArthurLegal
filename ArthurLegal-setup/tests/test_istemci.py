@@ -215,11 +215,11 @@ class BuroSimgesiTesti(unittest.TestCase):
         self.assertIn("Təlimatı kopyala", az)
         self.assertIn("<b>Always allow</b>", az, "Claude Desktop'un menüleri çevrilmez")
         self.assertNotIn("{{", az)
-        self.assertIn("You are the ArthurLegal Law Firm assistant.", en, "İngilizce ön yükleme talimatı")
+        self.assertIn("You are the Arthur Law Firm assistant.", en, "İngilizce ön yükleme talimatı")
         self.assertNotIn("{{", en)
         # Azerbaycanca sayfa: kaldırma uygulamasının adı Azerbaycanca; Claude'a verilen talimat Türkçe kalır.
         self.assertIn("<i>Örnek Büro Asistanı - Sil</i>", az)
-        self.assertIn("Sen ArthurLegal Hukuk Bürosu (Law Firm) asistanısın.", az)
+        self.assertIn("Sen Arthur Hukuk Bürosu (Law Firm) asistanısın.", az)
         self.derle.rehber_yaz(self.kok, "", icerik)
         sayfa = (self.kok / "rehber" / "baslangic.html").read_text(encoding="utf-8")
         self.assertIn("<title>ArthurLegal Başlangıç</title>", sayfa)
@@ -791,7 +791,7 @@ class KisayolTesti(unittest.TestCase):
                              "Azerbaycanca karşılığı verilmeyen metin Türkçe kalır")
             # Hafıza kasasının başlangıç notları da kurulumun dilinde; dosya adları araçların kullandığı adlardır.
             kasa = Path(self.calistir(t, "import hafiza; print(json.dumps(str(hafiza.kasa())))"))
-            self.assertTrue((kasa / "BENIOKU.md").read_text(encoding="utf-8").startswith("# ArthurLegal Yaddaş\n"))
+            self.assertTrue((kasa / "BENIOKU.md").read_text(encoding="utf-8").startswith("# Arthur Yaddaş\n"))
             self.assertIn("{{KİŞİ-01}}", (kasa / "BENIOKU.md").read_text(encoding="utf-8"))
             self.assertEqual(self.calistir(t, "import hafiza; print(json.dumps([sorted(n) for n in "
                                               "hafiza.BASLANGIC_NOTLARI.values()]))").count(
@@ -1046,7 +1046,7 @@ class SunucuTesti(unittest.TestCase):
                                "ui://arthurlegal/ictihat-karti.html"})
         oku = self.iste("resources/read", {"uri": "ui://arthurlegal/masa.html"})["result"]["contents"][0]
         self.assertEqual(oku["mimeType"], "text/html;profile=mcp-app")
-        self.assertIn("ArthurLegal Masası", oku["text"])
+        self.assertIn("Arthur Masası", oku["text"])
         self.assertNotIn("/*AL:", oku["text"], "ortak parçalar gömülmüş olmalı")
         self.assertEqual(self.iste("resources/read", {"uri": "ui://yok"})["error"]["code"], -32002)
         liste = self.iste("tools/list")["result"]["tools"]
@@ -2030,14 +2030,14 @@ class ModulTesti(unittest.TestCase):
                    "{'yol': 'Kurallar.md', 'metin': '- 27.10: dilekçede kısa cümle'})))")
             adlar, talimat = self.calistir(t, kod)
             self.assertFalse([a for a in adlar if a.startswith("hafiza_")])
-            self.assertNotIn("ArthurLegal Hafıza", talimat)
+            self.assertNotIn("Arthur Hafıza", talimat)
             self.assertTrue(self.calistir(t, yaz).get("isError"))
             self.assertFalse(kasa.exists(), "seçilmeyen modül kasa açmaz")
             secim_yaz(t / "kok", "hukuk-burosu", "hafiza")
             adlar, talimat = self.calistir(t, kod)
             self.assertIn("hafiza_baslangic", adlar)
             self.assertIn("hafiza_oturum_karti", adlar)
-            self.assertIn("ArthurLegal Hafıza açık", talimat)
+            self.assertIn("Arthur Hafıza açık", talimat)
             self.assertEqual(self.calistir(t, "import kur; print(kur.main(['--kaydet']))"), 0)
             self.assertTrue(kurallar.exists(), "kurulum kasayı Beyin düzeninde açar")
             self.assertTrue([s for s in self.calistir(t, KisayolTesti.LISTE) if "Hafıza Klasörü" in s[0]])
@@ -2060,7 +2060,7 @@ class ModulTesti(unittest.TestCase):
             profiller, varsayilan, talimat, secenek, aciklama = self.calistir(t, kod)
             self.assertEqual((profiller, varsayilan, secenek), (["adliye"], "adliye", ["adliye"]),
                              "yalnız Courthouse seçilmiş: varsayılan Courthouse")
-            self.assertTrue(talimat.startswith("# ArthurLegal — oturum talimatı: Courthouse (Adliye)"))
+            self.assertTrue(talimat.startswith("# Arthur — oturum talimatı: Courthouse (Adliye)"))
             self.assertIn("knowledge/mahkeme-profili.md", talimat)
             self.assertIn("knowledge/profiles/", talimat)
             self.assertIn("UYARI: veri çekilemedi, teyidiniz gerekli: https://parselsorgu.tkgm.gov.tr/", talimat,
@@ -2175,10 +2175,10 @@ class ModulTesti(unittest.TestCase):
             t = Path(t)
             icerik = {"surum": "0.0.1", "paketler": {"hukuk-burosu": "1", "kurumsal": "1", "adliye": "1", "akademisyen": "1"}}
             derle.rehber_yaz(t, "", icerik)
-            for sayfa, metin in (("baslangic.html", "Sen ArthurLegal Courthouse (Adliye) asistanısın"),
-                                 ("baslangic-en.html", "You are the ArthurLegal Courthouse assistant"),
+            for sayfa, metin in (("baslangic.html", "Sen Arthur Courthouse (Adliye) asistanısın"),
+                                 ("baslangic-en.html", "You are the Arthur Courthouse assistant"),
                                  # Azerbaycanca sayfada Claude'a verilen talimat Türkçedir (paketler Türk hukuku için)
-                                 ("baslangic-az.html", "Sen ArthurLegal Courthouse (Adliye) asistanısın")):
+                                 ("baslangic-az.html", "Sen Arthur Courthouse (Adliye) asistanısın")):
                 html = (t / "rehber" / sayfa).read_text(encoding="utf-8")
                 self.assertNotIn("{{", html)
                 self.assertIn(metin, html)
@@ -2623,7 +2623,7 @@ class PaketYokTesti(unittest.TestCase):
 
     def cekirdek_mi(self, hata, talimat):
         self.assertFalse(hata, "talimat hata döndürmez: asistan kuralları uygulayabilmeli")
-        self.assertTrue(talimat.startswith("# ArthurLegal — çekirdek kurallar (paket yüklenemedi)"), talimat[:80])
+        self.assertTrue(talimat.startswith("# Arthur — çekirdek kurallar (paket yüklenemedi)"), talimat[:80])
         for parca in ("İlk cevabının EN BAŞINA", "Madde atfı kapısı", "tr_mevzuat_madde_getir", "Karar künyesi kapısı",
                       "UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>", 'sort="ilgi"', 'sort="yeni"',
                       "en az üç farklı ifadeyle", "aksi yöndeki kararı ayrıca ara", "kaç adaydan kaçını okuduğunu",
@@ -3044,7 +3044,7 @@ class ArayuzTesti(unittest.TestCase):
                    "    for ev in (None, 'chatgpt'):\n"
                    "        s.ortak.hafiza_acik = (lambda h=hafiza: h); u = s.Sunucu(); u.ev = ev\n"
                    "        b = u.isle('initialize', {})['instructions']\n"
-                   "        sonuc.append([hafiza, ev, len(b), b.endswith('sormayın.'), 'ArthurLegal Hafıza açık' in b, "
+                   "        sonuc.append([hafiza, ev, len(b), b.endswith('sormayın.'), 'Arthur Hafıza açık' in b, "
                    "'ilk araç çağrınız al_masada_basla olur' in b])\n"
                    "print(json.dumps(sonuc))")
             for hafiza, ev, uzunluk, model_tam, hafiza_var, kural_var in self.calistir(t, kod):
@@ -3742,7 +3742,7 @@ class CevapBildirimiTesti(unittest.TestCase):
                    "x = b.windows_betigi(\"A'nın <b>&\", 'g', 'claude://'); "
                    "print(json.dumps([m, x]))")
             metinler, betik = self.calistir(t, kod)
-        self.assertEqual({b for b, _ in metinler}, {"ArthurLegal"})
+        self.assertEqual({b for b, _ in metinler}, {"Arthur"})
         self.assertIn("Claude'daki", metinler[0][1])
         self.assertIn("ChatGPT'deki", metinler[1][1])
         self.assertIn("in Claude", metinler[4][1])

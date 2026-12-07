@@ -1,6 +1,6 @@
 # Mahkeme Türü Profili — Tüketici Mahkemesi
 
-> `mahkeme-profili.md` ile birlikte okunur. Madde numaraları 27.09.2026'da ArthurLegal MCP ile çekilen metne dayanır; karar gövdesine girmeden önce yeniden çekilir.
+> `mahkeme-profili.md` ile birlikte okunur. Madde numaraları 27.09.2026'da Arthur MCP ile çekilen metne dayanır; karar gövdesine girmeden önce yeniden çekilir.
 
 ## Kim kullanır
 
@@ -79,4 +79,4 @@ Ayıplı mal ve hizmet, abonelik ve banka işlemleri, konut satış sözleşmele
 - Bağlı BAM hukuk dairesi: [DOLDUR]
 
 ---
-*Madde kontrolü (27.09.2026, ArthurLegal MCP): 6502 s.K. m. 3, 68, 70, 73, 73/A, 74, 83; HMK m. 6, 274, 320, 322, 345; HUAK m. 18/A; KVKK m. 6; 7201 s.K. m. 7/a.*
+*Madde kontrolü (27.09.2026, Arthur MCP): 6502 s.K. m. 3, 68, 70, 73, 73/A, 74, 83; HMK m. 6, 274, 320, 322, 345; HUAK m. 18/A; KVKK m. 6; 7201 s.K. m. 7/a.*

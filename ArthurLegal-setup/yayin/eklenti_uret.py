@@ -15,7 +15,7 @@ avukata inmez. Paketin sürümünü artırmak gerekmez: SYSTEM_PROMPT değişmez
     python yayin/eklenti_uret.py --denetle              yalnız denetle: klasör paketten farklıysa 1 ile çık
     python yayin/eklenti_uret.py --denetle --taban REF  ayrıca: eklenti REF'tekinden farklıysa sürümü artmış mı
 
-Eklenti, Claude dizinindeki ArthurLegal MCP profiline (`/directory/mcp`) bağlanır. Tapu (`arthur-tapu`), UYAP
+Eklenti, Claude dizinindeki Arthur MCP profiline (`/directory/mcp`) bağlanır. Tapu (`arthur-tapu`), UYAP
 (`arthur-uyap`) ve ArthurMask masaüstü kurulumun yerel modülleridir: eklenti onları taşımaz, ana beceri kuruluysa
 onlara yönlendirir (yerel kurulumun `arthurlegal_talimat` kurallarıyla aynı). Yalnız standart kütüphane.
 """
@@ -59,15 +59,15 @@ DIZIN_UYARLAMALARI: List[Tuple[str, str]] = [
      "profilde yoktur." % (MCP_URL, DIZIN_ARAC, DIZIN_DISI)),
     ("`tr_` 24 (bölüm 7)", "`tr_` 23 (bölüm 7; `tr_resmi_gazete_ek_sayfa` dizinde yok)"),
     (", `tkgm_` 17 (tapu-kadastro, madde 16), `hesap_` 5 (avukatlık asgari ücreti, yargı harcı, gider avansı, faiz "
-     "dökümü, kıdem ve ihbar tazminatı); artı `status` ve ArthurLegal Masası'nın `al_masasi`, `al_masada_basla`, "
+     "dökümü, kıdem ve ihbar tazminatı); artı `status` ve Arthur Masası'nın `al_masasi`, `al_masada_basla`, "
      "`al_masaya_yaz` araçları (`al_dosya`'yı masa kendisi çağırır).",
-     "; artı `status` ve ArthurLegal Masası'nın `al_masasi` aracı (dizinde masa cevabı sohbette kalır)."),
+     "; artı `status` ve Arthur Masası'nın `al_masasi` aracı (dizinde masa cevabı sohbette kalır)."),
     ("hesabında tutarı ve oranı kendin hesaplama: `hesap_kalemleri` (işlem menüsü), `hesap_vekalet_ucreti`, "
      "`hesap_yargi_harci`, `hesap_faiz`, `hesap_iscilik_alacagi` araçlarını kullan ve aracın tazelik satırını "
      "(kaynak Resmî Gazete tarih ve sayısı, son kontrol) cevapta aynen yaz; durum `guncel` değilse toplamı kesin "
      "sonuç gibi sunma.",
      "hesabında tutarı ve oranı kendin hesaplama. Hesap kartları (`hesap_` araçları) bu eklentinin bağlantısında "
-     "yoktur: ArthurLegal masaüstü kurulumu varsa yerel `arthurlegal-yerel` sunucusundaki `hesap_kalemleri` "
+     "yoktur: Arthur masaüstü kurulumu varsa yerel `arthurlegal-yerel` sunucusundaki `hesap_kalemleri` "
      "(işlem menüsü), `hesap_vekalet_ucreti`, `hesap_yargi_harci`, `hesap_faiz`, `hesap_iscilik_alacagi` "
      "araçlarını kullan ve aracın tazelik satırını (kaynak Resmî Gazete tarih ve sayısı, son kontrol) cevapta aynen "
      "yaz; durum `guncel` değilse toplamı kesin sonuç gibi sunma. Yerel sunucu yoksa toplam verme; "
@@ -107,7 +107,7 @@ _BAGLIYSA = "yalnız kullanıcının Claude hesabında zaten bağlıysa kullanı
 # Kendi bağlayıcımızın sunduğu on kaynağın rehberi üç yolu sayar; claude.ai Projects yolu eklentide yoktur.
 _KENDI_KAYNAK = ("at-ris-mcp", "de-eli-mcp", "eqanun-mcp", "es-boe-mcp", "fi-finlex-mcp", "ie-statutebook-mcp",
                  "lex-scholar", "nl-rechtspraak-mcp", "pl-sejm-mcp", "resourcecontracts")
-_PROJECTS_YOLU = (re.escape(", claude.ai Projelerinde KURULUM Adım 4'teki ArthurLegal MCP bağlayıcısından."), ".")
+_PROJECTS_YOLU = (re.escape(", claude.ai Projelerinde KURULUM Adım 4'teki Arthur MCP bağlayıcısından."), ".")
 REHBER_DIZIN_UYARLAMALARI: Dict[str, List[Tuple[str, str]]] = {
     "courtlistener-rehberi.md": [
         (r"> işletilir ve \*\*Anthropic connector dizininde\*\* listelidir\. Bu rehber MCP\n> kullanım prosedürünü "
@@ -148,7 +148,7 @@ REHBER_DIZIN_UYARLAMALARI: Dict[str, List[Tuple[str, str]]] = {
     ],
     "arthur-mask-rehberi.md": [
         (r"1\. Doğrudan indirme bağlantısı.*?Bağlantı her sürümde aynıdır\.\n",
-         "1. ArthurMask, ArthurLegal kurulumuyla gelir; kurulum dosyası resmî sürüm sayfasındadır:\n"
+         "1. ArthurMask, Arthur kurulumuyla gelir; kurulum dosyası resmî sürüm sayfasındadır:\n"
          "   https://github.com/beerbottle90/ArthurLegal/releases/tag/arthur-mask\n"),
     ],
     # Lisans dosyası: dizinin taraması kurulum dosyası adını da bulabilir; eklentide yalnız sürüm sayfası kalır.
@@ -253,10 +253,10 @@ def rehber_metni(metin: str, adlar: set) -> str:
 
 
 ANA_ACIKLAMA = (
-    "ArthurLegal'in çalışma kuralları: Türk hukuku odaklı hukuk bürosu asistanının yazım biçimi, e-postaya hazır "
+    "Arthur'un çalışma kuralları: Türk hukuku odaklı hukuk bürosu asistanının yazım biçimi, e-postaya hazır "
     "çıktı iskeleti, kanun maddesi ve karar künyesi doğrulama kapıları, canlı veri çekilemediğinde UYARI satırı, "
     "16 pratik alanın beceri haritası ve Tapu, UYAP, ArthurMask yönlendirmesi. Türk hukukuyla ilgili her soruda ve "
-    "/arthurlegal: becerilerinden biri çalışmadan önce yüklenir. Working rules of the ArthurLegal legal assistant "
+    "/arthurlegal: becerilerinden biri çalışmadan önce yüklenir. Working rules of the Arthur legal assistant "
     "(Turkish law first); load before any legal task or any other /arthurlegal: skill."
 )
 
@@ -269,9 +269,9 @@ description: >-
   {ANA_ACIKLAMA}
 ---
 
-# ArthurLegal: çalışma kuralları (Claude eklentisi, Law Firm paketi {surum})
+# Arthur: çalışma kuralları (Claude eklentisi, Law Firm paketi {surum})
 
-Aşağıdaki metin ArthurLegal Law Firm paketinin sistem talimatıdır; bu eklentide her hukuki işte eksiksiz uygulanır.
+Aşağıdaki metin Arthur Law Firm paketinin sistem talimatıdır; bu eklentide her hukuki işte eksiksiz uygulanır.
 Talimat claude.ai Project için yazıldığından bu eklentideki farklar şunlardır:
 
 1. Metinde "knowledge" diye geçen dosyalar bu eklentidedir: birleşik skill dosyalarının her bölümü ayrı bir
@@ -280,16 +280,16 @@ Talimat claude.ai Project için yazıldığından bu eklentideki farklar şunlar
    `${{CLAUDE_PLUGIN_ROOT}}/references/firm-profile.md` dosyasındadır. Okumadığın dosyanın içeriğini varsayma.
 2. Metinde geçen `~/.claude/plugins/config/...` yolları bu eklentide yoktur; büro bilgisi büro profilindedir. Profil
    doldurulmamışsa varsayım yapma, eksik bilgiyi kullanıcıya sor.
-3. Araştırma araçları (`tr_`, `az_`, `eu_`, `uk_` ... önekli) ve `status` eklentinin ArthurLegal MCP bağlantısından
+3. Araştırma araçları (`tr_`, `az_`, `eu_`, `uk_` ... önekli) ve `status` eklentinin Arthur MCP bağlantısından
    gelir ({MCP_URL}). Bu bağlantı Claude dizin profilidir ({DIZIN_ARAC} araç); şu araçlar burada yoktur:
-   {DIZIN_DISI}. ArthurLegal masaüstü kurulumu varsa araştırma araçları da bunlar da yerel
+   {DIZIN_DISI}. Arthur masaüstü kurulumu varsa araştırma araçları da bunlar da yerel
    `arthurlegal-yerel` sunucusundan gelir; o durumda yerel sunucudakini kullan. Yerel sunucu yoksa aşağıdaki
    metinde bu araçlar geçse de onları çağırma; o işte veri çekilemediği için UYARI satırı yazılır.
-4. Tapu, parsel ve harç işlerinde ArthurLegal kurulumunun yerel `arthur-tapu` araçlarını kullan (`parsel_sorgula`,
+4. Tapu, parsel ve harç işlerinde Arthur kurulumunun yerel `arthur-tapu` araçlarını kullan (`parsel_sorgula`,
    `konumdan_parsel`, `yer_bul`); sohbetteki ilk canlı çağrının onay kartını olduğu gibi göster. `tkgm_` önekli uzak
    araçlar bu eklentide yoktur ve kullanılmaz. `arthur-tapu` kurulu değilse taşınmaz ya da parsel bilgisini uydurma;
    `UYARI: veri çekilemedi, teyidiniz gerekli: https://parselsorgu.tkgm.gov.tr/` yaz.
-5. UYAP işleri yalnız ArthurLegal kurulumunun yerel `arthur-uyap` köprüsüyle yapılır (salt okunur, esas numaraları
+5. UYAP işleri yalnız Arthur kurulumunun yerel `arthur-uyap` köprüsüyle yapılır (salt okunur, esas numaraları
    etiketli); kuruluysa onun kendi talimatı geçerlidir: son gün hesaplanmaz ve sana gün gelmez. Kurulu değilse UYAP
    verisi uydurulmaz; `UYARI: veri çekilemedi, teyidiniz gerekli: https://avukat.uyap.gov.tr/` yazılır.
 6. ArthurMask için aşağıdaki kurallar geçerlidir; müvekkil belgesi sohbete doğrudan yapıştırılmışsa kullanıcıyı
@@ -314,16 +314,16 @@ def beceri_dosyasi(alan: str, skill: str, govde: str, alan_notu: str, adlar: set
 
 def readme(surum: str, paket_surumu: str, beceri_sayisi: int, rehber_sayisi: int, alanlar: List[str]) -> str:
     alan_listesi = ", ".join("`%s`" % a for a in alanlar)
-    return f"""# ArthurLegal for Claude
+    return f"""# Arthur for Claude
 
-ArthurLegal is a Turkish-law-first legal assistant for law firms. This plugin brings its working rules and
+Arthur is a Turkish-law-first legal assistant for law firms. This plugin brings its working rules and
 {beceri_sayisi} practice skills to Claude: contracts and NDAs, corporate and M&A, employment, KVKK and privacy,
 regulatory, intellectual property, litigation and petitions, tax, administrative law, criminal defense, energy and
 finance, expert opinions, contract drafting and law firm operations. Statutes and decisions are quoted from the official
-text through ArthurLegal MCP, which covers {EKLENTI_YARGI_CEVRESI} jurisdictions from Türkiye and the EU to the UK, Germany and
+text through Arthur MCP, which covers {EKLENTI_YARGI_CEVRESI} jurisdictions from Türkiye and the EU to the UK, Germany and
 Japan, plus legal-entity identity, open-access legal scholarship and published resource contracts.
 
-Plugin version {surum}, built from the ArthurLegal Law Firm package {paket_surumu}. Source: [{DEPO}]({DEPO}).
+Plugin version {surum}, built from the Arthur Law Firm package {paket_surumu}. Source: [{DEPO}]({DEPO}).
 
 ## What it contains
 
@@ -332,14 +332,14 @@ Plugin version {surum}, built from the ArthurLegal Law Firm package {paket_surum
 - **{beceri_sayisi} practice skills**, called as `/{AD}:<area>-<skill>`, for example
   `/{AD}:commercial-legal-nda-review` or `/{AD}:tax-legal-gib-ozelge-request`. Areas: {alan_listesi}.
 - **`references/`**: {rehber_sayisi} guides, practice profiles and a firm profile template that the skills read.
-- **One connector: ArthurLegal MCP** (`{MCP_URL}`), read-only legal research with no account.
+- **One connector: Arthur MCP** (`{MCP_URL}`), read-only legal research with no account.
 
 ## What it runs and sends
 
 The plugin contains no scripts, hooks or programs; it is Markdown, the plugin icon and one connector declaration. Its only
-network connection is ArthurLegal MCP: when Claude calls one of its tools, the tool name and its arguments (search words,
+network connection is Arthur MCP: when Claude calls one of its tools, the tool name and its arguments (search words,
 statute and article numbers, decision identifiers) go to that server, which queries the official sources and returns
-the result. Interactive views (article card, decision list, the ArthurLegal desk) load the MCP Apps client library from
+the result. Interactive views (article card, decision list, the Arthur desk) load the MCP Apps client library from
 unpkg.com. What the server stores and for how long is in its [privacy policy]({GIZLILIK}). Do not put client names or
 other confidential facts into requests; mask documents on your own computer first with ArthurMask.
 
@@ -351,19 +351,19 @@ plugin installs none of them and sends nothing to them by itself:
 - **Connectors the user has added**, when they are connected: CourtListener and TR Legal MCP for case law; document
   stores such as Google Drive, Box or iManage; Slack for posting a report the user asked for; DocuSign for sending a
   document for signature after the user approves it.
-- **The local ArthurLegal modules** described below (`arthur-tapu`, `arthur-uyap`, ArthurMask), which run on the
+- **The local Arthur modules** described below (`arthur-tapu`, `arthur-uyap`, ArthurMask), which run on the
   user's computer.
 
 ## Desktop modules (not part of this plugin)
 
 ArthurTapu (land registry), UYAP Dashboard (a read-only bridge to the lawyer's own UYAP account), ArthurMask and
-ArthurLegal Hafıza run on the lawyer's computer and come with the ArthurLegal installer ([download]({DEPO}#download)).
+Arthur Hafıza run on the lawyer's computer and come with the Arthur installer ([download]({DEPO}#download)).
 When they are installed, the `{AD}` skill sends land-registry work to `arthur-tapu` and UYAP work to `arthur-uyap`;
 when they are not, it says the data could not be retrieved instead of guessing.
 
 ## A lawyer stays in charge
 
-Every output is a draft for review by a qualified lawyer and is marked as such. ArthurLegal does not give legal advice,
+Every output is a draft for review by a qualified lawyer and is marked as such. Arthur does not give legal advice,
 does not file anything and does not write to UYAP.
 
 ## License and support
@@ -374,9 +374,9 @@ are under Apache 2.0: [LICENSE-APACHE-2.0-THIRD-PARTY.txt](LICENSE-APACHE-2.0-TH
 
 ## Türkçe
 
-ArthurLegal, Türk hukuku odaklı hukuk bürosu asistanıdır. Bu eklenti çalışma kurallarını ve {beceri_sayisi} beceriyi
-Claude'a ekler; mevzuat ve kararlar ArthurLegal MCP üzerinden resmî metinden alıntılanır. Tapu, UYAP Dashboard,
-ArthurMask ve ArthurLegal Hafıza bilgisayarınızdaki ArthurLegal kurulumuyla gelir ([indir]({DEPO}#indir)); kuruluysa eklenti
+Arthur, Türk hukuku odaklı hukuk bürosu asistanıdır. Bu eklenti çalışma kurallarını ve {beceri_sayisi} beceriyi
+Claude'a ekler; mevzuat ve kararlar Arthur MCP üzerinden resmî metinden alıntılanır. Tapu, UYAP Dashboard,
+ArthurMask ve Arthur Hafıza bilgisayarınızdaki Arthur kurulumuyla gelir ([indir]({DEPO}#indir)); kuruluysa eklenti
 onlara yönlendirir. Çıktılar avukat incelemesi öncesi taslaktır.
 """
 
@@ -433,12 +433,12 @@ def uret(kok: Path = KOK, surum: Optional[str] = None) -> Dict[str, bytes]:
 
     manifest = {
         "name": AD,
-        "displayName": "ArthurLegal",
+        "displayName": "Arthur",
         "version": surum,
         "description": ("Turkish-law-first legal assistant for law firms: %d practice skills with citations checked "
-                        "against the official text through ArthurLegal MCP (%d jurisdictions)."
+                        "against the official text through Arthur MCP (%d jurisdictions)."
                         % (len(beceriler), EKLENTI_YARGI_CEVRESI)),
-        "author": {"name": "ArthurLegal", "url": DEPO},
+        "author": {"name": "Arthur", "url": DEPO},
         "homepage": DEPO + "/tree/main/" + CIKTI,
         "repository": DEPO,
         "keywords": ["legal", "law-firm", "turkish-law", "citations", "kvkk", "contracts"],

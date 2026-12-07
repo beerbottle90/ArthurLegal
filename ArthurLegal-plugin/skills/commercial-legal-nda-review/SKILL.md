@@ -181,7 +181,7 @@ Redline bir müzakere belgesidir, yeniden yazım değildir. En küçük düzeltm
 
 **Büyük kurumsal karşı taraf** NDA'sını genelde müzakere etmez: KIRMIZI gerçekten anlaşma bozucu mu, "bizim formdan farklı" mı? İlişki önemliyse onların metnini kabul kararını eskalasyona götür, kendin verme. **Girişimler** genelde bizim metni kabul eder; en hızlı yol çoğu zaman "bizimkini kullanalım"dır. **CLM** bağlıysa: YEŞİL → standart NDA akışında kayıt öner; SARI → işaretli noktaları not olarak ekleyip öner; KIRMIZI → kayıt açma, sonraki adıma avukat karar verir.
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_madde_getir(number="6102", madde_no=["5/A","22","55","56","82"])
@@ -191,7 +191,7 @@ tr_ictihat_ara(courts=["YARGITAYKARARI"], query="gizlilik sözleşmesi cezai şa
 tr_kurum_karari_ara(kurum="rekabet", query="işgücü piyasası centilmenlik anlaşması ayartmama")
 ```
 
-Dönen kararın künyesini birebir kullan; karar numarası ezberden yazılmaz. Sonuç azsa sessizce doldurma: "[araç] [N] sonuç döndü; kapsam ince. Seçenekler: (1) sorguyu genişlet, (2) başka araç, (3) web — `[web — doğrula]` etiketiyle, (4) burada dur ve avukat teyidine işaretle." Atıf etiketi: `[ArthurLegal TR — 6102 m. X — GG.AA.YYYY]`; ezberden gelen için `[model bilgisi — doğrula]`.
+Dönen kararın künyesini birebir kullan; karar numarası ezberden yazılmaz. Sonuç azsa sessizce doldurma: "[araç] [N] sonuç döndü; kapsam ince. Seçenekler: (1) sorguyu genişlet, (2) başka araç, (3) web — `[web — doğrula]` etiketiyle, (4) burada dur ve avukat teyidine işaretle." Atıf etiketi: `[Arthur TR — 6102 m. X — GG.AA.YYYY]`; ezberden gelen için `[model bilgisi — doğrula]`.
 
 ## Sonuç doğuran işlem kapısı (imza)
 

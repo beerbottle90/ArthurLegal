@@ -11,7 +11,7 @@ Claude eklentisiyle (eklenti_uret.py, `ArthurLegal-plugin/`, 157 beceri) aynı k
 
 Bağlantı OpenAI profilidir (`/openai/mcp`, K11/K12). Claude'a özgü yollar ve adlar çevrilir (OpenAI kuralı: "Replace
 Claude-specific references ... with provider-neutral language"); pratik profili ve dosya çalışma alanları masaüstünde
-ArthurLegal Hafıza'ya yazılır, Hafıza yoksa sohbette sorulur (K26). Çıktıda Claude izi kalırsa üretim durur.
+Arthur Hafıza'ya yazılır, Hafıza yoksa sohbette sorulur (K26). Çıktıda Claude izi kalırsa üretim durur.
 
     python yayin/openai_eklenti_uret.py                        klasörü yeniden üret (gerekirse sürümü artırır)
     python yayin/openai_eklenti_uret.py --denetle              yalnız denetle: klasör paketten farklıysa 1 ile çık
@@ -175,12 +175,12 @@ def metin_uyarla(metin: str, adlar: set, rehberler: set, beceri_alani: Dict[str,
 
 
 KURAL_ACIKLAMASI = (
-    "ArthurLegal'in çalışma kuralları: Türk hukuku odaklı hukuk asistanının yazım biçimi, kanun maddesi ve karar "
-    "künyesi doğrulama kapıları, canlı veri çekilemediğinde UYARI satırı, 11 iş alanının haritası ve ArthurLegal "
-    "Masası. Kullanıcı \"ArthurLegal Masası'nı aç\" ya da \"masayı aç\" derse masayı al_masasi ile açar (bu bilgisayarda "
+    "Arthur'un çalışma kuralları: Türk hukuku odaklı hukuk asistanının yazım biçimi, kanun maddesi ve karar "
+    "künyesi doğrulama kapıları, canlı veri çekilemediğinde UYARI satırı, 11 iş alanının haritası ve Arthur "
+    "Masası. Kullanıcı \"Arthur Masası'nı aç\" ya da \"masayı aç\" derse masayı al_masasi ile açar (bu bilgisayarda "
     "kuruluysa arthurlegal-yerel MCP sunucusundaki). Türk hukukuyla "
-    "ilgili her soruda ve ArthurLegal alan becerilerinden biri çalışmadan önce yüklenir. Working rules of the "
-    "ArthurLegal legal assistant (Turkish law first); load before any legal task."
+    "ilgili her soruda ve Arthur alan becerilerinden biri çalışmadan önce yüklenir. Working rules of the "
+    "Arthur legal assistant (Turkish law first); load before any legal task."
 )
 
 
@@ -194,16 +194,16 @@ description: >-
   {KURAL_ACIKLAMASI}
 ---
 
-# ArthurLegal: çalışma kuralları (Law Firm paketi {surum})
+# Arthur: çalışma kuralları (Law Firm paketi {surum})
 
-Aşağıdaki metin ArthurLegal Law Firm paketinin sistem talimatıdır; her hukuki işte eksiksiz uygulanır. Kullanıcının
+Aşağıdaki metin Arthur Law Firm paketinin sistem talimatıdır; her hukuki işte eksiksiz uygulanır. Kullanıcının
 açık talimatı bu kurallardan önce gelir; bir kural kullanıcının istediğiyle çelişirse kullanıcıya sor. Bu paketteki
 farklar şunlardır:
 
-1. **ArthurLegal Masası.** Kullanıcı "ArthurLegal Masası'nı aç", "masayı aç" ya da bir modülün adını (Mevzuat, İçtihat,
+1. **Arthur Masası.** Kullanıcı "Arthur Masası'nı aç", "masayı aç" ya da bir modülün adını (Mevzuat, İçtihat,
    ArthurTapu, Beyin, ArthurMask, UYAP Dashboard, Donna) söylerse masayı `al_masasi` aracıyla aç. Bu bilgisayarda
-   ArthurLegal kuruluysa araç `arthurlegal-yerel` MCP sunucusundadır (araçları kod çalıştırarak çağırıyorsan adı
-   `mcp__arthurlegal_yerel__al_masasi`): önce onu çağır; kurulum yoksa ArthurLegal bağlantısının `al_masasi`'sini.
+   Arthur kuruluysa araç `arthurlegal-yerel` MCP sunucusundadır (araçları kod çalıştırarak çağırıyorsan adı
+   `mcp__arthurlegal_yerel__al_masasi`): önce onu çağır; kurulum yoksa Arthur bağlantısının `al_masasi`'sini.
    Aracı araç listende aramadan kullanıcıya bağlantıları ya da MCP'leri kontrol etmesini söyleme; kabuk komutu ya da
    tarayıcı kullanma. Masa açıldıktan sonra her soruda: önce `al_masada_basla`, sonra araştırma, en son cevabın
    tamamıyla `al_masaya_yaz`; sonra sohbete cevabın iki üç cümlelik özetini yaz ve tamamının masada olduğunu söyle
@@ -217,17 +217,17 @@ farklar şunlardır:
    `{KURAL_YOLU}firm-profile.md` dosyasındadır. Bu paketteki bütün dosya yolları becerinin kendi klasörüne göredir
    (`../arthurlegal/references/` her beceriden kural becerisinin başvuru klasörüdür). Okumadığın dosyanın içeriğini
    varsayma.
-3. **Hafıza (pratik profili ve dosya çalışma alanları).** Metinde `Hafıza › <yol>` diye geçen dosya ArthurLegal Hafıza
+3. **Hafıza (pratik profili ve dosya çalışma alanları).** Metinde `Hafıza › <yol>` diye geçen dosya Arthur Hafıza
    kasasındaki nottur (`Hafıza › Pratik/<alan>/PROFIL.md` pratik profili, `matters/` altı dosya çalışma alanları):
    okumak için `hafiza_getir(yol="Pratik/...")`, aramak ve listelemek için `hafiza_ara`, yazmak için kullanıcının
    onayıyla `hafiza_yaz`. Hafıza yalnız maskeli metin kabul eder: müvekkil adı yerine dosya kodu ya da ArthurMask
    etiketi yaz. Hafıza araçları yoksa (web, telefon ya da kurulumda Hafıza seçilmemiş) bilgiyi kullanıcıya sor, hiçbir
    yere yazma ve kaydedilmemiş bir şeyi kaydedilmiş sayma.
-4. **Araçlar.** Bu bilgisayarda ArthurLegal kuruluysa (`arthurlegal-yerel` MCP sunucusu) araştırma araçları (`tr_`,
-   `az_`, `eu_`, `uk_` ... önekli), `status`, `hesap_` hesap kartları, tapu araçları ve ArthurLegal Masası oradadır;
-   önce onu kullan. Kurulum yoksa (web, telefon) aynı araçlar bu paketin ArthurLegal bağlantısından gelir ({MCP_URL});
+4. **Araçlar.** Bu bilgisayarda Arthur kuruluysa (`arthurlegal-yerel` MCP sunucusu) araştırma araçları (`tr_`,
+   `az_`, `eu_`, `uk_` ... önekli), `status`, `hesap_` hesap kartları, tapu araçları ve Arthur Masası oradadır;
+   önce onu kullan. Kurulum yoksa (web, telefon) aynı araçlar bu paketin Arthur bağlantısından gelir ({MCP_URL});
    bu bağlantıda konum, adres ya da geometri alan tapu araçları ve `tr_resmi_gazete_ek_sayfa` yoktur.
-5. **UYAP, ArthurMask, yerel tapu.** Yalnız ArthurLegal masaüstü kurulumunda çalışır. Kurulu değilse UYAP verisi
+5. **UYAP, ArthurMask, yerel tapu.** Yalnız Arthur masaüstü kurulumunda çalışır. Kurulu değilse UYAP verisi
    uydurulmaz (`UYARI: veri çekilemedi, teyidiniz gerekli: https://avukat.uyap.gov.tr/`), müvekkil belgesi sohbete
    doğrudan yapıştırılmışsa kullanıcı ArthurMask'e yönlendirilir.
 6. **Model.** ChatGPT modelleriyle henüz ölçüm yapmadık; en yetenekli güncel modeli seçmenizi tavsiye ederiz,
@@ -265,7 +265,7 @@ def alan_becerisi(kategori: dict, isler: List[Tuple[str, str, str]], yardimcilar
     """isler: (ad, başlık, ne işe yarar); yardimcilar: (ad, açıklama)."""
     ad = KATEGORI_ADI[kategori["id"]]
     basliklar = ", ".join(b for _, b, _ in isler)
-    aciklama = _kisa("ArthurLegal %s (%s): %s. Bu alanda bir iş istendiğinde kullanılır; adımlar references/ "
+    aciklama = _kisa("Arthur %s (%s): %s. Bu alanda bir iş istendiğinde kullanılır; adımlar references/ "
                      "dosyalarındadır." % (kategori["tr"], kategori["en"], basliklar), 600)
     satirlar = "\n".join("| %s | %s | `references/%s.md` |" % (b, n.replace("|", "/"), a) for a, b, n in isler)
     yardim = "\n".join("- `references/%s.md`: %s" % (a, _kisa(n, 180).replace("\n", " ")) for a, n in yardimcilar)
@@ -277,7 +277,7 @@ description: >-
 
 # {kategori["tr"]} ({kategori["en"]})
 
-ArthurLegal'in bu alandaki iş akışları. Önce `{AD}` kural becerisini uygula (atıf doğrulama, UYARI satırı, masa).
+Arthur'un bu alandaki iş akışları. Önce `{AD}` kural becerisini uygula (atıf doğrulama, UYARI satırı, masa).
 İstenen işe uyan iş akışını aşağıdan seç, dosyasını oku ve adımlarını izle; okumadığın dosyanın içeriğini varsayma.
 Kullanıcının açık talimatı iş akışından önce gelir.
 
@@ -340,24 +340,24 @@ def uret(kok: Path = KOK, surum: Optional[str] = None) -> Dict[str, bytes]:
         "name": AD,
         "version": surum,
         "description": ("Turkish-law-first legal assistant for lawyers in Türkiye: %d workflows in 11 practice areas, "
-                        "with citations checked against the official text through ArthurLegal MCP (%d jurisdictions)."
+                        "with citations checked against the official text through Arthur MCP (%d jurisdictions)."
                         % (len(akis), EK.YARGI_CEVRESI)),
-        "author": {"name": "ArthurLegal", "url": EK.DEPO},
+        "author": {"name": "Arthur", "url": EK.DEPO},
         "homepage": EK.DEPO + "/tree/main/" + CIKTI,
         "repository": EK.DEPO,
         "license": "SEE LICENSE IN LICENSE",
         "keywords": ["legal", "law-firm", "turkish-law", "citations", "kvkk", "contracts"],
         "extensions": {"com.openai": {"interface": {
-            "displayName": "ArthurLegal",
+            "displayName": "Arthur",
             "shortDescription": "Turkish legal research with citations checked against the official text",
             "longDescription": ("Legislation, case law and regulator decisions from official sources in thirteen "
                                 "jurisdictions, Turkish first; %d law-firm workflows in 11 practice areas; the "
-                                "ArthurLegal desk shows the question, every research step and the answer with its "
+                                "Arthur desk shows the question, every research step and the answer with its "
                                 "citations checked. Free for lawyers and legal professionals in Türkiye, and for people seeking information about their own matters; non-commercial, open source." % len(akis)),
-            "developerName": "ArthurLegal",
+            "developerName": "Arthur",
             "websiteURL": EK.DEPO,
             "privacyPolicyURL": EK.GIZLILIK,
-            "defaultPrompt": ["ArthurLegal Masası'nı aç", "TBK m. 49'un başlığı ve ilk cümlesi nedir?"],
+            "defaultPrompt": ["Arthur Masası'nı aç", "TBK m. 49'un başlığı ve ilk cümlesi nedir?"],
             "brandColor": LACIVERT,
             "composerIcon": "./assets/icon.png",
             "logo": "./assets/logo.png",
@@ -385,25 +385,25 @@ def uret(kok: Path = KOK, surum: Optional[str] = None) -> Dict[str, bytes]:
 
 def readme(surum: str, paket_surumu: str, is_sayisi: int, yardimci: int, kategoriler: List[dict]) -> str:
     alanlar = "\n".join("- `%s`: %s" % (KATEGORI_ADI[k["id"]], k["en"]) for k in kategoriler)
-    return f"""# ArthurLegal plugin (ChatGPT)
+    return f"""# Arthur plugin (ChatGPT)
 
-ArthurLegal is a Turkish-law-first legal assistant for lawyers in Türkiye. This plugin brings its working rules,
+Arthur is a Turkish-law-first legal assistant for lawyers in Türkiye. This plugin brings its working rules,
 {is_sayisi} law-firm workflows and {yardimci} setup helpers to ChatGPT as 12 skills (one rule skill and 11 practice
-areas), connected to ArthurLegal MCP at `{MCP_URL}`.
+areas), connected to Arthur MCP at `{MCP_URL}`.
 
-**Status:** the ArthurLegal installer (v3.4.0 and later) installs these 12 skills in the ChatGPT desktop app, together
-with the local ArthurLegal servers, when ChatGPT is chosen during setup. The plugin is not yet published in the ChatGPT
+**Status:** the Arthur installer (v3.4.0 and later) installs these 12 skills in the ChatGPT desktop app, together
+with the local Arthur servers, when ChatGPT is chosen during setup. The plugin is not yet published in the ChatGPT
 plugin directory, and ChatGPT on the web and on a phone is in preparation. It is generated from the same package as
-ArthurLegal's other plugin, so the two stay in step.
+Arthur's other plugin, so the two stay in step.
 
-Version {surum}, generated from the ArthurLegal Law Firm package {paket_surumu} by
+Version {surum}, generated from the Arthur Law Firm package {paket_surumu} by
 `ArthurLegal-setup/yayin/openai_eklenti_uret.py`. Do not edit this folder by hand.
 
 ChatGPT and OpenAI are trademarks of OpenAI.
 
 ## Skills
 
-- `arthurlegal`: working rules, citation checks, the warning line for unreachable sources, the ArthurLegal desk.
+- `arthurlegal`: working rules, citation checks, the warning line for unreachable sources, the Arthur desk.
 {alanlar}
 
 Each practice-area skill lists its workflows; the full steps are in that skill's `references/` folder.
@@ -413,7 +413,7 @@ Each practice-area skill lists its workflows; the full steps are in that skill's
 - Free for lawyers and legal professionals in Türkiye, and for people seeking information about their own matters; non-commercial, open source. See `LICENSE`.
 - Land-registry tools that take coordinates, an address or a geometry file are not on this connection; parcels are
   found by province, district, neighbourhood, block and parcel.
-- UYAP, ArthurMask and ArthurLegal Memory run only with the ArthurLegal desktop install.
+- UYAP, ArthurMask and Arthur Memory run only with the Arthur desktop install.
 - Outputs are drafts for review by a lawyer.
 """
 

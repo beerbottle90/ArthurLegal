@@ -1,11 +1,11 @@
 # Damga Vergisi – Sözleşme Maliyeti Hesabı (Hızlı Rehber)
 
 > 488 sayılı Damga Vergisi Kanunu (DVK) + (1) sayılı Tablo.
-> **2026 oranları için ArthurLegal MCP (`tr_`)'den teyit alın.**
+> **2026 oranları için Arthur MCP (`tr_`)'den teyit alın.**
 
 ## Temel oran (B2B sözleşmeleri)
 
-**Genel sözleşmeler:** binde 9,48 (2025 — 2026 için ArthurLegal MCP (`tr_`) teyit)
+**Genel sözleşmeler:** binde 9,48 (2025 — 2026 için Arthur MCP (`tr_`) teyit)
 **Hesap:** Sözleşme bedeli × 0,00948 = Damga vergisi
 
 **Örnek:**
@@ -27,7 +27,7 @@ DVK (2) sayılı Tablo bazı işlemleri muaf tutar:
 - Bazı kredi sözleşmeleri (BSMV ile değişim)
 - Yargı süreci belgeleri (mahkeme kararı ayrı vergi)
 
-**Pratik:** Bir sözleşmeyi imzalamadan önce DVK (1) ve (2) tablolarına bakmadan "muaf" deme. ArthurLegal MCP (`tr_`)'den `tr_mevzuat_ara(number="488", types=["KANUN"])` ile teyit.
+**Pratik:** Bir sözleşmeyi imzalamadan önce DVK (1) ve (2) tablolarına bakmadan "muaf" deme. Arthur MCP (`tr_`)'den `tr_mevzuat_ara(number="488", types=["KANUN"])` ile teyit.
 
 ## En sık sözleşme türleri ve oranları
 
@@ -66,11 +66,11 @@ Toplam damga:                   [TL]
 
 ## 2026 yılı güncel parametreler
 
-Aşağıdaki tutarlar yıllık güncellenir — **her yıl Ocak'ta ArthurLegal MCP (`tr_`)'den teyit:**
+Aşağıdaki tutarlar yıllık güncellenir — **her yıl Ocak'ta Arthur MCP (`tr_`)'den teyit:**
 
 - Damga vergisi azami had (her bir kağıt için): UYARI: veri çekilemedi, teyidiniz gerekli: https://www.gib.gov.tr/
 - Genel oran (binde): UYARI: veri çekilemedi, teyidiniz gerekli: https://www.gib.gov.tr/
-- 488 (1) sayılı Tablo güncel tutarları: [ArthurLegal TR — tr_mevzuat_ara(number="488", types=["KANUN"])]
+- 488 (1) sayılı Tablo güncel tutarları: [Arthur TR — tr_mevzuat_ara(number="488", types=["KANUN"])]
 
 ---
 
@@ -83,12 +83,12 @@ Aşağıdaki tutarlar yıllık güncellenir — **her yıl Ocak'ta ArthurLegal M
 1. **Verginin konusu (DVK m. 1):** Tarhiyata konu kâğıt, DVK (1) sayılı tabloda sayılan bir belge mi? "Kâğıt" tanımı + imza/ibraz şartı.
 2. **Düzenlenme yeri:** Belge Türkiye'de mi düzenlendi / Türkiye'de hükmünden mi yararlanıldı (yabancı kaynaklı kâğıtlar — DVK m. 1/son).
 3. **Matrah:** Belli para tutarı; yabancı para günün TCMB kuruyla TL'ye çevrilir; nispi/maktu ayrımı.
-4. **Nispet & nüsha:** İlgili nispet (her yıl RG'de güncel tarife — ArthurLegal MCP (`tr_`) teyidi); nüsha sayısı (DVK m. 5) ve **azami had (DVK m. 14)** doğru uygulanmış mı.
+4. **Nispet & nüsha:** İlgili nispet (her yıl RG'de güncel tarife — Arthur MCP (`tr_`) teyidi); nüsha sayısı (DVK m. 5) ve **azami had (DVK m. 14)** doğru uygulanmış mı.
 5. **İstisna (2) sayılı tablo:** İhracat ve ihracata yönelik işlemler, bazı resmî/ticari belgeler — istisna kapsamı doğru değerlendirilmiş mi.
 6. **Mükellef & sorumluluk (DVK m. 3, 24):** Birden fazla imzalayan, resmî daireye ibraz eden tarafların müteselsil sorumluluğu.
 7. **Usul:** Tebliğ (VUK), tarh zamanaşımı (VUK m. 114), ceza (vergi ziyaı / usulsüzlük) illiyeti.
 
-> Sonuç (iptal/ret/kısmen iptal) **hâkim/heyet takdiridir**; norm ve tarife **ArthurLegal MCP (`tr_`)'den verbatim** teyit edilir.
+> Sonuç (iptal/ret/kısmen iptal) **hâkim/heyet takdiridir**; norm ve tarife **Arthur MCP (`tr_`)'den verbatim** teyit edilir.
 
 ---
 

@@ -22,7 +22,7 @@ Teklif mektupları çoğunlukla kalıptır; ta ki olmayana kadar. Değer üreten
 
 ### 1. Yer ve uygulanacak hukuk
 
-İş nerede yapılacak — merkezin değil, kişinin bulunduğu yer. Türkiye dışında ise: tarafların seçtiği hukuk, işçinin mutad işyeri hukukunun emredici asgari koruması saklı kalmak üzere uygulanır (MÖHUK 5718 m. 27). Yabancı ülke kuralı ezberden yazılmaz: İngiltere `uk_search_legislation(title="Employment Rights Act", type="ukpga", year="1996")`, Almanya `de_gesetz_ara`, Hollanda `nl_search_legislation`, İrlanda `ie_search_acts`, AB `eu_search_eu_law(query="transparent and predictable working conditions")`, Azerbaycan `az_search_acts(query="Əmək Məcəlləsi", types=[107])`. Listede olmayan ülke: "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al." Ayak izinde olmayan yeni bir ülke ise işaretle: "Bu ülkede ilk işe alım; teklif gitmeden önce araştırma gerekli."
+İş nerede yapılacak — merkezin değil, kişinin bulunduğu yer. Türkiye dışında ise: tarafların seçtiği hukuk, işçinin mutad işyeri hukukunun emredici asgari koruması saklı kalmak üzere uygulanır (MÖHUK 5718 m. 27). Yabancı ülke kuralı ezberden yazılmaz: İngiltere `uk_search_legislation(title="Employment Rights Act", type="ukpga", year="1996")`, Almanya `de_gesetz_ara`, Hollanda `nl_search_legislation`, İrlanda `ie_search_acts`, AB `eu_search_eu_law(query="transparent and predictable working conditions")`, Azerbaycan `az_search_acts(query="Əmək Məcəlləsi", types=[107])`. Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al." Ayak izinde olmayan yeni bir ülke ise işaretle: "Bu ülkede ilk işe alım; teklif gitmeden önce araştırma gerekli."
 
 ### 2. Sözleşme türü ve şekli (4857 s.K.)
 
@@ -85,7 +85,7 @@ Tutar içeren yükümlülükler (idari para cezaları, kota cezası) dönemsel g
 - Personel yönetmeliğine atıf varsa → yönetmelik iş sözleşmesinin eki niteliğinde; sonraki aleyhe değişiklikler m. 22 rejimine tabidir (``employment-legal-handbook-updates` iş akışı (`arthurlegal-is-hukuku` becerisi, `../arthurlegal-is-hukuku/references/employment-legal-handbook-updates.md`)`).
 - Hak ve yükümlülükleri tek metinde toplayan bütünlük hükmü.
 
-### 8. ArthurLegal MCP (`tr_`)
+### 8. Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_madde_getir(number="6098", madde_no=["420","444","445","446","447"])
@@ -95,7 +95,7 @@ tr_kurum_karari_ara(kurum="kvkk", query="işe alım aday kişisel veri")
 tr_ictihat_ara(courts=["YARGITAYKARARI"], query="rekabet yasağı cezai şart işçi aleyhine", date_from="2022-01-01")
 ```
 
-Sonuç azsa sessizce doldurma; seçenekleri sun (sorguyu genişlet / başka araç / `[web — doğrula]` / dur). Atıf etiketleri: `[ArthurLegal TR — 6098 m. 444 — GG.AA.YYYY]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`.
+Sonuç azsa sessizce doldurma; seçenekleri sun (sorguyu genişlet / başka araç / `[web — doğrula]` / dur). Atıf etiketleri: `[Arthur TR — 6098 m. 444 — GG.AA.YYYY]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`.
 
 ## Çıktı
 

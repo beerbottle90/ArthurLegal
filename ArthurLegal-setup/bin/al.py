@@ -1,4 +1,4 @@
-"""ArthurLegal başlatıcı.
+"""Arthur başlatıcı.
 
 Claude Desktop yapılandırması, kısayollar ve oturum açılışı hep bu dosyayı çağırır; etkin
 sürüm klasörünü aktif.txt'den bulur. Güncellemeyle değişmez, o yüzden küçük tutulur.
@@ -37,7 +37,7 @@ def etkin_dizin():
     adaylar = [a for a in (os.listdir(kok) if os.path.isdir(kok) else [])
                if re.fullmatch(r"\d+(\.\d+)*", a) and _gecerli(os.path.join(kok, a))]
     if not adaylar:
-        sys.exit("ArthurLegal: kurulu sürüm bulunamadı; kurulum dosyasını yeniden çalıştırın.")
+        sys.exit("Arthur: kurulu sürüm bulunamadı; kurulum dosyasını yeniden çalıştırın.")
     return os.path.join(kok, max(adaylar, key=lambda s: tuple(int(x) for x in s.split("."))))
 
 

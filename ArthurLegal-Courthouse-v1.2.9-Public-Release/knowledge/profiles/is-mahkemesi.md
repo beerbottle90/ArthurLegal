@@ -1,6 +1,6 @@
 # Mahkeme Türü Profili — İş Mahkemesi
 
-> `mahkeme-profili.md` ile birlikte okunur. Madde numaraları 27.09.2026'da ArthurLegal MCP ile çekilen metne dayanır; karar gövdesine girmeden önce yeniden çekilir.
+> `mahkeme-profili.md` ile birlikte okunur. Madde numaraları 27.09.2026'da Arthur MCP ile çekilen metne dayanır; karar gövdesine girmeden önce yeniden çekilir.
 
 ## Kim kullanır
 
@@ -91,4 +91,4 @@ Hizmet akdi veya iş sözleşmesi sebebiyle işçilerin açtıkları davalar adl
 - Bağlı BAM hukuk dairesi: [DOLDUR]
 
 ---
-*Madde kontrolü (27.09.2026, ArthurLegal MCP): 7036 s.K. m. 2, 3, 4, 5, 6, 7, 8; 4857 s.K. m. 20; HMK m. 103, 107, 109, 274, 320, 345; TBK m. 55; KVKK m. 6; 7201 s.K. m. 7/a.*
+*Madde kontrolü (27.09.2026, Arthur MCP): 7036 s.K. m. 2, 3, 4, 5, 6, 7, 8; 4857 s.K. m. 20; HMK m. 103, 107, 109, 274, 320, 345; TBK m. 55; KVKK m. 6; 7201 s.K. m. 7/a.*

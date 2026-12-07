@@ -208,7 +208,7 @@ Detay: `cmk-gorevli-rehberi.md`
 
 ## Atıf disiplini
 
-- `[ArthurLegal TR — Av. K. m. X — GG.AA.YYYY]`
+- `[Arthur TR — Av. K. m. X — GG.AA.YYYY]`
 - `[TBB — duyuru / sirküler — GG.AA.YYYY]`
 - `[Baro — yönetmelik — yerel]`
 - `[Disiplin karar — esas no / karar no — GG.AA.YYYY]`

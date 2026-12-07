@@ -95,4 +95,4 @@ Tarama: GG.AA.YYYY – GG.AA.YYYY · Dal: [..]
 - Bedesten kapsamı kısmidir; sonuç çıkmaması kararın olmadığını göstermez.
 
 ---
-*Madde kontrolü (27.09.2026, ArthurLegal MCP): AY m. 152, 153; 2797 s.K. m. 15, 16, 45; 2575 s.K. m. 40; 5235 s.K. m. 35; 6216 s.K. m. 50; HMK m. 28, 362, 373; CMK m. 226, 231, 250, 307; İYUK m. 45, 50; 5651 s.K. m. 9. AYM E. 2025/124 künyesi `tr_aym_ara` ile teyit edildi.*
+*Madde kontrolü (27.09.2026, Arthur MCP): AY m. 152, 153; 2797 s.K. m. 15, 16, 45; 2575 s.K. m. 40; 5235 s.K. m. 35; 6216 s.K. m. 50; HMK m. 28, 362, 373; CMK m. 226, 231, 250, 307; İYUK m. 45, 50; 5651 s.K. m. 9. AYM E. 2025/124 künyesi `tr_aym_ara` ile teyit edildi.*
