@@ -2993,7 +2993,7 @@ class ArayuzTesti(unittest.TestCase):
         hemen_altinda(readme, "tr", "README.md")
         hemen_altinda(readme, "en", "README.md")
         hemen_altinda((kok / "README.az.md").read_text(encoding="utf-8"), "az", "README.az.md")
-        for paket in ("ArthurLegal-Professional-v1.0.0-Public-Release", "ArthurLegal-Personal-v1.0.0-Public-Release"):
+        for paket in ("ArthurLegal-Professional-v1.0.1-Public-Release", "ArthurLegal-Personal-v1.0.1-Public-Release"):
             for dosya in ("README.md", "KURULUM.md", "INSTALLATION.md"):
                 hemen_altinda((kok / paket / dosya).read_text(encoding="utf-8"), "tr", paket + "/" + dosya)
         # Sürüm sınavı yalnız Hukuk Bürosu SYSTEM_PROMPT'u değişince koşar: o talimata bu cümle girmez.

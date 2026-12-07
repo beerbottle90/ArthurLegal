@@ -1,4 +1,27 @@
 {
+ "3.6.1": {
+  "tr": [
+   "Düzeltildi: kurulumun modül ekranı artık kayar; ArthurMask 1.5.2 başlıkta ayrı satıra, çizgiyle ya da kısa etiketle yazılan dosya numaralarını da maskeler, emsal olabilecek numarayı sorar.",
+   "Tapu, ArthurMask ve Hafıza her kimlikte önden işaretli gelir. Masa Claude Desktop'ta tek satırla açılır; Model ekranı ve başlangıç sayfası Opus 5.5 Extra efor önerisini de gösterir.",
+   "Kurul kararları ve İzleme ekranları sunucudaki 19 kurumu tanır. İş akışlarındaki yeni kurum ve kurul kararı araştırması bütün kurumlarla çalışır, Claude ve ChatGPT eklentisinde de var.",
+   "Mevzuat maddesinde metne işlenen son değişiklik görünür. Görüşte Resmî Gazete'de henüz işlenmemiş değişiklik aranır; çelişkide Resmî Gazete esas alınır, mevzuat.gov.tr'de olmayan metin orada aranır.",
+   "Masa geçmişi program klasörünün dışında durur: kaldırıp yeniden kurunca kaybolmaz, kaldırırken silinip silinmeyeceği size sorulur."
+  ],
+  "az": [
+   "Düzəldildi: quraşdırmanın modul ekranı artıq sürüşür; ArthurMask 1.5.2 başlıqda ayrı sətrə, xətlə və ya qısa etiketlə yazılan iş nömrələrini də maskalayır, presedent ola biləcək nömrəni soruşur.",
+   "Tapu, ArthurMask və Yaddaş hər kimlikdə əvvəlcədən işarəli gəlir. Masa Claude Desktop'da bir sətirlə açılır; Model ekranı və başlanğıc səhifəsi Opus 5.5 Extra səy tövsiyəsini də göstərir.",
+   "Qurum qərarları və İzləmə ekranları serverdəki 19 qurumu tanıyır. İş axınlarındakı yeni qurum qərarları üzrə araşdırma bütün qurumlarla işləyir, Claude və ChatGPT plaginində də var.",
+   "Qanunvericilik maddəsində mətnə işlənən son dəyişiklik görünür. Rəydə Rəsmi Qəzetdə yeni dəyişiklik axtarılır; ziddiyyətdə Rəsmi Qəzet əsasdır, mevzuat.gov.tr'də olmayan mətn orada axtarılır.",
+   "Masa tarixçəsi proqram qovluğundan kənarda saxlanılır: silib yenidən quraşdıranda itmir, silərkən onun da silinib silinməyəcəyi sizdən soruşulur."
+  ],
+  "en": [
+   "Fixed: the setup module screen now scrolls; ArthurMask 1.5.2 also masks case numbers written in the header on a separate line, with a dash or a short label, and asks about possible precedents.",
+   "Tapu, ArthurMask and Memory come preselected for every identity. The desk opens in Claude Desktop with one line; the Model screen and start page also show the Opus 5.5 Extra effort advice.",
+   "Board decisions and Monitoring screens know all 19 institutions on the server. The new institution and board decision research workflow works with all of them and is in the Claude and ChatGPT plugins.",
+   "A legislation article shows the last amendment worked into the text. For an opinion the Official Gazette is searched for newer ones; the Gazette prevails and covers text missing on mevzuat.gov.tr.",
+   "Desk history is kept outside the program folder: it survives uninstalling and reinstalling, and the uninstaller asks whether to delete it."
+  ]
+ },
  "3.6.0": {
   "tr": [
    "Kimsiniz? ekranı: kurulum paketinizi önden seçer. Hukukçu olmayanlar için Profesyonel ve Bireysel: kendi işiniz için bilgi, avukata ne zaman gidileceği ve adli yardım bağlantısı.",

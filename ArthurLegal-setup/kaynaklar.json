@@ -1,5 +1,5 @@
 {
-  "surum": "3.6.0",
+  "surum": "3.6.1",
   "depolar": {
     "ArthurLegal": "..",
     "tapu": "../../arthurlegal-mcp",
@@ -27,16 +27,16 @@
     "sha256": "4acbed6dd1c744b0376e3b1cf57ce906f9dc9e95e68824584c8099a63025a3c3"
   },
   "mask": {
-    "surum": "1.5.1",
-    "url": "https://github.com/beerbottle90/ArthurLegal/releases/download/arthur-mask/ArthurMask-Kurulum-1.5.1.exe",
-    "sha256": "3b019d881959205359c5b417ffa4f4ada707a74fb2c7a2a6cf81ac973a33a7e4",
-    "boyut": 1059575559
+    "surum": "1.5.2",
+    "url": "https://github.com/beerbottle90/ArthurLegal/releases/download/arthur-mask/ArthurMask-Kurulum-1.5.2.exe",
+    "sha256": "6c281b86e1280cb74c662fa7d999ad5fcb49836a264e0bd80dae7be1cf5c696a",
+    "boyut": 1059615022
   },
   "mask_macos": {
-    "surum": "1.5.1",
-    "url": "https://github.com/beerbottle90/ArthurLegal/releases/download/arthur-mask/ArthurMask-Kurulum-1.5.1.dmg",
-    "sha256": "7b5d9e212b17b9ee4bce49589b629618c046a835264b52bd6c5d803c8a12e5b5",
-    "boyut": 1278406837
+    "surum": "1.5.2",
+    "url": "https://github.com/beerbottle90/ArthurLegal/releases/download/arthur-mask/ArthurMask-Kurulum-1.5.2.dmg",
+    "sha256": "df3fc173d7044d7399df47b506bb00d22d286b52a1d2cd4e2ba15cd7af1027a7",
+    "boyut": 1278328511
   },
   "python_macos": {
     "surum": "3.12.10",
