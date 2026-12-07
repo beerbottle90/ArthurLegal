@@ -9,9 +9,11 @@
 > Birincil yargı çevresi Türkiye'dir; bu kaynak yalnızca işin **AİHS boyutu**
 > olduğunda kullanılır (bireysel başvuru, AYM sonrası Strasbourg aşaması,
 > AİHS standardıyla karşılaştırma — bkz. `karsilastirmali-hukuk-rehberi.md`).
-> AİHM'in **Türkçe çevirili** kararları için isteğe bağlı TR Legal MCP kuruluysa
-> `aihm_ictihat_ara` aracı kullanılır (ArthurLegal MCP'de AİHM yoktur); kurulu değilse doğrudan
-> bu rehberdeki HUDOC yolu izlenir. Bu rehber **tam korpusa doğrudan** erişimi tanımlar.
+> Türkiye hakkındaki AİHM kararlarının **Türkçe çevirileri** (Adalet Bakanlığı) Arthur'da
+> `tr_kurum_karari_ara(kurum="aihm_ceviri", query=<dava adı>)` ve `tr_kurum_karari_getir` ile gelir
+> (`yargi-mcp-rehberi.md`); bağlayıcı metin HUDOC'taki resmî dildeki metindir. Öteki kararlar ve
+> tam korpus için bu rehberdeki HUDOC yolu izlenir (07.12.2026 denemesi: sorgu ve dönüşüm uçları
+> tam metni Türkçe harfler bozulmadan verdi).
 
 ---
 
@@ -33,8 +35,8 @@ PyPI son sürüm 1.3.1 — 07.07.2026).
 - Kimlik doğrulama yok; kurulum paketin kendi sayfasındadır (https://pypi.org/project/echr-extractor/)
 
 **ArthurLegal için neden gerekli?** Türkiye AİHS tarafıdır ve AİHM içtihadı,
-AY m.90/5 üzerinden iç hukuk yorumunda doğrudan devreye girer. İsteğe bağlı TR Legal MCP'nin
-`aihm_ictihat_ara` aracı Türkçe çevirili alt kümeyi tarar; Türkçeye çevrilmemiş
+AY m.90/5 üzerinden iç hukuk yorumunda doğrudan devreye girer. Arthur'un
+`tr_kurum_karari_ara(kurum="aihm_ceviri")` aracı Türkiye hakkındaki Türkçe çevirileri tarar; Türkçeye çevrilmemiş
 kararlar (korpusun büyük çoğunluğu), yeni tarihli Daire kararları ve atıf-ağı
 bağlamı ancak HUDOC'un tamamından gelir. echr-extractor bu tam korpusu belge
 başına çekim tarihi damgasıyla, "kaynaksız hukuk yok" ilkesine uygun biçimde
@@ -46,7 +48,8 @@ getirir; atıf ağı, AYM/AİHM sonuçlarını çapraz doğrulamada bağlam sağ
 
 ⚠️ HUDOC'un **resmî API sözleşmesi yoktur** — aşağıdaki endpoint'ler portalın
 kendi sorgu arayüzüdür; **haber verilmeden değişebilir**. Kırılma gözlenirse
-`aihm_ictihat_ara` + genel WebFetch rotasına dönülür.
+`UYARI: veri çekilemedi, teyidiniz gerekli: https://hudoc.echr.coe.int/` yazılır;
+Türkiye kararının Türkçe çevirisi `tr_kurum_karari_ara(kurum="aihm_ceviri")` ile aranabilir.
 
 **Sorgu API'si (JSON):**
 ```
@@ -137,8 +140,8 @@ HUDOC'tan oturumda fiilen çekilen karar:
   **araçtır**, kaynak değildir — atıfta araç adı geçmez.
 - Çekilmemiş bir AİHM kararı "biliniyor" diye `[HUDOC]` etiketlenemez →
   `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>`.
-- Türkçe çeviri üzerinden çalışıldıysa kaynak `aihm_ictihat_ara` çıktısındaki
-  `source_url`'dir (bkz. `yargi-mcp-rehberi.md`); çeviri ile İngilizce/Fransızca
+- Türkçe çeviri üzerinden çalışıldıysa kaynak `tr_kurum_karari_ara(kurum="aihm_ceviri")`
+  çıktısındaki kaynak bağlantısıdır (bkz. `yargi-mcp-rehberi.md`); çeviri ile İngilizce/Fransızca
   otantik metin çelişirse otantik metin esas alınır ve fark `[review]` ile işaretlenir.
 - Karar metni alıntılanan her çıktıya Avrupa Konseyi bildirimi eklenir (aşağıda).
 
@@ -156,7 +159,7 @@ HUDOC'tan oturumda fiilen çekilen karar:
   **Uygulama:** karar alıntılayan her ArthurLegal çıktısına bu bildirim eklenir.
 - **echr-extractor:** Apache-2.0 — paket içinde kullanım serbest; lisans metni korunur.
 - **API sözleşmesi yok:** endpoint'ler portalın iç arayüzüdür, haber verilmeden
-  değişebilir → kırılma **izlenir**; kırılınca `aihm_ictihat_ara` + WebFetch'e dönülür.
+  değişebilir → kırılma **izlenir**; kırılınca UYARI satırı yazılır, Türkçe çeviri için `tr_kurum_karari_ara(kurum="aihm_ceviri")`.
 - **JS kabuğu:** `hudoc.echr.coe.int/eng?i=...` sayfası WebFetch ile okunamaz;
   içerik için dönüşüm endpoint'i veya echr-extractor kullanılır.
 - **Alternatif — ECHR-OD** (`echr-od/ECHR-OD_process`, MIT; `echr-opendata.eu`):
@@ -171,8 +174,8 @@ HUDOC'tan oturumda fiilen çekilen karar:
 ## Karar kaydı (mini-ADR)
 
 **Bağlam.** AİHS ayağı bugüne dek generic WebFetch katmanındaydı: HUDOC arayüzü
-JS kabuğu olduğundan çekim güvenilmezdi; `aihm_ictihat_ara` yalnızca Türkçe
-çevirili alt kümeyi görüyordu. Çevrilmemiş korpus, yeni Daire kararları ve
+JS kabuğu olduğundan çekim güvenilmezdi; Türkçe çeviriler (bugün `tr_kurum_karari_ara(kurum="aihm_ceviri")`)
+yalnızca çevrilmiş alt kümeyi görüyordu. Çevrilmemiş korpus, yeni Daire kararları ve
 atıf-ağı bağlamı erişim dışıydı.
 
 **Karar.** echr-extractor, WebFetch katmanının üzerinde **yapılandırılmış erişim
@@ -182,7 +185,7 @@ izlenir, (3) atıflar daima HUDOC'a resmî kaynak olarak çözülür.
 
 **Sonuçlar.** Kazanım: belge başına çekim tarihli tam korpus erişimi, bölüm
 segmentasyonu ve yargi-mcp'nin AYM/AİHM sonuçlarını çapraz besleyen atıf ağı.
-Eski rotada kalan: Türkçe çeviriler `aihm_ictihat_ara`'da; HUDOC kırılırsa
+Türkçe çeviriler `tr_kurum_karari_ara(kurum="aihm_ceviri")` ile gelir; HUDOC kırılırsa
 tüm ayak WebFetch'e geri düşer. Entegrasyonda yeniden doğrulanacaklar:
 sorgu/dönüşüm endpoint'lerinin çalışırlığı, copyright sayfası ibare metni,
 PyPI sürümü ve ECHR-OD build durumu.
@@ -193,7 +196,7 @@ PyPI sürümü ve ECHR-OD build durumu.
 
 | Rehber | İlişki |
 |---|---|
-| `yargi-mcp-rehberi.md` | AYM içtihadı (`tr_aym_ara`); AİHM bu connector'da yok, Türkçe çeviriler isteğe bağlı TR Legal MCP `aihm_ictihat_ara` ile |
+| `yargi-mcp-rehberi.md` | AYM içtihadı (`tr_aym_ara`); Türkiye hakkındaki AİHM kararlarının Türkçe çevirileri `tr_kurum_karari_ara(kurum="aihm_ceviri")` ile |
 | `eu-legislation-rehberi.md` | AB hukuku ayağı; AİHS/AB temel haklar kesişimi |
 | `karsilastirmali-hukuk-rehberi.md` | Yabancı/uluslararası kaynakların ne zaman devreye gireceği |
 

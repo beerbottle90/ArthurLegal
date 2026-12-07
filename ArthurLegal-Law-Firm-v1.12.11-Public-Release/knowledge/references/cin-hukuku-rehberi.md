@@ -20,8 +20,8 @@
 
 | Kaynak | Tür | İçerik | Dil | Kapsam |
 |--------|-----|--------|-----|--------|
-| HuggingFace Datasets API (twang2218) | JSON API | 22,552 kanun + düzenleme, tam metin | ZH | **P0 — mevzuat** |
-| court.gov.cn (SPC) | Sunucu HTML — WebFetch ✅ | 指导性案例 279+, yargı yorumları, haberler | ZH | **P1 — içtihat/yorum** |
+| HuggingFace Datasets API (twang2218) | JSON API | 22,552 kanun + düzenleme, tam metin; tarihli arşiv, yürürlük teyidi değil | ZH | P1 · mevzuat (eski sürüm uyarısıyla) |
+| court.gov.cn (SPC) | Sunucu HTML — WebFetch ✅ | 指导性案例 279+, yargı yorumları, haberler | ZH | **P0 · içtihat/yorum** |
 | CAIL Serisi (2018–2024) | GitHub statik dataset | 2,68M+ dava (çoğunluk ceza), yıllık güncel | ZH | P2 — offline/araştırma |
 | flk.npc.gov.cn | SPA (WebFetch çalışmaz) | Resmi NPC kaynağı, 45K+ belge | ZH | referans |
 | wenshu.court.gov.cn | SPA + login gerekli | Mahkeme kararları | ZH | erişim kısıtlı (2024+) |
@@ -35,6 +35,15 @@
 **Boyut:** 22,552 kayıt, ~160 MB
 **Lisans:** Apache 2.0
 **Güncelleme:** Ara sıra (son yayınlanma: 2024)
+
+> ⚠️ **Eski sürüm uyarısı (07.12.2026 canlı denemesi):** bu veri seti tarihli bir arşivdir,
+> yürürlük teyidi değildir. 公司法 için 2018 sürümünü `status = 有效` (yürürlükte) diye döndürüyor;
+> 29.12.2023 tarihli yeni Şirketler Kanunu ve 2024 Enerji Kanunu (能源法) veri setinde yok.
+> Kurallar: (1) HF'den gelen her mevzuat metni "tarihli arşiv, yürürlük teyit edilmedi" notuyla verilir;
+> `status` alanı yürürlük kanıtı sayılmaz. (2) Yürürlükteki metin gerekiyorsa
+> `UYARI: veri çekilemedi, teyidiniz gerekli: https://flk.npc.gov.cn/` yazılır ve kullanıcıdan
+> resmî metni yapıştırması istenir. (3) Kararlar için court.gov.cn yolu güvenilirdir
+> (07.12.2026: 指导性案例279号 tam metin geldi).
 
 ### Alanlar (kolonlar)
 
@@ -136,10 +145,10 @@ WebFetch:
 
 | Konu | Çince Kanun Adı | [Müvekkil] Bağlantısı |
 |------|-----------------|-----------------|
-| **Şirket yapısı** | 中华人民共和国公司法 (2023 rev.) | Çin bağlı ortaklık / JV kurulumu |
+| **Şirket yapısı** | 中华人民共和国公司法 (2023 rev.; HF'te yok, HF yalnız 2018 sürümünü verir) | Çin bağlı ortaklık / JV kurulumu |
 | **Yabancı yatırım** | 外商投资法 (2019) | Çin'e yabancı sermaye rejimi |
 | **Sözleşme hukuku** | 中华人民共和国民法典 (2021) — 合同编 | Governing law Çin seçilmişse |
-| **Enerji** | 中华人民共和国能源法 (2024) | Enerji tedarik sözleşmeleri |
+| **Enerji** | 中华人民共和国能源法 (2024; HF'te yok) | Enerji tedarik sözleşmeleri |
 | **Petrol & Gaz** | 石油及天然气资源法 / 对外合作开采陆上石油资源条例 | CNOOC/CNPC ile işbirliği |
 | **Tahkim** | 中华人民共和国仲裁法 | CIETAC tahkimi — Çin seated |
 | **Rekabet** | 中华人民共和国反垄断法 (2022 rev.) | Piyasa davranışı |
@@ -300,8 +309,10 @@ Bu rehberdeki kaynaklardan alınan atıflar **mutlaka** etiketli olmalı:
 
 - **Yalnızca Çince:** İngilizce çeviri yok. Çeviri modele kalır; kritik hukuki metinlerde
   `[review]` + uzman hukuk çevirisi önerisi ekle.
-- **Güncellik:** HF dataset 2024 itibarıyla güncelleme aldı; en yeni değişiklikler için
-  flk.npc.gov.cn'de elle teyit önerilir.
+- **Güncellik:** HF dataset tarihli arşivdir, yürürlük teyidi değildir: 07.12.2026'da 2023 sonu
+  Şirketler Kanunu değişikliği bile yoktu ve eski sürüm "有效" diye geliyordu. Yürürlük için
+  kullanıcının yapıştırdığı resmî metin ya da flk.npc.gov.cn (WebFetch ile boş kabuk döner;
+  yalnız bağlantı) esas alınır.
 - **wenshu erişim kısıtlı:** wenshu.court.gov.cn 2024'ten login zorunlu. Guiding Cases
   (279 adet) ve yargı yorumları için court.gov.cn/shenpan.html ücretsiz kullanılabilir;
   daha geniş içtihat araması için PKULaw (ücretli abonelik) gereklidir.

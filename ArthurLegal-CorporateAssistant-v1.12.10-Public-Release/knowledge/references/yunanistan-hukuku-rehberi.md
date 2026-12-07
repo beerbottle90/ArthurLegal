@@ -1,11 +1,7 @@
-# Yunanistan Hukuku — Kullanım Rehberi (WebFetch yöntemi)
+# Yunanistan Hukuku — Kullanım Rehberi (yalnız bağlantı)
 
-> **Custom MCP server YOK** — Yunanistan hukuku için iki açık kaynak WebFetch ile
-> kullanılır: **RAAEY** (enerji düzenleyici, EN) ve **et.gr** (Resmi Gazete arama).
-> AB-türevli mevzuat için **EUR-Lex** Yunanca/İngilizce.
->
-> **Durum:** ✅ Açık erişim — API anahtarı gerekmez. **Dil:** Yunanca (EL) birincil;
-> RAAEY ve EUR-Lex İngilizce sunar.
+> **Erişim:** yalnız bağlantı (07.12.2026). AB kaynaklı mevzuat için `eu_` araçları
+> (`eu-legislation-rehberi.md`). **Dil:** Yunanca (EL) birincil; RAAEY ve EUR-Lex İngilizce sunar.
 >
 > **[ŞİRKET ADI] neden gerekli?** Yunanistan **TAP (Trans Adriyatik Boru Hattı)** iniş/transit
 > noktasıdır — TANAP'tan gelen Azerbaycan gazı TAP üzerinden Yunanistan-Arnavutluk-İtalya
@@ -15,14 +11,35 @@
 
 ---
 
+## Durum: yalnız bağlantı (07.12.2026)
+
+Bu yargı çevresinde Arthur metin getirmez. 07.12.2026 canlı denemesinde enerji düzenleyicisi RAAEY'in İngilizce sayfaları açıldı ama kanun metni vermiyor; Resmî Gazete araması (`search.et.gr`) yalnız form döndü, Areios Pagos zaman aşımına düştü, Danıştay portalı yönlendirme döngüsüne girdi. Medeni Kanunun (ΑΚ m. 914) konsolide metni için hiçbir yol yok. Bu yüzden çevre "Rehberle" kapsam listesinden çıktı (karar A111); bu dosya yalnız bağlantı ve kavramsal not olarak durur.
+
+Soru bu çevreye dokunduğunda model:
+1. Resmî bağlantıyı verir:
+   * Resmî Gazete araması: https://search.et.gr/en/
+   * Enerji düzenleyicisi RAAEY: https://www.raaey.gr/energeia/en
+   * Areios Pagos: https://www.areiospagos.gr/
+   * Danıştay: https://www.adjustice.gr/
+2. Şu satırı aynen yazar: `UYARI: veri çekilemedi, teyidiniz gerekli: https://search.et.gr/en/`
+3. Kullanıcıdan ilgili kanun maddesini ya da karar metnini sohbete yapıştırmasını ister; analizi yalnız yapıştırılan metne dayandırır.
+4. Model bilgisinden madde metni ya da karar alıntısı yazmaz; WebFetch ile bu portalları denemez, sayfa açılsa bile metin gelmediyse "açıldı" demez.
+
+RAAEY bağlantısı enerji düzenlemesi sorularında yönlendirme olarak verilebilir; RAAEY sayfası kanun ya da karar metni yerine geçmez.
+
+Aşağıdaki notlar bağlam içindir, kaynak değildir.
+
+---
+
+
 ## Kaynak haritası
 
 | Kaynak | Tür | İçerik | Dil | Öncelik |
 |--------|-----|--------|-----|---------|
-| raaey.gr/energeia/en | WebFetch (sunucu HTML ✅) | Enerji düzenleme çerçevesi, TAP kararları | EN | P0 — [ŞİRKET ADI] odağı |
-| search.et.gr/en | WebFetch (Resmi Gazete arama ✅) | Tüm Yunan mevzuatı (ΦΕΚ) | EL + EN arayüz | P1 — tam metin |
-| EUR-Lex | WebFetch | AB-türevli Yunan uyum mevzuatı | EL + EN | P1 — AB |
-| greeklawdigest.gr | WebFetch | İngilizce konu rehberi (full-text değil) | EN | P2 — referans |
+| raaey.gr/energeia/en | Bağlantı (sayfa açılır, metin değil) | Enerji düzenleme çerçevesi | EN | bağlantı |
+| search.et.gr/en | Yalnız bağlantı (form, 07.12.2026) | Tüm Yunan mevzuatı (ΦΕΚ) | EL + EN arayüz | bağlantı |
+| EUR-Lex | `eu_` araçları | AB kaynaklı Yunan uyum mevzuatı | EL + EN | araç |
+| greeklawdigest.gr | Bağlantı | İngilizce konu rehberi (tam metin değil) | EN | bağlantı |
 
 ---
 
@@ -33,14 +50,10 @@
 **İçerik:** Elektrik, doğal gaz, YEK, petrol düzenleme çerçeveleri; TAP şebeke kodu,
 kapasite kararları, uyum programları (İngilizce). Sunucu-render ✅.
 
-```
-WebFetch:
-  URL: https://www.raaey.gr/energeia/en/res/framework/
-  prompt: "Yunanistan doğal gaz düzenleme çerçevesini ve TAP'a ilişkin kararları listele"
-```
+Bağlantı: `https://www.raaey.gr/energeia/en/res/framework/`
 
-**TAP-spesifik:** RAAEY TAP Network Code (Decision 1036/2020), Market Test çerçevesi ve
-Compliance Program kararlarını yayımlamıştır — TAP kapasite/erişim sorularında birincil kaynak.
+**TAP:** TAP kapasite ve erişim sorularında RAAEY kararları esastır; karar numarası (ör. TAP Network Code)
+07.12.2026'da çerçeve sayfasında görülmedi, doğrulanmadı. Karar metni kullanıcıdan istenir.
 
 ---
 
@@ -52,14 +65,8 @@ Compliance Program kararlarını yayımlamıştır — TAP kapasite/erişim soru
 Resmi Gazete (ΦΕΚ — Φύλλο Εφημερίδας της Κυβερνήσεως) tam metni. Ücretsiz
 (Law 3861/2010 m.7 gereği). İngilizce arama arayüzü ✅.
 
-```
-WebFetch:
-  URL: https://search.et.gr/en/
-  prompt: "[kanun no/ΦΕΚ sayısı] ile yayını bul ve tam metnini çıkar"
-```
-
-**Not:** Yunan kanun metni Yunancadır; et.gr çeviri sunmaz. Tam metin için et.gr,
-İngilizce yorum için RAAEY/greeklawdigest birlikte kullan.
+Arama form gönderimi istediği için araç dolduramaz; kullanıcı ΦΕΚ'i bulup metni yapıştırır.
+Yunan kanun metni Yunancadır; et.gr çeviri sunmaz.
 
 ---
 
@@ -69,7 +76,7 @@ WebFetch:
 |------|-------|--------|------------------|
 | **Enerji Çerçeve Kanunu** | Law 4001/2011 | et.gr / RAAEY | Gaz piyasası, şebeke erişimi |
 | **Enerji Borsası** | Law 4425/2016 | et.gr | Toptan enerji ticareti |
-| **TAP Şebeke Kodu** | RAAEY Decision 1036/2020 | RAAEY | TAP kapasite/erişim |
+| **TAP Şebeke Kodu** | RAAEY kararı (numara doğrulanmadı) | RAAEY | TAP kapasite/erişim |
 | **AB Gaz Direktifi uyumu** | 2009/73/EC ulusal uyum | EUR-Lex + et.gr | Üçüncü taraf erişimi (TPA) |
 
 ---
@@ -77,18 +84,17 @@ WebFetch:
 ## 4. Tipik kullanım pattern'ı — TAP kapasite/erişim
 
 ```
-ADIM 1: WebFetch raaey.gr/en → TAP Network Code + kapasite tahsis kararları
-ADIM 2: AB Gaz Direktifi (2009/73/EC) → EUR-Lex (eu-legislation-rehberi.md)
-ADIM 3: Ulusal uyum detayı → et.gr (Law 4001/2011)
-ADIM 4: Atıf → [GR Düzenleme — RAAEY — Decision {no} — GG.AA.YYYY]
+ADIM 1: AB Gaz Direktifi ve ilgili AB metinleri → eu_ araçları (eu-legislation-rehberi.md)
+ADIM 2: RAAEY kararı ve Law 4001/2011 → bağlantı + UYARI satırı, metni kullanıcıdan iste
+ADIM 3: Atıf → [GR Düzenleme — kullanıcı sağladı (RAAEY) — {karar} — GG.AA.YYYY]
 ```
 
 ---
 
 ## 5. Atıf disiplini
 
-- `[GR Düzenleme — RAAEY — {karar/çerçeve} — GG.AA.YYYY]` — enerji düzenleyici (İngilizce)
-- `[GR Mevzuat — et.gr ΦΕΚ {sayı/yıl} — {kanun} — GG.AA.YYYY]` — Resmi Gazete tam metni
+- `[GR Düzenleme — kullanıcı sağladı (RAAEY) — {karar/çerçeve} — GG.AA.YYYY]` — enerji düzenleyici
+- `[GR Mevzuat — kullanıcı sağladı (et.gr ΦΕΚ {sayı/yıl}) — {kanun} — GG.AA.YYYY]` — Resmi Gazete metni
 - `[GR Mevzuat — EUR-Lex — {CELEX} (Yunan uyumu) — GG.AA.YYYY]` — AB-türevli
 - `[GR — greeklawdigest — {konu}]` — İngilizce yorum (full-text değil, yönlendirme)
 
@@ -103,7 +109,7 @@ Bağlayıcı analizde Yunanca ΦΕΚ metni esas — kritik hükümde `[review]`.
   Yunan hukuk teyidi öner.
 - **NOMOS (ticari DB) ücretli:** Kapsamlı içtihat+mevzuat için NOMOS abonelik gerekir.
 - **İçtihat sınırlı:** Yunan mahkeme kararları için yapılandırılmış ücretsiz kaynak zayıf;
-  Symvoulio tis Epikrateias (Danıştay) kararları kısmen ste.gr'de.
+  Danıştay (Symvoulio tis Epikrateias) portalı 07.12.2026'da yönlendirme döngüsündeydi; Areios Pagos zaman aşımı.
 - **TAP odaklı kapsam:** Bu rehber [ŞİRKET ADI]'ın TAP ilgisine kalibre — genel Yunan ticari/şirket
   hukuku için EUR-Lex (AB uyumu) + et.gr yeterli ama derinlik sınırlı.
 
@@ -116,4 +122,4 @@ Bağlayıcı analizde Yunanca ΦΕΚ metni esas — kritik hükümde `[review]`.
 
 ---
 
-*Son güncelleme: 08.06.2026 — v1.9.0. RAAEY (EN) + et.gr (ΦΕΚ) WebFetch; TAP boru hattı odaklı.*
+*Son güncelleme: 08.06.2026, v1.9.0. 07.12.2026 canlı denemesiyle yalnız bağlantıya çevrildi (A111, T091).*

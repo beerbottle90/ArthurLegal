@@ -1,20 +1,36 @@
 # İtalya Mevzuatı & İçtihadı — Kullanım Rehberi (v1.7.0)
 
-> **Erişim tipi:** WebFetch (GET) — Normattiva doğrudan, auth yok
-> **Auth:** Yok (Normattiva OpenData + Corte Costituzionale tamamen açık)
-> **Kapsam:** İtalyan mevzuatı + Anayasa Mahkemesi; Corte di Cassazione ücretli
+> **Erişim tipi:** yalnız bağlantı (07.12.2026). WebFetch yolu yok.
 > **{{AL_KURUM}} bağlamı:** İtalyan enerji şirketleri (ENI, Enel), Avrupa M&A karşı tarafı
 
 ---
 
+## Durum: yalnız bağlantı (07.12.2026)
+
+Bu yargı çevresinde Arthur metin getirmez. 07.12.2026 canlı denemesinde Normattiva sayfası açıldı ama madde metni sayfaya JavaScript ile sonradan yükleniyor: URN adresi yalnız içindekileri verdi (Codice civile m. 2043 metni sayfada yoktu), madde yükleyicisi oturumsuz 500 döndü; açık veri arama ucu 409 ile engellendi; Anayasa Mahkemesi araması sonuçsuz form, Yargıtay massimario 403, idare yargısı adresi 404, Italgiure zaman aşımı. Bu yüzden çevre "Rehberle" kapsam listesinden çıktı (karar A111); bu dosya yalnız bağlantı ve kavramsal not olarak durur.
+
+Soru bu çevreye dokunduğunda model:
+1. Resmî bağlantıyı verir:
+   * Mevzuat: https://www.normattiva.it/
+   * Anayasa Mahkemesi: https://www.cortecostituzionale.it/
+   * Yargıtay: https://www.cortedicassazione.it/
+   * İdare yargısı: https://www.giustizia-amministrativa.it/
+2. Şu satırı aynen yazar: `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.normattiva.it/`
+3. Kullanıcıdan ilgili kanun maddesini ya da karar metnini sohbete yapıştırmasını ister; analizi yalnız yapıştırılan metne dayandırır.
+4. Model bilgisinden madde metni ya da karar alıntısı yazmaz; WebFetch ile bu portalları denemez, sayfa açılsa bile metin gelmediyse "açıldı" demez.
+
+AB kaynaklı İtalyan yükümlülükleri (yönetmelik, direktif) için `eu_` araçları çalışır (`eu-legislation-rehberi.md`).
+
+Aşağıdaki notlar bağlam içindir, kaynak değildir.
+
+---
+
+
 ## 1. Normattiva OpenData — İtalyan Mevzuatı
 
-**Resmi İtalyan konsolide mevzuat platformu. Auth yok.**
-
-URN-NİR formatı ile doğrudan erişim:
-```
-GET https://www.normattiva.it/uri-res/N2Ls?urn:nir:{tip}:{tarih};{numara}
-```
+**Resmi İtalyan konsolide mevzuat platformu.** URN adresi kullanıcıya bağlantı olarak verilir
+(07.12.2026: adres yalnız içindekileri gösteriyor, madde metni tarayıcıda yükleniyor):
+`https://www.normattiva.it/uri-res/N2Ls?urn:nir:{tip}:{tarih};{numara}`
 
 **{{AL_KURUM}} için kritik İtalyan mevzuatı:**
 
@@ -28,80 +44,40 @@ GET https://www.normattiva.it/uri-res/N2Ls?urn:nir:{tip}:{tarih};{numara}
 | Decreto Legislativo GDPR uyumu | `urn:nir:stato:decreto.legislativo:2018-08-10;101` |
 | Codice del Lavoro (İş kanunu toplamı) | Ayrı arama gerekli |
 
-**Normattiva REST API arama:**
-```
-GET https://dati.normattiva.it/ricercaAtto?testoSearch={sorgu}&tipoAtto=DECRETO_LEGISLATIVO&annoVigore={YIL}
-```
-
-**Madde bazlı erişim:**
-```
-WebFetch("https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art1299",
-         "Codice Civile m.1299 rücu hakkı")
-```
 
 ---
 
-## 2. Corte Costituzionale — SPARQL (Auth Yok, CC BY-SA)
+## 2. Corte Costituzionale
 
-**20.000+ karar, 1956'dan bugüne. SPARQL endpoint.**
-
-```
-POST https://dati.cortecostituzionale.it/sparql
-Content-Type: application/sparql-query
-Accept: application/sparql-results+json
-
-SELECT ?decision ?date ?text WHERE {
-  ?decision a :Sentenza .
-  ?decision :hasTopic "energia" .
-  ?decision :date ?date .
-} ORDER BY DESC(?date) LIMIT 10
-```
-
-HTML araması (daha pratik):
-```
-WebFetch("https://www.cortecostituzionale.it/actionPronuncia.do?select_pronunce=sentenze_2024&tema={sorgu}",
-         "Enerji vergisi anayasallık kararları")
-```
+Kararlar: `https://www.cortecostituzionale.it/` (bağlantı). 07.12.2026'da HTML araması sonuçsuz form
+döndü; SPARQL ucu (`dati.cortecostituzionale.it`) denenmedi.
 
 ---
 
 ## 3. Corte di Cassazione (Yargıtay) — Sınırlı Erişim
 
-⚠️ **Italgiure** (tam metin veritabanı) **ücretli abonelik** gerektirir.
-
-Ücretsiz seçenekler:
-- **DeJure (Giuffré)** — kısmi ücretsiz erişim: `https://www.iusexplorer.it/`
-- **Massimario** (özet kararlar): `https://www.cortedicassazione.it/corte-di-cassazione/massimario-e-ruolo/`
-- **Giustizia Amministrativa** (TAR/Consiglio di Stato) — tamamen ücretsiz:
-  ```
-  WebFetch("https://www.giustizia-amministrativa.it/rito_sentenze_adunanza_plenaria.html",
-           "Son Adunanza Plenaria kararları")
-  ```
+Bağlantılar (07.12.2026'da hiçbiri karar metni vermedi):
+- **Italgiure** (tam metin veri tabanı): `https://www.italgiure.giustizia.it/` (zaman aşımı; ücretli olduğu doğrulanmadı)
+- **Massimario** (özet kararlar): `https://www.cortedicassazione.it/` (403 güvenlik duvarı)
+- **Giustizia Amministrativa** (TAR, Consiglio di Stato): `https://www.giustizia-amministrativa.it/`
 
 ---
 
 ## 4. MISE / MASE — Enerji Bakanlığı Kararları
 
-İtalyan enerji düzenleyici kararları:
-```
-WebFetch("https://www.mase.gov.it/energia/mercato-del-gas-naturale",
-         "İtalya doğal gaz piyasası düzenlemeleri")
-```
-
-**ARERA** (enerji düzenleyicisi — İtalya EPDK'sı):
-```
-WebFetch("https://www.arera.it/it/inglese/arera_en.htm",
-         "ARERA son tarife ve lisans kararları")
-```
+İtalyan enerji düzenleyici kararları (bağlantı; 07.12.2026'da denenmedi):
+- MASE: `https://www.mase.gov.it/`
+- **ARERA** (enerji düzenleyicisi, İtalya'nın EPDK'sı): `https://www.arera.it/`
 
 ---
 
 ## Atıf formatı
 
 ```
-[IT Mevzuat — {Kanun adı} Art.{no} — Normattiva — GG.AA.YYYY]
-[Corte Cost. — Sentenza n.{no}/{YIL} — GG.AA.YYYY]
-[Cass. — Sez.{daire} — n.{no}/{YIL} — GG.AA.YYYY]
+[IT Mevzuat — kullanıcı sağladı — {Kanun adı} Art.{no} — GG.AA.YYYY]
+[Corte Cost. — kullanıcı sağladı — Sentenza n.{no}/{YIL} — GG.AA.YYYY]
+[Cass. — kullanıcı sağladı — Sez.{daire} — n.{no}/{YIL} — GG.AA.YYYY]
+Metin yapıştırılmadıysa: {kanun adı + madde} ardından UYARI satırı.
 ```
 
 ---
@@ -113,4 +89,4 @@ WebFetch("https://www.arera.it/it/inglese/arera_en.htm",
 - İtalya **GDPR uygulama otoritesi Garante** en aktif AB DPA'larından biri
 - **Avrupa Enerji Şartı (ECT)** davalarında İtalyan tahkim precedenti: CourtListener + ICSID
 
-*Son güncelleme: 29.05.2026 — v1.7.0. Normattiva + Corte Costituzionale entegrasyonu.*
+*Son güncelleme: 29.05.2026, v1.7.0. 07.12.2026 canlı denemesiyle yalnız bağlantıya çevrildi (A111, T091).*

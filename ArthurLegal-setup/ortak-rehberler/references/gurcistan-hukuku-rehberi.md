@@ -32,6 +32,8 @@
 **Lisans:** Hükümet portalı, kamu erişimi açık
 **İçerik:** Kanunlar, cumhurbaşkanlığı/hükümet kararnameleri, bakanlık emirleri, konsolide metinler
 **Format:** Sunucu-render HTML (SPA değil) — WebFetch tam metin döndürür ✅. PDF + .doc export de var.
+**Hız:** robots.txt `Crawl-delay: 10` istiyor: matsne'ye iki istek arasında en az 10 sn beklenir,
+aynı anda tek istek. 07.12.2026 denemesinde Medeni Kanun m. 992 EN ve KA doğru ve güncel geldi.
 
 ### URI şeması
 
@@ -63,7 +65,7 @@ WebFetch:
 | **Petrol & Gaz** | Law of Georgia on Oil and Gas (1999) | `18424` | BTC/SCP transit, upstream lisans |
 | **Elektrik & Doğal Gaz (mülga)** | Law on Electricity and Natural Gas (1997) | `31744` | matsne kaydında geçerlilik sonu 27.12.2019; yalnız tarihsel işlemler için. Güncel çerçeve alt satırdaki kanundur |
 | **Enerji & Su Temini** | Law on Energy and Water Supply (2019) | `4747785` | Yeni enerji çerçeve kanunu, GNERC düzenleme |
-| **Çevre Etki İzni** | Law on Environmental Impact Permits | `20206` | Boru hattı projeleri ÇED |
+| **Çevre Etki İzni (mülga)** | Law on Environmental Impact Permits | `20206` | matsne kaydında "Expiration Date 01/01/2018": yürürlükte değil, yalnız tarihsel işlemler için. Yerine geçen Çevresel Değerlendirme Kanunnamesidir (Environmental Assessment Code; matsne kimliği doğrulanmadı, arama ile bulunur) |
 | **Demiryolu Kodu** | Railway Code of Georgia | `14404` | Ham petrol demiryolu taşıma (alternatif) |
 
 > ID bilinmiyorsa: `https://matsne.gov.ge/en/document/view/` ana sayfasından arama
@@ -86,7 +88,8 @@ Boru hattı/gaz dağıtım lisans şartları için kullanılabilir.
 ```
 ADIM 1: WebFetch matsne /en/document/view/18424 (Petrol ve Gaz Kanunu)
         → transit boru hattı tanımı, devlet hakları, lisans rejimi
-ADIM 2: Çevre izni (20206) — boru hattı ÇED yükümlülükleri
+ADIM 2: ÇED yükümlülükleri: Çevresel Değerlendirme Kanunnamesi (matsne'de arama ile;
+        20206 sayılı eski Çevre Etki İzni Kanunu 01.01.2018'de yürürlükten kalktı)
 ADIM 3: Atıf → [GE Mevzuat — matsne.gov.ge — {kanun} — GG.AA.YYYY]
 ```
 
@@ -115,7 +118,9 @@ ADIM 3: Türk hukuku ile kıyas gerekiyorsa → EPDK rehberi
 
 - **İngilizce çeviri her kanunda yok** veya güncel olmayabilir — Gürcüce metin bağlayıcı.
 - **İçtihat sınırlı:** matsne mevzuat odaklı; Gürcü mahkeme kararları için ayrı portal
-  (supremecourt.ge) sınırlı erişim. Ticari uyuşmazlık çoğunlukla tahkim (sözleşme seçimi).
+  (supremecourt.ge) 07.12.2026'da "test modunda", kararlar sayfası boş: karar yolu yok.
+  Karar gerekiyorsa `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.supremecourt.ge/`
+  yazılır ve kullanıcıdan karar metni istenir. Ticari uyuşmazlık çoğunlukla tahkim (sözleşme seçimi).
 - **Transit anlaşmaları gizli:** BTC/SCP devletlerarası anlaşmaları (host government agreement)
   matsne'de tam yayımlanmamış olabilir — {{AL_KURUM}} iç arşivi + dış vekil gerekir.
 
@@ -125,6 +130,8 @@ ADIM 3: Türk hukuku ile kıyas gerekiyorsa → EPDK rehberi
 
 - Bu rehber **v1.9.0** (*Boru Hattı Koridoru*) ile eklendi (18. yargı çevresi).
 - matsne.gov.ge erişimi 08.06.2026'da test edildi ✅ (Petrol&Gaz + Elektrik&Gaz kanunları EN).
+- 07.12.2026 canlı denemesi: Medeni Kanun (31702) EN ve KA, 18424 ve 4747785 (son konsolide 28.10.2026)
+  geldi; 20206 mülga; Crawl-delay 10 eklendi; Yüksek Mahkeme karar sayfası boş.
 
 ---
 
