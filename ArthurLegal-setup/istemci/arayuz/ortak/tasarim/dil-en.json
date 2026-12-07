@@ -1232,5 +1232,7 @@
  "EPDK sicilinde hangi lisans türünün arandığını yazın, örneğin “{0}” ya da “{1}”.": "Write which licence type to look up in the EPDK register, for example “{0}” or “{1}”.",
  "TİTCK'nin bu listesinde ürün, firma ya da etkin madde adıyla aranır; isteğe ekleyin, örneğin “{0}”.": "This TİTCK list is searched by product, company or active substance; add one to your request, for example “{0}”.",
  "{0} görüş geldi{1}": "{0} opinions received{1}",
- "{0} genelge geldi{1}": "{0} circulars received{1}"
+ "{0} genelge geldi{1}": "{0} circulars received{1}",
+ "KİK kurul kararları": "KİK board decisions",
+ "KİK (Kamu İhale Kurulu)": "KİK (Public Procurement Board)"
 }

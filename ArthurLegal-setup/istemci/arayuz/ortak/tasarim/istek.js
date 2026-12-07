@@ -7,7 +7,7 @@
 // her zaman durur. Kurum adı geçse de istek mevzuat soruyorsa ("Rekabetin Korunması Hakkında Kanun", "KVKK m. 5")
 // mevzuata gider.
 //
-// Kurum listesi (T075, A79; T094): yerleşik 39 kaynak aşağıda (BILGI), 29'u karar ya da kayıt verir, 10'u yalnız resmî
+// Kurum listesi (T075, A79; T094): yerleşik 40 kaynak aşağıda (BILGI), 29'u karar ya da kayıt verir, 11'i yalnız resmî
 // sayfa bağlantısı verir; masa açılınca sunucunun tr_kurum_listesi cevabı listeyiGuncelle ile üstüne yazılır
 // (bağlantı, parametreler, kaynak türü). Sunucuda olup burada olmayan bir kurum kısa adıyla eklenir; ikisinde de
 // olmayan kurumu çözücü uydurmaz.
@@ -18,7 +18,7 @@ const ISTEK = (() => {
   const katla = (s) => [...kucuk(s)].map((h) => HARF[h] || h).join("");
 
   // Yerleşik kurum listesi: sunucunun tr_kurum_listesi cevabının kopyası (06.12.2026, 19 kaynak; 07.12.2026 T094 ile
-  // 3. dalga kurumları T070 ve spor kurulları T071, 39 kaynak). ad ekranda görünen kısa ad, grup İzleme ekranındaki öbek,
+  // 3. dalga kurumları T070, spor kurulları T071 ve KİK T093, 40 kaynak). ad ekranda görünen kısa ad, grup İzleme ekranındaki öbek,
   // params sunucunun search_params alanı (gönderilen parametre yalnız bunlardan biri), kaynak sunucunun tur alanı:
   // "canlı", "yerel indeks", ikisi, "canlı sicil" (EPDK lisans sicili) ya da "yalnız bağlantı" (sunucu istek
   // göndermez, resmî sayfaları ve nedenini döner; masada canlı aranan kurum gibi görünmez).
@@ -43,6 +43,7 @@ const ISTEK = (() => {
       ["query", "ozelge_no", "kanun_id", "date_from", "date_to", "page", "page_size"]],
     ["titck", "TİTCK", "piyasa", "https://www.titck.gov.tr/mevzuat/liste/genelge", "canlı + yerel indeks", ["tur", "query", "year", "page", "limit"]],
     ["kgk", "KGK", "piyasa", "https://www.kgk.gov.tr/DynamicContentDetail/5115/Kurul-Kararlar%C4%B1", "canlı", ["query", "year", "page", "limit"]],
+    ["kik", "KİK (Kamu İhale Kurulu)", "piyasa", "https://ekapv2.kik.gov.tr/sorgulamalar/kurul-kararlari", "yalnız bağlantı", []],
     ["kvkk", "KVKK", "haklar", "https://www.kvkk.gov.tr/Icerik/5406/kurul-karar-ozetleri", "canlı + yerel indeks", ["query", "scan_pages", "limit"]],
     ["tihek", "TİHEK", "haklar", "https://www.tihek.gov.tr/kategori/pages/kararlar", "canlı",
       ["query", "year", "year_from", "year_to", "sonuc", "page", "limit"]],
@@ -142,6 +143,10 @@ const ISTEK = (() => {
     // 3. dalga kurumları (T070, T094).
     { anahtar: "titck", ifadeler: [["titck"], ["turkiye", "ilac"], ["ilac", "ve", "tibbi", "cihaz"]] },
     { anahtar: "kgk", ifadeler: [["kgk"], ["kamu", "gozetimi"], ["muhasebe", "ve", "denetim", "standart"]] },
+    // KİK (T093, A123): yalnız bağlantı. "Kamu İhale Kanunu" mevzuat isteğidir, kuruma gitmez (yalniz_kararla).
+    { anahtar: "kik", ifadeler: [["kik"], ["kamu", "ihale", "kurul"], ["kamu", "ihale", "kurum"], ["ihale", "kurul"], ["itirazen", "sikayet"],
+      ["ekap"], ["ihale", "yasak"]] },
+    { anahtar: "kik", ifadeler: [["kamu", "ihale"]], yalniz_kararla: true },
     { anahtar: "bedk", ifadeler: [["bedk"], ["bilgi", "edinme", "degerlendirme"]] },
     { anahtar: "bedk", ifadeler: [["bilgi", "edinme"]], yalniz_kararla: true },
     { anahtar: "csgb_tsg", ifadeler: [["toplu", "sozlesme", "gorus"], ["toplu", "is", "sozlesmesi", "gorus"], ["csgb"],
@@ -154,6 +159,7 @@ const ISTEK = (() => {
     ...["cas", "fiba_bat", "isvicre_federal"].map((anahtar) => ({ anahtar, ifadeler: [["mahkeme"]], tuket: true })),
     { anahtar: "epdk_sicil", ifadeler: [["epdk"], ["lisans"], ["sicil"]], tuket: true },
     { anahtar: "csgb_tsg", ifadeler: [["toplu", "is", "sozlesme"], ["toplu", "sozlesme"], ["csgb"]], tuket: true },
+    { anahtar: "kik", ifadeler: [["kamu", "ihale"], ["kamu"], ["kurum"], ["kurul"]], tuket: true },
   ];
   const AD = Object.fromEntries(BILGI.map((k) => [k.anahtar, k.ad]));
   const bilgi = (anahtar) => BILGI.find((k) => k.anahtar === anahtar) || null;
