@@ -36,7 +36,7 @@ def _claude_md(profil: str, surum: str, firma: str) -> str:
     ad = ortak.PROFILLER[profil]
     buro = ("\nBüro kuralları `buro/` klasöründedir; paketle çelişirse büro kuralı geçerlidir.\n" if firma else "")
     return (
-        f"# Arthur — {ad}\n\n"
+        f"# Arthur: {ad}\n\n"
         f"Bu klasör Arthur {ad} asistanının proje klasörüdür (paket {surum}"
         + (f", büro: {firma}" if firma else "") + ").\n\n"
         "1. `arthurlegal_talimat` aracı görünüyorsa, cevap vermeden önce onu "

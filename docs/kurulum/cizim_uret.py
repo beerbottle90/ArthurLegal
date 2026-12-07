@@ -682,11 +682,11 @@ def main() -> int:
         sys.stdout.reconfigure(encoding="utf-8")
     ciktilar = {
         "indir-dugmesi.svg": dugme("Windows için indir · Download for Windows",
-                                   "Arthur kurulumu · installer (.exe) — hep en güncel · always the latest",
+                                   "Arthur kurulumu · installer (.exe), hep en güncel · always the latest",
                                    "Windows için indir · Download for Windows: ArthurLegal-Kurulum.exe, her zaman en "
                                    "güncel sürüm · always the latest version"),
         "indir-dugmesi-mac.svg": dugme("Mac için indir · Download for Mac",
-                                       "Arthur kurulumu · installer (.pkg) — Apple Silicon · Intel · macOS 11+",
+                                       "Arthur kurulumu · installer (.pkg), Apple Silicon · Intel · macOS 11+",
                                        "Mac için indir · Download for Mac: ArthurLegal-Kurulum.pkg, her zaman en güncel "
                                        "sürüm · always the latest version"),
     }
