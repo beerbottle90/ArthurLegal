@@ -824,7 +824,7 @@ justify building an MCP server, and which already have a good enough public API.
 
 <a id="setup-361"></a>
 
-## Setup 3.6.1: the module screen scrolls, tools come preselected, 19 institutions on the desk (2026-12-06)
+## Setup 3.6.1: the module screen scrolls, tools come preselected, 19 institutions on the desk, desk history kept (2026-12-06)
 
 **Fixed: module screen.** In 3.6.0 the setup module screen did not fit and the last row was cut off. The screen is now
 one list that scrolls with the mouse wheel, the scroll bar and the keyboard. Tapu, ArthurMask and Memory come
@@ -835,7 +835,20 @@ applies to the zip setup and the Mac installer.
 Opus 5.5 Extra effort recommendation for ideal results. The board decisions and Monitoring screens know all 19
 institutions on the server. Workflows add an institution and board decision research flow; it works with every institution on the server and is also in the Claude and ChatGPT plugins.
 
-Desk 3.6.1. How it arrives: the updater installs 3.6.1 on Windows and on a Mac by itself; installed packages stay the
+**Legislation.** A legislation article shows the last amendment worked into the text. For an opinion, a petition or an
+"is it current" question the Official Gazette is searched for amendments published later and not yet worked in; when
+they conflict the Gazette prevails. Legislation not found on mevzuat.gov.tr is sought in the Official Gazette, with a
+mevzuat.gov.tr link to check.
+
+**Desk history.** Desk history now lives outside the program folder, in `.arthurlegal\masa-gecmisi` under your user
+folder; the update moves the old records there by itself. Uninstalling and reinstalling keeps it; the uninstaller asks
+whether to delete it too and deletes nothing unless you say yes.
+
+**ArthurMask 1.5.2.** Case numbers written with a label in the header are masked in more forms: label and number on
+separate lines, the dashed form, UYAP's short labels, a no break space in the label. A dotted short label that may be a
+precedent citation is asked in the Uncertain items list.
+
+Desk 3.6.1, ArthurMask 1.5.2. How it arrives: the updater installs 3.6.1 on Windows and on a Mac by itself; installed packages stay the
 same and the update asks nothing; the change applies after Claude Desktop is restarted.
 
 **Türkçe:** Düzeltildi: 3.6.0'da kurulumun modül ekranı sığmıyordu, son satır kesiliyordu. Ekran artık fare
@@ -843,7 +856,15 @@ tekerleği, kaydırma çubuğu ve klavyeyle kayan tek bir listedir. Tapu, Arthur
 açılışta önden işaretli gelir; istemediğinizin işaretini kaldırırsınız, kurulmaz. Zip kurulumu ve Mac kurulumu da aynı
 kurala uyar. Masa Claude Desktop'ta tek satırlık mesajla açılır. Model ekranı ve başlangıç sayfası ideal sonuç için
 Opus 5.5 Extra efor önerisini de gösterir. Kurul kararları ve İzleme ekranları sunucudaki 19 kurumun hepsini tanır;
-İş akışlarına kurum ve kurul kararı araştırması akışı eklendi; sunucudaki bütün kurumlarla çalışır, Claude ve ChatGPT eklentisinde de var. Masa 3.6.1.
+İş akışlarına kurum ve kurul kararı araştırması akışı eklendi; sunucudaki bütün kurumlarla çalışır, Claude ve ChatGPT eklentisinde de var. Mevzuat maddesinde metne
+işlenen son değişiklik görünür; görüş, dilekçe ya da "güncel mi" sorusunda Resmî Gazete'de sonradan yayımlanmış, metne
+henüz işlenmemiş değişiklik aranır, çelişkide Resmî Gazete esas alınır; mevzuat.gov.tr'de bulunamayan mevzuat Resmî
+Gazete'de aranır, teyit için mevzuat.gov.tr bağlantısı verilir. Masa geçmişi artık program klasörünün dışında,
+kullanıcı klasörünüzdeki `.arthurlegal\masa-gecmisi` içinde durur; güncelleme eski kayıtları oraya kendisi taşır.
+Kaldırıp yeniden kurunca geçmiş kalır; kaldırıcı onun da silinip silinmeyeceğini sorar, siz evet demedikçe silmez.
+ArthurMask 1.5.2: başlıkta etiketle yazılan dosya numaraları daha çok biçimde maskelenir (etiket ve numara ayrı
+satırda, çizgili yazım, UYAP'ın kısa etiketleri, etikette bölünmez boşluk); emsal atfı olabilecek noktalı kısa etiket
+"Emin olunamayanlar" listesinde sorulur. Masa 3.6.1, ArthurMask 1.5.2.
 Güncelleyici 3.6.1 sürümünü Windows'ta ve Mac'te kendisi kurar; paketleriniz aynı kalır, güncelleme soru sormaz;
 değişiklik Claude Desktop yeniden açılınca geçerli olur.
 
@@ -852,7 +873,15 @@ artıq siçan təkəri, sürüşdürmə zolağı və klaviatura ilə sürüşən
 kimlikdə və hər açılışda əvvəlcədən işarəli gəlir; istəmədiyinizin işarəsini götürürsünüz, quraşdırılmır. Zip
 quraşdırması və Mac quraşdırması da eyni qaydaya uyur. Masa Claude Desktop'da bir sətirlik mesajla açılır. Model
 ekranı və başlanğıc səhifəsi ideal nəticə üçün Opus 5.5 Extra səy tövsiyəsini də göstərir. Qurum qərarları və İzləmə
-ekranları serverdəki 19 qurumun hamısını tanıyır; İş axınlarına qurum qərarları üzrə araşdırma axını əlavə edildi; serverdəki bütün qurumlarla işləyir, Claude və ChatGPT plaginində də var. Masa 3.6.1. Yeniləyici 3.6.1 versiyasını Windows və Mac üzərində özü quraşdırır;
+ekranları serverdəki 19 qurumun hamısını tanıyır; İş axınlarına qurum qərarları üzrə araşdırma axını əlavə edildi; serverdəki bütün qurumlarla işləyir, Claude və ChatGPT plaginində də var. Qanunvericilik maddəsində
+mətnə işlənən son dəyişiklik görünür; rəy, ərizə və ya "aktualdırmı" sualında Rəsmi Qəzetdə sonradan dərc olunmuş,
+mətnə hələ işlənməmiş dəyişiklik axtarılır, ziddiyyətdə Rəsmi Qəzet əsas götürülür; mevzuat.gov.tr'də tapılmayan
+qanunvericilik Rəsmi Qəzetdə axtarılır, təsdiq üçün mevzuat.gov.tr keçidi verilir. Masa tarixçəsi artıq proqram
+qovluğundan kənarda, istifadəçi qovluğunuzdakı `.arthurlegal\masa-gecmisi` içində saxlanılır; yeniləmə köhnə qeydləri
+ora özü köçürür. Silib yenidən quraşdıranda tarixçə qalır; silmə proqramı onun da silinib silinməyəcəyini soruşur,
+siz bəli deməsəniz silmir. ArthurMask 1.5.2: başlıqda etiketlə yazılan iş nömrələri daha çox formada maskalanır
+(etiket və nömrə ayrı sətirdə, xətli yazılış, UYAP'ın qısa etiketləri, etiketdə bölünməz boşluq); presedent istinadı
+ola biləcək nöqtəli qısa etiket "Əmin olunmayanlar" siyahısında soruşulur. Masa 3.6.1, ArthurMask 1.5.2. Yeniləyici 3.6.1 versiyasını Windows və Mac üzərində özü quraşdırır;
 paketləriniz eyni qalır, yeniləmə sual vermir; dəyişiklik Claude Desktop yenidən açılanda qüvvəyə minir.
 
 <a id="setup-360"></a>
