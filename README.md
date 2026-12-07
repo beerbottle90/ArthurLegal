@@ -102,7 +102,7 @@ yaradığı yazar ve ilk kurulumda hiçbir kutu işaretli gelmez. En az bir pake
 |---|---|
 | **Hukuk Bürosu** | Avukatlar ve hukuk büroları |
 | **Kurumsal Asistan** | Şirket hukuk birimleri |
-| **Courthouse** | Hâkim ve kalem ([Courthouse sayfası](ArthurLegal-Courthouse-v1.2.8-Public-Release/)) |
+| **Courthouse** | Hâkim ve kalem ([Courthouse sayfası](ArthurLegal-Courthouse-v1.2.9-Public-Release/)) |
 | **Akademisyen** | Hukuk akademisyenleri |
 | **ArthurLegal Tapu** | Ada/parsel ya da yer adıyla canlı parsel bilgisi, kroki ve harç |
 | **ArthurMask** | Belgeleri yapay zekâya (Claude ya da ChatGPT) vermeden önce bu bilgisayarda maskeler (yaklaşık 1 GB indirilir). Hukuk Bürosu ya da Kurumsal ile birlikte seçilirse Windows'ta [UYAP Dashboard](#uyap) da gelir |
@@ -343,7 +343,7 @@ description under it, and nothing is ticked on a first installation. At least on
 |---|---|
 | **Law Firm** | Lawyers and law firms |
 | **Corporate Assistant** | In-house legal teams |
-| **Courthouse** | Judges and court clerks (Turkish procedure; [Courthouse page](ArthurLegal-Courthouse-v1.2.8-Public-Release/), in Turkish) |
+| **Courthouse** | Judges and court clerks (Turkish procedure; [Courthouse page](ArthurLegal-Courthouse-v1.2.9-Public-Release/), in Turkish) |
 | **Academician** | Legal academics |
 | **ArthurLegal Tapu** | Live Turkish land-registry parcels by block/parcel or place name, with sketch and fees |
 | **ArthurMask** | Masks documents on this computer before the AI (Claude or ChatGPT) sees them (about 1 GB download). Ticked together with Law Firm or Corporate, it also brings the [UYAP Dashboard](#uyap-en) on Windows |
@@ -630,14 +630,14 @@ question is one workflow, not four.
 
 | Profile | Current version | For | Scope |
 |---|---|---|---|
-| **Corporate Assistant** | **[v1.12.9](ArthurLegal-CorporateAssistant-v1.12.9-Public-Release/)** | In-house legal teams | 12 practice areas · 28 jurisdictions · one primary MCP connector (Türkiye + 12 jurisdictions + land registry) · 104 knowledge files · ArthurMask local privacy gate |
-| **Law Firm Assistant** | **[v1.12.10](ArthurLegal-Law-Firm-v1.12.10-Public-Release/)** | Law firms, 0 to 30 staff | 16 practice areas · 28 jurisdictions · one primary MCP connector (Türkiye + 12 jurisdictions + land registry) · 129 knowledge files · ArthurMask local privacy gate |
-| Academician | [v1.1.9](ArthurLegal-Academician-v1.1.9-Public-Release/) | Legal academics | Publication strategy, journal selection, associate-professorship track, ethics board · installer module (Windows, macOS) |
-| **Courthouse** | **[v1.2.8](ArthurLegal-Courthouse-v1.2.8-Public-Release/)** | Judges and court clerks | 12 plugins, 56 skills · 10 court-type profiles · 7 reminder watchers · neutral drafts for the judge or panel to approve · installer module (Windows, macOS) · ArthurMask local privacy gate |
+| **Corporate Assistant** | **[v1.12.10](ArthurLegal-CorporateAssistant-v1.12.10-Public-Release/)** | In-house legal teams | 12 practice areas · 28 jurisdictions · one primary MCP connector (Türkiye + 12 jurisdictions + land registry) · 104 knowledge files · ArthurMask local privacy gate |
+| **Law Firm Assistant** | **[v1.12.11](ArthurLegal-Law-Firm-v1.12.11-Public-Release/)** | Law firms, 0 to 30 staff | 16 practice areas · 28 jurisdictions · one primary MCP connector (Türkiye + 12 jurisdictions + land registry) · 129 knowledge files · ArthurMask local privacy gate |
+| Academician | [v1.1.10](ArthurLegal-Academician-v1.1.10-Public-Release/) | Legal academics | Publication strategy, journal selection, associate-professorship track, ethics board · installer module (Windows, macOS) |
+| **Courthouse** | **[v1.2.9](ArthurLegal-Courthouse-v1.2.9-Public-Release/)** | Judges and court clerks | 12 plugins, 56 skills · 10 court-type profiles · 7 reminder watchers · neutral drafts for the judge or panel to approve · installer module (Windows, macOS) · ArthurMask local privacy gate |
 
 <h3 id="courthouse">Courthouse</h3>
 
-Hâkim ve kalem için paket; güncel sürüm **[Courthouse v1.2.8](ArthurLegal-Courthouse-v1.2.8-Public-Release/)** (Türkçe sayfa). · Package for judges and court clerks; current version **[Courthouse v1.2.8](ArthurLegal-Courthouse-v1.2.8-Public-Release/)** (page in Turkish). Bu bölümün bağlantısı sürüm değişse de aynı kalır: https://github.com/beerbottle90/ArthurLegal#courthouse
+Hâkim ve kalem için paket; güncel sürüm **[Courthouse v1.2.9](ArthurLegal-Courthouse-v1.2.9-Public-Release/)** (Türkçe sayfa). · Package for judges and court clerks; current version **[Courthouse v1.2.9](ArthurLegal-Courthouse-v1.2.9-Public-Release/)** (page in Turkish). Bu bölümün bağlantısı sürüm değişse de aynı kalır: https://github.com/beerbottle90/ArthurLegal#courthouse
 
 The two flagship packages (Corporate, Law Firm) are multi-jurisdictional. The
 Academician and Courthouse packages are built around Turkish academic-promotion
@@ -848,6 +848,10 @@ whether to delete it too and deletes nothing unless you say yes.
 separate lines, the dashed form, UYAP's short labels, a no break space in the label. A dotted short label that may be a
 precedent citation is asked in the Uncertain items list.
 
+**Packages.** Law Firm 1.12.11, Corporate Assistant 1.12.10, Courthouse 1.2.9, Academician 1.1.10, Professional and
+Personal 1.0.1. The system instructions changed only in their version lines, so there is no need to paste them again;
+earlier versions are in `arsiv/`. Plugins: Claude 1.12.43, ChatGPT 1.12.34.
+
 Desk 3.6.1, ArthurMask 1.5.2. How it arrives: the updater installs 3.6.1 on Windows and on a Mac by itself; installed packages stay the
 same and the update asks nothing; the change applies after Claude Desktop is restarted.
 
@@ -864,7 +868,10 @@ kullanıcı klasörünüzdeki `.arthurlegal\masa-gecmisi` içinde durur; güncel
 Kaldırıp yeniden kurunca geçmiş kalır; kaldırıcı onun da silinip silinmeyeceğini sorar, siz evet demedikçe silmez.
 ArthurMask 1.5.2: başlıkta etiketle yazılan dosya numaraları daha çok biçimde maskelenir (etiket ve numara ayrı
 satırda, çizgili yazım, UYAP'ın kısa etiketleri, etikette bölünmez boşluk); emsal atfı olabilecek noktalı kısa etiket
-"Emin olunamayanlar" listesinde sorulur. Masa 3.6.1, ArthurMask 1.5.2.
+"Emin olunamayanlar" listesinde sorulur. Paketler: Hukuk Bürosu 1.12.11, Kurumsal 1.12.10, Courthouse 1.2.9,
+Akademisyen 1.1.10, Profesyonel ve Bireysel 1.0.1; sistem talimatlarında yalnız sürüm satırları değişti, yeniden
+yapıştırmak gerekmez; önceki sürümler `arsiv/` klasöründe. Eklentiler: Claude 1.12.43, ChatGPT 1.12.34. Masa 3.6.1,
+ArthurMask 1.5.2.
 Güncelleyici 3.6.1 sürümünü Windows'ta ve Mac'te kendisi kurar; paketleriniz aynı kalır, güncelleme soru sormaz;
 değişiklik Claude Desktop yeniden açılınca geçerli olur.
 
@@ -881,7 +888,10 @@ qovluğundan kənarda, istifadəçi qovluğunuzdakı `.arthurlegal\masa-gecmisi`
 ora özü köçürür. Silib yenidən quraşdıranda tarixçə qalır; silmə proqramı onun da silinib silinməyəcəyini soruşur,
 siz bəli deməsəniz silmir. ArthurMask 1.5.2: başlıqda etiketlə yazılan iş nömrələri daha çox formada maskalanır
 (etiket və nömrə ayrı sətirdə, xətli yazılış, UYAP'ın qısa etiketləri, etiketdə bölünməz boşluq); presedent istinadı
-ola biləcək nöqtəli qısa etiket "Əmin olunmayanlar" siyahısında soruşulur. Masa 3.6.1, ArthurMask 1.5.2. Yeniləyici 3.6.1 versiyasını Windows və Mac üzərində özü quraşdırır;
+ola biləcək nöqtəli qısa etiket "Əmin olunmayanlar" siyahısında soruşulur. Paketlər: Hüquq Bürosu 1.12.11, Korporativ 1.12.10, Courthouse 1.2.9,
+Akademik 1.1.10, Peşəkar və Fərdi 1.0.1; sistem təlimatlarında yalnız versiya sətirləri dəyişdi, yenidən yapışdırmaq
+lazım deyil; əvvəlki versiyalar `arsiv/` qovluğundadır. Plaginlər: Claude 1.12.43, ChatGPT 1.12.34. Masa 3.6.1,
+ArthurMask 1.5.2. Yeniləyici 3.6.1 versiyasını Windows və Mac üzərində özü quraşdırır;
 paketləriniz eyni qalır, yeniləmə sual vermir; dəyişiklik Claude Desktop yenidən açılanda qüvvəyə minir.
 
 <a id="setup-360"></a>

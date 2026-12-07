@@ -27,10 +27,10 @@
     "sha256": "4acbed6dd1c744b0376e3b1cf57ce906f9dc9e95e68824584c8099a63025a3c3"
   },
   "mask": {
-    "surum": "1.5.1",
-    "url": "https://github.com/beerbottle90/ArthurLegal/releases/download/arthur-mask/ArthurMask-Kurulum-1.5.1.exe",
-    "sha256": "3b019d881959205359c5b417ffa4f4ada707a74fb2c7a2a6cf81ac973a33a7e4",
-    "boyut": 1059575559
+    "surum": "1.5.2",
+    "url": "https://github.com/beerbottle90/ArthurLegal/releases/download/arthur-mask/ArthurMask-Kurulum-1.5.2.exe",
+    "sha256": "6c281b86e1280cb74c662fa7d999ad5fcb49836a264e0bd80dae7be1cf5c696a",
+    "boyut": 1059615022
   },
   "mask_macos": {
     "surum": "1.5.1",

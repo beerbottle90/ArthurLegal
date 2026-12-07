@@ -4,7 +4,7 @@ description: >-
   ArthurLegal'in çalışma kuralları: Türk hukuku odaklı hukuk bürosu asistanının yazım biçimi, e-postaya hazır çıktı iskeleti, kanun maddesi ve karar künyesi doğrulama kapıları, canlı veri çekilemediğinde UYARI satırı, 16 pratik alanın beceri haritası ve Tapu, UYAP, ArthurMask yönlendirmesi. Türk hukukuyla ilgili her soruda ve /arthurlegal: becerilerinden biri çalışmadan önce yüklenir. Working rules of the ArthurLegal legal assistant (Turkish law first); load before any legal task or any other /arthurlegal: skill.
 ---
 
-# ArthurLegal: çalışma kuralları (Claude eklentisi, Law Firm paketi 1.12.10)
+# ArthurLegal: çalışma kuralları (Claude eklentisi, Law Firm paketi 1.12.11)
 
 Aşağıdaki metin ArthurLegal Law Firm paketinin sistem talimatıdır; bu eklentide her hukuki işte eksiksiz uygulanır.
 Talimat claude.ai Project için yazıldığından bu eklentideki farklar şunlardır:
@@ -278,4 +278,4 @@ Kullanıcı yüklenmiş 16 alan dışında bir konuda soru sorarsa şöyle başl
 
 ---
 
-Sürüm 1.12.10, ArthurLegal Law Firm Assistant. Talimat revizyonu 02.12.2026. Lisans: Proprietary, Non-Commercial (bkz. LICENSE).
+Sürüm 1.12.11, ArthurLegal Law Firm Assistant. Talimat revizyonu 02.12.2026. Lisans: Proprietary, Non-Commercial (bkz. LICENSE).
