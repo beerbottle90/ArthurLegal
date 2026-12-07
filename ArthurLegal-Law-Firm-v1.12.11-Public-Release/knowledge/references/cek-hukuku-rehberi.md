@@ -1,26 +1,26 @@
-# Çek Cumhuriyeti Hukuku — Kullanım Rehberi (Sbírka MCP)
+# Çek Cumhuriyeti Hukuku — Kullanım Rehberi (yalnız bağlantı)
 
-> **MCP Server:** `sbirka-mcp` — e-Sbírka.cz (Çek resmi mevzuat veri tabanı) için
-> saidsurucu tarafından geliştirilen FastMCP sunucu. yargi-mcp ile aynı geliştirici.
->
-> **Endpoint:** `https://sbirka-mcp.fastmcp.app/mcp`
-> **Auth:** claude.ai Connectors üzerinden OAuth (doğrudan curl 401 döner — normal)
-> **Lisans:** MIT | **Repo:** https://github.com/saidsurucu/sbirka-mcp
-> **Kapsam:** 1848'den günümüze Çek mevzuatının tamamı + Anayasa Mahkemesi kararları
->
 > **[Müvekkil] neden gerekli?** Çek Cumhuriyeti AB üyesi; Çek hukukunu governing law seçen
 > sözleşmeler, Çek şirket yapıları (s.r.o. / a.s.), Prague ICC/SAC tahkimi, Çek enerji
 > sektörü (ČEZ, PRE, RWE CZ) karşı taraf due diligence ve AB mevzuat uyumu referansı.
 
 ---
 
-## Araçlar (3)
+## Durum: yalnız bağlantı (07.12.2026)
 
-| Araç | Parametre | Kullanım |
-|------|-----------|---------|
-| `search_czech_legislation` | `query` (str) | Kanun numarasına, anahtar kelimeye veya madde referansına göre arama |
-| `get_czech_law_text` | `stale_url` (str) | Tam metni Markdown + çapraz referanslarla getir |
-| `get_czech_law_article` | `stale_url`, `article` (str) | Belirli bir maddeyi (§ veya čl.) bölüm başlıklarıyla çıkar |
+Bu yargı çevresinde Arthur metin getirmez. 07.12.2026 canlı denemesinde rehberin dayandığı üçüncü kişi bağlayıcısı (`sbirka-mcp.fastmcp.app`, Arthur'un değil) 401 "Bearer token required" döndü; resmî portal `e-sbirka.cz` adresinden `e-sbirka.gov.cz`'ye taşınmış ve sayfalar JavaScript kabuğu; bağlı veri sayfasında Občanský zákoník § 2910 metni iki adımda gelmedi; Anayasa Mahkemesi arama sistemi (NALUS) form gönderimi istiyor. Portalın kendi `llms.txt` dosyası yapay zekâ istemcilerini resmî REST API'ye (anahtar başvuruyla) ve gecelik açık veriye yönlendiriyor. Bu yüzden çevre "Rehberle" kapsam listesinden çıktı (karar A111); bu dosya yalnız bağlantı ve kavramsal not olarak durur.
+
+Soru bu çevreye dokunduğunda model:
+1. Resmî bağlantıyı verir:
+   * Mevzuat: https://e-sbirka.gov.cz/
+   * Anayasa Mahkemesi: https://nalus.usoud.cz/
+2. Şu satırı aynen yazar: `UYARI: veri çekilemedi, teyidiniz gerekli: https://e-sbirka.gov.cz/`
+3. Kullanıcıdan ilgili kanun maddesini ya da karar metnini sohbete yapıştırmasını ister; analizi yalnız yapıştırılan metne dayandırır.
+4. Model bilgisinden madde metni ya da karar alıntısı yazmaz; WebFetch ile bu portalları denemez, sayfa açılsa bile metin gelmediyse "açıldı" demez.
+
+Üçüncü kişi bağlayıcısı (Sbírka MCP) kullanıcı kendi Claude hesabına eklemişse onun araçları kullanılabilir; Arthur bu bağlayıcıyı kurmaz ve önermez.
+
+Aşağıdaki notlar bağlam içindir, kaynak değildir.
 
 ---
 
@@ -37,41 +37,10 @@
 
 ---
 
-## Tipik kullanım pattern'ları
+## Örnek kanun numaraları
 
-### 1. Kanun numarasıyla arama
-
-```
-search_czech_legislation(query="89/2012 Sb.")
-→ Čechy Civil Code (Nový občanský zákoník)
-→ staleUrl döner → get_czech_law_text ile tam metin
-```
-
-### 2. Konu araması
-
-```
-search_czech_legislation(query="zákon o obchodních korporacích")
-→ Şirketler Kanunu (90/2012 Sb.) döner
-
-search_czech_legislation(query="zákon o ochraně osobních údajů")
-→ Kişisel Veri Koruma (GDPR implementasyon kanunu)
-
-search_czech_legislation(query="zákon o energetice")
-→ Enerji Kanunu (458/2000 Sb.)
-
-search_czech_legislation(query="zákon o rozhodčím řízení")
-→ Tahkim Kanunu (216/1994 Sb.)
-```
-
-### 3. Belirli madde getir
-
-```
-get_czech_law_article(
-  stale_url="<search sonucundan gelen URL>",
-  article="§ 1793"
-)
-→ NOZ m. 1793 (aşırı fayda / laesio enormis) tam metni
-```
+Kanunlar `{numara}/{yıl} Sb.` biçiminde anılır (ör. 89/2012 Sb. Medeni Kanun, 90/2012 Sb. Şirketler Kanunu).
+Bağlantı kalıbı: `https://e-sbirka.gov.cz/eli/cz/sb/{yıl}/{numara}` (kullanıcı tarayıcıda açar).
 
 ---
 
@@ -90,21 +59,12 @@ get_czech_law_article(
 
 ---
 
-## Connector kurulumu (claude.ai)
-
-1. claude.ai → Settings → Connectors → **+ Add custom connector**
-2. Name: `Sbírka MCP`
-3. URL: `https://sbirka-mcp.fastmcp.app/mcp`
-4. OAuth akışı tamamlanır → connector aktif
-
----
-
 ## Atıf disiplini
 
-- `[CZ Mevzuat — Sbírka MCP — Zákon č. {no}/Sb. § {madde} — GG.AA.YYYY]`
-- `[CZ Anayasa Mah. — Sbírka MCP — Nález {ref} — GG.AA.YYYY]`
+- `[CZ Mevzuat — kullanıcı sağladı (e-Sbírka) — Zákon č. {no}/Sb. § {madde} — GG.AA.YYYY]`
+- `[CZ Anayasa Mah. — kullanıcı sağladı (NALUS) — Nález {ref} — GG.AA.YYYY]`
 
-**Asla:** MCP'den çekilmediğin Çek mevzuatını `[CZ Mevzuat]` etiketiyle gösterme →
+**Asla:** Kullanıcının yapıştırmadığı Çek mevzuatını `[CZ Mevzuat]` etiketiyle gösterme →
 `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` kullan.
 
 ---
@@ -112,18 +72,16 @@ get_czech_law_article(
 ## Sınırlamalar
 
 - **Yalnızca Çekçe:** Tam metin çeviri modele kalır; kritik metinlerde `[review]` ekle.
-- **connector gerekli:** Bu rehber yalnızca sbirka-mcp connector'ı eklenmiş
-  oturumlarda çalışır. Connector yoksa → WebFetch ile `https://www.e-sbirka.cz/` dene.
-- **Güncellik:** e-Sbírka.cz resmi kaynak; connector bu veritabanını yansıtır.
+- **Metin yolu yok:** resmî portal JavaScript kabuğu; WebFetch denenmez.
+- **Güncellik:** e-Sbírka resmî kaynaktır; kullanıcının yapıştırdığı metnin tarihini sor.
 
 ---
 
 ## Versiyon disiplini
 
 - Bu rehber **v1.2.0** (*Sırbistan + Çek Cumhuriyeti Entegrasyonu*) ile eklendi.
-- sbirka-mcp geliştirici: saidsurucu (yargi-mcp ile aynı kişi, 31.05.2026 araştırması).
-- Endpoint test: `curl 401` (OAuth akışı bekleniyor — normal).
+- 07.12.2026 canlı denemesi: üçüncü kişi bağlayıcısı 401, portal yeni adreste JS kabuğu; yalnız bağlantıya çevrildi (A111, T091).
 
 ---
 
-*Son güncelleme: 31.05.2026 — v1.2.0. Çek Cumhuriyeti hukuku Sbírka MCP entegrasyon prosedürü.*
+*Son güncelleme: 31.05.2026, v1.2.0. 07.12.2026'da yalnız bağlantı.*

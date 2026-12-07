@@ -1,63 +1,51 @@
-# Romanya Hukuku — Kullanım Rehberi (web erişimi yöntemi)
+# Romanya Hukuku — Kullanım Rehberi (yalnız bağlantı)
 
-> ⚠️ **DURUM DEĞİŞTİ (30.08.2026 yeniden test): `legislatie.just.ro` bu ortamdan
-> ERİŞİLEMİYOR.** TLS el sıkışması tamamlanıyor, istek gönderiliyor, sunucu bağlantıyı
-> `close_notify` göndermeden **aniden kapatıyor**. HTTP/1.1'e zorlama, tam tarayıcı
-> header seti, TLS 1.2/1.3 sabitleme — hiçbiri sonuç vermedi. Bağımsız ikinci bir
-> egress'ten denendiğinde farklı ama yine ölümcül bir hata alındı ("HTTP/2 framing
-> layer" stream error), yani sorun sunucu tarafındaki protokol/filtre katmanında.
-> **`cdep.ro`, `scj.ro`, `idrept.ro` de aynı şekilde erişilemez; `ccr.ro` 503 veriyor.**
->
-> **Sonuç: Romanya'nın agent'a açık, ücretsiz, konsolide birincil kaynağı şu an YOK.**
-> Aşağıdaki bölüm 1 bir **öneri** değil, erişim sağlanabilen ortamlar için saklanan
-> desendir — bu ortamdan çağırma. Çalışan yollar için bölüm 1b'ye geç.
->
-> 🔧 **Kalıcı çözüm:** de-eli MCP kalıbı — kendi egress'i olan bir sunucuya
-> `ro-legislatie-mcp` kurulursa bu engel tamamen kalkar (MCP sunucusu siteyi kendi
-> ağından çeker). Almanya'da `de_rii_*` araçlarının, web erişimi'in ulaşamadığı
-> `rechtsprechung-im-internet.de`'ye ulaşması bunun kanıtı.
->
 > **Ne zaman gerekir?** Romanya bağlantılı iş varsa (ör. Romanya'da iştirak, akaryakıt perakendesi,
 > Romanya'ya ihracat): perakende regülasyonu, akaryakıt piyasası ve emtia satış uyuşmazlıkları
 > RO hukukuna dokunur.
 
 ---
 
+## Durum: yalnız bağlantı (07.12.2026)
+
+Bu yargı çevresinde Arthur metin getirmez. 07.12.2026 canlı denemesinde mevzuat portalı `legislatie.just.ro` robots.txt dahil bağlantıyı kopardı, Anayasa Mahkemesi (`ccr.ro`) 503 JavaScript sınaması, mahkeme portalı `portal.just.ro` 403 güvenlik sınaması, ReJust Blazor kabuğu verdi; Yargıtay (`scj.ro`) açıldı ama içtihat araması form gönderimi istiyor. Medeni Kanun m. 1357 ve karar metni gelmedi. Bu yüzden çevre "Rehberle" kapsam listesinden çıktı (karar A111); bu dosya yalnız bağlantı ve kavramsal not olarak durur.
+
+Soru bu çevreye dokunduğunda model:
+1. Resmî bağlantıyı verir:
+   * Mevzuat: https://legislatie.just.ro/
+   * Yargıtay: https://www.scj.ro/736/Cautare-jurisprudenta
+   * Anayasa Mahkemesi: https://www.ccr.ro/
+   * Mahkeme portalı: https://portal.just.ro/
+2. Şu satırı aynen yazar: `UYARI: veri çekilemedi, teyidiniz gerekli: https://legislatie.just.ro/`
+3. Kullanıcıdan ilgili kanun maddesini ya da karar metnini sohbete yapıştırmasını ister; analizi yalnız yapıştırılan metne dayandırır.
+4. Model bilgisinden madde metni ya da karar alıntısı yazmaz; web erişimi ile bu portalları denemez, sayfa açılsa bile metin gelmediyse "açıldı" demez.
+
+AB kaynaklı Romen mevzuatı (Romence tam metin dahil) `eu_` araçlarıyla gelir; bu yol çalışır (bölüm 1b (a)).
+
+Aşağıdaki notlar bağlam içindir, kaynak değildir.
+
+---
+
+
 ## Kaynak haritası
 
 | Kaynak | Tür | Durum | Dil |
 |--------|-----|-------|-----|
-| legislatie.just.ro | Resmi mevzuat portalı (N-Lex üyesi) | ❌ **erişilemez** — bağlantı düşüyor (30.08.2026) | RO |
-| cdep.ro / scj.ro / idrept.ro | Meclis külliyatı · Yargıtay · ticari DB | ❌ erişilemez | RO |
-| ccr.ro | Anayasa Mahkemesi | ❌ 503 | RO |
-| **EUR-Lex CELLAR** | AB-türevli RO mevzuatı, **RO dilinde tam metin** | ✅ **BİRİNCİL** (bölüm 1b) | RO + EN |
-| **portal.just.ro** | Mahkeme dosya/karar sorgu | ✅ 200 (30.08.2026) | RO |
-| **just.ro/legislatie** | Bakanlık mevzuat sayfaları | ✅ 200 | RO |
+| legislatie.just.ro | Resmi mevzuat portalı (N-Lex üyesi) | ❌ bağlantı koptu (07.12.2026) · yalnız bağlantı | RO |
+| scj.ro | Yargıtay içtihat araması | açılıyor, sonuç form gönderimiyle · yalnız bağlantı | RO |
+| cdep.ro / idrept.ro | Meclis külliyatı · ticari DB | ❌ erişilemez (30.08.2026) | RO |
+| ccr.ro | Anayasa Mahkemesi | ❌ 503 JS sınaması (07.12.2026) | RO |
+| **AB kaynaklı RO mevzuatı** | `eu_` araçları, **RO dilinde tam metin** | ✅ çalışan tek yol (bölüm 1b) | RO + EN |
+| portal.just.ro | Mahkeme dosya/karar sorgu | ❌ 403 güvenlik sınaması (07.12.2026) | RO |
 | lege5.ro (ücretsiz katman) | Kanun metni — **yayımlandığı hâliyle** | ⚠️ konsolide DEĞİL, değişiklikler yok | RO |
 | monitoruloficial.ro | Resmî Gazete | ⚠️ tam metin abonelikli | RO |
 | anre.ro | Enerji düzenleyici (ANRE) | ✅ 200 (kök sayfa) | RO (+kısmi EN) |
 
-## 1. legislatie.just.ro — ❌ BU ORTAMDAN ERİŞİLEMEZ (desen arşivi)
+## 1. legislatie.just.ro (resmî mevzuat portalı): yalnız bağlantı
 
-> Bu bölümdeki URL'leri **çağırma** — bağlantı düşer. Desen, erişimi olan ortamlar
-> (tarayıcı, RO ağı, kendi egress'i olan MCP sunucusu) için saklanmıştır.
-
-**URL pattern'ları:**
-- Belge: `https://legislatie.just.ro/Public/DetaliiDocument/{id}` — konsolide sürüm
-  linkleri tarihli olarak sunulur (en güncel konsolidasyonu seç)
-- Arama formu sunucu-taraflı çalışır (tip + tarih + kurum filtreleri)
-
-**Doğrulanmış örnekler (12.06.2026):**
-- Yeni Medeni Kanun (Legea 287/2009) = `DetaliiDocument/109884` ✅ (konsolide 19.12.2025 sürümü görüldü)
-- Yeni Ceza Kanunu = `DetaliiDocument/109855` ✅
-
-```
-web erişimi:
-  URL: https://legislatie.just.ro/Public/DetaliiDocument/{id}
-  prompt: "[madde no] maddesinin konsolide metnini çıkar; hangi tarihli konsolidasyon olduğunu belirt"
-```
-
-ID bilinmiyorsa: Google `site:legislatie.just.ro {kanun adı/no}` → DetaliiDocument linki.
+07.12.2026'da robots.txt dahil bağlantı koptu (30.08.2026 bulgusuyla aynı). Belge adresi kalıbı
+kullanıcıya bağlantı olarak verilir: `https://legislatie.just.ro/Public/DetaliiDocument/{id}`
+(ör. Medeni Kanun Legea 287/2009 = `109884`). Kullanıcı konsolide sürümü tarayıcıda açıp yapıştırır.
 
 ---
 
@@ -67,8 +55,8 @@ ID bilinmiyorsa: Google `site:legislatie.just.ro {kanun adı/no}` → DetaliiDoc
 hukuku, rekabet, veri koruma, çevre — RO'nun uyum mevzuatının büyük kısmı AB direktif/
 tüzüklerinin transpozisyonu. CELLAR **Romence tam metni** veriyor (30.08.2026 test ✅).
 
-**Önce MCP:** `eu_get_document_text(celex="32019L0944", language="ro")` Romence tam metni tek çağrıda
-verir (yürürlük için `eu_get_metadata`). ArthurLegal MCP yanıt vermezse aşağıdaki web erişimi zinciri kullanılır.
+**Önce araç:** `eu_get_document_text(celex="32019L0944", language="ro")` Romence tam metni tek çağrıda
+verir (yürürlük için `eu_get_metadata`). Arthur'un sunucusu yanıt vermezse aşağıdaki web erişimi zinciri kullanılır.
 
 ⚠️ `eur-lex.europa.eu/legal-content/...` URL'leri **web erişimi ile çalışmaz** — JS kabuğu
 dönüyor, Resmî Gazete indeksi görünüyor. Çalışan zincir (bkz. `eurlex-cellar-rehberi.md`):
@@ -83,12 +71,12 @@ Doğrulanmış örnek — Direktif (AB) 2019/944 (elektrik iç pazarı):
 `http://publications.europa.eu/resource/cellar/8594f013-8e7c-11e9-9369-01aa75ed71a1.0020.03/DOC_1`
 → "DIRECTIVA (UE) 2019/944 A PARLAMENTULUI EUROPEAN ȘI A CONSILIULUI..." ✅
 
-**(b) RO mahkeme kararı → `portal.just.ro`** ✅ (dosya/karar sorgu, sunucu-render).
+**(b) RO mahkeme kararı → yalnız bağlantı.** `portal.just.ro` 07.12.2026'da 403; `scj.ro` araması
+form istiyor. Bağlantı, UYARI satırı, kullanıcıdan karar metni.
 
-**(c) ANRE enerji düzenlemesi → `https://anre.ro/`** ✅ (kök sayfadan gez;
-`/legislatie/` gibi tahmini alt yollar 404 veriyor, önce kök sayfayı çek).
+**(c) ANRE enerji düzenlemesi → `https://anre.ro/`** (bağlantı; 07.12.2026'da denenmedi).
 
-**(d) Konsolide olmayan kanun metni → `lege5.ro` ücretsiz katman.**
+**(d) Konsolide olmayan kanun metni → `lege5.ro` ücretsiz katman** (ticari, resmî değil; 07.12.2026'da denenmedi).
 ⚠️ **Kritik uyarı:** ücretsiz sürüm metni *"yayımlandığı hâliyle"* verir, **sonraki
 değişiklikleri içermez**. Konsolide metin abonelik arkasında. Bu katmandan alınan
 metni **asla "yürürlükteki hâli" diye atıfla** — "yayım tarihli hâli, değişiklikler
@@ -113,7 +101,7 @@ uyuşmazlığın merkezindeyse, RO barosundan yerel görüş almadan nihai değe
 | Şirketler | Legea societăților 31/1990 | RO iştirak yönetişimi |
 
 **AB üyeliği notu:** RO tam AB üyesi — tüketici, rekabet, enerji ve yaptırım katmanlarında
-**önce EUR-Lex** (tüzükler doğrudan uygulanır), ulusal aktarım için legislatie.just.ro.
+**önce `eu_` araçları** (tüzükler doğrudan uygulanır); ulusal aktarım metni kullanıcıdan istenir (legislatie.just.ro bağlantısı).
 AB yaptırım tüzükleri (833/2014 vb.) RO operasyonunda doğrudan bağlayıcıdır.
 
 ## 3. ANRE — enerji düzenleyicisi
@@ -124,7 +112,7 @@ Perakende lisans şartı sorularında ANRE kararı + Legea 123/2012 maddesi birl
 
 ## 4. Atıf formatları
 
-- `[RO Mevzuat — legislatie.just.ro/{id} — {kanun no/yıl + madde} — GG.AA.YYYY]`
+- `[RO Mevzuat — kullanıcı sağladı (legislatie.just.ro/{id}) — {kanun no/yıl + madde} — GG.AA.YYYY]`
 - AB katmanı → `[EU Legislation — CELEX:{no} — GG.AA.YYYY]` (mevcut kural)
 - ANRE kararı → `[RO Düzenleme — ANRE — {karar no} — GG.AA.YYYY]`
 - Çekilemeyen → `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>`
@@ -144,3 +132,4 @@ Perakende lisans şartı sorularında ANRE kararı + Legea 123/2012 maddesi birl
 portal.just.ro ✅, just.ro/legislatie ✅, anre.ro ✅, lege5.ro ücretsiz katman ⚠️.
 Birincil kaynak EUR-Lex CELLAR'a taşındı; legislatie.just.ro desen arşivine düşürüldü.
 Kalıcı çözüm önerisi: kendi egress'i olan `ro-legislatie-mcp`. Sürüm: v1.12.0.*
+*Canlı deneme 07.12.2026: portal.just.ro artık 403; ulusal kanun ve karar için çalışan yol yok, yalnız bağlantı (A111, T091).*

@@ -14,13 +14,14 @@
 
 ---
 
-## Kaynak haritası — 3 kaynak, 2 kullanım türü
+## Kaynak haritası: 4 kaynak (07.12.2026 durumu)
 
 | Kaynak | Tür | İçerik | Dil | Öncelik |
 |--------|-----|--------|-----|---------|
 | paragraf.rs | web erişimi | Tüm Sırbistan mevzuatı, tam metin | SR (Latin) | **P0 — mevzuat** |
-| ustavni.sud.rs | web erişimi | Anayasa Mahkemesi kararları | SR + EN | P1 — kararlar |
-| CODICES (Venice Commission) | web erişimi | Anayasa Mah. kararları İngilizce özet | EN + FR | P1 — kararlar EN |
+| vrh.sud.rs (Vrhovni sud) | web erişimi | Yüksek Mahkeme (eski Yargıtay, vk.sud.rs) karar araması | SR | **P1 · kararlar** |
+| ustavni.sud.rs | Yalnız bağlantı | Anayasa Mahkemesi; İngilizce sayfa karar vermiyor (07.12.2026) | SR + EN | P2 |
+| CODICES (Venice Commission) | Yalnız bağlantı | Anayasa Mah. özetleri; 07.12.2026'da 403 güvenlik sınaması | EN + FR | P2 |
 
 ---
 
@@ -28,7 +29,7 @@
 
 **Kaynak:** Paragraf Lex d.o.o. (Belgrade)
 **URL:** `https://www.paragraf.rs/propisi/`
-**Lisans:** Ücretsiz kamu erişimi (kayıt gerektirmez)
+**Lisans:** Ücretsiz kamu erişimi (kayıt gerektirmez). Ticari yayıncının ücretsiz sürümüdür, resmî yayın değildir; resmî metin Službeni glasnik RS'tedir. 07.12.2026 denemesinde ZOO m. 154 doğru ve güncel geldi (değişiklikler Sl. glasnik RS 18/2020'ye kadar).
 **İçerik:** Tüm Sırbistan kanun ve yönetmelikleri, yürürlükteki metinler, PDF indirme
 **Dil:** Sırpça — Latin yazısı (srpski latinica)
 **Güncelleme:** Resmi Gazete (Službeni glasnik RS) değişikliklerine göre sürekli
@@ -132,12 +133,14 @@ ADIM 2: TR KVKK + SR Kişisel Veri Kanunu paralel yükümlülükleri değerlendi
 ### 3.4 Anayasal haklar / mülkiyet ihtilafı
 
 ```
-ADIM 1: ustavni.sud.rs'den ilgili kararı bul
-  web erişimi: https://ustavni.sud.rs/eng/case-law
-  → Mülkiyet hakkı, sözleşme özgürlüğü, yabancı yatırımcı haklarına dair kararlar
+ADIM 1: Yüksek Mahkeme kararı için vrh.sud.rs araması
+  web erişimi: https://www.vrh.sud.rs/sr-lat/sudska-praksa
+  → Mülkiyet hakkı, sözleşme, yabancı yatırımcı uyuşmazlıklarına dair kararlar
 
-ADIM 2: Gerekirse CODICES/Venice Commission üzerinden EN özet
-  web erişimi: https://www.venice.coe.int/webforms/pages/?p=02_CODICES&lang=EN
+ADIM 2: Anayasa Mahkemesi kararı gerekiyorsa yalnız bağlantı ver
+  https://ustavni.sud.rs/eng/case-law ve CODICES (07.12.2026'da karar getirmedi)
+  → UYARI: veri çekilemedi, teyidiniz gerekli: https://ustavni.sud.rs/eng/case-law
+  → kullanıcıdan karar metnini yapıştırmasını iste
 ```
 
 ---
@@ -150,17 +153,27 @@ ADIM 2: Gerekirse CODICES/Venice Commission üzerinden EN özet
 **Dil:** Sırpça birincil; İngilizce versiyon (`/eng/`) mevcut
 **Yeniden tasarım:** Şubat 2024 (Council of Europe + AB desteğiyle)
 
-### web erişimi kullanımı
+### Durum (07.12.2026): yalnız bağlantı
+
+İngilizce `case-law` sayfası 200 dönüyor ama yalnız menü veriyor, karar metni gelmiyor.
+Anayasa Mahkemesi kararı gerekiyorsa model bağlantıyı verir, şu satırı yazar ve
+kullanıcıdan karar metnini yapıştırmasını ister:
+
+`UYARI: veri çekilemedi, teyidiniz gerekli: https://ustavni.sud.rs/eng/case-law`
+
+### Yüksek Mahkeme (vrh.sud.rs)
+
+Eski `vk.sud.rs` adresi bugün `vrh.sud.rs`'ye yönleniyor ve karar araması sunucu
+taraflı çalışıyor: 07.12.2026 denemesinde Rev 4305/2025 (04.11.2026) özetiyle geldi.
+robots.txt okunmadı, doğrulanmadı; tek istek, istekler arası en az 2 sn.
 
 ```
 web erişimi:
-  URL: https://ustavni.sud.rs/eng/case-law
-  prompt: "Mülkiyet hakkı / yabancı yatırımcı / ticari uyuşmazlık konularındaki
-           kararları listele"
+  URL: https://www.vrh.sud.rs/sr-lat/sudska-praksa
+  prompt: "Bu sayfadaki karar arama sonuçlarını karar no, tarih ve özetle listele"
 ```
 
-> ⚠️ **Not:** vk.sud.rs (Yargıtay) 2025 itibarıyla "sistem bakımda" durumunda —
-> erişilemezse CODICES üzerinden içtihat araştır. Durum değişirse bu notu güncelle.
+Hukuk dairesi kararları: `https://www.vrh.sud.rs/sr-lat/gra%C4%91anska-materija-5`
 
 ---
 
@@ -168,16 +181,11 @@ web erişimi:
 
 **URL:** `https://www.venice.coe.int/webforms/pages/?p=02_CODICES&lang=EN`
 **Lisans:** Avrupa Konseyi, açık erişim
-**İçerik:** Sırbistan Anayasa Mahkemesi kararları — EN + FR özetler
-**Güncelleme:** İki haftada bir
+**İçerik:** Sırbistan Anayasa Mahkemesi kararları, EN ve FR özetler
 
-### web erişimi kullanımı
-
-```
-web erişimi:
-  URL: https://www.venice.coe.int/webforms/pages/?p=02_CODICES&lang=EN
-  prompt: "Serbia constitutional court decisions on property rights / foreign investment ara"
-```
+**Durum (07.12.2026): yalnız bağlantı.** Adres `coe.int`'e yönleniyor ve 403 güvenlik
+sınaması veriyor; web erişimi yolu yok. Bağlantıyı ver, UYARI satırını yaz, kullanıcıdan
+özeti yapıştırmasını iste.
 
 ---
 
@@ -187,7 +195,8 @@ Bu rehberdeki kaynaklardan alınan atıflar **mutlaka** etiketli olmalı:
 
 - `[SR Mevzuat — paragraf.rs — {Kanun adı SR} — GG.AA.YYYY]` — Sırbistan mevzuatı
 - `[SR Anayasa Mah. — ustavni.sud.rs — {karar no} — GG.AA.YYYY]` — Anayasa Mahkemesi
-- `[SR Anayasa Mah. — CODICES — {karar adı} — GG.AA.YYYY]` — CODICES üzerinden
+- `[SR Anayasa Mah. — CODICES — {karar adı} — GG.AA.YYYY]` — CODICES üzerinden (kullanıcının yapıştırdığı metin)
+- `[SR Yüksek Mah. — vrh.sud.rs — {karar no} — GG.AA.YYYY]` — Yüksek Mahkeme
 
 **Asla:** Çekmediğin Sırbistan hukuku kaynağına atıf koyma.
 → `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` kullan.
@@ -203,8 +212,8 @@ Türkçe/İngilizce çevirisi birlikte ver. Kritik hukuki metinlerde `[review]` 
   kritik hukuki metinlerde `[review]` + uzman hukuk çevirisi önerisi ekle.
 - **Arama yok:** paragraf.rs'de arama API'si mevcut değil; kanun adı bilinmiyorsa
   Google `site:paragraf.rs` ile URL bul.
-- **Ticari içtihat sınırlı:** vk.sud.rs (Yargıtay) 2025'te erişilemez durumda;
-  ticari içtihat için paragraf.rs sudska-praksa kısmi erişim veya PKLex (ücretli).
+- **Ticari içtihat:** Yüksek Mahkeme kararları `vrh.sud.rs` aramasından gelir (07.12.2026'da
+  çalıştı); daha geniş içtihat için PKLex (ücretli).
 - **AB üyelik süreci:** Sırbistan AB aday ülkesi; mevzuat hızlı değişiyor,
   güncellik için paragraf.rs yayın tarihini kontrol et.
 - **Cyrillics:** Resmi Gazete (Sl. glasnik) bazen Kiril yazısı kullanır;
@@ -239,7 +248,8 @@ Türkçe/İngilizce çevirisi birlikte ver. Kritik hukuki metinlerde `[review]` 
 - Kaynaklar 31.05.2026 tarihli araştırmaya dayanır.
 - paragraf.rs web erişimi'i test edildi ✅ — Borçlar Kanunu, Şirketler Kanunu, İş Kanunu,
   Enerji Kanunu, Kişisel Veri Kanunu, Tahkim Kanunu başarıyla çekildi.
-- vk.sud.rs erişilemez (2025) — durum değişirse güncelle.
+- 07.12.2026 canlı denemesi: paragraf.rs ZOO doğru ve güncel; `vk.sud.rs` artık `vrh.sud.rs`'ye
+  yönleniyor ve karar araması çalışıyor; Anayasa Mahkemesi İngilizce sayfası ve CODICES karar getirmiyor.
 
 ---
 

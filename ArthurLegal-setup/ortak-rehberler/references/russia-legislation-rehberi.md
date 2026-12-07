@@ -136,4 +136,4 @@ Rosneft, Gazprom, Lukoil vd. Rus enerji şirketleri:
 - Mevcut sözleşme yükümlülükleri yorumu (zorunlu halde)
 - Önceki işlemlerden doğan tazminat/fesih analizi
 
-*Son güncelleme: 29.05.2026 — v1.7.0. Canlı deneme 07.12.2026 ile düzeltildi (T091).*
+*Son güncelleme: 29.05.2026, v1.7.0. Canlı deneme 07.12.2026 ile düzeltildi (T091).*

@@ -121,12 +121,6 @@ REHBER_DIZIN_UYARLAMALARI: Dict[str, List[Tuple[str, str]]] = {
          "- CourtListener araç listesi bağlı bağlantının kendisinden okunur."),
         (r" OAuth, Anthropic connector dizininde\.\*", "*"),
     ],
-    "cek-hukuku-rehberi.md": [
-        (r"> \*\*Endpoint:\*\* `https://sbirka-mcp[^`]*`\n> \*\*Auth:\*\*[^\n]*\n",
-         "> **Bağlantı:** Sbírka MCP " + _BAGLIYSA + "\n"),
-        (r"## Connector kurulumu \(claude\.ai\)\n.*?\n---\n\n", ""),
-        (r"- Endpoint test: `curl 401`[^\n]*\n", ""),
-    ],
     "edgar-rehberi.md": [
         (r"## MCP connector olarak eklemek\n.*?istendiğinde değer katar\.\n\Z",
          "## MCP connector olarak eklemek\n\nBu kaynak eklentide yukarıdaki `WebFetch` prosedürüyle kullanılır; "

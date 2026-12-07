@@ -89,4 +89,4 @@ Metin yapıştırılmadıysa: {kanun adı + madde} ardından UYARI satırı.
 - İtalya **GDPR uygulama otoritesi Garante** en aktif AB DPA'larından biri
 - **Avrupa Enerji Şartı (ECT)** davalarında İtalyan tahkim precedenti: CourtListener + ICSID
 
-*Son güncelleme: 29.05.2026 — v1.7.0. 07.12.2026 canlı denemesiyle yalnız bağlantıya çevrildi (A111, T091).*
+*Son güncelleme: 29.05.2026, v1.7.0. 07.12.2026 canlı denemesiyle yalnız bağlantıya çevrildi (A111, T091).*
