@@ -200,7 +200,8 @@ class KaldirmaTesti(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.iss = ISS.read_bytes().decode("utf-8-sig")
+        # Windows çalışma kopyasında (git autocrlf) .iss CRLF ile gelir; desenler LF bekler.
+        cls.iss = ISS.read_bytes().decode("utf-8-sig").replace("\r\n", "\n")
 
     def bolum(self, ad):
         m = re.search(r"^\[" + re.escape(ad) + r"\]\n(.*?)(?=^\[)", self.iss, re.S | re.M)
@@ -550,7 +551,7 @@ class GuvenceTesti(unittest.TestCase):
             self.assertEqual(liste(eski), ["Okunamayan"])
 
     def test_iss_kaldirma_kapisi(self):
-        iss = ISS.read_bytes().decode("utf-8-sig")
+        iss = ISS.read_bytes().decode("utf-8-sig").replace("\r\n", "\n")
         kod = iss[iss.index("function InitializeUninstall"):]
         kod = kod[:kod.index("\nend;\n") + 6]
         self.assertIn("kur --gecmisi-tasi", kod)

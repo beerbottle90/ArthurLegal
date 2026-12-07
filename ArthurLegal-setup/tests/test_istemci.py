@@ -3342,7 +3342,7 @@ class MacKurulumTesti(unittest.TestCase):
                             "güncelleyici eski adlı takma adı görür (kur --kisayol-esitle)")
             self.calistir(t, "import kur; kur.kisayollar_yaz(); print(1)")
             self.assertEqual(sorted(p.name for p in masa.iterdir()),
-                             ["Arthur 0.0.1.app", "ArthurLegal 9.9.9.app", "Arthur Tapu 0.0.1.app", "Notlar.app"])
+                             ["Arthur 0.0.1.app", "Arthur Tapu 0.0.1.app", "ArthurLegal 9.9.9.app", "Notlar.app"])
             self.assertFalse(self.calistir(t, "import kur; print(json.dumps(kur.eski_surumlu_kisayol_var()))"))
             # Kullanıcı takma adı sildiyse eşitleme onu geri yazmaz (Windows'taki gibi; tam yazım güncellemede).
             (masa / "Arthur Tapu 0.0.1.app").unlink()
