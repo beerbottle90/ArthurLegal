@@ -7,7 +7,7 @@ listesinin ve Run anahtarının karşılığı. kur.py çağırır; liste (hangi
 - Yardımcılar (başlangıç rehberi, proje klasörleri, güncelleme denetimi, kaldırma) ~/Applications/<ürün> klasöründedir.
 - Uygulamaların adları sürüm numarası taşımaz (Mac alışkanlığı; Dock'a eklenen simge güncellemede kopmasın). Sürüm
   uygulamanın bilgisindedir (Finder: Bilgi Al) ve her güncellemede yeniden yazılır. Masaüstü takma adları ise Windows'taki
-  kısayollar gibi sürümü adında taşır ("Arthur 3.6.2"); güncellemede yenisi yazılır, eskisi silinir.
+  kısayollar gibi sürümü adında taşır ("Arthur 3.7.0"); güncellemede yenisi yazılır, eskisi silinir.
   eski_surumlu_kisayol_var ikisine de bakar.
 - Silme yalnız bu kurulumun yazdığı uygulamalara (paket kimliği com.arthurlegal.kisayol.*) ve masaüstündeki sembolik
   bağlara dokunur; kullanıcının başka dosyasına dokunulmaz.
@@ -220,8 +220,11 @@ def eski_kisayollari_temizle(liste: list, menu: Path, urun: str) -> None:
         if bag in kalacak or not bag.is_symlink():
             continue
         hedef = os.readlink(bag)
-        if hedef.endswith(tuple("/" + ad for ad in ortak.MASK_UYGULAMA_ADLARI)) or (
-                Path(hedef).parent == uygulamalar() and Path(hedef).name.startswith(adlar)):
+        # Ad tek başına yetmez (genel ad kısa: "Arthur"): hedef bu kurulumun uygulamasıdır ya da az önce silinen eski
+        # uygulamadır (takma ad boşa düşmüş); kullanıcının başka bir "Arthur…" uygulamasına giden takma adı kalır.
+        bizim = Path(hedef).parent == uygulamalar() and Path(hedef).name.startswith(adlar) and (
+            not Path(hedef).exists() or bizim_mi(Path(hedef)))
+        if hedef.endswith(tuple("/" + ad for ad in ortak.MASK_UYGULAMA_ADLARI)) or bizim:
             bag.unlink()
     for m in menuler:
         if m.is_dir() and not m.is_symlink() and not any(m.iterdir()):

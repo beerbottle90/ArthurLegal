@@ -556,7 +556,7 @@ def guvenilen_anahtarlar(a: dict) -> list:
 
 
 URUN_VARSAYILAN = "Arthur"
-# Ürünün görünen adı 3.6.2'ye kadar ArthurLegal'di (A62, A108, T086): o adla kalan kısayollar, Başlat menüsü
+# Ürünün görünen adı 3.7.0'dan önce ArthurLegal'di (A62, A108, T086): o adla kalan kısayollar, Başlat menüsü
 # klasörü ve kaldırma kısayolu güncellemede ve kaldırmada silinir (kur._desenler, kur._kisayol_klasorleri, mac).
 # Kurulum klasörü, AppId, paket kimlikleri ve dosya adları teknik adlardır, değişmez.
 ESKI_URUN_ADLARI = ("ArthurLegal",)

@@ -173,7 +173,7 @@ def _kaldir_adi(ad: str, dil: str | None = None) -> str:
 # Kaldırma kısayolunun adı: (Arthur kurulumunda, büroya özel kurulumda ürün adına eklenen).
 KALDIR_ADLARI = {"tr": ("Arthur'u Kaldır", " - Kaldır"), "en": ("Uninstall Arthur", " - Uninstall"),
                  "az": ("Arthur-u Sil", " - Sil")}
-# 3.6.2'den önceki adla (ArthurLegal, ortak.ESKI_URUN_ADLARI) Inno'nun Başlat menüsüne koyduğu kaldırma kısayolları;
+# 3.7.0'dan önceki adla (ArthurLegal, ortak.ESKI_URUN_ADLARI) Inno'nun Başlat menüsüne koyduğu kaldırma kısayolları;
 # güncellemede ve kaldırmada silinir (A108, T086).
 ESKI_KALDIR_ADLARI = ("ArthurLegal'i Kaldır", "Uninstall ArthurLegal", "ArthurLegal-ı Sil")
 

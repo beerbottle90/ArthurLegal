@@ -8,7 +8,9 @@ kurar ve yeniden kaldırır. Eksik bir şey varsa hata verir. GitHub Actions'ta 
 Denetlenenler: kurulumun çıkış kodu ve günlüğü, kurulum klasörü, gömülü Python ve HTTPS, sürüm klasörü ve seçilen
 paketler, UYAP köprüsünün derlemede olup olmadığı, kaldırma girdisi ve oturum açılışı güncellemesi (HKCU), yerel
 ArthurLegal sunucusu ve Tapu sunucusu (MCP el sıkışması ve araç listesi), kaldırmanın kurulum klasörünü ve kayıt
-girdilerini silmesi, ev klasöründeki masa geçmişinin kaldırma ve yeniden kurulumdan sonra yerinde kalması.
+girdilerini silmesi, ev klasöründeki masa geçmişinin kaldırma ve yeniden kurulumdan sonra yerinde kalması,
+başlangıç sayfası (Türkçe, Arthur logosu, yerel Inter yazı tipi) ve simge adları (Arthur var, ArthurLegal yok;
+kaldırmadan sonra hiçbiri kalmaz; T086).
 """
 from __future__ import annotations
 
@@ -35,6 +37,10 @@ GECMIS = Path.home() / ".arthurlegal" / "masa-gecmisi"
 ISARET = GECMIS / "ci-denetim-isareti.json"
 PAKETLER = ("hukuk-burosu", "kurumsal", "adliye", "akademisyen", "profesyonel", "bireysel")
 GUNLUK = Path(os.environ.get("RUNNER_TEMP") or os.environ["TEMP"]) / "al-kurulum-gunlukleri"
+# Görünen ad Arthur (A62, A108, T086): simgeler ve Başlat menüsü bu adla; teknik adlar (kurulum klasörü, Run değeri)
+# ArthurLegal kalır.
+MASAUSTU = Path(os.environ["USERPROFILE"]) / "Desktop"
+PROGRAMLAR = Path(os.environ["APPDATA"]) / "Microsoft" / "Windows" / "Start Menu" / "Programs"
 
 hatalar: list = []
 uyarilar: list = []
@@ -146,6 +152,8 @@ def kurulumu_denetle(secim: list, surum: str, uyap_var: bool) -> None:
             f"programlar listesi girdisi, sürüm {hkcu_deger(KALDIRMA_ANAHTARI, 'DisplayVersion')}")
     denetle(bool(hkcu_deger(RUN_ANAHTARI, RUN_DEGERI)), "oturum açılışında güncelleme (HKCU Run)")
 
+    baslangic_ve_simgeleri_denetle()
+
     print("  yerel ArthurLegal sunucusu", flush=True)
     s = Sunucu([PY, "-B", AL, "sunucu"])
     try:
@@ -180,6 +188,30 @@ def kurulumu_denetle(secim: list, surum: str, uyap_var: bool) -> None:
                 print("    stderr: " + hata.replace("\n", "\n    "))
 
 
+def _bizim_simgeler(klasor: Path) -> list:
+    """Bu kurulumun simgeleri: "Arthur…" adlı kısayollar; ArthurMask ayrı üründür, sayılmaz."""
+    return sorted(y.name for y in klasor.glob("Arthur*.lnk") if not y.name.startswith("ArthurMask")) \
+        if klasor.is_dir() else []
+
+
+def baslangic_ve_simgeleri_denetle() -> None:
+    """T086: başlangıç sayfası her dilde Türkçe açılır, site görünümünde ve çevrimdışı; simgeler Arthur adıyla."""
+    sayfa = KOK / "rehber" / "baslangic.html"
+    metin = sayfa.read_text(encoding="utf-8") if sayfa.is_file() else ""
+    denetle('<html lang="tr">' in metin[:100], f"başlangıç sayfası Türkçe: {sayfa.name}")
+    denetle('<div class="logo"><svg' in metin and "{{" not in metin, "başlangıç sayfasında Arthur logosu, boş yer tutucu yok")
+    denetle("url(inter-latin.woff2)" in metin and "fonts.googleapis" not in metin and "fonts.gstatic" not in metin,
+            "yazı tipi yerel (Inter), uzak yazı tipi yok")
+    denetle(all((KOK / "rehber" / d).is_file() for d in ("inter-latin.woff2", "inter-latin-ext.woff2", "INTER-OFL.txt",
+                                                        "baslangic-en.html", "baslangic-az.html")),
+            "Inter dosyaları, OFL lisansı ve AZ, EN sayfaları yerinde")
+    masa = _bizim_simgeler(MASAUSTU)
+    denetle(any(a.startswith("Arthur ") and "·" not in a for a in masa), f"masaüstünde ana simge Arthur: {masa}")
+    denetle(not [a for a in masa if a.startswith("ArthurLegal")], "masaüstünde ArthurLegal adlı simge yok")
+    denetle(_bizim_simgeler(PROGRAMLAR / "Arthur"), f"Başlat menüsü klasörü: {PROGRAMLAR / 'Arthur'}")
+    denetle(not (PROGRAMLAR / "ArthurLegal").exists(), "ArthurLegal adlı Başlat menüsü klasörü yok")
+
+
 def kaldir(tur: int) -> None:
     print(f"\n{tur}. Sessiz kaldırma", flush=True)
     if not denetle(KALDIRICI.exists(), "kaldırıcı yerinde"):
@@ -194,6 +226,8 @@ def kaldir(tur: int) -> None:
     denetle(not KOK.exists(), "kurulum klasörü silindi")
     denetle(hkcu_deger(KALDIRMA_ANAHTARI, "DisplayVersion") is None, "programlar listesi girdisi silindi")
     denetle(hkcu_deger(RUN_ANAHTARI, RUN_DEGERI) is None, "oturum açılışı girdisi silindi")
+    denetle(not _bizim_simgeler(MASAUSTU) and not (PROGRAMLAR / "Arthur").exists(),
+            f"masaüstü simgeleri ve Başlat menüsü klasörü silindi: {_bizim_simgeler(MASAUSTU)}")
     denetle(ISARET.is_file(), f"ev klasöründeki masa geçmişi yerinde: {ISARET}")
 
 

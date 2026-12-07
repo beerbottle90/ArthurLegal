@@ -186,14 +186,17 @@ def kurulum(secim: list, surum: str) -> None:
     adlar = {Path(y).name for y, _, _ in liste}
     # Masaüstü takma adları Windows'taki kısayollar gibi sürümü adında taşır; uygulamaların adları sürüm taşımaz.
     if "adliye" in secim:
-        denetle((MASA / f"ArthurLegal Courthouse {surum}.app").is_symlink(), f"masaüstünde Courthouse {surum} simgesi")
+        denetle((MASA / f"Arthur Courthouse {surum}.app").is_symlink(), f"masaüstünde Courthouse {surum} simgesi")
     if "tapu" in secim:
-        denetle((MASA / f"ArthurLegal Tapu {surum}.app").is_symlink(), f"masaüstünde Tapu {surum} simgesi")
-    eski = [p.name for p in MASA.glob("ArthurLegal*.app") if p.is_symlink() and p.name not in adlar]
-    denetle(not eski, f"masaüstünde sürümsüz ya da eski numaralı ArthurLegal takma adı yok{': ' + ', '.join(eski) if eski else ''}")
+        denetle((MASA / f"Arthur Tapu {surum}.app").is_symlink(), f"masaüstünde Tapu {surum} simgesi")
+    # Ürünün görünen adı Arthur (A62, A108, T086): önceki adla (ArthurLegal) takma ad da kalmaz.
+    eski = [p.name for p in MASA.glob("Arthur*.app") if p.is_symlink() and p.name not in adlar
+            and not p.name.startswith("ArthurMask")]
+    denetle(not eski, f"masaüstünde sürümsüz, eski numaralı ya da eski adlı takma ad yok{': ' + ', '.join(eski) if eski else ''}")
+    denetle(not list(UYG.glob("ArthurLegal*")), "Uygulamalar'da ArthurLegal adlı uygulama ya da klasör yok")
     if not {"hukuk-burosu", "kurumsal"} & set(secim):
-        denetle("ArthurLegal.app" not in adlar and f"ArthurLegal {surum}.app" not in adlar
-                and not (UYG / "ArthurLegal.app").exists(), "Hukuk Bürosu ve Kurumsal seçilmedi: ana simge yok")
+        denetle("Arthur.app" not in adlar and f"Arthur {surum}.app" not in adlar
+                and not (UYG / "Arthur.app").exists(), "Hukuk Bürosu ve Kurumsal seçilmedi: ana simge yok")
     if "hafiza" in secim:
         denetle((HAFIZA / "Core.md").exists() and (HAFIZA / "Kurallar.md").exists(), f"hafıza kasası açıldı: {HAFIZA}")
         denetle({"Hafıza Klasörü.app", "Memory Folder.app"} & adlar, "Hafıza Klasörü uygulaması")
@@ -220,7 +223,7 @@ def kurulum(secim: list, surum: str) -> None:
     denetle(all((KOK / ad).exists() for ad in ("LISANS.txt", "LICENSE.txt", "LISENZIYA.txt")),
             "lisans dosyaları (üç dilin önsözüyle)")
     if "adliye" in secim:
-        betik = UYG / "ArthurLegal Courthouse.app" / "Contents" / "MacOS" / "arthurlegal"
+        betik = UYG / "Arthur Courthouse.app" / "Contents" / "MacOS" / "arthurlegal"
         r = calistir([betik], env={**os.environ, "BROWSER": "/usr/bin/true"})  # tarayıcı açılmasın
         js = (KOK / "rehber" / "durum.js").read_text(encoding="utf-8")
         veri = json.loads(js.split("=", 1)[1].strip().rstrip(";"))
@@ -416,8 +419,9 @@ def kaldir(secim: list) -> None:
     print("\n10. Kaldırma")
     r = calistir([PY, "-B", AL, "kur", "--kaldir"])
     denetle(r.returncode == 0, "kur --kaldir" + ("" if r.returncode == 0 else f": {r.stderr[-300:]}"))
-    kalan = [p.name for p in UYG.glob("ArthurLegal*")] + [
-        p.name for p in MASA.glob("*.app") if p.is_symlink() and ("ArthurLegal" in os.readlink(p) or p.name.startswith(("ArthurMask", "Arthur Mask")))]
+    kalan = [p.name for p in UYG.glob("Arthur*") if not p.name.startswith("ArthurMask")] + [
+        p.name for p in MASA.glob("*.app") if p.is_symlink() and (Path(os.readlink(p)).parent == UYG
+                                                               or p.name.startswith(("ArthurMask", "Arthur Mask")))]
     denetle(not kalan, f"uygulamalar ve masaüstü takma adları silindi{': ' + ', '.join(kalan) if kalan else ''}")
     denetle(not AJAN.exists() and calistir(["launchctl", "print", f"gui/{os.getuid()}/com.arthurlegal.guncelleme"]).returncode,
             "LaunchAgent kaldırıldı")
