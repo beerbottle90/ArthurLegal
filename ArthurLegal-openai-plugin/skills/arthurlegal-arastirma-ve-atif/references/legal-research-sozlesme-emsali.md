@@ -18,7 +18,7 @@ Petrol ve madencilik sozlesme EMSALI arastirmasi ve kloz benchmark - ResourceCon
 
 ## Ne zaman kullanılmaz
 
-- Yürürlükteki mevzuat, madde metni veya bağlayıcı karar → ArthurLegal MCP (`tr_`) /
+- Yürürlükteki mevzuat, madde metni veya bağlayıcı karar → Arthur MCP (`tr_`) /
   e-qanun MCP / resmî içtihat kaynakları.
 - Taraf, UBO, gemi veya yaptırım taraması → resmî yaptırım listeleri (`yaptirim-tarama-rehberi.md`).
 - Müvekkile özel pozisyonlar / statik büro bağlamı → `firm-profile.md`,

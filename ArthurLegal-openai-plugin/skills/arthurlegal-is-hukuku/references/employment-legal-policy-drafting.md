@@ -39,7 +39,7 @@ Konunun çıpa maddelerini `tr_mevzuat_madde_getir` ile çek; aşağıdaki tablo
 
 Konunun mevzuatta özel karşılığı yoksa (ör. kıyafet kuralı) yalnız TBK m. 399 ölçülülük ve KVKK boyutunu kontrol et, bu adımı kısa geç.
 
-Ayak izinde Türkiye dışı ülke varsa her biri için ayrı ek gerekip gerekmediğine bak; kural ezberden yazılmaz: AB `eu_search_eu_law(query="work-life balance for parents and carers")`, İngiltere `uk_search_legislation`, Almanya `de_gesetz_ara`, Hollanda `nl_search_legislation`, Azerbaycan `az_search_acts(query="Əmək Məcəlləsi", types=[107])`. Listede olmayan ülke: "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+Ayak izinde Türkiye dışı ülke varsa her biri için ayrı ek gerekip gerekmediğine bak; kural ezberden yazılmaz: AB `eu_search_eu_law(query="work-life balance for parents and carers")`, İngiltere `uk_search_legislation`, Almanya `de_gesetz_ara`, Hollanda `nl_search_legislation`, Azerbaycan `az_search_acts(query="Əmək Məcəlləsi", types=[107])`. Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
 ### 3. Çekirdek politikayı yaz
 
@@ -73,7 +73,7 @@ Ekler kısa: yalnız farklı olan; çekirdeği tekrar etme. TİS'li işyerinde p
 - **KVKK:** yeni bir veri işleme getiriyorsa aydınlatma metni güncellenmeli (6698 m. 10).
 - **İSG:** risk değerlendirmesini değiştiriyorsa bilgilendirme ve eğitim (6331 m. 16, m. 17).
 
-### 6. ArthurLegal MCP (`tr_`)
+### 6. Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_madde_getir(number="6098", madde_no=["399","417"])
@@ -83,7 +83,7 @@ tr_kurum_karari_ara(kurum="kvkk", query="çalışan e-posta kamera izleme")
 tr_ictihat_ara(courts=["YARGITAYKARARI"], query="personel yönetmeliği esaslı değişiklik işçi aleyhine", date_from="2022-01-01")
 ```
 
-Sonuç azsa sessizce doldurma; seçenekleri sun. Atıf etiketleri: `[ArthurLegal TR — 4857 m. 22 — GG.AA.YYYY]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`.
+Sonuç azsa sessizce doldurma; seçenekleri sun. Atıf etiketleri: `[Arthur TR — 4857 m. 22 — GG.AA.YYYY]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`.
 
 ## Çıktı
 

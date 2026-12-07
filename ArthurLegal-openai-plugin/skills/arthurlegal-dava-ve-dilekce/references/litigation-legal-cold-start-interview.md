@@ -95,8 +95,8 @@ Profil dolduktan sonra:
 
 Sadece şu kontrolleri yap:
 
-1. **ArthurLegal MCP (`tr_`)** — test sorgu: `tr_ictihat_ara(courts=["YARGITAYKARARI"], query="+işe +iade", date_from="2025-01-01")` → cevap geliyor mu?
-2. **ArthurLegal MCP (`tr_`)** — test sorgu: `tr_mevzuat_ara(number="6100", types=["KANUN"])` → HMK dönüyor mu?
+1. **Arthur MCP (`tr_`)** — test sorgu: `tr_ictihat_ara(courts=["YARGITAYKARARI"], query="+işe +iade", date_from="2025-01-01")` → cevap geliyor mu?
+2. **Arthur MCP (`tr_`)** — test sorgu: `tr_mevzuat_ara(number="6100", types=["KANUN"])` → HMK dönüyor mu?
 3. **iManage** (varsa) — bağlantı testi
 4. **Slack / Teams** (varsa) — bağlantı testi
 
@@ -106,8 +106,8 @@ Rapor:
 
 | Entegrasyon | Durum | Not |
 |---|---|---|
-| ArthurLegal MCP (`tr_`) | ✅ N karar döndü | Aktif |
-| ArthurLegal MCP (`tr_`) | ✅ HMK 6100 bulundu | Aktif |
+| Arthur MCP (`tr_`) | ✅ N karar döndü | Aktif |
+| Arthur MCP (`tr_`) | ✅ HMK 6100 bulundu | Aktif |
 | iManage | ⚠️/❌ | [neden] |
 ```
 

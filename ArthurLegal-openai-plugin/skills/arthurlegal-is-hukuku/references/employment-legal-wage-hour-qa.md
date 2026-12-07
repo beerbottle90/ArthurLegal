@@ -75,7 +75,7 @@ Faiz                      = ücret alacağında mevduata uygulanan en yüksek fa
 - **Değişmiş/değişen mevzuat:** madde metnindeki değişiklik notunu oku (ör. 2026 değişiklikleri) ve yürürlük tarihini yaz.
 - **Teyit edilemedi:** "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/" — tahmin etme.
 
-### 4. ArthurLegal MCP (`tr_`)
+### 4. Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_madde_getir(number="4857", madde_no=["41","63","68","69"])
@@ -85,9 +85,9 @@ tr_ictihat_ara(courts=["YARGITAYKARARI"], chamber="H9", query="fazla çalışma 
 tr_ictihat_semantik_ara(initial_keyword="imzalı bordro fazla mesai", query="imzalı bordroda fazla çalışma tahakkuku varsa ispat")
 ```
 
-Sonuç azsa sessizce doldurma: "[araç] [N] sonuç döndü; kapsam ince. Seçenekler: (1) sorguyu genişlet, (2) başka araç, (3) web — `[web — doğrula]` etiketiyle, (4) doğrulanmamış diye işaretle ve dur." Etiketler: `[ArthurLegal TR — 4857 m. X — GG.AA.YYYY]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`; etiketleri silme.
+Sonuç azsa sessizce doldurma: "[araç] [N] sonuç döndü; kapsam ince. Seçenekler: (1) sorguyu genişlet, (2) başka araç, (3) web — `[web — doğrula]` etiketiyle, (4) doğrulanmamış diye işaretle ve dur." Etiketler: `[Arthur TR — 4857 m. X — GG.AA.YYYY]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`; etiketleri silme.
 
-Yabancı yargı çevresi: kural ezberden verilmez. AB çalışma süresi: `eu_search_eu_law(query="organisation of working time")`; Azerbaycan: `az_search_acts(query="Əmək Məcəlləsi", types=[107])`; İngiltere: `uk_search_legislation(title="Working Time Regulations", type="uksi")`. Listede olmayan ülke: "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+Yabancı yargı çevresi: kural ezberden verilmez. AB çalışma süresi: `eu_search_eu_law(query="organisation of working time")`; Azerbaycan: `az_search_acts(query="Əmək Məcəlləsi", types=[107])`; İngiltere: `uk_search_legislation(title="Working Time Regulations", type="uksi")`. Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
 ## Çıktı
 

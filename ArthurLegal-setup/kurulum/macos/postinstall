@@ -1,5 +1,5 @@
 #!/bin/bash
-# ArthurLegal macOS kurulumunun son adımı ('son' bileşeninin betiği; derle_macos.py pakete koyar).
+# Arthur macOS kurulumunun son adımı ('son' bileşeninin betiği; derle_macos.py pakete koyar).
 # Kurulum yalnız kullanıcının ev klasörüne yapılır; betik kullanıcının yetkisiyle çalışır.
 #  1. Bilgisayarın işlemcisine uyan Python'u (Apple Silicon ya da Intel) runtime/ olarak yerine koyar.
 #  2. Seçilen uygulama açıksa kapatır: Claude Desktop (Windows kurulumundaki ClaudeKapat gibi), ChatGPT seçildiyse
@@ -41,7 +41,7 @@ fi
 rm -rf "$KOK/runtime-arm64" "$KOK/runtime-x86_64"
 echo "Python: $MIMARI ($("$KOK/runtime/bin/python3" -c 'import platform; print(platform.machine())' 2>&1))"
 
-# Arayüz: 'arayuz-yeni' kutusu işaretliyse ArthurLegal Masası, değilse uygulamanın kendi sohbeti (klasik). İşareti modül
+# Arayüz: 'arayuz-yeni' kutusu işaretliyse Arthur Masası, değilse uygulamanın kendi sohbeti (klasik). İşareti modül
 # değildir.
 ARAYUZ=klasik
 [ -e "$KOK/secim/arayuz-yeni" ] && ARAYUZ=yeni
@@ -77,8 +77,8 @@ DIL=$(defaults read -g AppleLanguages 2>/dev/null | sed -n '2p' | tr -d ' ",' | 
 case "$DIL" in tr|az) ;; *) DIL=en ;; esac
 
 # Claude Desktop yerel sunucuları (claude_desktop_config.json) yalnız açılışta okur. Açık kalırsa kurulumun yazdığı
-# kaydı görmez: ilk kurulumda ArthurLegal'siz, güncellemede önceki sürümün sunucusuyla sürer ve son adımdaki
-# "ArthurLegal Masası'nı aç" mesajı masayı bulamaz. Windows kurulumundaki gibi kayıttan önce kapatılır; son adım
+# kaydı görmez: ilk kurulumda Arthur'suz, güncellemede önceki sürümün sunucusuyla sürer ve son adımdaki
+# "Arthur Masası'nı aç" mesajı masayı bulamaz. Windows kurulumundaki gibi kayıttan önce kapatılır; son adım
 # (kisayol baslat) onu yeniden açar. Önce SIGTERM (Electron bunu Cmd+Q gibi düzgün çıkış sayar), 10 saniyede
 # kapanmazsa zorla. Yalnız bu kullanıcının Claude Desktop'u: Claude Code'un süreci küçük harfli "claude"dır
 # (ortak.claude_calisiyor ile aynı ölçüt).

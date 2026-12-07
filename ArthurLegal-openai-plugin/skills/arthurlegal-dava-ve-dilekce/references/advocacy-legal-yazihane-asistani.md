@@ -52,7 +52,7 @@ Dilekçe tipine göre standart ekler:
 
 ## 4) Harç & gider avansı (yaklaşık)
 
-- **Nispi harç:** konusu para olan davalarda dava değeri üzerinden (peşin ¼) — güncel **Harçlar Kanunu (492) tarifesi** ArthurLegal MCP (`tr_`) ile çekilir; çekilemezse `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>`
+- **Nispi harç:** konusu para olan davalarda dava değeri üzerinden (peşin ¼) — güncel **Harçlar Kanunu (492) tarifesi** Arthur MCP (`tr_`) ile çekilir; çekilemezse `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>`
 - **Maktu harç:** idari dava, tespit, bazı davalarda
 - **Başvurma harcı** + **gider avansı** (HMK m.120 — tebligat/bilirkişi/keşif için tarifeyle)
 - ⚠️ Tutarları **güncel tarifeden teyit et**; tahmini ver ve `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` etiketle. Vekalet ücreti için **AAÜT** (Türkiye Barolar Birliği).

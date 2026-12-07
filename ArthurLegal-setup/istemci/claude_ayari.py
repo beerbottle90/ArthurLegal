@@ -1,4 +1,4 @@
-"""Claude Desktop yapılandırmasına ArthurLegal sunucularını ekler ve kaldırır.
+"""Claude Desktop yapılandırmasına Arthur sunucularını ekler ve kaldırır.
 
 ArthurMask'in claude_ayari.py'si örnek alındı: Windows'ta klasik (%APPDATA%\\Claude), Microsoft
 Store/MSIX (Packages\\Claude_*\\LocalCache\\Roaming\\Claude) ve Claude-Data

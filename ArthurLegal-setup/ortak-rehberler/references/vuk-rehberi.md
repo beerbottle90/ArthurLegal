@@ -36,7 +36,7 @@
 - İş kazası belgeleri: 10 yıl (SGK + İş K. ayrı)
 - **Vergi davası açıldı/açılacaksa:** Saklama fiilen uzar (ilgili belgeler dava/inceleme sonuçlanana kadar saklanmalı)
 
-## ArthurLegal MCP (`tr_`) ile çekme
+## Arthur MCP (`tr_`) ile çekme
 
 ```
 tr_mevzuat_ara(number="213", types=["KANUN"])  # VUK

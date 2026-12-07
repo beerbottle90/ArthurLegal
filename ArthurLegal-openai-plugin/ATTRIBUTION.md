@@ -1,4 +1,4 @@
-# Atıf: ArthurLegal Claude Law Firm Assistant v1.12.11
+# Atıf: Arthur Claude Law Firm Assistant v1.12.12
 
 ## Yapı
 
@@ -7,11 +7,11 @@
 | **Author** (kod & içerik üretimi) | Claude (Anthropic) — Opus 4.7 (`claude-opus-4-7`) |
 | **Designer** (proje tasarımı & domain bilgisi) | Ertuğ Demir |
 | **Knowledge base** (temel hukuk asistanı paketi) | Anthropic — [claude-for-legal](https://github.com/anthropics/claude-for-legal) (Apache 2.0) |
-| **Kardeş paket** | ArthurLegal Claude Corporate Assistant v1.12.10 (in-house tarafı; aynı metodoloji) |
+| **Kardeş paket** | Arthur Claude Corporate Assistant v1.12.11 (in-house tarafı; aynı metodoloji) |
 
 ## Türk Mevzuat & Yargı entegrasyonu
 
-Bu paketin Türk hukuku entegrasyonu **ArthurLegal MCP**'nin Türkiye backend'i
+Bu paketin Türk hukuku entegrasyonu **Arthur MCP**'nin Türkiye backend'i
 [`arthur-tr-hukuk-mcp`](https://github.com/beerbottle90/arthurlegal-mcp/tree/master/arthur-tr-hukuk-mcp) (MIT) üzerinden çalışır:
 `arthurlegal-mcp.fly.dev/mcp`, `tr_` öneki, auth yok. Yargıtay, Danıştay, BAM, yerel mahkeme,
 KYB (Bedesten), AYM, Uyuşmazlık Mahkemesi, 12 tür mevzuat, Resmî Gazete ve sekiz düzenleyici
@@ -26,13 +26,13 @@ yazılmıştır. Ayrıntı: arthur-tr-hukuk-mcp reposundaki `ATTRIBUTION.md`.
 
 **TR Legal MCP (yargi-mcp-pro)** — `yargi-mcp-pro-production.up.railway.app/mcp`, OAuth 2.0
 (WorkOS), saidsurucu'nun ücretli sunucusu — bu pakette **isteğe bağlı ikinci connector**dır ve
-yalnız ArthurLegal MCP'nin taşımadığı kaynaklar (AİHM, KİK, Sayıştay, Reklam Kurulu, KDK, TBB,
+yalnız Arthur MCP'nin taşımadığı kaynaklar (AİHM, KİK, Sayıştay, Reklam Kurulu, KDK, TBB,
 HSK) için kullanılır.
 
 
-## Kaynak katmanı MCP sunucuları (v1.7.0–v1.5.0 — ArthurLegal MCP'nin arka uçları, auth yok)
+## Kaynak katmanı MCP sunucuları (v1.7.0–v1.5.0 — Arthur MCP'nin arka uçları, auth yok)
 
-Dördü de barındırılan ArthurLegal MCP'nin (`arthurlegal-mcp.fly.dev`) arka ucudur (`az_`, `scholar_`, `contracts_`, `de_` önekleri); public upstream
+Dördü de barındırılan Arthur MCP'nin (`arthurlegal-mcp.fly.dev`) arka ucudur (`az_`, `scholar_`, `contracts_`, `de_` önekleri); public upstream
 API'leri sarar. Kaynakları:
 [`eqanun-api`](https://github.com/beerbottle90/arthurlegal-mcp/tree/master/eqanun-api) ·
 [`lex-scholar-api`](https://github.com/beerbottle90/arthurlegal-mcp/tree/master/lex-scholar-api) ·
@@ -80,7 +80,7 @@ API'leri sarar. Kaynakları:
 - **TÜRKPATENT** (`turkpatent.gov.tr`) — public marka/patent/tasarım arama (WebFetch).
 - **EUIPO + WIPO** — public AB ve uluslararası marka arama.
 - **MERSİS** (`mersis.gov.tr`) — public şirket sicili (UBO + conflict check için).
-- **TKGM Parsel Sorgu** (`parselsorgu.tkgm.gov.tr`) — herkese açık parsel verisi (bilgi amaçlı; malik, şerh, rehin içermez), ArthurLegal Tapu (`tkgm-mcp`, MIT) üzerinden canlı ve hız sınırlı; tasarım: `arthurlegal-mcp/tkgm-mcp/docs/MANIFESTO.md`.
+- **TKGM Parsel Sorgu** (`parselsorgu.tkgm.gov.tr`) — herkese açık parsel verisi (bilgi amaçlı; malik, şerh, rehin içermez), ArthurTapu (`tkgm-mcp`, MIT) üzerinden canlı ve hız sınırlı; tasarım: `arthurlegal-mcp/tkgm-mcp/docs/MANIFESTO.md`.
 - **OpenStreetMap Nominatim** — yer adı araması (`tkgm_yer_bul`); © OpenStreetMap katkıcıları, ODbL.
 
 ## Hukuk bürosuna özel referanslar
@@ -101,7 +101,7 @@ Bu pakette yeni olarak (Corporate paketinde olmayan) 9 hukuk bürosu spesifik re
 
 ## ArthurMask kurulum dosyası (v1.8.0)
 
-ArthurMask, ArthurLegal GitHub'daki [`arthur-mask` sürümüne](https://github.com/beerbottle90/ArthurLegal/releases/tag/arthur-mask) eklenen `ArthurMask-Kurulum.exe` kurulum
+ArthurMask, Arthur'un GitHub'daki [`arthur-mask` sürümüne](https://github.com/beerbottle90/ArthurLegal/releases/tag/arthur-mask) eklenen `ArthurMask-Kurulum.exe` kurulum
 dosyasıyla dağıtılan yerel gizlilik kapısıdır. ArthurMask'in kendisi bu paketle aynı
 **ArthurLegal Proprietary Non-Commercial License** kapsamındadır: açık kaynak, ticari olmayan kullanım; bağlayıcı metin [LICENSE](LICENSE) dosyasıdır. Kaynak kodu
 [beerbottle90/arthur-mask](https://github.com/beerbottle90/arthur-mask) adresinde incelenebilir.
@@ -147,7 +147,7 @@ Apache 2.0 geçerlidir.
 
 ## Kişisel veri ve mesleki sır uyarısı
 
-Bu paket halka açık sürümünde **gerçek kişi/şirket/müvekkil verisi içermez**. Tüm gerçek-kişi isimleri rol-bazlı yer-tutucularla (`[Yönetici Ortak]`, `[Kıdemli Ortak A]`, `[Müvekkil takma adı]`, `[KOBİ Üretici]` vb.) değiştirilmiştir. Büro örneği (`ArthurLegal Hukuk Bürosu`) tamamen kurgusaldır.
+Bu paket halka açık sürümünde **gerçek kişi/şirket/müvekkil verisi içermez**. Tüm gerçek-kişi isimleri rol-bazlı yer-tutucularla (`[Yönetici Ortak]`, `[Kıdemli Ortak A]`, `[Müvekkil takma adı]`, `[KOBİ Üretici]` vb.) değiştirilmiştir. Büro örneği (`Arthur Hukuk Bürosu`) tamamen kurgusaldır.
 
 ⚠️ **Avukatlık K. m. 36 hatırlatma:** Paketi kendi büronuza uyarladığınızda doldurduğunuz **gerçek müvekkil verileri** sizin ve büronuzun **mesleki sır + KVKK sorumluluğundadır**. Matter klasörlerini **cross-matter izoleli** tutmak zorundasınız (Müvekkil A'nın bilgisi Müvekkil B'nin dosyasına asla sızmamalı). Paylaşmadan önce gözden geçirin.
 ## Üst kaynak sürüm izi ve değişiklik bildirimi (Apache-2.0 md. 4)
@@ -176,4 +176,4 @@ Bu paket halka açık sürümünde **gerçek kişi/şirket/müvekkil verisi içe
 - `knowledge/agents/ip-legal__ip-renewal-watcher.md`
 - `knowledge/agents/regulatory-legal__reg-change-monitor.md`
 
-Değişikliklerin niteliği: Türkçeye çeviri, Türk hukukuna uyarlama, ArthurLegal MCP araç yönlendirmesi, yeni skill'ler ve tek kitapçık biçimine dönüştürme; ajanlarda Türkçeye yeniden yazım ve Türk hukukuna uyarlama. Diğer bütün dosyalar ArthurLegal'e özgüdür.
+Değişikliklerin niteliği: Türkçeye çeviri, Türk hukukuna uyarlama, Arthur MCP araç yönlendirmesi, yeni skill'ler ve tek kitapçık biçimine dönüştürme; ajanlarda Türkçeye yeniden yazım ve Türk hukukuna uyarlama. Diğer bütün dosyalar Arthur'a özgüdür.

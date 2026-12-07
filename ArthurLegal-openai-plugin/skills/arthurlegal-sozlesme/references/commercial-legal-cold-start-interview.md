@@ -72,12 +72,12 @@ Dallanma ve kayıt (`## Who we are` altında `**Practice setting:**` satırı):
 ### Ne bağlı?
 
 Yapılandırılmış ile **çalışan** bağlantıyı karıştırma.
-- **ArthurLegal MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="6098", madde_no="115")`. Cevap geldiyse ✓.
+- **Arthur MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="6098", madde_no="115")`. Cevap geldiyse ✓.
 - **Sözleşme emsali (`contracts_`)** — yalnız petrol, gaz ve maden sözleşmeleri (ResourceContracts): `contracts_search_contracts`. Ticari NDA/SaaS/tedarik kloz kıyası için uygun değildir.
 - **Yabancı ülke araçları** (`eu_`, `uk_`, `de_` …) — yalnız yabancı hukuka tabi sözleşme varsa; önce `status`.
 - **CLM (Ironclad vb.), e-imza (DocuSign vb.), belge deposu (Drive, SharePoint, Box), Slack** — deneyebiliyorsan dene; deneyemiyorsan ⚪. KEP için MCP yoktur; KEP adresi varsa `## House style`'a not et.
 
-Raporla: ✓ bağlı (denendi) · ⚪ yapılandırılmış, doğrulanmadı — MCP ayarlarından teyit edin · ✗ yok — [özellik] [manuel yönteme] düşer, nasıl bağlanır, sonra `--check-integrations`. "Hepsine gerek yok; çekirdek özellikler dosya erişimiyle çalışır." ArthurLegal MCP ✗ ise: "Her madde ve karar atfı 'doğrulanmadı' işaretlenir ve UYARI satırı taşır."
+Raporla: ✓ bağlı (denendi) · ⚪ yapılandırılmış, doğrulanmadı — MCP ayarlarından teyit edin · ✗ yok — [özellik] [manuel yönteme] düşer, nasıl bağlanır, sonra `--check-integrations`. "Hepsine gerek yok; çekirdek özellikler dosya erişimiyle çalışır." Arthur MCP ✗ ise: "Her madde ve karar atfı 'doğrulanmadı' işaretlenir ve UYARI satırı taşır."
 
 **Hemen yaz:** `## Who's using this` ve `## Available integrations` bölümlerini `## Who we are`'dan hemen sonra yaz; `## Outputs` üst başlığını role göre kur.
 
@@ -192,7 +192,7 @@ Ekip: [N kişi, roller]. Son karar: [isim/rol]. Aylık ~[N] sözleşme, ağırl�
 ## Available integrations
 | Integration | Status | Fallback if unavailable |
 |---|---|---|
-| ArthurLegal MCP (`tr_`) | [✓/⚪/✗] | Atıflar "doğrulanmadı" + UYARI satırı |
+| Arthur MCP (`tr_`) | [✓/⚪/✗] | Atıflar "doğrulanmadı" + UYARI satırı |
 | CLM | [✓/⚪/✗] | Yerel yenileme kaydı ve manuel kayıt |
 | E-imza | [✓/⚪/✗] | İmza eklenti dışında yürür |
 | Belge deposu (Drive / SharePoint / Box) | [✓/⚪/✗] | Her incelemede dosya yüklenir |
@@ -252,7 +252,7 @@ Cross-matter context: off
 
 > **Neler yapabildiğimi görmek ister misiniz?** Tedarikçi sözleşmesini playbook'a göre inceleme ve NDA triyajı (``commercial-legal-review` iş akışı (`arthurlegal-sozlesme` becerisi, `../arthurlegal-sozlesme/references/commercial-legal-review.md`)`), fesih bildirimi son günleri (``commercial-legal-renewal-tracker` iş akışı (`arthurlegal-sozlesme` becerisi, `../arthurlegal-sozlesme/references/commercial-legal-renewal-tracker.md`)`), bir klozun değişiklikler boyunca izi (``commercial-legal-amendment-history` iş akışı (`arthurlegal-sozlesme` becerisi, `../arthurlegal-sozlesme/references/commercial-legal-amendment-history.md`)`), yetkiyi aşan sapmayı eskale etme (``commercial-legal-escalation-flagger` iş akışı (`arthurlegal-sozlesme` becerisi, `../arthurlegal-sozlesme/references/commercial-legal-escalation-flagger.md`)`), bekleyen playbook önerileri (``commercial-legal-review-proposals` iş akışı (`arthurlegal-sozlesme` becerisi, `../arthurlegal-sozlesme/references/commercial-legal-review-proposals.md`)`). **Önerim:** bekleyen bir NDA'yı triyaj edelim — playbook'un nasıl okunduğunu iki dakikada gösterir.
 
-Kullanıcı somut bir iş söylediyse listeyi atla. Uygunsa ekle: "Yenilemeler gözden kaçıyor dediniz — CLM'de 90 gün içinde bitenleri tarayayım mı?" · "ArthurLegal MCP bağlı değil — bağlarsanız madde atıflarını canlı doğrularım."
+Kullanıcı somut bir iş söylediyse listeyi atla. Uygunsa ekle: "Yenilemeler gözden kaçıyor dediniz — CLM'de 90 gün içinde bitenleri tarayayım mı?" · "Arthur MCP bağlı değil — bağlarsanız madde atıflarını canlı doğrularım."
 
 **Kapanış:**
 > "Tamam. Profiliniz `Hafıza › Pratik/commercial-legal/PROFIL.md` dosyasında — düz metin, doğrudan düzenleyebilirsiniz. Tam yeniden görüşme `--redo`, bağlantı kontrolü `--check-integrations`, tek değişiklik ``commercial-legal-customize` iş akışı (`arthurlegal-sozlesme` becerisi, `../arthurlegal-sozlesme/references/commercial-legal-customize.md`)`. En sık ayarlananlar: **eskalasyon eşikleri ve onay matrisi**, **sorumluluk sınırı / tazmin / veri koruma duruşları** ve **vazgeçilmez tek şart**.

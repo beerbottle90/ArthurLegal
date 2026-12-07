@@ -18,7 +18,7 @@ hazırlanır (derle.py); güncelleme kanalı da aynıdır (releases/latest, ayn�
 - Modül başlıkları ve açıklamaları Windows sihirbazınınkiyle aynıdır: kurulum/ArthurLegal.iss'teki Modul*
   iletilerinden okunur.
 - Arayüz (2.7.0): Windows'taki iki seçenekli sayfanın karşılığı, modüllerin altında işaretli gelen tek kutu
-  "ArthurLegal yeni arayüz" (Installer'da özel sayfa yok). İşaretliyse ArthurLegal Masası, değilse uygulamanın kendi
+  "Arthur yeni arayüz" (Installer'da özel sayfa yok). İşaretliyse Arthur Masası, değilse uygulamanın kendi
   sohbeti (klasik); postinstall kur.py'ye --arayuz olarak geçirir. Klasik seçildiyse onceki/arayuz-klasik kalır.
 - Yapay zekâ uygulaması (16.11.2026, K21): Windows'taki asistan sayfasının karşılığı, listenin başında iki kutu
   (Claude Desktop, ChatGPT). Önceki seçim (onceki/asistan-*) yoksa bu Mac'te kurulu olan işaretli gelir, hiçbiri
@@ -28,6 +28,10 @@ hazırlanır (derle.py); güncelleme kanalı da aynıdır (releases/latest, ayn�
   Bireysel) seçilince avukat paketleri listeden kalkar ve işaretleri düşer, kimliğin kendi paketi işaretli ve kilitli
   gelir. postinstall kutuyu (secim/kimlik-<kod>) kur.py'ye --kimlik olarak geçirir; hiçbiri işaretli değilse kimlik
   kayıtlı olandan ya da paketlerden türetilir (eski kurulum gibi). Önceki kimlik onceki/kimlik-<kod>'dan gelir.
+- İlk kurulum (A107, T086): onceki/ klasöründe kimlik de paket de yoksa Avukat (ortak.ilk_kurulum_kimligi), onun paketi
+  Hukuk Bürosu ve bütün araçlar (ArthurMask bu Mac uygunsa) işaretli gelir; kimlik paketsiz kalmaz.
+- Ürünün görünen adı "Arthur" (A62, A108): sihirbaz, simgeler, menü. Kurulum klasörü, paket kimlikleri
+  (com.arthurlegal.*) ve dosya adları teknik adlardır, değişmez.
 """
 from __future__ import annotations
 
@@ -74,14 +78,14 @@ ARAYUZ_KUTUSU = {"tr": " İşareti kaldırırsanız uygulamanın kendi sohbeti (
 # Mac'te uygulamaları kurulum kurmaz (winget yok): açıklamalar Windows'takinin yerine bunları söyler.
 ASISTAN_MAC = {
     "tr": {"AsistanClaudeAciklama": "Anthropic'in masaüstü uygulaması. Kurulu değilse claude.ai/download adresinden kurun.",
-           "AsistanChatGPTAciklama": "OpenAI'ın masaüstü uygulaması. Kurulu değilse ArthurLegal simgesi resmî indirme "
+           "AsistanChatGPTAciklama": "OpenAI'ın masaüstü uygulaması. Kurulu değilse Arthur simgesi resmî indirme "
                                      "sayfasını açar (chatgpt.com/download)."},
     "en": {"AsistanClaudeAciklama": "Anthropic's desktop app. If it is not installed, get it from claude.ai/download.",
-           "AsistanChatGPTAciklama": "OpenAI's desktop app. If it is not installed, the ArthurLegal icon opens the official "
+           "AsistanChatGPTAciklama": "OpenAI's desktop app. If it is not installed, the Arthur icon opens the official "
                                      "download page (chatgpt.com/download)."},
     "az": {"AsistanClaudeAciklama": "Anthropic-in masaüstü tətbiqi. Quraşdırılmayıbsa, claude.ai/download ünvanından "
                                     "quraşdırın.",
-           "AsistanChatGPTAciklama": "OpenAI-ın masaüstü tətbiqi. Quraşdırılmayıbsa, ArthurLegal nişanı rəsmi yükləmə "
+           "AsistanChatGPTAciklama": "OpenAI-ın masaüstü tətbiqi. Quraşdırılmayıbsa, Arthur nişanı rəsmi yükləmə "
                                      "səhifəsini açır (chatgpt.com/download)."},
 }
 ASISTANLAR = ("claude", "chatgpt")
@@ -180,8 +184,8 @@ li{{margin:4px 0}}.not{{color:#5b6576;font-size:12px}}
 
 METIN = {
     "tr": {
-        "baslik": "ArthurLegal",
-        "karsilama": """<h2>ArthurLegal kurulumu</h2>
+        "baslik": "Arthur",
+        "karsilama": """<h2>Arthur kurulumu</h2>
 <p>Bu kurulum, seçtiğiniz hukuk asistanı paketlerini ve araçları Claude Desktop'a ya da ChatGPT'ye bağlar.</p>
 <ul><li>Listenin en başında <b>Kimsiniz?</b> kutularından birini işaretleyin: Avukat, Şirket hukukçusu, Hâkim ve
 kalem, Akademisyen, Profesyonel ya da Bireysel. Profesyonel ve Bireysel avukat olmayanlar içindir; seçilince
@@ -189,9 +193,10 @@ yalnız kendi paketleri ve araçlar kalır.</li>
 <li>Ardından <b>yapay zekâ uygulamanızı</b> seçin: Claude Desktop, ChatGPT ya da ikisi. Bu Mac'te kurulu
 olan işaretli gelir.</li>
 <li>Bir sonraki ekranlardan birinde <b>kurmak istediğiniz modülleri işaretleyin</b>. Bir modülü seçince ne işe
-yaradığı altta yazar. İlk kurulumda hiçbir kutu işaretli gelmez; <b>en az bir paket</b> gerekir: Hukuk Bürosu,
+yaradığı altta yazar. İlk kurulumda <b>Avukat</b>, <b>Hukuk Bürosu</b> paketi ve bütün araçlar işaretli gelir
+(ArthurMask bu Mac uygunsa); dilediğinizi değiştirebilirsiniz. <b>En az bir paket</b> gerekir: Hukuk Bürosu,
 Kurumsal Asistan, Courthouse, Akademisyen, Profesyonel ya da Bireysel.</li>
-<li>Aynı ekranda <b>ArthurLegal yeni arayüz</b> işaretli gelir: ArthurLegal simgesi ArthurLegal Masası'nı seçtiğiniz
+<li>Aynı ekranda <b>Arthur yeni arayüz</b> işaretli gelir: Arthur simgesi Arthur Masası'nı seçtiğiniz
 uygulamanın içinde açar. İşareti kaldırırsanız <b>uygulamanın kendi sohbeti (klasik)</b> kurulur.</li>
 <li>Kurulum yalnız sizin kullanıcı hesabınıza yapılır, yönetici şifresi istemez.</li>
 <li><b>Seçtiğiniz uygulama açıksa kurulum sırasında kapatılır</b> ve sonunda yeniden açılır; yazdığınız bir mesaj
@@ -199,27 +204,27 @@ varsa önce gönderin.</li>
 <li>ArthurMask'i seçtiyseniz kurulumdan sonra arka planda iner (yaklaşık 1,2 GB) ve hazır olunca bildirim gelir.
 ArthurMask Mac'te Apple Silicon (M1 ve sonrası) ve macOS 14 (Sonoma) ya da sonrasını ister.</li>
 <li>Güncellemeler bundan sonra arka planda, imzaları doğrulanarak kendiliğinden kurulur.</li></ul>""",
-        "bitis": """<h2>ArthurLegal kuruldu</h2>
+        "bitis": """<h2>Arthur kuruldu</h2>
 <p>Seçtiğiniz modüllerin simgeleri Uygulamalar klasöründe ve masaüstünde. Başlangıç rehberi tarayıcıda açılır.</p>
-<p class="onemli"><b>Önemli: yeni arayüzde ArthurLegal simgesine tıkladığınızda seçtiğiniz uygulama (Claude Desktop
-ya da ChatGPT), yazma kutusunda <i>ArthurLegal Masası'nı aç</i> yazılı açılır. Masanın açılması için Enter'a basın;
+<p class="onemli"><b>Önemli: yeni arayüzde Arthur simgesine tıkladığınızda seçtiğiniz uygulama (Claude Desktop
+ya da ChatGPT), yazma kutusunda <i>Arthur Masası'nı aç</i> yazılı açılır. Masanın açılması için Enter'a basın;
 mesaj kendiliğinden gönderilmez. İkisini de seçtiyseniz simge başlangıç panelini açar; masayı oradaki düğmeyle
 istediğiniz uygulamada açarsınız.</b></p>
 <ul><li>Kurulum uygulamayı yeniden açtı ve mesajı yazma kutusuna yazdı: <b>Enter</b>'a basın. Masa bulunamazsa
-uygulamadan <b>Cmd+Q</b> ile tamamen çıkıp yeniden açın; sonra <b>ArthurLegal</b> simgesine tıklayın ve Enter'a basın.
+uygulamadan <b>Cmd+Q</b> ile tamamen çıkıp yeniden açın; sonra <b>Arthur</b> simgesine tıklayın ve Enter'a basın.
 Yeni bir sohbet açıp sorunuzu doğrudan da yazabilirsiniz. Uygulama bir aracı ilk kez kullanırken izin sorarsa izin
 verin (Claude Desktop'ta <b>Always allow</b>).</li>
 <li>Claude Desktop kurulu değilse <b>claude.ai/download</b>, ChatGPT kurulu değilse <b>chatgpt.com/download</b>
 adresinden kurun.</li>
 <li>Modül eklemek, çıkarmak, uygulamayı ya da arayüzü değiştirmek için bu kurulumu yeniden çalıştırın; son seçiminiz
 işaretli gelir.</li></ul>
-<p class="not">Kaldırmak için: Uygulamalar &gt; ArthurLegal &gt; ArthurLegal'i Kaldır.</p>""",
+<p class="not">Kaldırmak için: Uygulamalar &gt; Arthur &gt; Arthur'u Kaldır.</p>""",
         "paket_yok": "En az bir paket seçin: Hukuk Bürosu, Kurumsal Asistan, Courthouse, Akademisyen, Profesyonel ya da Bireysel. "
                      "Kurulum tamamlanmadı; kurulum dosyasını yeniden açıp bir paket işaretleyin.",
     },
     "en": {
-        "baslik": "ArthurLegal",
-        "karsilama": """<h2>ArthurLegal setup</h2>
+        "baslik": "Arthur",
+        "karsilama": """<h2>Arthur setup</h2>
 <p>This setup connects the legal assistant packages and tools you choose to Claude Desktop or ChatGPT.</p>
 <ul><li>At the very top of the list, tick one of the <b>Who are you?</b> boxes: Lawyer, In-house lawyer, Judge or
 court clerk, Academician, Professional or Personal. Professional and Personal are for people who are not lawyers;
@@ -227,38 +232,39 @@ they keep only their own package and the tools.</li>
 <li>Then <b>choose your AI app</b>: Claude Desktop, ChatGPT or both. The one installed on this
 Mac comes ticked.</li>
 <li>On one of the next screens, <b>tick the modules you want to install</b>. Select a module to see what it does
-below the list. Nothing is ticked on a first installation; <b>at least one package</b> is needed: Law Firm, Corporate
-Assistant, Courthouse, Academician, Professional or Personal.</li>
-<li>On the same screen <b>ArthurLegal new interface</b> comes ticked: the ArthurLegal icon opens ArthurLegal Masası (the
-ArthurLegal desk) inside the app you chose. Untick it for <b>the app's own chat (classic)</b>.</li>
+below the list. On a first installation <b>Lawyer</b>, the <b>Law Firm</b> package and all tools come ticked
+(ArthurMask if this Mac suits it); change them as you like. <b>At least one package</b> is needed: Law Firm,
+Corporate Assistant, Courthouse, Academician, Professional or Personal.</li>
+<li>On the same screen <b>Arthur new interface</b> comes ticked: the Arthur icon opens Arthur Masası (the
+Arthur desk) inside the app you chose. Untick it for <b>the app's own chat (classic)</b>.</li>
 <li>Setup installs for your user account only and does not ask for an administrator password.</li>
 <li><b>If the app you chose is open, setup quits it</b> and opens it again at the end; send any message you are
 typing first.</li>
 <li>If you choose ArthurMask, it downloads in the background after setup (about 1.2 GB) and a notification tells you
 when it is ready. On a Mac, ArthurMask needs Apple Silicon (M1 or later) and macOS 14 (Sonoma) or later.</li>
 <li>From now on, updates install themselves in the background after their signatures are verified.</li></ul>""",
-        "bitis": """<h2>ArthurLegal is installed</h2>
+        "bitis": """<h2>Arthur is installed</h2>
 <p>The icons of the modules you chose are in the Applications folder and on the desktop. The start guide opens in
 your browser.</p>
-<p class="onemli"><b>Important: with the new interface, clicking the ArthurLegal icon opens the app you chose (Claude
-Desktop or ChatGPT) with <i>ArthurLegal Masası'nı aç</i> already typed in the message box. Press Enter to open the
+<p class="onemli"><b>Important: with the new interface, clicking the Arthur icon opens the app you chose (Claude
+Desktop or ChatGPT) with <i>Arthur Masası'nı aç</i> already typed in the message box. Press Enter to open the
 desk; the message is not sent by itself. If you chose both, the icon opens the start panel; its buttons open the desk in
 the app you want.</b></p>
 <ul><li>Setup has reopened the app with the message typed in the message box: press <b>Enter</b>. If the desk cannot be
-found, quit the app completely with <b>Cmd+Q</b> and open it again; then click the <b>ArthurLegal</b> icon and press
+found, quit the app completely with <b>Cmd+Q</b> and open it again; then click the <b>Arthur</b> icon and press
 Enter. You can also open a new chat and type your question. If the app asks for permission the first time it uses a
 tool, allow it (<b>Always allow</b> in Claude Desktop).</li>
 <li>If Claude Desktop is not installed, get it from <b>claude.ai/download</b>; for ChatGPT, <b>chatgpt.com/download</b>.</li>
 <li>To add or remove modules, or to change the app or the interface, run this setup again; your last choice comes
 pre-ticked.</li></ul>
-<p class="not">To uninstall: Applications &gt; ArthurLegal &gt; Uninstall ArthurLegal.</p>""",
+<p class="not">To uninstall: Applications &gt; Arthur &gt; Uninstall Arthur.</p>""",
         "paket_yok": "Choose at least one package: Law Firm, Corporate Assistant, Courthouse, Academician, Professional or Personal. Setup did "
                      "not finish; open the installer again and tick a package.",
     },
     # macOS'un kendi arayüzü Azerbaycanca değildir: klasör ve düğme adları İngilizce yazılır, karşılığı ayraç içinde.
     "az": {
-        "baslik": "ArthurLegal",
-        "karsilama": """<h2>ArthurLegal quraşdırması</h2>
+        "baslik": "Arthur",
+        "karsilama": """<h2>Arthur quraşdırması</h2>
 <p>Bu quraşdırma seçdiyiniz hüquq köməkçisi paketlərini və alətləri Claude Desktop-a və ya ChatGPT-yə qoşur.</p>
 <ul><li>Siyahının ən əvvəlində <b>Siz kimsiniz?</b> xanalarından birini işarələyin: Vəkil, Şirkət hüquqşünası, Hakim
 və dəftərxana, Akademik, Peşəkar və ya Fərdi. Peşəkar və Fərdi vəkil olmayanlar üçündür; seçiləndə yalnız öz
@@ -266,9 +272,10 @@ paketləri və alətlər qalır.</li>
 <li>Sonra <b>süni intellekt tətbiqinizi</b> seçin: Claude Desktop, ChatGPT və ya hər ikisi. Bu Mac-də
 quraşdırılmış olan işarələnmiş gəlir.</li>
 <li>Növbəti ekranlardan birində <b>quraşdırmaq istədiyiniz modulları işarələyin</b>. Modulu seçəndə nə işə
-yaradığı aşağıda yazılır. İlk quraşdırmada heç bir xana işarələnmiş gəlmir; <b>ən azı bir paket</b> lazımdır: Hüquq
+yaradığı aşağıda yazılır. İlk quraşdırmada <b>Vəkil</b>, <b>Hüquq Bürosu</b> paketi və bütün alətlər işarələnmiş
+gəlir (ArthurMask bu Mac uyğundursa); istədiyinizi dəyişə bilərsiniz. <b>Ən azı bir paket</b> lazımdır: Hüquq
 Bürosu, Korporativ Köməkçi, Courthouse, Akademik, Peşəkar və ya Fərdi.</li>
-<li>Həmin ekranda <b>ArthurLegal yeni interfeys</b> işarələnmiş gəlir: ArthurLegal nişanı ArthurLegal Masasını
+<li>Həmin ekranda <b>Arthur yeni interfeys</b> işarələnmiş gəlir: Arthur nişanı Arthur Masasını
 seçdiyiniz tətbiqin içində açır. İşarəni götürsəniz, <b>tətbiqin öz söhbəti (klassik)</b> quraşdırılır.</li>
 <li>Quraşdırma yalnız sizin istifadəçi hesabınız üçün aparılır, administrator parolu tələb etmir.</li>
 <li><b>Seçdiyiniz tətbiq açıqdırsa, quraşdırma zamanı bağlanır</b> və sonda yenidən açılır; yazdığınız mesaj
@@ -276,22 +283,22 @@ varsa, əvvəlcə göndərin.</li>
 <li>ArthurMask-ı seçmisinizsə, quraşdırmadan sonra arxa planda yüklənir (təxminən 1,2 GB) və hazır olanda bildiriş
 gəlir. ArthurMask Mac-də Apple Silicon (M1 və sonrası) və macOS 14 (Sonoma) və ya daha yenisini tələb edir.</li>
 <li>Bundan sonra yeniləmələr arxa planda, imzaları yoxlanılaraq özü quraşdırılır.</li></ul>""",
-        "bitis": """<h2>ArthurLegal quraşdırıldı</h2>
+        "bitis": """<h2>Arthur quraşdırıldı</h2>
 <p>Seçdiyiniz modulların nişanları Applications (Proqramlar) qovluğunda və iş masasındadır. Başlanğıc bələdçisi
 brauzerdə açılır.</p>
-<p class="onemli"><b>Vacib: yeni interfeysdə ArthurLegal nişanına klikləyəndə seçdiyiniz tətbiq (Claude Desktop və
-ya ChatGPT) mesaj qutusunda <i>ArthurLegal Masası'nı aç</i> (ArthurLegal Masasını aç) yazılmış halda açılır. Masanın
+<p class="onemli"><b>Vacib: yeni interfeysdə Arthur nişanına klikləyəndə seçdiyiniz tətbiq (Claude Desktop və
+ya ChatGPT) mesaj qutusunda <i>Arthur Masası'nı aç</i> (Arthur Masasını aç) yazılmış halda açılır. Masanın
 açılması üçün Enter düyməsini basın; mesaj öz-özünə göndərilmir. Hər ikisini seçmisinizsə, nişan başlanğıc panelini
 açır; masanı oradakı düymə ilə istədiyiniz tətbiqdə açırsınız.</b></p>
 <ul><li>Quraşdırma tətbiqi yenidən açdı və mesajı mesaj qutusuna yazdı: <b>Enter</b> düyməsini basın. Masa tapılmasa,
-tətbiqdən <b>Cmd+Q</b> ilə tamamilə çıxıb yenidən açın; sonra <b>ArthurLegal</b> nişanına klikləyib Enter düyməsini
+tətbiqdən <b>Cmd+Q</b> ilə tamamilə çıxıb yenidən açın; sonra <b>Arthur</b> nişanına klikləyib Enter düyməsini
 basın. Yeni söhbət açıb sualınızı birbaşa da yaza bilərsiniz. Tətbiq hər hansı aləti ilk dəfə istifadə edərkən icazə
 soruşsa, icazə verin (Claude Desktop-da <b>Always allow</b>, Həmişə icazə ver).</li>
 <li>Claude Desktop quraşdırılmayıbsa, <b>claude.ai/download</b>, ChatGPT quraşdırılmayıbsa, <b>chatgpt.com/download</b>
 ünvanından quraşdırın.</li>
 <li>Modul əlavə etmək, çıxarmaq, tətbiqi və ya interfeysi dəyişmək üçün bu quraşdırmanı yenidən işə salın; son
 seçiminiz işarələnmiş gəlir.</li></ul>
-<p class="not">Silmək üçün: Applications &gt; ArthurLegal &gt; ArthurLegal-ı Sil.</p>""",
+<p class="not">Silmək üçün: Applications &gt; Arthur &gt; Arthur-u Sil.</p>""",
         "paket_yok": "Ən azı bir paket seçin: Hüquq Bürosu, Korporativ Köməkçi, Courthouse, Akademik, Peşəkar və ya Fərdi. "
                      "Quraşdırma "
                      "tamamlanmadı; quraşdırma faylını yenidən açıb bir paketi işarələyin.",
@@ -325,10 +332,12 @@ def dagitim_yaz(yol: Path, surum: str, moduller: list, kimlikler: list | None = 
                    f' selected="(my.choice.selected &amp;&amp; gorunur(\'{m}\')) || zorunlu(\'{m}\')"')
         # Araçlar (Tapu, ArthurMask, Hafıza) her kimlikte ve her açılışta önden işaretli gelir (A77, T073); kullanıcı
         # kaldırabilir. ArthurMask yalnız bu Mac'e uygunsa (Apple Silicon, macOS 14). Paketler önceki seçimden gelir.
+        # İlk kurulumda (önceki seçim yok) önden seçili kimliğin paketi de işaretli gelir (A107, T086): kimlik paketsiz
+        # kalmaz, kurulum paket_yok ile durmaz.
         if m in ortak.BILESENLER:
             secili = "mask_uygun()" if m == "mask" else "true"
         else:
-            secili = f"onceki('{m}')"
+            secili = f"onceki('{m}') || ilk_paket('{m}')"
         secimler.append(f'  <choice id="{m}" title="{MODUL_ILETISI[m]}" description="{MODUL_ILETISI[m]}Aciklama" '
                         f'start_selected="{secili}"{ek}>\n    <pkg-ref id="{KIMLIK}.modul.{m}"/>\n  </choice>')
     # Arayüz kutusu ilk kurulumda işaretli gelir; önceki kurulumda klasik seçildiyse işaretsiz.
@@ -338,6 +347,8 @@ def dagitim_yaz(yol: Path, surum: str, moduller: list, kimlikler: list | None = 
                          for ad in ["cekirdek", "son"] + [f"modul.{m}" for m in moduller] + ["arayuz.yeni"]
                          + [f"asistan.{a}" for a in ASISTANLAR] + [f"kimlik.{k}" for k in kimlikler])
     kimlik_paketi = ", ".join(f"'{k}': '{ortak.KIMLIK_PAKETI[k]}'" for k in kimlikler)
+    tum_kimlikler = ", ".join(f"'{k}'" for k in ortak.KIMLIKLER)
+    ilk_kimlik = ortak.ilk_kurulum_kimligi([ortak.KIMLIK_PAKETI[k] for k in kimlikler])
     avukat_olmayan = ", ".join(f"'{k}'" for k in ortak.AVUKAT_OLMAYAN)
     paket_sirasi = ", ".join(f"'{p}'" for p in ortak.PAKETLER)
     yol.write_text(f"""<?xml version="1.0" encoding="utf-8"?>
@@ -374,10 +385,30 @@ function asistan_sec(ad) {{
 var KIMLIK_PAKETI = {{{kimlik_paketi}}};
 var AVUKAT_OLMAYAN = [{avukat_olmayan}];
 var PAKET_SIRASI = [{paket_sirasi}];
+var TUM_KIMLIKLER = [{tum_kimlikler}];
+var ILK_KIMLIK = '{ilk_kimlik}';
+// İlk kurulum: önceki kimlik de paket de yok (postinstall her kurulumda ikisini onceki/ altına yazar).
+function ilk() {{
+  for (var i = 0; i < TUM_KIMLIKLER.length; i++) if (onceki('kimlik-' + TUM_KIMLIKLER[i])) return false;
+  for (var j = 0; j < PAKET_SIRASI.length; j++) if (onceki(PAKET_SIRASI[j])) return false;
+  return true;
+}}
+// İlk kurulumda önden seçili kimliğin paketi (A107, T086; ortak.ilk_kurulum_kimligi).
+function ilk_paket(paket) {{
+  return ILK_KIMLIK != '' && KIMLIK_PAKETI[ILK_KIMLIK] == paket && ilk();
+}}
+// Seçili kimlik. Betikli kurulumda (installer -applyChoiceChangesXML) önden seçili kimlikle birlikte başka bir kimlik
+// de işaretlenebilir: açıkça işaretlenen üstün gelir, önden seçili kutu kendiliğinden düşer (T086). Sihirbazda ikisi
+// birlikte işaretlenemez (öteki kutular soluk).
 function secili_kimlik() {{
+  var bas = '';
   for (var k in KIMLIK_PAKETI)
-    try {{ if (choices['kimlik-' + k].selected) return k; }} catch (e) {{}}
-  return '';
+    try {{
+      if (!choices['kimlik-' + k].selected) continue;
+      if (!kimlik_on(k)) return k;
+      if (bas == '') bas = k;
+    }} catch (e) {{}}
+  return bas;
 }}
 function baska_kimlik(k) {{
   var s = secili_kimlik();
@@ -403,7 +434,8 @@ function kimlik_on(k) {{
       for (var t in KIMLIK_PAKETI) if (KIMLIK_PAKETI[t] == PAKET_SIRASI[i]) return t == k;
       return false;
     }}
-  return false;
+  // İlk kurulum: Avukat önden seçili gelir (A107, T086); kullanıcı değiştirebilir.
+  return ilk() && k == ILK_KIMLIK;
 }}
 function mask_uygun() {{
   var arm = true, surum = true;

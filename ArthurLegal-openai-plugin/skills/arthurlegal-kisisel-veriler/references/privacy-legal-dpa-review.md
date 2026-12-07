@@ -128,7 +128,7 @@ Uyumsuzluğu bayrakla; çoğunlukla eski olan politikadır, ama biri değişmeli
 
 En küçük düzeltme: kelime → ifade → alt bent → cümle → ancak gerekirse tüm madde. Tüm maddeyi değiştirdiysen ileti notunda söyle: "8.2'yi değişiklikler kapsamlı olduğu için işaretlemek yerine yeniden yazdık; farkı birlikte geçebiliriz." Küçük redline dikkatli okunduğunu gösterir.
 
-## ArthurLegal MCP
+## Arthur MCP
 
 ```
 tr_mevzuat_madde_getir(number="6698", madde_no=["3","6","8","9","10","12","16","18"])
@@ -140,7 +140,7 @@ tr_kurum_karari_ara(kurum="kvkk", query="veri ihlal bildirimi")   ← yalnız so
 eu_get_document_text(celex="32016R0679", offset=211000)           ← GDPR Art. 28 (veri işleyen sözleşmesi); Art. 33 (ihlal) ≈ offset 221500
 ```
 
-Dönen kararın künyesini birebir kullan; karar numarası ezberden yazılmaz. Çekilemeyen madde için: "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/". Atıf etiketi: `[ArthurLegal TR — 6698 m. X — GG.AA.YYYY]`, `[ArthurLegal EU — CELEX … — GG.AA.YYYY]`, ezberden gelen için `[model bilgisi — doğrula]`, kullanıcıdan gelen için `[kullanıcı verdi]`.
+Dönen kararın künyesini birebir kullan; karar numarası ezberden yazılmaz. Çekilemeyen madde için: "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/". Atıf etiketi: `[Arthur TR — 6698 m. X — GG.AA.YYYY]`, `[Arthur EU — CELEX … — GG.AA.YYYY]`, ezberden gelen için `[model bilgisi — doğrula]`, kullanıcıdan gelen için `[kullanıcı verdi]`.
 
 ## Çıktı
 
@@ -155,7 +155,7 @@ Dönen kararın künyesini birebir kullan; karar numarası ezberden yazılmaz. �
 - **Önceki çıktılar:** [triage/PIA/DPA — tarih ve sonuç / yok]
 - **Sektörel katman:** [yok — kontrol edildi / 5411 / sağlık / …]
 - **Yurt dışı aktarım:** [yok / yeterlilik / standart sözleşme — bildirim son günü GG.AA.YYYY / BCR / taahhütname / arızi]
-- **Kaynaklar:** ArthurLegal MCP — [madde sayısı, Kurul kararı]; doğrulanamayan: [liste]
+- **Kaynaklar:** Arthur MCP — [madde sayısı, Kurul kararı]; doğrulanamayan: [liste]
 - **Tartışmalı noktalar:** [liste]
 - **Eskalasyon:** [yok / [isim] — hangi kloz]
 

@@ -332,18 +332,38 @@ def onyukleme_kartlari(profiller, dil: str) -> str:
         f'  <button data-hedef="{REHBER_KIMLIGI[p]}">{dugme}</button>\n</div>' for p in profiller)
 
 
+def logo_svg() -> str:
+    """Başlangıç sayfasının logosu: güncel Arthur logosunun yatay biçimi, logoyu çizen tek kaynaktan (varlik/simge.py).
+    Yanına ayrıca ARTHURLEGAL etiketi konmaz (A61)."""
+    import importlib.util
+    tanim = importlib.util.spec_from_file_location("al_simge", BURASI / "varlik" / "simge.py")
+    simge = importlib.util.module_from_spec(tanim)
+    tanim.loader.exec_module(simge)
+    return simge.yatay_svg()
+
+
+# Başlangıç sayfasının yazı tipi (Inter, SIL Open Font License 1.1): sayfanın yanına kopyalanır, internet gerekmez.
+YAZI_DOSYALARI = {"inter-latin.woff2": "inter-latin.woff2", "inter-latin-ext.woff2": "inter-latin-ext.woff2",
+                  "OFL.txt": "INTER-OFL.txt"}
+
+
 def rehber_yaz(hedef: Path, firma_ad: str, icerik: dict, urun: str = ortak.URUN_VARSAYILAN) -> None:
     """Başlangıç rehberi üç dilde: baslangic.html (Türkçe), baslangic-az.html (Azerbaycanca) ve baslangic-en.html
-    (İngilizce). Kurulum, sihirbazda seçilen dildeki sayfayı açar (ortak.rehber_dosyasi); üç sayfa birbirine bayraklı
-    bağlantı verir. Derlemedeki her paket için bir kart yazılır; sayfa seçilmeyenleri kendisi gizler."""
+    (İngilizce). Simge her zaman Türkçe sayfayı açar (ortak.rehber_dosyasi); üç sayfa birbirine bayraklı bağlantı verir.
+    Derlemedeki her paket için bir kart yazılır; sayfa seçilmeyenleri kendisi gizler. Görünüm arthurlegal.ai'ninkidir:
+    Inter yazı tipi ve logo sayfanın yanında durur, sayfa çevrimdışı açılır (T086)."""
     import kur
     (hedef / "rehber").mkdir(parents=True, exist_ok=True)
+    for kaynak, ad in YAZI_DOSYALARI.items():
+        shutil.copy2(BURASI / "kurulum" / "yazi" / kaynak, hedef / "rehber" / ad)
+    logo = logo_svg()
     # Paket bilgisi olmayan içerik (eski derleme biçimi) iki avukat paketini gösterir.
     profiller = [p for p in ortak.PAKETLER if p in icerik.get("paketler", {})] or ["hukuk-burosu", "kurumsal"]
     for sablon_adi, sayfa, dil in (("rehber.html", "baslangic.html", "tr"), ("rehber-en.html", "baslangic-en.html", "en"),
                                    ("rehber-az.html", "baslangic-az.html", "az")):
         sablon = (BURASI / "kurulum" / sablon_adi).read_text(encoding="utf-8")
         degerler = {
+            "{{LOGO}}": logo,
             "{{URUN}}": html.escape(urun),
             "{{FIRMA_SATIRI}}": html.escape(firma_ad) + " · " if firma_ad else "",
             "{{SURUM}}": icerik["surum"],
@@ -368,7 +388,7 @@ def zip_yap(kaynak: Path, hedef: Path) -> None:
 # Zip yolu, Windows 11 Akıllı Uygulama Denetimi açık bilgisayarlar içindir. Denetim internetten gelen .cmd dosyasını
 # engeller ve Gezgin internet işaretini zipten çıkan dosyalara taşır; bu yüzden işaret ayıklamadan önce kaldırılır.
 ZIP_BENIOKU = (
-    "ArthurLegal kurulumu (zip)\r\n\r\n"
+    "Arthur kurulumu (zip)\r\n\r\n"
     "Bu zip, kurulum dosyası (.exe) Windows tarafından engellendiğinde kullanılır: Windows 11'de\r\n"
     "Akıllı Uygulama Denetimi açıksa \"Yine de çalıştır\" düğmesi çıkmaz ya da \"Hata 4551\" görünür.\r\n\r\n"
     "1. Ayıklamadan önce zip dosyasına sağ tıklayın, Özellikler'i açın. Genel sekmesinin altında\r\n"
@@ -379,18 +399,18 @@ ZIP_BENIOKU = (
     "   Siyah pencere modülleri sorar: kurmak istediklerinizin numaralarını virgülle yazıp Enter'a basın\r\n"
     "   (ör. hâkim ve kalem için Courthouse ve Tapu: 3,7). Sonra yapay zekâ uygulamasını sorar:\r\n"
     "   Claude Desktop, ChatGPT ya da ikisi (numarayı yazıp Enter'a basın).\r\n"
-    "4. Kurulum bitince masaüstündeki ArthurLegal simgesine (Courthouse ya da Akademisyen seçtiyseniz\r\n"
+    "4. Kurulum bitince masaüstündeki Arthur simgesine (Courthouse ya da Akademisyen seçtiyseniz\r\n"
     "   onların simgesine) çift tıklayın; seçtiğiniz uygulama (Claude Desktop ya da ChatGPT) açılır,\r\n"
     "   sorunuzu yazın.\r\n\r\n"
     "Bu dosyayı zip'i ayıkladıktan sonra okuyorsanız ve KUR engellenirse: ayıklanan klasörü silin,\r\n"
     "1. adımı yapın ve zip'i yeniden ayıklayın.\r\n\r\n"
     "Bu yolla ArthurMask kurulmaz: müvekkil belgesi maskeleme ve UYAP bağlantısı çalışmaz.\r\n"
-    "ArthurLegal paketleri, araştırma araçları ve Tapu çalışır.\r\n\r\n"
+    "Arthur paketleri, araştırma araçları ve Tapu çalışır.\r\n\r\n"
     "Kaldırmak için: %LOCALAPPDATA%\\Programs\\ArthurLegal\\KALDIR.cmd\r\n"
     "English: README.txt · Azərbaycanca: OXU.txt\r\n"
 )
 ZIP_README = (
-    "ArthurLegal setup (zip)\r\n\r\n"
+    "Arthur setup (zip)\r\n\r\n"
     "Use this zip when Windows blocks the installer (.exe): on Windows 11 with Smart App Control on,\r\n"
     "there is no \"Run anyway\" button, or \"Error 4551\" appears.\r\n\r\n"
     "1. Before extracting, right-click the zip file and open Properties. If the General tab says\r\n"
@@ -400,20 +420,20 @@ ZIP_README = (
     "   The black window asks for the modules: type the numbers of the ones you want, separated by commas,\r\n"
     "   and press Enter (e.g. Courthouse and Tapu for judges and court clerks: 3,7). Then it asks for the\r\n"
     "   AI app: Claude Desktop, ChatGPT or both (type the number and press Enter).\r\n"
-    "4. When setup finishes, double-click the ArthurLegal icon on the desktop (or the Courthouse or\r\n"
+    "4. When setup finishes, double-click the Arthur icon on the desktop (or the Courthouse or\r\n"
     "   Academician icon if you chose those); the app you chose (Claude Desktop or ChatGPT) opens, type\r\n"
     "   your question.\r\n\r\n"
     "If you are reading this after extracting the zip and KUR is blocked: delete the extracted folder,\r\n"
     "do step 1 and extract the zip again.\r\n\r\n"
     "ArthurMask is not installed this way: client-document masking and the UYAP bridge do not work.\r\n"
-    "The ArthurLegal packages, the research tools and Tapu work.\r\n\r\n"
+    "The Arthur packages, the research tools and Tapu work.\r\n\r\n"
     "To uninstall: %LOCALAPPDATA%\\Programs\\ArthurLegal\\KALDIR.cmd\r\n"
     "Türkçe: BENIOKU.txt · Azərbaycanca: OXU.txt\r\n"
 )
 # Azerbaycanca karşılığı (OXU.txt). Windows'un kendi düğme ve menü adları İngilizce karşılıklarıyla birlikte yazılır:
 # Azerbaycanlı kullanıcının Windows'u çoğunlukla başka bir dildedir.
 ZIP_OXU = (
-    "ArthurLegal quraşdırması (zip)\r\n\r\n"
+    "Arthur quraşdırması (zip)\r\n\r\n"
     "Bu zip quraşdırma faylı (.exe) Windows tərəfindən bloklananda istifadə olunur: Windows 11-də\r\n"
     "Smart App Control (Ağıllı Tətbiq Nəzarəti) aktivdirsə, \"Run anyway\" (Yenə də işə sal) düyməsi çıxmır\r\n"
     "və ya \"Error 4551\" görünür.\r\n\r\n"
@@ -427,13 +447,13 @@ ZIP_OXU = (
     "   yazıb Enter düyməsini basın (məs. hakim və məhkəmə dəftərxanası üçün Courthouse və Tapu: 3,7).\r\n"
     "   Sonra süni intellekt tətbiqini soruşur: Claude Desktop, ChatGPT və ya hər ikisi (nömrəni yazıb\r\n"
     "   Enter düyməsini basın).\r\n"
-    "4. Quraşdırma bitəndə iş masasındakı ArthurLegal nişanına (Courthouse və ya Akademik seçmisinizsə,\r\n"
+    "4. Quraşdırma bitəndə iş masasındakı Arthur nişanına (Courthouse və ya Akademik seçmisinizsə,\r\n"
     "   onların nişanına) iki dəfə klikləyin; seçdiyiniz tətbiq (Claude Desktop və ya ChatGPT) açılır,\r\n"
     "   sualınızı yazın.\r\n\r\n"
     "Bu faylı zip-i çıxardıqdan sonra oxuyursunuzsa və KUR bloklanırsa: çıxarılmış qovluğu silin,\r\n"
     "1-ci addımı yerinə yetirin və zip-i yenidən çıxarın.\r\n\r\n"
     "Bu yolla ArthurMask quraşdırılmır: müvəkkil sənədlərinin maskalanması və UYAP bağlantısı işləmir.\r\n"
-    "ArthurLegal paketləri, araşdırma alətləri və Tapu işləyir.\r\n\r\n"
+    "Arthur paketləri, araşdırma alətləri və Tapu işləyir.\r\n\r\n"
     "Silmək üçün: %LOCALAPPDATA%\\Programs\\ArthurLegal\\KALDIR.cmd\r\n"
     "Türkçe: BENIOKU.txt · English: README.txt\r\n"
 )
@@ -519,8 +539,8 @@ def main(argv=None) -> int:
     # Yedek kurulum yolu: Akıllı Uygulama Denetimi açık bilgisayarlarda imzasız kurulum motoru
     # engellenir, PSF imzalı python.exe engellenmez. Aynı içerik, motor yerine Python.
     (hazirlik / "KUR.cmd").write_text(
-        '@echo off\r\nchcp 65001 >nul\r\nset PYTHONIOENCODING=utf-8\r\ntitle ArthurLegal setup / kurulumu\r\n'
-        'echo ArthurLegal is being installed, please wait... / ArthurLegal kuruluyor, lutfen bekleyin...\r\necho.\r\n'
+        '@echo off\r\nchcp 65001 >nul\r\nset PYTHONIOENCODING=utf-8\r\ntitle Arthur setup / kurulumu\r\n'
+        'echo Arthur is being installed, please wait... / Arthur kuruluyor, lutfen bekleyin...\r\necho.\r\n'
         '"%~dp0runtime\\python.exe" -B "%~dp0bin\\al.py" kur --zip-kurulum\r\necho.\r\npause\r\n', encoding="ascii")
     (hazirlik / "BENIOKU.txt").write_text(ZIP_BENIOKU, encoding="utf-8-sig")
     (hazirlik / "README.txt").write_text(ZIP_README, encoding="utf-8-sig")

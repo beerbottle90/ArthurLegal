@@ -288,7 +288,7 @@ class ChatGPTSimgesiTesti(_Ortam, unittest.TestCase):
             t = Path(t)
             sahte_kok(t / "kok")
             adres = self.calistir(t, "import kisayol; print(json.dumps(kisayol.chatgpt_masa_adresi()))")
-            self.assertTrue(adres.startswith("codex://new?prompt=ArthurLegal%20Masas%C4%B1%27n%C4%B1%20a%C3%A7"))
+            self.assertTrue(adres.startswith("codex://new?prompt=Arthur%20Masas%C4%B1%27n%C4%B1%20a%C3%A7"))
             mesaj = urllib.parse.unquote(adres.split("?prompt=", 1)[1])
             # 21.11.2026: düz mesaj ChatGPT'de masayı açmıyordu; yerel sunucu ve araç adıyla açılıyor. Model cümlesi
             # mesajda yok (model onu talimat sanabiliyordu); başlangıç sayfasında ve masanın Model ekranında.
@@ -299,7 +299,7 @@ class ChatGPTSimgesiTesti(_Ortam, unittest.TestCase):
             self.assertNotIn(oneri["cumle_chatgpt"], mesaj)
             self.assertNotIn("Opus", mesaj)
             self.assertLess(len(adres), 2000)
-            for dil, bas in (("en", "Open the ArthurLegal Desk"), ("az", "ArthurLegal Masasını aç")):
+            for dil, bas in (("en", "Open the Arthur Desk"), ("az", "Arthur Masasını aç")):
                 m = self.calistir(t, "import kisayol, ortak; ortak.dil = lambda: '%s'; "
                                      "print(json.dumps(kisayol.chatgpt_masa_istemi()))" % dil)
                 self.assertTrue(m.startswith(bas) and "arthurlegal-yerel" in m and "al_masasi" in m, (dil, m))
@@ -328,13 +328,13 @@ class ChatGPTSimgesiTesti(_Ortam, unittest.TestCase):
             kod = ("import kur, ortak; ortak.durum_guncelle(asistan='{secim}'); print(json.dumps("
                    "[[y.name, a] for y, h, _, a in kur._kisayol_listesi()]))")
             claude = dict(self.calistir(t, kod.format(secim="claude")))
-            self.assertEqual(claude["ArthurLegal 0.0.1.lnk"], "Claude Desktop'ı ve başlangıç panelini açar (0.0.1)")
+            self.assertEqual(claude["Arthur 0.0.1.lnk"], "Claude Desktop'ı ve başlangıç panelini açar (0.0.1)")
             self.assertTrue(any("Proje" in a for a in claude))
             chatgpt = dict(self.calistir(t, kod.format(secim="chatgpt")))
-            self.assertEqual(chatgpt["ArthurLegal 0.0.1.lnk"], "ChatGPT'yi ve başlangıç panelini açar (0.0.1)")
+            self.assertEqual(chatgpt["Arthur 0.0.1.lnk"], "ChatGPT'yi ve başlangıç panelini açar (0.0.1)")
             self.assertFalse(any("Proje" in a for a in chatgpt), "'Use a folder' Claude'undur")
             ikisi = dict(self.calistir(t, kod.format(secim="ikisi")))
-            self.assertIn("Claude Desktop'ta ya da ChatGPT'de", ikisi["ArthurLegal 0.0.1.lnk"])
+            self.assertIn("Claude Desktop'ta ya da ChatGPT'de", ikisi["Arthur 0.0.1.lnk"])
 
 
 class BaslangicSayfasiTesti(unittest.TestCase):

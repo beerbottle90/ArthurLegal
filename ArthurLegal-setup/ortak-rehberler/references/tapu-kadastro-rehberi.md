@@ -1,6 +1,6 @@
-# Tapu-Kadastro — ArthurLegal Tapu (`tkgm_`) Kullanım Rehberi
+# Tapu-Kadastro — ArthurTapu (`tkgm_`) Kullanım Rehberi
 
-> Araç adları, parametreler ve davranış 23.09.2026'da canlı uçtan (ArthurLegal MCP, `tkgm-mcp` 0.5.0) doğrulanmıştır.
+> Araç adları, parametreler ve davranış 23.09.2026'da canlı uçtan (Arthur MCP, `tkgm-mcp` 0.5.0) doğrulanmıştır.
 > Yerel tahmini 3D görünüm, uydu altlığı ve "arayüzde aç" bağlantısı 30.10.2026'da `tkgm-mcp` 0.6.0 ile eklendi.
 > Kaynak: `github.com/beerbottle90/arthurlegal-mcp/tree/master/tkgm-mcp`. Tasarım ve sınırlar:
 > `tkgm-mcp/docs/MANIFESTO.md`.
@@ -16,8 +16,8 @@ getirirse okunur.
 
 | Ortam | Araçlar nasıl görünür |
 |---|---|
-| claude.ai (ArthurLegal MCP connector'ı) | `tkgm_` önekiyle: `tkgm_parsel_sorgula`, `tkgm_konumdan_parsel`, `tkgm_yer_bul`, `tkgm_parsel_raporu` … |
-| Claude Desktop, ArthurLegal yerel kurulumu | Yerel **ArthurLegal Tapu** sunucusundan **öneksiz**: `parsel_sorgula`, `konumdan_parsel`, `yer_bul`, `parsel_raporu` … `tkgm_` araçları orada yerel köprüden aktarılmaz; tapu kaydı metni bilgisayardan çıkmaz |
+| claude.ai (Arthur MCP connector'ı) | `tkgm_` önekiyle: `tkgm_parsel_sorgula`, `tkgm_konumdan_parsel`, `tkgm_yer_bul`, `tkgm_parsel_raporu` … |
+| Claude Desktop, Arthur yerel kurulumu | Yerel **ArthurTapu** sunucusundan **öneksiz**: `parsel_sorgula`, `konumdan_parsel`, `yer_bul`, `parsel_raporu` … `tkgm_` araçları orada yerel köprüden aktarılmaz; tapu kaydı metni bilgisayardan çıkmaz |
 
 Bu rehberde araçlar `tkgm_` önekiyle yazılır; Claude Desktop'ta öneki atarak kullan. Araç yoksa `status` çağır; araç
 yokken parsel bilgisi, ölçü, kroki ya da harç tutarı **uydurma**.

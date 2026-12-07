@@ -8,7 +8,7 @@ metinleridir; Microsoft bir metni değiştirirse yalnız aşağıdaki METIN söz
 yeniden çalıştırılır. SVG dosyaları elle düzenlenmez.
 
 Yapay zekâ uygulaması, modül ve arayüz ekranı çizimlerinin (asistan.svg, ai-app-en.svg, moduller.svg,
-modules-en.svg, moduller-courthouse.svg, arayuz.svg, interface-en.svg) yazıları ArthurLegal kurulum betiğinden okunur
+modules-en.svg, moduller-courthouse.svg, arayuz.svg, interface-en.svg) yazıları Arthur kurulum betiğinden okunur
 (ArthurLegal-setup/kurulum/ArthurLegal.iss, Asistan*, Modul* ve Arayuz* iletileri).
 
 Mac çizimleri (mac-*.svg): macOS'un ilk açılış uyarısı, Sistem Ayarları'ndaki Yine de Aç ve kurulum sihirbazının
@@ -301,14 +301,14 @@ def kurulum_metinleri() -> dict:
 
 # Inno Setup 6'nın kendi metinleri (Default.isl, Languages\Turkish.isl) ve çizimin yazıları.
 SIHIRBAZ = {
-    "tr": {"pencere": "ArthurLegal - Kurulum yardımcısı", "onceki": "Önceki", "sonraki": "Sonraki", "iptal": "İptal",
-           "dipnot": "Çizim · ArthurLegal kurulumunun modül ekranı (örnek görünüm)",
-           "dipnot_arayuz": "Çizim · ArthurLegal kurulumunun arayüz ekranı (örnek görünüm)",
-           "dipnot_asistan": "Çizim · ArthurLegal kurulumunun yapay zekâ uygulaması ekranı (örnek görünüm)"},
-    "en": {"pencere": "Setup - ArthurLegal", "onceki": "Back", "sonraki": "Next", "iptal": "Cancel",
-           "dipnot": "Drawing · the module screen of ArthurLegal Setup (example)",
-           "dipnot_arayuz": "Drawing · the interface screen of ArthurLegal Setup (example)",
-           "dipnot_asistan": "Drawing · the AI app screen of ArthurLegal Setup (example)"},
+    "tr": {"pencere": "Arthur - Kurulum yardımcısı", "onceki": "Önceki", "sonraki": "Sonraki", "iptal": "İptal",
+           "dipnot": "Çizim · Arthur kurulumunun modül ekranı (örnek görünüm)",
+           "dipnot_arayuz": "Çizim · Arthur kurulumunun arayüz ekranı (örnek görünüm)",
+           "dipnot_asistan": "Çizim · Arthur kurulumunun yapay zekâ uygulaması ekranı (örnek görünüm)"},
+    "en": {"pencere": "Setup - Arthur", "onceki": "Back", "sonraki": "Next", "iptal": "Cancel",
+           "dipnot": "Drawing · the module screen of Arthur Setup (example)",
+           "dipnot_arayuz": "Drawing · the interface screen of Arthur Setup (example)",
+           "dipnot_asistan": "Drawing · the AI app screen of Arthur Setup (example)"},
 }
 MODUL_SIRASI = ("ModulHukuk", "ModulKurumsal", "ModulAdliye", "ModulAkademisyen", "ModulTapu", "ModulMask", "ModulHafiza")
 
@@ -460,7 +460,7 @@ MAC_METIN = {
         "yukle": "Yükle", "atla": "Atla", "geri": "Geri Dön", "surdur": "Sürdür",
         "dipnot1": "Çizim · macOS ilk açılış uyarısı (örnek görünüm)",
         "dipnot2": "Çizim · Sistem Ayarları, Gizlilik ve Güvenlik (örnek görünüm)",
-        "dipnot3": "Çizim · ArthurLegal macOS kurulumunun Yükleme Türü ekranı (örnek görünüm)",
+        "dipnot3": "Çizim · Arthur macOS kurulumunun Yükleme Türü ekranı (örnek görünüm)",
         "baslik1": "Örnek: macOS'un Açılmadı penceresinde Bitti'ye tıklayın, mavi Çöp Sepeti'ne Taşı'ya değil",
         "baslik2": "Örnek: Sistem Ayarları'nda Gizlilik ve Güvenlik'i seçip Yine de Aç'a tıklayın",
     },
@@ -475,7 +475,7 @@ MAC_METIN = {
         "yukle": "Install", "atla": "Skip", "geri": "Go Back", "surdur": "Continue",
         "dipnot1": "Drawing · macOS first-launch warning (example)",
         "dipnot2": "Drawing · System Settings, Privacy & Security (example)",
-        "dipnot3": "Drawing · the Installation Type screen of the ArthurLegal Mac installer (example)",
+        "dipnot3": "Drawing · the Installation Type screen of the Arthur Mac installer (example)",
         "baslik1": "Example: in macOS's Not Opened window, click Done, not the blue Move to Trash",
         "baslik2": "Example: in System Settings choose Privacy & Security, then click Open Anyway",
     },
@@ -682,11 +682,11 @@ def main() -> int:
         sys.stdout.reconfigure(encoding="utf-8")
     ciktilar = {
         "indir-dugmesi.svg": dugme("Windows için indir · Download for Windows",
-                                   "ArthurLegal kurulumu · installer (.exe) — hep en güncel · always the latest",
+                                   "Arthur kurulumu · installer (.exe), hep en güncel · always the latest",
                                    "Windows için indir · Download for Windows: ArthurLegal-Kurulum.exe, her zaman en "
                                    "güncel sürüm · always the latest version"),
         "indir-dugmesi-mac.svg": dugme("Mac için indir · Download for Mac",
-                                       "ArthurLegal kurulumu · installer (.pkg) — Apple Silicon · Intel · macOS 11+",
+                                       "Arthur kurulumu · installer (.pkg), Apple Silicon · Intel · macOS 11+",
                                        "Mac için indir · Download for Mac: ArthurLegal-Kurulum.pkg, her zaman en güncel "
                                        "sürüm · always the latest version"),
     }
@@ -706,7 +706,7 @@ def main() -> int:
                                    "ArthurMask, then click Next"),
         "moduller-courthouse.svg": moduller("tr", ("ModulAdliye", "ModulTapu", "ModulMask"),
                                             ("ModulAdliye", "ModulTapu", "ModulMask", "sonraki"),
-                                            "Örnek: modül ekranında Courthouse, ArthurLegal Tapu ve ArthurMask'i "
+                                            "Örnek: modül ekranında Courthouse, ArthurTapu ve ArthurMask'i "
                                             "işaretleyip Sonraki'ye tıklayın"),
         # Yapay zekâ uygulaması ekranı (v3.4.0): Claude Desktop bu bilgisayarda kurulu ve önden işaretli, ChatGPT de
         # işaretlendi (ikisi birden seçilebilir, en az biri gerekir); Sonraki.
@@ -720,10 +720,10 @@ def main() -> int:
                                  "and ChatGPT is ticked too; one is enough. Click Next"),
         # Arayüz ekranı (2.7.0): yeni arayüz seçili gelir, Sonraki.
         "arayuz.svg": arayuz("tr", ("ArayuzYeni", "sonraki"),
-                             "Örnek: arayüz ekranında ArthurLegal yeni arayüz seçili gelir; uygulamanın kendi sohbeti "
+                             "Örnek: arayüz ekranında Arthur yeni arayüz seçili gelir; uygulamanın kendi sohbeti "
                              "(klasik) de seçilebilir. Sonraki'ye tıklayın"),
         "interface-en.svg": arayuz("en", ("ArayuzYeni", "sonraki"),
-                                   "Example: on the interface screen ArthurLegal new interface comes selected; the app's "
+                                   "Example: on the interface screen Arthur new interface comes selected; the app's "
                                    "own chat (classic) can be chosen instead. Click Next"),
     })
     for dil, (ad1, ad2) in MAC_DOSYALAR.items():
@@ -743,8 +743,8 @@ def main() -> int:
         "mac-3-moduller-courthouse.svg": mac_moduller("tr", ("AsistanClaude", "ModulAdliye", "ModulTapu", "ModulMask"),
                                                       ("ModulAdliye", "ModulTapu", "ModulMask", "surdur"),
                                                       "Örnek: Yükleme Türü ekranında listenin başında yapay zekâ "
-                                                      "uygulamanız (burada Claude Desktop), altta Courthouse, ArthurLegal "
-                                                      "Tapu ve ArthurMask işaretli; Sürdür'e tıklayın"),
+                                                      "uygulamanız (burada Claude Desktop), altta Courthouse, "
+                                                      "ArthurTapu ve ArthurMask işaretli; Sürdür'e tıklayın"),
     })
     for ad, icerik in ciktilar.items():
         (BURASI / ad).write_text(icerik, encoding="utf-8", newline="\n")

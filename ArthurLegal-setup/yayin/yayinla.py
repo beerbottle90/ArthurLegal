@@ -223,7 +223,7 @@ def yayin_ac(taban: str, jeton: str, etiket: str, govde: str, on_surum: bool) ->
     taslak = taslak_bul(taban, jeton, etiket)
     if taslak:
         return taslak, True
-    return api("POST", taban, jeton, {"tag_name": etiket, "name": f"ArthurLegal {etiket}", "draft": True,
+    return api("POST", taban, jeton, {"tag_name": etiket, "name": f"Arthur {etiket}", "draft": True,
                                       "prerelease": on_surum, "body": govde}), True
 
 
@@ -312,7 +312,7 @@ DENEME_ADIMLARI = (
     "araştırma sunucusu bağlı.",
     "İçtihat sorusu: \"{ictihat}\" → tr_ictihat_ara çağrılır, künyeli Yargıtay kararları gelir; cevabın başında "
     "paket onarım cümlesi yoktur.",
-    "\"ArthurLegal Masası'nı aç\" → masa açılır, kırmızı paket uyarısı yoktur, şeritteki sürüm v{surum} (AL ile aynı).",
+    "\"Arthur Masası'nı aç\" → masa açılır, kırmızı paket uyarısı yoktur, şeritteki sürüm v{surum} (AL ile aynı).",
 )
 
 
@@ -441,7 +441,7 @@ def yayimla(depo: str, etiket: str, d: dict, on_surum: bool, public: bool, sinav
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="ArthurLegal yayını")
+    ap = argparse.ArgumentParser(description="Arthur yayını")
     ap.add_argument("etiket", nargs="?")
     ap.add_argument("--anahtar-uret", action="store_true")
     ap.add_argument("--kasa-anahtari-uret", action="store_true", help="kasada duracak yedek anahtarı üret (bir kez)")

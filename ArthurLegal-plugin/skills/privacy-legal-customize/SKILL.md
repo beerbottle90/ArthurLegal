@@ -33,7 +33,7 @@ Kullanıcı profilindeki bir şeyi — bir sözleşme duruşu, bir aktarım yolu
    - **PIA üslubu** — bölüm sırası, risk puanlama, tetikler
    - **Başvuru süreci** (`## DSAR process`) — kanallar, kimlik doğrulama, iç SLA, sistemler, cevap şablonu
    - **İş akışı** — matter workspaces, `/policy-monitor` tarama sıklığı ve son tarama tarihleri
-   - **Entegrasyonlar** — ArthurLegal MCP, belge deposu, Slack; düşüş yolları
+   - **Entegrasyonlar** — Arthur MCP, belge deposu, Slack; düşüş yolları
 
 3. **Sor:** "Neyi ayarlayalım? Bir bölüm seçin ya da değişikliği kendi cümlenizle anlatın."
 

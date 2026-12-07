@@ -31,7 +31,7 @@ user-invocable: true
 
 ## Ne zaman kullanılmaz
 
-- Yürürlükteki mevzuat, madde metni veya bağlayıcı karar → ArthurLegal MCP (`tr_`),
+- Yürürlükteki mevzuat, madde metni veya bağlayıcı karar → Arthur MCP (`tr_`),
   e-qanun MCP, resmî kaynaklar. **Doktrin bunların yerine geçmez.**
 - İmzalı sözleşme emsali / kloz benchmark → `/arthurlegal:legal-research-sozlesme-emsali`.
 - İsviçre doktrini → **OpenCaseLaw.ch zaten kapsıyor**, tekrarlama.

@@ -1,6 +1,6 @@
 # legal-research-tr-atif-dogrulama
 
-Taslakta gecen her Turk yargi karari kunyesini (Yargitay, Danistay, BAM, AYM, Uyusmazlik Mahkemesi) sunulmadan ONCE ArthurLegal tr_ araclariyla dogrular. Bulunamayan kunye "dogrulanmadi" diye isaretlenir; tamamlanmaz, tahmin edilmez.
+Taslakta gecen her Turk yargi karari kunyesini (Yargitay, Danistay, BAM, AYM, Uyusmazlik Mahkemesi) sunulmadan ONCE Arthur tr_ araclariyla dogrular. Bulunamayan kunye "dogrulanmadi" diye isaretlenir; tamamlanmaz, tahmin edilmez.
 
 # Türk Karar Künyesi Doğrulama (uydurma künye savunması)
 
@@ -31,7 +31,7 @@ Ayrıntı ve denenmiş araç davranışları: `../arthurlegal/references/tr-atif
 
 | Durum | Yapılacak |
 |---|---|
-| Üç unsur aynı kayıtta | `citation` birebir: `[ArthurLegal TR — citation — GG.AA.YYYY çekim]` |
+| Üç unsur aynı kayıtta | `citation` birebir: `[Arthur TR — citation — GG.AA.YYYY çekim]` |
 | Esas bulundu ama karar no veya tarih farklı | **DOĞRULANMADI**; kayıttaki künyeyi avukata göster |
 | Hiç kayıt yok | **DOĞRULANMADI**; "bulunamadı", "karar yok" demek değildir |
 | Araç hatası veya hız sınırı | Bekle, yeniden dene; doğrulamayı **atlama** |

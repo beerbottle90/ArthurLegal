@@ -38,7 +38,7 @@ Yaklaşan süreleri gösterir, varlık ekler, yapılan işlemleri kaydeder, kayd
 ## Bağlantıyla daha iyi çalışır
 
 - **IP yönetim sistemi (IPMS) MCP ile** — Anaqua, Clarivate IPfolio, AppColl, Patrix, Alt Legal, FoundationIP. Tam dosya listesi, ücret takvimleri ve gelen yazışmalar tek yerde olur. Bağlayıcı için IPMS sağlayıcınıza sorun ya da depo kökündeki `CONNECTORS.md`'ye bakın.
-- **TÜRKPATENT doğrudan:** ArthurLegal MCP'de TÜRKPATENT aracı **yoktur** (resmî uç çalışmıyor). Durum ve tarihleri TÜRKPATENT web sitesindeki sicil/araştırma ekranlarından ve EPATS'tan elle teyit edin; pratik için `${CLAUDE_PLUGIN_ROOT}/references/turkpatent-rehberi.md`.
+- **TÜRKPATENT doğrudan:** Arthur MCP'de TÜRKPATENT aracı **yoktur** (resmî uç çalışmıyor). Durum ve tarihleri TÜRKPATENT web sitesindeki sicil/araştırma ekranlarından ve EPATS'tan elle teyit edin; pratik için `${CLAUDE_PLUGIN_ROOT}/references/turkpatent-rehberi.md`.
 
 İkisi de yoksa dosya listenizi yapıştırın ya da tablo yükleyin; oradan izlerim.
 
@@ -48,7 +48,7 @@ Süresinde yenilenmeyen marka ve tasarımın hakkı sona erer (SMK m. 28/1-a, m.
 
 ## Önemli: süre referansı uyarısı
 
-> Bu skill'in uyguladığı kurallar her çalıştırmada `tr_mevzuat_madde_getir` ile çekilen SMK metnine dayanır; yabancı ülke kuralları ancak araçla çekilip `custom_rules`'a kaynağıyla yazıldığında hesaplanır. Ofis uygulamaları, ek süreler ve **ücret tutarları değişir — güncel ücret tarifesini teyit et** (TÜRKPATENT ücret tarifesi dönemsel güncellenir). **İşlem yapmadan önce her hesaplanan süreyi TÜRKPATENT sicilinden, WIPO Madrid Monitor'den, EUIPO'dan ya da ilgili ulusal ofisten elle teyit edin** (ArthurLegal'da bu siciller için araç yok). Anaqua, CPA Global, Clarivate, Alt Legal gibi bir IPMS kullanıyorsanız varlıklarınız için onun takvimi esastır; bu kayıt onu düzenler, yerine geçmez.
+> Bu skill'in uyguladığı kurallar her çalıştırmada `tr_mevzuat_madde_getir` ile çekilen SMK metnine dayanır; yabancı ülke kuralları ancak araçla çekilip `custom_rules`'a kaynağıyla yazıldığında hesaplanır. Ofis uygulamaları, ek süreler ve **ücret tutarları değişir — güncel ücret tarifesini teyit et** (TÜRKPATENT ücret tarifesi dönemsel güncellenir). **İşlem yapmadan önce her hesaplanan süreyi TÜRKPATENT sicilinden, WIPO Madrid Monitor'den, EUIPO'dan ya da ilgili ulusal ofisten elle teyit edin** (Arthur'da bu siciller için araç yok). Anaqua, CPA Global, Clarivate, Alt Legal gibi bir IPMS kullanıyorsanız varlıklarınız için onun takvimi esastır; bu kayıt onu düzenler, yerine geçmez.
 >
 > "Yakında süre yok" çıktıları ikinci bir bakışı özellikle hak eder.
 
@@ -61,7 +61,7 @@ Süresinde yenilenmeyen marka ve tasarımın hakkı sona erer (SMK m. 28/1-a, m.
 - Beyan/kullanım belgesi sunma takvimi yoktur; ama tescilden itibaren beş yıl içinde Türkiye'de ciddi kullanılmayan ya da kullanımına beş yıl ara verilen marka talep üzerine iptal edilebilir (m. 9/1, m. 26/1-a); kullanım iptal talebinden önce başlarsa talep reddedilir, ancak talepten önceki üç aydaki "talep düşünülerek" yapılmış kullanım sayılmaz (m. 26/4). Kullanım; ayırt edici karakteri değiştirmeyen farklı unsurlarla, yalnız ihracat amacıyla ya da izinli kullanımı da kapsar (m. 9/2-3). Bu yüzden 5. yıl bir **kullanım denetimi** kilometre taşıdır, dosyalama süresi değil.
 - Yenilenmeyen markada: süresi bittikten sonraki iki yıl içinde başkasının aynı/benzer başvurusuna, o sürede kullanılmışsa itiraz edilebilir (m. 6/8).
 
-**Türkiye — Madrid uluslararası tescili (m. 14):** Türkiye'yi belirleyen uluslararası başvuru, Kuruma doğrudan yapılmış başvuruyla aynı sonucu doğurur (m. 14/1). Uluslararası tescilin yenilenmesi WIPO'da yürür; ArthurLegal'da Madrid/WIPO kaynağı yok → `agent_managed: true`, WIPO Madrid Monitor'den elle teyit.
+**Türkiye — Madrid uluslararası tescili (m. 14):** Türkiye'yi belirleyen uluslararası başvuru, Kuruma doğrudan yapılmış başvuruyla aynı sonucu doğurur (m. 14/1). Uluslararası tescilin yenilenmesi WIPO'da yürür; Arthur'da Madrid/WIPO kaynağı yok → `agent_managed: true`, WIPO Madrid Monitor'den elle teyit.
 
 **Türkiye — tasarım (m. 69):** tescilli tasarım başvuru tarihinden itibaren 5 yıl; beşer yıllık dönemlerle toplam **25 yıla** kadar (m. 69/1). Yenileme pencereleri markayla aynı: bitişten önceki altı ay, sonra ek ücretle altı ay (m. 69/4). Yenilenmeyen tasarım hakkı süre bitiminde sona erer (m. 69/6). Tescilsiz tasarım: ilk kamuya sunmadan itibaren **3 yıl**; yalnız bitiş tarihi izlenir (m. 69/2).
 
@@ -76,9 +76,9 @@ Süresinde yenilenmeyen marka ve tasarımın hakkı sona erer (SMK m. 28/1-a, m.
 - Birleşik Krallık marka yenilemesi: `uk_get_section(year="1994", number="26", section="43")`.
 - Almanya marka süresi ve yenileme: `de_norm_getir(kanun="MarkenG", norm="47")`.
 - Öneki olan öteki ülkeler (`jp_`, `es_`, `nl_`, `pl_`, `at_`, `ie_`, `fi_`, `az_`): süre ve yenileme kuralını ulusal kanundan araçla çek; ücret tutarı için yine yerel vekile teyit.
-- Öneki olmayan ülkeler (ABD dahil), EPO yıllık ücretleri, WIPO: "ArthurLegal'da kaynak yok" → `agent_managed: true`, yerel vekile teyit.
+- Öneki olmayan ülkeler (ABD dahil), EPO yıllık ücretleri, WIPO: "Arthur'da kaynak yok" → `agent_managed: true`, yerel vekile teyit.
 
-**Alan adları:** kayıt kuruluşunun bitiş tarihini kaydet; ek süre ve geri alma kuralları kayıt kuruluşuna göre değişir — kayıt kuruluşundan teyit et (ArthurLegal'da araç yok).
+**Alan adları:** kayıt kuruluşunun bitiş tarihini kaydet; ek süre ve geri alma kuralları kayıt kuruluşuna göre değişir — kayıt kuruluşundan teyit et (Arthur'da araç yok).
 
 **Telif:** yenileme takvimi tutulmaz. Süre ya da kayıt sorusu varsa `tr_mevzuat_madde_getir(number="5846", ...)` ya da `/arthurlegal:ip-legal-takedown`.
 
@@ -222,7 +222,7 @@ Rapor ~10'dan fazla varlık listeliyorsa ya da kullanıcı isterse `## Outputs �
 Sor: (1) tür, (2) ülke, (3) marka/başlık, (4) sicildeki sahip (devir ve yenileme için önemli), (5) tarihler (başvuru, tescil, veriliş, rüçhan, bitiş), (6) numaralar, (7) sınıflar/istem sayısı, (8) IPMS dosya kimliği, (9) dış büro / yabancı vekil, (10) iş sahibi (ürün hattı, marka yöneticisi). Süreleri hesapla; ülke yerleşik değilse `custom_rules` akışı; `assets:`'e ekle.
 
 **Özel kural yakalama:**
-> [Ülke] / [tür] için yerleşik kuralım yok; ArthurLegal aracıyla çekebiliyorsam çekip kaynağıyla yazarım, çekemiyorsam sizden alırım:
+> [Ülke] / [tür] için yerleşik kuralım yok; Arthur aracıyla çekebiliyorsam çekip kaynağıyla yazarım, çekemiyorsam sizden alırım:
 > 1. Hangi bakım olayları var (N yılda yenileme, yıllık ücret, kullanım beyanı)?
 > 2. Süre neyle başlar (başvuru, tescil, veriliş, ulusal aşama)?
 > 3. Ek süre var mı, maliyeti?

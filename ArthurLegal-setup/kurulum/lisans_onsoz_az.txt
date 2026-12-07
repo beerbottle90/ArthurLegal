@@ -2,11 +2,11 @@ ARTHURLEGAL QURAŞDIRMA PAKETİ — LİSENZİYA MÜQAVİLƏSİ
 
 Bu quraşdırma kompüterinizə aşağıdakı komponentləri quraşdırır:
 
-  • ArthurLegal paketləri: Hüquq Bürosu, Korporativ Köməkçi, Courthouse, Akademik,
+  • Arthur paketləri: Hüquq Bürosu, Korporativ Köməkçi, Courthouse, Akademik,
     Peşəkar və Fərdi .............................................. ArthurLegal Lisenziyası (1)
-  • ArthurLegal yerli serveri və yeniləyicisi ..................... ArthurLegal Lisenziyası (1)
+  • Arthur yerli serveri və yeniləyicisi .......................... ArthurLegal Lisenziyası (1)
   • ArthurMask yerli məxfilik qapısı (ayrıca yüklənir) ............ ArthurMask Lisenziyası (2)
-  • ArthurLegal Tapu (tkgm-mcp) ................................... MIT Lisenziyası (3)
+  • ArthurTapu (tkgm-mcp) ......................................... MIT Lisenziyası (3)
   • Üçüncü tərəf məzmunu .......................................... Apache 2.0 bildirişi (4)
   • Python 3.12 icra mühiti ....................................... PSF Lisenziyası (runtime\LICENSE.txt)
 
@@ -16,7 +16,7 @@ dilindəki bu xülasə yalnız məlumat məqsədi daşıyır.
 
 Quraşdırmadan əvvəl bilməli olduqlarınız:
 
-  • ArthurLegal hüquqi araşdırma və qaralama hazırlama alətidir; hüquqi məsləhət deyil.
+  • Arthur hüquqi araşdırma və qaralama hazırlama alətidir; hüquqi məsləhət deyil.
     Nəticələr QARALAMADIR, hüquqi rəy deyil. Vəkil nəticəni müvəkkilə və ya məhkəməyə təqdim
     etməzdən əvvəl yoxlayır. Vəkil olmayan istifadəçi yalnız öz işi barədə ümumi məlumat
     alır; bu məlumata əsasən mühüm bir işdə hərəkətə keçməzdən əvvəl vəkillər kollegiyasında
@@ -37,7 +37,7 @@ Quraşdırmadan əvvəl bilməli olduqlarınız:
   • Yeniləmələr GitHub-dakı ArthurLegal buraxılışlarından arxa planda quraşdırılır. Hər
     yeniləmə ArthurLegal buraxılış açarı ilə imzalanır; imzası təsdiqlənməyən fayl
     quraşdırılmır.
-  • Araşdırma alətləri Claude-un yazdığı axtarış sorğularını ArthurLegal araşdırma serverinə
+  • Araşdırma alətləri Claude-un yazdığı axtarış sorğularını Arthur araşdırma serverinə
     (arthurlegal-mcp.fly.dev) ötürür. Bu sorğulara müvəkkilin adı və ya məxfi məlumat
     yazılmamalıdır.
   • UYAP körpüsü ayrıca yayılır. Quraşdırılıbsa, yalnız oxuyur; UYAP-a heç nə göndərmir və

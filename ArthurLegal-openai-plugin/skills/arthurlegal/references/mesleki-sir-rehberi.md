@@ -171,10 +171,10 @@ Detay: `kvkk-m11-cevap-sablonu.md` + büro VERBİS dökümanı (büro-spesifik).
 
 ## Atıf disiplini
 
-- `[ArthurLegal TR — Av. K. m. 36 — GG.AA.YYYY]`
+- `[Arthur TR — Av. K. m. 36 — GG.AA.YYYY]`
 - `[TBB Meslek Kuralları m. 36-37 — TBB onaylı baskı]`
-- `[ArthurLegal TR — CMK m. 154 / HMK m. 249 — GG.AA.YYYY]`
-- `[ArthurLegal TR — yargitay HGK — mesleki sır içtihadı — GG.AA.YYYY]`
+- `[Arthur TR — CMK m. 154 / HMK m. 249 — GG.AA.YYYY]`
+- `[Arthur TR — yargitay HGK — mesleki sır içtihadı — GG.AA.YYYY]`
 
 ---
 

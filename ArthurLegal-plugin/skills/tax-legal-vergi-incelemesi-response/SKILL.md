@@ -97,7 +97,7 @@ Bu aşama **kritik**. Raporda önerilen tarhiyat fiilen yapılmadan önce:
 - [ ] **Veya dava** — 30 gün içinde vergi mahkemesine → `/arthurlegal:tax-legal-tax-litigation-prep`
 - [ ] **Veya ikisi** — uzlaşma başvur; uzlaşma vaki olmadıkça o ceza için dava açılamaz (VUK ek m. 7/1). Uzlaşılmazsa dava, tutanağın tebliğinden itibaren genel hükümlere göre açılır; süre bitmiş veya 15 günden az kalmışsa tutanağın tebliğinden itibaren 15 gün olarak uzar (VUK ek m. 7/4) — yine de süre kısalabileceğinden derhal aksiyon al.
 
-### ArthurLegal MCP (`tr_`) — emsal arama
+### Arthur MCP (`tr_`) — emsal arama
 
 ```
 tr_ictihat_ara(

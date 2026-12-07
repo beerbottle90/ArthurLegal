@@ -1,6 +1,6 @@
-<p align="center"><img src="ArthurLegal-setup/varlik/banner.png" width="360" alt="ArthurLegal logosu · ArthurLegal logo"></p>
+<p align="center"><img src="ArthurLegal-setup/varlik/banner.png" width="360" alt="Arthur logosu · Arthur logo"></p>
 
-<h1 id="indir">ArthurLegal</h1>
+<h1 id="indir">Arthur</h1>
 
 <p align="center">
   <a href="https://github.com/beerbottle90/ArthurLegal/releases/latest/download/ArthurLegal-Kurulum.exe"><img src="docs/kurulum/indir-dugmesi.svg" width="600" alt="Windows için indir · Download for Windows: ArthurLegal-Kurulum.exe, her zaman en güncel sürüm · always the latest version"></a><br>
@@ -14,11 +14,11 @@
 
 <h3 align="center" id="rehber">Kullanıcı Rehberi · User guide</h3>
 <p align="center">
-  <a href="docs/rehber/ArthurLegal-Kullanici-Rehberi.pdf"><img src="docs/rehber/kapak.png" width="300" alt="ArthurLegal Kullanıcı Rehberi, kapak sayfası · ArthurLegal user guide, cover page"></a>
+  <a href="docs/rehber/ArthurLegal-Kullanici-Rehberi.pdf"><img src="docs/rehber/kapak.png" width="300" alt="Arthur Kullanıcı Rehberi, kapak sayfası · Arthur user guide, cover page"></a>
 </p>
 <p align="center">
   <a href="docs/rehber/ArthurLegal-Kullanici-Rehberi.pdf"><b>Kullanıcı Rehberi (PDF, 11 sayfa)</b></a><br>
-  ArthurLegal nedir, kurulum, ArthurLegal Masası, ArthurMask, UYAP Dashboard ve sık sorulanlar tek belgede.<br>
+  Arthur nedir, kurulum, Arthur Masası, ArthurMask, UYAP Dashboard ve sık sorulanlar tek belgede.<br>
   <a href="docs/rehber/ArthurLegal-User-Guide.pdf">User guide (PDF, English)</a> · <a href="docs/rehber/ArthurLegal-Istifadeci-Beledcisi.pdf">İstifadəçi bələdçisi (PDF, Azərbaycan dili)</a>
 </p>
 <p align="center">
@@ -27,7 +27,7 @@
 </p>
 <p align="center">
   <a href="docs/katki.md"><b>Katkı: iş akışı ve playbook önerin</b></a> · <a href="docs/contributing.md">Contribute a workflow or playbook</a> · <a href="docs/tohfe.md">Töhfə: iş axını və playbook təklif edin</a><br>
-  <a href="docs/word-rehberi.md"><b>Word'de ArthurLegal</b></a> · <a href="docs/word-guide.md">ArthurLegal in Word</a> · <a href="docs/word-beledcisi.md">Word-də ArthurLegal</a>
+  <a href="docs/word-rehberi.md"><b>Word'de Arthur</b></a> · <a href="docs/word-guide.md">Arthur in Word</a> · <a href="docs/word-beledcisi.md">Word-də Arthur</a>
 </p>
 <p align="center">
   <b>Hatalı ya da eksik bir cevap mı gördünüz?</b> Sorduğunuz soruyu, aldığınız cevabı ve doğrusunu nereden bildiğinizi <a href="mailto:ertug@datsproject.io">ertug@datsproject.io</a> adresine yazın. Müvekkil adı, dosya numarası ya da kişisel veri yazmayın; sohbeti paylaşıyorsanız önce bunları çıkarın. Her bildirim incelenir; doğrulanan hata düzeltilir ve aynı hata geri gelmesin diye kalıcı teste eklenir.<br>
@@ -35,8 +35,8 @@
   <b>Səhv və ya natamam cavab gördünüz?</b> Sualınızı, aldığınız cavabı və doğrusunu haradan bildiyinizi <a href="mailto:ertug@datsproject.io">ertug@datsproject.io</a> ünvanına yazın. Müvəkkil adlarını, iş nömrələrini və şəxsi məlumatları yazmayın; söhbəti paylaşırsınızsa, əvvəlcə bunları çıxarın. Hər bildiriş yoxlanılır; təsdiqlənən səhv düzəldilir və eyni səhv geri qayıtmasın deyə daimi testə əlavə olunur.
 </p>
 <p align="center">
-  <b>ArthurLegal artık ChatGPT masaüstü uygulamasında da çalışır.</b> v3.4.0 ile ArthurLegal Masası, araştırma araçları ve iş akışları ChatGPT masaüstü uygulamasında da (Windows ve macOS) çalışır. Kurulumda uygulamanızı seçersiniz: Claude Desktop, ChatGPT ya da ikisi (<a href="#kurulum">kurulum</a>, <a href="#setup-340">yenilikler</a>). ChatGPT'nin web ve telefon sürümünde kullanım hazırlanıyor.<br>
-  <b>ArthurLegal now also works in the ChatGPT desktop app.</b> From v3.4.0 the ArthurLegal desk, research tools and workflows also run in the ChatGPT desktop app (Windows and macOS). During setup you choose your app: Claude Desktop, ChatGPT or both (<a href="#download">installation</a>, <a href="#setup-340">what's new</a>). Use in ChatGPT on the web and on phones is in preparation.<br>
+  <b>Arthur artık ChatGPT masaüstü uygulamasında da çalışır.</b> v3.4.0 ile Arthur Masası, araştırma araçları ve iş akışları ChatGPT masaüstü uygulamasında da (Windows ve macOS) çalışır. Kurulumda uygulamanızı seçersiniz: Claude Desktop, ChatGPT ya da ikisi (<a href="#kurulum">kurulum</a>, <a href="#setup-340">yenilikler</a>). ChatGPT'nin web ve telefon sürümünde kullanım hazırlanıyor.<br>
+  <b>Arthur now also works in the ChatGPT desktop app.</b> From v3.4.0 the Arthur desk, research tools and workflows also run in the ChatGPT desktop app (Windows and macOS). During setup you choose your app: Claude Desktop, ChatGPT or both (<a href="#download">installation</a>, <a href="#setup-340">what's new</a>). Use in ChatGPT on the web and on phones is in preparation.<br>
   <sub>ChatGPT ve OpenAI, OpenAI'ın markalarıdır · ChatGPT and OpenAI are trademarks of OpenAI.</sub>
 </p>
 
@@ -44,7 +44,7 @@
 
 Bu adımlar Windows içindir; Mac'te kurulum [aşağıda](#mac). Düğme açılmazsa bu bağlantıya tıklayın:
 **[ArthurLegal-Kurulum.exe](https://github.com/beerbottle90/ArthurLegal/releases/latest/download/ArthurLegal-Kurulum.exe)**.
-Bağlantı her zaman en son sürümü indirir. Kurduktan sonra ArthurLegal yeni sürümleri arka planda,
+Bağlantı her zaman en son sürümü indirir. Kurduktan sonra Arthur yeni sürümleri arka planda,
 imzalarını doğrulayarak kendisi kurar; bu dosyayı yeniden indirmeniz gerekmez.
 
 **1. İndirin.** Yukarıdaki düğmeye tıklayın. Dosya tarayıcının sağ üstündeki indirmeler listesine iner;
@@ -77,18 +77,18 @@ korkmayın, kod imzası taşımayan her yeni programda çıkar. Fareyle önce **
 
 **3. Yapay zekâ uygulamanızı seçin.** Kurulum önce dili sorar (Türkçe, İngilizce ya da Azerbaycanca): **Türkçe**'yi
 seçip **Tamam**'a (OK) tıklayın. **Anlaşmayı kabul ediyorum**'u seçip **Sonraki**'ye tıklayın. **Yapay zekâ
-uygulamanızı seçin** ekranında ArthurLegal'in hangi uygulamanın içinde çalışacağını işaretleyin: **Claude Desktop**,
+uygulamanızı seçin** ekranında Arthur'un hangi uygulamanın içinde çalışacağını işaretleyin: **Claude Desktop**,
 **ChatGPT** ya da ikisi. En az biri gerekir. Bu bilgisayarda kurulu olanın yanında "(bu bilgisayarda kurulu)" yazar ve
 işaretli gelir; hiçbiri kurulu değilse Claude Desktop işaretli gelir. Sonra **Sonraki**'ye tıklayın.
 
 | Uygulama | Kurulu değilse |
 |---|---|
 | **Claude Desktop** | Kurulum onu da kurmayı dener; olmazsa [claude.ai/download](https://claude.ai/download) adresinden kurun |
-| **ChatGPT** | Kurulum resmî **ChatGPT** uygulamasını (yayıncı OpenAI) Microsoft Store'dan kurmayı dener; olmazsa masaüstündeki **ArthurLegal** simgesi resmî indirme sayfasını açar: [chatgpt.com/download](https://chatgpt.com/download/) |
+| **ChatGPT** | Kurulum resmî **ChatGPT** uygulamasını (yayıncı OpenAI) Microsoft Store'dan kurmayı dener; olmazsa masaüstündeki **Arthur** simgesi resmî indirme sayfasını açar: [chatgpt.com/download](https://chatgpt.com/download/) |
 
 ChatGPT'de gereken, ChatGPT'nin **yeni masaüstü uygulamasıdır** (Windows'ta Microsoft Store'daki **ChatGPT**). Eski
-**ChatGPT Classic** uygulaması ArthurLegal'in bu bilgisayarda çalışan sunucularını çalıştırmaz. Seçimi sonra
-değiştirmek için kurulumu yeniden çalıştırıp işareti değiştirin: işaretini kaldırdığınız uygulamadan ArthurLegal'in
+**ChatGPT Classic** uygulaması Arthur'un bu bilgisayarda çalışan sunucularını çalıştırmaz. Seçimi sonra
+değiştirmek için kurulumu yeniden çalıştırıp işareti değiştirin: işaretini kaldırdığınız uygulamadan Arthur'un
 sunucuları (ChatGPT'de becerileri de) çıkarılır.
 
 <p align="center">
@@ -102,14 +102,14 @@ yaradığı yazar ve ilk kurulumda hiçbir kutu işaretli gelmez. En az bir pake
 |---|---|
 | **Hukuk Bürosu** | Avukatlar ve hukuk büroları |
 | **Kurumsal Asistan** | Şirket hukuk birimleri |
-| **Courthouse** | Hâkim ve kalem ([Courthouse sayfası](ArthurLegal-Courthouse-v1.2.9-Public-Release/)) |
+| **Courthouse** | Hâkim ve kalem ([Courthouse sayfası](ArthurLegal-Courthouse-v1.2.10-Public-Release/)) |
 | **Akademisyen** | Hukuk akademisyenleri |
-| **ArthurLegal Tapu** | Ada/parsel ya da yer adıyla canlı parsel bilgisi, kroki ve harç |
+| **ArthurTapu** | Ada/parsel ya da yer adıyla canlı parsel bilgisi, kroki ve harç |
 | **ArthurMask** | Belgeleri yapay zekâya (Claude ya da ChatGPT) vermeden önce bu bilgisayarda maskeler (yaklaşık 1 GB indirilir). Hukuk Bürosu ya da Kurumsal ile birlikte seçilirse Windows'ta [UYAP Dashboard](#uyap) da gelir |
-| **ArthurLegal Hafıza** | Tercihlerinizi, düzeltmelerinizi ve son oturumu sohbetler arasında bilgisayarınızdaki bir klasörde tutar |
+| **Arthur Hafıza** | Tercihlerinizi, düzeltmelerinizi ve son oturumu sohbetler arasında bilgisayarınızdaki bir klasörde tutar |
 
 <p align="center">
-  <img src="docs/kurulum/moduller.svg" width="560" alt="Örnek çizim: modül ekranında Hukuk Bürosu (1), ArthurLegal Tapu (2) ve ArthurMask (3) işaretli; sonra Sonraki düğmesi (4)">
+  <img src="docs/kurulum/moduller.svg" width="560" alt="Örnek çizim: modül ekranında Hukuk Bürosu (1), ArthurTapu (2) ve ArthurMask (3) işaretli; sonra Sonraki düğmesi (4)">
 </p>
 
 **5. Arayüzü seçin.** **Arayüzü seçin** ekranında iki seçenek vardır, yalnız biri seçilir; değiştirmek için
@@ -117,11 +117,11 @@ kurulumu sonra yeniden çalıştırabilirsiniz:
 
 | Arayüz | Ne olur |
 |---|---|
-| **ArthurLegal yeni arayüz** (seçili gelir) | ArthurLegal simgesi seçtiğiniz uygulamanın içinde [ArthurLegal Masası](#masa)'nı açar (Claude Desktop'ta tam ekran, ChatGPT'de yan panelde): solda modüller, ortada iş adımları; madde ve içtihat sonuçları ArthurLegal kartlarıyla gelir |
+| **Arthur yeni arayüz** (seçili gelir) | Arthur simgesi seçtiğiniz uygulamanın içinde [Arthur Masası](#masa)'nı açar (Claude Desktop'ta tam ekran, ChatGPT'de yan panelde): solda modüller, ortada iş adımları; madde ve içtihat sonuçları Arthur kartlarıyla gelir |
 | **Uygulamanın kendi sohbeti (klasik)** | Seçtiğiniz uygulama her zamanki gibi açılır, sorunuzu sohbete yazarsınız; masa ve kartlar kapalı, sonuçlar metin olarak gelir |
 
 <p align="center">
-  <img src="docs/kurulum/arayuz.svg" width="560" alt="Örnek çizim: arayüz ekranında ArthurLegal yeni arayüz seçili (1); sonra Sonraki düğmesi (2)">
+  <img src="docs/kurulum/arayuz.svg" width="560" alt="Örnek çizim: arayüz ekranında Arthur yeni arayüz seçili (1); sonra Sonraki düğmesi (2)">
 </p>
 
 **6. Kurun.** **Sonraki**'ye, sonra **Kur**'a tıklayın. Seçtiğiniz uygulama (Claude Desktop, ChatGPT ya da ikisi)
@@ -132,9 +132,9 @@ uygulama masayı açmaya hazır gelir (aşağıdaki uyarı); iki uygulamayı da 
 başlangıç sayfası ve seçtiğiniz uygulama açılır.
 
 > [!IMPORTANT]
-> **Kurulumdan sonra Enter'a basın.** Claude Desktop ya da ChatGPT açıldığında yazma kutusunda *ArthurLegal Masası'nı
+> **Kurulumdan sonra Enter'a basın.** Claude Desktop ya da ChatGPT açıldığında yazma kutusunda *Arthur Masası'nı
 > aç* yazılı gelir; masa siz **Enter**'a basınca açılır. Mesaj kendiliğinden gönderilmez. Masaüstündeki
-> **ArthurLegal** simgesiyle her açılışta da Enter'a basın. İki uygulamayı da seçtiyseniz önce başlangıç sayfasındaki
+> **Arthur** simgesiyle her açılışta da Enter'a basın. İki uygulamayı da seçtiyseniz önce başlangıç sayfasındaki
 > **Claude Desktop'ta aç** ya da **ChatGPT'de aç** düğmesine tıklayın, sonra Enter'a basın.
 
 <a id="model"></a>
@@ -146,19 +146,19 @@ başlangıç sayfası ve seçtiğiniz uygulama açılır.
 >
 > Claude'un yazma
 > kutusundaki model adına tıklayıp modeli ve effort'u bir kez seçin; Claude hatırlar.
-> Masa tam ekrandayken bu menü görünmez: masanın **Model ve effort** ekranındaki **Model menüsünü göster** düğmesi masayı küçültür. ArthurLegal'in ölçümünde
+> Masa tam ekrandayken bu menü görünmez: masanın **Model ve effort** ekranındaki **Model menüsünü göster** düğmesi masayı küçültür. Arthur'un ölçümünde
 > (23 zor soru) küçük modeller süre, usul ve yeni değişen mevzuat sorularında daha çok ağır hata yaptı; hiçbir
 > model uydurma künye yazmadı. Kotanız daralırsa madde metni, künye teyidi ve hesap işlerini Sonnet 5.5 ile
-> yapabilirsiniz. ArthurLegal her modelle çalışır; masanın **Model ve effort** ekranı ölçüm sonuçlarını gösterir.
+> yapabilirsiniz. Arthur her modelle çalışır; masanın **Model ve effort** ekranı ölçüm sonuçlarını gösterir.
 >
 > **ChatGPT'de model.** ChatGPT modelleriyle henüz ölçüm yapmadık; en yetenekli güncel modeli seçmenizi tavsiye ederiz, bağlayıcı değildir.
 > Modeli ChatGPT'nin yazma kutusunun altındaki model menüsünden seçin. ChatGPT'de masa modeli sormaz ve göstermez;
 > yukarıdaki ölçüm Anthropic modelleriyle yapıldı.
 
-Masaüstüne seçtiğiniz modüllerin simgeleri gelir: Hukuk Bürosu ya da Kurumsal için **ArthurLegal**, ayrıca
-**ArthurLegal · Courthouse**, **ArthurLegal · Akademisyen**, **ArthurLegal · Tapu** ve **ArthurMask**. Windows'ta
-Hukuk Bürosu ya da Kurumsal ile ArthurMask'i seçtiyseniz **ArthurLegal · UYAP Dashboard** da gelir ([UYAP Dashboard](#uyap)).
-Yeni arayüzde **ArthurLegal** simgesi seçtiğiniz uygulamayı *ArthurLegal Masası'nı aç* mesajı yazılmış olarak açar:
+Masaüstüne seçtiğiniz modüllerin simgeleri gelir: Hukuk Bürosu ya da Kurumsal için **Arthur**, ayrıca
+**Arthur · Courthouse**, **Arthur · Akademisyen**, **Arthur · Tapu** ve **ArthurMask**. Windows'ta
+Hukuk Bürosu ya da Kurumsal ile ArthurMask'i seçtiyseniz **Arthur · UYAP Dashboard** da gelir ([UYAP Dashboard](#uyap)).
+Yeni arayüzde **Arthur** simgesi seçtiğiniz uygulamayı *Arthur Masası'nı aç* mesajı yazılmış olarak açar:
 Enter'a basın; masa Claude Desktop'ta tam ekran, ChatGPT'de ChatGPT'nin yan panelinde açılır (solda modüller, ortada
 iş adımları). İki uygulamayı da seçtiyseniz simge yalnız başlangıç sayfasını açar; sayfanın başındaki **Claude
 Desktop'ta aç** ve **ChatGPT'de aç** düğmeleri masayı o uygulamada açar. Klasikte simge seçtiğiniz uygulamayı ve
@@ -166,7 +166,7 @@ başlangıç sayfasını açar; iki uygulama seçildiyse yalnız başlangıç sa
 açar. Simge her tıklamada başlangıç sayfasını tarayıcıda da açar. Uygulamada yeni bir sohbet açıp
 sorunuzu doğrudan da yazabilirsiniz. Claude bir aracı ilk kez kullanırken izin sorarsa **Always allow**'u (Her zaman
 izin ver) seçin; ChatGPT izin sorarsa izin verin. Claude Desktop'un ve ChatGPT'nin menüleri İngilizcedir. ChatGPT'de
-ArthurLegal'in becerileri ve sunucuları **Settings › Plugins** sayfasındadır: **Skills** sekmesinde adı `arthurlegal`
+Arthur'un becerileri ve sunucuları **Settings › Plugins** sayfasındadır: **Skills** sekmesinde adı `arthurlegal`
 ile başlayan beceriler, **MCPs** sekmesinde `arthurlegal-yerel` ve seçtiğiniz modüllerin sunucuları. Uygulama kurulu
 değilse yukarıdaki tabloya bakın. Modül eklemek, çıkarmak, uygulamayı ya da arayüzü değiştirmek için kurulum
 dosyasını yeniden çalıştırın; son seçiminiz işaretli gelir.
@@ -174,7 +174,7 @@ dosyasını yeniden çalıştırın; son seçiminiz işaretli gelir.
 <details>
 <summary><b>Bu uyarılar neden çıkıyor, dosya güvenli mi?</b></summary>
 
-Windows ve tarayıcılar, az indirilmiş ve kod imzası taşımayan her programı tanımadıkları için uyarır. ArthurLegal
+Windows ve tarayıcılar, az indirilmiş ve kod imzası taşımayan her programı tanımadıkları için uyarır. Arthur
 kurulum dosyası henüz ücretli bir kod imzalama sertifikasıyla imzalanmadı; yayımcının "bilinmeyen" görünmesi
 bundandır, dosyanın zararlı olduğu anlamına gelmez. Yine de yalnız bu sayfadaki düğmeden ya da
 [yayın sayfasından](https://github.com/beerbottle90/ArthurLegal/releases/latest) indirdiğiniz dosya için
@@ -206,7 +206,7 @@ yolunu kullanın:
    yazıp <kbd>Enter</kbd>'a basın (yalnız Enter, önceki seçiminizi ya da bu bilgisayarda kurulu olanı seçer). Sizden
    bir tuşa basmanızı isteyince kurulum bitmiştir.
 
-Bu yolla ArthurMask kurulmaz (belge maskeleme ve UYAP bağlantısı çalışmaz); ArthurLegal paketleri, araştırma
+Bu yolla ArthurMask kurulmaz (belge maskeleme ve UYAP bağlantısı çalışmaz); Arthur paketleri, araştırma
 araçları ve Tapu çalışır.
 </details>
 
@@ -239,40 +239,40 @@ tıklayın; mavi **Çöp Sepeti’ne Taşı**'ya değil. <kbd>Enter</kbd>'a basm
 
 **3. Yapay zekâ uygulamanızı ve modülleri seçin.** Kurulum Mac'inizin dilinde açılır. **Sürdür**'e tıklayarak
 ilerleyin; lisans sayfasından sonra çıkan pencerede **Kabul Ediyorum**'u seçin. **Yükleme Türü** ekranında listenin
-başında iki kutu durur: **Claude Desktop** ve **ChatGPT**. ArthurLegal'in hangi uygulamanın içinde çalışacağını
+başında iki kutu durur: **Claude Desktop** ve **ChatGPT**. Arthur'un hangi uygulamanın içinde çalışacağını
 işaretleyin; ikisini birden de seçebilirsiniz. Bu Mac'te kurulu olan işaretli gelir, hiçbiri kurulu değilse Claude
 Desktop. Mac'te kurulum bu uygulamaları kurmaz: Claude Desktop kurulu değilse
-[claude.ai/download](https://claude.ai/download) adresinden kurun; ChatGPT kurulu değilse **ArthurLegal** simgesi
+[claude.ai/download](https://claude.ai/download) adresinden kurun; ChatGPT kurulu değilse **Arthur** simgesi
 resmî indirme sayfasını açar ([chatgpt.com/download](https://chatgpt.com/download/)). ChatGPT'de gereken, ChatGPT'nin
-yeni masaüstü uygulamasıdır; eski **ChatGPT Classic** ArthurLegal'in bu bilgisayarda çalışan sunucularını
+yeni masaüstü uygulamasıdır; eski **ChatGPT Classic** Arthur'un bu bilgisayarda çalışan sunucularını
 çalıştırmaz. Altta kurmak istediğiniz modülleri işaretleyip **Sürdür**'e tıklayın: bir modülün adına tıklayınca ne
 işe yaradığı altta yazar. Modüller Windows'takilerle aynıdır (yukarıdaki tablo); ilk kurulumda hiçbiri işaretli
 gelmez, en az bir paket gerekir. ArthurMask yalnız Apple Silicon ve macOS 14 (Sonoma) ya da sonrasında seçilebilir.
-Modüllerin altındaki **ArthurLegal yeni arayüz** kutusu işaretli gelir (masa ve kartlar); işaretini kaldırırsanız
+Modüllerin altındaki **Arthur yeni arayüz** kutusu işaretli gelir (masa ve kartlar); işaretini kaldırırsanız
 **uygulamanın kendi sohbeti (klasik)** kurulur.
 
 <p align="center">
-  <img src="docs/kurulum/mac-3-moduller.svg" width="560" alt="Örnek çizim: macOS kurulumunun Yükleme Türü ekranında listenin başında Claude Desktop ve ChatGPT kutuları (burada Claude Desktop işaretli); Hukuk Bürosu (1), ArthurLegal Tapu (2) ve ArthurMask (3) işaretli, ArthurLegal yeni arayüz kendiliğinden işaretli; sonra Sürdür düğmesi (4)">
+  <img src="docs/kurulum/mac-3-moduller.svg" width="560" alt="Örnek çizim: macOS kurulumunun Yükleme Türü ekranında listenin başında Claude Desktop ve ChatGPT kutuları (burada Claude Desktop işaretli); Hukuk Bürosu (1), ArthurTapu (2) ve ArthurMask (3) işaretli, Arthur yeni arayüz kendiliğinden işaretli; sonra Sürdür düğmesi (4)">
 </p>
 
 **4. Kurun.** Seçtiğiniz uygulama (Claude Desktop ya da ChatGPT) açıksa kurulum onu kapatır; yazdığınız bir mesaj
 varsa önce gönderin. Sonraki sayfada **Yükle**'ye, son sayfada **Kapat**'a tıklayın: başlangıç sayfası tarayıcıda
 açılır. Seçtiğiniz modüllerin simgeleri Uygulamalar klasöründe (Launchpad'de) ve masaüstündedir: Hukuk Bürosu ya da
-Kurumsal için **ArthurLegal**, ayrıca **ArthurLegal Courthouse**, **ArthurLegal Akademisyen** ve **ArthurLegal
-Tapu**. Masaüstündeki simgeler Windows'taki gibi sürüm numarasını taşır (ör. **ArthurLegal 3.0.12**) ve güncellemeyle
+Kurumsal için **Arthur**, ayrıca **Arthur Courthouse**, **Arthur Akademisyen** ve **ArthurTapu**.
+Masaüstündeki simgeler Windows'taki gibi sürüm numarasını taşır (ör. **Arthur 3.0.12**) ve güncellemeyle
 yenilenir. ArthurMask'i seçtiyseniz kurulumdan sonra arka planda iner (yaklaşık 1,2 GB); hazır olunca bildirim gelir
 ve masaüstüne **ArthurMask** simgesi eklenir. Kurulum seçtiğiniz uygulamayı yeniden açar: yeni arayüzde uygulama
-*ArthurLegal Masası'nı aç* mesajıyla açılır, Enter'a basın; masa Claude Desktop'ta tam ekran, ChatGPT'de yan panelde
-açılır. İki uygulamayı da seçtiyseniz **ArthurLegal** simgesi başlangıç sayfasını açar; masayı oradaki **Claude
+*Arthur Masası'nı aç* mesajıyla açılır, Enter'a basın; masa Claude Desktop'ta tam ekran, ChatGPT'de yan panelde
+açılır. İki uygulamayı da seçtiyseniz **Arthur** simgesi başlangıç sayfasını açar; masayı oradaki **Claude
 Desktop'ta aç** ya da **ChatGPT'de aç** düğmesiyle açarsınız. Uygulama masayı bulamazsa ondan **Cmd+Q** ile tamamen
-çıkıp yeniden açın, sonra **ArthurLegal** simgesine tıklayıp Enter'a basın. Yeni bir sohbet açıp sorunuzu doğrudan da
+çıkıp yeniden açın, sonra **Arthur** simgesine tıklayıp Enter'a basın. Yeni bir sohbet açıp sorunuzu doğrudan da
 yazabilirsiniz. Claude bir aracı ilk kez kullanırken izin sorarsa **Always allow**'u seçin; ChatGPT izin sorarsa izin
 verin. Modül eklemek, çıkarmak, uygulamayı ya da arayüzü değiştirmek için kurulum dosyasını yeniden açın; son
-seçiminiz işaretli gelir. Kaldırmak için: Uygulamalar → ArthurLegal → **ArthurLegal'i Kaldır**.
+seçiminiz işaretli gelir. Kaldırmak için: Uygulamalar → Arthur → **Arthur'u Kaldır**.
 
 > [!IMPORTANT]
-> **ArthurLegal simgesine tıkladıktan sonra Enter'a basın.** Claude Desktop ya da ChatGPT yazma kutusunda
-> *ArthurLegal Masası'nı aç* yazılı açılır; masa siz **Enter**'a basınca açılır. Mesaj kendiliğinden gönderilmez.
+> **Arthur simgesine tıkladıktan sonra Enter'a basın.** Claude Desktop ya da ChatGPT yazma kutusunda
+> *Arthur Masası'nı aç* yazılı açılır; masa siz **Enter**'a basınca açılır. Mesaj kendiliğinden gönderilmez.
 > İki uygulamayı da seçtiyseniz önce başlangıç sayfasındaki düğmeye tıklayın.
 
 Bu bölümü paylaşmak için bağlantı: **https://github.com/beerbottle90/ArthurLegal#indir** (Mac:
@@ -284,9 +284,9 @@ Bu bölümü paylaşmak için bağlantı: **https://github.com/beerbottle90/Arth
 · **[⬇ Download the Mac installer (ArthurLegal-Kurulum.pkg)](https://github.com/beerbottle90/ArthurLegal/releases/latest/download/ArthurLegal-Kurulum.pkg)** ([Mac steps](#mac-en)).
 The links always download the latest release. One installer lets you choose the AI app (Claude Desktop, the
 ChatGPT desktop app or both), the packages (Law Firm, Corporate Assistant, Courthouse, Academician), the tools (the
-Turkish land registry, ArthurMask, ArthurLegal Memory) and the interface (the [ArthurLegal desk](#masa) inside the app,
+Turkish land registry, ArthurMask, Arthur Memory) and the interface (the [Arthur desk](#masa) inside the app,
 or the app's own chat) you want, and connects them to the app you chose together with the research tools; after that,
-ArthurLegal installs new versions itself in the background and verifies their signatures, so you never need to
+Arthur installs new versions itself in the background and verifies their signatures, so you never need to
 download this file again. No administrator rights are needed.
 
 **1. Download.** Click the button above. The file goes to your browser's downloads list at the top right; if
@@ -319,18 +319,18 @@ appears. Do not press <kbd>Enter</kbd>: Enter selects **Don't run** and setup do
 
 **3. Choose your AI app.** Setup first asks for a language (English, Turkish or Azerbaijani): choose **English** and
 click **OK**. Select **I accept the agreement** and click **Next**. On the **Choose your AI app** screen, tick the app
-ArthurLegal should work in: **Claude Desktop**, **ChatGPT** or both. At least one is needed. The app installed on
+Arthur should work in: **Claude Desktop**, **ChatGPT** or both. At least one is needed. The app installed on
 this computer says "(installed on this computer)" and comes ticked; if neither is installed, Claude Desktop comes
 ticked. Then click **Next**.
 
 | App | If it is not installed |
 |---|---|
 | **Claude Desktop** | Setup tries to install it too; if that does not work, get it from [claude.ai/download](https://claude.ai/download) |
-| **ChatGPT** | Setup tries to install the official **ChatGPT** app (publisher OpenAI) from the Microsoft Store; if that is not possible, the **ArthurLegal** desktop icon opens the official download page: [chatgpt.com/download](https://chatgpt.com/download/) |
+| **ChatGPT** | Setup tries to install the official **ChatGPT** app (publisher OpenAI) from the Microsoft Store; if that is not possible, the **Arthur** desktop icon opens the official download page: [chatgpt.com/download](https://chatgpt.com/download/) |
 
-In ChatGPT, ArthurLegal needs ChatGPT's **new desktop app** (on Windows, **ChatGPT** in the Microsoft Store). The older
-**ChatGPT Classic** app does not run ArthurLegal's servers on this computer. To change your choice later, run setup
-again and change the ticks: ArthurLegal's servers (and in ChatGPT its skills) are taken out of an app you untick.
+In ChatGPT, Arthur needs ChatGPT's **new desktop app** (on Windows, **ChatGPT** in the Microsoft Store). The older
+**ChatGPT Classic** app does not run Arthur's servers on this computer. To change your choice later, run setup
+again and change the ticks: Arthur's servers (and in ChatGPT its skills) are taken out of an app you untick.
 
 <p align="center">
   <img src="docs/kurulum/ai-app-en.svg" width="560" alt="Example drawing: on the AI app screen Claude Desktop (installed on this computer) comes ticked (1) and ChatGPT is ticked too (2); one is enough. Then the Next button (3)">
@@ -343,14 +343,14 @@ description under it, and nothing is ticked on a first installation. At least on
 |---|---|
 | **Law Firm** | Lawyers and law firms |
 | **Corporate Assistant** | In-house legal teams |
-| **Courthouse** | Judges and court clerks (Turkish procedure; [Courthouse page](ArthurLegal-Courthouse-v1.2.9-Public-Release/), in Turkish) |
+| **Courthouse** | Judges and court clerks (Turkish procedure; [Courthouse page](ArthurLegal-Courthouse-v1.2.10-Public-Release/), in Turkish) |
 | **Academician** | Legal academics |
-| **ArthurLegal Tapu** | Live Turkish land-registry parcels by block/parcel or place name, with sketch and fees |
+| **ArthurTapu** | Live Turkish land-registry parcels by block/parcel or place name, with sketch and fees |
 | **ArthurMask** | Masks documents on this computer before the AI (Claude or ChatGPT) sees them (about 1 GB download). Ticked together with Law Firm or Corporate, it also brings the [UYAP Dashboard](#uyap-en) on Windows |
-| **ArthurLegal Memory** | Keeps your preferences, corrections and last session across chats, in a folder on your computer |
+| **Arthur Memory** | Keeps your preferences, corrections and last session across chats, in a folder on your computer |
 
 <p align="center">
-  <img src="docs/kurulum/modules-en.svg" width="560" alt="Example drawing: on the module screen Law Firm (1), ArthurLegal Tapu (2) and ArthurMask (3) are ticked; then the Next button (4)">
+  <img src="docs/kurulum/modules-en.svg" width="560" alt="Example drawing: on the module screen Law Firm (1), ArthurTapu (2) and ArthurMask (3) are ticked; then the Next button (4)">
 </p>
 
 **5. Choose the interface.** The **Choose the interface** screen has two options and only one can be selected; run
@@ -358,11 +358,11 @@ setup again later to change it:
 
 | Interface | What happens |
 |---|---|
-| **ArthurLegal new interface** (selected by default) | The ArthurLegal icon opens [ArthurLegal Masası](#masa) (the ArthurLegal desk) inside the app you chose (full screen in Claude Desktop, in the side panel in ChatGPT): modules on the left, the steps in the middle; article and case-law results come as ArthurLegal cards |
+| **Arthur new interface** (selected by default) | The Arthur icon opens [Arthur Masası](#masa) (the Arthur desk) inside the app you chose (full screen in Claude Desktop, in the side panel in ChatGPT): modules on the left, the steps in the middle; article and case-law results come as Arthur cards |
 | **The app's own chat (classic)** | The app you chose opens as usual and you type your question in the chat; no desk and no cards, results come as text |
 
 <p align="center">
-  <img src="docs/kurulum/interface-en.svg" width="560" alt="Example drawing: on the interface screen ArthurLegal new interface is selected (1); then the Next button (2)">
+  <img src="docs/kurulum/interface-en.svg" width="560" alt="Example drawing: on the interface screen Arthur new interface is selected (1); then the Next button (2)">
 </p>
 
 **6. Install.** Click **Next**, then **Install**. If the app you chose (Claude Desktop, ChatGPT or both) is open,
@@ -373,9 +373,9 @@ chose opens ready to open the desk (see the note below); if you chose both apps,
 classic interface the start page and the app you chose open.
 
 > [!IMPORTANT]
-> **Press Enter after setup.** When Claude Desktop or ChatGPT opens, *ArthurLegal Masası'nı aç* (open the ArthurLegal
+> **Press Enter after setup.** When Claude Desktop or ChatGPT opens, *Arthur Masası'nı aç* (open the Arthur
 > desk) is already typed in the message box; the desk opens when you press **Enter**. The message is not sent by itself.
-> Press Enter every time you open it with the **ArthurLegal** desktop icon, too. If you chose both apps, first click
+> Press Enter every time you open it with the **Arthur** desktop icon, too. If you chose both apps, first click
 > **Open in Claude Desktop** or **Open in ChatGPT** on the start page, then press Enter.
 
 <a id="model-en"></a>
@@ -387,10 +387,10 @@ classic interface the start page and the app you chose open.
 >
 > Click the
 > model name in Claude's message box and choose the model and effort once; Claude remembers.
-> While the desk is full screen this menu is hidden: the **Show the model menu** button on the desk's **Model ve effort** screen makes the desk smaller. In ArthurLegal's
+> While the desk is full screen this menu is hidden: the **Show the model menu** button on the desk's **Model ve effort** screen makes the desk smaller. In Arthur's
 > measurement (23 hard questions) the smaller models made more critical errors on deadlines, procedure and
 > recently amended law; no model wrote a fabricated citation. If your usage runs low, article text, citation
-> checks and fee calculations can be done with Sonnet 5.5. ArthurLegal works with every model; the desk's
+> checks and fee calculations can be done with Sonnet 5.5. Arthur works with every model; the desk's
 > **Model ve effort** screen shows the measurement results.
 >
 > **Model in ChatGPT.** We have not yet measured ChatGPT models; we recommend choosing the most capable current model. This is not binding.
@@ -398,17 +398,17 @@ classic interface the start page and the app you chose open.
 > the measurement above was done with Anthropic models.
 
 The desktop gets an icon
-for each module you chose: **ArthurLegal** for Law Firm or Corporate, plus **ArthurLegal · Courthouse**,
-**ArthurLegal · Academician**, **ArthurLegal · Tapu** and **ArthurMask**; on Windows, Law Firm or Corporate
-together with ArthurMask also adds **ArthurLegal · UYAP Dashboard** ([UYAP Dashboard](#uyap-en)). With the new
-interface the **ArthurLegal** icon opens the app you chose with *ArthurLegal Masası'nı aç* (open the ArthurLegal desk)
+for each module you chose: **Arthur** for Law Firm or Corporate, plus **Arthur · Courthouse**,
+**Arthur · Academician**, **Arthur · Tapu** and **ArthurMask**; on Windows, Law Firm or Corporate
+together with ArthurMask also adds **Arthur · UYAP Dashboard** ([UYAP Dashboard](#uyap-en)). With the new
+interface the **Arthur** icon opens the app you chose with *Arthur Masası'nı aç* (open the Arthur desk)
 already typed: press Enter and the desk opens, full screen in Claude Desktop and in ChatGPT's side panel. If you chose
 both apps, the icon opens only the start page; its **Open in Claude Desktop** and **Open in ChatGPT** buttons open the
 desk in that app. With the classic interface the icon opens the app you chose and the start page; with both apps it
 opens only the start page and the buttons just open the app. Every click on the icon also opens the start page in
 your browser. You can also open a new chat in the app and type your question. When Claude asks for permission the
 first time it uses a tool, choose **Always allow**; when ChatGPT asks, allow it. The menus of Claude Desktop and
-ChatGPT are in English. In ChatGPT, ArthurLegal's skills and servers are on **Settings › Plugins**: the **Skills** tab
+ChatGPT are in English. In ChatGPT, Arthur's skills and servers are on **Settings › Plugins**: the **Skills** tab
 lists the skills whose names start with `arthurlegal`, the **MCPs** tab lists `arthurlegal-yerel` and the servers of
 the modules you chose. If an app is not installed, see the table above. To add or remove modules or to change the
 app or the interface, run the installer again; your last choice comes pre-ticked.
@@ -417,7 +417,7 @@ app or the interface, run the installer again; your last choice comes pre-ticked
 <summary><b>Why do these warnings appear? Is the file safe?</b></summary>
 
 Windows and browsers warn about any program that is rarely downloaded and carries no code signature. The
-ArthurLegal installer is not yet signed with a paid code-signing certificate; that is why the publisher shows as
+Arthur installer is not yet signed with a paid code-signing certificate; that is why the publisher shows as
 unknown, not because the file is harmful. Still, continue only with a file you downloaded from the button on this
 page or from the [release page](https://github.com/beerbottle90/ArthurLegal/releases/latest); do not open a copy
 that came by e-mail or from another site. Updates after setup are also verified with a digital signature: if the
@@ -447,7 +447,7 @@ You do not need to turn it off; use the zip version of the same setup:
    type the number and press <kbd>Enter</kbd> (Enter alone keeps your previous choice or picks the app installed on
    this computer). When it asks you to press a key, setup has finished.
 
-ArthurMask is not installed this way (document masking and the UYAP bridge do not work); the ArthurLegal
+ArthurMask is not installed this way (document masking and the UYAP bridge do not work); the Arthur
 packages, the research tools and Tapu work.
 </details>
 
@@ -476,52 +476,52 @@ press <kbd>Enter</kbd>: Enter moves the file to the Trash. Then:
 
 **3. Choose your AI app and modules.** Setup opens in your Mac's language. Click **Continue** to move on, and
 **Agree** in the window that follows the licence page. On the **Installation Type** screen, two boxes sit at the top
-of the list: **Claude Desktop** and **ChatGPT**. Tick the app ArthurLegal should work in; you can tick both. The app
+of the list: **Claude Desktop** and **ChatGPT**. Tick the app Arthur should work in; you can tick both. The app
 installed on this Mac comes ticked; if neither is installed, Claude Desktop. On a Mac, setup does not install these
 apps: if Claude Desktop is not installed, get it from [claude.ai/download](https://claude.ai/download); if ChatGPT is
-not installed, the **ArthurLegal** icon opens the official download page
-([chatgpt.com/download](https://chatgpt.com/download/)). In ChatGPT, ArthurLegal needs ChatGPT's new desktop app; the
-older **ChatGPT Classic** does not run ArthurLegal's servers on this computer. Below them, tick the modules you want
+not installed, the **Arthur** icon opens the official download page
+([chatgpt.com/download](https://chatgpt.com/download/)). In ChatGPT, Arthur needs ChatGPT's new desktop app; the
+older **ChatGPT Classic** does not run Arthur's servers on this computer. Below them, tick the modules you want
 and click **Continue**; click a module's name to see what it does below the list. The modules are the same as on
 Windows (table above); nothing is ticked on a first installation and at least one package is needed. ArthurMask can
-be chosen on Apple Silicon with macOS 14 (Sonoma) or later only. The **ArthurLegal new interface** box below the
+be chosen on Apple Silicon with macOS 14 (Sonoma) or later only. The **Arthur new interface** box below the
 modules comes ticked (the desk and cards); untick it for **the app's own chat (classic)**.
 
 <p align="center">
-  <img src="docs/kurulum/mac-3-modules-en.svg" width="560" alt="Example drawing: on the Installation Type screen of the Mac installer the Claude Desktop and ChatGPT boxes are at the top of the list (here Claude Desktop is ticked); Law Firm (1), ArthurLegal Tapu (2) and ArthurMask (3) are ticked and ArthurLegal new interface comes ticked; then the Continue button (4)">
+  <img src="docs/kurulum/mac-3-modules-en.svg" width="560" alt="Example drawing: on the Installation Type screen of the Mac installer the Claude Desktop and ChatGPT boxes are at the top of the list (here Claude Desktop is ticked); Law Firm (1), ArthurTapu (2) and ArthurMask (3) are ticked and Arthur new interface comes ticked; then the Continue button (4)">
 </p>
 
 **4. Install.** If the app you chose (Claude Desktop or ChatGPT) is open, setup quits it; send any message you are
 typing first. On the next page click **Install**, then **Close** on the last page: the start page opens in your
-browser. The modules you chose have icons in the Applications folder (Launchpad) and on the desktop: **ArthurLegal**
-for Law Firm or Corporate, plus **ArthurLegal Courthouse**, **ArthurLegal Academician** and **ArthurLegal Tapu**. As
-on Windows, the desktop icons carry the version number (e.g. **ArthurLegal 3.0.12**) and are renamed by updates. If
+browser. The modules you chose have icons in the Applications folder (Launchpad) and on the desktop: **Arthur**
+for Law Firm or Corporate, plus **Arthur Courthouse**, **Arthur Academician** and **ArthurTapu**. As
+on Windows, the desktop icons carry the version number (e.g. **Arthur 3.0.12**) and are renamed by updates. If
 you chose ArthurMask, it downloads in the background after setup (about 1.2 GB); a notification says when it is ready
 and an **ArthurMask** icon appears on the desktop. Setup reopens the app you chose: with the new interface it opens
-with *ArthurLegal Masası'nı aç* typed, press Enter; the desk opens full screen in Claude Desktop and in the side panel
-in ChatGPT. If you chose both apps, the **ArthurLegal** icon opens the start page; open the desk with its **Open in
+with *Arthur Masası'nı aç* typed, press Enter; the desk opens full screen in Claude Desktop and in the side panel
+in ChatGPT. If you chose both apps, the **Arthur** icon opens the start page; open the desk with its **Open in
 Claude Desktop** or **Open in ChatGPT** button. If the app cannot find the desk, quit it completely with **Cmd+Q**,
-open it again, click the **ArthurLegal** icon and press Enter. You can also open a new chat and type your question.
+open it again, click the **Arthur** icon and press Enter. You can also open a new chat and type your question.
 When Claude asks for permission the first time it uses a tool, choose **Always allow**; when ChatGPT asks, allow it.
 To add or remove modules or to change the app or the interface, open the installer again; your last choice comes
-pre-ticked. To uninstall: Applications → ArthurLegal → **Uninstall ArthurLegal**.
+pre-ticked. To uninstall: Applications → Arthur → **Uninstall Arthur**.
 
 > [!IMPORTANT]
-> **Press Enter after clicking the ArthurLegal icon.** Claude Desktop or ChatGPT opens with *ArthurLegal Masası'nı aç*
+> **Press Enter after clicking the Arthur icon.** Claude Desktop or ChatGPT opens with *Arthur Masası'nı aç*
 > already typed in the message box; the desk opens when you press **Enter**. The message is not sent by itself. If you
 > chose both apps, first click the button on the start page.
 
 Link to share this section: **https://github.com/beerbottle90/ArthurLegal#download** (Mac:
 **https://github.com/beerbottle90/ArthurLegal#mac-en**)
 
-<h2 id="masa">ArthurLegal Masası — one panel inside Claude or ChatGPT</h2>
+<h2 id="masa">Arthur Masası — one panel inside Claude or ChatGPT</h2>
 
 <p align="center">
-  <img src="docs/masa/masa-cevap.png" width="760" alt="ArthurLegal Masası, Sohbet ekranı: Claude'un yazma kutusuna yazılan soru, canlı araştırma adımları (madde ve içtihat) ve TBK m. 344-345'e dayanan cevap masada. Solda Sohbet, Mevzuat ve kararlar, İçtihat, Geçmiş, ArthurTapu, Beyin, ArthurMask, UYAP Dashboard, Donna ve MCP'ler">
+  <img src="docs/masa/masa-cevap.png" width="760" alt="Arthur Masası, Sohbet ekranı: Claude'un yazma kutusuna yazılan soru, canlı araştırma adımları (madde ve içtihat) ve TBK m. 344-345'e dayanan cevap masada. Solda Sohbet, Mevzuat ve kararlar, İçtihat, Geçmiş, ArthurTapu, Beyin, ArthurMask, UYAP Dashboard, Donna ve MCP'ler">
 </p>
 
-**Türkçe.** Masaüstündeki **ArthurLegal** simgesi kurulumda seçtiğiniz uygulamayı (Claude Desktop ya da ChatGPT)
-*ArthurLegal Masası'nı aç* mesajı yazılmış olarak açar; Enter'a basınca masa açılır: Claude Desktop'ta tam ekran,
+**Türkçe.** Masaüstündeki **Arthur** simgesi kurulumda seçtiğiniz uygulamayı (Claude Desktop ya da ChatGPT)
+*Arthur Masası'nı aç* mesajı yazılmış olarak açar; Enter'a basınca masa açılır: Claude Desktop'ta tam ekran,
 ChatGPT'de ChatGPT'nin yan panelinde. Solda tek panel: Sohbet, Mevzuat ve kararlar, İçtihat,
 Hesap kartları, Geçmiş, ArthurTapu, Beyin (Hafıza), ArthurMask, UYAP Dashboard, Donna ve MCP'ler. Ortada yapılan iş adım adım, altta
 uygulamanın kendi yazma kutusu; oraya yalnız sorunuzu yazarsınız, soru, araştırma ve cevap masada canlı görünür. Claude Desktop'ta her şey kendi Claude planınızla çalışır; bir API anahtarı gerekmez, faturası çıkmaz. Aşağıdaki anlatım Claude Desktop'u örnek alır; ChatGPT'deki farklar ayrı maddede.
@@ -530,7 +530,7 @@ uygulamanın kendi yazma kutusu; oraya yalnız sorunuzu yazarsınız, soru, ara�
   gelir; Claude'un baktığı her kaynak canlı bir satırdır (ne arandı, kaç sonuç; madde ya da karar listesi satırın
   altında açılır). Cevap aynı yerde, Claude yazdıkça açılır: biçimli cevap ve dayandığı kaynaklar. Cevaptaki madde atıfları resmî metinden kendiliğinden
   teyit edilir; doğrulanamayan atıf işaretlenir ve Claude'a bildirilir. Cevabı tek tuşla kopyalarsınız; her adım
-  ekranda bir kez görünür; cevaplar ve aramalar Geçmiş'te 90 gün durur: bu bilgisayarın diskinde, yeni sohbette ve güncellemede de (bilgisayarda ArthurLegal kuruluysa masa hep oradan açılır; web ve telefonda geçmiş yalnız açık sohbet boyunca durur). Masa her açılışta Sohbet'le başlar;
+  ekranda bir kez görünür; cevaplar ve aramalar Geçmiş'te 90 gün durur: bu bilgisayarın diskinde, yeni sohbette ve güncellemede de (bilgisayarda Arthur kuruluysa masa hep oradan açılır; web ve telefonda geçmiş yalnız açık sohbet boyunca durur). Masa her açılışta Sohbet'le başlar;
   Sohbet yalnız sorunuzun akışını gösterir, hızlı işler sol panelde.
 - **Hazırlanan dosyalar da masada.** Claude'dan Word taslağı, Excel tablosu ya da CSV isterseniz dosya cevabın hemen
   altında **Aç**, **Klasörde göster** ve **İndir** düğmeleriyle gelir; sohbete geçmeniz gerekmez. Dosya bu bilgisayarda
@@ -549,24 +549,24 @@ uygulamanın kendi yazma kutusu; oraya yalnız sorunuzu yazarsınız, soru, ara�
   ve işçilik alacağı (kıdem ve ihbar tazminatı, brüt). İşlemi seçin, yalnız gereken kutuları doldurun; hesabı kod
   yapar, her satırda dayanak ve resmî kaynak vardır. Veri Resmî Gazete'nin günlük denetiminden geçer; kart kaynağını
   ve son kontrol zamanını gösterir, kontrol yapılamadıysa kesin toplam vermez.
-- **Sohbette kartlar.** Madde ve içtihat sonuçları ArthurLegal kartlarıyla gelir: üst başlıklarıyla birlikte başlık,
+- **Sohbette kartlar.** Madde ve içtihat sonuçları Arthur kartlarıyla gelir: üst başlıklarıyla birlikte başlık,
   metin, kopyalanacak atıf, resmî metin bağlantısı ve doğrulandı rozeti; kararın metni kartın içinde açılır.
 - **Donna**, masadaki asistan: Claude'a bağladığınız uygulamalarla (e-posta, takvim, Slack, görevler) gününüzü
   özetler ve hatırlatma kurar. Bir şey oluşturmadan ya da göndermeden önce sorar, hukuki süre hesaplamaz.
   Bağlantıların durumu MCP'ler ekranıyla aynı listeden gelir: bağlı uygulamada **Bağla** düğmesi çıkmaz.
-- **MCP'ler.** Bağlı sunucularınız ve durumları, araç listesi olmadan: ArthurLegal (araştırma, ArthurTapu, UYAP
+- **MCP'ler.** Bağlı sunucularınız ve durumları, araç listesi olmadan: Arthur (araştırma, ArthurTapu, UYAP
   Dashboard, ArthurMask, Beyin) ve Claude bağlayıcılarınız (Gmail, Takvim, Slack ...). Bağlı olmayanın yanında
   **Bağla**; düğme Claude'un bağlayıcı ekranını açar.
 - **Web ve telefon.** [Araştırma bağlantısını](#use-arthurlegal-mcp-directly) claude.ai'ye ekleyince masa web'de ve
   Claude'un telefon uygulamasında da açılır; Hafıza, ArthurMask ve UYAP tasarım gereği bilgisayarınızda kalır. Masa
   bu ekranlarda modülün ne işe yaradığını ve indirme bağlantısını gösterir. Claude Desktop'ta masa araştırma
   bağlantısından açıldıysa **Masayı bu bilgisayarda aç** onu kurulumdan yeniden açar; bu üç modül orada çalışır.
-- **ChatGPT'de.** Kurulumda ChatGPT'yi seçtiyseniz simge ChatGPT'yi yeni bir sohbetle, yazma kutusunda *ArthurLegal
+- **ChatGPT'de.** Kurulumda ChatGPT'yi seçtiyseniz simge ChatGPT'yi yeni bir sohbetle, yazma kutusunda *Arthur
   Masası'nı aç* yazılı açar; Enter'a basınca masa ChatGPT'nin yan panelinde açılır (ChatGPT masaüstünde tam ekran
   görünümü yan paneldir). Sorunuzu ChatGPT'nin yazma kutusuna yazın: soru masanın Sohbet ekranına gelir, her araç
   adımı canlı satır olarak görünür, cevap kaynakları ve madde atıflarının resmî metinden teyidiyle aynı masada açılır;
   sohbete cevabın iki üç cümlelik özeti yazılır, tamamı masadadır. Modüller, hesap kartları, MCP'ler ekranı, Hafıza, ArthurMask, UYAP Dashboard
-  ve Tapu ChatGPT'de de aynı masadadır; yerel modüller bu bilgisayarda çalışır. Kurulum ArthurLegal'in kural becerisini
+  ve Tapu ChatGPT'de de aynı masadadır; yerel modüller bu bilgisayarda çalışır. Kurulum Arthur'un kural becerisini
   ve 11 iş alanı becerisini ChatGPT'ye kurar, her güncellemede yeniler. Masa ChatGPT'de model sormaz ve göstermez
   ([model](#model)). ChatGPT'nin web ve telefon sürümünde kullanım hazırlanıyor.
 - Klasik görünümü tercih ederseniz kurulumda **Uygulamanın kendi sohbeti (klasik)**'ni seçin: masa ve kartlar
@@ -576,8 +576,8 @@ uygulamanın kendi yazma kutusu; oraya yalnız sorunuzu yazarsınız, soru, ara�
   <img src="docs/masa/masa-atif.png" width="760" alt="Masada atıf teyidi: yapıştırılan paragraftaki TBK m. 344, TBK m. 347 ve AY m. 35 atıfları başlıklarıyla doğrulandı">
 </p>
 
-**English.** The **ArthurLegal** icon opens the app you chose during setup (Claude Desktop or ChatGPT; ChatGPT is
-described below). In Claude Desktop it opens with *ArthurLegal Masası'nı aç* (open the ArthurLegal
+**English.** The **Arthur** icon opens the app you chose during setup (Claude Desktop or ChatGPT; ChatGPT is
+described below). In Claude Desktop it opens with *Arthur Masası'nı aç* (open the Arthur
 desk) already typed; press Enter and the desk opens full screen. One panel on the left (chat, legislation and
 citations, case law, fee cards, history, land registry, memory, ArthurMask, the UYAP Dashboard, Donna and connected servers), the
 steps of the current task in the middle, Claude's own message box at the bottom. Type only your question in that box: the question, every source Claude checks (a live line each) and the answer appear on the desk, with every article citation in the answer checked against the official text. It runs on your own Claude plan;
@@ -587,20 +587,20 @@ official text. Paste a draft to check every article citation in it against the o
 (only the law and article numbers leave the page); the fee cards work out the minimum attorney fee, court fees and
 the advance on costs, interest (statutory, commercial default, fixed rate) and severance and notice pay (gross) in
 code, with the legal basis and official source on every line and a daily Official Gazette check behind the data;
-article and case-law results appear as ArthurLegal cards; files Claude prepares for you (Word, Excel, CSV) appear
+article and case-law results appear as Arthur cards; files Claude prepares for you (Word, Excel, CSV) appear
 below the answer with Open, Show in folder and Download, saved in the ArthurLegal folder inside Documents; Donna
 summarises your day through the apps you have connected to Claude (their status comes from the same list as the MCP
 screen) and asks before creating or sending anything. On the web and in the Claude mobile app the desk comes from the
 research connector; the desktop-only modules say what they do and link to the download, and in Claude Desktop a desk
-opened from the connector offers to reopen itself from your installation, where those modules work. The MCP screen lists your connected servers and their status, ArthurLegal and your Claude connectors, with a button to connect more.
+opened from the connector offers to reopen itself from your installation, where those modules work. The MCP screen lists your connected servers and their status, Arthur and your Claude connectors, with a button to connect more.
 
-**In ChatGPT.** If you chose ChatGPT during setup, the icon opens ChatGPT in a new chat with *ArthurLegal Masası'nı
+**In ChatGPT.** If you chose ChatGPT during setup, the icon opens ChatGPT in a new chat with *Arthur Masası'nı
 aç* typed in the message box; press Enter and the desk opens in ChatGPT's side panel (in the ChatGPT desktop app the
 full-screen view is the side panel). Type your question in ChatGPT's message box: it appears on the desk's Chat
 screen, every tool step shows as a live line, and the answer opens on the same desk with its sources and every
 article citation checked against the official text; the chat gets a two or three sentence summary (the full answer
 is on the desk). Modules, fee cards, the MCP screen, Memory, ArthurMask, the UYAP Dashboard and Tapu are on the same desk in
-ChatGPT; the local modules run on this computer. Setup installs ArthurLegal's rules skill and its 11 practice-area
+ChatGPT; the local modules run on this computer. Setup installs Arthur's rules skill and its 11 practice-area
 skills in ChatGPT and refreshes them with every update. In ChatGPT the desk does not ask for or show the model
 ([model](#model-en)). Use in ChatGPT on the web and on phones is in preparation. Prefer the app's plain chat? Choose
 **The app's own chat (classic)** during setup.
@@ -610,17 +610,17 @@ skills in ChatGPT and refreshes them with every update. In ChatGPT the desk does
 > **Open source, non-commercial. License: ArthurLegal Proprietary Non-Commercial License; the binding text is [LICENSE](LICENSE).**
 
 **Multi-jurisdiction legal AI assistant packages that run in Claude Desktop and in the ChatGPT desktop app (one
-installer, Windows and Mac), opened as one panel inside the app: [ArthurLegal Masası](#masa).** They also run as [Claude.ai Projects](https://claude.ai/projects):
+installer, Windows and Mac), opened as one panel inside the app: [Arthur Masası](#masa).** They also run as [Claude.ai Projects](https://claude.ai/projects):
 each package is a `SYSTEM_PROMPT.md` (Custom Instructions) plus a `knowledge/`
 folder, and reaches **28 jurisdictions** through **one primary MCP connector** (Türkiye plus twelve
 jurisdictions and the Turkish land registry, no auth), up to four optional ones, and a curated primary-source reference layer.
 
-<img src="ArthurLegal-setup/varlik/banner-en.png" alt="ArthurLegal logo" width="360">
+<img src="ArthurLegal-setup/varlik/banner-en.png" alt="Arthur logo" width="360">
 
 > ### ⬇ ArthurMask — local privacy gate for Claude Desktop (Windows and macOS)
 > **[Download for Windows: ArthurMask-Kurulum.exe](https://github.com/beerbottle90/ArthurLegal/releases/download/arthur-mask/ArthurMask-Kurulum.exe)** (about 1 GB) · **[Download for macOS: ArthurMask-Kurulum.dmg](https://github.com/beerbottle90/ArthurLegal/releases/download/arthur-mask/ArthurMask-Kurulum.dmg)** (Apple Silicon, macOS 14+, about 1.2 GB). The links download directly; no GitHub account needed.
-> Windows: double-click the downloaded file. macOS: open the DMG, drag ArthurMask to Applications, then allow it once under System Settings → Privacy & Security → Open Anyway. The ArthurLegal installers (Windows and Mac) can also install it for you: tick ArthurMask on their module screen; installed that way, it also works in ChatGPT. Use it for any document that names a client, party, witness or employee; plain legal research questions do not need it. Guide: `ARTHUR-MASK.md` in the Law Firm, Corporate or Courthouse package.
-> **Türkçe:** [Windows kurulum dosyası](https://github.com/beerbottle90/ArthurLegal/releases/download/arthur-mask/ArthurMask-Kurulum.exe): inen dosyaya çift tıklayın. [macOS disk görüntüsü](https://github.com/beerbottle90/ArthurLegal/releases/download/arthur-mask/ArthurMask-Kurulum.dmg): ArthurMask'i Uygulamalar'a sürükleyin, ilk açılışta Gizlilik ve Güvenlik → Yine de Aç ile onaylayın; anlatım paketlerdeki `ARTHUR-MASK.md` dosyasında. ArthurLegal kurulumunda ArthurMask'i işaretlerseniz ChatGPT'de de çalışır.
+> Windows: double-click the downloaded file. macOS: open the DMG, drag ArthurMask to Applications, then allow it once under System Settings → Privacy & Security → Open Anyway. The Arthur installers (Windows and Mac) can also install it for you: tick ArthurMask on their module screen; installed that way, it also works in ChatGPT. Use it for any document that names a client, party, witness or employee; plain legal research questions do not need it. Guide: `ARTHUR-MASK.md` in the Law Firm, Corporate or Courthouse package.
+> **Türkçe:** [Windows kurulum dosyası](https://github.com/beerbottle90/ArthurLegal/releases/download/arthur-mask/ArthurMask-Kurulum.exe): inen dosyaya çift tıklayın. [macOS disk görüntüsü](https://github.com/beerbottle90/ArthurLegal/releases/download/arthur-mask/ArthurMask-Kurulum.dmg): ArthurMask'i Uygulamalar'a sürükleyin, ilk açılışta Gizlilik ve Güvenlik → Yine de Aç ile onaylayın; anlatım paketlerdeki `ARTHUR-MASK.md` dosyasında. Arthur kurulumunda ArthurMask'i işaretlerseniz ChatGPT'de de çalışır.
 
 Built for legal teams that work across borders: a contract governed by English
 law, arbitrated in Geneva, with an Azerbaijani counterparty and an EU data-transfer
@@ -630,14 +630,14 @@ question is one workflow, not four.
 
 | Profile | Current version | For | Scope |
 |---|---|---|---|
-| **Corporate Assistant** | **[v1.12.10](ArthurLegal-CorporateAssistant-v1.12.10-Public-Release/)** | In-house legal teams | 12 practice areas · 28 jurisdictions · one primary MCP connector (Türkiye + 12 jurisdictions + land registry) · 104 knowledge files · ArthurMask local privacy gate |
-| **Law Firm Assistant** | **[v1.12.11](ArthurLegal-Law-Firm-v1.12.11-Public-Release/)** | Law firms, 0 to 30 staff | 16 practice areas · 28 jurisdictions · one primary MCP connector (Türkiye + 12 jurisdictions + land registry) · 129 knowledge files · ArthurMask local privacy gate |
-| Academician | [v1.1.10](ArthurLegal-Academician-v1.1.10-Public-Release/) | Legal academics | Publication strategy, journal selection, associate-professorship track, ethics board · installer module (Windows, macOS) |
-| **Courthouse** | **[v1.2.9](ArthurLegal-Courthouse-v1.2.9-Public-Release/)** | Judges and court clerks | 12 plugins, 56 skills · 10 court-type profiles · 7 reminder watchers · neutral drafts for the judge or panel to approve · installer module (Windows, macOS) · ArthurMask local privacy gate |
+| **Corporate Assistant** | **[v1.12.11](ArthurLegal-CorporateAssistant-v1.12.11-Public-Release/)** | In-house legal teams | 12 practice areas · 28 jurisdictions · one primary MCP connector (Türkiye + 12 jurisdictions + land registry) · 104 knowledge files · ArthurMask local privacy gate |
+| **Law Firm Assistant** | **[v1.12.12](ArthurLegal-Law-Firm-v1.12.12-Public-Release/)** | Law firms, 0 to 30 staff | 16 practice areas · 28 jurisdictions · one primary MCP connector (Türkiye + 12 jurisdictions + land registry) · 129 knowledge files · ArthurMask local privacy gate |
+| Academician | [v1.1.11](ArthurLegal-Academician-v1.1.11-Public-Release/) | Legal academics | Publication strategy, journal selection, associate-professorship track, ethics board · installer module (Windows, macOS) |
+| **Courthouse** | **[v1.2.10](ArthurLegal-Courthouse-v1.2.10-Public-Release/)** | Judges and court clerks | 12 plugins, 56 skills · 10 court-type profiles · 7 reminder watchers · neutral drafts for the judge or panel to approve · installer module (Windows, macOS) · ArthurMask local privacy gate |
 
 <h3 id="courthouse">Courthouse</h3>
 
-Hâkim ve kalem için paket; güncel sürüm **[Courthouse v1.2.9](ArthurLegal-Courthouse-v1.2.9-Public-Release/)** (Türkçe sayfa). · Package for judges and court clerks; current version **[Courthouse v1.2.9](ArthurLegal-Courthouse-v1.2.9-Public-Release/)** (page in Turkish). Bu bölümün bağlantısı sürüm değişse de aynı kalır: https://github.com/beerbottle90/ArthurLegal#courthouse
+Hâkim ve kalem için paket; güncel sürüm **[Courthouse v1.2.10](ArthurLegal-Courthouse-v1.2.10-Public-Release/)** (Türkçe sayfa). · Package for judges and court clerks; current version **[Courthouse v1.2.10](ArthurLegal-Courthouse-v1.2.10-Public-Release/)** (page in Turkish). Bu bölümün bağlantısı sürüm değişse de aynı kalır: https://github.com/beerbottle90/ArthurLegal#courthouse
 
 The two flagship packages (Corporate, Law Firm) are multi-jurisdictional. The
 Academician and Courthouse packages are built around Turkish academic-promotion
@@ -648,9 +648,9 @@ Only the current version of each package sits at the top of the repository; earl
 [`arsiv/`](arsiv/) (`v1.0.0` … `v1.10.0`, Law Firm `v1.8.1`; Courthouse `v1.0.0` … `v1.1.1`; Academician `v1.0.0` … `v1.1.0`).
 To install on Windows or a Mac, use the [download section](#indir) at the top of this page: all four packages are
 modules of the same installer. Otherwise start from the `KURULUM.md` file in the package you want (Turkish); the
-Law Firm and Academician packages also include an English `INSTALLATION.md`. ArthurMask, the optional privacy gate, is installed by ArthurLegal Setup or from the download box above.
+Law Firm and Academician packages also include an English `INSTALLATION.md`. ArthurMask, the optional privacy gate, is installed by Arthur Setup or from the download box above.
 
-## Use ArthurLegal MCP directly
+## Use Arthur MCP directly
 
 The research connector behind every package is a public, hosted endpoint. You can use it
 without installing a package, in any MCP client (Streamable HTTP, no authentication):
@@ -664,9 +664,9 @@ without installing a package, in any MCP client (Streamable HTTP, no authenticat
 | Cursor, VS Code and other JSON-configured clients | `{"mcpServers": {"arthurlegal": {"url": "https://arthurlegal-mcp.fly.dev/mcp"}}}` |
 | Clients that only launch local (stdio) servers | command `npx -y mcp-remote https://arthurlegal-mcp.fly.dev/mcp` |
 
-In Claude (web, desktop, iOS and Android) results come with ArthurLegal views: an article card for
+In Claude (web, desktop, iOS and Android) results come with Arthur views: an article card for
 `tr_mevzuat_madde_getir`, a decision list for `tr_ictihat_ara`, and the full-screen desk when you ask for
-*ArthurLegal Masası'nı aç* (`al_masasi`); other clients read the same JSON as before.
+*Arthur Masası'nı aç* (`al_masasi`); other clients read the same JSON as before.
 Call the `status` tool first to see which jurisdictions are loaded. The land-registry tools (`tkgm_`) fetch single parcels live from TKGM Parsel Sorgu, at most 30 requests a minute for all users together; the first live call in a chat returns a one-time consent card ([design](https://github.com/beerbottle90/arthurlegal-mcp/blob/master/tkgm-mcp/docs/MANIFESTO.md)). The endpoint searches public
 sources; do not put client names or confidential facts into queries. Setup details and source:
 [github.com/beerbottle90/arthurlegal-mcp](https://github.com/beerbottle90/arthurlegal-mcp#use-it-directly).
@@ -676,11 +676,11 @@ Each package's `KURULUM.md` / `INSTALLATION.md` repeats these steps next to the 
 
 **Türkçe.** Avukatın kendi UYAP dosyalarını izlemesi için. Windows'ta kurulumda **Hukuk Bürosu** ya da **Kurumsal**
 paketiyle birlikte **ArthurMask**'i işaretlerseniz kendiliğinden gelir; ayrı bir ayar, uç kaydı ya da kalibrasyon
-yoktur. Masaüstünde tek simge olur: **ArthurLegal · UYAP Dashboard**.
+yoktur. Masaüstünde tek simge olur: **Arthur · UYAP Dashboard**.
 
 1. **Simgeye çift tıklayın.** Dashboard, UYAP için ayrı profilli bir tarayıcıda Avukat Portal'ı
    (`avukat.uyap.gov.tr`) açar.
-2. **Girişi siz yapın.** E-imza ya da e-Devlet ile her zamanki gibi girin. Şifre ve çerez ArthurLegal'e hiç girmez.
+2. **Girişi siz yapın.** E-imza ya da e-Devlet ile her zamanki gibi girin. Şifre ve çerez Arthur'a hiç girmez.
 3. **Listeleri açın, Tara'ya basın.** UYAP'ta **Tebligatlar** ve **Duruşmalarım** ekranlarını her zamanki gibi açın.
    Dashboard açtığınız listeyi sekmenin içinden okur, maskeleyip bu bilgisayardaki şifreli arşive yazar ve Bugün
    listesini gösterir.
@@ -698,7 +698,7 @@ yoktur. Masaüstünde tek simge olur: **ArthurLegal · UYAP Dashboard**.
 - **Son gün çift kayıtla.** Son günü önce siz yazarsınız; sistemin hesabı sonra çalışır ve yalnız uyuşmazlıkta
   uyarır, modele gün gitmez. Takvim kaydı bilgisayarınızda oluşur (üç gün ve bir gün önce, 09.00).
 - **Claude'da ve masada.** Aynı köprü Claude Desktop'ta `arthur-uyap` olarak görünür; **+** menüsündeki *Sabah
-  taraması* Bugün listesini Claude'a maskeli verir. [ArthurLegal Masası](#masa)'nın UYAP ekranı son işin saatini,
+  taraması* Bugün listesini Claude'a maskeli verir. [Arthur Masası](#masa)'nın UYAP ekranı son işin saatini,
   görülen listeleri ve bugünkü sayacı gösterir. Kurulumda ChatGPT'yi seçtiyseniz köprü ChatGPT'de de `arthur-uyap`
   olarak görünür (**Settings › Plugins**, **MCPs** sekmesi); UYAP ekranı ChatGPT'deki masada da vardır.
 
@@ -727,11 +727,11 @@ UYAP Dashboard yalnız Windows'ta çalışır; Mac kurulumunda yoktur.
 
 For lawyers who follow their own case files in UYAP, the Turkish e-justice system. On Windows it comes with the
 installer when you tick **Law Firm** or **Corporate** together with **ArthurMask**; there is nothing to set up, no
-endpoint recording and no calibration. One desktop icon: **ArthurLegal · UYAP Dashboard**.
+endpoint recording and no calibration. One desktop icon: **Arthur · UYAP Dashboard**.
 
 1. **Double-click the icon.** The Dashboard opens the UYAP Lawyer Portal (`avukat.uyap.gov.tr`) in a separate
    browser profile.
-2. **Sign in yourself** with e-signature or e-Devlet. No password or cookie ever reaches ArthurLegal.
+2. **Sign in yourself** with e-signature or e-Devlet. No password or cookie ever reaches Arthur.
 3. **Open the lists and press Scan.** Open **Tebligatlar** (notifications) and **Duruşmalarım** (hearings) in UYAP as
    usual. The Dashboard reads the list you opened from inside the tab, masks it, stores it in the encrypted local
    archive and shows today's list.
@@ -764,16 +764,16 @@ guides in `knowledge/references/`) and 6 added in v1.6.0 (🇳🇱 NL · 🇵�
 
 | Tier | Jurisdictions | How it is reached |
 |---|---|---|
-| **Primary-source MCP** — verbatim norm text and case law | 🇹🇷 Türkiye · 🇨🇭 Switzerland · 🇺🇸 United States *(case law)* · 🇦🇿 Azerbaijan · 🇦🇹 Austria · 🇩🇪 Germany · 🇳🇱 Netherlands · 🇵🇱 Poland · 🇪🇸 Spain · 🇫🇷 France · 🇫🇮 Finland · 🇮🇪 Ireland · 🇬🇧 UK · 🇪🇺 EU / CJEU · 🇯🇵 Japan | **[ArthurLegal MCP](https://github.com/beerbottle90/arthurlegal-mcp)** — Türkiye (`tr_`: courts, legislation with gerekçe, Official Gazette, eight regulators, semantic archive) plus twelve jurisdictions behind one connector, 139 tools, jurisdiction-prefixed, no auth · **OpenCaseLaw.ch** (over 1 million decisions, 42 tools) · **CourtListener** (Free Law Project — US federal and state case law, PACER, citation verification) · **Fedlex** (Swiss federal legislation) · **TR Legal MCP** (optional; only ECHR, KİK, Sayıştay, Reklam Kurulu, KDK, TBB, HSK) |
+| **Primary-source MCP** — verbatim norm text and case law | 🇹🇷 Türkiye · 🇨🇭 Switzerland · 🇺🇸 United States *(case law)* · 🇦🇿 Azerbaijan · 🇦🇹 Austria · 🇩🇪 Germany · 🇳🇱 Netherlands · 🇵🇱 Poland · 🇪🇸 Spain · 🇫🇷 France · 🇫🇮 Finland · 🇮🇪 Ireland · 🇬🇧 UK · 🇪🇺 EU / CJEU · 🇯🇵 Japan | **[Arthur MCP](https://github.com/beerbottle90/arthurlegal-mcp)** — Türkiye (`tr_`: courts, legislation with gerekçe, Official Gazette, eight regulators, semantic archive) plus twelve jurisdictions behind one connector, 139 tools, jurisdiction-prefixed, no auth · **OpenCaseLaw.ch** (over 1 million decisions, 42 tools) · **CourtListener** (Free Law Project — US federal and state case law, PACER, citation verification) · **Fedlex** (Swiss federal legislation) · **TR Legal MCP** (optional; only ECHR, KİK, Sayıştay, Reklam Kurulu, KDK, TBB, HSK) |
 | **Legislation via WebFetch** — no extra connector | 🇺🇸 US *(federal legislation, GovInfo)* · ECHR · 🇮🇹 Italy · 🇷🇺 Russia · 🇨🇳 China · 🇷🇸 Serbia | Official gazette and legislation portals |
-| **Cross-cutting corpora** — precedent, doctrine, screening | 107 countries (signed contracts) · 10 open-access scholarship indexes · official sanctions lists (OFAC, EU, UK OFSI, UN) | **ArthurLegal MCP** (`contracts_`, `scholar_`) · **official sanctions lists** (WebFetch, no key) |
+| **Cross-cutting corpora** — precedent, doctrine, screening | 107 countries (signed contracts) · 10 open-access scholarship indexes · official sanctions lists (OFAC, EU, UK OFSI, UN) | **Arthur MCP** (`contracts_`, `scholar_`) · **official sanctions lists** (WebFetch, no key) |
 
-Türkiye currently has the deepest coverage: inside ArthurLegal MCP under the `tr_`
+Türkiye currently has the deepest coverage: inside Arthur MCP under the `tr_`
 prefix — courts, legislation, Official Gazette, eight regulators and a semantic archive
 of regulator decisions (current size: `status`) — plus the largest share of the reference layer.
 Switzerland (over 1 million decisions and Fedlex legislation) and Azerbaijan (official
 `api.e-qanun.az` with in-force status verification) follow. Seven more European
-jurisdictions are also reached through ArthurLegal MCP, whose `status` tool reports
+jurisdictions are also reached through Arthur MCP, whose `status` tool reports
 each one's index coverage — a statute outside that range is not found, and the
 search returns its nearest neighbour rather than saying so.
 
@@ -821,6 +821,86 @@ same as a working source.
 
 Plus `references/MCP-ROADMAP.md` — an evidence-based ranking of which jurisdictions
 justify building an MCP server, and which already have a good enough public API.
+
+<a id="setup-370"></a>
+
+## Setup 3.7.0: the name Arthur, sports law, 40 institutions on the desk, new countries and the ECtHR (2026-12-07)
+
+**Name.** The product is now called Arthur everywhere: the desk, the packages, the plugins, the installer and the start
+page.
+
+**Sports law.** Decisions of the TFF Arbitration Board, PFDK and AFDK are found by meeting, date and docket number and
+shown with their finality note. Only the CAS or FIBA BAT award you ask for is read, from the body's own page; for FIFA,
+UEFA, the Swiss Federal Supreme Court and the other sports bodies Arthur gives the official page.
+
+**Institutions.** New sources: the Right to Information Review Board's (BEDK) precedent and principle decisions, the EPDK
+licence registry, TİTCK circulars and drug and cosmetics lists, KGK Board decisions and the Labour Ministry's opinions on
+public servants' collective agreements. Arthur reads the decisions or records of 29 bodies; the desk's institution
+picker knows 40 and gives the official page link for the others. For public procurement (KİK) Arthur gives the official
+pages for Board decisions, decision minutes, complaint and debarment queries and the EKAP tender search.
+
+**Company questions.** LEI, MERSİS number, the Ankara Chamber of Commerce record and the official TTSG, MERSİS and İTO
+search links. A trade registry record is read from a page you open in your own session or from a PDF you save.
+
+**Foreign law.** Italy, Czechia and the original text of ECtHR judgments live from the official source, with the
+source's own citation and a permanent official link; US Federal Register documents and federal regulations (eCFR);
+Swiss (Fedlex) and Israeli law citations; Kazakh acts by registration number; French codes and Conseil constitutionnel
+decisions from DILA open data, without a PISTE account.
+
+**Installation.** On a first install the Lawyer profile, the Law Firm package and every tool come ticked; the Arthur
+desktop icon opens the start page in the arthurlegal.ai look, in Turkish. The user guide is renewed in three languages.
+Fixed: GLEIF city search.
+
+**Packages.** Law Firm 1.12.12, Corporate Assistant 1.12.11, Courthouse 1.2.10, Academician 1.1.11, Professional and Personal
+1.0.2. The system instructions changed (the name Arthur; in Law Firm and Corporate Assistant also the foreign routing
+table in section 6), so paste them again in a manual Claude.ai Projects install; earlier versions are in `arsiv/`.
+Plugins: Claude 1.12.45, ChatGPT 1.12.36.
+
+Desk 3.7.0. How it arrives: the updater installs 3.7.0 on Windows and on a Mac by itself; installed packages stay the
+same and the update asks nothing; the change applies after Claude Desktop is restarted.
+
+**Türkçe:** Ürünün adı artık her yerde Arthur: masa, paketler, eklentiler, kurulum ve başlangıç sayfası. Spor hukuku:
+TFF Tahkim Kurulu, PFDK ve AFDK kararları toplantı, tarih ve esas numarasıyla bulunur, kesinlik notuyla gösterilir; CAS
+ve FIBA BAT kararlarından yalnız sorduğunuz, kurumun kendi sayfasından okunur; FIFA, UEFA, İsviçre Federal Mahkemesi ve
+öteki spor kurulları için resmî sayfa verilir. Yeni kurum kaynakları: Bilgi Edinme Değerlendirme Kurulunun emsal ve
+ilke kararları, EPDK lisans sicili, TİTCK genelgeleri ile ilaç ve kozmetik listeleri, KGK Kurul kararları ve Çalışma
+Bakanlığının kamu görevlileri toplu sözleşme görüşleri. Arthur 29 kurum ve kurulun kararını ya da kaydını okur; masanın
+kurum seçicisi 40 kurumu tanır, ötekiler için resmî sayfa bağlantısı verir. KİK sorularında Kurul kararları, karar
+tutanakları, itirazen şikâyet ve yasak sorgulama ile EKAP ihale aramasının resmî sayfaları verilir. Şirket sorusu: LEI,
+MERSİS numarası, Ankara Ticaret Odası kaydı ve TTSG, MERSİS, İTO resmî sorgu bağlantıları; ticaret sicili kaydı kendi
+oturumunuzda açtığınız sayfadan ya da kaydettiğiniz PDF'ten okunur. Yabancı hukuk: İtalya, Çekya ve AİHM kararlarının
+özgün metni resmî kaynaktan canlı, kaynağın kendi künyesi ve kalıcı resmî bağlantısıyla; ABD'de Federal Register
+belgeleri ve federal düzenlemeler (eCFR); İsviçre (Fedlex) ve İsrail'de yasa künyesi; Kazakistan'da tescil numarasıyla
+mevzuat metni; Fransız kanunnameleri ve Anayasa Konseyi kararları PISTE hesabı olmadan DILA açık verisinden. İlk
+kurulumda Avukat, Hukuk Bürosu ve bütün araçlar işaretli gelir; masaüstündeki Arthur simgesi başlangıç sayfasını
+arthurlegal.ai görünümünde ve Türkçe açar. Kullanıcı rehberi üç dilde yenilendi. Düzeltildi: GLEIF şehir araması.
+Paketler: Hukuk Bürosu 1.12.12, Kurumsal 1.12.11, Courthouse 1.2.10, Akademisyen 1.1.11, Profesyonel ve Bireysel 1.0.2; sistem
+talimatları değişti (ad Arthur; Hukuk Bürosu ve Kurumsal'da ayrıca bölüm 6'daki yabancı yönlendirme tablosu), elle
+Claude.ai Projects kurulumunda yeniden yapıştırın; önceki sürümler `arsiv/` klasöründe. Eklentiler: Claude 1.12.45,
+ChatGPT 1.12.36. Masa 3.7.0. Güncelleyici 3.7.0 sürümünü Windows'ta ve Mac'te kendisi kurar; paketleriniz aynı kalır,
+güncelleme soru sormaz; değişiklik Claude Desktop yeniden açılınca geçerli olur.
+
+**Azərbaycanca:** Məhsulun adı artıq hər yerdə Arthur: masa, paketlər, plaginlər, quraşdırma və başlanğıc səhifəsi.
+İdman hüququ: TFF Arbitraj Şurası, PFDK və AFDK qərarları iclas, tarix və iş nömrəsi ilə tapılır, qətilik qeydi ilə
+göstərilir; CAS və FIBA BAT qərarlarından yalnız soruşduğunuz qurumun öz səhifəsindən oxunur; FIFA, UEFA, İsveçrə
+Federal Ali Məhkəməsi və digər idman qurumları üçün rəsmi səhifə verilir. Yeni qurum mənbələri: Bilgi Edinme
+Değerlendirme Kurulunun (BEDK) presedent və prinsip qərarları, EPDK lisenziya reyestri, TİTCK sirkulyarları, dərman və
+kosmetika siyahıları, KGK Şura qərarları və Türkiyə Əmək Nazirliyinin dövlət qulluqçularının kollektiv müqaviləsinə
+dair rəyləri. Arthur 29 qurum və şuranın qərarını və ya qeydini oxuyur; masanın qurum seçicisi 40 qurumu tanıyır,
+digərləri üçün rəsmi səhifə keçidi verir. KİK suallarında Şura qərarları, qərar protokolları, etiraz şikayəti və qadağa
+sorğuları ilə EKAP tender axtarışının rəsmi səhifələri verilir. Şirkət sualı: LEI, MERSİS nömrəsi, Ankara Ticarət
+Palatası qeydi və TTSG, MERSİS, İTO rəsmi sorğu keçidləri; ticarət reyestri qeydi öz sessiyanızda açdığınız səhifədən
+və ya saxladığınız PDF faylından oxunur. Xarici hüquq: İtaliya, Çexiya və AİHM qərarlarının orijinal mətni rəsmi
+mənbədən canlı, mənbənin öz rekvizitləri və daimi rəsmi keçidi ilə; ABŞ üçün Federal Register sənədləri və federal
+tənzimləmələr (eCFR); İsveçrə (Fedlex) və İsraildə qanun rekvizitləri; Qazaxıstanda qeydiyyat nömrəsi ilə qanunvericilik
+mətni; Fransa məcəllələri və Konstitusiya Şurasının qərarları PISTE hesabı olmadan DILA açıq məlumatlarından. İlk
+quraşdırmada Vəkil, Hüquq Bürosu və bütün alətlər seçilmiş gəlir; iş masasındakı Arthur nişanı başlanğıc səhifəsini
+arthurlegal.ai görünüşündə və türk dilində açır. İstifadəçi bələdçisi üç dildə yeniləndi. Düzəldildi: GLEIF şəhər
+axtarışı. Paketlər: Hüquq Bürosu 1.12.12, Korporativ 1.12.11, Courthouse 1.2.10, Akademik 1.1.11, Peşəkar və Fərdi 1.0.2;
+sistem təlimatları dəyişdi (ad Arthur; Hüquq Bürosu və Korporativdə həm də 6-cı bölmədəki xarici yönləndirmə cədvəli),
+əl ilə Claude.ai Projects quraşdırmasında yenidən yapışdırın; əvvəlki versiyalar `arsiv/` qovluğundadır. Plaginlər:
+Claude 1.12.45, ChatGPT 1.12.36. Masa 3.7.0. Yeniləyici 3.7.0 versiyasını Windows və Mac üzərində özü quraşdırır;
+paketləriniz eyni qalır, yeniləmə sual vermir; dəyişiklik Claude Desktop yenidən açılanda qüvvəyə minir.
 
 <a id="setup-361"></a>
 
@@ -960,7 +1040,7 @@ qüvvəyə minir.
 **UYAP Dashboard.** Bridge 2.1.4 watches every open Avukat Portal tab and uses the real screen names (Dosya Sorgula,
 Duruşma Sorgula, Duruşma Takip); a partial scan shows what it saw and one reason line per unread list. The Tanı kaydı
 button records only request type, path pattern, field names and value types; you see it before saving, it is written
-only on Kaydet and ArthurLegal sends it nowhere. Still read only.
+only on Kaydet and Arthur sends it nowhere. Still read only.
 
 **Desk.** Report a problem in the ⓘ menu prepares a report in your own mail app; nothing is sent unless you send it.
 The ⓘ menu links to "Where your data goes". A downloaded ArthurMask update that waits shows in the top bar.
@@ -978,7 +1058,7 @@ a Mac by itself; the change applies after Claude Desktop is restarted.
 **Türkçe:** UYAP Dashboard: köprü 2.1.4 Avukat Portal'ın açık bütün sekmelerini izler, ekranların gerçek adlarını
 kullanır (Dosya Sorgula, Duruşma Sorgula, Duruşma Takip); yarım taramada gördüklerini ve okunamayan her liste için bir
 neden satırını gösterir. Tanı kaydı düğmesi yalnız istek türü, yol kalıbı, alan adları ve değer türlerini kaydeder;
-kaydetmeden önce görürsünüz, dosya yalnız Kaydet'le yazılır, ArthurLegal onu hiçbir yere göndermez. Köprü yine yalnız
+kaydetmeden önce görürsünüz, dosya yalnız Kaydet'le yazılır, Arthur onu hiçbir yere göndermez. Köprü yine yalnız
 okur. Masa: ⓘ menüsündeki Hata bildir raporu kendi posta uygulamanızda hazırlar, siz göndermedikçe bir şey gitmez;
 ⓘ menüsünde "Verileriniz nereye gider" bağlantısı; bekleyen ArthurMask güncellemesi üst şeritte görünür. ArthurMask
 1.5.0: kırmızı hatta her başlık ayrı onaylanır; belgenin kendi esas ve karar numarası maskelenir; UYAP köprüsü
@@ -991,7 +1071,7 @@ Windows'ta ve Mac'te kendisi kurar; değişiklik Claude Desktop yeniden açılı
 **Azərbaycanca:** UYAP Dashboard: körpü 2.1.4 Avukat Portal'ın açıq bütün vərəqlərini izləyir, ekranların real
 adlarını işlədir (Dosya Sorgula, Duruşma Sorgula, Duruşma Takip); yarımçıq skanda gördüklərini və oxunmayan hər siyahı
 üçün bir səbəb sətrini göstərir. Tanı kaydı düyməsi yalnız sorğu növünü, yol nümunəsini, sahə adlarını və dəyər
-növlərini qeyd edir; saxlamazdan əvvəl görürsünüz, fayl yalnız Kaydet ilə yazılır, ArthurLegal onu heç yerə
+növlərini qeyd edir; saxlamazdan əvvəl görürsünüz, fayl yalnız Kaydet ilə yazılır, Arthur onu heç yerə
 göndərmir. Körpü yenə yalnız oxuyur. Masa: ⓘ menyusundakı Xəta bildir hesabatı öz poçt tətbiqinizdə hazırlayır, siz
 göndərməsəniz heç nə getmir; ⓘ menyusunda "Məlumatlarınız hara gedir" keçidi; gözləyən ArthurMask yeniləməsi yuxarı
 zolaqda görünür. ArthurMask 1.5.0: qırmızı xətdə hər başlıq ayrıca təsdiqlənir; sənədin öz iş və qərar
@@ -1008,13 +1088,13 @@ açılanda qüvvəyə minir.
 
 **On the desk.** The note next to the citation check says "Verified" means the article or decision exists in the
 official source and its text was read, not that it supports the claim. UYARI lines are collected at the end of the
-answer under "Could not be read". A per chat "General web" switch under the Chat screen is off by default: only the sources of ArthurLegal's tools and official sites unless you turn it on, and web sources are then listed apart from the other sources. "Add a file" shows the two ways (client documents
+answer under "Could not be read". A per chat "General web" switch under the Chat screen is off by default: only the sources of Arthur's tools and official sites unless you turn it on, and web sources are then listed apart from the other sources. "Add a file" shows the two ways (client documents
 through ArthurMask, other files with the + in the message box; the desk uploads nothing) and the model Claude reports.
 The ⓘ menu links to the TBB guide's official page.
 
 **In the packages.** The AI use policy follows the TBB "Avukatlar İçin Yapay Zekâ Kullanımı Tavsiye Rehberi" and the
 two KVKK guides; "Where your data goes" shows retention and manual deletion for every local record; the research
-guide has the general web rule; the start page says ArthurLegal is a tool for lawyers and legal professionals. UYAP
+guide has the general web rule; the start page says Arthur is a tool for lawyers and legal professionals. UYAP
 bridge 2.1.3 shows a TBB notice on the first ordinary document read of the day (Windows).
 
 System prompt unchanged; desk 3.5.6, UYAP bridge 2.1.3, ArthurMask 1.4.2. How it arrives: the updater installs 3.5.6
@@ -1022,22 +1102,22 @@ on Windows and on a Mac by itself; the change applies after Claude Desktop is re
 
 **Türkçe:** Masada: atıf teyidinin notu "Doğrulandı"nın kaynağın var olduğunu ve metnin okunduğunu gösterdiğini,
 iddiayı desteklediğini göstermediğini söyler. UYARI satırları cevabın sonunda "Okunamayanlar" altında toplanır.
-Sohbet başına "Genel web" anahtarı varsayılan kapalıdır: açmadıkça yalnız ArthurLegal araçlarının kaynakları ve resmî siteler, açınca web kaynakları öteki kaynaklardan ayrı listelenir. "Dosya ekle" iki yolu (müvekkil belgesi ArthurMask'le, öteki dosyalar yazma kutusundaki + ile; masa
+Sohbet başına "Genel web" anahtarı varsayılan kapalıdır: açmadıkça yalnız Arthur araçlarının kaynakları ve resmî siteler, açınca web kaynakları öteki kaynaklardan ayrı listelenir. "Dosya ekle" iki yolu (müvekkil belgesi ArthurMask'le, öteki dosyalar yazma kutusundaki + ile; masa
 dosya yüklemez) ve Claude'un bildirdiği modeli gösterir. ⓘ menüsünde TBB rehberinin resmî sayfasına bağlantı var.
 Paketlerde: yapay zekâ kullanım politikası TBB rehberine ve iki KVKK rehberine göre tamamlandı; "Verileriniz nereye
 gider" bilgisayarda kalan her kaydın süresini ve elle silme yolunu gösterir; araştırma rehberinde genel web kuralı;
-başlangıç sayfası ArthurLegal'in avukatın ve hukukçunun aracı olduğunu söyler. UYAP köprüsü 2.1.3 Windows'ta günün
+başlangıç sayfası Arthur'un avukatın ve hukukçunun aracı olduğunu söyler. UYAP köprüsü 2.1.3 Windows'ta günün
 ilk sıradan evrak okumasında TBB uyarısı gösterir. Sistem istemi aynı; masa 3.5.6, UYAP köprüsü 2.1.3, ArthurMask
 1.4.2. Güncelleyici 3.5.6 sürümünü Windows'ta ve Mac'te kendisi kurar; değişiklik Claude Desktop yeniden açılınca
 geçerli olur.
 
 **Azərbaycanca:** Masada: istinad yoxlamasının qeydi "Təsdiqləndi" sözünün mənbənin mövcud olduğunu və mətnin
 oxunduğunu göstərdiyini, iddianı dəstəklədiyini göstərmədiyini deyir. UYARI sətirləri cavabın sonunda "Oxuna bilməyənlər"
-altında toplanır. Hər söhbət üçün "Ümumi veb" açarı əvvəlcədən bağlıdır: açmasanız yalnız ArthurLegal alətlərinin mənbələri və rəsmi saytlar, açanda veb mənbələri digər mənbələrdən ayrı sıralanır. "Fayl əlavə et" iki yolu (müştəri sənədi ArthurMask ilə, digər fayllar yazı qutusundakı +
+altında toplanır. Hər söhbət üçün "Ümumi veb" açarı əvvəlcədən bağlıdır: açmasanız yalnız Arthur alətlərinin mənbələri və rəsmi saytlar, açanda veb mənbələri digər mənbələrdən ayrı sıralanır. "Fayl əlavə et" iki yolu (müştəri sənədi ArthurMask ilə, digər fayllar yazı qutusundakı +
 ilə; masa fayl yükləmir) və Claude tətbiqinin bildirdiyi modeli göstərir. ⓘ menyusunda TBB bələdçisinin rəsmi
 səhifəsinə keçid var. Paketlərdə: süni intellekt istifadə siyasəti TBB bələdçisinə və iki KVKK bələdçisinə görə
 tamamlandı; "Məlumatlarınız hara gedir" kompüterdə qalan hər qeydin müddətini və əllə silmə yolunu göstərir;
-araşdırma bələdçisində ümumi veb qaydası; başlanğıc səhifəsi ArthurLegal quraşdırmasının vəkilin və hüquqşünasın
+araşdırma bələdçisində ümumi veb qaydası; başlanğıc səhifəsi Arthur quraşdırmasının vəkilin və hüquqşünasın
 aləti olduğunu deyir. UYAP körpüsü 2.1.3 Windows üzərində günün ilk adi sənəd oxunuşunda TBB xəbərdarlığı göstərir.
 Sistem təlimatı dəyişmədi; masa 3.5.6, UYAP körpüsü 2.1.3, ArthurMask 1.4.2. Yeniləyici 3.5.6 versiyasını Windows
 və Mac üzərində özü quraşdırır; dəyişiklik Claude Desktop yenidən açılanda qüvvəyə minir.
@@ -1082,7 +1162,7 @@ açılanda qüvvəyə minir.
 "Proje için bir tablo hazırla", reaches the desk before any other step. Before, Claude sometimes skipped the desk on
 vague requests.
 
-**Clarifying questions on the desk.** When Claude needs to clarify something, it first reads the ArthurLegal
+**Clarifying questions on the desk.** When Claude needs to clarify something, it first reads the Arthur
 instruction and your memory and asks only for what it could not find there. The questions always appear on the desk as
 cards with options (Send choices, Skip questions) and briefly in the chat. Before, questions asked after research steps
 never reached the desk. The same rule applies on the remote connection (claude.ai web and phone, ChatGPT).
@@ -1092,7 +1172,7 @@ by itself; the change applies after Claude Desktop is restarted.
 
 **Türkçe:** Her mesaj önce masaya gelir. Masa açıkken her mesaj, ister soru ister "Proje için bir tablo hazırla" gibi
 bir istek olsun, başka bir adımdan önce masaya gelir; önceden Claude belirsiz isteklerde masayı bazen atlıyordu.
-**Netleştirme soruları masada:** Claude netleştirmek isterse önce ArthurLegal talimatını ve hafızanızı okur, yalnız
+**Netleştirme soruları masada:** Claude netleştirmek isterse önce Arthur talimatını ve hafızanızı okur, yalnız
 orada bulamadığını sorar. Sorular her zaman masada seçenekli kart olarak (Seçimleri gönder, Soruları geç), sohbette de
 kısaca çıkar; önceden araştırma adımlarından sonra sorulan sorular masaya ulaşmıyordu. Aynı kural uzak bağlantıda da
 (claude.ai web ve telefon, ChatGPT) geçerlidir. Paketler, eklentiler ve beceriler aynı; masa 3.5.4. Güncelleyici
@@ -1100,7 +1180,7 @@ kısaca çıkar; önceden araştırma adımlarından sonra sorulan sorular masay
 
 **Azərbaycanca:** Hər mesaj əvvəlcə masaya gəlir. Masa açıq olanda hər mesaj, istər sual, istər "Proje için bir tablo
 hazırla" kimi istək olsun, başqa addımdan əvvəl masaya gəlir; əvvəllər Claude qeyri müəyyən istəklərdə masanı bəzən
-keçirdi. **Dəqiqləşdirmə sualları masada:** Claude dəqiqləşdirmək istəsə, əvvəlcə ArthurLegal təlimatını və
+keçirdi. **Dəqiqləşdirmə sualları masada:** Claude dəqiqləşdirmək istəsə, əvvəlcə Arthur təlimatını və
 yaddaşınızı oxuyur, yalnız orada tapmadığını soruşur. Suallar həmişə masada seçimli kart kimi (Seçimləri göndər,
 Sualları keç), söhbətdə də qısaca çıxır; əvvəllər araşdırma addımlarından sonra verilən suallar masaya çatmırdı. Eyni
 qayda uzaq bağlantıda da (claude.ai veb və telefon, ChatGPT) qüvvədədir. Paketlər, plaginlər və bacarıqlar dəyişmədi;
@@ -1203,12 +1283,12 @@ Windows və Mac üzərində özü quraşdırır; dəyişiklik Claude Desktop yen
 
 **Faster start.** Claude Desktop shows the servers on your computer to Claude only after all of them have started
 (it waits up to 10 seconds). The UYAP connection loaded its masking model at startup and took 15 to 25 seconds, so
-right after Claude Desktop started none of ArthurLegal's tools, the desk included, reached the first conversation.
+right after Claude Desktop started none of Arthur's tools, the desk included, reached the first conversation.
 UYAP 2.1.2 loads the model on the first masking job and starts in under a second. **The desktop icon waits for the
 desk.** When Claude Desktop has just started, the icon opens the start page first and brings the desk message once
-ArthurLegal's tools have reached Claude (read from Claude Desktop's own log, at most 20 seconds after it starts).
+Arthur's tools have reached Claude (read from Claude Desktop's own log, at most 20 seconds after it starts).
 
-**The desk stays on your computer.** When Claude Desktop starts, the ArthurLegal server on your computer joins
+**The desk stays on your computer.** When Claude Desktop starts, the Arthur server on your computer joins
 Claude's tool list a few seconds late. A desk asked for in those seconds opened over the remote connection and stayed
 there for the whole conversation, so your query history did not show. Now, as soon as the installation on your
 computer is in Claude's tool list, the next question moves to the desk on your computer, with your history
@@ -1221,12 +1301,12 @@ by itself; the change applies after Claude Desktop is restarted.
 
 **Türkçe:** Masa, Claude Desktop yeni açıldığında da bilgisayarınızdan açılır. Claude Desktop bilgisayarınızdaki
 sunucuları Claude'a ancak hepsi açılınca gösterir (en çok 10 saniye bekler). UYAP bağlantısı açılışta maskeleme
-modelini yüklüyor ve 15 ile 25 saniye sürüyordu; bu yüzden Claude Desktop açılır açılmaz ArthurLegal'in hiçbir aracı,
+modelini yüklüyor ve 15 ile 25 saniye sürüyordu; bu yüzden Claude Desktop açılır açılmaz Arthur'un hiçbir aracı,
 masa dahil, ilk sohbete ulaşmıyordu. UYAP 2.1.2 modeli ilk maskeleme işinde yükler ve bir saniyenin altında açılır.
-Masaüstü simgesi Claude Desktop yeni açıldıysa önce başlangıç sayfasını açar, masa mesajını ArthurLegal'in araçları
+Masaüstü simgesi Claude Desktop yeni açıldıysa önce başlangıç sayfasını açar, masa mesajını Arthur'un araçları
 Claude'a ulaşınca getirir (Claude Desktop'un kendi günlüğünden okunur, açılıştan en çok 20 saniye). Bunlara ek olarak
 Claude Desktop açılırken
-bilgisayarınızdaki ArthurLegal sunucusu Claude'un araç listesine birkaç saniye geç girer. O saniyelerde istenen masa
+bilgisayarınızdaki Arthur sunucusu Claude'un araç listesine birkaç saniye geç girer. O saniyelerde istenen masa
 uzak bağlantıdan açılıyor ve sohbet boyunca orada kalıyordu; sorgu geçmişiniz görünmüyordu. Artık bilgisayarınızdaki
 kurulum Claude'un araç listesine girer girmez sonraki soru geçmişinizle birlikte bilgisayardaki masaya geçer (uzak
 bağlantıdaki `al_masada_basla` ve `al_masaya_yaz` Claude'u `arthurlegal-yerel` sunucusunun aynı araçlarına
@@ -1236,12 +1316,12 @@ bilgisayarda aç** düğmesini her zaman gösterir. Paketler, eklentiler ve bece
 
 **Azərbaycanca:** Masa Claude Desktop yenicə açılanda da kompüterinizdən açılır. Claude Desktop kompüterinizdəki
 serverləri Claude tətbiqinə yalnız hamısı açılandan sonra göstərir (ən çoxu 10 saniyə gözləyir). UYAP bağlantısı
-açılışda maskalama modelini yükləyirdi və 15 ilə 25 saniyə çəkirdi; buna görə Claude Desktop açılan kimi ArthurLegal
+açılışda maskalama modelini yükləyirdi və 15 ilə 25 saniyə çəkirdi; buna görə Claude Desktop açılan kimi Arthur
 alətlərinin heç biri, masa da daxil, ilk söhbətə çatmırdı. UYAP 2.1.2 modeli ilk maskalama işində yükləyir və bir
 saniyədən az müddətdə açılır. Masaüstü nişanı Claude Desktop yenicə açılıbsa əvvəlcə başlanğıc səhifəsini açır, masa
-mesajını ArthurLegal alətləri Claude tətbiqinə çatanda gətirir (Claude Desktop tətbiqinin öz jurnalından oxunur,
+mesajını Arthur alətləri Claude tətbiqinə çatanda gətirir (Claude Desktop tətbiqinin öz jurnalından oxunur,
 açılışdan ən çoxu 20 saniyə). Bundan əlavə, Claude Desktop açılarkən
-kompüterinizdəki ArthurLegal serveri Claude tətbiqinin alət siyahısına bir neçə saniyə gec daxil olur. Həmin
+kompüterinizdəki Arthur serveri Claude tətbiqinin alət siyahısına bir neçə saniyə gec daxil olur. Həmin
 saniyələrdə istənən masa uzaq bağlantıdan açılır və söhbət boyu orada qalırdı; sorğu tarixçəniz görünmürdü. İndi
 kompüterinizdəki quraşdırma alət siyahısına daxil olan kimi növbəti sual tarixçənizlə birlikdə kompüterdəki masaya
 keçir (uzaq bağlantıdakı `al_masada_basla` və `al_masaya_yaz` Claude tətbiqini `arthurlegal-yerel` serverinin eyni
@@ -1278,7 +1358,7 @@ Artık Claude dosyanın içeriğini cevapla birlikte yazar (`al_masaya_yaz`, yen
 altında **Aç**, **Klasörde göster** ve **İndir** düğmeleriyle görünür. Word (.docx), Excel (.xlsx), CSV, Markdown,
 metin ve HTML desteklenir. Word belgesi Markdown'dan Times New Roman 11 punto, başlık, numaralı ve madde işaretli
 liste, tablo, alıntı ve bağlantılarla kurulur; Excel'de her tablo bir sayfa olur, 25.000,00 gibi tutarlar sayı olur.
-PDF için Word belgesini Word'de PDF olarak kaydedin. Bilgisayarınızdaki masada dosyalar Belgeler içindeki ArthurLegal
+PDF için Word belgesini Word'de PDF olarak kaydedin. Bilgisayarınızdaki masada dosyalar Belgeler içindeki Arthur
 klasörüne kaydedilir (var olan dosyanın üzerine yazılmaz, yenisi "(2)" alır) ve Geçmiş'ten de açılır; başka klasör
 için `ayar.json` içinde `"dosya_dizini"`. Uzak masa (web, telefon) hiçbir sunucuda bir şey saklamaz: İndir'e basınca
 masa dosyayı yeniden kurar. Claude bir dosyayı yine de sohbette hazırladıysa masa bunu söyler; **Sohbete dön** masayı
@@ -1293,7 +1373,7 @@ idi. İndi Claude faylın məzmununu cavabla birlikdə yazır (`al_masaya_yaz`, 
 altında **Aç**, **Qovluqda göstər** və **Yüklə** düymələri ilə görünür. Word (.docx), Excel (.xlsx), CSV, Markdown,
 mətn və HTML dəstəklənir. Word sənədi Markdown-dan Times New Roman 11 punkt, başlıq, nömrəli və markerli siyahı,
 cədvəl, sitat və keçidlərlə qurulur; Excel-də hər cədvəl bir vərəq olur, 25.000,00 kimi məbləğlər rəqəm olur. PDF
-üçün Word sənədini Word-də PDF kimi yadda saxlayın. Kompüterinizdəki masada fayllar Sənədlər içindəki ArthurLegal
+üçün Word sənədini Word-də PDF kimi yadda saxlayın. Kompüterinizdəki masada fayllar Sənədlər içindəki Arthur
 qovluğuna yazılır (mövcud faylın üzərinə yazılmır, yenisi "(2)" alır) və Tarixçədən də açılır; başqa qovluq üçün
 `ayar.json`-da `"dosya_dizini"`. Uzaq masa (veb, telefon) heç bir serverdə heç nə saxlamır: Yüklə düyməsini basanda
 masa faylı yenidən qurur. Claude faylı yenə də söhbətdə hazırlayıbsa, masa bunu deyir; **Söhbətə qayıt** masanı
@@ -1309,10 +1389,10 @@ minir.
 **Settings survive a reinstall.** The installer used to write `ayar.json` from scratch, so running it again deleted
 the keys you had added yourself: `hafiza_dizini` (the memory folder, for example an existing Beyin vault) silently
 went back to the default folder, and `"bildirim": false` was lost. Now the Windows installer, the macOS package and the
-zip route leave the new settings as `ayar.yeni.json`, and the installation step that follows takes only ArthurLegal's
+zip route leave the new settings as `ayar.yeni.json`, and the installation step that follows takes only Arthur's
 own keys from it (update address, signing key, distribution); every key you added stays.
 
-**Memory loads your newest rules first.** At the start of a conversation ArthurLegal Memory loads a fixed amount of
+**Memory loads your newest rules first.** At the start of a conversation Arthur Memory loads a fixed amount of
 text. It used to spend it file by file, so in a large vault the corrections file filled it alone: its newest lines
 (at the end of the file) were cut, and the last session card and the open threads arrived empty. Now the amount is
 shared between the files (the corrections get two shares), the corrections are read from the end so the newest ones
@@ -1325,9 +1405,9 @@ Packages, Claude plugin 1.12.24 and ChatGPT skills 1.12.15 unchanged; desk 3.4.8
 **Türkçe:** Kurulumu yeniden çalıştırmak ayarlarınızı silmez. Kurulum `ayar.json` dosyasını baştan yazıyordu; yeniden
 çalıştırınca sizin eklediğiniz anahtarlar siliniyordu: `hafiza_dizini` (hafıza klasörü, örneğin var olan bir Beyin
 kasası) sessizce varsayılan klasöre dönüyor, `"bildirim": false` kayboluyordu. Artık Windows kurulumu, macOS paketi ve
-zip yolu yeni ayarları `ayar.yeni.json` olarak bırakır; ardından çalışan kurulum adımı oradan yalnız ArthurLegal'in
+zip yolu yeni ayarları `ayar.yeni.json` olarak bırakır; ardından çalışan kurulum adımı oradan yalnız Arthur'un
 kendi anahtarlarını (güncelleme adresi, imza anahtarı, dağıtım) alır, sizin eklediğiniz her anahtar kalır. Hafıza en
-yeni kurallarınızı önce yükler: sohbet başında ArthurLegal Hafıza belirli miktarda metin yükler. Bu miktar dosya dosya
+yeni kurallarınızı önce yükler: sohbet başında Arthur Hafıza belirli miktarda metin yükler. Bu miktar dosya dosya
 harcanıyordu; büyük bir kasada düzeltmeler dosyası tek başına dolduruyor, dosyanın sonundaki en yeni satırlar
 kesiliyor, son oturum kartı ve açık konular boş geliyordu. Şimdi miktar dosyalar arasında paylaşılır (düzeltmeler iki
 pay alır), düzeltmeler sondan okunur ve en yeniler kalır, hiçbir satır ortasından kesilmez, kalan kısım için
@@ -1339,9 +1419,9 @@ olur.
 **Azərbaycanca:** Quraşdırmanı yenidən işə salmaq ayarlarınızı silmir. Quraşdırma `ayar.json` faylını sıfırdan
 yazırdı; yenidən işə salanda sizin əlavə etdiyiniz açarlar silinirdi: `hafiza_dizini` (yaddaş qovluğu, məsələn mövcud
 Beyin anbarı) səssizcə standart qovluğa qayıdırdı, `"bildirim": false` itirdi. İndi Windows quraşdırması, macOS paketi
-və zip yolu yeni ayarları `ayar.yeni.json` kimi saxlayır; sonra işləyən quraşdırma addımı oradan yalnız ArthurLegal-ın
+və zip yolu yeni ayarları `ayar.yeni.json` kimi saxlayır; sonra işləyən quraşdırma addımı oradan yalnız Arthur-un
 öz açarlarını (yeniləmə ünvanı, imza açarı, paylama) götürür, sizin əlavə etdiyiniz hər açar qalır. Yaddaş ən yeni
-qaydalarınızı birinci yükləyir: söhbətin əvvəlində ArthurLegal Yaddaş müəyyən həcmdə mətn yükləyir. Bu həcm fayl-fayl
+qaydalarınızı birinci yükləyir: söhbətin əvvəlində Arthur Yaddaş müəyyən həcmdə mətn yükləyir. Bu həcm fayl-fayl
 xərclənirdi; böyük anbarda düzəlişlər faylı onu tək doldururdu, faylın sonundakı ən yeni sətirlər kəsilirdi, son
 sessiya kartı və açıq mövzular boş gəlirdi. İndi həcm fayllar arasında bölüşdürülür (düzəlişlər iki pay alır),
 düzəlişlər sondan oxunur və ən yeniləri qalır, heç bir sətir ortasından kəsilmir, qalan hissə üçün `hafiza_getir` yolu
@@ -1361,7 +1441,7 @@ Desktop refuses to let a window switch to full screen by itself, so the window t
 windows of later tool calls open late or not at all; and when a chat is drawn again (returning to it, minimising the
 desk, restarting) every old window opens again within a second and replays its call. Now the Sohbet screen draws the
 whole conversation (earlier turns above, the current work below), the answer flows onto the desk while it is being
-written, a window that opens again only draws its own part, and on a computer with ArthurLegal installed the desk on
+written, a window that opens again only draws its own part, and on a computer with Arthur installed the desk on
 screen also reads the work from the installation (Claude writes the desk number into the question and the answer, so
 the work of another chat never reaches this desk). History no longer shows an empty list while the installation is
 starting. A question sent from the desk's own box enters the flow at once, and the desk says so when Claude Desktop
@@ -1382,7 +1462,7 @@ dönüyordu. Ölçülen iki neden: Claude Desktop 14 Kasım 2026'dan beri pencer
 izin vermiyor, ekranda kullanıcının açtığı pencere kalıyor ve sonraki araçların pencereleri geç açılıyor ya da hiç
 açılmıyor; sohbet yeniden çizilince (sohbete dönüş, masayı küçültme, yeniden başlatma) bütün eski pencereler bir
 saniye içinde yeniden açılıp çağrılarını yineliyor. Şimdi Sohbet ekranı konuşmanın tamamını çizer (eski turlar üstte,
-süren iş altta), cevap yazılırken masada akar, yeniden açılan pencere yalnız kendi payını çizer ve ArthurLegal kurulu
+süren iş altta), cevap yazılırken masada akar, yeniden açılan pencere yalnız kendi payını çizer ve Arthur kurulu
 bilgisayarda ekrandaki masa işi kurulumdan da okur (Claude soruya ve cevaba masa numarasını yazar; başka sohbetin işi
 bu masaya düşmez). Geçmiş, kurulum açılırken boş liste göstermez. Masanın kendi kutusundan gönderilen soru hemen akışa
 girer; Claude Desktop onay isterse masa bunu söyler. Her cevapta bildirim: cevap masaya gelince bilgisayarınız
@@ -1398,7 +1478,7 @@ qayıdırdı. Ölçülmüş iki səbəb: Claude Desktop 14 noyabr 2026-dan bəri
 vermir, ekranda istifadəçinin açdığı pəncərə qalır və sonrakı alətlərin pəncərələri gec açılır və ya heç açılmır;
 söhbət yenidən çəkiləndə (söhbətə qayıdış, masanı kiçiltmə, yenidən başlatma) bütün köhnə pəncərələr bir saniyə
 ərzində yenidən açılıb çağırışlarını təkrarlayır. İndi Söhbət ekranı söhbətin tamamını çəkir (köhnə turlar yuxarıda,
-davam edən iş aşağıda), cavab yazılarkən masada axır, yenidən açılan pəncərə yalnız öz payını çəkir və ArthurLegal
+davam edən iş aşağıda), cavab yazılarkən masada axır, yenidən açılan pəncərə yalnız öz payını çəkir və Arthur
 quraşdırılmış kompüterdə ekrandakı masa işi quraşdırmadan da oxuyur (Claude suala və cavaba masa nömrəsini yazır;
 başqa söhbətin işi bu masaya düşmür). Tarixçə quraşdırma açılarkən boş siyahı göstərmir. Masanın öz qutusundan
 göndərilən sual dərhal axına düşür; Claude Desktop təsdiq istəsə, masa bunu deyir. Hər cavabda bildiriş: cavab masaya
@@ -1411,7 +1491,7 @@ Yeniləyici 3.4.7-ni Windows-da və Mac-də özü quraşdırır; yeni masa Claud
 
 ## Setup 3.4.6: Profile and workflow before work starts (2026-11-23)
 
-- **Preparation gate.** Before its first research step, tool call or draft, ArthurLegal identifies the practice area
+- **Preparation gate.** Before its first research step, tool call or draft, Arthur identifies the practice area
   from the plugin map, reads that area's practice profile (the system prompt now lists which of the ten profiles
   belongs to which area; research work also reads the legal research profile) and applies the matching workflow
   without waiting for you to type a command. If a profile or workflow cannot be opened, the review note says so.
@@ -1429,7 +1509,7 @@ Yeniləyici 3.4.7-ni Windows-da və Mac-də özü quraşdırır; yeni masa Claud
   Project with the Law Firm package, paste the system prompt again. Claude plugin 1.12.24, ChatGPT skills 1.12.15,
   desk 3.4.6. How it arrives: the updater installs 3.4.6 on Windows and on a Mac by itself.
 
-**Türkçe:** Hazırlık kapısı: ArthurLegal ilk araştırma, araç çağrısı ya da taslak adımından önce işin alanını belirler,
+**Türkçe:** Hazırlık kapısı: Arthur ilk araştırma, araç çağrısı ya da taslak adımından önce işin alanını belirler,
 o alanın büro profilini okur (sistem talimatı on profilin hangi alana ait olduğunu artık tek tek yazar; araştırma
 işinde hukuki araştırma profili de okunur) ve işe uyan iş akışını sizin komut yazmanızı beklemeden uygular. Profil ya
 da iş akışı açılamazsa inceleme notunda yazar. Talimat önceden yalnız "soru hangi alana giriyorsa o profili oku"
@@ -1445,7 +1525,7 @@ değişti: bölüm 4 madde 12, bölüm 5 ve 12 buna bağlandı; 1.12.7 `arsiv/` 
 yapıştırın. Claude eklentisi 1.12.24, ChatGPT becerileri 1.12.15, masa 3.4.6. Güncelleyici 3.4.6'yı Windows'ta ve
 Mac'te kendisi kurar.
 
-**Azərbaycan dili:** Hazırlıq qapısı: ArthurLegal ilk araşdırma, alət çağırışı və ya layihə addımından əvvəl işin
+**Azərbaycan dili:** Hazırlıq qapısı: Arthur ilk araşdırma, alət çağırışı və ya layihə addımından əvvəl işin
 sahəsini müəyyən edir, həmin sahənin büro profilini oxuyur (sistem təlimatı on profilin hansı sahəyə aid olduğunu
 artıq bir bir yazır; araşdırma işində hüquqi araşdırma profili də oxunur) və işə uyğun iş axınını sizin əmr
 yazmağınızı gözləmədən tətbiq edir. Profil və ya iş axını açıla bilməsə, yoxlama qeydində yazır. Təlimat əvvəllər
@@ -1467,7 +1547,7 @@ bacarıqları 1.12.15, masa 3.4.6. Yeniləyici 3.4.6-nı Windows-da və Mac-də 
 - **Contract types in Workflows.** The desk's Workflows screen has ten new contract types under Contracts: goods
   purchase and framework agreement; services, consultancy and training; works and construction; road haulage;
   sponsorship; cooperation agreement and MoU; broker cooperation; purchase terms and order conditions; data transfer
-  protocol; general terms in English for foreign suppliers. Start drafts from that type's skeleton: ArthurLegal asks
+  protocol; general terms in English for foreign suppliers. Start drafts from that type's skeleton: Arthur asks
   multiple choice questions for anything missing, marks open values `[DOLDUR]` and checks every statute it cites
   against the official text before writing it. 122 workflows in 11 areas.
 - **A broader contract drafting guide.** `redline-konvansiyonlari-rehberi.md` now covers drafting as well as review: a
@@ -1482,7 +1562,7 @@ bacarıqları 1.12.15, masa 3.4.6. Yeniləyici 3.4.6-nı Windows-da və Mac-də 
 **Türkçe:** Masanın İş akışları ekranında Sözleşme alanına on sözleşme türü eklendi: mal alımı ve çerçeve sözleşme;
 hizmet, danışmanlık ve eğitim; eser ve inşaat; karayolu taşıma; sponsorluk; iş birliği ve mutabakat zaptı; aracılar
 arası iş birliği; satınalma şartnamesi ve sipariş koşulları; veri aktarım protokolü; yabancı tedarikçi için İngilizce
-genel koşullar. Başlat, o türün iskeletiyle taslak kurar: ArthurLegal eksik bilgiyi seçenekli sorar, açık değerleri
+genel koşullar. Başlat, o türün iskeletiyle taslak kurar: Arthur eksik bilgiyi seçenekli sorar, açık değerleri
 `[DOLDUR]` ile işaretler ve atıf yaptığı her kanun maddesini yazmadan önce resmî metinden kontrol eder. 11 alanda 122
 iş akışı. Sözleşme yazım rehberi (`redline-konvansiyonlari-rehberi.md`) incelemenin yanında yazımı da kapsar: her ticari
 sözleşmede kontrol edilen 19 maddelik kloz seti, örneklerden kopyalamadan yararlanma, uzun form ve şartname
@@ -1496,7 +1576,7 @@ claude.ai Project kullanıyorsanız bu iki dosyayı yeniden yükleyin. Claude ek
 çərçivə müqaviləsi; xidmət, məsləhət və təlim; podrat və tikinti; avtomobil daşıması; sponsorluq; əməkdaşlıq və
 anlaşma memorandumu; vasitəçilər arasında əməkdaşlıq; satınalma şərtnaməsi və sifariş şərtləri; məlumat ötürmə
 protokolu; xarici təchizatçı üçün ingilis dilində ümumi şərtlər. Başlat həmin növün skeleti ilə layihə qurur:
-ArthurLegal çatışmayan məlumatı seçimli suallarla soruşur, açıq dəyərləri `[DOLDUR]` ilə işarələyir və istinad etdiyi
+Arthur çatışmayan məlumatı seçimli suallarla soruşur, açıq dəyərləri `[DOLDUR]` ilə işarələyir və istinad etdiyi
 hər qanun maddəsini yazmazdan əvvəl rəsmi mətnlə yoxlayır. 11 sahədə 122 iş axını. Müqavilə yazma bələdçisi
 (`redline-konvansiyonlari-rehberi.md`) yoxlama ilə yanaşı yazmanı da əhatə edir: hər kommersiya müqaviləsində yoxlanan
 19 maddəlik müddəa dəsti, nümunələrdən köçürmədən faydalanma, uzun forma və şərtnamə skeletləri, növə xas maddələr,
@@ -1515,7 +1595,7 @@ claude.ai Project istifadə edirsinizsə, bu iki faylı yenidən yükləyin. Cla
   bottom of the Chat screen in Claude Desktop as well as in ChatGPT; the answer still opens on the desk.
 - **The desk opens from your computer.** With the plain message, Claude sometimes opened the desk from the remote
   connector, where history lasts only for the chat and Beyin, ArthurMask and the UYAP Dashboard do not run. The icon's
-  message now names the local server (*ArthurLegal Masası'nı aç: bu bilgisayardaki arthurlegal-yerel sunucusunun
+  message now names the local server (*Arthur Masası'nı aç: bu bilgisayardaki arthurlegal-yerel sunucusunun
   al_masasi aracını çağır.*), and the remote desk tells Claude to search for the local desk before opening remotely.
 - Server side, live since 21.11 without an update: the remote desk has the same box and looks for the local desk first.
 - Packages unchanged: Law Firm and Corporate Assistant 1.12.7, Courthouse 1.2.6, Academician 1.1.7. Desk 3.4.4. How it
@@ -1525,7 +1605,7 @@ claude.ai Project istifadə edirsinizsə, bu iki faylı yenidən yükləyin. Cla
 ekranında yazacak yer bulamıyordu. Masanın kendi kutusu artık ChatGPT'de olduğu gibi Claude Desktop'ta da Sohbet
 ekranının altında; cevap yine masada açılır. Masa bilgisayarınızdan açılır: düz mesajla Claude masayı bazen uzak
 bağlayıcıdan açıyordu (orada geçmiş yalnız sohbet boyunca durur; Beyin, ArthurMask ve UYAP Dashboard çalışmaz).
-Simgenin mesajı artık yerel sunucuyu adıyla söyler (*ArthurLegal Masası'nı aç: bu bilgisayardaki arthurlegal-yerel
+Simgenin mesajı artık yerel sunucuyu adıyla söyler (*Arthur Masası'nı aç: bu bilgisayardaki arthurlegal-yerel
 sunucusunun al_masasi aracını çağır.*); uzak masa da uzakta açılmadan önce Claude'a yerel masayı aratır. Sunucu
 tarafında (21.11'den beri, güncelleme gerekmeden): uzak masada aynı kutu var ve önce yerel masa aranır. Paketler
 değişmedi (Hukuk Bürosu ve Kurumsal 1.12.7, Courthouse 1.2.6, Akademisyen 1.1.7); masa 3.4.4. Güncelleyici 3.4.4'ü
@@ -1535,7 +1615,7 @@ Windows'ta ve Mac'te kendisi kurar.
 istifadəçiləri Söhbət ekranında yazmağa yer tapmırdı. Masanın öz qutusu artıq ChatGPT-də olduğu kimi Claude
 Desktop-da da Söhbət ekranının altındadır; cavab yenə masada açılır. Masa kompüterinizdən açılır: sadə mesajla Claude
 masanı bəzən uzaq bağlayıcıdan açırdı (orada tarixçə yalnız söhbət boyu qalır; Beyin, ArthurMask və UYAP Dashboard
-işləmir). Nişanın mesajı artıq yerli serveri adı ilə deyir (*ArthurLegal Masası'nı aç: bu bilgisayardaki
+işləmir). Nişanın mesajı artıq yerli serveri adı ilə deyir (*Arthur Masası'nı aç: bu bilgisayardaki
 arthurlegal-yerel sunucusunun al_masasi aracını çağır.*); uzaq masa da uzaqda açılmazdan əvvəl Claude-a yerli masanı
 axtartdırır. Server tərəfində (21.11-dən bəri, yeniləmə tələb etmədən): uzaq masada eyni qutu var və əvvəlcə yerli
 masa axtarılır. Paketlər dəyişmədi (Hüquq Bürosu və Korporativ 1.12.7, Courthouse 1.2.6, Akademik 1.1.7); masa 3.4.4.
@@ -1552,9 +1632,9 @@ Yeniləyici 3.4.4-ü Windows-da və Mac-də özü quraşdırır.
 - **Each step appears once.** The desk no longer repeats the same research steps one under another while an answer is
   coming or when you are asked multiple-choice questions: Claude's own summary of a step is not shown again next to the
   step the desk recorded, and older desk windows in the Claude chat shrink to their own single line.
-- **ChatGPT: the desk opens with the most capable models.** The icon's message now names the ArthurLegal server on your
-  computer (*ArthurLegal Masası'nı aç: … arthurlegal-yerel … al_masasi …*, in the installation language); with the
-  plain message some models told users to check their MCP settings instead. The ArthurLegal rules in ChatGPT point to
+- **ChatGPT: the desk opens with the most capable models.** The icon's message now names the Arthur server on your
+  computer (*Arthur Masası'nı aç: … arthurlegal-yerel … al_masasi …*, in the installation language); with the
+  plain message some models told users to check their MCP settings instead. The Arthur rules in ChatGPT point to
   the local server first (ChatGPT skills 1.12.11). The model recommendation stays on the start page and on the desk.
 - **ChatGPT: a message box on the desk.** The Chat screen has its own box at the bottom in ChatGPT, so you no longer
   have to look for ChatGPT's own box; the answer still opens on the desk. Claude Desktop does not show its own box
@@ -1569,9 +1649,9 @@ Yeniləyici 3.4.4-ü Windows-da və Mac-də özü quraşdırır.
 teyidi ve kaynaklar). Hızlı iş kartları ve "Son işler" ekrandan kalktı (işler sol panelde, eski işleriniz Geçmiş'te);
 model hatırlatması yalnız ölçümde yetersiz kalan modelde çıkar. Aynı iş bir kez görünür: cevap beklenirken ya da
 seçenekli sorularda araştırma adımları alt alta tekrarlanmaz; Claude sohbetinde eski masa pencereleri tek satıra iner.
-ChatGPT'de simgenin mesajı artık bilgisayarınızdaki ArthurLegal sunucusunu adıyla söyler (*ArthurLegal Masası'nı aç:
+ChatGPT'de simgenin mesajı artık bilgisayarınızdaki Arthur sunucusunu adıyla söyler (*Arthur Masası'nı aç:
 bu bilgisayardaki arthurlegal-yerel MCP sunucusunun al_masasi aracını çağır.*); düz mesajla bazı modeller masayı
-açmak yerine "MCP'leri kontrol edin" diyordu. ChatGPT'deki ArthurLegal kuralları önce yerel sunucuyu gösterir (ChatGPT
+açmak yerine "MCP'leri kontrol edin" diyordu. ChatGPT'deki Arthur kuralları önce yerel sunucuyu gösterir (ChatGPT
 becerileri 1.12.11); model önerisi başlangıç sayfasında ve masada durur. ChatGPT'de Sohbet ekranının altında masanın
 kendi yazma kutusu var. Claude Desktop masa tam ekranken kendi kutusunu göstermiyor: uzak masada aynı kutu 21.11'den
 beri var, bilgisayardaki masaya bir sonraki sürümle gelir. Uzak masa (web, telefon,
@@ -1583,9 +1663,9 @@ kurar.
 cavab, istinad yoxlaması və mənbələr). Sürətli iş kartları və "Son işlər" ekrandan çıxdı (işlər sol paneldə, köhnə
 işləriniz Tarixçədədir); model xatırlatması yalnız ölçmədə yetərsiz qalan modeldə çıxır. Eyni iş bir dəfə görünür:
 cavab gözlənilərkən və ya seçimli suallarda araşdırma addımları alt-alta təkrarlanmır; Claude söhbətində köhnə masa
-pəncərələri bir sətrə enir. ChatGPT-də nişanın mesajı artıq kompüterinizdəki ArthurLegal serverini adı ilə deyir
-(*ArthurLegal Masasını aç: bu kompüterdəki arthurlegal-yerel MCP serverinin al_masasi alətini çağır.*); sadə mesajla
-bəzi modellər masanı açmaq əvəzinə "MCP-ləri yoxlayın" deyirdi. ChatGPT-dəki ArthurLegal qaydaları əvvəlcə yerli
+pəncərələri bir sətrə enir. ChatGPT-də nişanın mesajı artıq kompüterinizdəki Arthur serverini adı ilə deyir
+(*Arthur Masasını aç: bu kompüterdəki arthurlegal-yerel MCP serverinin al_masasi alətini çağır.*); sadə mesajla
+bəzi modellər masanı açmaq əvəzinə "MCP-ləri yoxlayın" deyirdi. ChatGPT-dəki Arthur qaydaları əvvəlcə yerli
 serveri göstərir (ChatGPT bacarıqları 1.12.11); model tövsiyəsi başlanğıc səhifəsində və masada qalır. ChatGPT-də
 Söhbət ekranının altında masanın öz yazı qutusu var. Claude Desktop masa tam ekranda olarkən öz qutusunu göstərmir:
 uzaq masada eyni qutu 21.11-dən bəri var, kompüterdəki masaya növbəti versiya ilə gəlir. Uzaq masa (veb, telefon, uzaq bağlayıcı) 21.11-dən bəri yeniləmə tələb etmədən sadə Söhbətlə açılır.
@@ -1644,7 +1724,7 @@ quraşdırır.
 ## Setup 3.4.1 — The "no package" error after updates is fixed; case-law research discipline (2026-11-18)
 
 - **The "no package" error.** On some computers the assistant answered "Bu kurulumda paket yok." (there is no package
-  in this installation) and went on without ArthurLegal's rules. The most likely cause: when two updates arrived
+  in this installation) and went on without Arthur's rules. The most likely cause: when two updates arrived
   without the app being closed in between, the updater removed the version folder that the open app's server was
   still running from. Old version folders are now removed only while the app is closed.
 - **During this update.** The step from 3.4.0 is carried out by the updater already on your computer. If your app has
@@ -1664,7 +1744,7 @@ quraşdırır.
   `arsiv/`. Plugins: Claude 1.12.21, ChatGPT 1.12.10.
 - How it arrives: the updater installs 3.4.1 on Windows and on a Mac by itself.
 
-**Türkçe:** Bazı bilgisayarlarda asistan "Bu kurulumda paket yok." deyip ArthurLegal'in kuralları olmadan devam
+**Türkçe:** Bazı bilgisayarlarda asistan "Bu kurulumda paket yok." deyip Arthur'un kuralları olmadan devam
 ediyordu. En olası neden: uygulama hiç kapatılmadan iki güncelleme gelince güncelleyici, açık uygulamanın sunucusunun
 hâlâ çalıştığı sürüm klasörünü siliyordu. Eski sürüm klasörleri artık yalnız uygulama kapalıyken silinir. Bu
 güncellemeyi bilgisayarınızda kurulu olan güncelleyici yapar; uygulamanız 3.4.0'dan öncesinden beri açıksa yeni sürüm,
@@ -1682,7 +1762,7 @@ Hukuk Bürosu ve Kurumsal 1.12.7, Courthouse 1.2.6, Akademisyen 1.1.7; önceki s
 Claude 1.12.21, ChatGPT 1.12.10. Güncelleyici 3.4.1'i Windows'ta ve Mac'te kendisi kurar.
 
 **Azərbaycan dili:** Bəzi kompüterlərdə köməkçi "Bu kurulumda paket yok." (bu quraşdırmada paket yoxdur) deyib
-ArthurLegal-ın qaydaları olmadan davam edirdi. Ən ehtimal olunan səbəb: tətbiq heç bağlanmadan iki yeniləmə gələndə
+Arthur-un qaydaları olmadan davam edirdi. Ən ehtimal olunan səbəb: tətbiq heç bağlanmadan iki yeniləmə gələndə
 yeniləyici açıq tətbiqin serverinin hələ işlədiyi versiya qovluğunu silirdi. Köhnə versiya qovluqları artıq yalnız
 tətbiq bağlı olarkən silinir. Bu yeniləməni kompüterinizdə quraşdırılmış yeniləyici edir; tətbiqiniz 3.4.0-dan
 əvvəldən açıqdırsa, yeni versiya yeniləmədən dərhal sonra işləyən server üçün paketləri geri qoyur və açıq söhbətlər
@@ -1701,7 +1781,7 @@ Korporativ 1.12.7, Courthouse 1.2.6, Akademik 1.1.7; əvvəlki versiyalar `arsiv
 
 <a id="setup-340"></a>
 
-## Setup 3.4.0 — ArthurLegal in the ChatGPT desktop app (2026-11-17)
+## Setup 3.4.0 — Arthur in the ChatGPT desktop app (2026-11-17)
 
 - **Choose your AI app.** A new screen right after the licence: **Choose your AI app**, with two boxes, **Claude
   Desktop** and **ChatGPT**. Tick one or both; at least one is needed. The app installed on this computer says
@@ -1709,17 +1789,17 @@ Korporativ 1.12.7, Courthouse 1.2.6, Akademik 1.1.7; əvvəlki versiyalar `arsiv
   two boxes are at the top of the list on the Installation Type screen; the zip setup asks in the black window after
   the modules; a silent installation takes `/ASISTAN=claude|chatgpt|ikisi`.
 - **If ChatGPT is not installed.** On Windows, setup tries to install the official ChatGPT app (publisher OpenAI) from
-  the Microsoft Store; if that is not possible, the ArthurLegal desktop icon opens the official download page,
+  the Microsoft Store; if that is not possible, the Arthur desktop icon opens the official download page,
   [chatgpt.com/download](https://chatgpt.com/download/). On a Mac, setup does not install ChatGPT; the icon opens the
-  download page. ArthurLegal needs ChatGPT's new desktop app; the older ChatGPT Classic does not run local servers.
-- **The desk in ChatGPT.** The ArthurLegal icon opens ChatGPT in a new chat with *ArthurLegal Masası'nı aç* typed in
+  download page. Arthur needs ChatGPT's new desktop app; the older ChatGPT Classic does not run local servers.
+- **The desk in ChatGPT.** The Arthur icon opens ChatGPT in a new chat with *Arthur Masası'nı aç* typed in
   the message box; press Enter and the desk opens in ChatGPT's side panel. Type your question in ChatGPT's message box:
   it appears on the desk's Chat screen, every tool step shows as a live line, and the answer opens on the same desk
   with its sources and every article citation checked against the official text; the chat itself only says "Cevap
   masada." (the answer is on the desk). Modules, fee cards, the MCP screen, Memory, ArthurMask, the UYAP Dashboard and
   Tapu are on the same desk in ChatGPT; the local modules run on this computer.
-- **Skills and servers.** Setup adds ArthurLegal's local servers to ChatGPT's settings (only ArthurLegal's lines; your
-  other settings stay as they are, and a backup is made first) and installs ArthurLegal's rules skill and its 11
+- **Skills and servers.** Setup adds Arthur's local servers to ChatGPT's settings (only Arthur's lines; your
+  other settings stay as they are, and a backup is made first) and installs Arthur's rules skill and its 11
   practice-area skills in ChatGPT. You find them on **Settings › Plugins**: the **Skills** tab (names start with
   `arthurlegal`) and the **MCPs** tab (`arthurlegal-yerel` and, if you chose them, `arthur-tapu`, `arthur-mask`,
   `arthur-uyap`). Every update refreshes them by itself. ChatGPT's menus are in English.
@@ -1731,7 +1811,7 @@ Korporativ 1.12.7, Courthouse 1.2.6, Akademik 1.1.7; əvvəlki versiyalar `arsiv
 - **Interface screen.** "Claude Desktop classic" is now called **The app's own chat (classic)**, and ArthurMask "masks
   documents on this computer before the AI sees them".
 - How it arrives: the updater installs 3.4.0 on Windows and on a Mac; existing installations keep working with
-  Claude. To add ChatGPT, run the installer again and tick ChatGPT; ArthurLegal's servers (and in ChatGPT its skills)
+  Claude. To add ChatGPT, run the installer again and tick ChatGPT; Arthur's servers (and in ChatGPT its skills)
   are taken out of an app you untick. Use in ChatGPT on the web and on phones is in preparation.
 
 **Türkçe:** Kurulumda lisanstan hemen sonra yeni bir ekran var: **Yapay zekâ uygulamanızı seçin**. **Claude
@@ -1739,19 +1819,19 @@ Desktop**'u, **ChatGPT**'yi ya da ikisini işaretleyin; en az biri gerekir. Bu b
 "(bu bilgisayarda kurulu)" yazar ve işaretli gelir; hiçbiri kurulu değilse Claude Desktop işaretli gelir. Mac'te iki
 kutu Yükleme Türü ekranında listenin başındadır; zip kurulumunda siyah pencere modüllerden sonra sorar. ChatGPT kurulu
 değilse Windows'ta kurulum resmî ChatGPT uygulamasını (yayıncı OpenAI) Microsoft Store'dan kurmayı dener; olmazsa
-masaüstündeki ArthurLegal simgesi resmî indirme sayfasını açar. Mac'te kurulum ChatGPT'yi kurmaz, simge bu sayfayı
+masaüstündeki Arthur simgesi resmî indirme sayfasını açar. Mac'te kurulum ChatGPT'yi kurmaz, simge bu sayfayı
 açar. Gereken, ChatGPT'nin yeni masaüstü uygulamasıdır; eski ChatGPT Classic yerel sunucu çalıştırmaz. ChatGPT'de
-simge yeni bir sohbeti *ArthurLegal Masası'nı aç* yazılı açar; Enter'a basınca masa ChatGPT'nin yan panelinde açılır.
+simge yeni bir sohbeti *Arthur Masası'nı aç* yazılı açar; Enter'a basınca masa ChatGPT'nin yan panelinde açılır.
 Soru, her araç adımı ve cevap (kaynakları ve madde atıflarının resmî metinden teyidiyle) aynı masada görünür; sohbete
 yalnız "Cevap masada." yazılır. Modüller, hesap kartları, MCP'ler ekranı, Hafıza, ArthurMask, UYAP Dashboard ve Tapu
-ChatGPT'de de aynı masadadır. Kurulum ArthurLegal'in yerel sunucularını ChatGPT'nin ayarına yazar (yalnız
-ArthurLegal'in satırları; öteki ayarlarınız aynen kalır, önce yedek alınır) ve kural becerisiyle 11 iş alanı
+ChatGPT'de de aynı masadadır. Kurulum Arthur'un yerel sunucularını ChatGPT'nin ayarına yazar (yalnız
+Arthur'un satırları; öteki ayarlarınız aynen kalır, önce yedek alınır) ve kural becerisiyle 11 iş alanı
 becerisini ChatGPT'ye kurar. Hepsi ChatGPT'de **Settings › Plugins** sayfasının **Skills** ve **MCPs** sekmelerinde
 görünür ve her güncellemede kendiliğinden yenilenir. İki uygulama seçildiyse simge başlangıç sayfasını açar; sayfanın
 başındaki **Claude Desktop'ta aç** ve **ChatGPT'de aç** düğmeleri masayı o uygulamada açar. ChatGPT'de model: ChatGPT modelleriyle henüz ölçüm yapmadık; en yetenekli güncel modeli seçmenizi tavsiye ederiz, bağlayıcı değildir.
 Arayüz ekranındaki "Claude Desktop klasik" seçeneğinin yeni adı: **Uygulamanın kendi sohbeti (klasik)**. Güncelleyici
 3.4.0'ı kendisi kurar; mevcut kurulumlar Claude ile sürer. ChatGPT'yi eklemek için kurulum dosyasını yeniden
-çalıştırıp ChatGPT'yi işaretleyin; işaretini kaldırdığınız uygulamadan ArthurLegal'in sunucuları (ChatGPT'de
+çalıştırıp ChatGPT'yi işaretleyin; işaretini kaldırdığınız uygulamadan Arthur'un sunucuları (ChatGPT'de
 becerileri de) çıkarılır. ChatGPT'nin web ve telefon sürümünde kullanım hazırlanıyor.
 
 **Azərbaycan dili:** Quraşdırmada lisenziyadan dərhal sonra yeni ekran var: **Süni intellekt tətbiqinizi seçin**.
@@ -1759,16 +1839,16 @@ becerileri de) çıkarılır. ChatGPT'nin web ve telefon sürümünde kullanım 
 olanın yanında "(bu kompüterdə quraşdırılıb)" yazılır və işarələnmiş gəlir; heç biri quraşdırılmayıbsa, Claude
 Desktop işarələnmiş gəlir. Mac-də iki xana Yükleme Türü (Quraşdırma növü) ekranında siyahının əvvəlindədir. ChatGPT
 quraşdırılmayıbsa, Windows-da quraşdırma rəsmi ChatGPT tətbiqini (naşir OpenAI) Microsoft Store-dan quraşdırmağa
-çalışır; alınmasa, iş masasındakı ArthurLegal nişanı rəsmi yükləmə səhifəsini açır (Mac-də quraşdırma ChatGPT-ni
-quraşdırmır, nişan bu səhifəni açır). ChatGPT-də nişan yeni söhbəti *ArthurLegal Masası'nı aç* yazılmış halda açır;
+çalışır; alınmasa, iş masasındakı Arthur nişanı rəsmi yükləmə səhifəsini açır (Mac-də quraşdırma ChatGPT-ni
+quraşdırmır, nişan bu səhifəni açır). ChatGPT-də nişan yeni söhbəti *Arthur Masası'nı aç* yazılmış halda açır;
 Enter düyməsini basanda masa ChatGPT-nin yan panelində açılır. Sual, hər alət addımı və cavab eyni masada görünür;
-söhbətə yalnız "Cevap masada." (Cavab masadadır) yazılır. Quraşdırma ArthurLegal-ın qayda bacarığını və 11 iş sahəsi
+söhbətə yalnız "Cevap masada." (Cavab masadadır) yazılır. Quraşdırma Arthur-un qayda bacarığını və 11 iş sahəsi
 bacarığını ChatGPT-yə quraşdırır; onlar **Settings › Plugins** səhifəsinin **Skills** və **MCPs** bölmələrində
 görünür və hər yeniləmədə öz-özünə təzələnir. Hər iki tətbiq seçilibsə, nişan başlanğıc səhifəsini açır; oradakı
 **Claude Desktop-da aç** və **ChatGPT-də aç** düymələri masanı həmin tətbiqdə açır. ChatGPT-də model: ChatGPT modelləri ilə hələ ölçmə aparmamışıq; ən bacarıqlı cari modeli seçməyinizi tövsiyə edirik, məcburi deyil.
 İnterfeys ekranındakı "Claude Desktop klassik" seçiminin yeni adı: **Tətbiqin öz söhbəti (klassik)**. Yeniləyici
 3.4.0-ı özü quraşdırır; mövcud quraşdırmalar Claude ilə davam edir. ChatGPT-ni əlavə etmək üçün quraşdırma faylını
-yenidən işə salıb ChatGPT-ni işarələyin; işarəsini götürdüyünüz tətbiqdən ArthurLegal serverləri (ChatGPT-də
+yenidən işə salıb ChatGPT-ni işarələyin; işarəsini götürdüyünüz tətbiqdən Arthur serverləri (ChatGPT-də
 bacarıqları da) çıxarılır. ChatGPT-nin veb və telefon versiyasında istifadə hazırlanır.
 
 ## Setup 3.3.2 — Your desk history stays after an update; usability fixes (2026-11-15)
@@ -1858,8 +1938,8 @@ türk, Azərbaycan və ingilis dillərindədir. **Aa** ilə şrift ölçüsü v�
 - **Where your data goes** ([English](docs/your-data.md), [Türkçe](docs/verileriniz.md),
   [Azərbaycan dili](docs/melumatlariniz.md)) and a form to **contribute a workflow or playbook**
   ([English](docs/contributing.md), [Türkçe](docs/katki.md), [Azərbaycan dili](docs/tohfe.md)).
-- **ArthurLegal in Word** ([English](docs/word-guide.md), [Türkçe](docs/word-rehberi.md),
-  [Azərbaycan dili](docs/word-beledcisi.md)): using the ArthurLegal connector from Claude in Microsoft Word.
+- **Arthur in Word** ([English](docs/word-guide.md), [Türkçe](docs/word-rehberi.md),
+  [Azərbaycan dili](docs/word-beledcisi.md)): using the Arthur connector from Claude in Microsoft Word.
 - Weekly audit fixes (W46). How it arrives: the updater installs 3.3.0 on Windows and on a Mac; quit Claude Desktop
   fully once and reopen it. The system prompts of the packages did not change.
 
@@ -1875,7 +1955,7 @@ gösterir. Yeni beceriler: `/contract-drafting:playbook-inceleme` (Hukuk Bürosu
 gizlilik sözleşmesi playbook'ları) ve `/firm-operations:muvekkil-bilgilendirme` (Hukuk Bürosu); eklenti 1.12.20.
 **ArthurMask 1.3.0:** belgeyi revize ederken her değişikliğin gerekçesi izli değişikliğin yanına Word yorumu olarak
 eklenir. Yeni sayfalar: [Verileriniz nereye gider](docs/verileriniz.md), [Katkı](docs/katki.md) ve
-[Word'de ArthurLegal](docs/word-rehberi.md). Haftalık denetim
+[Word'de Arthur](docs/word-rehberi.md). Haftalık denetim
 (W46) düzeltmeleri. Güncelleyici 3.3.0'ı kendisi kurar; Claude Desktop'u bir kez tamamen kapatıp açın. Paketlerin
 sistem talimatı değişmedi.
 
@@ -1888,7 +1968,7 @@ masada göstərir, sorğu qeyri-müəyyəndirsə seçimli qısa sual verir. Təs
 və rəsmi mətni yan-yana açır; cavabın altında **Bu cavabda** istifadə olunan addımları və rəsmi mənbələri göstərir.
 **ArthurMask 1.3.0:** sənədə düzəliş edərkən hər dəyişikliyin səbəbi Word şərhi kimi əlavə olunur. Yeni səhifələr:
 [Məlumatlarınız hara gedir](docs/melumatlariniz.md), [Töhfə](docs/tohfe.md) və
-[Word-də ArthurLegal](docs/word-beledcisi.md). Yeniləyici 3.3.0-ı özü quraşdırır;
+[Word-də Arthur](docs/word-beledcisi.md). Yeniləyici 3.3.0-ı özü quraşdırır;
 Claude Desktop-u bir dəfə tam bağlayıb yenidən açın.
 
 ## Setup 3.2.1 — The model menu from the desk (2026-11-12)
@@ -1914,32 +1994,32 @@ yenidən açın.
 
 ## Setup 3.2.0 — Three languages (Turkish, Azerbaijani, English) and a model recommendation (2026-11-12)
 
-- **Trilingual desk.** The ArthurLegal desk opens in Turkish, Azerbaijani or English; switch with the flags at the top
+- **Trilingual desk.** The Arthur desk opens in Turkish, Azerbaijani or English; switch with the flags at the top
   right. The choice stays on this computer and the desk opens in it next time. Legislation, decisions and Claude's
   answer are not translated; when the desk is not in Turkish, Claude answers in the desk's language.
 - **Trilingual setup.** The setup wizard offers Azərbaycan dili too (Windows and Mac). The start page, the user guide
   PDF ([English](docs/rehber/ArthurLegal-User-Guide.pdf), [Azərbaycan dili](docs/rehber/ArthurLegal-Istifadeci-Beledcisi.pdf))
   and the installation guide ([README.az.md](README.az.md)) are in all three languages.
-- **Model and effort.** We recommend at least Opus 5.5 with Medium / High effort; this is not binding. In ArthurLegal's
+- **Model and effort.** We recommend at least Opus 5.5 with Medium / High effort; this is not binding. In Arthur's
   own measurement (23 hard questions) the smaller models made more critical errors on deadlines, procedure and recently
   amended law; no model wrote a fabricated citation. The desk shows which model the chat runs on (bottom left) and has a
   "Model ve effort" screen; the desktop icon's message, the start page and this README carry the same sentence.
-  ArthurLegal works with every model.
+  Arthur works with every model.
 - How it arrives: the updater installs 3.2.0 on Windows and on a Mac. Quit Claude Desktop fully once and reopen it to
   load the new desk. The packages (Law Firm and Corporate 1.12.6, Courthouse 1.2.5, Academician 1.1.6), ArthurMask
   1.2.0, ArthurTapu and the UYAP bridge are unchanged; the system prompt did not change.
 
-**Türkçe:** ArthurLegal Masası Türkçe, Azerbaycanca ve İngilizce açılır; sağ üstteki bayraklardan değişir, seçim bu
+**Türkçe:** Arthur Masası Türkçe, Azerbaycanca ve İngilizce açılır; sağ üstteki bayraklardan değişir, seçim bu
 bilgisayarda kalır. Mevzuat, karar metni ve Claude'un cevabı çevrilmez; masa Türkçe değilse Claude cevabı o dilde
 yazar. Kurulum sihirbazında Azərbaycan dili de var (Windows ve Mac); başlangıç sayfası, kullanıcı rehberi PDF'i ve
 kurulum anlatımı üç dilde. Model ve effort: Minimum Opus 5.5 · Medium / High effort tavsiye ederiz, bağlayıcı
-değildir. ArthurLegal'in kendi ölçümünde (23 zor soru) küçük modeller süre, usul ve yeni değişen mevzuat sorularında
+değildir. Arthur'un kendi ölçümünde (23 zor soru) küçük modeller süre, usul ve yeni değişen mevzuat sorularında
 daha çok ağır hata yaptı; hiçbir model uydurma künye yazmadı. Masa sohbetin hangi modelle çalıştığını sol altta
 gösterir; "Model ve effort" ekranı iş türüne göre seçimi ve nasıl ayarlanacağını anlatır. Windows'ta ve Mac'te
 güncelleyici 3.2.0'ı kendisi kurar; yeni masa için Claude Desktop'u bir kez tamamen kapatıp açın. Paketler, ArthurMask
 1.2.0, ArthurTapu ve UYAP köprüsü aynı; sistem talimatı değişmedi.
 
-**Azərbaycan dili:** ArthurLegal Masası türk, Azərbaycan və ingilis dillərində açılır; sağ yuxarıdakı bayraqlarla
+**Azərbaycan dili:** Arthur Masası türk, Azərbaycan və ingilis dillərində açılır; sağ yuxarıdakı bayraqlarla
 dəyişir, seçim bu kompüterdə qalır. Qanunvericilik, qərarlar və Claude-un cavabı tərcümə olunmur. Quraşdırma
 sehrbazında Azərbaycan dili də var (Windows və Mac); başlanğıc səhifəsi, istifadəçi bələdçisi (PDF) və quraşdırma
 təlimatı üç dildədir. Model və effort: Minimum Opus 5.5 · Medium / High effort tövsiyə edirik, məcburi deyil.
@@ -1954,7 +2034,7 @@ Yeniləyici 3.2.0-ı Windows və Mac-da özü quraşdırır; yeni masa üçün C
   on to the competent one (İYUK art. 15/1-a); mandatory mediation in commercial cases covers the claims listed in TTK
   art. 5/A/1; the EU electricity and gas market directives in force are 2019/944 and 2024/1788; there is no EU adequacy
   decision for Serbia. Each package's `CHANGELOG.md` has the list.
-- **Tools as they are today.** Guides and skill books point first to the ArthurLegal MCP prefixes for foreign law
+- **Tools as they are today.** Guides and skill books point first to the Arthur MCP prefixes for foreign law
   (`eu_`, `uk_`, `de_`, `jp_`, `es_`, `at_`, `fi_`, `ie_`, `pl_`, `nl_`, `az_`), with WebFetch as the fallback;
   Council of State searches use `courts=["DANISTAYKARAR"]`, regulation searches `types=["KKY"]`; the guides say plainly
   that Public Procurement Authority and Court of Accounts decisions are not on the connector. Fixed tool and document
@@ -1984,7 +2064,7 @@ karşı dava 30 gün içinde idare mahkemesinde açılır (2872 sayılı Kanun m
 merciine açılan davada dosya görevli mahkemeye gönderilir (İYUK m. 15/1-a); ticari davalarda dava şartı arabuluculuk
 TTK m. 5/A/1'deki davaları kapsar; yürürlükteki AB elektrik ve doğal gaz piyasası direktifleri 2019/944 ve
 2024/1788'dir; Sırbistan için AB yeterlilik kararı yoktur. Liste her paketin `CHANGELOG.md` dosyasında. Rehberler ve
-kitapçıklar yabancı hukukta önce ArthurLegal MCP öneklerini gösterir (WebFetch yedek yol); Danıştay aramaları
+kitapçıklar yabancı hukukta önce Arthur MCP öneklerini gösterir (WebFetch yedek yol); Danıştay aramaları
 `courts=["DANISTAYKARAR"]`, yönetmelik aramaları `types=["KKY"]` ile yapılır; KİK ve Sayıştay kararlarının bağlayıcıda
 bulunmadığı açıkça yazılır; sabit sayılar yerine "güncel liste için `status`". Masada iki yeni hesap kartı: **Faiz**
 (kanuni faiz, ticari işlerde temerrüt faizi ya da sözleşmedeki sabit oran; dönem dönem, gün sayılı, 3095 sayılı Kanun
@@ -2045,13 +2125,13 @@ Claude eklentisi 1.12.10; paket sürüm numaraları aynı.
 
 - **The Mac installer restarts Claude Desktop, as the Windows installer does.** Claude Desktop reads its local
   servers only when it starts. The Windows installer quits it before installing; the Mac installer did not. Its last
-  step sent *ArthurLegal Masası'nı aç* (open the ArthurLegal desk) to a Claude Desktop that was still running without
-  the new registration. On a first installation that chat had no ArthurLegal tools and Claude could not find the desk.
+  step sent *Arthur Masası'nı aç* (open the Arthur desk) to a Claude Desktop that was still running without
+  the new registration. On a first installation that chat had no Arthur tools and Claude could not find the desk.
   After an update it still ran the previous version. Setup now quits Claude Desktop first (send any message you are
   typing) and opens it again at the end with the desk message typed: press Enter. Only Claude Desktop is closed;
   Claude Code sessions are not touched.
 - **Version numbers on the Mac desktop icons.** As on Windows, the desktop icons are named with the version
-  (**ArthurLegal 3.0.12**, **ArthurLegal Courthouse 3.0.12**, **ArthurLegal Tapu 3.0.12**). The updater renames them
+  (**Arthur 3.0.12**, **Arthur Courthouse 3.0.12**, **ArthurTapu 3.0.12**). The updater renames them
   with each new version and removes the old ones. The apps in the Applications folder keep their names, so an icon
   added to the Dock still works after an update.
 - **The start page no longer shows an old number right after setup.** Its *Running in Claude Desktop* line read the
@@ -2063,11 +2143,11 @@ Claude eklentisi 1.12.10; paket sürüm numaraları aynı.
   unchanged.
 
 **Türkçe:** Mac kurulumu artık Windows'taki gibi Claude Desktop'u kapatıp açıyor. Claude Desktop yerel sunucuları
-yalnız açılırken okur. Mac kurulumu onu kapatmadığı için son adımdaki *ArthurLegal Masası'nı aç* mesajı, yeni kaydı
+yalnız açılırken okur. Mac kurulumu onu kapatmadığı için son adımdaki *Arthur Masası'nı aç* mesajı, yeni kaydı
 görmemiş Claude Desktop'a gidiyordu. İlk kurulumda masa bulunamıyor, güncellemede önceki sürüm çalışıyordu. Kurulum
 şimdi Claude Desktop'u önce kapatır (yazdığınız mesajı önce gönderin), sonunda masa mesajıyla yeniden açar: Enter'a
 basın. Yalnız Claude Desktop kapanır, Claude Code'a dokunulmaz. Mac'te masaüstü simgeleri Windows'taki gibi sürüm
-numarasını taşır (**ArthurLegal 3.0.12**); güncelleyici her yeni sürümde adı yeniler, eskisini siler. Uygulamalar
+numarasını taşır (**Arthur 3.0.12**); güncelleyici her yeni sürümde adı yeniler, eskisini siler. Uygulamalar
 klasöründeki adlar değişmez, Dock'a eklenen simge kopmaz. Başlangıç sayfasının *Claude Desktop'ta çalışan* satırı
 kurulumdan hemen sonra eski numarayı (ör. 3.0.2) göstermez; Claude Desktop'un kurulu sürümle açıldığını söyler. Mac'te
 kurulumu bir kez indirip çalıştırın. Windows'ta ve 3.0.11'de kalan Mac'lerde güncelleyici 3.0.12'yi kendisi kurar.
@@ -2077,7 +2157,7 @@ Paketler, masa (3.0.11), Claude eklentisi 1.12.8 ve ArthurMask 1.1.2 aynı.
 
 - **Memory, ArthurMask and the UYAP Dashboard on a desk opened from the research connector.** These modules run
   only on your computer. Their screens no longer show a single grey line: they say what the module does and where to
-  open it. When Claude reports your ArthurLegal installation in the chat, **Masayı bu bilgisayarda aç** (open the
+  open it. When Claude reports your Arthur installation in the chat, **Masayı bu bilgisayarda aç** (open the
   desk on this computer) reopens the desk from the installation; on the web and on the phone there is a download link.
 - **Claude Desktop is pointed at the installation's desk.** When the installation (`arthurlegal-yerel`) and the
   research connector are in the same chat, the desk tool asks Claude to open the installation's desk, where the three
@@ -2090,7 +2170,7 @@ Paketler, masa (3.0.11), Claude eklentisi 1.12.8 ve ArthurMask 1.1.2 aynı.
 
 **Türkçe:** Hafıza, ArthurMask ve UYAP Dashboard yalnız bilgisayarınızda çalışır. Masa araştırma bağlantısından
 açıldığında bu ekranlar artık tek gri satır değil: modülün ne işe yaradığını ve nereden açılacağını gösterir. Claude
-sohbette ArthurLegal kurulumunuzu görüyorsa **Masayı bu bilgisayarda aç** masayı kurulumdan yeniden açar; web'de ve
+sohbette Arthur kurulumunuzu görüyorsa **Masayı bu bilgisayarda aç** masayı kurulumdan yeniden açar; web'de ve
 telefonda indirme bağlantısı çıkar. Claude Desktop'ta kurulum (`arthurlegal-yerel`) ve araştırma bağlantısı aynı
 sohbetteyse masa aracı Claude'dan masayı kurulumdan açmasını ister. Donna ve MCP'ler ekranı Claude bağlayıcılarınızın
 aynı listesini okur: bağlı uygulamada düğme yoktur, **Bağla** yalnız giriş isteyen ya da bağlı olmayan uygulamada
@@ -2107,7 +2187,7 @@ aynı listesini okur: bağlı uygulamada düğme yoktur, **Bağla** yalnız giri
   The program log carries no file names, and on macOS the ArthurMask folder is private to your account.
 - **The desk checks its one outside script.** The desk and the cards load the MCP Apps client from unpkg only if its
   fingerprint matches the one they carry. Nothing changes on screen; the desk stays 3.0.8.
-- **How it arrives.** As in 3.0.9: on Windows the ArthurLegal updater installs ArthurMask 1.1.2 by itself, in the
+- **How it arrives.** As in 3.0.9: on Windows the Arthur updater installs ArthurMask 1.1.2 by itself, in the
   background, when Claude Desktop is closed (not while Windows 11 Smart App Control is on); on macOS download it from
   the [ArthurMask release page](https://github.com/beerbottle90/ArthurLegal/releases/tag/arthur-mask). ArthurMask
   1.1.1 also shows its own update notice.
@@ -2120,7 +2200,7 @@ aksanlı ya da görünmez karakter taşıyan yazımlar da yakalanır; uzun belge
 kopyasında belge özellikleri, yorum ve değişiklik yazarları, alt metin, küçük resim ve dış bağlantılar yer almaz. Çok
 büyük Word ya da UDF dosyaları ve çok uzun PDF'ler açık bir iletiyle durdurulur. Program günlüğüne dosya adı yazılmaz;
 macOS'ta ArthurMask klasörü yalnız sizin hesabınıza açıktır. Masa ve kartlar dışarıdan yükledikleri tek betiği
-(MCP Apps istemcisi) parmak izi tutarsa yükler; ekranda bir şey değişmez, masa 3.0.8 kalır. Windows'ta ArthurLegal
+(MCP Apps istemcisi) parmak izi tutarsa yükler; ekranda bir şey değişmez, masa 3.0.8 kalır. Windows'ta Arthur
 güncelleyicisi ArthurMask 1.1.2'yi Claude Desktop kapalıyken arka planda kendisi kurar; macOS'ta
 [ArthurMask sürüm sayfasından](https://github.com/beerbottle90/ArthurLegal/releases/tag/arthur-mask) indirin. Paket
 sürümleri aynı; Claude eklentisi 1.12.8.
@@ -2130,11 +2210,11 @@ sürümleri aynı; Claude eklentisi 1.12.8.
 - **ArthurMask 1.1.1.** Security fixes: unusual .docx files written by programs other than Word are stopped before
   processing; the exit gate also catches lower-case e-mail and KEP addresses and numbers written without separators;
   un-reviewed suspects cannot be approved after a restart; other user accounts on the same computer cannot reach the
-  interface or the vault. The interface now has the desk's look (light, dark, automatic) and the ArthurLegal emblem,
+  interface or the vault. The interface now has the desk's look (light, dark, automatic) and the Arthur emblem,
   and its update notice works again.
-- **How it arrives.** On Windows the ArthurLegal updater installs ArthurMask 1.1.1 by itself, in the background, when
+- **How it arrives.** On Windows the Arthur updater installs ArthurMask 1.1.1 by itself, in the background, when
   Claude Desktop is closed (not while Windows 11 Smart App Control is on, since the installer is not code-signed). On
-  macOS ArthurLegal does not update an installed ArthurMask: download 1.1.1 from the
+  macOS Arthur does not update an installed ArthurMask: download 1.1.1 from the
   [ArthurMask release page](https://github.com/beerbottle90/ArthurLegal/releases/tag/arthur-mask). After the update,
   open ArthurMask once from its shortcut; links from Claude work after that.
 - Packages keep their versions (Law Firm and Corporate 1.12.5, Courthouse 1.2.4, Academician 1.1.5); Claude plugin
@@ -2143,28 +2223,28 @@ sürümleri aynı; Claude eklentisi 1.12.8.
 **Türkçe:** ArthurMask 1.1.1 güvenlik düzeltmeleri getirir: Word dışı programların yazdığı alışılmadık .docx
 dosyaları işlenmeden durdurulur; çıkış kapısı küçük harfli e-posta ve KEP adreslerini, bitişik yazılmış numaraları da
 yakalar; uygulama yeniden başladıysa şüpheli adaylar görülmeden onay verilemez; aynı bilgisayardaki başka bir kullanıcı
-hesabı arayüze ve kasaya erişemez. Arayüz masanın görünümüne (açık, koyu, otomatik) ve ArthurLegal armasına geçti,
-güncelleme bildirimi yeniden çalışır. Windows'ta ArthurLegal güncelleyicisi ArthurMask 1.1.1'i Claude Desktop
+hesabı arayüze ve kasaya erişemez. Arayüz masanın görünümüne (açık, koyu, otomatik) ve Arthur armasına geçti,
+güncelleme bildirimi yeniden çalışır. Windows'ta Arthur güncelleyicisi ArthurMask 1.1.1'i Claude Desktop
 kapalıyken arka planda kendisi kurar (Windows 11 Akıllı Uygulama Denetimi açıksa kurulum imzasız olduğu için kurmaz).
-macOS'ta kurulu ArthurMask'ı ArthurLegal güncellemez; 1.1.1'i
+macOS'ta kurulu ArthurMask'ı Arthur güncellemez; 1.1.1'i
 [ArthurMask sürüm sayfasından](https://github.com/beerbottle90/ArthurLegal/releases/tag/arthur-mask) indirin.
 Güncellemeden sonra ArthurMask'ı bir kez kısayolundan açın. Paket sürümleri ve masa aynı; Claude eklentisi 1.12.8.
 
 ## Setup 3.0.8 — Desk history that stays (2026-11-02)
 
-- **History stays.** When the desk came from the remote connector (the web, the phone, or the remote ArthurLegal
+- **History stays.** When the desk came from the remote connector (the web, the phone, or the remote Arthur
   connector in Claude Desktop), its history lived only in the open window, so it was gone in every new chat. Now the
   desk keeps it for 90 days in its own storage on the device; it stays across chats, when Claude is reopened and when
-  ArthurLegal is updated, and nothing is written to a server. With the ArthurLegal install the history stays on this
+  Arthur is updated, and nothing is written to a server. With the Arthur install the history stays on this
   computer's disk as before. UYAP work is never recorded.
 - **Recent work** under the Chat screen replaces "This session": the last six jobs from history, also in a new chat;
   everything else is on the History page.
 - Packages keep their versions (Law Firm and Corporate 1.12.5, Courthouse 1.2.4, Academician 1.1.5); Claude plugin
   1.12.8. The research connector is 1.8.1 (desk copy only).
 
-**Türkçe:** Masa uzak bağlantıdan (web, telefon ya da Claude Desktop'taki uzak ArthurLegal bağlayıcısı) açıldığında
+**Türkçe:** Masa uzak bağlantıdan (web, telefon ya da Claude Desktop'taki uzak Arthur bağlayıcısı) açıldığında
 geçmiş yalnız açık pencerede duruyor, her yeni sohbette kayboluyordu. Artık masa geçmişi 90 gün boyunca bu cihazdaki
-kendi deposunda tutar: yeni sohbette, Claude yeniden açıldığında ve ArthurLegal güncellendiğinde de durur; hiçbir
+kendi deposunda tutar: yeni sohbette, Claude yeniden açıldığında ve Arthur güncellendiğinde de durur; hiçbir
 sunucuya yazılmaz. Kurulumla gelen masada geçmiş eskisi gibi bu bilgisayarın diskinde. UYAP işleri yazılmaz. Sohbet
 ekranının altında "Bu oturumda" yerine **Son işler**: geçmişten son altı iş, yeni sohbette de; tamamı Geçmiş
 sayfasında. Paket sürümleri aynı; Claude eklentisi 1.12.8.
@@ -2202,7 +2282,7 @@ göre. Paket sürümleri aynı; Claude eklentisi 1.12.8.
   always opens on Chat. Answers are kept in the desk
   history on this computer (90 days); on the web and phone for the session only. The research connector has the
   matching tool (`al_masaya_yaz`, 125 tools); the Claude directory profile is unchanged.
-- **MCP screen.** Connected servers and their status instead of tools and sources: ArthurLegal (research, ArthurTapu,
+- **MCP screen.** Connected servers and their status instead of tools and sources: Arthur (research, ArthurTapu,
   UYAP Dashboard, ArthurMask, Memory) and your Claude connectors (Gmail, Calendar, Slack ...). Claude reports the
   connectors when it opens the desk; **Manage connectors** and **Connect** open Claude's connector settings.
 - **ArthurTapu 0.6.1: a simpler fee card.** Choose the transaction (sale, gift, mortgage, annotations, partition,
@@ -2218,7 +2298,7 @@ soruyu, yapılan adımları, Claude yazdıkça cevabı ve kaynakları gösterir;
 teyit edilir, doğrulanamayan atıf işaretlenir ve Claude'a bildirilir. Cevap tek tuşla kopyalanır, devam sorusu
 masadan sorulur; öneriler cevabın altında durur ve masa hep Sohbet'le açılır. Cevaplar bu bilgisayardaki Geçmiş'te 90 gün, web ve telefonda oturum boyunca durur. Araştırma
 bağlantısında karşılığı olan araç (`al_masaya_yaz`, 125 araç); Claude dizini sürümü değişmedi. **MCP'ler** ekranı
-araçlar yerine bağlı sunucuları ve durumlarını gösterir: ArthurLegal ve Claude bağlayıcılarınız (Gmail, Takvim,
+araçlar yerine bağlı sunucuları ve durumlarını gösterir: Arthur ve Claude bağlayıcılarınız (Gmail, Takvim,
 Slack ...); **Bağlayıcıları yönet** ve **Bağla** Claude'un bağlayıcı ekranını açar. **ArthurTapu 0.6.1:** harç
 kartında kod yerine işlem seçilir, yalnız o işlemin istediği kutular görünür, tapudan gelen bilgi önden dolar, sonuç
 tek tabloda. Kullanıcı rehberi (PDF) ve başlangıç sayfası cevabın masada açılmasını anlatır. Paket sürümleri aynı; Claude
@@ -2267,7 +2347,7 @@ görünümü ve uyarısını anlatır. Claude eklentisi 1.12.8.
 - Packages: Law Firm and Corporate Assistant 1.12.5, Courthouse 1.2.4; Academician 1.1.5 is unchanged. Installed
   copies pick up the new packages on their own. The desk is the same as in 3.0.3.
 - **Claude plugin.** The Law Firm package is also available as a Claude plugin in
-  [`ArthurLegal-plugin/`](ArthurLegal-plugin/) (143 skills, connected to ArthurLegal MCP), generated from the package.
+  [`ArthurLegal-plugin/`](ArthurLegal-plugin/) (143 skills, connected to Arthur MCP), generated from the package.
 
 **Türkçe:** Paketler artık OpenSanctions API'sini kullanmıyor; yaptırım taraması resmî listelerden (OFAC SDN, AB
 konsolide listesi, UK OFSI, BM konsolide listesi) ve Türkiye'de 6415 ile 7262 sayılı kanunlara göre verilen dondurma
@@ -2277,13 +2357,13 @@ Akademisyen 1.1.5 aynı. Hukuk Bürosu paketi ayrıca Claude eklentisi olarak `A
 
 ## Setup 3.0.3 — The start page opens with every click on the icon (2026-10-29)
 
-- **Start page every time.** The **ArthurLegal** icon opens Claude Desktop with *ArthurLegal Masası'nı aç* already
+- **Start page every time.** The **Arthur** icon opens Claude Desktop with *Arthur Masası'nı aç* already
   typed and, with every click, the start page in the browser as well. Until now the page came only on the first
   launch, so an updated start page stayed out of sight. The classic interface is unchanged: Claude Desktop and the
   start page.
 - The packages (Law Firm, Corporate, Courthouse, Academician) and the desk are the same as in 3.0.2.
 
-**Türkçe:** Masaüstündeki **ArthurLegal** simgesi Claude Desktop'u *ArthurLegal Masası'nı aç* yazılmış olarak açar ve
+**Türkçe:** Masaüstündeki **Arthur** simgesi Claude Desktop'u *Arthur Masası'nı aç* yazılmış olarak açar ve
 artık her tıklamada başlangıç sayfasını da tarayıcıda açar; şimdiye kadar sayfa yalnız ilk açılışta geliyordu. Paketler
 ve masa 3.0.2 ile aynı.
 
@@ -2331,7 +2411,7 @@ düğmede.
 ## Setup 3.0.0 — The UYAP Dashboard comes with the installer (2026-10-28)
 
 - **UYAP Dashboard in the public installer (Windows).** Tick Law Firm or Corporate together with ArthurMask and the
-  Dashboard comes with them: one desktop icon, *ArthurLegal · UYAP Dashboard*, and the read-only `arthur-uyap`
+  Dashboard comes with them: one desktop icon, *Arthur · UYAP Dashboard*, and the read-only `arthur-uyap`
   bridge in Claude Desktop. Courthouse and Academician installations do not get it. See [UYAP Dashboard](#uyap).
 - **No calibration.** The bridge no longer needs a recording of UYAP's endpoints. It reads the lists the lawyer
   opens in the UYAP Lawyer Portal from inside the tab and recognises them from their field names, so it sends no
@@ -2339,7 +2419,7 @@ düğmede.
 - **Tighter, documented limits.** 200 requests a day (was 300), 40 requests and 3 minutes per scan, a 10-minute
   window before the same list is refreshed again, 20 s per request, 2 MB per list and 10 MB per document, 500 rows
   per list and 30 document downloads a day. The full table is in the UYAP Dashboard section.
-- **ArthurLegal Masası.** The UYAP screen shows the time and result of the last action, the lists seen in UYAP and
+- **Arthur Masası.** The UYAP screen shows the time and result of the last action, the lists seen in UYAP and
   today's request count, with the three steps to follow and a refresh button. Real values stay in the Dashboard
   window.
 - **Press Enter after setup.** The last setup page (Windows and Mac), the start guide and this page now say plainly
@@ -2353,25 +2433,25 @@ yapılacağını yazar ve Tekrar dene sunar. Sınırlar sıkılaştı ve [UYAP D
 Masanın UYAP ekranı son işin saatini, görülen listeleri ve sayacı gösterir. Simge yeni: yumuşak köşeli lacivert
 kare ve altın "A".
 
-## Setup 2.7.0 — ArthurLegal Masası: one panel inside Claude (2026-10-27)
+## Setup 2.7.0 — Arthur Masası: one panel inside Claude (2026-10-27)
 
-- **ArthurLegal Masası (the ArthurLegal desk).** The **ArthurLegal** icon now opens Claude Desktop with *ArthurLegal Masası'nı aç* already typed in a new chat; press Enter and the desk opens full screen inside Claude. On the left, one panel: Chat, Legislation and citations, Case law, ArthurLegal Tapu, Memory (Beyin), ArthurMask, UYAP Dashboard, Donna and the research sources. In the middle, what is being done, step by step. At the bottom, Claude's own message box. Everything runs on your own Claude plan; nothing is billed to an API key. The start guide still opens on the first launch.
+- **Arthur Masası (the Arthur desk).** The **Arthur** icon now opens Claude Desktop with *Arthur Masası'nı aç* already typed in a new chat; press Enter and the desk opens full screen inside Claude. On the left, one panel: Chat, Legislation and citations, Case law, ArthurTapu, Memory (Beyin), ArthurMask, UYAP Dashboard, Donna and the research sources. In the middle, what is being done, step by step. At the bottom, Claude's own message box. Everything runs on your own Claude plan; nothing is billed to an API key. The start guide still opens on the first launch.
 - **Check every citation in a draft at once.** Paste a petition or a contract: each article citation in it (`TBK m. 344`, `6098 sayılı … 344. maddesi`, `Anayasa m. 13`) is found and checked against the official text and comes back as verified or not found. Only the law and article numbers leave the page, never your text. On request Claude then compares what the draft says with the article itself.
-- **Cards in the chat.** Article and case-law results appear as ArthurLegal cards: the heading with its parent headings, the text, the citation to copy, a link to the official text and a verified badge; a decision's text opens inside the card.
+- **Cards in the chat.** Article and case-law results appear as Arthur cards: the heading with its parent headings, the text, the citation to copy, a link to the official text and a verified badge; a decision's text opens inside the card.
 - **Donna**, an assistant on the desk: summarises your day and sets reminders through the apps you have connected to Claude (e-mail, calendar, Slack, tasks). She asks before creating or sending anything and never computes a legal deadline; dates are used as you give them.
 - **Article headings in tiered codes (research connector).** For TBK, TMK and TTK an article's heading depended on how it was requested (alone: none; in a list: "II. BELİRLENMESİ2" with a footnote digit), and the next article's headings were left at the end of the previous article's text (TMK m. 23 ended with m. 24's "II. Saldırıya karşı / 1. İlke"). Headings now come whole with their parents (`heading_path`); measured on 12 codes and 5,392 articles: 1,241 headings added, 1,540 article texts no longer carry the next article's headings, no heading lost or changed.
-- On the web and in the Claude mobile app the desk comes from the ArthurLegal research connector; Memory, ArthurMask and UYAP stay on your computer by design and are shown as desktop-only there.
-- **Choose the interface in setup.** A new page after the modules: *ArthurLegal yeni arayüz* (ArthurLegal new interface, selected by default) or *Claude Desktop klasik* (Claude Desktop classic: Claude Desktop as before, no desk and no cards, results as text). On a Mac it is one box below the modules, ticked by default. Run setup again to change it; installations that update on their own get the new interface.
+- On the web and in the Claude mobile app the desk comes from the Arthur research connector; Memory, ArthurMask and UYAP stay on your computer by design and are shown as desktop-only there.
+- **Choose the interface in setup.** A new page after the modules: *Arthur yeni arayüz* (Arthur new interface, selected by default) or *Claude Desktop klasik* (Claude Desktop classic: Claude Desktop as before, no desk and no cards, results as text). On a Mac it is one box below the modules, ticked by default. Run setup again to change it; installations that update on their own get the new interface.
 - Light theme by default (white background, black text); dark and automatic on request.
 
 Packages are unchanged: Law Firm and Corporate Assistant 1.12.4, Courthouse 1.2.3, Academician 1.1.5. Installed copies update on their own.
 
-## Setup 2.6.7 — ArthurLegal Memory: the assistant remembers between chats (2026-10-27)
+## Setup 2.6.7 — Arthur Memory: the assistant remembers between chats (2026-10-27)
 
-- **A new optional module: ArthurLegal Memory** (Turkish: ArthurLegal Hafıza). Until now every chat in Claude Desktop started from scratch. With this module the assistant keeps your lasting preferences, your corrections, a short handover card at the end of a meaningful piece of work, and your open threads in a folder on your computer (`ArthurLegal-Hafiza` in your home folder), and reads them back at the start of the next chat. A rule that belongs to one matter goes to that matter's folder, named by its file code, never by a client's name. Say "remember this" to add something; say "do not write to memory" and nothing is written in that chat.
-- **Masked text only.** Before anything is written, a privacy gate refuses text that contains a Turkish ID number, an IBAN, a phone number or an e-mail address; people are referred to by ArthurMask labels such as `{{KİŞİ-01}}`. The folder never leaves your computer and uninstalling ArthurLegal does not delete it. The writing tools are not marked read-only, so Claude Desktop asks before the first write.
-- **Plain Markdown, Beyin-compatible.** The notes are ordinary Markdown files you can open and edit; the folder uses the same layout as [Beyin](https://github.com/avenoxai/avenoxbeyin), so it also opens in Obsidian or Beyin. To use an existing Beyin vault, set `hafiza_dizini` in `ayar.json`. ArthurLegal does not ship Beyin's code.
-- The module is off unless you tick it. To add it, run the installer again (Windows or Mac) and tick **ArthurLegal Memory** on the module screen; *Memory Folder* in the Start menu (Mac: Applications → ArthurLegal) opens the folder.
+- **A new optional module: Arthur Memory** (Turkish: Arthur Hafıza). Until now every chat in Claude Desktop started from scratch. With this module the assistant keeps your lasting preferences, your corrections, a short handover card at the end of a meaningful piece of work, and your open threads in a folder on your computer (`ArthurLegal-Hafiza` in your home folder), and reads them back at the start of the next chat. A rule that belongs to one matter goes to that matter's folder, named by its file code, never by a client's name. Say "remember this" to add something; say "do not write to memory" and nothing is written in that chat.
+- **Masked text only.** Before anything is written, a privacy gate refuses text that contains a Turkish ID number, an IBAN, a phone number or an e-mail address; people are referred to by ArthurMask labels such as `{{KİŞİ-01}}`. The folder never leaves your computer and uninstalling Arthur does not delete it. The writing tools are not marked read-only, so Claude Desktop asks before the first write.
+- **Plain Markdown, Beyin-compatible.** The notes are ordinary Markdown files you can open and edit; the folder uses the same layout as [Beyin](https://github.com/avenoxai/avenoxbeyin), so it also opens in Obsidian or Beyin. To use an existing Beyin vault, set `hafiza_dizini` in `ayar.json`. Arthur does not ship Beyin's code.
+- The module is off unless you tick it. To add it, run the installer again (Windows or Mac) and tick **Arthur Memory** on the module screen; *Memory Folder* in the Start menu (Mac: Applications → Arthur) opens the folder.
 
 Packages are unchanged: Law Firm and Corporate Assistant 1.12.4, Courthouse 1.2.3, Academician 1.1.5. Installed copies update on their own; the new module appears only when you choose it.
 
@@ -2383,7 +2463,7 @@ Packages: Law Firm and Corporate Assistant 1.12.4; Courthouse 1.2.3 and Academic
 
 ## Setup 2.6.5 — Six skill books rewritten for Turkish law; fixes in administrative, tender and criminal law (2026-10-26)
 
-- **Six skill books now start from Turkish law.** The employment, data protection, commercial contracts, corporate, intellectual property and regulatory books came from a US-centred upstream and were still largely in English. They are rewritten in Turkish around Turkish statutes (Labour Law, Personal Data Protection Law, Code of Obligations, Commercial Code, Industrial Property Code, Copyright Law and others). Every statute reference was checked against the live text on mevzuat.gov.tr (about 1,250 references); where the text could not be fetched, the book says so instead of guessing, and unsettled points are flagged for a case-law check. Other jurisdictions are reached only through the ArthurLegal research connector. Command names are unchanged.
+- **Six skill books now start from Turkish law.** The employment, data protection, commercial contracts, corporate, intellectual property and regulatory books came from a US-centred upstream and were still largely in English. They are rewritten in Turkish around Turkish statutes (Labour Law, Personal Data Protection Law, Code of Obligations, Commercial Code, Industrial Property Code, Copyright Law and others). Every statute reference was checked against the live text on mevzuat.gov.tr (about 1,250 references); where the text could not be fetched, the book says so instead of guessing, and unsettled points are flagged for a case-law check. Other jurisdictions are reached only through the Arthur research connector. Command names are unchanged.
 - **Administrative and tax court routes corrected.** Time limits (60 days for administrative courts and the Council of State, 30 for tax courts), the court of first instance in tax cases, expedited public-procurement cases without appeal on the facts, and the two-step procurement complaint (to the contracting authority first, then to the Public Procurement Authority).
 - **Criminal and workplace safety figures updated.** Penalties under Turkish Criminal Code Art. 85 and the amended Art. 89 (Law No. 7571), and conscious negligence under Art. 22/3.
 - **The data-subject reply template** separates the Art. 28/1 and 28/2 exemptions of the Personal Data Protection Law and states the complaint period correctly (30 days from the reply, at most 60 days from the request).
@@ -2393,7 +2473,7 @@ Packages: Law Firm and Corporate Assistant 1.12.3, Courthouse 1.2.3, Academician
 ## Setup 2.6.4 — A worked example rewritten in general terms; the research connector's tool count (2026-10-12)
 
 - **One worked example, rewritten.** The statute guide's example of a wrong article reference now uses a general invention clause instead of one particular document, and states the condition the example used to leave out: the employee's right of first refusal under the Industrial Property Code (Law No. 6769 Art. 120) covers an invention the employer has claimed in full. The same wording replaces the old example in the change logs and in the archived packages; the git history and earlier release files are unchanged.
-- **Research connector: 123 tools.** The Law Firm and Corporate Assistant instructions now count 123 tools on the ArthurLegal research connector and name the two German tools added in October: `de_norm_getir` returns one section of a federal statute (BGB, StGB, GG ...) from gesetze-im-internet.de, `de_gesetz_ara` finds the statute by name.
+- **Research connector: 123 tools.** The Law Firm and Corporate Assistant instructions now count 123 tools on the Arthur research connector and name the two German tools added in October: `de_norm_getir` returns one section of a federal statute (BGB, StGB, GG ...) from gesetze-im-internet.de, `de_gesetz_ara` finds the statute by name.
 - **Updates keep locally built components.** When a computer's installation includes a component that a local build added, the updater now carries it over to the new version instead of dropping it.
 
 Packages: Law Firm and Corporate Assistant 1.12.2, Courthouse 1.2.2, Academician 1.1.4. Installed copies pick up the new packages on their own.
@@ -2468,16 +2548,16 @@ only its version number; installed copies pick up the new packages on their own.
 
 The installer itself changes only its version number; installed copies pick up the new packages on their own.
 
-## Setup 2.6.0 — ArthurLegal on the Mac (2026-10-06)
+## Setup 2.6.0 — Arthur on the Mac (2026-10-06)
 
 - **A Mac installer.** `ArthurLegal-Kurulum.pkg` installs the same packages and modules as the Windows installer,
   on Apple Silicon and Intel Macs with macOS 11 or later, without an administrator password. The module screen is
   the macOS Installer's **Installation Type** step, with the same names and descriptions; running it again shows
   the last choice. Steps with drawings: [Installing on a Mac](#mac-en).
 - **Icons.** Each chosen package and Tapu becomes an app in the Applications folder (Launchpad, Spotlight) with an
-  alias on the desktop: **ArthurLegal**, **ArthurLegal Courthouse**, **ArthurLegal Academician**,
-  **ArthurLegal Tapu**. The start guide, project folders, update check and uninstaller are in Applications →
-  ArthurLegal.
+  alias on the desktop: **Arthur**, **Arthur Courthouse**, **Arthur Academician**,
+  **ArthurTapu**. The start guide, project folders, update check and uninstaller are in Applications →
+  Arthur.
 - **The same updates.** Macs and Windows PCs read the same signed release; a Mac checks at login and every six
   hours.
 - **ArthurMask on the Mac.** If chosen, it downloads after setup (about 1.2 GB; Apple Silicon and macOS 14 or
@@ -2494,10 +2574,10 @@ On Windows nothing changes apart from the version number. The packages stay at t
 ## Setup 2.5.0 — One installer, choose your modules; Courthouse 1.2.0 (2026-10-06)
 
 - **Choose modules.** After the licence page a new screen lists six modules, each with a short description under it:
-  the Law Firm, Corporate Assistant, Courthouse and Academician packages, ArthurLegal Tapu and ArthurMask. Nothing is
+  the Law Firm, Corporate Assistant, Courthouse and Academician packages, ArthurTapu and ArthurMask. Nothing is
   ticked on a first installation and at least one package is needed. The selection decides the desktop icons
-  (**ArthurLegal** for Law Firm or Corporate, **ArthurLegal - Courthouse**, **ArthurLegal - Academician**,
-  **ArthurLegal - Tapu**; ArthurMask adds its own), the Claude Desktop registration, the packages the assistant offers
+  (**Arthur** for Law Firm or Corporate, **Arthur - Courthouse**, **Arthur - Academician**,
+  **Arthur - Tapu**; ArthurMask adds its own), the Claude Desktop registration, the packages the assistant offers
   and the ready-made project folders. A judge or court clerk who ticks Courthouse, Tapu and ArthurMask gets exactly
   those three icons. Running the installer again shows the last choice; a module that is unticked loses its icon and
   registration, while the user's own files in its project folder stay.
@@ -2554,7 +2634,7 @@ unchanged: Law Firm and Corporate **v1.10.1**.
 
 ## v1.10.1 — A plain warning when live data cannot be retrieved (2026-09-27)
 
-Law Firm and Corporate **v1.10.1**, Courthouse **v1.1.1**, Academician **v1.1.1**, ArthurLegal Setup **2.4.1** (bundles the
+Law Firm and Corporate **v1.10.1**, Courthouse **v1.1.1**, Academician **v1.1.1**, Arthur Setup **2.4.1** (bundles the
 new packages).
 
 - **One visible warning instead of bracket tags.** When a legal fact is not retrieved in the current chat through the
@@ -2575,16 +2655,16 @@ new packages).
 ## Setup 2.4.0 — One UYAP icon: the UYAP Dashboard (2026-09-27)
 
 - **One icon for UYAP.** When the separately distributed UYAP bridge and ArthurMask are both installed, the
-  installer adds a single UYAP shortcut to the desktop and the Start menu: "ArthurLegal - UYAP Dashboard" (the
+  installer adds a single UYAP shortcut to the desktop and the Start menu: "Arthur - UYAP Dashboard" (the
   bridge's local screen, formerly "UYAP Ekranı"). The separate "UYAP Tarayıcısı" Start menu shortcut is gone:
   the Dashboard opens the separate-profile login browser itself. Shortcuts left over from earlier versions are
   removed on reinstall.
 - **Short name.** In a firm-specific build the brand file may give a short name for this icon
   (`tema.json` → `kisa_ad`): "<short name> - UYAP Dashboard". The other shortcuts keep the product name. Unsafe
-  names fall back to ArthurLegal. Uninstall removes only "<short name> - UYAP…" shortcuts, nothing else that
+  names fall back to Arthur. Uninstall removes only "<short name> - UYAP…" shortcuts, nothing else that
   starts with the short name.
-- **Version in every name.** Shortcut names end with the installed version ("ArthurLegal 2.4.0",
-  "ArthurLegal - Tapu 2.4.0", "ArthurLegal - UYAP Dashboard 2.4.0"); so do the start page title and the Windows
+- **Version in every name.** Shortcut names end with the installed version ("Arthur 2.4.0",
+  "Arthur - Tapu 2.4.0", "Arthur - UYAP Dashboard 2.4.0"); so do the start page title and the Windows
   programs list entry. The number always comes from the running code's `surum.txt`.
 - **Honest updates.** After a silent or manual update, the updater rewrites the shortcuts and the programs list
   entry only once the new package has been verified and made active, using the new version's code; if the update
@@ -2598,8 +2678,8 @@ new packages).
 
 - **Product name.** In a firm-specific build, when the firm's brand folder names a product
   (`firma/<code>/marka/tema.json` → `urun`), the shortcuts, the Start menu folder, the start page and the
-  Windows programs list carry that name instead of ArthurLegal. The install folder and the Claude Desktop server
-  names do not change. Unsafe names (path characters, device names, over 60 characters) fall back to ArthurLegal.
+  Windows programs list carry that name instead of Arthur. The install folder and the Claude Desktop server
+  names do not change. Unsafe names (path characters, device names, over 60 characters) fall back to Arthur.
 - **Icon cache.** The firm icon reaches the shortcuts through a file named after its content hash
   (`bin/buro-<hash>.ico`): Windows caches icons by path, and a new icon under an old path keeps showing the old
   picture. When the product name changes, shortcuts left over under the previous name are removed.
@@ -2609,7 +2689,7 @@ new packages).
 ## Setup 2.2.0 — A desktop shortcut for the UYAP screen (2026-09-26)
 
 - **UYAP screen shortcut.** When the separately distributed UYAP bridge includes its local screen (`uyap/ekran.py`)
-  and ArthurMask is installed, the installer adds an "ArthurLegal - UYAP Ekranı" shortcut to the desktop and the
+  and ArthurMask is installed, the installer adds an "Arthur - UYAP Ekranı" shortcut to the desktop and the
   Start menu. The screen runs in ArthurMask's Python with the same environment as the Claude Desktop registration
   (offline model, no user site-packages). Shortcuts are written at install time; silent updates do not add them.
   Packages are unchanged; no new public release.
@@ -2617,14 +2697,14 @@ new packages).
 ## Setup 2.1.1 — A firm's own icon (2026-09-26)
 
 - **Firm icon.** A firm-specific build (`derle.py --firma <code>`) takes `firma/<code>/marka/simge.ico` when present: the
-  installer, the shortcuts and the uninstall entry carry the firm's icon instead of ArthurLegal's. Silent updates do not touch
+  installer, the shortcuts and the uninstall entry carry the firm's icon instead of Arthur's. Silent updates do not touch
   it. Packages are unchanged; no new public release.
 
 ## v1.10.0 — The Turkish land registry answers in the chat; the tool map matches the live endpoint (2026-09-23)
 
-Law Firm and Corporate **v1.10.0**, Courthouse **v1.1.0**, Academician **v1.1.0**, ArthurLegal Setup **2.1.0**.
+Law Firm and Corporate **v1.10.0**, Courthouse **v1.1.0**, Academician **v1.1.0**, Arthur Setup **2.1.0**.
 
-- **Land registry, live.** ArthurLegal MCP now carries the Turkish land-registry tools (`tkgm_`, 17 tools). Say a place, a
+- **Land registry, live.** Arthur MCP now carries the Turkish land-registry tools (`tkgm_`, 17 tools). Say a place, a
   coordinate, or a province, district and neighbourhood with block and parcel ("Kadıköy Caferağa 123 ada 45 parsel"); the
   parcel comes live from TKGM Parsel Sorgu's public data with a parcel report, a scaled sketch, a map and the statute
   addresses for the dispute at hand. There is no file download step any more. The connector keeps one queue for all users:
@@ -2637,7 +2717,7 @@ Law Firm and Corporate **v1.10.0**, Courthouse **v1.1.0**, Academician **v1.1.0*
 - **Every tool reference checked against the live schema.** 121 tools, 16 backends. Two example calls were wrong: a GİB
   search passed `phrase`, which does not exist, so the search text never reached GİB and results came back unfiltered; an
   EPDK example passed `category` outside `params`. Both corrected.
-- **ArthurLegal Setup 2.1.0** installs the new packages and the local ArthurLegal Tapu 0.5.0 (same live parcel tools,
+- **Arthur Setup 2.1.0** installs the new packages and the local ArthurTapu 0.5.0 (same live parcel tools,
   unprefixed in Claude Desktop), and updates existing installations silently.
 
 See each package's CHANGELOG.
@@ -2741,7 +2821,7 @@ protection law, professional secrecy, trade secret rules and NDAs are unchanged.
 **Claude Desktop only, and why.** Remote connectors on claude.ai are called from
 Anthropic's cloud, which cannot reach a program running on the user's computer. The gate
 works only through Claude Desktop's local connector, so it is not available in claude.ai in
-the browser or in the mobile apps. The ArthurLegal Project itself is shared between web and
+the browser or in the mobile apps. The Arthur Project itself is shared between web and
 desktop; open it from Claude Desktop.
 
 **Download.** **[⬇ ArthurMask-Kurulum.exe](https://github.com/beerbottle90/ArthurLegal/releases/download/arthur-mask/ArthurMask-Kurulum.exe)**, a direct download that needs no GitHub account
@@ -2771,7 +2851,7 @@ also `ARTHUR-MASK-EN.md`), a new installation step and third-party notices in
 
 ## v1.7.0 — Türkiye behind the same connector (2026-09-06)
 
-The Turkish sources moved from a third-party OAuth connector into ArthurLegal MCP
+The Turkish sources moved from a third-party OAuth connector into Arthur MCP
 itself. Same endpoint, no auth, prefix `tr_`, 23 tools — **104 tools across 15
 backends**, up from 81 across 14. The packages no longer need a separate
 Turkish-law connector.
@@ -2801,7 +2881,7 @@ Package changes: Corporate and Law Firm **v1.7.0**, Courthouse and Academician
 **v1.0.1** — `tr_` routing in the system prompts, the two Turkish MCP guides
 rewritten, 60+ knowledge files' call examples converted (`phrase` → `query`,
 `court_types` → `courts`, `birimAdi` → `chamber`, `mevzuat_no` → `number`), citation
-tag `[ArthurLegal TR, …]`.
+tag `[Arthur TR, …]`.
 
 ## v1.6.2 — four more jurisdictions (2026-09-04)
 
@@ -2891,7 +2971,7 @@ relevant package.
 
 ---
 
-Copyright (c) 2026 ArthurLegal. All rights reserved.
+Copyright (c) 2026 Arthur. All rights reserved.
 
 Free for lawyers and legal professionals in Türkiye, and for people seeking
 information about their own matters; **non-commercial, open source**. **Commercial
@@ -2937,7 +3017,7 @@ See the [LICENSE](LICENSE) file for the full and binding terms.
 *Aşağıdaki metin kolaylık sağlamak için sunulmuştur; bağlayıcı olan [LICENSE](LICENSE)
 dosyasındaki İngilizce koşullardır.*
 
-Telif Hakkı (c) 2026 ArthurLegal. Tüm hakları saklıdır.
+Telif Hakkı (c) 2026 Arthur. Tüm hakları saklıdır.
 
 Türkiye'deki avukatlar ve hukukçular için, kendi işi için bilgi arayan kişiler
 için ücretsiz; **ticari değil, açık kaynak.** **Ticari kullanım yasaktır.** Bu sınır

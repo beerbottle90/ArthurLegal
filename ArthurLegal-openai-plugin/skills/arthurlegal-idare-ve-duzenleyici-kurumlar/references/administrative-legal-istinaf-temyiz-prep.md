@@ -157,7 +157,7 @@ Danıştay bozdu, dosya BİM'e gönderildi. İki seçenek:
 - Anayasa Mahkemesi'ne, **mülkiyet hakkı** veya **adil yargılanma hakkı ihlali** argümanıyla
 - **Stratejik dava** — büyük tutarlı veya ilkesel dosyalarda
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 # Daire bazlı temyiz emsali
@@ -198,7 +198,7 @@ tr_aym_ara(query="<konu> mülkiyet hakkı ihlali")
 - **Karar veren merci:** [...]
 - **Süre kalan:** [...]  🔴/🟠
 - **Bizim için karar:** [İstinaf/Temyiz başvur / Başvurma]
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) [N], ArthurLegal MCP (`tr_`)
+- **Kaynaklar:** Arthur MCP (`tr_`) [N], Arthur MCP (`tr_`)
 - **KAP açıklama:** [N/A / hazırlanıyor]
 - **Reviewer bekleyen:** N adet
 

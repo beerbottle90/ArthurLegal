@@ -1,8 +1,8 @@
-# Word-də ArthurLegal
+# Word-də Arthur
 
 [Türkçe](word-rehberi.md) · [English](word-guide.md)
 
-Anthropic-in Word əlavəsi Claude-u sənədin yanında bir paneldə açır. ArthurLegal-in araşdırma bağlayıcısı claude.ai
+Anthropic-in Word əlavəsi Claude-u sənədin yanında bir paneldə açır. Arthur-un araşdırma bağlayıcısı claude.ai
 hesabınıza qoşulubsa, Word-dəki Claude da Türkiyə qanunvericiliyini və məhkəmə təcrübəsini rəsmi mənbədən canlı
 gətirir: maddəni sənədin yanında oxuyur, düzəlişi izlənən dəyişiklik kimi təklif edir, əsaslandırmanı şərh kimi
 qoyur. Ayrıca quraşdırma və ya ödəniş yoxdur; Claude abunəliyinizlə işləyir.
@@ -23,7 +23,7 @@ versiyası problemsiz işləyir.
 
 ## Quraşdırma
 
-1. **ArthurLegal bağlayıcısı:** claude.ai-də Settings › Connectors bölməsində ArthurLegal qoşulu olmalıdır. Qoşulu
+1. **Arthur bağlayıcısı:** claude.ai-də Settings › Connectors bölməsində Arthur qoşulu olmalıdır. Qoşulu
    deyilsə, **Add custom connector** ilə bu ünvanı əlavə edin: `https://arthurlegal-mcp.fly.dev/mcp`
 2. **Word-ü açın:** Word-ün veb versiyasını (word.cloud.microsoft) və ya Microsoft 365 Word-ü açın və bir sənəd açın.
 3. **Əlavəni quraşdırın:** **Home › Add-ins** (bəzi görünüşlərdə **Insert › Add-ins**) düyməsini basın, axtarışa
@@ -48,7 +48,7 @@ mənbələrə baxın).
 
 Əvvəlcə müvafiq mətni seçin, sonra panelə yazın.
 
-- **Maddənin yoxlanılması:** "Bu maddəni Türkiyə Borclar Qanununa görə yoxla; əsaslandığın maddəni ArthurLegal ilə
+- **Maddənin yoxlanılması:** "Bu maddəni Türkiyə Borclar Qanununa görə yoxla; əsaslandığın maddəni Arthur ilə
   rəsmi mətndən gətir." Cavabın üstündə **Used … tools** sətri görünür; bu, Claude-un maddəni yaddaşdan deyil, alətlə
   gətirdiyini göstərir. Maddənin mətni mevzuat.gov.tr keçidi ilə gəlməlidir.
 - **İzlənən dəyişikliklə düzəliş:** "Bu maddəni qanuna uyğun olacaq şəkildə yenidən yaz, dəyişikliyi izlənən dəyişiklik
@@ -63,7 +63,7 @@ mənbələrə baxın).
 ## Hədlər
 
 - **Yalnız araşdırma bağlayıcısı gəlir.** Word-dəki Claude claude.ai hesabınızdakı bağlayıcılardan istifadə edir.
-  Kompüterinizdə işləyən ArthurMask, UYAP Dashboard, Beyin və ArthurLegal Masası Word-də görünmür.
+  Kompüterinizdə işləyən ArthurMask, UYAP Dashboard, Beyin və Arthur Masası Word-də görünmür.
 - **Sənədin məzmunu Anthropic-ə gedir.** Claude hesabı ilə daxil olduqda söhbət, Claude-un sənəddən oxuduğu məzmun
   (mətn, şərhlər, izlənən dəyişikliklər, haşiyələr, cədvəllər) və əlavə etdiyiniz fayllar Anthropic-ə göndərilir.
   ArthurMask burada araya girmir: müştəri sirri və ya şəxsi məlumat olan sənəddə əvvəlcə ArthurMask ilə maskalayın,
@@ -73,7 +73,7 @@ mənbələrə baxın).
   brauzerdə qalır (hər tətbiq üçün son 50 söhbət). Əlavə sənədə öz identifikatorunu yazır; sənəd paylaşılanda bu
   məlumat da sənədlə gedir.
 - **Son yoxlama vəkilindir.** Anthropic də əlavədən yalnız etibarlı sənədlərlə istifadə etməyi və müştəriyə və ya qarşı
-  tərəfə gedəcək son mətni insan yoxlamasından keçirməyi tövsiyə edir. ArthurLegal hüquqi rəy vermir; tapdığı mənbə
+  tərəfə gedəcək son mətni insan yoxlamasından keçirməyi tövsiyə edir. Arthur hüquqi rəy vermir; tapdığı mənbə
   ilə işinizi sürətləndirir.
 
 ## Mənbələr
@@ -88,4 +88,4 @@ Rəsmi səhifələr dəyişə bilər; versiya tələbində tərəddüd etsəniz,
 ---
 
 Microsoft, Word və Microsoft 365 Microsoft şirkətlər qrupunun ticarət nişanlarıdır. Claude Anthropic-in ticarət
-nişanıdır. ArthurLegal bu şirkətlərlə əlaqəli deyil; adlar yalnız uyğunluğu bildirmək üçün çəkilir.
+nişanıdır. Arthur bu şirkətlərlə əlaqəli deyil; adlar yalnız uyğunluğu bildirmək üçün çəkilir.

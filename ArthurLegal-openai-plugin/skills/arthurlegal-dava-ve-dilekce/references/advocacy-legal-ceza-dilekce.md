@@ -46,14 +46,14 @@ Kalan < 2 gün → 🔴. Süreler kesin; kaçırma = hak kaybı. 7499 s.K. (RG 1
 - **Suç vasfı (müşteki isek):** TCK'daki karşılığı (örn. m.142 nitelikli hırsızlık, m.157-158 dolandırıcılık, m.243-244 bilişim, m.151-152 mala zarar). Savunma isek: kast/taksir ayrımı, kusurun bulunmadığı/iştirak/illiyet.
 - **Delil:** tutanak, kamera, bilirkişi (CMK m.62-73), tanık, SGK/iş müfettişi/ÇŞB raporu, dijital delil. **CMK m.153** — müdafiin dosyayı inceleme yetkisi (müdafi sıfatı gerekir).
 
-## ADIM 4 — Emsal (ArthurLegal MCP (`tr_`))
+## ADIM 4 — Emsal (Arthur MCP (`tr_`))
 
 ```
 tr_ictihat_ara(query="<suç + somut konu>",
   chamber="<ilgili Yargıtay CD, örn. 12. CD (taksirle ölüm), 15. CD, 11. CD>",
   date_from="2021-01-01")
 ```
-Yalnızca çekileni işle: `[ArthurLegal TR — Yargıtay 12.CD — Esas/Karar — GG.AA.YYYY]`.
+Yalnızca çekileni işle: `[Arthur TR — Yargıtay 12.CD — Esas/Karar — GG.AA.YYYY]`.
 
 ## ADIM 5 — Dilekçe taslakları
 
@@ -70,7 +70,7 @@ SUÇ TARİHİ/YERİ   : GG.AA.YYYY — [santral/saha]
 
 OLAYLAR           : [kronolojik somut anlatım + delil atfı]
 DELİLLER          : kamera kaydı (EK), tutanak, bilirkişi, tanık, [SGK/ÇŞB raporu]
-HUKUKİ NEDENLER   : TCK m.[...], CMK `[ArthurLegal TR — GG.AA.YYYY]`
+HUKUKİ NEDENLER   : TCK m.[...], CMK `[Arthur TR — GG.AA.YYYY]`
 TALEP             : Şüpheli/şüpheliler hakkında soruşturma başlatılmasına, gerekli
                     koruma/delil tedbirlerine, kamu davası açılmasına karar verilmesini
                     ve şikayetçi/müşteki sıfatımızın kabulünü saygıyla talep ederiz.
@@ -98,7 +98,7 @@ EKLER: vekaletname, deliller
 - **Evre/rol:** [soruşturma/kovuşturma] — [müşteki/savunma]
 - **Süre:** [işlem] son tarih GG.AA.YYYY (kalan N gün) 🔴/🟠/🟡
 - **Görev/uzlaştırma:** [mahkeme] · uzlaştırma [kapsamda/değil]
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) [✓/✗]; ArthurLegal MCP (`tr_`) (CD) [✓ N / ✗]
+- **Kaynaklar:** Arthur MCP (`tr_`) [✓/✗]; Arthur MCP (`tr_`) (CD) [✓ N / ✗]
 - **Onay:** dış ceza avukatı + [Baş Hukuk Müşaviri] şart (sanık müdafiliğinde zorunlu)
 
 ## Dilekçe taslağı

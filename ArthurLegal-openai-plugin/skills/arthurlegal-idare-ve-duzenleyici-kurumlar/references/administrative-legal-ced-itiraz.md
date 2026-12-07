@@ -55,7 +55,7 @@ Her biri ÇED süreci tetikler. **Çevre Bakanlığı'nın ÇED ret kararı**:
 - Olası mevcut faaliyet kısıtlaması
 - Basın/STK takibi yüksek
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 tr_ictihat_ara(
@@ -105,7 +105,7 @@ tr_ictihat_ara(
 - **Yatırım finansal etkisi:** [TL]
 - **Üretim duruş riski:** [evet/hayır]
 - **Basın etkisi:** [yüksek/orta/düşük]
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) (Danıştay 14./10. [N]); ArthurLegal MCP (`tr_`) (Çevre K. 2872 + ÇED Yön.)
+- **Kaynaklar:** Arthur MCP (`tr_`) (Danıştay 14./10. [N]); Arthur MCP (`tr_`) (Çevre K. 2872 + ÇED Yön.)
 - **Reviewer bekleyen:** N adet
 
 ## ÇED kararının özeti
@@ -121,7 +121,7 @@ tr_ictihat_ara(
 [telafisi güç zarar = yatırım blokesi; hukuka aykırılık = ...]
 
 ## Emsal Danıştay kararları
-[ArthurLegal MCP (`tr_`)]
+[Arthur MCP (`tr_`)]
 
 ## Sonraki adımlar
 

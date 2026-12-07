@@ -50,9 +50,9 @@ Tarif muğlaksa bir kez daha bastır: "Ne yapıyor, nasıl yapıyor, yeni olduğ
 
 ## Araştırma
 
-**ArthurLegal MCP'de patent veritabanı ve TÜRKPATENT aracı yoktur.** Seçenekler:
+**Arthur MCP'de patent veritabanı ve TÜRKPATENT aracı yoktur.** Seçenekler:
 - `## Available integrations` içinde patent arama bağlayıcısı (ör. Solve Intelligence) bağlıysa çalıştır; tarih, sorgu, ülkeler ve tarih aralığını not et.
-- Bağlı değilse elle: TÜRKPATENT web sitesindeki patent araştırma ekranı; Türkiye'yi kapsayan Avrupa ve PCT başvuruları için `../arthurlegal/references/turkpatent-rehberi.md`'de sayılan dış veri tabanları (Espacenet, PATENTSCOPE — ArthurLegal aracı değildir). Türkiye'yi belirleyen Avrupa patentlerinin Türkiye'deki geçerlilik durumunu TÜRKPATENT sicilinden elle kontrol et.
+- Bağlı değilse elle: TÜRKPATENT web sitesindeki patent araştırma ekranı; Türkiye'yi kapsayan Avrupa ve PCT başvuruları için `../arthurlegal/references/turkpatent-rehberi.md`'de sayılan dış veri tabanları (Espacenet, PATENTSCOPE — Arthur aracı değildir). Türkiye'yi belirleyen Avrupa patentlerinin Türkiye'deki geçerlilik durumunu TÜRKPATENT sicilinden elle kontrol et.
 - Hiçbiri yoksa aynen yaz:
 
 > **Patent veritabanı araması yapılmadı.** Bu eleme TÜRKPATENT sicilini, Avrupa/PCT yayınlarını ya da başka bir patent külliyatını taramadı. Kapsamdaki ülkelerde yapılandırılmış araştırma olmadan bu eleme lansman kararına dayanak olamaz. Aşağıdaki analiz kullanıcının adını verdiği ya da konuşmada geçen patent ve başvurularla sınırlıdır.
@@ -93,7 +93,7 @@ Elemenin özü. Ürüne en yakın okunan 2–5 patenti seç; her bağımsız ist
 **Yabancı ülke kapsamdaysa** Türk tablosunu oraya taşıma; kuralı araçla çek:
 - Almanya: `de_norm_getir(kanun="PatG", norm="9")`; kapsam ve dolaylı kullanım normlarını `de_gesetz_ara` ile bul.
 - Birleşik Krallık: `uk_get_section(year="1977", number="37", section="60")` (Patents Act 1977 — tecavüz ve istisnalar).
-- AB üniter patent: `eu_get_document_text(celex="32012R1257")`. Japonya: `jp_search_laws(keyword="特許法")` → `jp_get_article(law_id, article)`. İspanya, Hollanda, Polonya, Avusturya, İrlanda, Finlandiya: `es_`, `nl_`, `pl_`, `at_`, `ie_`, `fi_` mevzuat araçlarıyla ulusal patent kanununu ara. Avrupa Patent Sözleşmesi (EPC), Birleşik Patent Mahkemesi Anlaşması, ABD, Çin patent hukuku: "ArthurLegal'da doğrulanmış kaynak yok; ilgili ülkenin patent vekilinden görüş alın."
+- AB üniter patent: `eu_get_document_text(celex="32012R1257")`. Japonya: `jp_search_laws(keyword="特許法")` → `jp_get_article(law_id, article)`. İspanya, Hollanda, Polonya, Avusturya, İrlanda, Finlandiya: `es_`, `nl_`, `pl_`, `at_`, `ie_`, `fi_` mevzuat araçlarıyla ulusal patent kanununu ara. Avrupa Patent Sözleşmesi (EPC), Birleşik Patent Mahkemesi Anlaşması, ABD, Çin patent hukuku: "Arthur'da doğrulanmış kaynak yok; ilgili ülkenin patent vekilinden görüş alın."
 
 **Karar duruşu:** bu skill "tecavüz yok" demez. Şunlardan biri:
 - "Ürün İstem X'in her unsurunu lafzen uyguluyor; ilerlemeden önce uzman incelemesi gerekli."
@@ -196,7 +196,7 @@ Matter aktifse `Hafıza › Pratik/ip-legal/matters/<matter-slug>/outputs/fto-tr
 - Marka, tasarım ya da ticari sır analizi yapmaz — ``ip-legal-infringement-triage` iş akışı (`arthurlegal-fikri-mulkiyet` becerisi, `../arthurlegal-fikri-mulkiyet/references/ip-legal-infringement-triage.md`)` ilgili modla.
 - Çıktıyı karşı tarafa ya da dar çevre dışına aktarmaz.
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_madde_getir(number="6769", madde_no=["85","86","87","89","93","97","99","101","138","140"])

@@ -40,7 +40,7 @@ comments:
     regulator: "[kurum]"
     title: "[taslağın adı]"
     link: "[duyuru bağlantısı — uydurma]"
-    source_tag: "[kurum sitesi]"   # ya da [kullanıcı verdi], [ikincil kaynak], [ArthurLegal TR — <araç> — GG.AA.YYYY]
+    source_tag: "[kurum sitesi]"   # ya da [kullanıcı verdi], [ikincil kaynak], [Arthur TR — <araç> — GG.AA.YYYY]
     deadline: 2026-11-20      # duyurudaki son tarih; yoksa null ve not
     decision: undecided       # undecided | filing | not-filing | waived
     owner: "[ad]"
@@ -121,7 +121,7 @@ Açık bir "evet" olmadan `filing` kararı kaydetme ve sunulmaya hazır taslak �
 
 - Görüş metnini yazmaz; ayrı bir avukat işidir (EPDK için ``administrative-legal-epdk-proaktif-gorus` iş akışı (`arthurlegal-idare-ve-duzenleyici-kurumlar` becerisi, `../arthurlegal-idare-ve-duzenleyici-kurumlar/references/administrative-legal-epdk-proaktif-gorus.md`)`).
 - Görüş verme kararını vermez; kararı kaydeder, kararı avukat verir.
-- Kurumların taslak duyurularını kendiliğinden bulmaz; ArthurLegal araçlarında taslak akışı yoktur. Duyuru sayfası profilde tanımlıysa reg-feed-watcher okur, değilse kullanıcı yapıştırır.
+- Kurumların taslak duyurularını kendiliğinden bulmaz; Arthur araçlarında taslak akışı yoktur. Duyuru sayfası profilde tanımlıysa reg-feed-watcher okur, değilse kullanıcı yapıştırır.
 - Görüş sunulduktan sonraki süreci izlemez; kural yayımlanınca ``regulatory-legal-reg-feed-watcher` iş akışı (`arthurlegal-idare-ve-duzenleyici-kurumlar` becerisi, `../arthurlegal-idare-ve-duzenleyici-kurumlar/references/regulatory-legal-reg-feed-watcher.md`)` yakalar, dava süresi buraya işlenir.
 
 > `comment-decision` `gap_type` anlamı ve gönderim başına onay kuralı **gap-surfacer** referans skill'indedir; asıl işe başlamadan önce onu yükle.

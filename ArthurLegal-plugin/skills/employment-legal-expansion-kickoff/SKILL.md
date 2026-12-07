@@ -4,7 +4,7 @@ description: >
   Yeni bir ülke için uluslararası genişleme planlamasını başlat — yönü belirler
   (Türkiye'den dışarı / dışarıdan Türkiye'ye), ön bilgiyi toplar, yapı seçeneklerini
   çerçeveler (Türkiye'de İş K. m. 7 sınırları), vergi/finans/İK sorularını taslaklar,
-  ArthurLegal MCP ile hedef ülke mevzuatını arar ya da kaynak yoksa yerel avukata
+  Arthur MCP ile hedef ülke mevzuatını arar ya da kaynak yoksa yerel avukata
   yönlendirir ve kalıcı takip dosyası oluşturur. "[Ülke]de işe alıyoruz", "[ülke]ye
   genişleme", "[ülke]de ilk çalışan" ya da "yabancı şirket Türkiye'de işe alacak"
   denildiğinde kullan.
@@ -20,7 +20,7 @@ Yeni bir ülke için genişleme projesini başlatır: yön ve ön bilgi, yapı �
 1. `~/.claude/plugins/config/claude-for-legal/employment-legal/CLAUDE.md` → eşik tablosu (yurt dışı satırları), eskalasyon. Matter workspace etkinse aktif matter'ı teyit et.
 2. `international-expansion` referans skill'ini yükle ve tüm akışı uygula (Adım 0 yön → Adım 6 çıktı).
 3. Takip dosyası yolu: matter workspace kapalıysa `~/.claude/plugins/config/claude-for-legal/employment-legal/expansion-<ulke-slug>.yaml`; açıksa aktif matter klasöründe aynı ad. Bu ülke için dosya zaten varsa uyar: "[Ülke] için bir genişleme takip dosyası zaten var. Güncellemek için `/arthurlegal:employment-legal-expansion-update [ülke]` kullanın ya da baştan başlamak istediğinizi teyit edin."
-4. Hedef ülke ArthurLegal MCP kapsamında değilse (önek tablosunda yoksa) açıkça yaz: "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al." Kural uydurma.
+4. Hedef ülke Arthur MCP kapsamında değilse (önek tablosunda yoksa) açıkça yaz: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al." Kural uydurma.
 5. Türkiye'ye ilişkin her madde atfını yazmadan önce `tr_mevzuat_madde_getir` ile çek; çekilemeyen için UYARI satırı.
 6. Bitişte takip dosyasını oluştur ve yolunu göster.
 
@@ -40,7 +40,7 @@ Yeni bir ülke için genişleme projesini başlatır: yön ve ön bilgi, yapı �
 (skill ülkeyi ve yönü soracak)
 ```
 
-> Yapı çerçevesi, paydaş soruları, ArthurLegal önek tablosu, brif şablonu ve takip dosyası
+> Yapı çerçevesi, paydaş soruları, Arthur önek tablosu, brif şablonu ve takip dosyası
 > şeması `international-expansion` referans skill'indedir — esaslı işe başlamadan önce yükle.
 
 ---

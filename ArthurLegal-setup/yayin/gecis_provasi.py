@@ -49,7 +49,9 @@ sys.path.insert(0, str(BURASI / "istemci"))
 import ed25519  # noqa: E402
 import ortak  # noqa: E402
 
-CEKIRDEK_BASI = "# ArthurLegal — çekirdek kurallar"   # arthurlegal_sunucu.cekirdek_talimat: paket yüklenemedi
+# arthurlegal_sunucu.cekirdek_talimat'ın başlığı: paket yüklenemedi. Yeni başlık ve eski sürümlerinki (prova eski
+# güncelleyiciyi de çalıştırır); başlık değişirse buraya eklenir, test_istemci ikisini eşleştirir.
+CEKIRDEK_BASLARI = ("# Arthur: çekirdek kurallar", "# Arthur — çekirdek kurallar", "# ArthurLegal — çekirdek kurallar")
 YEREL_UZAK = "http://127.0.0.1:9/mcp"                  # araştırma sunucusuna çıkılmaz (bağlantı hemen reddedilir)
 SUNUCU_ZAMAN = 30
 
@@ -303,7 +305,7 @@ def talimat_sorunu(s: Sunucu) -> str | None:
     metin, _, hata = s.arac("arthurlegal_talimat")
     if hata:
         return f"talimat hata verdi: {hata}"
-    if metin.startswith(CEKIRDEK_BASI):
+    if metin.startswith(CEKIRDEK_BASLARI):
         return "paket yüklenemedi, talimat yalnız çekirdek kurallar"
     return None
 

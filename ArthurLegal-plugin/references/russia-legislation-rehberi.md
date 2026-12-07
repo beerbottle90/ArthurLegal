@@ -3,7 +3,7 @@
 > **⚠️ KULLANIM KAPSAMI:** Bu rehber YALNIZCA yaptırım uyumu ve karşı taraf durum tespiti içindir.
 > Rusya hukuku yönetimli işlem desteği bu asistanın kapsamı dışındadır.
 > **Auth:** Yok
-> **⚠️ 2026-06-28 testi:** `pravo.gov.ru` / `publication.pravo.gov.ru` bu ortamdan **ECONNREFUSED** (geo-block). **Çalışan alternatif → consultant.ru:** `https://www.consultant.ru/document/...` (Rus mevzuat tam metni, ✅ test edildi). KYC/yaptırım amacıyla **resmî yaptırım listeleri birincil** kalır (`yaptirim-tarama-rehberi.md`).
+> **Durum (canlı deneme 07.12.2026):** `pravo.gov.ru` zaman aşımı; resmî yayın portalı `publication.pravo.gov.ru` açılıyor (200) ama akti yalnız yayımlandığı hâliyle listeler, konsolide metin vermez. Madde metni için `consultant.ru` doğru ve güncel geldi (ГК РФ m. 15), ancak **consultant.ru resmî kaynak değildir**: ticari yayıncının (КонсультантПлюс) ücretsiz sürümüdür. **Karar yolu yok:** `kad.arbitr.ru` JS kabuğu döner. KYC/yaptırım amacıyla **resmî yaptırım listeleri birincil** kalır (`yaptirim-tarama-rehberi.md`).
 > **[Müvekkil] bağlamı:** Rus karşı taraf taraması, OFAC/AB yaptırım listesi kontrolü, önceki sözleşme yükümlülükleri
 
 ---
@@ -25,12 +25,9 @@ Yabancı ana ortaklı [Müvekkil] için Rusya hukuku temas eden her analizde:
 ```
 GET http://publication.pravo.gov.ru/Document/View/{BELGE_NUMARASI}
 ```
+Resmî yayın metni (yayımlandığı hâli; sonraki değişiklikler işlenmemiş). 07.12.2026'da açıldı.
 
-Arama:
-```
-WebFetch("http://pravo.gov.ru/proxy/ips/?searchall={encoded_sorgu}",
-         "Arama sonuçlarını listele")
-```
+`pravo.gov.ru/proxy/ips` araması 07.12.2026'da zaman aşımına düştü; WebFetch yolu olarak kullanılmaz.
 
 **[Müvekkil] için kritik Rus mevzuatı (yaptırım/karşı taraf araştırması):**
 
@@ -41,11 +38,14 @@ WebFetch("http://pravo.gov.ru/proxy/ips/?searchall={encoded_sorgu}",
 | ФЗ-44 (Kamu ihalesi) | Devlet alımları | Devlet şirketi ilişkisi tespiti |
 | ФЗ-115 (AML/KYC) | Kara para aklama | Karşı taraf uyum durumu |
 
-**Kodlara genel erişim (Konsultant-benzeri portal):**
+**Konsolide metin (resmî olmayan kaynak):** consultant.ru ticari yayıncının ücretsiz sürümüdür,
+resmî yayın değildir. robots.txt izinli. Madde adresi içindekiler sayfasından bulunur:
 ```
 WebFetch("https://www.consultant.ru/document/cons_doc_LAW_5142/",
-         "Rus Sivil Kanunu temel sözleşme hükümleri")
+         "İçindekilerden [madde no] maddesinin bağlantısını bul")
 ```
+Atıfta kaynak açıkça "consultant.ru (resmî değil)" diye yazılır; resmî teyit için
+publication.pravo.gov.ru'daki yayımlanmış metin ya da kullanıcının yapıştırdığı resmî metin.
 
 ---
 
@@ -68,11 +68,11 @@ WebFetch("https://egrul.nalog.ru/",
 
 ## 3. Tahkim / Mahkeme Kararları
 
-**kad.arbitr.ru** — Rusya Tahkim Mahkemeleri dava kayıtları:
-```
-WebFetch("https://kad.arbitr.ru/kad/search?number={DAVA_NO}",
-         "Dava durumu ve taraflar")
-```
+**Karar yolu yok (07.12.2026).** `kad.arbitr.ru` (Tahkim Mahkemeleri dava kayıtları) WebFetch'e
+"eski tarayıcı" JS kabuğu döndürür; Yüksek Mahkeme (`vsrf.ru`) karar araması denenmedi. Dava ya da
+karar bilgisi gerekiyorsa bağlantı verilir, şu satır yazılır ve kullanıcıdan kayıt metni istenir:
+
+`UYARI: veri çekilemedi, teyidiniz gerekli: https://kad.arbitr.ru/`
 
 **Dikkat:** Bu dava kayıtları Rusça olup şirketin aktif dava listesini gösterir — KYC/durum tespiti için kullanılır.
 
@@ -115,7 +115,8 @@ Rosneft, Gazprom, Lukoil vd. Rus enerji şirketleri:
 ## Atıf formatı
 
 ```
-[RU Mevzuat — {Kanun adı/ФЗ no} md.{no} — pravo.gov.ru — GG.AA.YYYY]
+[RU Mevzuat — {Kanun adı/ФЗ no} md.{no} — publication.pravo.gov.ru — GG.AA.YYYY]
+[RU Mevzuat (resmî değil) — {Kanun adı} md.{no} — consultant.ru — GG.AA.YYYY]
 [ЕГРЮЛ — {şirket adı} OGRN:{no} — nalog.ru — GG.AA.YYYY]
 [Yaptırım listesi — {liste} — {şirket} — {eşleşme yok / kayıt no} — GG.AA.YYYY]
 ```
@@ -135,4 +136,4 @@ Rosneft, Gazprom, Lukoil vd. Rus enerji şirketleri:
 - Mevcut sözleşme yükümlülükleri yorumu (zorunlu halde)
 - Önceki işlemlerden doğan tazminat/fesih analizi
 
-*Son güncelleme: 29.05.2026 — v1.7.0.*
+*Son güncelleme: 29.05.2026, v1.7.0. Canlı deneme 07.12.2026 ile düzeltildi (T091).*

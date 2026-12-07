@@ -8,7 +8,7 @@ macOS'ta Bildirim Merkezi.
 Bildirimde sorunun ve cevabın metni yoktur: müvekkil bilgisi kilit ekranına ve Windows'un bildirim geçmişine
 yazılmaz; yalnız cevabın masaya geldiği söylenir. Kapatmak için ayar.json'da "bildirim": false.
 
-Windows'ta bildirimin uygulama adı (ArthurLegal) ve simgesi bu kullanıcının kayıt defterinde bir uygulama kimliğiyle
+Windows'ta bildirimin uygulama adı (Arthur) ve simgesi bu kullanıcının kayıt defterinde bir uygulama kimliğiyle
 tanıtılır (HKCU\\Software\\Classes\\AppUserModelId\\ArthurLegal.Masa); kaldırma (kur --kaldir) siler. Bildirimi
 Windows PowerShell gösterir (pencere açmadan); tıklanınca Claude (ya da ChatGPT) öne gelir.
 """
@@ -29,12 +29,12 @@ KAYIT_YOLU = "Software\\Classes\\AppUserModelId\\" + UYGULAMA_KIMLIGI
 ARALIK = 10.0   # saniye: aynı cevap iki kez teslim edilirse tek bildirim
 
 METINLER = {
-    "tr": {"claude": "Cevabınız masada. Claude'daki ArthurLegal Masası'nda okuyabilirsiniz.",
-           "chatgpt": "Cevabınız masada. ChatGPT'deki ArthurLegal Masası'nda okuyabilirsiniz."},
-    "az": {"claude": "Cavabınız masadadır. Claude-dakı ArthurLegal Masasında oxuya bilərsiniz.",
-           "chatgpt": "Cavabınız masadadır. ChatGPT-dəki ArthurLegal Masasında oxuya bilərsiniz."},
-    "en": {"claude": "Your answer is on the desk. Read it in the ArthurLegal Desk in Claude.",
-           "chatgpt": "Your answer is on the desk. Read it in the ArthurLegal Desk in ChatGPT."},
+    "tr": {"claude": "Cevabınız masada. Claude'daki Arthur Masası'nda okuyabilirsiniz.",
+           "chatgpt": "Cevabınız masada. ChatGPT'deki Arthur Masası'nda okuyabilirsiniz."},
+    "az": {"claude": "Cavabınız masadadır. Claude-dakı Arthur Masasında oxuya bilərsiniz.",
+           "chatgpt": "Cavabınız masadadır. ChatGPT-dəki Arthur Masasında oxuya bilərsiniz."},
+    "en": {"claude": "Your answer is on the desk. Read it in the Arthur Desk in Claude.",
+           "chatgpt": "Your answer is on the desk. Read it in the Arthur Desk in ChatGPT."},
 }
 TIKLAMA = {"claude": "claude://", "chatgpt": ""}
 
@@ -53,7 +53,7 @@ def acik() -> bool:
 
 def metin(dil: str | None, ev: str | None) -> tuple[str, str]:
     d = METINLER.get(dil or "tr") or METINLER["tr"]
-    return "ArthurLegal", d["chatgpt" if ev == "chatgpt" else "claude"]
+    return "Arthur", d["chatgpt" if ev == "chatgpt" else "claude"]
 
 
 def _simge() -> str:
@@ -62,11 +62,11 @@ def _simge() -> str:
 
 
 def windows_kimligi() -> bool:
-    """Bildirimin ArthurLegal adıyla görünmesi için uygulama kimliği (bu kullanıcıda, bir kez)."""
+    """Bildirimin Arthur adıyla görünmesi için uygulama kimliği (bu kullanıcıda, bir kez)."""
     try:
         import winreg
         with winreg.CreateKey(winreg.HKEY_CURRENT_USER, KAYIT_YOLU) as k:
-            winreg.SetValueEx(k, "DisplayName", 0, winreg.REG_SZ, "ArthurLegal")
+            winreg.SetValueEx(k, "DisplayName", 0, winreg.REG_SZ, "Arthur")
             simge = _simge()
             if simge:
                 winreg.SetValueEx(k, "IconUri", 0, winreg.REG_SZ, simge)

@@ -114,7 +114,7 @@ Standart kalemleri üret, sözleşme yükümlülüklerini ekle, kapanış listes
 
 **Day 30 — hukuk yürütür:**
 - Gerekli Onaylar ilk dalgası: tüm karşı taraflarla temas, temas kaydı [critical]
-- Sınai mülkiyet devir/lisanslarının TÜRKPATENT siciline kaydı — kaydedilmeyen işlem iyiniyetli üçüncü kişiye karşı ileri sürülemez (SMK m. 148/5). ArthurLegal'da TÜRKPATENT aracı yok; durumu kurumun sisteminden teyit et [high]
+- Sınai mülkiyet devir/lisanslarının TÜRKPATENT siciline kaydı — kaydedilmeyen işlem iyiniyetli üçüncü kişiye karşı ileri sürülemez (SMK m. 148/5). Arthur'da TÜRKPATENT aracı yok; durumu kurumun sisteminden teyit et [high]
 - Yabancı sicillerdeki fikrî haklar: ülkesine göre yerel avukat [medium]
 - Önemli sözleşmeler: katman 1 ve 2 devir analizini bitir [high]
 - Sigorta poliçelerinde sigortalı/lehtar değişikliği [high]

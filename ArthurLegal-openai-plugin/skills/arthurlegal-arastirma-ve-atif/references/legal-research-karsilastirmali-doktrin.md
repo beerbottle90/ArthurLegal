@@ -24,7 +24,7 @@ Akademik hukuk doktrini arastirmasi - LexScholar MCP, on acik erisim indeksini (
 
 ## Ne zaman kullanılmaz
 
-- Yürürlükteki mevzuat, madde metni veya bağlayıcı karar → ArthurLegal MCP (`tr_`),
+- Yürürlükteki mevzuat, madde metni veya bağlayıcı karar → Arthur MCP (`tr_`),
   e-qanun MCP, resmî kaynaklar. **Doktrin bunların yerine geçmez.**
 - İmzalı sözleşme emsali / kloz benchmark → ``legal-research-sozlesme-emsali` iş akışı (`arthurlegal-arastirma-ve-atif` becerisi, `../arthurlegal-arastirma-ve-atif/references/legal-research-sozlesme-emsali.md`)`.
 - İsviçre doktrini → **OpenCaseLaw.ch zaten kapsıyor**, tekrarlama.

@@ -1,12 +1,12 @@
 ---
 name: arthurlegal-vergi
 description: >-
-  ArthurLegal Vergi (Tax): Vergi davası hazırlığı, Uzlaşma değerlendirmesi, Vergi incelemesi yönetimi, Özelge talebi, KDV ve ÖTV iadesi, Transfer fiyatlandırması. Bu alanda bir iş istendiğinde kullanılır; adımlar references/ dosyalarındadır.
+  Arthur Vergi (Tax): Vergi davası hazırlığı, Uzlaşma değerlendirmesi, Vergi incelemesi yönetimi, Özelge talebi, KDV ve ÖTV iadesi, Transfer fiyatlandırması. Bu alanda bir iş istendiğinde kullanılır; adımlar references/ dosyalarındadır.
 ---
 
 # Vergi (Tax)
 
-ArthurLegal'in bu alandaki iş akışları. Önce `arthurlegal` kural becerisini uygula (atıf doğrulama, UYARI satırı, masa).
+Arthur'un bu alandaki iş akışları. Önce `arthurlegal` kural becerisini uygula (atıf doğrulama, UYARI satırı, masa).
 İstenen işe uyan iş akışını aşağıdan seç, dosyasını oku ve adımlarını izle; okumadığın dosyanın içeriğini varsayma.
 Kullanıcının açık talimatı iş akışından önce gelir.
 

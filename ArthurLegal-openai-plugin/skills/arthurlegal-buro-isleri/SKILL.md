@@ -1,12 +1,12 @@
 ---
 name: arthurlegal-buro-isleri
 description: >-
-  ArthurLegal Büro işleri (Firm operations): Yeni müvekkil kabulü, Müvekkil bilgilendirme yazısı, Çatışma taraması, Ücret sözleşmesi, Vekâletname yetkileri, Dosya açılışı, Büro KVKK aydınlatma metni, MASAK kontrolü, Yaptırım ve PEP taraması, Aylık ücret ve tahsilat, Büro yapay zekâ politikası. Bu alanda bir iş istendiğinde kullanılır; adımlar references/ dosyalarındadır.
+  Arthur Büro işleri (Firm operations): Yeni müvekkil kabulü, Müvekkil bilgilendirme yazısı, Çatışma taraması, Ücret sözleşmesi, Vekâletname yetkileri, Dosya açılışı, Büro KVKK aydınlatma metni, MASAK kontrolü, Yaptırım ve PEP taraması, Aylık ücret ve tahsilat, Büro yapay zekâ politikası. Bu alanda bir iş istendiğinde kullanılır; adımlar references/ dosyalarındadır.
 ---
 
 # Büro işleri (Firm operations)
 
-ArthurLegal'in bu alandaki iş akışları. Önce `arthurlegal` kural becerisini uygula (atıf doğrulama, UYARI satırı, masa).
+Arthur'un bu alandaki iş akışları. Önce `arthurlegal` kural becerisini uygula (atıf doğrulama, UYARI satırı, masa).
 İstenen işe uyan iş akışını aşağıdan seç, dosyasını oku ve adımlarını izle; okumadığın dosyanın içeriğini varsayma.
 Kullanıcının açık talimatı iş akışından önce gelir.
 

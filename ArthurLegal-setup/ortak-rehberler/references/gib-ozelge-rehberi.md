@@ -42,7 +42,7 @@
    - Süre: vergi mahkemesinde 30 gün (İYUK m. 7/1), tebliği izleyen günden başlar
    - Özelgenin tek başına dava konusu olup olamayacağını (kesin ve yürütülmesi gerekli işlem sayılıp sayılmadığını) dava açmadan önce `tr_ictihat_ara(query="özelge kesin ve yürütülmesi gerekli işlem", courts=["DANISTAYKARAR"])` ile güncel kararlardan teyit et
 
-## ArthurLegal MCP (`tr_`) — benzer özelge tarama
+## Arthur MCP (`tr_`) — benzer özelge tarama
 
 **Özelge talep etmeden ÖNCE** mutlaka mevcut özelgelerde aynı/benzer konu var mı bak:
 
@@ -65,7 +65,7 @@ GİB özelge veri tabanı 18.000+ özelge — büyük ihtimal benzer konu var. E
 - **{{AL_ANA_ORTAK}} intra-group:** Özelge talep edersek Maliye dikkati çekiyor — risk
 - **EPDK paralel:** Enerji vergisi konusunda EPDK görüşü de paralel etkili
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_ara(number="213", types=["KANUN"])  # VUK m. 413
@@ -74,4 +74,4 @@ tr_mevzuat_ara(number="213", types=["KANUN"])  # VUK m. 413
 ## Bağlantılı
 
 - [VUK rehberi](vuk-rehberi.md)
-- [ArthurLegal MCP TR rehberi](yargi-mcp-rehberi.md) — GİB araç detayı
+- [Arthur MCP TR rehberi](yargi-mcp-rehberi.md) — GİB araç detayı

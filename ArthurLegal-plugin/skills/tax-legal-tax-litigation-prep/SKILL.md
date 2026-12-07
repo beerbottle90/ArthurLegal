@@ -85,7 +85,7 @@ II. HUKUKİ DAYANAĞIMIZ
 A. Tarhiyatın hukuki dayanaktan yoksun olduğu
    [Argüman 1] — Dayanak: [VUK m. X, KVK m. Y, KDVK m. Z]
 
-B. [Argüman 2] — [Emsal Danıştay kararı: `[ArthurLegal MCP (`tr_`) — danistay — esas/karar — GG.AA.YYYY]`]
+B. [Argüman 2] — [Emsal Danıştay kararı: `[Arthur MCP (`tr_`) — danistay — esas/karar — GG.AA.YYYY]`]
 
 C. [Argüman 3 — yedek]
 
@@ -132,7 +132,7 @@ Yürütmenin durdurulması şartları (m. 27/2), ikisi birlikte:
 
 **Ödeme emri (6183 m. 58)** — vergi tahsil aşamasına girdiyse ayrı bir paralel yol: ödeme emrine karşı tebliğden itibaren 15 gün içinde dava açılır (6183 uygulamasına ilişkin vergi davalarında görevli mahkeme vergi mahkemesidir, 2576 m. 6/b). Tahsilat işleminden doğan bu dava tahsili kendiliğinden durdurmaz; yürütmenin durdurulması ayrıca istenir (İYUK m. 27/4).
 
-### 4. ArthurLegal MCP (`tr_`) — emsal Danıştay kararları
+### 4. Arthur MCP (`tr_`) — emsal Danıştay kararları
 
 ```
 tr_ictihat_ara(
@@ -181,7 +181,7 @@ tr_ictihat_ara(
 - **Dava süresi sonu:** GG.AA.YYYY (kalan: N gün) 🔴 🟠 🟡
 - **Görevli mahkeme:** [İL] ( ). Vergi Mahkemesi — kanun yolu: [BİM istinafı / kesin] → [Danıştay temyizi: m. 46'ya göre açık mı?]
 - **Tahsil kendiliğinden durdu mu (m. 27/4):** [evet / hayır — istisna: …] · **YD talebi:** [yalnız istisnada]
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) (Danıştay [N] emsal); ArthurLegal MCP (`tr_`) (VUK/KDVK m. [N])
+- **Kaynaklar:** Arthur MCP (`tr_`) (Danıştay [N] emsal); Arthur MCP (`tr_`) (VUK/KDVK m. [N])
 - **Eskalasyon zinciri:** [tetiklendi?]
 - **KAP açıklama:** [N/A / hazırlanıyor]
 - **Reviewer bekleyen:** N adet
@@ -202,7 +202,7 @@ tr_ictihat_ara(
 [telafisi güç zarar + hukuka aykırılık]
 
 ## Emsal Danıştay kararları
-[ArthurLegal MCP (`tr_`)'den çıkan tablolar]
+[Arthur MCP (`tr_`)'den çıkan tablolar]
 
 ## Sonraki adımlar
 

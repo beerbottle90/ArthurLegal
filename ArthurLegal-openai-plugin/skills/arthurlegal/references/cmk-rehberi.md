@@ -1,6 +1,6 @@
 # CMK (5271 sayılı Ceza Muhakemesi Kanunu) – Pratik Rehber
 
-> **Durum:** ✅ Açık erişim. Kanun metni ArthurLegal MCP (`tr_`) + Resmi Gazete; ceza içtihatı ArthurLegal MCP (`tr_`) (Yargıtay ceza daireleri). API anahtarı gerekmez.
+> **Durum:** ✅ Açık erişim. Kanun metni Arthur MCP (`tr_`) + Resmi Gazete; ceza içtihatı Arthur MCP (`tr_`) (Yargıtay ceza daireleri). API anahtarı gerekmez.
 >
 > Türk ceza yargılaması usulünün temel kaynağı. `advocacy-legal` eklentisindeki **`ceza-dilekce`** skill'i, ceza dilekçe/işlem taslakları için madde atıflarını ve süre/görev kurallarını bu rehberden alır.
 >
@@ -112,7 +112,7 @@ CMK'nın bütün süre/işlem mantığı bu ikiliye oturur:
 
 ## Kaynak erişimi — MCP + Resmi Gazete
 
-### Kanun metni (ArthurLegal MCP (`tr_`))
+### Kanun metni (Arthur MCP (`tr_`))
 
 ```
 tr_mevzuat_ara(number="5271", types=["KANUN"])   # CMK
@@ -125,9 +125,9 @@ tr_mevzuat_ara(number="5235", types=["KANUN"])   # Adli yargı görev/teşkilat
 → tr_mevzuat_icinde_ara(mevzuat_id="<mevzuat_id>", query="<konu kelimeleri>")   # konu araması; madde bulma yolu değil
 ```
 
-Atıf (kanun): `[ArthurLegal TR — CMK m. XXX — GG.AA.YYYY]`
+Atıf (kanun): `[Arthur TR — CMK m. XXX — GG.AA.YYYY]`
 
-### Ceza içtihatı (ArthurLegal MCP (`tr_`) — Yargıtay ceza daireleri)
+### Ceza içtihatı (Arthur MCP (`tr_`) — Yargıtay ceza daireleri)
 
 ```
 tr_ictihat_ara(
@@ -149,8 +149,8 @@ tr_ictihat_ara(
 
 > **CGK kararları içtihadı birleştirir** — alt mahkeme ve diğer daireler için en yüksek ağırlık.
 
-**Atıf (içtihat — bu rehberin standardı):** `[ArthurLegal TR — Yargıtay X.CD — Esas/Karar]`
-Örn: `[ArthurLegal TR — Yargıtay 12.CD — 2023/4567 E. 2024/1234 K.]`. CGK için: `[ArthurLegal TR — Yargıtay CGK — Esas/Karar]`.
+**Atıf (içtihat — bu rehberin standardı):** `[Arthur TR — Yargıtay X.CD — Esas/Karar]`
+Örn: `[Arthur TR — Yargıtay 12.CD — 2023/4567 E. 2024/1234 K.]`. CGK için: `[Arthur TR — Yargıtay CGK — Esas/Karar]`.
 
 > **Asla** çekmediğin bir kararı atıfla gösterme. Çekemiyorsan `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>`.
 
@@ -178,7 +178,7 @@ tr_ictihat_ara(
 - [HMK rehberi](hmk-rehberi.md) — Paralel tazminat davası usulü (süre/görev farkı dikkat)
 - [İYUK rehberi](iyuk-rehberi.md) — Çevre/EPDK idari ceza yolu (ceza yargısından ayrı)
 - [CED rehberi](ced-rehberi.md) — Çevre suçu + idari ceza arayüzü
-- [ArthurLegal MCP TR mevzuat rehberi](mevzuat-mcp-rehberi.md) — CMK/TCK madde çekme pattern'ları
-- [ArthurLegal MCP TR rehberi](yargi-mcp-rehberi.md) — Yargıtay ceza dairesi içtihatı çekme
+- [Arthur MCP TR mevzuat rehberi](mevzuat-mcp-rehberi.md) — CMK/TCK madde çekme pattern'ları
+- [Arthur MCP TR rehberi](yargi-mcp-rehberi.md) — Yargıtay ceza dairesi içtihatı çekme
 - [UYAP rehberi](uyap-rehberi.md) — Ceza dosyası/UYAP üzerinden belge ve süre takibi
 - [Kanun kısaltmalar](kanun-kisaltmalar.md) — CMK/TCK/KMK kısaltma standardı

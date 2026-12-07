@@ -1,10 +1,10 @@
 # İspanya Hukuku — Kullanım Rehberi (BOE açık veri yöntemi)
 
 > ✅ **Bu yargı çevresi için artık custom MCP server VAR (v1.6.0):**
-> **ArthurLegal MCP'nin `es_` araçları** (kurulumla gelir) → `references/es-boe-mcp-rehberi.md`. **Önce onu kullan** —
+> **Arthur MCP'nin `es_` araçları** (kurulumla gelir) → `references/es-boe-mcp-rehberi.md`. **Önce onu kullan** —
 > arama, atıf sözleşmesi ve statü disiplini orada hazırdır.
 >
-> Bu dosya **WebFetch yedeğidir**: ArthurLegal MCP yanıt vermezse kullanılır.
+> Bu dosya **WebFetch yedeğidir**: Arthur MCP yanıt vermezse kullanılır.
 > Yedek yol daha dar ve kırılgandır — buradan üretilen atıfa
 > **`(MCP kullanılmadı)`** kaydını düş.
 
@@ -77,7 +77,7 @@ Accept: application/xml          ← ZORUNLU
 > 2. AB-türevli konuysa **EUR-Lex CELLAR** `lang:SPA` ile al (konsolide AB metni); ya da
 > 3. Kullanıcıdan metni iste.
 >
-> 🔧 Konsolide ES metni ArthurLegal MCP'de `es_get_act_text` ile alınır (değişiklikler işlenmiş,
+> 🔧 Konsolide ES metni Arthur MCP'de `es_get_act_text` ile alınır (değişiklikler işlenmiş,
 > yürürlükteki hâli); bu dosyadaki yollar yalnız MCP yanıt vermediğinde yedektir.
 
 **Bilinen konsolide ID'ler (doğrulandı):**

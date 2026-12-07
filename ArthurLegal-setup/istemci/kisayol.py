@@ -1,6 +1,6 @@
 """Başlat menüsü ve masaüstü kısayollarının işleri.
 
-    al.py kisayol baslat          ana simge: Claude Desktop'ı ArthurLegal Masası mesajı yazılmış olarak açar
+    al.py kisayol baslat          ana simge: Claude Desktop'ı Arthur Masası mesajı yazılmış olarak açar
                                   ve her tıklamada başlat panelini tarayıcıda açar; klasik arayüzde Claude
                                   Desktop'ı ve başlat panelini açar
     al.py kisayol baslat adliye   Courthouse simgesi (akademisyen, profesyonel, bireysel: o paketin simgesi): aynı iş;
@@ -34,7 +34,7 @@ import proje
 
 # Claude Desktop'ın resmî bağlantısı yeni sohbeti mesajı yazılmış olarak açar; kullanıcı Enter'a basar
 # (bağlantı mesajı kendiliğinden göndermez). Claude mesajı yerel sunucudaki al_masasi aracına götürür.
-MASA_ISTEMI = "ArthurLegal Masası'nı aç"
+MASA_ISTEMI = "Arthur Masası'nı aç"
 # 21.11.2026: düz mesajla Claude Desktop masayı uzak bağlayıcıdan açıyordu (yerel sunucuya hiç çağrı gitmedi): uzak
 # masada geçmiş kalıcı değil, Beyin, ArthurMask ve UYAP Dashboard çalışmaz. Mesaj yerel sunucuyu ve aracı adıyla söyler
 # (ChatGPT'deki gibi). Sohbete yazılan ifade çevrilmez (kurulum dilinden bağımsız aynı kalır).
@@ -171,14 +171,14 @@ def masa_adresi() -> str:
 
 
 def chatgpt_masa_istemi() -> str:
-    """ChatGPT'deki açılış mesajı (21.11.2026). Düz "ArthurLegal Masası'nı aç" ChatGPT'de (özellikle Astra modelinde)
+    """ChatGPT'deki açılış mesajı (21.11.2026). Düz "Arthur Masası'nı aç" ChatGPT'de (özellikle Astra modelinde)
     masayı açmıyordu: model aracı aramadan "MCP'leri kontrol edin" diyordu; yerel sunucu ve araç adıyla söylenince açıldı
     (kullanıcı denemesi). Model cümlesi (K14) mesajda yok: model onu talimat sanabiliyordu; cümle başlangıç sayfasında
     ve masanın Model ekranında durur. Claude'un mesajı değişmez (orada sorun yok)."""
     return ortak.metin(
-        "ArthurLegal Masası'nı aç: bu bilgisayardaki arthurlegal-yerel MCP sunucusunun al_masasi aracını çağır.",
-        "Open the ArthurLegal Desk: call the al_masasi tool of the arthurlegal-yerel MCP server on this computer.",
-        "ArthurLegal Masasını aç: bu kompüterdəki arthurlegal-yerel MCP serverinin al_masasi alətini çağır.")
+        "Arthur Masası'nı aç: bu bilgisayardaki arthurlegal-yerel MCP sunucusunun al_masasi aracını çağır.",
+        "Open the Arthur Desk: call the al_masasi tool of the arthurlegal-yerel MCP server on this computer.",
+        "Arthur Masasını aç: bu kompüterdəki arthurlegal-yerel MCP serverinin al_masasi alətini çağır.")
 
 
 def chatgpt_masa_adresi() -> str:
@@ -270,14 +270,14 @@ def yerel_sunucuyu_bekle(baslatildi: float | None = None, *, sure: float = HAZIR
 
 
 def masa(baslatildi: float | None = None) -> int:
-    """Claude Desktop'ı ArthurLegal Masası mesajıyla açar. Claude Desktop yeni açıldıysa mesaj, ArthurLegal'in araçları
+    """Claude Desktop'ı Arthur Masası mesajıyla açar. Claude Desktop yeni açıldıysa mesaj, ArthurLegal'in araçları
     Claude'a ulaşınca açılır (yerel_sunucuyu_bekle). Açılamazsa 1 (Claude Desktop yok ya da eski)."""
     yerel_sunucuyu_bekle(baslatildi)
     return _ac(masa_adresi())
 
 
 def chatgpt_masa() -> int:
-    """ChatGPT masaüstünü ArthurLegal Masası mesajıyla açar. Kurulu değilse resmî indirme sayfası açılır (K28)."""
+    """ChatGPT masaüstünü Arthur Masası mesajıyla açar. Kurulu değilse resmî indirme sayfası açılır (K28)."""
     if not ortak.chatgpt_kurulu():
         webbrowser.open(ortak.CHATGPT_INDIRME)
         return 1
@@ -337,8 +337,8 @@ def mask() -> int:
 
 def tapu() -> int:
     if not ortak.bilesen_var("tapu"):
-        print(ortak.metin("Bu kurulumda ArthurLegal Tapu seçilmedi.", "ArthurLegal Tapu was not selected in this installation.",
-                          "Bu quraşdırmada ArthurLegal Tapu seçilməyib."))
+        print(ortak.metin("Bu kurulumda ArthurTapu seçilmedi.", "ArthurTapu was not selected in this installation.",
+                          "Bu quraşdırmada ArthurTapu seçilməyib."))
         return 1
     try:
         socket.create_connection(TAPU_ADRES, 1).close()

@@ -58,7 +58,7 @@ Komisyon inceleme + bakanlık değerlendirme →
 | Temyiz dairesi (doğrulanmadı) | Danıştay **14. Daire** (ÇED) veya **10. Daire** veya **6. Daire** (imar/çevre işbölümüne göre) | Danıştay 10. Daire |
 | Yürütmenin durdurulması | Talep edilebilir | Talep edilebilir |
 
-⚠️ **KRİTİK BUG TARİHÇESİ:** v1.3.0'da bu rehberde ÇED için "60 gün + BİM + Danıştay" yazılıydı — **yanlış**. v1.3.1 patch ile düzeltildi. ArthurLegal MCP (`tr_`)'den teyit edilen doğru rejim: m. 20/A → 30 gün, BİM yok, 15 gün temyiz.
+⚠️ **KRİTİK BUG TARİHÇESİ:** v1.3.0'da bu rehberde ÇED için "60 gün + BİM + Danıştay" yazılıydı — **yanlış**. v1.3.1 patch ile düzeltildi. Arthur MCP (`tr_`)'den teyit edilen doğru rejim: m. 20/A → 30 gün, BİM yok, 15 gün temyiz.
 
 **{{AL_BURO_B}} pratiği:**
 - **ÇED ret kararı geldiyse derhal 30 gün takvim başlatılır** — kaçırılırsa hak düşer, m. 11 başvurusu süreyi DURDURMAZ
@@ -66,7 +66,7 @@ Komisyon inceleme + bakanlık değerlendirme →
 - Yürütmenin durdurulması talebi (telafisi güç zarar = yatırım blokesi)
 - Kararla aleyhe karara karşı 15 gün içinde **doğrudan Danıştay'a** temyiz
 
-**ArthurLegal MCP (`tr_`) doğrulama:**
+**Arthur MCP (`tr_`) doğrulama:**
 ```
 tr_mevzuat_madde_getir(number="2577", madde_no="20/A")
 ```
@@ -86,7 +86,7 @@ tr_mevzuat_madde_getir(number="2577", madde_no="20/A")
 - Ceza kararı tebliğden 30 gün → İdare Mah. dava (`idari-para-cezasi-itiraz`)
 - ÇED ret + idari ceza birlikte → koordine savunma
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 tr_ictihat_ara(
@@ -104,7 +104,7 @@ tr_ictihat_ara(
 )
 ```
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_ara(number="2872", types=["KANUN"])  # Çevre K.

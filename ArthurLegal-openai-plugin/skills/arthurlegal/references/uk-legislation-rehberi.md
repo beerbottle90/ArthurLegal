@@ -1,6 +1,6 @@
 # UK Legislation (legislation.gov.uk) — Kullanım Rehberi (web erişimi yöntemi)
 
-> **Birincil yol ArthurLegal MCP `uk_` araçlarıdır** (`uk-legislation-mcp-rehberi.md`). Bu rehber
+> **Birincil yol Arthur MCP `uk_` araçlarıdır** (`uk-legislation-mcp-rehberi.md`). Bu rehber
 > web erişimi yedeğini ve legislation.gov.uk'nin URI/RDF şemasını belgeler (site REST API + content
 > negotiation sunar).
 >

@@ -1,4 +1,4 @@
-"""ArthurLegal kurulum görsellerini üretir (stdlib).
+"""Arthur kurulum görsellerini üretir (stdlib).
 
     python varlik/gorseller.py
 

@@ -18,12 +18,12 @@
 
 | Alan | Değer |
 |------|-------|
-| **MCP endpoint** | `https://arthurlegal-mcp.fly.dev/mcp` — ArthurLegal MCP (Türkiye ve diğer yargı çevreleri tek uçta; güncel liste için `status`) |
+| **MCP endpoint** | `https://arthurlegal-mcp.fly.dev/mcp` — Arthur MCP (Türkiye ve diğer yargı çevreleri tek uçta; güncel liste için `status`) |
 | **Araç öneki** | `de_` |
 | **Transport** | Streamable HTTP (`/mcp`, SSE-or-JSON) |
 | **Auth** | **Yok** (upstream'lerin hepsi public) |
 | **Sunucu kaynağı** | `github.com/matematicsolutions/de-eli-mcp` |
-| **Doğrulanmış sürüm** | `de-eli-mcp` 0.5.4 — 15 araç. ArthurLegal MCP'deki `de_` önekinin 17 aracı bu 15 araç ile `de-gii-mcp`'nin (`gesetze-im-internet.de`) `de_norm_getir` ve `de_gesetz_ara` araçlarıdır. |
+| **Doğrulanmış sürüm** | `de-eli-mcp` 0.5.4 — 15 araç. Arthur MCP'deki `de_` önekinin 17 aracı bu 15 araç ile `de-gii-mcp`'nin (`gesetze-im-internet.de`) `de_norm_getir` ve `de_gesetz_ara` araçlarıdır. |
 
 > 🔴 **Kanun maddesi için önce `de_norm_getir`.** NeuRIS'in mevzuat kümesi henüz
 > eksiktir ve temel kanunları (BGB, HGB, StGB, ZPO, StPO, AO …) taşımaz; `de_search`
@@ -36,10 +36,10 @@
 > `de_get_text`) ELI ile künye, sürüm ve LegalDocML metni gerektiğinde kullanılır;
 > onların atıf etiketi `[DE, human_readable_citation, eli_uri, GG.AA.YYYY]`'dir.
 
-**Bağlantı:** Bu araçlar ArthurLegal MCP bağlantısıyla gelir (önek `de_`): masaüstü kurulumunda yerel `arthurlegal-yerel` sunucusundan,
-model eklentisinde eklentinin kendi ArthurLegal bağlantısından, sohbet uygulaması Projelerinde KURULUM Adım 4'teki ArthurLegal MCP bağlayıcısından. Bu kaynak için ayrı connector eklenmez.
+**Bağlantı:** Bu araçlar Arthur MCP bağlantısıyla gelir (önek `de_`): masaüstü kurulumunda yerel `arthurlegal-yerel` sunucusundan,
+model eklentisinde eklentinin kendi Arthur bağlantısından, sohbet uygulaması Projelerinde KURULUM Adım 4'teki Arthur MCP bağlayıcısından. Bu kaynak için ayrı connector eklenmez.
 
-> ⚠️ **Araç öneki sabittir.** Bu sunucu artık ArthurLegal MCP toplayıcısının
+> ⚠️ **Araç öneki sabittir.** Bu sunucu artık Arthur MCP toplayıcısının
 > arkasında; araçları **`de_`** önekiyle çağır. Önek connector adına göre
 > değişmez — alttaki sunucularda `get_act` altı ayrı şey demek, önek doğru
 > yargı çevresine yönlendiren tek şeydir.

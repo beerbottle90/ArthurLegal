@@ -21,7 +21,7 @@ Azerbaycan mevzuati arastirmasi - e-qanun MCP (resmi api.e-qanun.az, Adalet Baka
 
 - **AZ içtihadı** → Anayasa Mahkemesi kararları bu API'de **YOK**.
   `azerbaycan-hukuk-rehberi.md` (constcourt.gov.az, CODICES).
-- TR mevzuat / içtihat → ArthurLegal MCP (`tr_`).
+- TR mevzuat / içtihat → Arthur MCP (`tr_`).
 - AZ hukuku üzerine akademik şerh → ``legal-research-karsilastirmali-doktrin` iş akışı (`arthurlegal-arastirma-ve-atif` becerisi, `../arthurlegal-arastirma-ve-atif/references/legal-research-karsilastirmali-doktrin.md`)`
   (İKİNCİL — aktın kendisinin yerine **asla** geçmez).
 - İmzalı sözleşme emsali (PSA/JOA şartları) → ``legal-research-sozlesme-emsali` iş akışı (`arthurlegal-arastirma-ve-atif` becerisi, `../arthurlegal-arastirma-ve-atif/references/legal-research-sozlesme-emsali.md`)`.

@@ -2,7 +2,7 @@
 
     al.py kur --kurulum      etkin sürümü seç, Claude Desktop yoksa winget ile kur, sunucuları kaydet
                              (--moduller adliye,tapu,mask: kurulumda seçilen modüller; moduller.json'a yazılır.
-                             --arayuz yeni|klasik: ArthurLegal Masası ya da uygulamanın kendi sohbeti; durum.json'a.
+                             --arayuz yeni|klasik: Arthur Masası ya da uygulamanın kendi sohbeti; durum.json'a.
                              --asistan claude|chatgpt|ikisi: ArthurLegal'in kaydedileceği uygulama(lar); durum.json'a,
                              seçimden çıkandan silinir. ChatGPT kurulu değilse Microsoft Store'dan kurmayı dener)
     al.py kur --zip-kurulum  zip'ten kurulum: modülleri konsolda sorar, içeriği %LOCALAPPDATA%\\Programs\\ArthurLegal'e
@@ -170,9 +170,12 @@ def _kaldir_adi(ad: str, dil: str | None = None) -> str:
     return varsayilan if ad == ortak.URUN_VARSAYILAN else ad + ek
 
 
-# Kaldırma kısayolunun adı: (ArthurLegal kurulumunda, büroya özel kurulumda ürün adına eklenen).
-KALDIR_ADLARI = {"tr": ("ArthurLegal'i Kaldır", " - Kaldır"), "en": ("Uninstall ArthurLegal", " - Uninstall"),
-                 "az": ("ArthurLegal-ı Sil", " - Sil")}
+# Kaldırma kısayolunun adı: (Arthur kurulumunda, büroya özel kurulumda ürün adına eklenen).
+KALDIR_ADLARI = {"tr": ("Arthur'u Kaldır", " - Kaldır"), "en": ("Uninstall Arthur", " - Uninstall"),
+                 "az": ("Arthur-u Sil", " - Sil")}
+# 3.7.0'dan önceki adla (ArthurLegal, ortak.ESKI_URUN_ADLARI) Inno'nun Başlat menüsüne koyduğu kaldırma kısayolları;
+# güncellemede ve kaldırmada silinir (A108, T086).
+ESKI_KALDIR_ADLARI = ("ArthurLegal'i Kaldır", "Uninstall ArthurLegal", "ArthurLegal-ı Sil")
 
 # Paket simgelerinin açtığı uygulama (kurulumda seçilen asistan, ortak.asistan_anahtari) ve UYAP Dashboard'un neye
 # gerek duymadığı; KISAYOL_METNI'ndeki {u}/{U} ve {y} bunlarla dolar (_metin). İkisi seçildiyse simge başlangıç
@@ -214,7 +217,7 @@ def _metin(m: dict, anahtar: str, s: str) -> str:
 # çevrilmez. Paket simgeleri (ana, Courthouse, Akademisyen, Profesyonel, Bireysel) aynı işi yapar: seçilen uygulamayı ve
 # başlangıç panelini açar; panel o paketin kartını öne çıkarır.
 KISAYOL_METNI = {
-    "tr": {"ana": "{U} ({s})", "tapu": "ArthurLegal Tapu arayüzü ({s})",
+    "tr": {"ana": "{U} ({s})", "tapu": "ArthurTapu arayüzü ({s})",
            "adliye": "Courthouse", "adliye_aciklama": "Courthouse (hâkim ve kalem): {u} ({s})",
            "akademisyen": "Akademisyen",
            "akademisyen_aciklama": "Akademisyen: {u} ({s})",
@@ -222,11 +225,11 @@ KISAYOL_METNI = {
            "bireysel": "Bireysel", "bireysel_aciklama": "Bireysel (kendi gündelik işiniz): {u} ({s})",
            "rehber": "Başlangıç Rehberi", "rehber_aciklama": "Kurulum sonrası adımlar",
            "proje": "Proje Klasörleri", "proje_aciklama": "Claude'da 'Use a folder' ile seçilecek hazır proje klasörleri",
-           "hafiza": "Hafıza Klasörü", "hafiza_aciklama": "ArthurLegal Hafıza: asistanın bu bilgisayarda tuttuğu notlar",
+           "hafiza": "Hafıza Klasörü", "hafiza_aciklama": "Arthur Hafıza: asistanın bu bilgisayarda tuttuğu notlar",
            "guncelle": "Güncellemeleri Denetle", "guncelle_aciklama": "Güncellemeleri şimdi denetle",
            "uyap": "UYAP Dashboard: UYAP'a giriş, sabah taraması, son gün, uyuşmazlık ve takvim; {y} ({s})"},
     "en": {"ana": "{U} ({s})",
-           "tapu": "ArthurLegal Tapu: Turkish land-registry parcel tool ({s})",
+           "tapu": "ArthurTapu: Turkish land-registry parcel tool ({s})",
            "adliye": "Courthouse", "adliye_aciklama": "Courthouse (judges and court clerks): {u} ({s})",
            "akademisyen": "Academician",
            "akademisyen_aciklama": "Academician: {u} ({s})",
@@ -234,11 +237,11 @@ KISAYOL_METNI = {
            "bireysel": "Personal", "bireysel_aciklama": "Personal (your own everyday matters): {u} ({s})",
            "rehber": "Start Guide", "rehber_aciklama": "Steps after setup",
            "proje": "Project Folders", "proje_aciklama": "Ready-made project folders to choose with 'Use a folder' in Claude",
-           "hafiza": "Memory Folder", "hafiza_aciklama": "ArthurLegal Memory: the notes the assistant keeps on this computer",
+           "hafiza": "Memory Folder", "hafiza_aciklama": "Arthur Memory: the notes the assistant keeps on this computer",
            "guncelle": "Check for Updates", "guncelle_aciklama": "Check for updates now",
            "uyap": "UYAP Dashboard: UYAP sign-in, morning scan, deadlines, mismatches and calendar; {y} ({s})"},
     "az": {"ana": "{U} ({s})",
-           "tapu": "ArthurLegal Tapu: Türkiyə tapu-kadastr parsel aləti ({s})",
+           "tapu": "ArthurTapu: Türkiyə tapu-kadastr parsel aləti ({s})",
            "adliye": "Courthouse",
            "adliye_aciklama": "Courthouse (hakim və məhkəmə dəftərxanası): {u} ({s})",
            "akademisyen": "Akademik",
@@ -247,7 +250,7 @@ KISAYOL_METNI = {
            "bireysel": "Fərdi", "bireysel_aciklama": "Fərdi (öz gündəlik işiniz): {u} ({s})",
            "rehber": "Başlanğıc Bələdçisi", "rehber_aciklama": "Quraşdırmadan sonrakı addımlar",
            "proje": "Layihə Qovluqları", "proje_aciklama": "Claude-da 'Use a folder' ilə seçiləcək hazır layihə qovluqları",
-           "hafiza": "Yaddaş Qovluğu", "hafiza_aciklama": "ArthurLegal Yaddaş: köməkçinin bu kompüterdə saxladığı qeydlər",
+           "hafiza": "Yaddaş Qovluğu", "hafiza_aciklama": "Arthur Yaddaş: köməkçinin bu kompüterdə saxladığı qeydlər",
            "guncelle": "Yeniləmələri Yoxla", "guncelle_aciklama": "Yeniləmələri indi yoxla",
            "uyap": "UYAP Dashboard: UYAP-a giriş, səhər yoxlaması, son gün, uyğunsuzluq və təqvim; {y} ({s})"},
 }
@@ -266,23 +269,41 @@ def _simge() -> Path:
     return ortak.KOK / "bin" / "arthurlegal.ico"
 
 
+def _eski_menuler(menu: Path) -> list:
+    """Ürün adı değiştiyse eski adlı Başlat menüsü klasörleri: genel adın (Arthur) ve önceki adların (ArthurLegal)."""
+    adlar = dict.fromkeys((ortak.URUN_VARSAYILAN, *ortak.ESKI_URUN_ADLARI))
+    return [k for k in (_programlar() / a for a in adlar) if k != menu]
+
+
 def _kisayol_klasorleri(menu: Path) -> list:
-    """Kısayolların durduğu yerler; ürün adı değiştiyse eski adlı Başlat menüsü klasörü de."""
-    eski = _programlar() / ortak.URUN_VARSAYILAN
-    return [menu, _masaustu()] + ([eski] if eski != menu else [])
+    """Kısayolların durduğu yerler; ürün adı değiştiyse eski adlı Başlat menüsü klasörleri de."""
+    return [menu, _masaustu()] + _eski_menuler(menu)
+
+
+def _bos_eski_menuleri_sil(menu: Path) -> None:
+    for eski in _eski_menuler(menu):
+        if eski.is_dir() and not any(eski.iterdir()):
+            eski.rmdir()
+
+
+# Kısayol adı desenleri; "{}" ürün adıdır. Genel ad (Arthur) yalnız bu kurulumun yazdığı biçimlerle tanınır: başka bir
+# programın "Arthur…" adlı kısayoluna (ArthurMask dahil) dokunulmaz. Önceki adlar ve büro adları eski biçimleri de taşır:
+# sürümsüz (2.4.0 öncesi), " - " ayraçlı (3.5.7 öncesi, T028) ve .url rehber kısayolları.
+DESENLER = ("{}.lnk", "{} [0-9]*.lnk", "{}.cmd", "{} [0-9]*.cmd", "{} · *.lnk", "{} · *.cmd", "{} · *.url")
+ESKI_DESENLER = DESENLER + ("{} - *.lnk", "{} - *.cmd", "{} - *.url", "{}*.url")
 
 
 def _desenler(ad: str, kisa: str = "") -> list:
     """Bu kurulumun kısayollarını tanıyan adlar: ürün adıyla ve (önceki kurulumdan kalan) ArthurLegal adıyla,
     sürümlü ("<ad> 2.4.0") ya da sürümsüz (2.4.0'dan önceki kurulumlar). Kısa ad yalnız UYAP simgesinde
     kullanılır; onunla yalnız "<kısa ad> · UYAP…" tanınır, başka kısayol değil. 3.5.7'den önceki adlar ayraç olarak
-    " - " taşır (T028: artık " · "); onlar da tanınır ki güncellemede ve kaldırmada silinsin."""
-    adlar = sorted({ortak.URUN_VARSAYILAN, ad})
+    " - " taşır (T028: artık " · "); onlar da tanınır ki güncellemede ve kaldırmada silinsin. Kaldırma kısayollarının
+    hem yeni hem eski adları (ESKI_KALDIR_ADLARI) tanınır."""
+    adlar = sorted({ortak.URUN_VARSAYILAN, *ortak.ESKI_URUN_ADLARI, ad})
     kisa_desen = [f"{kisa}{ayrac}UYAP*.lnk" for ayrac in (AYRAC, " - ")] if kisa and kisa not in adlar else []
-    return [d.format(a) for a in adlar
-            for d in ("{}.lnk", "{} [0-9]*.lnk", "{}.cmd", "{} [0-9]*.cmd", "{} - *.lnk", "{} - *.cmd",
-                      "{} - *.url", "{} · *.lnk", "{} · *.cmd", "{} · *.url", "{}*.url")] \
-        + kisa_desen + [varsayilan + ".lnk" for varsayilan, _ in KALDIR_ADLARI.values()]
+    return [d.format(a) for a in adlar for d in (DESENLER if a == ortak.URUN_VARSAYILAN else ESKI_DESENLER)] \
+        + kisa_desen + [varsayilan + ".lnk" for varsayilan, _ in KALDIR_ADLARI.values()] \
+        + [eski + ".lnk" for eski in ESKI_KALDIR_ADLARI]
 
 
 # Kısayol adlarında ürün adı ile kısayolun adı arasındaki ayraç (T028: sürüm notlarındaki gibi orta nokta; tire yok).
@@ -298,7 +319,7 @@ PROFIL_SIMGELERI = ("adliye", "akademisyen", "profesyonel", "bireysel")
 
 def _kisayol_listesi() -> list:
     """(yol, hedef, argüman, açıklama) dörtlüleri. Adlar ürün adını taşır (ortak.urun_adi): genel kurulumda
-    ArthurLegal, büroya özel kurulumda büronun ürün adı. Ana simge Claude'u açar, paneli gösterir.
+    Arthur, büroya özel kurulumda büronun ürün adı. Ana simge Claude'u açar, paneli gösterir.
 
     Her ad sonda çalışan kodun sürümünü taşır (ortak.surum: bu dosyanın sürüm klasöründeki surum.txt):
     "<ad> 2.4.0", "<ad> · Tapu 2.4.0". Güncelleyici adları ancak yeni sürüm doğrulanıp etkin olunca, o
@@ -693,8 +714,8 @@ def gecmisi_sor(girdi=input, cikti=print) -> bool:
 
 
 def eski_kisayollari_temizle(menu: Path, kalacak: set) -> None:
-    """Önceki sürümlerden (UYAP, .cmd, .url) ve ürün adı değiştiyse önceki adla (ArthurLegal) kalan
-    kısayolları siler; boş kalan eski Başlat menüsü klasörü de gider."""
+    """Önceki sürümlerden (UYAP, .cmd, .url) ve ürün adı değiştiyse önceki adla (ArthurLegal, büro adı) kalan
+    kısayolları siler; boş kalan eski Başlat menüsü klasörleri de gider."""
     if ortak.MAC:
         mac.eski_kisayollari_temizle([(y,) for y in kalacak], menu, ortak.urun_adi())
         return
@@ -703,9 +724,7 @@ def eski_kisayollari_temizle(menu: Path, kalacak: set) -> None:
             for y in klasor.glob(desen):
                 if y not in kalacak:
                     y.unlink(missing_ok=True)
-    eski = _programlar() / ortak.URUN_VARSAYILAN
-    if eski != menu and eski.is_dir() and not any(eski.iterdir()):
-        eski.rmdir()
+    _bos_eski_menuleri_sil(menu)
 
 
 def _kisayol_cmd_yedegi() -> None:
@@ -732,9 +751,9 @@ def kisayollar_sil() -> None:
         for desen in _desenler(ortak.urun_adi(), ortak.kisa_ad()):
             for y in klasor.glob(desen):
                 y.unlink(missing_ok=True)
-    for klasor in {menu, _programlar() / ortak.URUN_VARSAYILAN}:
-        if klasor.is_dir() and not any(klasor.iterdir()):
-            klasor.rmdir()
+    if menu.is_dir() and not any(menu.iterdir()):
+        menu.rmdir()
+    _bos_eski_menuleri_sil(menu)
 
 
 def run_anahtari(yaz: bool) -> None:
@@ -763,18 +782,18 @@ MODUL_METNI = {
            "akademisyen": ("Akademisyen", "hukuk akademisyenleri için literatür, atıf, dergi seçimi, yayın etiği"),
            "profesyonel": ("Profesyonel", "avukat olmayanlar için kendi şirketi ya da işi: İSG, kamu ilişkileri, startup, yazılım; şimdilik ücretsiz"),
            "bireysel": ("Bireysel", "avukat olmayanlar için kendi gündelik işi: kira, tüketici, iş, aile, miras, icra"),
-           "tapu": ("ArthurLegal Tapu", "ada/parsel ya da yer adıyla TKGM'den canlı parsel, kroki ve harç"),
+           "tapu": ("ArthurTapu", "ada/parsel ya da yer adıyla TKGM'den canlı parsel, kroki ve harç"),
            "mask": ("ArthurMask", "belgeleri yapay zekâya vermeden önce bu bilgisayarda maskeler"),
-           "hafiza": ("ArthurLegal Hafıza", "tercihleri, düzeltmeleri ve son oturumu sohbetler arasında bu bilgisayarda tutar")},
+           "hafiza": ("Arthur Hafıza", "tercihleri, düzeltmeleri ve son oturumu sohbetler arasında bu bilgisayarda tutar")},
     "en": {"hukuk-burosu": ("Law Firm", "for lawyers: petitions, contracts, case-law and legislation research"),
            "kurumsal": ("Corporate Assistant", "for in-house legal teams: contracts, compliance, data protection"),
            "adliye": ("Courthouse", "for judges and court clerks: neutral drafts of reasoning, orders, writs, service"),
            "akademisyen": ("Academician", "for legal academics: literature, citations, journal choice, ethics"),
            "profesyonel": ("Professional", "for non lawyers, their own company or work: safety, public affairs, startups, software; free for now"),
            "bireysel": ("Personal", "for non lawyers, their own everyday matters: rent, consumer, work, family, inheritance"),
-           "tapu": ("ArthurLegal Tapu", "live Turkish land-registry parcels (TKGM) with sketch and fees"),
+           "tapu": ("ArthurTapu", "live Turkish land-registry parcels (TKGM) with sketch and fees"),
            "mask": ("ArthurMask", "masks documents on this computer before the AI sees them"),
-           "hafiza": ("ArthurLegal Memory", "keeps preferences, corrections and the last session on this computer, across chats")},
+           "hafiza": ("Arthur Memory", "keeps preferences, corrections and the last session on this computer, across chats")},
     "az": {"hukuk-burosu": ("Hüquq Bürosu", "vəkillər üçün ərizə, müqavilə, məhkəmə təcrübəsi və qanunvericilik araşdırması"),
            "kurumsal": ("Korporativ Köməkçi", "şirkətlərin hüquq şöbələri üçün müqavilə, uyğunluq və KVKK işləri"),
            "adliye": ("Courthouse", "hakim və məhkəmə dəftərxanası üçün neytral qaralamalar: əsaslandırma, qərardadlar, "
@@ -782,9 +801,9 @@ MODUL_METNI = {
            "akademisyen": ("Akademik", "hüquqşünas akademiklər üçün ədəbiyyat, istinad, jurnal seçimi, nəşr etikası"),
            "profesyonel": ("Peşəkar", "vəkil olmayanlar üçün öz şirkəti ya da işi: əməyin mühafizəsi, dövlət əlaqələri, startap, proqram; hələlik pulsuz"),
            "bireysel": ("Fərdi", "vəkil olmayanlar üçün öz gündəlik işi: kirayə, istehlakçı, əmək, ailə, miras, icra"),
-           "tapu": ("ArthurLegal Tapu", "ada/parsel və ya yer adı ilə TKGM-dən canlı parsel, kroki və rüsum"),
+           "tapu": ("ArthurTapu", "ada/parsel və ya yer adı ilə TKGM-dən canlı parsel, kroki və rüsum"),
            "mask": ("ArthurMask", "sənədləri süni intellektə verməzdən əvvəl bu kompüterdə maskalayır"),
-           "hafiza": ("ArthurLegal Yaddaş", "seçimləri, düzəlişləri və son sessiyanı söhbətlər arasında bu kompüterdə saxlayır")},
+           "hafiza": ("Arthur Yaddaş", "seçimləri, düzəlişləri və son sessiyanı söhbətlər arasında bu kompüterdə saxlayır")},
 }
 
 # Zip kurulumunun konsol metinleri (dil sorulmaz: önceki kurulumun dili, yoksa sistemin dili).
@@ -793,17 +812,17 @@ ZIP_METNI = {
            "mask": "ArthurMask bu yolla kurulamaz.",
            "numara": "Numaraları virgülle yazın (ör. 3,7)",
            "hata": "Listedeki numaraları yazın; paketlerden en az biri olmalı.",
-           "kuruluyor": "ArthurLegal {s} kuruluyor: {kok}"},
+           "kuruluyor": "Arthur {s} kuruluyor: {kok}"},
     "en": {"soru": "Which modules should be installed? At least one of the packages at the top of the list is needed.",
            "mask": "ArthurMask cannot be installed this way.",
            "numara": "Type the numbers separated by commas (e.g. 3,7)",
            "hata": "Please type the numbers from the list, including at least one package.",
-           "kuruluyor": "ArthurLegal {s} is being installed: {kok}"},
+           "kuruluyor": "Arthur {s} is being installed: {kok}"},
     "az": {"soru": "Hansı modullar quraşdırılsın? Siyahının əvvəlindəki paketlərdən ən azı biri lazımdır.",
            "mask": "ArthurMask bu yolla quraşdırıla bilməz.",
            "numara": "Nömrələri vergüllə yazın (məs. 3,7)",
            "hata": "Siyahıdakı nömrələri yazın; paketlərdən ən azı biri olmalıdır.",
-           "kuruluyor": "ArthurLegal {s} quraşdırılır: {kok}"},
+           "kuruluyor": "Arthur {s} quraşdırılır: {kok}"},
 }
 
 
@@ -846,7 +865,7 @@ def zip_secimi(dil: str, onceki: list | None = None, girdi=input, kimlik: str | 
 # "Kimsiniz?" sorusu (T051, A27): kurulum sihirbazındaki kimlik ekranının konsol karşılığı. Metinler
 # kurulum/ArthurLegal.iss'teki Kimlik_* iletileriyle aynı tutulur. Sıra ortak.KIMLIKLER'inkidir.
 KIMLIK_METNI = {
-    "tr": {"soru": "Kimsiniz? ArthurLegal seçiminize göre kurulur.",
+    "tr": {"soru": "Kimsiniz? Arthur seçiminize göre kurulur.",
            "secenekler": {"avukat": ("Avukat", "baroya kayıtlı avukat ve stajyer"),
                           "sirket": ("Şirket hukukçusu", "şirket ya da kurum hukuk biriminde avukat ve hukukçu"),
                           "adliye": ("Hâkim ve kalem", "hâkim, savcı ve mahkeme kalemi"),
@@ -854,7 +873,7 @@ KIMLIK_METNI = {
                           "profesyonel": ("Profesyonel", "avukat değilim; kendi şirketim ya da işim için bilgi arıyorum"),
                           "bireysel": ("Bireysel", "avukat değilim; kendi gündelik işim için bilgi arıyorum")},
            "numara": "Numarayı yazın", "hata": "1 ile 6 arasında bir numara yazın."},
-    "en": {"soru": "Who are you? ArthurLegal is installed for your choice.",
+    "en": {"soru": "Who are you? Arthur is installed for your choice.",
            "secenekler": {"avukat": ("Lawyer", "lawyer or trainee registered with a bar"),
                           "sirket": ("In-house lawyer", "lawyer or legal counsel in a company or institution"),
                           "adliye": ("Judge or court clerk", "judge, prosecutor or court registry"),
@@ -862,7 +881,7 @@ KIMLIK_METNI = {
                           "profesyonel": ("Professional", "not a lawyer; I need information for my own company or work"),
                           "bireysel": ("Personal", "not a lawyer; I need information for my own everyday matter")},
            "numara": "Type the number", "hata": "Type a number from 1 to 6."},
-    "az": {"soru": "Siz kimsiniz? ArthurLegal seçiminizə görə quraşdırılır.",
+    "az": {"soru": "Siz kimsiniz? Arthur seçiminizə görə quraşdırılır.",
            "secenekler": {"avukat": ("Vəkil", "vəkillər kollegiyasına üzv vəkil və stajçı"),
                           "sirket": ("Şirkət hüquqşünası", "şirkətin və ya qurumun hüquq şöbəsində vəkil və hüquqşünas"),
                           "adliye": ("Hakim və dəftərxana", "hakim, prokuror və məhkəmə dəftərxanası"),
@@ -898,11 +917,11 @@ def zip_kimlik(dil: str, onceki: str | None = None, girdi=input) -> str:
 
 # Zip kurulumunun yapay zekâ uygulaması sorusu (K21; kurulum sihirbazındaki asistan ekranının konsol karşılığı).
 ASISTAN_METNI = {
-    "tr": {"soru": "ArthurLegal hangi yapay zekâ uygulamasında çalışsın?",
+    "tr": {"soru": "Arthur hangi yapay zekâ uygulamasında çalışsın?",
            "secenekler": ("Claude Desktop", "ChatGPT", "İkisi"), "numara": "Numarayı yazın", "hata": "1, 2 ya da 3 yazın."},
-    "en": {"soru": "Which AI app should ArthurLegal work in?",
+    "en": {"soru": "Which AI app should Arthur work in?",
            "secenekler": ("Claude Desktop", "ChatGPT", "Both"), "numara": "Type the number", "hata": "Type 1, 2 or 3."},
-    "az": {"soru": "ArthurLegal hansı süni intellekt tətbiqində işləsin?",
+    "az": {"soru": "Arthur hansı süni intellekt tətbiqində işləsin?",
            "secenekler": ("Claude Desktop", "ChatGPT", "Hər ikisi"), "numara": "Nömrəni yazın", "hata": "1, 2 və ya 3 yazın."},
 }
 
@@ -993,7 +1012,7 @@ def main(argv=None) -> int:
     ap.add_argument("--kimlik", choices=ortak.KIMLIKLER,
                     help="'Kimsiniz?' ekranındaki seçim; moduller.json'a yazılır, modüller ona uymalıdır")
     ap.add_argument("--arayuz", choices=ortak.ARAYUZLER,
-                    help="kurulumda seçilen arayüz: yeni (ArthurLegal Masası) ya da klasik (Claude Desktop)")
+                    help="kurulumda seçilen arayüz: yeni (Arthur Masası) ya da klasik (Claude Desktop)")
     ap.add_argument("--asistan", choices=ortak.ASISTAN_SECIMLERI,
                     help="kurulumda seçilen yapay zekâ uygulaması: claude, chatgpt ya da ikisi")
     args = ap.parse_args(argv)
@@ -1099,9 +1118,9 @@ def main(argv=None) -> int:
         if "chatgpt" in ortak.asistanlar():
             import codex_ayari
             c = len(codex_ayari.istenen_girdiler())
-            print(ortak.metin(f"Kuruldu. ChatGPT masaüstüne {c} sunucu ve ArthurLegal becerileri eklendi.",
-                              f"Installed. {c} servers and the ArthurLegal skills were added to the ChatGPT desktop app.",
-                              f"Quraşdırıldı. ChatGPT masaüstünə {c} server və ArthurLegal bacarıqları əlavə olundu."))
+            print(ortak.metin(f"Kuruldu. ChatGPT masaüstüne {c} sunucu ve Arthur becerileri eklendi.",
+                              f"Installed. {c} servers and the Arthur skills were added to the ChatGPT desktop app.",
+                              f"Quraşdırıldı. ChatGPT masaüstünə {c} server və Arthur bacarıqları əlavə olundu."))
             if not ortak.chatgpt_kurulu():
                 print(ortak.metin("ChatGPT masaüstü kurulamadı; simge resmî indirme sayfasını açar: " + ortak.CHATGPT_INDIRME,
                                   "The ChatGPT desktop app could not be installed; the icon opens the official download "

@@ -7,7 +7,7 @@ listesinin ve Run anahtarının karşılığı. kur.py çağırır; liste (hangi
 - Yardımcılar (başlangıç rehberi, proje klasörleri, güncelleme denetimi, kaldırma) ~/Applications/<ürün> klasöründedir.
 - Uygulamaların adları sürüm numarası taşımaz (Mac alışkanlığı; Dock'a eklenen simge güncellemede kopmasın). Sürüm
   uygulamanın bilgisindedir (Finder: Bilgi Al) ve her güncellemede yeniden yazılır. Masaüstü takma adları ise Windows'taki
-  kısayollar gibi sürümü adında taşır ("ArthurLegal 3.0.12"); güncellemede yenisi yazılır, eskisi silinir.
+  kısayollar gibi sürümü adında taşır ("Arthur 3.7.0"); güncellemede yenisi yazılır, eskisi silinir.
   eski_surumlu_kisayol_var ikisine de bakar.
 - Silme yalnız bu kurulumun yazdığı uygulamalara (paket kimliği com.arthurlegal.kisayol.*) ve masaüstündeki sembolik
   bağlara dokunur; kullanıcının başka dosyasına dokunulmaz.
@@ -198,23 +198,37 @@ def kisayollar_yaz(liste: list, menu: Path, simge: Path | None, surum: str) -> N
             uygulama_yaz(yol, Path(hedef), arg, aciklama, surum, simge)
 
 
+def _adlar(urun: str) -> tuple:
+    """Bu kurulumun uygulamalarını tanıyan adlar: ürün adı, genel ad (Arthur) ve önceki adlar (ArthurLegal, A108)."""
+    return tuple(dict.fromkeys((urun, ortak.URUN_VARSAYILAN, *ortak.ESKI_URUN_ADLARI)))
+
+
 def eski_kisayollari_temizle(liste: list, menu: Path, urun: str) -> None:
     """Listede olmayan, bu kurulumun yazdığı uygulamaları ve masaüstündeki takma adları siler (seçimden çıkan modül,
-    önceki ad). ArthurMask'in kendi uygulamasına dokunulmaz, yalnız masaüstündeki takma adı."""
+    önceki ad). Ürün adı değiştiyse (ArthurLegal → Arthur) eski adlı uygulamalar ve Uygulamalar'daki eski adlı yardımcı
+    klasörü de gider. ArthurMask'in kendi uygulamasına dokunulmaz, yalnız masaüstündeki takma adı; silme yalnız bu
+    kurulumun yazdığı uygulamalara (bizim_mi) dokunur."""
     kalacak = {yol for yol, *_ in liste}
-    adaylar = [p for p in uygulamalar().glob(f"{urun}*.app")] + ([p for p in menu.glob("*.app")] if menu.is_dir() else [])
-    for app in adaylar:
+    adlar = _adlar(urun)
+    menuler = list(dict.fromkeys([menu] + [uygulamalar() / ad for ad in adlar]))
+    adaylar = [p for ad in adlar for p in uygulamalar().glob(f"{ad}*.app")]
+    adaylar += [p for m in menuler if m.is_dir() and not m.is_symlink() for p in m.glob("*.app")]
+    for app in dict.fromkeys(adaylar):
         if app not in kalacak and not app.is_symlink() and bizim_mi(app):
             shutil.rmtree(app, ignore_errors=True)
     for bag in masaustu().glob("*.app") if masaustu().is_dir() else []:
         if bag in kalacak or not bag.is_symlink():
             continue
         hedef = os.readlink(bag)
-        if hedef.endswith(tuple("/" + ad for ad in ortak.MASK_UYGULAMA_ADLARI)) or (
-                Path(hedef).parent == uygulamalar() and Path(hedef).name.startswith(urun)):
+        # Ad tek başına yetmez (genel ad kısa: "Arthur"): hedef bu kurulumun uygulamasıdır ya da az önce silinen eski
+        # uygulamadır (takma ad boşa düşmüş); kullanıcının başka bir "Arthur…" uygulamasına giden takma adı kalır.
+        bizim = Path(hedef).parent == uygulamalar() and Path(hedef).name.startswith(adlar) and (
+            not Path(hedef).exists() or bizim_mi(Path(hedef)))
+        if hedef.endswith(tuple("/" + ad for ad in ortak.MASK_UYGULAMA_ADLARI)) or bizim:
             bag.unlink()
-    if menu.is_dir() and not any(menu.iterdir()):
-        menu.rmdir()
+    for m in menuler:
+        if m.is_dir() and not m.is_symlink() and not any(m.iterdir()):
+            m.rmdir()
 
 
 def eski_surumlu_kisayol_var(liste: list, surum: str) -> bool:

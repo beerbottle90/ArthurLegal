@@ -1,10 +1,6 @@
-# Ukrayna Hukuku — Kullanım Rehberi (WebFetch yöntemi)
+# Ukrayna Hukuku: Kullanım Rehberi (yalnız bağlantı)
 
-> **Custom MCP server YOK** — Ukrayna hukuku için resmi parlamento veri tabanı
-> `zakon.rada.gov.ua` (Verkhovna Rada) WebFetch ile kullanılır. Bu rehber, Claude'un
-> `WebFetch` aracını Ukrayna mevzuatıyla birlikte kullanma prosedürünü tanımlar.
->
-> **Durum:** ✅ Açık erişim — API anahtarı gerekmez. **Dil:** Ukraynaca (UK) birincil;
+> **Erişim:** yalnız bağlantı (07.12.2026). **Dil:** Ukraynaca (UK) birincil;
 > **İngilizce (EN) çeviriler** birçok temel kanun için mevcut.
 >
 > **{{AL_KURUM}} neden gerekli?** Ukrayna **gaz transit koridoru** (geçmiş ve gelecekteki
@@ -16,13 +12,32 @@
 
 ---
 
+## Durum: yalnız bağlantı (07.12.2026)
+
+Bu yargı çevresinde Arthur metin getirmez. 07.12.2026 canlı denemesinde resmî mevzuat portalının (`zakon.rada.gov.ua`) her adresi, robots.txt ve İngilizce çeviriler dahil, HTTP 405 insan doğrulaması (AWS WAF CAPTCHA) verdi; açık veri portalının metin ucu da aynı duvara çarptı. Karar sicili test kipinde ve formla çalışıyor. Bu yüzden çevre "Rehberle" kapsam listesinden çıktı (karar A111); bu dosya yalnız bağlantı ve kavramsal not olarak durur.
+
+Soru bu çevreye dokunduğunda model:
+1. Resmî bağlantıyı verir:
+   * Mevzuat: https://zakon.rada.gov.ua/
+   * Açık veri: https://data.rada.gov.ua/
+   * Karar sicili: https://reyestr.court.gov.ua/
+   * Yüksek Mahkeme: https://supreme.court.gov.ua/
+2. Şu satırı aynen yazar: `UYARI: veri çekilemedi, teyidiniz gerekli: https://zakon.rada.gov.ua/`
+3. Kullanıcıdan ilgili kanun maddesini ya da karar metnini sohbete yapıştırmasını ister; analizi yalnız yapıştırılan metne dayandırır.
+4. Model bilgisinden madde metni ya da karar alıntısı yazmaz; WebFetch ile bu portalları denemez, sayfa açılsa bile metin gelmediyse "açıldı" demez.
+
+Aşağıdaki notlar bağlam içindir, kaynak değildir.
+
+---
+
+
 ## Kaynak haritası
 
 | Kaynak | Tür | İçerik | Dil | Öncelik |
 |--------|-----|--------|-----|---------|
-| zakon.rada.gov.ua | WebFetch (sunucu HTML ✅) | Tüm Ukrayna mevzuatı, konsolide | UK + seçili EN | P0 — mevzuat |
-| zakon.rada.gov.ua `/en` | WebFetch | İngilizce çeviriler (temel kanunlar) | EN | P0 |
-| data.rada.gov.ua | Açık veri portalı | Yapılandırılmış datasetler | UK + EN | P1 — toplu |
+| zakon.rada.gov.ua | Yalnız bağlantı (CAPTCHA, 07.12.2026) | Tüm Ukrayna mevzuatı, konsolide | UK + seçili EN | bağlantı |
+| zakon.rada.gov.ua `/en` | Yalnız bağlantı (CAPTCHA) | İngilizce çeviriler (temel kanunlar) | EN | bağlantı |
+| data.rada.gov.ua | Açık veri portalı (katalog açılıyor, metin ucu CAPTCHA) | Yapılandırılmış datasetler | UK + EN | bağlantı |
 
 ---
 
@@ -32,7 +47,7 @@
 **URL:** `https://zakon.rada.gov.ua`
 **Lisans:** Hükümet portalı, kamu erişimi açık
 **İçerik:** Kanunlar, cumhurbaşkanlığı kararnameleri, Bakanlar Kurulu kararları, kodlar
-**Format:** Sunucu-render HTML (SPA değil) — WebFetch tam metin döndürür ✅
+**Format:** 07.12.2026'dan beri insan doğrulaması (CAPTCHA); WebFetch metin getirmez.
 
 ### URI şeması
 
@@ -45,14 +60,7 @@ https://zakon.rada.gov.ua/laws/show/en/{id}?lang=en ← alternatif EN URL
 `{id}` formatı: `{numara}-{kanun-dönemi}` (örn. `2665-14` = Petrol ve Gaz Kanunu).
 Dil geçişi sayfada `Укр | Eng` olarak görünür.
 
-### WebFetch kullanımı
-
-```
-WebFetch:
-  URL: https://zakon.rada.gov.ua/laws/show/{id}/en
-  prompt: "Ukrayna [kanun adı] tam metnini, yürürlük durumunu ve son değişiklikleri
-           çıkar. Transit/enerji/force majeure/yaptırım maddelerine odaklan."
-```
+Adres kalıbı kullanıcıya bağlantı olarak verilir; kullanıcı tarayıcıda açıp metni yapıştırır.
 
 ---
 
@@ -85,8 +93,8 @@ erişim gerekiyorsa bu portal kullanılır; günlük tekil sorgu için zakon.rad
 ADIM 1: Sözleşmenin governing law'u UA mı, force majeure klozu ne diyor?
 ADIM 2: Ukrayna Ticaret ve Sanayi Odası (UCCI) force majeure sertifikası rejimi
         — UA hukuku force majeure'ü resmi sertifikayla kanıtlatır
-ADIM 3: WebFetch zakon.rada — Medeni Kanun ifa imkânsızlığı maddeleri
-ADIM 4: Atıf → [UA Mevzuat — zakon.rada.gov.ua — {kanun} — GG.AA.YYYY]
+ADIM 3: Medeni Kanun ifa imkânsızlığı maddeleri: bağlantı + UYARI satırı, metni kullanıcıdan iste
+ADIM 4: Atıf → [UA Mevzuat — kullanıcı sağladı — {kanun} — GG.AA.YYYY]
 ```
 
 ### 4.2 Ukrayna karşı taraf yaptırım taraması
@@ -101,8 +109,8 @@ ADIM 3: Karşı-taraf NSDC (Milli Güvenlik Konseyi) yaptırım kararları kontr
 
 ## 5. Atıf disiplini
 
-- `[UA Mevzuat — zakon.rada.gov.ua — {kanun adı} — GG.AA.YYYY]` — Ukraynaca metin
-- `[UA Mevzuat — zakon.rada.gov.ua/en — {kanun} (EN çeviri) — GG.AA.YYYY]` — İngilizce çeviri
+- `[UA Mevzuat — kullanıcı sağladı (zakon.rada.gov.ua) — {kanun adı} — GG.AA.YYYY]` — Ukraynaca metin
+- `[UA Mevzuat — kullanıcı sağladı (zakon.rada.gov.ua/en) — {kanun} (EN çeviri) — GG.AA.YYYY]` — İngilizce çeviri
 - `[UA Yaptırım — NSDC/zakon.rada — {karar} — GG.AA.YYYY]` — yaptırım kararı
 
 **Dil notu:** İngilizce çeviriler her kanunda yok; çeviri tarihi eski olabilir (savaş
@@ -129,4 +137,4 @@ döneminde sık değişiklik). Ukraynaca metin esastır — kritik hükümde `[r
 
 ---
 
-*Son güncelleme: 08.06.2026 — v1.9.0. zakon.rada.gov.ua WebFetch (UK/EN) + data.rada.gov.ua; savaş/force majeure/yaptırım odaklı.*
+*Son güncelleme: 08.06.2026, v1.9.0. 07.12.2026 canlı denemesinde CAPTCHA; yalnız bağlantıya çevrildi (A111, T091).*

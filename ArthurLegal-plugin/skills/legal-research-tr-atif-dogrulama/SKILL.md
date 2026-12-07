@@ -2,7 +2,7 @@
 name: legal-research-tr-atif-dogrulama
 description: >
   Taslakta gecen her Turk yargi karari kunyesini (Yargitay, Danistay, BAM, AYM,
-  Uyusmazlik Mahkemesi) sunulmadan ONCE ArthurLegal tr_ araclariyla dogrular.
+  Uyusmazlik Mahkemesi) sunulmadan ONCE Arthur tr_ araclariyla dogrular.
   Bulunamayan kunye "dogrulanmadi" diye isaretlenir; tamamlanmaz, tahmin edilmez.
 user-invocable: true
 ---
@@ -36,7 +36,7 @@ Ayrıntı ve denenmiş araç davranışları: `${CLAUDE_PLUGIN_ROOT}/references/
 
 | Durum | Yapılacak |
 |---|---|
-| Üç unsur aynı kayıtta | `citation` birebir: `[ArthurLegal TR — citation — GG.AA.YYYY çekim]` |
+| Üç unsur aynı kayıtta | `citation` birebir: `[Arthur TR — citation — GG.AA.YYYY çekim]` |
 | Esas bulundu ama karar no veya tarih farklı | **DOĞRULANMADI**; kayıttaki künyeyi avukata göster |
 | Hiç kayıt yok | **DOĞRULANMADI**; "bulunamadı", "karar yok" demek değildir |
 | Araç hatası veya hız sınırı | Bekle, yeniden dene; doğrulamayı **atlama** |

@@ -1,4 +1,4 @@
-"""Doğrulama kaydı (`al_dogrulama_kaydi`): ArthurLegal Masası'nda hangi madde atfının ne zaman, hangi sonuçla ve hangi
+"""Doğrulama kaydı (`al_dogrulama_kaydi`): Arthur Masası'nda hangi madde atfının ne zaman, hangi sonuçla ve hangi
 resmî bağlantıyla teyit edildiğini bu bilgisayardaki masa geçmişinden okur; Markdown, CSV ya da Word (.docx) dosyası
 olarak yazar. Avukat dökümü dosyasına koyar ya da büronun yapay zekâ politikasındaki kullanım kaydına ekler.
 
@@ -60,9 +60,9 @@ class KayitHatasi(ValueError):
 def arac_tanimi() -> Dict[str, Any]:
     return {
         "name": "al_dogrulama_kaydi",
-        "title": "ArthurLegal doğrulama kaydı",
+        "title": "Arthur doğrulama kaydı",
         "description": (
-            "ArthurLegal Masası'nda yapılan madde atfı teyitlerinin kaydını (hangi atıf, ne zaman, sonuç, resmî metin "
+            "Arthur Masası'nda yapılan madde atfı teyitlerinin kaydını (hangi atıf, ne zaman, sonuç, resmî metin "
             "bağlantısı) bu bilgisayardaki masa geçmişinden okur ve Markdown (md), CSV ya da Word (docx) dosyası olarak "
             "yazar; dosyanın yolunu döndürür. Kullanıcı doğrulama kaydı, atıf teyit dökümü ya da yapay zekâ "
             "politikasındaki kullanım kaydı için döküm isterse çağırın. Yalnız bu bilgisayardaki masanın geçmişini "
@@ -236,7 +236,7 @@ def notlar(saklama_gun: int) -> List[str]:
         "Doğrulandı: madde numarası resmî metinde bulundu ve başlığı getirildi. Maddeye yüklenen içeriğin (hakkın "
         "sahibi, şart, süre, sonuç) metinle örtüştüğü ayrıca okunarak kontrol edilir; bu kayıt onu göstermez.",
         "Bulunamadı ya da Doğrulanamadı: o atıf bu haliyle kullanılmaz; resmî metinden teyit edilir.",
-        "Kapsam: yalnız bu bilgisayardaki ArthurLegal Masası'nda yapılan teyitler. Web ya da telefondaki masanın "
+        "Kapsam: yalnız bu bilgisayardaki Arthur Masası'nda yapılan teyitler. Web ya da telefondaki masanın "
         "geçmişi o cihazda kalır. Masa geçmişi %d gün tutulur; dökümü bu süre dolmadan almak kaydı kesintisiz tutar."
         % saklama_gun,
         "İçtihat künyeleri bu kayıtta yoktur: masa kanun maddesi atıflarını teyit eder.",
@@ -262,7 +262,7 @@ def _hucre_md(s: Any) -> str:
 
 
 def markdown(satirlar: List[Dict[str, Any]], ozet: Dict[str, Any], saklama_gun: int) -> str:
-    out = ["# ArthurLegal doğrulama kaydı", ""]
+    out = ["# Arthur doğrulama kaydı", ""]
     out += ["- " + x for x in _ozet_satirlari(ozet)]
     out += ["", "| " + " | ".join(b for _, b in BELGE_SUTUNLARI) + " |",
             "|" + "---|" * len(BELGE_SUTUNLARI)]
@@ -309,7 +309,7 @@ def docx_bayt(satirlar: List[Dict[str, Any]], ozet: Dict[str, Any], saklama_gun:
     for s in satirlar:
         tablo.append("<w:tr>" + "".join(hucre(s.get(a), w) for (a, _), w in zip(BELGE_SUTUNLARI, genislik)) + "</w:tr>")
     tablo.append("</w:tbl>")
-    govde = ([_paragraf("ArthurLegal doğrulama kaydı", kalin=True, boyut=32)]
+    govde = ([_paragraf("Arthur doğrulama kaydı", kalin=True, boyut=32)]
              + [_paragraf(x) for x in _ozet_satirlari(ozet)] + ["".join(tablo)]
              + [_paragraf("Notlar", kalin=True, boyut=24)] + [_paragraf("• " + n) for n in notlar(saklama_gun)])
     belge = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
@@ -354,7 +354,7 @@ def disa_aktar(gecmis_klasoru: str, hedef_klasor: str, girdi: Dict[str, Any], sa
     if not satirlar:
         return {"dosya": None, "bicim": bicim, "satir": 0, "kapsam": kapsam, "saklama_gun": saklama_gun,
                 "mesaj": "Bu aralıkta masa geçmişinde teyit edilmiş atıf yok; dosya yazılmadı. Kayıt yalnız bu "
-                         "bilgisayardaki ArthurLegal Masası'nda yapılan atıf teyitlerinden ve masaya gelen cevaplardan "
+                         "bilgisayardaki Arthur Masası'nda yapılan atıf teyitlerinden ve masaya gelen cevaplardan "
                          "oluşur (son %d gün)." % saklama_gun}
     simdi = simdi or datetime.now().astimezone()
     dogrulanan = sum(1 for s in satirlar if s["sonuc"] == "Doğrulandı")

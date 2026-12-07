@@ -88,12 +88,20 @@ jobs:
         id: muhur
         run: uv run --no-project --python 3.12 python yayin/ci_muhur.py macos
 
+      # İlk kurulumda Avukat, Hukuk Bürosu ve araçlar önden işaretli gelir (A107, T086): Installer'ın kendisine sorulur.
+      - name: İlk kurulumun ön seçimi (Avukat, Hukuk Bürosu, araçlar)
+        run: uv run --no-project --python 3.12 python tests/mac_kurulum_denetimi.py --on-secim
+
+      # Önden seçili Avukat ve Hukuk Bürosu önce düşürülür (Avukat işaretliyken öteki kimlik kutuları soluktur), sonra
+      # Hâkim ve kalem seçilir.
       - name: Kur (Kimsiniz? Hâkim ve kalem; Courthouse, Tapu, ArthurMask, Hafıza; yönetici şifresi olmadan)
         run: |
           cat > "$RUNNER_TEMP/secim.xml" <<'XML'
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
           <plist version="1.0"><array>
+            <dict><key>choiceIdentifier</key><string>kimlik-avukat</string><key>choiceAttribute</key><string>selected</string><key>attributeSetting</key><integer>0</integer></dict>
+            <dict><key>choiceIdentifier</key><string>hukuk-burosu</string><key>choiceAttribute</key><string>selected</string><key>attributeSetting</key><integer>0</integer></dict>
             <dict><key>choiceIdentifier</key><string>kimlik-adliye</string><key>choiceAttribute</key><string>selected</string><key>attributeSetting</key><integer>1</integer></dict>
             <dict><key>choiceIdentifier</key><string>adliye</string><key>choiceAttribute</key><string>selected</string><key>attributeSetting</key><integer>1</integer></dict>
             <dict><key>choiceIdentifier</key><string>tapu</string><key>choiceAttribute</key><string>selected</string><key>attributeSetting</key><integer>1</integer></dict>

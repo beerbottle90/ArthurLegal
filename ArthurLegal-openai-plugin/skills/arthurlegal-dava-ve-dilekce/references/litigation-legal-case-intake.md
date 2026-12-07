@@ -55,7 +55,7 @@ HMK ile teyit:
 - Sulh Hukuk — kira, paylı mülkiyet
 - Tüketici Hakem Heyeti — TKHK eşik altı
 
-ArthurLegal MCP (`tr_`)'den HMK ve görevli mahkeme yönetmeliklerini çek, atıf et: `[ArthurLegal TR — GG.AA.YYYY]`.
+Arthur MCP (`tr_`)'den HMK ve görevli mahkeme yönetmeliklerini çek, atıf et: `[Arthur TR — GG.AA.YYYY]`.
 
 ### 3. Husumet (taraf sıfatı)
 
@@ -81,7 +81,7 @@ Yanlış husumet → davanın reddi (taraf değişikliği, ek dava açma, zamana
 | Marka ihlali (SMK) — tazminat | 2 yıl (öğrenme) / 10 yıl (fiil); fiil SMK m. 30 suçu ise daha uzun ceza zamanaşımı (TBK m. 72/1, 2. cümle) | SMK m. 157 → TBK m. 72 (5 yıl sessiz kalma yalnız hükümsüzlük için: SMK m. 25/6) |
 | KVKK ihlali — Kurula şikâyet / tazminat | Şikâyet: veri sorumlusunun cevabının öğrenildiği tarihten itibaren 30 gün, her hâlde başvuru tarihinden itibaren 60 gün (önce veri sorumlusuna m. 13 başvurusu şart — m. 14/2); tazminat: genel hükümler (2/10 yıl) | KVKK m. 14 + TBK m. 72 |
 
-⚠️ **ArthurLegal MCP (`tr_`)'den ilgili maddeyi çek ve atıfta bulun**. Zamanaşımı kullanıcı tarafından söylenmişse **önce doğrula** (no silent supplement).
+⚠️ **Arthur MCP (`tr_`)'den ilgili maddeyi çek ve atıfta bulun**. Zamanaşımı kullanıcı tarafından söylenmişse **önce doğrula** (no silent supplement).
 
 ### 5. Ön delil envanteri
 
@@ -91,9 +91,9 @@ Yanlış husumet → davanın reddi (taraf değişikliği, ek dava açma, zamana
 - Bilirkişi ihtiyacı? (HMK m. 266)
 - Keşif? (HMK m. 288)
 
-### 6. ArthurLegal MCP (`tr_`) — emsal içtihat ara
+### 6. Arthur MCP (`tr_`) — emsal içtihat ara
 
-Karşı tarafın iddiasının hukuki dayanağı ne ise, **ArthurLegal MCP (`tr_`)'den** o konudaki son 2-3 yıl emsal Yargıtay/Danıştay kararını çek:
+Karşı tarafın iddiasının hukuki dayanağı ne ise, **Arthur MCP (`tr_`)'den** o konudaki son 2-3 yıl emsal Yargıtay/Danıştay kararını çek:
 
 ```
 tr_ictihat_ara(
@@ -103,7 +103,7 @@ tr_ictihat_ara(
 )
 ```
 
-Karşı tarafa olumlu mu, bize olumlu mu eğilim? Bir kaç emsal göster, atıfla: `[ArthurLegal MCP (`tr_`) — yargitay — GG.AA.YYYY]`.
+Karşı tarafa olumlu mu, bize olumlu mu eğilim? Bir kaç emsal göster, atıfla: `[Arthur MCP (`tr_`) — yargitay — GG.AA.YYYY]`.
 
 ### 6.5. TTK m. 5/A Zorunlu Arabuluculuk Kontrolü (ticari uyuşmazlıklar)
 
@@ -138,7 +138,7 @@ Bu listeden geçir, gereken eskalasyonu tetikle:
 - [ ] **[BORU HATTI PROJESİ] / hükümetlerarası anlaşma alanı?** → Dış hukuk panel + üst yönetim
 - [ ] **Üst yönetim ismi sanık?** → CEO + YK bilgi
 - [ ] **Basına intikal etmiş veya etme riski?** → İletişim Başkanlığı ([İletişim Başkanlığı]) koordinasyon
-- [ ] **Yabancı hukuk / yabancı mahkeme-tahkim ayağı var mı?** → Uyuşmazlık yabancı hukuk yönetimliyse (İngiliz/NY hukuku) veya bir **yabancı mahkeme kararı Türkiye'de tanıma-tenfiz** gerektiriyorsa: MÖHUK 5718 (m. 50 vd. tenfiz, m. 58 vd. tanıma) uygulanır; yabancı hakem kararı için New York Konvansiyonu (`../arthurlegal/references/istac-rehberi.md`). İngiliz statüsü → ArthurLegal MCP `uk_` araçları (`../arthurlegal/references/uk-legislation-mcp-rehberi.md`), yedek legislation.gov.uk web erişimi (`../arthurlegal/references/uk-legislation-rehberi.md`); ABD statüsü/içtihatı → `us-legislation-rehberi.md (bu eklentide yok: kullanıcı API anahtarı ister)` (GovInfo) + `../arthurlegal/references/courtlistener-rehberi.md`. Yönlendirme: `../arthurlegal/references/karsilastirmali-hukuk-rehberi.md`. Yabancı hukukun kesin yorumu için dış yabancı-hukuk uzmanı flag et.
+- [ ] **Yabancı hukuk / yabancı mahkeme-tahkim ayağı var mı?** → Uyuşmazlık yabancı hukuk yönetimliyse (İngiliz/NY hukuku) veya bir **yabancı mahkeme kararı Türkiye'de tanıma-tenfiz** gerektiriyorsa: MÖHUK 5718 (m. 50 vd. tenfiz, m. 58 vd. tanıma) uygulanır; yabancı hakem kararı için New York Konvansiyonu (`../arthurlegal/references/istac-rehberi.md`). İngiliz statüsü → Arthur MCP `uk_` araçları (`../arthurlegal/references/uk-legislation-mcp-rehberi.md`), yedek legislation.gov.uk web erişimi (`../arthurlegal/references/uk-legislation-rehberi.md`); ABD statüsü/içtihatı → `us-legislation-rehberi.md (bu eklentide yok: kullanıcı API anahtarı ister)` (GovInfo) + `../arthurlegal/references/courtlistener-rehberi.md`. Yönlendirme: `../arthurlegal/references/karsilastirmali-hukuk-rehberi.md`. Yabancı hukukun kesin yorumu için dış yabancı-hukuk uzmanı flag et.
 
 ### 8. Sınıflandırma ve eskalasyon önerisi
 
@@ -161,7 +161,7 @@ Bu ön kabuldür — Direktör/Başkan zaten onaylama yapmak için tam paketi g�
 # Dava Ön-Değerlendirme — [Dosya Slug / Esas No]
 
 ## ⚠️ İnceleyen notu
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) [✓ N emsal / ✗]; ArthurLegal MCP (`tr_`) [✓ X madde / ✗]
+- **Kaynaklar:** Arthur MCP (`tr_`) [✓ N emsal / ✗]; Arthur MCP (`tr_`) [✓ X madde / ✗]
 - **Okuma kapsamı:** [yapılan oku — örn. "dilekçe + ekler 1-12 sayfa"]
 - **Şiddet ataması:** 🔴/🟠/🟡/🟢
 - **Acil aksiyonlar (önceki turda yapılmalı):** [N adet]
@@ -177,7 +177,7 @@ Bu ön kabuldür — Direktör/Başkan zaten onaylama yapmak için tam paketi g�
 
 ## Yargı yeri ve görevli mahkeme
 
-**Önerilen:** [mahkeme] — HMK m. [X] kapsamında. `[ArthurLegal TR — GG.AA.YYYY]`
+**Önerilen:** [mahkeme] — HMK m. [X] kapsamında. `[Arthur TR — GG.AA.YYYY]`
 **Alternatif/itiraz mümkün:** [varsa]
 
 ## Husumet
@@ -188,7 +188,7 @@ Bu ön kabuldür — Direktör/Başkan zaten onaylama yapmak için tam paketi g�
 ## Zamanaşımı
 
 - **Hesaplanan zamanaşımı tarihi:** GG.AA.YYYY (kalan: N gün)
-- **Dayanak:** [TBK/TTK/İş K. madde] — `[ArthurLegal TR — GG.AA.YYYY]`
+- **Dayanak:** [TBK/TTK/İş K. madde] — `[Arthur TR — GG.AA.YYYY]`
 - **Risk:** [yorum]
 
 ## Ön delil envanteri
@@ -197,11 +197,11 @@ Bu ön kabuldür — Direktör/Başkan zaten onaylama yapmak için tam paketi g�
 |---|---|---|---|
 | [...] | ✓/✗ | ✓ | [...] |
 
-## Emsal içtihat (ArthurLegal MCP (`tr_`))
+## Emsal içtihat (Arthur MCP (`tr_`))
 
 | Karar | Tarih | Daire | Eğilim | Bizim için |
 |---|---|---|---|---|
-| [esas/karar no] | [...] | [...] | bize/aleyhe/karma | [yorum] `[ArthurLegal MCP (`tr_`) — yargitay — GG.AA.YYYY]` |
+| [esas/karar no] | [...] | [...] | bize/aleyhe/karma | [yorum] `[Arthur MCP (`tr_`) — yargitay — GG.AA.YYYY]` |
 
 ## sektöre-özel kontroller
 

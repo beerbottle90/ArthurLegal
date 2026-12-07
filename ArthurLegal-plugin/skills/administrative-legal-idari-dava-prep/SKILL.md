@@ -4,7 +4,7 @@ description: >
   İdari işleme karşı dava açılacak — KRİTİK İLK ADIM görevli mahkeme tespiti
   (İdare Mahkemesi mi, Danıştay mı ilk derece?), İYUK m. 7 (60/30 gün hak düşürücü)
   süre kontrolü, dava dilekçesi taslağı, yürütmenin durdurulması (m. 27),
-  yetkili yer (HMK/İYUK), emsal kararlar (ArthurLegal MCP (`tr_`)). 3 dereceli idari yargı
+  yetkili yer (HMK/İYUK), emsal kararlar (Arthur MCP (`tr_`)). 3 dereceli idari yargı
   yapısına göre.
 user-invocable: true
 ---
@@ -111,7 +111,7 @@ Talep şart, **otomatik gelmez**. İki şart birden:
 
 **Talep dilekçenin içinde** ayrı bölüm olarak.
 
-### 6. ArthurLegal MCP (`tr_`) — emsal arama
+### 6. Arthur MCP (`tr_`) — emsal arama
 
 ```
 # Bireysel idari işlem için Danıştay temyiz emsali
@@ -139,7 +139,7 @@ tr_ictihat_ara(
 
 # İdari kurum birincil kararları
 tr_kurum_karari_ara(kurum="rekabet", query="<konu>")
-# KİK kararları ArthurLegal MCP'de YOK (kurum="kik" geçersiz): kullanıcıya söyle, karar metnini iste
+# KİK kararları Arthur MCP'de YOK (kurum="kik" geçersiz): kullanıcıya söyle, karar metnini iste
 tr_kurum_karari_ara(kurum="kvkk", query="<konu>")
 ```
 
@@ -173,7 +173,7 @@ II. HUKUKİ DAYANAKLARIMIZ
 
 A. **Yetkisizlik** (eğer varsa) [argüman]
 B. **Şekil eksikliği** [varsa]
-C. **Sebep yokluğu** [argüman + emsal Danıştay kararı: `[ArthurLegal MCP (`tr_`) — danistay — daire — esas/karar — GG.AA.YYYY]`]
+C. **Sebep yokluğu** [argüman + emsal Danıştay kararı: `[Arthur MCP (`tr_`) — danistay — daire — esas/karar — GG.AA.YYYY]`]
 D. **Konu hukuka aykırılığı** [argüman]
 E. **Amaç hukuka aykırılığı** [varsa]
 
@@ -225,7 +225,7 @@ EKLER:
 - **Görevli mahkeme:** [tespit] (gerekçe: [...])
 - **Tebliğ tarihi:** GG.AA.YYYY → **Süre sonu: GG.AA.YYYY (kalan: N gün)** 🔴/🟠/🟡
 - **Yürütmenin durdurulması:** evet (gerekçe: [...])
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) (Danıştay [N] + kurum [N]); ArthurLegal MCP (`tr_`)
+- **Kaynaklar:** Arthur MCP (`tr_`) (Danıştay [N] + kurum [N]); Arthur MCP (`tr_`)
 - **Eskalasyon:** [tetiklendi mi?]
 - **KAP açıklama:** [N/A / hazırlanıyor]
 - **Reviewer bekleyen:** N adet
@@ -243,7 +243,7 @@ EKLER:
 [telafisi güç zarar + hukuka aykırılık argümanları]
 
 ## Emsal Danıştay/kurum kararları
-[ArthurLegal MCP (`tr_`)'den çekilen tablolar]
+[Arthur MCP (`tr_`)'den çekilen tablolar]
 
 ## Dava dilekçesi taslağı (dış vekil revize için)
 [yukarıdaki şablon — doldurulmuş]

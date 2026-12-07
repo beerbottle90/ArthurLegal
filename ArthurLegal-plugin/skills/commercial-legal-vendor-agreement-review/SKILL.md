@@ -152,9 +152,9 @@ Playbook tek bir hukuk tercihini her yere uygular; geçerlilik hukuka göre değ
 - AB: `eu_search_eu_law(query="late payment in commercial transactions")`
 - Hollanda `nl_`, Polonya `pl_`, Avusturya `at_`, İrlanda `ie_`, Finlandiya `fi_`, İspanya `es_`, Japonya `jp_`, Azerbaycan `az_`
 - ABD: yalnız kuruluysa üçüncü taraf CourtListener bağlayıcısı (`courtlistener-rehberi.md`)
-- Listede olmayan ülke: "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+- Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
-Çektiğin kurala araç etiketi koy (`[ArthurLegal UK — … — GG.AA.YYYY]`); çekemediğini "UYARI: veri çekilemedi, teyidiniz gerekli: <aracın source_url'si ya da resmî giriş sayfası>" diye bırak. Karar Türkiye'de icra edilecekse (yabancı mahkeme ya da hakem kararı) bunu da işaretle → governing-law-review Adım 5.
+Çektiğin kurala araç etiketi koy (`[Arthur UK — … — GG.AA.YYYY]`); çekemediğini "UYARI: veri çekilemedi, teyidiniz gerekli: <aracın source_url'si ya da resmî giriş sayfası>" diye bırak. Karar Türkiye'de icra edilecekse (yabancı mahkeme ya da hakem kararı) bunu da işaretle → governing-law-review Adım 5.
 
 ### Adım 4: Lehte şartlar ve eksikler
 
@@ -192,7 +192,7 @@ Başa eklenti ayarı `## Outputs` → üst başlığı koy (role göre). Not ve 
 Uygulanan pozisyonlar eklenti ayarındaki `Governing law and venue`'ya göredir; farklı hukuk ya da hukuk seçimi sorusu varsa notta işaretle.
 
 - **Sessiz tamamlama yok:** Araç gereken bir kural için az sonuç dönerse dur: "[araç] [N] sonuç döndü; kapsam ince. Seçenekler: (1) sorguyu genişlet, (2) başka araç, (3) web — `[web — doğrula]` etiketiyle, (4) burada dur ve avukat teyidine işaretle."
-- **Kaynak etiketi:** `[ArthurLegal TR — 6098 m. X — GG.AA.YYYY]`, `[web — doğrula]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`; `doğrula` etiketliler önce kontrol edilir; etiketleri silme.
+- **Kaynak etiketi:** `[Arthur TR — 6098 m. X — GG.AA.YYYY]`, `[web — doğrula]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`; `doğrula` etiketliler önce kontrol edilir; etiketleri silme.
 
 ```markdown
 [ÜST BAŞLIK — profil ## Outputs]
@@ -203,7 +203,7 @@ Uygulanan pozisyonlar eklenti ayarındaki `Governing law and venue`'ya göredir;
 **Playbook:** [Satış / Alım tarafı]   **Taraflar:** [tacir–tacir]   **Nitelik:** [eser / vekâlet / karma]   **Hukuk / yargı yeri:** [...]
 
 ## ⚠️ İnceleyen notu
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) — [madde sayısı]; doğrulanamayan: [liste]
+- **Kaynaklar:** Arthur MCP (`tr_`) — [madde sayısı]; doğrulanamayan: [liste]
 - **Tartışmalı noktalar:** [liste]
 - **Eksik belge:** [sipariş formu / veri eki (atıfla, okunmadı) / yok]
 
@@ -244,7 +244,7 @@ Açık "evet" olmadan geçme.
 - **Kanal özeti:** iki satır ve bağlantı — `[Karşı taraf] [tür] — DÜZELTME GEREKLİ. 1🔴 (sınırsız sorumluluk m. 8.2), 2🟠. Tam inceleme: [bağlantı]. [GC] onayı gerekli.`
 - **Redline belgesi:** istenirse izlenen değişikliklerle .docx (docx skill'i); her değişikliğin yorumu playbook pozisyonuna atıf yapar.
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_madde_getir(number="6098", madde_no=["99","112","114","115","116","117","120","126","128","136"])   ← en çok 10 madde/çağrı; kalanlar (138, 146-148, 179-184, 205, 20-25, 470, 484, 502, 512) ayrı çağrılarla

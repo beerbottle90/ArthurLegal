@@ -92,7 +92,7 @@ Brifing tekrarlayan ise (PROFIL.md takvimi) değişenle başla: son brifingten b
 
 ## Kaynak disiplini
 
-Brifing yeni hukuki tespit üretmez; bulgulardaki etiketleri (`[ArthurLegal TR — 6102 m. X — GG.AA.YYYY]`, `[kullanıcı verdi]`, `[model bilgisi — doğrula]`) taşır, silmez. Yönetici katmanında madde numarasını sadeleştirebilirsin ama `doğrula` etiketli bir dayanağa dayanan bulguyu "doğrulanmadı" notuyla ver. Tartışmalı işaretli noktalar (ör. birleşmede devir yasağının uygulanması) karar kalemi olarak görünür, kesin sonuç gibi değil.
+Brifing yeni hukuki tespit üretmez; bulgulardaki etiketleri (`[Arthur TR — 6102 m. X — GG.AA.YYYY]`, `[kullanıcı verdi]`, `[model bilgisi — doğrula]`) taşır, silmez. Yönetici katmanında madde numarasını sadeleştirebilirsin ama `doğrula` etiketli bir dayanağa dayanan bulguyu "doğrulanmadı" notuyla ver. Tartışmalı işaretli noktalar (ör. birleşmede devir yasağının uygulanması) karar kalemi olarak görünür, kesin sonuç gibi değil.
 
 ## Aktarımlar
 

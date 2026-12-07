@@ -65,7 +65,7 @@ KVK m. 13/3 ve OECD TPG:
 
 **Sorun:** Bu veri tabanlarına [Müvekkil]'ın **lisans abonelikleri** var mı? — `[DOLDUR]`. Yoksa Büyük 4 firma genelde abone ve raporu hazırlar.
 
-### 4. ArthurLegal MCP (`tr_`) — GİB özelge + Danıştay emsali
+### 4. Arthur MCP (`tr_`) — GİB özelge + Danıştay emsali
 
 ```
 tr_kurum_karari_ara(
@@ -128,7 +128,7 @@ Her intra-group işlem için:
 ## ⚠️ İnceleyen notu
 - **Kapsam:** Yıllık dokümantasyon / Spesifik işlem / Maliye inceleme cevabı
 - **Risk seviyesi:** 🔴/🟠/🟡/🟢
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) (GİB özelge [N], Danıştay [N]); OECD TPG referansları
+- **Kaynaklar:** Arthur MCP (`tr_`) (GİB özelge [N], Danıştay [N]); OECD TPG referansları
 - **Mali İşler koordinasyon:** [✓/✗ + kim]
 - **CFO bilgi:** [✓/✗]
 - **Reviewer karar bekleyen:** N adet

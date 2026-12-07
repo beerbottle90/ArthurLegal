@@ -27,7 +27,7 @@ argument-hint: "[bölüm adı ya da değiştirmek istediğiniz şey]"
    - **Araştırma ve FTO** — arama kaynakları, güven eşikleri, FTO notu biçimi
    - **OSS review** — kabul / inceleme / yasak lisans katmanları, gönderimi durduran lisanslar, yeni bağımlılık inceleme sıklığı, `OSS policy` yolu
    - **İş akışı** — matter klasörleri, portföy kaydı, buluş bildirim formu
-   - **Entegrasyonlar** — ArthurLegal MCP, IP yönetim sistemi, belge deposu, Slack; TÜRKPATENT (her zaman manuel)
+   - **Entegrasyonlar** — Arthur MCP, IP yönetim sistemi, belge deposu, Slack; TÜRKPATENT (her zaman manuel)
 
 3. **Sor:** "Neyi ayarlamak istersiniz? Bir bölüm seçin ya da değişikliği kendi sözlerinizle anlatın."
 
