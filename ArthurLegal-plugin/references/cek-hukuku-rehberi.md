@@ -1,4 +1,4 @@
-# Çek Cumhuriyeti Hukuku — Kullanım Rehberi (yalnız bağlantı)
+# Çek Cumhuriyeti Hukuku: Kullanım Rehberi (yalnız bağlantı)
 
 > **[Müvekkil] neden gerekli?** Çek Cumhuriyeti AB üyesi; Çek hukukunu governing law seçen
 > sözleşmeler, Çek şirket yapıları (s.r.o. / a.s.), Prague ICC/SAC tahkimi, Çek enerji

@@ -1,4 +1,4 @@
-# Yunanistan Hukuku — Kullanım Rehberi (yalnız bağlantı)
+# Yunanistan Hukuku: Kullanım Rehberi (yalnız bağlantı)
 
 > **Erişim:** yalnız bağlantı (07.12.2026). AB kaynaklı mevzuat için `eu_` araçları
 > (`eu-legislation-rehberi.md`). **Dil:** Yunanca (EL) birincil; RAAEY ve EUR-Lex İngilizce sunar.

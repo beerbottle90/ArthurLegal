@@ -26,7 +26,7 @@ Aşağıdaki notlar bağlam içindir, kaynak değildir.
 ---
 
 
-## 1. Normattiva OpenData — İtalyan Mevzuatı
+## 1. Normattiva OpenData: İtalyan Mevzuatı
 
 **Resmi İtalyan konsolide mevzuat platformu.** URN adresi kullanıcıya bağlantı olarak verilir
 (07.12.2026: adres yalnız içindekileri gösteriyor, madde metni tarayıcıda yükleniyor):

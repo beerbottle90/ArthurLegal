@@ -1,4 +1,4 @@
-# Ukrayna Hukuku — Kullanım Rehberi (yalnız bağlantı)
+# Ukrayna Hukuku: Kullanım Rehberi (yalnız bağlantı)
 
 > **Erişim:** yalnız bağlantı (07.12.2026). **Dil:** Ukraynaca (UK) birincil;
 > **İngilizce (EN) çeviriler** birçok temel kanun için mevcut.

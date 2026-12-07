@@ -104,5 +104,5 @@ Metin araçtan ya da kullanıcıdan gelmediyse atıf yerine UYARI satırı yazı
 - **Code de l'énergie** — Fransız enerji lisansları ve piyasa erişimi
 - Fransız şirketler için KBIS (ticaret sicil belgesi) kamuya açık: `https://data.inpi.fr/`
 
-*Son güncelleme: 29.05.2026 — v1.7.0. Rehber revizyonu 02.12.2026: canlı `fr_` araçları.*
+*Son güncelleme: 29.05.2026, v1.7.0. Rehber revizyonu 02.12.2026: canlı `fr_` araçları.*
 *07.12.2026: canlı denemeyle yalnız bağlantıya çevrildi, `france-dila-rehberi.md` bu rehberle birleşti (A111, A115, T091).*
