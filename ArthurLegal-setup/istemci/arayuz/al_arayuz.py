@@ -40,7 +40,7 @@ try:   # masada dosya (3.5.0): kopyada al_arayuz.py'nin yanında; eski kopyada y
 except ImportError:   # pragma: no cover
     al_dosya = None
 
-SURUM = "3.6.0"
+SURUM = "3.6.1"
 
 # ortak/ bu dosyanın bir üstünde (depo) ya da yanında (dağıtım paketi).
 _BURASI = os.path.dirname(os.path.abspath(__file__))
@@ -176,6 +176,8 @@ def veri_anahtarlari() -> List[str]:
     """Kodda işaretli olmayan ama ekrana yazılan veri metinleri: model önerisi dosyasındaki açıklamalar."""
     o = model_onerisi()
     out: Dict[str, None] = {o["cumle"]: None}
+    if o.get("kurucu_notu"):   # kurucuların cümlesi, kesin cümlenin hemen altında; ChatGPT'de çizilmez (A77)
+        out.setdefault(o["kurucu_notu"], None)
     if o.get("cumle_chatgpt"):   # ChatGPT yüzeylerindeki nötr cümle (K14)
         out.setdefault(o["cumle_chatgpt"], None)
     for a in o["aileler"]:
