@@ -1,12 +1,12 @@
 ---
 name: arthurlegal-fikri-mulkiyet
 description: >-
-  ArthurLegal Fikrî mülkiyet (Intellectual property): Marka ön araştırması, Tecavüz elemesi, İhtarname, İnternette içerik kaldırma, Fikrî mülkiyet hükümleri, Açık kaynak lisans uyumu, Buluş bildirimi elemesi, Kullanım serbestisi elemesi, Fikrî mülkiyet portföyü. Bu alanda bir iş istendiğinde kullanılır; adımlar references/ dosyalarındadır.
+  Arthur Fikrî mülkiyet (Intellectual property): Marka ön araştırması, Tecavüz elemesi, İhtarname, İnternette içerik kaldırma, Fikrî mülkiyet hükümleri, Açık kaynak lisans uyumu, Buluş bildirimi elemesi, Kullanım serbestisi elemesi, Fikrî mülkiyet portföyü. Bu alanda bir iş istendiğinde kullanılır; adımlar references/ dosyalarındadır.
 ---
 
 # Fikrî mülkiyet (Intellectual property)
 
-ArthurLegal'in bu alandaki iş akışları. Önce `arthurlegal` kural becerisini uygula (atıf doğrulama, UYARI satırı, masa).
+Arthur'un bu alandaki iş akışları. Önce `arthurlegal` kural becerisini uygula (atıf doğrulama, UYARI satırı, masa).
 İstenen işe uyan iş akışını aşağıdan seç, dosyasını oku ve adımlarını izle; okumadığın dosyanın içeriğini varsayma.
 Kullanıcının açık talimatı iş akışından önce gelir.
 

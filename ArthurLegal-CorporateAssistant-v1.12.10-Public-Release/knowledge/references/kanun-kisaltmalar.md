@@ -80,8 +80,8 @@
 
 ## Atıf formatı (standart)
 
-**ArthurLegal MCP (`tr_`)'den alınan:**
-> TBK m. 26 [ArthurLegal TR — 13.05.2026]
+**Arthur MCP (`tr_`)'den alınan:**
+> TBK m. 26 [Arthur TR — 13.05.2026]
 
 **Resmi Gazete'den alınan:**
 > KVKK Kurul Kararı 2024/256, RG 15.03.2024 sayı 32517 [Resmi Gazete]

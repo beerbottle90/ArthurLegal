@@ -1,12 +1,12 @@
 # firm-operations-yz-kullanim-politikasi
 
-Büronun yazılı yapay zekâ kullanım politikası taslağı; TBB'nin "Avukatlar İçin Yapay Zekâ Kullanımı Tavsiye Rehberi" (2026) esas alınır. Büro profilini ve bu bilgisayardaki ArthurLegal kurulumunu okur, her ArthurLegal aracını rehberin dört kullanım kategorisine yerleştirir; müvekkil verisi kurallarını (ArthurMask, Hafıza, UYAP Dashboard, model planı), doğrulama yükümlülüğünü, avukat onayını, KVKK m. 9 ve m. 12 yönünü, eğitim ve gözden geçirme takvimini yazar. Ayrıca kısa müvekkil aydınlatma metni ve Yönetici Ortak karar sayfası. Tetikleyiciler: "büro yapay zekâ politikası", "TBB yapay zekâ rehberine uyum", "müvekkile yapay zekâ bilgilendirmesi". Taslak hukuki görüş değildir.
+Büronun yazılı yapay zekâ kullanım politikası taslağı; TBB'nin "Avukatlar İçin Yapay Zekâ Kullanımı Tavsiye Rehberi" (2026) esas alınır. Büro profilini ve bu bilgisayardaki Arthur kurulumunu okur, her Arthur aracını rehberin dört kullanım kategorisine yerleştirir; müvekkil verisi kurallarını (ArthurMask, Hafıza, UYAP Dashboard, model planı), doğrulama yükümlülüğünü, avukat onayını, KVKK m. 9 ve m. 12 yönünü, eğitim ve gözden geçirme takvimini yazar. Ayrıca kısa müvekkil aydınlatma metni ve Yönetici Ortak karar sayfası. Tetikleyiciler: "büro yapay zekâ politikası", "TBB yapay zekâ rehberine uyum", "müvekkile yapay zekâ bilgilendirmesi". Taslak hukuki görüş değildir.
 
 # Büro Yapay Zekâ Kullanım Politikası: TBB Rehberine Uyum
 
 ## Tetikleyici
 
-- Büro ArthurLegal'i ya da başka bir yapay zekâ aracını ilk kez kullanmaya başlıyor.
+- Büro Arthur'u ya da başka bir yapay zekâ aracını ilk kez kullanmaya başlıyor.
 - Yeni bir modül kuruldu, model planı değişti ya da yeni bir uygulama (e-posta, takvim, belge deposu) bağlandı.
 - Yıllık gözden geçirme zamanı geldi ya da bir olay yaşandı (yanlış atıf dışarı çıktı, veri yanlış yere gitti).
 
@@ -112,7 +112,7 @@ pakette doğrulanmadı.
 1. **Büro profili** (`../arthurlegal/references/firm-profile.md`): büro adı, hukuki yapı, Yönetici Ortak, avukat, stajyer ve
    sekreterya sayısı, operasyonel platformlar, KVKK aydınlatma durumu. Profilde `[DOLDUR]` varsa
    ``firm-operations-cold-start-interview` iş akışı (`arthurlegal-buro-isleri` becerisi, `../arthurlegal-buro-isleri/references/firm-operations-cold-start-interview.md`)` öner ya da yalnız bu skill'in istediği alanları sor.
-2. **ArthurLegal kurulumu.** masaüstü uygulaması yerel kurulumunda `arthurlegal_durum` çağır: seçilen modüller (paketler,
+2. **Arthur kurulumu.** masaüstü uygulaması yerel kurulumunda `arthurlegal_durum` çağır: seçilen modüller (paketler,
    `tapu`, `mask`, `hafiza`), ArthurMask sürümü. UYAP Dashboard, Hukuk Bürosu paketi ve ArthurMask birlikte
    seçildiyse Windows'ta kurulur; masa açıksa durumunu masadaki UYAP ekranı gösterir. Araç yoksa (Project, web,
    eklenti) kullanıcıya sor: hangi modüller kurulu. Bilinmeyen modül tabloda "kurulu değil ya da bilinmiyor" diye
@@ -129,20 +129,20 @@ Müvekkil adı, dosya numarası ya da karşı taraf bilgisi istenmez; politika b
 
 ## Akış
 
-### 1. ArthurLegal araç haritası (kurulumdan önceden doldur)
+### 1. Arthur araç haritası (kurulumdan önceden doldur)
 
 Her satırı kurulum durumuna göre doldur; kurulu olmayan bileşeni "kurulu değil" diye bırak. Kategori sütunu TBB
 rehberinin dört kategorisidir.
 
-| ArthurLegal bileşeni | Veri nereye gider | Kategori | Büro kuralı |
+| Arthur bileşeni | Veri nereye gider | Kategori | Büro kuralı |
 |---|---|---|---|
-| Araştırma bağlantısı: mevzuat, içtihat, kurum kararları, Resmî Gazete, yabancı hukuk (modeli resmî kaynaklara bağlayan hat) | Arama ifadesi ArthurLegal araştırma sunucusuna, oradan resmî kaynaklara | Serbest yardımcı | Aramaya müvekkil adı, dosya ayrıntısı ya da karşı taraf yazılmaz; soyut hukuki kavram yazılır |
+| Araştırma bağlantısı: mevzuat, içtihat, kurum kararları, Resmî Gazete, yabancı hukuk (modeli resmî kaynaklara bağlayan hat) | Arama ifadesi Arthur araştırma sunucusuna, oradan resmî kaynaklara | Serbest yardımcı | Aramaya müvekkil adı, dosya ayrıntısı ya da karşı taraf yazılmaz; soyut hukuki kavram yazılır |
 | Masa: Mevzuat ve kararlar, İçtihat ekranları | Aynı | Serbest yardımcı | Aynı |
 | Masa: atıf teyidi | Yapıştırılan metin ekranda kalır; sunucuya yalnız kanun ve madde numarası gider | Serbest yardımcı | "Cümleleri modele kontrol ettir" cümleleri modele gönderir: o adım Sınırlı ve kontrollüdür, müvekkil bilgisi varsa önce ArthurMask |
 | model ile taslak, özet, çeviri (sohbet, Project, masanın Sohbet ekranı) | İçerik modele gider; sağlayıcı Türkiye dışında yerleşiktir (yurt dışına aktarım, Madde 8) | Anonim ya da maskeli veriyle Sınırlı ve kontrollü; maskesiz müvekkil verisiyle güvence yoksa Yasak | ArthurMask varsayılan; çıktı avukat onayından geçer |
 | ArthurMask | Belge bu bilgisayarda maskelenir; modele yalnız etiketli metin gider; gerçek değerler bilgisayarda şifreli kasada | Hassas belgeyle iş Özel güvenceye bağlıdır; ArthurMask o güvencenin bir parçasıdır, tamamı değil | Maskeleme takma adlandırmadır, anonimleştirme değildir: maskeli metin kişisel veri sayılmaya devam edebilir, yurt dışı aktarım analizi yine gerekir. Tarih ve tutar maskelenmez; olaya özgü ayrıntıyı avukat ayrıca kontrol eder |
 | UYAP Dashboard ve `arthur-uyap` | UYAP'a hiçbir şey yazmaz; listeler bilgisayarda şifreli arşivde; modele giden ad, esas numarası ve konu etiketlidir | Dashboard tek başına yapay zekâ kullanımı değildir. modele sabah taraması ya da evrak okutma Özel güvenceye bağlıdır | Evrak okuma avukat onayıyla; son günü avukat hesaplar; dosya içeriği maskesiz modele verilmez |
-| ArthurLegal Hafıza (Beyin) | Kasa bu bilgisayarda; model okuduğu notu sohbete alır | Sınırlı ve kontrollü | Hafızaya müvekkil adı ve dosya ayrıntısı yazılmaz; tercih, üslup ve düzeltme yazılır |
+| Arthur Hafıza (Beyin) | Kasa bu bilgisayarda; model okuduğu notu sohbete alır | Sınırlı ve kontrollü | Hafızaya müvekkil adı ve dosya ayrıntısı yazılmaz; tercih, üslup ve düzeltme yazılır |
 | ArthurTapu: parsel sorgu, kroki, harita | TKGM Parsel Sorgu'nun kamuya açık verisi; malik bilgisi içermez | Serbest yardımcı | Bilgi amaçlıdır, resmî işlemde kullanılmaz |
 | ArthurTapu: tapu kaydı okuma | Kayıt bu bilgisayarda maskelenir | Özel güvenceye bağlı | Müvekkil belgesi gibi işlem görür |
 | Donna ve bağlı uygulamalar (e-posta, takvim) | Bağlı uygulamadaki içerik modele gider | Müvekkil yazışması varsa Özel güvenceye bağlı | Hangi uygulamanın bağlanacağına Yönetici Ortak yazılı karar verir; Donna göndermeden önce sorar |
@@ -165,7 +165,7 @@ ekleme. Şartlar değişebilir: politikaya okunduğu tarihi yaz; o sohbette bağ
   Merkezi'ne göre Team ve Enterprise hesaplarında müşteri veri sorumlusu, yapay zekâ sağlayıcısı veri işleyendir (sağlayıcının
   kendi nitelendirmesi; KVKK bakımından rol somut kullanıma göre belirlenir). Geri bildirim istisnası burada da
   vardır; hesap sahibi üyelerin geri bildirimini Organization settings > Data and Privacy'deki "Rate chats"
-  ayarıyla kapatabilir. ArthurLegal'in önerisi: Özel güvenceye bağlı kullanım en az bu kademede yapılır; yine de
+  ayarıyla kapatabilir. Arthur'un önerisi: Özel güvenceye bağlı kullanım en az bu kademede yapılır; yine de
   KVKK m. 9 dayanağı, alt işleyenler ve saklama süresi büro tarafından ayrıca belgelenir.
 - **Sağlayıcının eğitim taahhüdü yurt dışı aktarım dayanağı değildir.** KVKK m. 9/4-c'deki güvence Kurulun ilan
   ettiği standart sözleşmedir; sağlayıcının kendi veri işleme ekinin bunun yerine geçip geçmediği bu pakette
@@ -209,7 +209,7 @@ diye bırak.
     müvekkile ya da mahkemeye giden metinde yapay zekâ çıktısının kullanıldığı büro içi kayda yazılır (TBB rehberi s. 33).
 - **Madde 6: Doğrulama yükümlülüğü.**
   - Her mevzuat atfı resmî kaynaktan teyit edilir: madde numarası, yürürlük ve maddeye yüklenen içerik.
-  - ArthurLegal'in madde atfı kuralı: madde yazılmadan önce resmî metinden çekilir, dönen künye birebir kullanılır
+  - Arthur'un madde atfı kuralı: madde yazılmadan önce resmî metinden çekilir, dönen künye birebir kullanılır
     ve içerik metinle karşılaştırılır; çekilemeyen madde "UYARI: veri çekilemedi, teyidiniz gerekli" satırıyla
     işaretlenir.
   - Masadaki atıf teyidi numarayı ve başlığı doğrular; içerik uyumu avukatın okumasıyla tamamlanır.
@@ -272,7 +272,7 @@ diye bırak.
   sonucu, onaylayan avukat, tarih. Böylece ilgili kişi m. 11 kapsamında verisinin
   aktarıldığı kişileri sorduğunda cevap kayıttan verilir. Atıf teyitleri için masanın doğrulama kaydı kullanılır (aşağıda).
   Prompt, çıktı ve yüklenen belgeler büronun belirlediği saklama süresi sonunda silinir; kullanım kaydı kalır (TBB
-  rehberi s. 22). Bu bilgisayardaki ArthurLegal kayıtlarının süresi ve elle silme yolu "Verileriniz nereye gider"
+  rehberi s. 22). Bu bilgisayardaki Arthur kayıtlarının süresi ve elle silme yolu "Verileriniz nereye gider"
   sayfasındadır.
 - **Madde 11: Olay müdahalesi.** Yanlış ya da uydurma çıktı dışarı çıktıysa sorumlu avukata hemen bildirilir,
   dosyaya etkisi değerlendirilir, mümkünse düzeltilir, müvekkil menfaati gerektiriyorsa bilgilendirilir. Veri
@@ -284,7 +284,7 @@ diye bırak.
   gibi ifadelerle tanıtmaz; reklam yasağı geçerlidir (Av. K. m. 55).
 - **Madde 13: Eğitim.** Eğitim almayan kişi kritik kullanım yapmaz. Stajyer ve personel avukatın açık talimatı ve
   denetimi olmadan müvekkil verili dosyada yapay zekâ kullanmaz.
-- **Madde 14: Gözden geçirme takvimi.** Aşağıdaki öneri; büro ölçeğine göre değiştirilir. Süreler ArthurLegal'in
+- **Madde 14: Gözden geçirme takvimi.** Aşağıdaki öneri; büro ölçeğine göre değiştirilir. Süreler Arthur'un
   önerisidir, TBB rehberi süre belirlemez.
   - Başlangıçta ve işe girişte: kısa temel eğitim (onaylı araçlar, ArthurMask akışı, atıf teyidi, olay bildirimi).
   - İlk 30 gün: Yönetici Ortak kritik kullanım kayıtlarından örnek seçip gözden geçirir (pilot).

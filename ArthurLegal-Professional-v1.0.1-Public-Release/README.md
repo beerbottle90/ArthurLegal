@@ -1,4 +1,4 @@
-# ArthurLegal Professional (Profesyonel) · TR / AZ / EN
+# Arthur Professional (Profesyonel) · TR / AZ / EN
 
 **Sürüm:** Professional v1.0.1 · **Tarih:** 2026-12-07 · **Lisans:** bkz. [LICENSE](LICENSE)
 **Hedef ortam:** [Claude.ai Projects](https://claude.ai/projects) (web) ve Claude Desktop

@@ -1,4 +1,4 @@
-# Kurulum — ArthurLegal Academician Assistant v1.1.10
+# Kurulum — Arthur Academician Assistant v1.1.10
 
 > Türkçe kurulum rehberi. English → [INSTALLATION.md](INSTALLATION.md)
 >
@@ -17,7 +17,7 @@
 ## Adım 1 — Claude.ai Project oluştur
 
 1. [claude.ai](https://claude.ai) → sol menü → **Projects** → **Create Project**
-2. Proje adı: `ArthurLegal Academician` (veya tercihiniz)
+2. Proje adı: `Arthur Academician` (veya tercihiniz)
 3. Açıklama: `Hukuk akademisyeni araştırma & yazım asistanı`
 
 ## Adım 2 — Custom Instructions'a sistem talimatlarını yapıştır
@@ -62,13 +62,13 @@ Claude.ai → **Settings → Connectors** üzerinden ekleyin:
 
 | Sunucu | Ne için | Zorunlu mu |
 |---|---|---|
-| **ArthurLegal MCP** (`arthurlegal-mcp.fly.dev/mcp`, auth yok; Türkiye `tr_` önekiyle) | TR mevzuat, gerekçe, Yargıtay/Danıştay/AYM, Resmî Gazete, 8 düzenleyici kurum, semantik arşiv; ayrıca 12 yargı çevresi ve DergiPark dâhil 10 doktrin indeksi (`scholar_`) | TR çalışması için evet |
+| **Arthur MCP** (`arthurlegal-mcp.fly.dev/mcp`, auth yok; Türkiye `tr_` önekiyle) | TR mevzuat, gerekçe, Yargıtay/Danıştay/AYM, Resmî Gazete, 8 düzenleyici kurum, semantik arşiv; ayrıca 12 yargı çevresi ve DergiPark dâhil 10 doktrin indeksi (`scholar_`) | TR çalışması için evet |
 | TR Legal MCP (yargi-mcp-pro, OAuth) | Yalnız AİHM, KİK, Sayıştay, Reklam Kurulu, KDK, TBB, HSK | Hayır |
 | **CourtListener** | ABD içtihadı (karşılaştırmalı hukuk) | Hayır |
 | **Fedlex** | İsviçre federal mevzuatı | Hayır |
 | **OpenCaseLaw.ch** | İsviçre içtihadı + doktrin köprüsü | Hayır |
 
-> **Paket kullanmadan doğrudan bağlanmak.** Aynı uç, ArthurLegal paketi yüklemeden herhangi bir MCP
+> **Paket kullanmadan doğrudan bağlanmak.** Aynı uç, Arthur paketi yüklemeden herhangi bir MCP
 > istemcisinde tek başına çalışır (Streamable HTTP, auth yok):
 > - **Claude (claude.ai / Claude Desktop):** Settings → Connectors → Add custom connector, URL `https://arthurlegal-mcp.fly.dev/mcp`
 > - **Claude Code:** `claude mcp add --transport http arthurlegal https://arthurlegal-mcp.fly.dev/mcp`
@@ -83,7 +83,7 @@ Bu, kuralın gereğidir: çekilemeyen bilgi uydurulmak yerine işaretlenir; mode
 
 > **API anahtarı gerekmez.** Crossref, OpenAlex, Semantic Scholar, DOAJ, ORCID ve
 > HUDOC, WebFetch üzerinden anahtarsız kullanılır; AB hukuku (EUR-Lex) WebFetch ile değil,
-> ArthurLegal MCP `eu_` araçlarıyla gelir. Bu paket hiçbir anahtar gömmez.
+> Arthur MCP `eu_` araçlarıyla gelir. Bu paket hiçbir anahtar gömmez.
 
 ## Adım 6 — Dene
 

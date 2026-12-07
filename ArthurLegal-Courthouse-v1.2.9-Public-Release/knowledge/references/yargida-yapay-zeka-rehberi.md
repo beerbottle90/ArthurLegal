@@ -55,4 +55,4 @@ Aşağıdaki ilkeler yukarıdaki kaynaklardan türetilmiş tasarım kurallarıd�
 - 2026/9 sayılı Genelge'nin ve varsa HSK düzenlemelerinin mahkemeye etkisi (metin okunduktan sonra bu rehber güncellenir).
 
 ---
-*Madde kontrolü (27.09.2026, ArthurLegal MCP): AY m. 20, 138, 141; KVKK m. 4, 6, 28; CMK m. 101, 157; 5395 s.K. m. 4. AB metinleri `eu_get_document_text` ile okundu: 32024R1689 (gerekçe 61, Ek III 8(a), m. 2, m. 3(4)); 32026R1744 (m. 1(39)-(40), m. 4). CEPEJ bilgisi Avrupa Konseyi yayın sayfasından alındı. Genelge 2026/9 ve Çerçeve Sözleşme'nin Türkiye durumu doğrulanamadı.*
+*Madde kontrolü (27.09.2026, Arthur MCP): AY m. 20, 138, 141; KVKK m. 4, 6, 28; CMK m. 101, 157; 5395 s.K. m. 4. AB metinleri `eu_get_document_text` ile okundu: 32024R1689 (gerekçe 61, Ek III 8(a), m. 2, m. 3(4)); 32026R1744 (m. 1(39)-(40), m. 4). CEPEJ bilgisi Avrupa Konseyi yayın sayfasından alındı. Genelge 2026/9 ve Çerçeve Sözleşme'nin Türkiye durumu doğrulanamadı.*

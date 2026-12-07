@@ -93,7 +93,7 @@ Dallanma:
 ### Ne bağlı?
 
 Yapılandırılmış ile **çalışan** bağlantı farklıdır; karıştırma.
-- **ArthurLegal MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="4857", madde_no="18")` ve `tr_ictihat_ara(courts=["YARGITAYKARARI"], chamber="H9", query="işe iade geçerli neden")`. Cevap geldiyse ✓.
+- **Arthur MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="4857", madde_no="18")` ve `tr_ictihat_ara(courts=["YARGITAYKARARI"], chamber="H9", query="işe iade geçerli neden")`. Cevap geldiyse ✓.
 - **Yabancı ülke araçları** (`eu_`, `de_`, `uk_` …) — yalnız yurt dışı çalışan/genişleme varsa; önce `status`.
 - **İK/bordro sistemi, belge deposu (Google Drive, SharePoint, Box), Slack** — deneyebiliyorsan dene; deneyemiyorsan ⚪.
 
@@ -102,7 +102,7 @@ Rapor:
 > - ⚪ [Bağlantı] — yapılandırılmış, doğrulanmadı; MCP ayarlarınızdan teyit edin
 > - ✗ [Bağlantı] — yok; [özellik] [manuel yönteme] düşer. [Nasıl bağlanır.] Sonra bağlarsanız `--check-integrations` çalıştırın.
 
-ArthurLegal MCP ✗ ise: "Her madde ve karar atfı 'doğrulanmadı' işaretlenir ve UYARI satırı taşır."
+Arthur MCP ✗ ise: "Her madde ve karar atfı 'doğrulanmadı' işaretlenir ve UYARI satırı taşır."
 
 **Hemen yaz:** `## Who's using this`, `## Available integrations` ve `## Outputs` bölümlerini (şablona göre) profilin ilk bölümünden sonra yaz. `## Outputs` önerisi — avukat: "GİZLİDİR — AVUKATLIK K. m. 36 KAPSAMINDA — DAHİLİ"; avukat olmayan: "ARAŞTIRMA NOTU — AVUKATLA GÖZDEN GEÇİRİN". Başlığın koruma yaratmadığını not et.
 
@@ -133,7 +133,7 @@ Satırları şu doğrulanmış eşiklere göre doldur:
 - **İşyeri sendika temsilcisi** → fesih ancak haklı nedenle ve yazılı, açık, kesin gerekçeyle (6356 s. Kanun m. 24).
 - **Yabancı çalışan** → çalışma izni olmaksızın çalıştırma yasak (6735 s. Kanun m. 6/2).
 - **Her bireysel iş uyuşmazlığı** → alacak, tazminat ve işe iade davalarında arabuluculuk dava şartı; iş kazası ve meslek hastalığı tazminatları hariç (7036 s. Kanun m. 3/1, 3/3).
-- **Yurt dışı satırı** → "[Ülke]: ArthurLegal kaynağı `eu_` / `de_` / … — ilk konuda araştır" ya da "ArthurLegal'da kaynak yok — yerel hukukçu görüşü".
+- **Yurt dışı satırı** → "[Ülke]: Arthur kaynağı `eu_` / `de_` / … — ilk konuda araştır" ya da "Arthur'da kaynak yok — yerel hukukçu görüşü".
 
 Hakkında hiç geçmiş olmayan işyeri için kural uydurma: `[İşyeri: N işçi, geçmiş yok — ilk konuda araştır]`. Liste yüklenmediyse sonunda öner: "Bunu güncelleyebileceğiniz ayrı bir işyeri/eşik tablosu olarak da yazayım mı?"
 
@@ -171,7 +171,7 @@ Hakkında hiç geçmiş olmayan işyeri için kural uydurma: `[İşyeri: N işç
 
 ## Profili yazma
 
-Şablona göre yaz; ana bölümler: taraf modeli, çıkar çatışması kuralı (büro), işyeri/eşik tablosu, işe alım ve fesih tetikleri, yüksek risk bayrakları, eskalasyon, `## Matter workspaces`. Kaynak etiketi: `[ArthurLegal TR — 4857 m. X — GG.AA.YYYY]`.
+Şablona göre yaz; ana bölümler: taraf modeli, çıkar çatışması kuralı (büro), işyeri/eşik tablosu, işe alım ve fesih tetikleri, yüksek risk bayrakları, eskalasyon, `## Matter workspaces`. Kaynak etiketi: `[Arthur TR — 4857 m. X — GG.AA.YYYY]`.
 
 ## Yazdıktan sonra
 

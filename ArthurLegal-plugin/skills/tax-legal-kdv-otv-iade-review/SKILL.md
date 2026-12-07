@@ -116,7 +116,7 @@ user-invocable: true
 - [ ] EPDK lisans bilgileri (lisans kapsam uyumu)
 - [ ] Müşteri sözleşmeleri (ilişkili-bağımsız ayrım)
 
-### 5. ArthurLegal MCP (`tr_`) — emsal arama
+### 5. Arthur MCP (`tr_`) — emsal arama
 
 ```
 # KDV iade reddi davaları
@@ -171,7 +171,7 @@ tr_kurum_karari_ara(
 - **Beklenen tutar:** [TL]
 - **Tavsiye:** İade talep tamamla / İtiraz dilekçesi sun / Dava aç / Bekleme kabul
 - **Süre kalan:** [N gün — dava açılacaksa İYUK m. 7]
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) (Danıştay [N], GİB özelge [N])
+- **Kaynaklar:** Arthur MCP (`tr_`) (Danıştay [N], GİB özelge [N])
 - **KAP:** [N/A / hazırlanıyor]
 - **Reviewer bekleyen:** N adet
 
@@ -182,7 +182,7 @@ tr_kurum_karari_ara(
 [gerekçe + savunma argümanı]
 
 ## Emsal Danıştay kararları
-[ArthurLegal MCP (`tr_`)'den]
+[Arthur MCP (`tr_`)'den]
 
 ## Mali etki ve karar matrisi
 [bekletme / dava / itiraz karşılaştırma]

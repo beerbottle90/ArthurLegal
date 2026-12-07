@@ -1,6 +1,6 @@
 # Profesyonel profili: dört grup, ne yapabilir, nerede durur
 
-Bu dosya ArthurLegal Profesyonel paketinin okurunu anlatır. Asistan her oturumun başında okur.
+Bu dosya Arthur Profesyonel paketinin okurunu anlatır. Asistan her oturumun başında okur.
 
 ## Okur
 

@@ -9,8 +9,8 @@ PIA, ürün ekibiyle yapılan bir konuşmanın kaydıdır: hangi veri, neden, ne
 ## Hukuki çerçeve (önce bunu bil)
 
 - **KVKK:** 6698'de GDPR Art. 35 benzeri genel bir etki değerlendirmesi yükümlülüğü yoktur; Kanun metninde "etki değerlendirmesi" ifadesi geçmez (`tr_mevzuat_icinde_ara(number="6698", query="etki değerlendirmesi")` — yeni değişiklik ihtimaline karşı yeniden tara). PIA burada **iyi uygulama ve ispat aracıdır**: m. 4 ilkelerine uyumu ve m. 12/1'deki "uygun güvenlik düzeyi"ne yönelik tedbirleri belgelemenin düzenli yolu. PIA'yı "kanunen zorunlu" diye sunma.
-- **Kurul:** karar özetleri `tr_semantik_ara(kurum="kvkk", …)` ile aranır (`tr_kurum_karari_ara(kurum="kvkk")` yalnız son sayfaları tarar). Kurum'un yayımladığı rehberler ArthurLegal araçlarında yoktur; bir rehbere dayanacaksan kullanıcıdan teyit iste ve "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.kvkk.gov.tr/" yaz.
-- **AB'ye dönük işleme:** GDPR'ın uygulanıp uygulanmadığını Art. 3'ü çekerek belirle. Uygulanıyorsa veri koruma etki değerlendirmesi (VKED/DPIA) zorunlu olabilir; metni ezberden yazma: `eu_get_document_text(celex="32016R0679", offset=224000)` ile Art. 35–36'yı çek. Çekilen metne göre Art. 35(3) özellikle üç hâli sayar (otomatik işlemeye dayalı, hukuki ya da benzeri önemli etki doğuran sistematik ve kapsamlı değerlendirme; özel kategori ya da mahkûmiyet verisinin büyük ölçekte işlenmesi; kamuya açık alanın büyük ölçekte sistematik izlenmesi); Art. 35(4) denetim makamlarının listelerini, Art. 35(7) asgari içeriği, Art. 36 yüksek kalıntı riskte önceden danışmayı düzenler `[ArthurLegal EU — CELEX 32016R0679 — 26.10.2026]`. Üye devlet listeleri ve uygulaması için ilgili ülke aracı (`de_gesetz_ara`, `nl_search_legislation`, `at_search_legislation`, `ie_search_acts` …); İngiltere `uk_search_legislation`. Listede olmayan ülke: "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+- **Kurul:** karar özetleri `tr_semantik_ara(kurum="kvkk", …)` ile aranır (`tr_kurum_karari_ara(kurum="kvkk")` yalnız son sayfaları tarar). Kurum'un yayımladığı rehberler Arthur araçlarında yoktur; bir rehbere dayanacaksan kullanıcıdan teyit iste ve "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.kvkk.gov.tr/" yaz.
+- **AB'ye dönük işleme:** GDPR'ın uygulanıp uygulanmadığını Art. 3'ü çekerek belirle. Uygulanıyorsa veri koruma etki değerlendirmesi (VKED/DPIA) zorunlu olabilir; metni ezberden yazma: `eu_get_document_text(celex="32016R0679", offset=224000)` ile Art. 35–36'yı çek. Çekilen metne göre Art. 35(3) özellikle üç hâli sayar (otomatik işlemeye dayalı, hukuki ya da benzeri önemli etki doğuran sistematik ve kapsamlı değerlendirme; özel kategori ya da mahkûmiyet verisinin büyük ölçekte işlenmesi; kamuya açık alanın büyük ölçekte sistematik izlenmesi); Art. 35(4) denetim makamlarının listelerini, Art. 35(7) asgari içeriği, Art. 36 yüksek kalıntı riskte önceden danışmayı düzenler `[Arthur EU — CELEX 32016R0679 — 26.10.2026]`. Üye devlet listeleri ve uygulaması için ilgili ülke aracı (`de_gesetz_ara`, `nl_search_legislation`, `at_search_legislation`, `ie_search_acts` …); İngiltere `uk_search_legislation`. Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
 ## Destination check
 
@@ -77,7 +77,7 @@ Profildeki örnek PIA yapısını kullan; yoksa aşağıdaki varsayılan. Başa 
 ## ⚠️ İnceleyen notu
 - **Önceki çıktılar:** [triage/PIA/DPA — tarih ve sonuç / soğuk başlangıç]
 - **Rejimler:** KVKK [+ GDPR Art. 35 — zorunlu / değil] [+ sektör]
-- **Kaynaklar:** ArthurLegal MCP — [madde, Kurul kararı]; doğrulanamayan: [liste]
+- **Kaynaklar:** Arthur MCP — [madde, Kurul kararı]; doğrulanamayan: [liste]
 - **Tartışmalı noktalar:** [liste]
 
 ## Yönetici özeti
@@ -161,7 +161,7 @@ Her uyumsuzluğu bayrakla; biri lansmandan önce değişmeli.
 
 Açık "evet" olmadan sunuma yönlendirme.
 
-## ArthurLegal MCP
+## Arthur MCP
 
 ```
 tr_mevzuat_madde_getir(number="6698", madde_no=["3","4","5","6","7","9","10","11","12","16"])
@@ -173,7 +173,7 @@ tr_mevzuat_madde_getir(number="6563", madde_no=["6","8"])
 eu_get_document_text(celex="32016R0679", offset=224000)    ← Art. 35–36; Art. 3 (uygulama alanı) ≈ offset 156000; Art. 6 ve 9 ikisinin arasında
 ```
 
-Dönen kararın künyesini birebir kullan; karar numarası ezberden yazılmaz. Çekilemeyen madde için "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/". Atıf etiketi: `[ArthurLegal TR — 6698 m. X — GG.AA.YYYY]`, `[ArthurLegal EU — CELEX … — GG.AA.YYYY]`, ezberden gelen için `[model bilgisi — doğrula]`, kullanıcıdan gelen için `[kullanıcı verdi]`; etiketleri silme ya da birleştirme.
+Dönen kararın künyesini birebir kullan; karar numarası ezberden yazılmaz. Çekilemeyen madde için "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/". Atıf etiketi: `[Arthur TR — 6698 m. X — GG.AA.YYYY]`, `[Arthur EU — CELEX … — GG.AA.YYYY]`, ezberden gelen için `[model bilgisi — doğrula]`, kullanıcıdan gelen için `[kullanıcı verdi]`; etiketleri silme ya da birleştirme.
 
 ## Kapanış
 

@@ -86,9 +86,9 @@ Bu skill **eksiksiz tarama vaat etmez**. Erişilebilen kaynaklar sınırlıdır:
 
 | Erişilebilir | Erişilemez (manuel) |
 |---|---|
-| ArthurLegal MCP `scholar_` (DergiPark, DOAJ, OpenAlex, HAL, SciELO, Dialnet, OpenAIRE, Law Review Commons; DOI için Crossref ve Unpaywall), Semantic Scholar | Lexpera, Kazancı, Jurix, Legalbank |
-| AB hukuku (ArthurLegal MCP `eu_`), HUDOC | HeinOnline, Westlaw, LexisNexis, Beck-online |
-| ArthurLegal MCP (`tr_`), CourtListener, Fedlex, OpenCaseLaw.ch | Basılı monografiler, kütüphane katalogları |
+| Arthur MCP `scholar_` (DergiPark, DOAJ, OpenAlex, HAL, SciELO, Dialnet, OpenAIRE, Law Review Commons; DOI için Crossref ve Unpaywall), Semantic Scholar | Lexpera, Kazancı, Jurix, Legalbank |
+| AB hukuku (Arthur MCP `eu_`), HUDOC | HeinOnline, Westlaw, LexisNexis, Beck-online |
+| Arthur MCP (`tr_`), CourtListener, Fedlex, OpenCaseLaw.ch | Basılı monografiler, kütüphane katalogları |
 
 **Türk hukuk doktrininin büyük kısmı basılı monografilerde ve abonelik veritabanlarındadır
 ve buradan taranamaz;** DergiPark'ta yalnız `scholar_list_sources`'un saydığı doğrulanmış
@@ -99,7 +99,7 @@ ifadesini **kullanma**.
 
 1. Anahtar kelimeleri TR ve EN (ve gerekiyorsa DE/FR) olarak kur. Hukuk terimlerinin
    çevirisi fonksiyonel olmalı (örn. *Treu und Glauben* ↔ dürüstlük kuralı).
-2. Önce ArthurLegal MCP `scholar_search_legal_scholarship` ile ara (Türk hukuku için `jurisdiction="TR"`,
+2. Önce Arthur MCP `scholar_search_legal_scholarship` ile ara (Türk hukuku için `jurisdiction="TR"`,
    sorgu Türkçe); araç uygun dizinleri (DergiPark, DOAJ, OpenAlex, HAL, SciELO ...) seçer ve
    hangilerini sorguladığını `sources_queried` ile söyler. Boşluk kalırsa OpenAlex / Semantic Scholar / Crossref.
 3. Atıf grafiğini kullan: en çok atıf alan eserler = muhtemel temel eserler.

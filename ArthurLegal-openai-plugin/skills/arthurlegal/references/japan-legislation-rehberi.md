@@ -1,6 +1,6 @@
 # Japonya Mevzuatı — Kullanım Rehberi (v1.7.0)
 
-> **Birincil yol ArthurLegal MCP `jp_` araçlarıdır** (`jp_search_laws`, `jp_list_laws`, `jp_get_law`,
+> **Birincil yol Arthur MCP `jp_` araçlarıdır** (`jp_search_laws`, `jp_list_laws`, `jp_get_law`,
 > `jp_get_law_text`, `jp_get_article`; ayrıntı `japan-egov-api-rehberi.md`). Bu rehber İngilizce çeviri
 > (JLT), mahkeme kararı ve web erişimi yedeği içindir.
 >

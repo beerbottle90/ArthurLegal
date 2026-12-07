@@ -38,7 +38,7 @@ G: [Veri 2]         H: [Veri 2 _src]     I: [Veri 2 Verified]
 
 Görünür değer hücresine, `_src` içeriğini taşıyan bir **yorum** (comment) ekle —
 fareyle üzerine gelince alıntı görünür. `openpyxl` ile:
-`cell.comment = Comment(alinti_ve_konum, "ArthurLegal")`.
+`cell.comment = Comment(alinti_ve_konum, "Arthur")`.
 
 ## Renk kodu — durum
 

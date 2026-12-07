@@ -1,6 +1,6 @@
 # Mahkeme Türü Profili — İdare ve Vergi Mahkemeleri
 
-> `mahkeme-profili.md` ile birlikte okunur; ayrıntı için `iyuk-rehberi.md`, `vergi-yargisi-rehberi.md`, `yurutmenin-durdurulmasi-rehberi.md`. Madde numaraları 27.09.2026'da ArthurLegal MCP ile çekilen metne dayanır; karar gövdesine girmeden önce yeniden çekilir.
+> `mahkeme-profili.md` ile birlikte okunur; ayrıntı için `iyuk-rehberi.md`, `vergi-yargisi-rehberi.md`, `yurutmenin-durdurulmasi-rehberi.md`. Madde numaraları 27.09.2026'da Arthur MCP ile çekilen metne dayanır; karar gövdesine girmeden önce yeniden çekilir.
 
 ## Kim kullanır
 
@@ -95,4 +95,4 @@ Süreler tebliğ, yayın veya ilan tarihini izleyen günden işler; son gün tat
 - Yoğun dosya türleri (imar, kamu görevlisi, vergi cezası): [DOLDUR]
 
 ---
-*Madde kontrolü (27.09.2026, ArthurLegal MCP): 2576 s.K. m. 5, 6, 7; 2575 s.K. m. 24; İYUK m. 2, 3, 5, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 20, 20/A, 24, 27, 28, 31, 32, 45, 46, 61, ek m. 1; VUK m. 377, 378; 6183 s.K. m. 58; KVKK m. 6; 7201 s.K. m. 7/a.*
+*Madde kontrolü (27.09.2026, Arthur MCP): 2576 s.K. m. 5, 6, 7; 2575 s.K. m. 24; İYUK m. 2, 3, 5, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 20, 20/A, 24, 27, 28, 31, 32, 45, 46, 61, ek m. 1; VUK m. 377, 378; 6183 s.K. m. 58; KVKK m. 6; 7201 s.K. m. 7/a.*

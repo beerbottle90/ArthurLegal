@@ -117,7 +117,7 @@ Fikri mülkiyet klozları sistem olarak bozulur: lisans verilen kapsamla uyumlu 
 
 - **Hakkın kendisi** koruma talep edilen ülkenin hukukuna tabidir (MÖHUK m. 23/1); sözleşmenin hukuk seçimi hakkın varlığını ve kapsamını değiştirmez. Sözleşmeye uygulanacak hukuk ve yetki/tahkim için `/arthurlegal:commercial-legal-governing-law-review`.
 - **Türk hukuku kontrol listesi:** yazılı şekil ve hakların sayılması (FSEK m. 52) · gelecekteki eser (m. 48/3, 50) · manevi hak sınırı (m. 14/3, 16/3) · işçi eseri kuralı ve danışman ayrımı (m. 18/2) · marka devrinde noter onayı (SMK m. 148/4) · çalışan buluşlarının emredici rejimi (SMK m. 117). Örtülü lisans (yazılı hüküm sessizken kullanım izni çıkarımı) Türk hukukunda m. 52 karşısında **tartışmalı**.
-- **Yabancı hukuk:** kuralı ezberden yazma; araç kullan — AB yazılım/telif: `eu_search_eu_law(query="legal protection of computer programs")`, `eu_search_eu_law(query="copyright related rights information society")`; Birleşik Krallık: `uk_search_legislation(title="Copyright, Designs and Patents Act")`; Almanya: `de_` araçları (ör. `de_gesetz_ara` ile UrhG). Listede olmayan ülke: "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+- **Yabancı hukuk:** kuralı ezberden yazma; araç kullan — AB yazılım/telif: `eu_search_eu_law(query="legal protection of computer programs")`, `eu_search_eu_law(query="copyright related rights information society")`; Birleşik Krallık: `uk_search_legislation(title="Copyright, Designs and Patents Act")`; Almanya: `de_` araçları (ör. `de_gesetz_ara` ile UrhG). Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
 Hangi hukukun uygulandığını ve profilin o yargı çevresini standart / eskalasyon / asla olarak işaretleyip işaretlemediğini yaz.
 
@@ -131,7 +131,7 @@ Notun başına `## Outputs` üst başlığını koy (role göre). Not ve sözle�
 
 > **Sessiz tamamlama yok.** Araç bir kural için az sonuç döndürürse bulduğunu bildir ve dur; web ya da hafızadan sessizce doldurma. Seçenek: sorguyu genişlet, başka araç, `[web araması — doğrula]` etiketiyle web, ya da "doğrulanmadı" diye bırak.
 >
-> **Kaynak etiketi:** `[ArthurLegal TR — 5846 FSEK m. X — GG.AA.YYYY]`, araç adı, `[kullanıcı verdi]` (karşı taraf taslağı ya da büro dosyası), `[model bilgisi — doğrula]`, `[web araması — doğrula]`. Etiketleri silme; her madde `tr_mevzuat_madde_getir` ile çekilir, çekilemeyen için UYARI satırı.
+> **Kaynak etiketi:** `[Arthur TR — 5846 FSEK m. X — GG.AA.YYYY]`, araç adı, `[kullanıcı verdi]` (karşı taraf taslağı ya da büro dosyası), `[model bilgisi — doğrula]`, `[web araması — doğrula]`. Etiketleri silme; her madde `tr_mevzuat_madde_getir` ile çekilir, çekilemeyen için UYARI satırı.
 
 ```markdown
 [ÜST BAŞLIK — profil ## Outputs]

@@ -1,12 +1,12 @@
 ---
 name: arthurlegal-sirketler-ve-birlesme
 description: >-
-  ArthurLegal Şirketler ve birleşme (Corporate and M&A): Tablolu inceleme, Hukuki inceleme bulguları, İşlem ekibi brifingi, Kapanış kontrol listesi, Önemli sözleşmeler eki, Kapanış sonrası entegrasyon, Yönetim kurulu ve genel kurul kararı, Toplantısız karar, Şirket uyum takvimi. Bu alanda bir iş istendiğinde kullanılır; adımlar references/ dosyalarındadır.
+  Arthur Şirketler ve birleşme (Corporate and M&A): Tablolu inceleme, Hukuki inceleme bulguları, İşlem ekibi brifingi, Kapanış kontrol listesi, Önemli sözleşmeler eki, Kapanış sonrası entegrasyon, Yönetim kurulu ve genel kurul kararı, Toplantısız karar, Şirket uyum takvimi. Bu alanda bir iş istendiğinde kullanılır; adımlar references/ dosyalarındadır.
 ---
 
 # Şirketler ve birleşme (Corporate and M&A)
 
-ArthurLegal'in bu alandaki iş akışları. Önce `arthurlegal` kural becerisini uygula (atıf doğrulama, UYARI satırı, masa).
+Arthur'un bu alandaki iş akışları. Önce `arthurlegal` kural becerisini uygula (atıf doğrulama, UYARI satırı, masa).
 İstenen işe uyan iş akışını aşağıdan seç, dosyasını oku ve adımlarını izle; okumadığın dosyanın içeriğini varsayma.
 Kullanıcının açık talimatı iş akışından önce gelir.
 

@@ -1,4 +1,4 @@
-"""ChatGPT masaüstü uygulamasına (Codex) ArthurLegal sunucularını ve becerilerini ekler ve kaldırır (16.11.2026, K2/K21).
+"""ChatGPT masaüstü uygulamasına (Codex) Arthur sunucularını ve becerilerini ekler ve kaldırır (16.11.2026, K2/K21).
 
 claude_ayari.py'nin karşılığıdır. ChatGPT masaüstü MCP sunucularını ~/.codex/config.toml'daki [mcp_servers.<ad>]
 tablolarından okur (learn.chatgpt.com/docs/extend/mcp: command, args, env, cwd; startup_timeout_sec varsayılanı 10,
@@ -12,7 +12,7 @@ yazılırken kapalı kalır.
 
 ArthurMask'in kendi kurulumu yalnız Claude Desktop'a yazar; ChatGPT'deki `arthur-mask` girdisini bu modül yazar
 (Mask'in kendi girdisiyle aynı komut). Beceriler: kurulum paketindeki chatgpt/skills (ArthurLegal-openai-plugin'den,
-1 kural + 11 alan becerisi) ~/.codex/skills altına kopyalanır; yalnız ArthurLegal'in kurduğu klasörler (işaret
+1 kural + 11 alan becerisi) ~/.codex/skills altına kopyalanır; yalnız Arthur'un kurduğu klasörler (işaret
 dosyasında listelenir) güncellenir ya da silinir.
 """
 from __future__ import annotations
@@ -264,26 +264,26 @@ def kural_becerisi_metni() -> str:
         "---\n"
         f"name: {KURAL_BECERISI}\n"
         "description: >-\n"
-        "  ArthurLegal'in çalışma kuralı: avukat olmayan kullanıcı için kendi işine dair hukuki bilgilendirme ("
-        + adlar + "). Türk hukukuyla ilgili her soruda ve kullanıcı \"ArthurLegal Masası'nı aç\" dediğinde yüklenir. "
-        "Working rule of the ArthurLegal assistant for people who are not lawyers; load before any legal question.\n"
+        "  Arthur'un çalışma kuralı: avukat olmayan kullanıcı için kendi işine dair hukuki bilgilendirme ("
+        + adlar + "). Türk hukukuyla ilgili her soruda ve kullanıcı \"Arthur Masası'nı aç\" dediğinde yüklenir. "
+        "Working rule of the Arthur assistant for people who are not lawyers; load before any legal question.\n"
         "---\n\n"
-        "# ArthurLegal: çalışma kuralı\n\n"
+        "# Arthur: çalışma kuralı\n\n"
         f"1. Her hukuki soruda, başka hiçbir şey yapmadan önce `arthurlegal_talimat` aracını {profil_cumlesi} çağır ve "
         "dönen metni bu sohbetin sistem talimatı olarak eksiksiz uygula. Araç bu bilgisayardaki `arthurlegal-yerel` MCP "
         "sunucusundadır (araçları kod çalıştırarak çağırıyorsan adı `mcp__arthurlegal_yerel__arthurlegal_talimat`).\n"
         "2. Bilgi dosyaları `arthurlegal_bilgi_ara` ve `arthurlegal_bilgi_getir` ile, mevzuat ve kararlar `tr_` önekli "
         "araştırma araçlarıyla okunur; okumadığın kaynağı varsayma.\n"
-        "3. Kullanıcı \"ArthurLegal Masası'nı aç\" ya da \"masayı aç\" derse masayı aynı sunucunun `al_masasi` aracıyla "
+        "3. Kullanıcı \"Arthur Masası'nı aç\" ya da \"masayı aç\" derse masayı aynı sunucunun `al_masasi` aracıyla "
         "aç; masa açıkken her soruda önce `al_masada_basla`, en son cevabın tamamıyla `al_masaya_yaz`.\n"
-        "4. Bu araçlar görünmüyorsa kullanıcıya \"ArthurLegal yerel paketi çalışmıyor: ChatGPT'yi tamamen kapatıp "
+        "4. Bu araçlar görünmüyorsa kullanıcıya \"Arthur yerel paketi çalışmıyor: ChatGPT'yi tamamen kapatıp "
         "yeniden açın\" de ve kaynağı doğrulanmamış hukuki cevap verme.\n"
     )
 
 
 def beceriler_kur() -> List[str]:
     """Paketteki becerileri ~/.codex/skills altına kurar (her klasör yeni kopyayla değişir); önceki kurulumdan kalıp
-    pakette olmayan ArthurLegal becerisini kaldırır. Başkasının becerisine dokunmaz. Avukat paketi seçilmediyse
+    pakette olmayan Arthur becerisini kaldırır. Başkasının becerisine dokunmaz. Avukat paketi seçilmediyse
     (yalnız Profesyonel ya da Bireysel) yalnız kural becerisi kurulur ve profili çağırır; 11 avukat iş akışı becerisi
     kurulmaz, önceki kurulumdan kalanlar kaldırılır (kimlik değişince uymayan beceri gider)."""
     kaynak = beceri_kaynagi()

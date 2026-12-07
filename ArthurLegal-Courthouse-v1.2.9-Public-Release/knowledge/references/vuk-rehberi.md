@@ -91,7 +91,7 @@
 - Mükellefler vergi durumları ve uygulama bakımından tereddüt ettikleri hususlarda Gelir İdaresi Başkanlığından veya yetkili kıldığı makamlardan yazıyla izahat isteyebilir; Başkanlık özelge ile cevap verebilir veya sirküler yayımlayabilir; özelgeler vergi mahremiyeti gözetilerek internette yayımlanır (m. 413).
 - Yazılı yanlış izahat hâlinde vergi cezası kesilmez ve gecikme faizi hesaplanmaz (m. 369/1). Özelgenin somut olaya uyup uymadığı dosyadaki özelge metni ve başvuru yazısıyla karşılaştırılarak değerlendirilir.
 
-## ArthurLegal MCP (`tr_`) ile çekme
+## Arthur MCP (`tr_`) ile çekme
 
 ```
 tr_mevzuat_madde_getir(number="213", madde_no=["359", "367"])   # VUK kaçakçılık ve kovuşturma
@@ -110,4 +110,4 @@ tr_mevzuat_madde_getir(number="2577", madde_no="7")              # İYUK dava a�
 
 ---
 
-*Madde kontrolü (27.09.2026, ArthurLegal MCP): VUK m. 1, 3, 8, 19, 20, 21, 22, 23, 29, 30, mükerrer 30, 114, 116, 124, 134, 140, 253, 331, 341, 344, 352, 353, 359, 367, 369, 370, 371, 374, 376, 377, 378, 413, ek m. 1, ek m. 11; İYUK m. 7. Önceki sürümdeki "m. 369 — Mukteza", "m. 376 — Pişmanlık", "Beyan (m. 116 vd.)", "m. 359 — 3-5 yıl hapis", "inceleme süresi 6 ay" ve "TCK m. 281 ile saklama süresinin uzaması" ifadeleri metinle örtüşmediği için düzeltildi veya kaldırıldı.*
+*Madde kontrolü (27.09.2026, Arthur MCP): VUK m. 1, 3, 8, 19, 20, 21, 22, 23, 29, 30, mükerrer 30, 114, 116, 124, 134, 140, 253, 331, 341, 344, 352, 353, 359, 367, 369, 370, 371, 374, 376, 377, 378, 413, ek m. 1, ek m. 11; İYUK m. 7. Önceki sürümdeki "m. 369 — Mukteza", "m. 376 — Pişmanlık", "Beyan (m. 116 vd.)", "m. 359 — 3-5 yıl hapis", "inceleme süresi 6 ay" ve "TCK m. 281 ile saklama süresinin uzaması" ifadeleri metinle örtüşmediği için düzeltildi veya kaldırıldı.*

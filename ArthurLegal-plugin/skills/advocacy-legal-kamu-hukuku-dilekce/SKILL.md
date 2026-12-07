@@ -61,15 +61,15 @@ Talep şart, otomatik gelmez. **İki şart birlikte:**
 2. **Açıkça hukuka aykırılık:** en güçlü iptal sebebi.
 → Dilekçede ayrı başlık. (İYUK m.20/A ivedi yargılamada YD rejimi özeldir — tek dilekçe, kısa süreler.)
 
-## ADIM 4 — Emsal (ArthurLegal MCP (`tr_`))
+## ADIM 4 — Emsal (Arthur MCP (`tr_`))
 
 ```
 tr_ictihat_ara(query="<konu> iptal yürütmenin durdurulması",
   chamber="13. Daire" /* EPDK/Rekabet */ veya "10. Daire"/"14. Daire" /* ÇED/çevre */,
   date_from="2022-01-01")
-tr_kurum_karari_ara (kurum="rekabet") / tr_kurum_karari_ara (kurum="kvkk")  /* kurum birincil; KİK kararları ArthurLegal MCP'de YOK: kullanıcıya söyle, karar metnini iste */
+tr_kurum_karari_ara (kurum="rekabet") / tr_kurum_karari_ara (kurum="kvkk")  /* kurum birincil; KİK kararları Arthur MCP'de YOK: kullanıcıya söyle, karar metnini iste */
 ```
-Yalnızca çekileni dilekçeye işle: `[ArthurLegal TR — Danıştay 13.D — Esas/Karar — GG.AA.YYYY]`.
+Yalnızca çekileni dilekçeye işle: `[Arthur TR — Danıştay 13.D — Esas/Karar — GG.AA.YYYY]`.
 
 ## ADIM 5 — İdari dava dilekçesi taslağı (İYUK m.3 zorunlu unsurlar)
 
@@ -91,7 +91,7 @@ I. OLAYLAR (idari süreç kronolojisi, işlemin tarif ve tarih/sayısı)
 II. HUKUKA AYKIRILIK NEDENLERİ
   A. Yetki yönünden  B. Şekil/usul yönünden (savunma hakkı/gerekçe)
   C. Sebep yönünden  D. Konu yönünden  E. Maksat yönünden
-  [her biri + emsal: [ArthurLegal TR — Danıştay …]]
+  [her biri + emsal: [Arthur TR — Danıştay …]]
 
 III. YÜRÜTMENİN DURDURULMASI (İYUK m.27)
   1. Telafisi güç/imkansız zarar [somut: üretim/lisans/gelir]
@@ -100,7 +100,7 @@ III. YÜRÜTMENİN DURDURULMASI (İYUK m.27)
 IV. [TAM YARGI — varsa zarar kalemleri ve hesap]
 
 HUKUKİ SEBEPLER   : 2577 İYUK, 6446 EPDK/Elektrik Piyasası K., 2872 Çevre K.,
-                    ilgili yönetmelikler `[ArthurLegal TR — GG.AA.YYYY]`
+                    ilgili yönetmelikler `[Arthur TR — GG.AA.YYYY]`
 DELİLLER          : Dava konusu işlem ve tebliği (EK), idari dosya (m.20 ara kararı
                     ile celbi talebi), bilirkişi, keşif, her tür yasal delil.
 
@@ -132,7 +132,7 @@ EKLER: 1. Vekaletname  2. İşlem/tebliğ örneği  3. ...
 - **Görevli mahkeme:** [tespit] (gerekçe) `[review]`
 - **Süre:** son tarih GG.AA.YYYY (kalan N gün) — [60/30/15/AYM 30] 🔴/🟠/🟡
 - **Yürütmeyi durdurma:** [evet — gerekçe]
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) [✓/✗]; ArthurLegal MCP (`tr_`) (Danıştay/kurum) [✓ N / ✗]
+- **Kaynaklar:** Arthur MCP (`tr_`) [✓/✗]; Arthur MCP (`tr_`) (Danıştay/kurum) [✓ N / ✗]
 - **Onay:** dış idari avukat + [Baş Hukuk Müşaviri] şart
 
 ## Dilekçe taslağı

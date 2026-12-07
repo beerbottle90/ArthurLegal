@@ -42,7 +42,7 @@ Vergi yargısı idari yargı usulüyle (İYUK) yürür; esasta VUK + ilgili verg
 ## Adımlar
 
 1. VUK + ilgili vergi kanunu maddelerini MCP'den çek, atıf et.
-2. Danıştay (vergi dava daireleri / VDDK) emsali ArthurLegal MCP (`tr_`)'den; yoksa "emsal teyidi gerekir".
+2. Danıştay (vergi dava daireleri / VDDK) emsali Arthur MCP (`tr_`)'den; yoksa "emsal teyidi gerekir".
 3. Usul ve esas itirazlarını ayrı değerlendir; iptal/ret gerekçesini ayrı kur.
 
 ## İnceleyen notu

@@ -77,7 +77,7 @@ Not: Bugünkü düzende Danıştayın bozma kararına uyma veya ısrar kararın�
 
 Israr üzerine verilen İDDK ve VDDK kararlarına uyulması zorunludur (İYUK m. 50/5).
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 `tr_ictihat_ara` idari yargıda yalnız **Danıştay** kararlarını getirir. İdare mahkemesi ve
 bölge idare mahkemesi (BİM) kararları bu araçta **yoktur**: sonuç çıkmaması "karar yok"
@@ -112,4 +112,4 @@ tr_ictihat_ara(
 - [İYUK rehberi](iyuk-rehberi.md)
 - [ÇED rehberi](ced-rehberi.md)
 - [Yürütmenin durdurulması rehberi](yurutmenin-durdurulmasi-rehberi.md)
-- [ArthurLegal MCP TR rehberi](yargi-mcp-rehberi.md)
+- [Arthur MCP TR rehberi](yargi-mcp-rehberi.md)

@@ -138,7 +138,7 @@ Yalnız değişeni göster; hükme dokunmayan değişiklikleri tamamen atla.
 
 Hüküm ana sözleşmeden sonra hiç değişmediyse: "Bu hüküm hiçbir değişiklikle değiştirilmemiştir. Ana metin geçerlidir. m. [X.X], ana sözleşme, [tarih]."
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_madde_getir(number="6098", madde_no=["13","17","19","23","133","205"])
@@ -146,7 +146,7 @@ tr_mevzuat_madde_getir(number="5070", madde_no="5")
 tr_mevzuat_icinde_ara(number="6102", query="külli halefiyet")
 ```
 
-Atıf etiketi: `[ArthurLegal TR — 6098 m. X — GG.AA.YYYY]`. Çekilemeyen madde: "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/".
+Atıf etiketi: `[Arthur TR — 6098 m. X — GG.AA.YYYY]`. Çekilemeyen madde: "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/".
 
 ## Kapanış
 

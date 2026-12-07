@@ -1,6 +1,6 @@
 # Atıf
 
-## ArthurLegal Courthouse Assistant v1.2.9
+## Arthur Courthouse Assistant v1.2.9
 
 - **Author** (kod & içerik üretimi): Claude (Anthropic) — Opus 4.8 (`claude-opus-4-8`)
 - **Designer** (proje tasarımı & domain bilgisi): Ertuğ Demir
@@ -8,11 +8,11 @@
 
 ## Türetme notu
 
-Bu paket, ArthurLegal **Law-Firm** ve **Corporate** paketlerinin iskeletinden türetilmiştir; ortak dokümanlar (usul referansları, atıf disiplini, MCP entegrasyon rehberleri) o paketlerden devralınmıştır. Türk hukuku entegrasyonu ArthurLegal MCP'nin Türkiye backend'i [`arthur-tr-hukuk-mcp`](https://github.com/beerbottle90/arthurlegal-mcp/tree/master/arthur-tr-hukuk-mcp) (MIT) üzerinden çalışır; uç bilgisi [saidsurucu](https://github.com/saidsurucu)'nun yargi-mcp ve mevzuat-mcp projelerinden (MIT) alınmıştır. Ancak konumsal çerçeve **savunucu/taraf-vekili** perspektifinden **yargısal/tarafsız** perspektife çevrilmiştir — bu, Courthouse'u ayrı bir ürün hattı yapan temel farktır.
+Bu paket, Arthur **Law-Firm** ve **Corporate** paketlerinin iskeletinden türetilmiştir; ortak dokümanlar (usul referansları, atıf disiplini, MCP entegrasyon rehberleri) o paketlerden devralınmıştır. Türk hukuku entegrasyonu Arthur MCP'nin Türkiye backend'i [`arthur-tr-hukuk-mcp`](https://github.com/beerbottle90/arthurlegal-mcp/tree/master/arthur-tr-hukuk-mcp) (MIT) üzerinden çalışır; uç bilgisi [saidsurucu](https://github.com/saidsurucu)'nun yargi-mcp ve mevzuat-mcp projelerinden (MIT) alınmıştır. Ancak konumsal çerçeve **savunucu/taraf-vekili** perspektifinden **yargısal/tarafsız** perspektife çevrilmiştir — bu, Courthouse'u ayrı bir ürün hattı yapan temel farktır.
 
 ## ArthurMask kurulum dosyası (Courthouse v1.0.2)
 
-ArthurMask, ArthurLegal GitHub'daki [`arthur-mask` sürümüne](https://github.com/beerbottle90/ArthurLegal/releases/tag/arthur-mask) eklenen `ArthurMask-Kurulum.exe` kurulum
+ArthurMask, Arthur'un GitHub'daki [`arthur-mask` sürümüne](https://github.com/beerbottle90/ArthurLegal/releases/tag/arthur-mask) eklenen `ArthurMask-Kurulum.exe` kurulum
 dosyasıyla dağıtılan yerel gizlilik kapısıdır. ArthurMask'in kendisi bu paketle aynı
 **ArthurLegal Proprietary Non-Commercial License** kapsamındadır: açık kaynak, ticari olmayan kullanım; bağlayıcı metin [LICENSE](LICENSE) dosyasıdır. Kaynak kodu
 [beerbottle90/arthur-mask](https://github.com/beerbottle90/arthur-mask) adresinde incelenebilir.
@@ -44,7 +44,7 @@ birlikte gelir ve kaldırılamaz.
 
 ## Tapu-kadastro verisi
 
-- **TKGM Parsel Sorgu** (`parselsorgu.tkgm.gov.tr`) — herkese açık parsel verisi (bilgi amaçlı; malik, şerh, rehin içermez), ArthurLegal Tapu (`tkgm-mcp`, MIT) üzerinden canlı ve hız sınırlı; tasarım: `arthurlegal-mcp/tkgm-mcp/docs/MANIFESTO.md`.
+- **TKGM Parsel Sorgu** (`parselsorgu.tkgm.gov.tr`) — herkese açık parsel verisi (bilgi amaçlı; malik, şerh, rehin içermez), ArthurTapu (`tkgm-mcp`, MIT) üzerinden canlı ve hız sınırlı; tasarım: `arthurlegal-mcp/tkgm-mcp/docs/MANIFESTO.md`.
 - **OpenStreetMap Nominatim** — yer adı araması (`tkgm_yer_bul`); © OpenStreetMap katkıcıları, ODbL.
 
 ## Lisans

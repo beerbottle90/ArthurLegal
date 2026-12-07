@@ -51,7 +51,7 @@ Kullanıcı şunları sağlamalı (eksikse iste, varsayma):
 3. **Savunma** — davalının savunması ve karşı talepleri.
 4. **Uyuşmazlık konusu** — tarafların üzerinde anlaştığı ve çekiştiği noktalar ayrı ayrı.
 5. **Deliller ve değerlendirilmesi** — her delil için: ne ispatlıyor, çekişme var mı (HMK m. 187), ispat yükü kimde (HMK m. 190). Bilirkişi raporu varsa: rapor sonucu + itirazların karşılanması.
-6. **Gerekçe** — uygulanacak norm (MCP'den `[ArthurLegal TR — kanun m. X — GG.AA.YYYY]`) + varsa emsal içtihat (`[ArthurLegal TR — kurum — Esas/Karar — GG.AA.YYYY]`) + somut olaya uygulama. **İki yönlü:** kabul gerekçesi ile ret gerekçesi ayrı ayrı kurulur; hangisinin daha güçlü olduğunu hâkim takdir eder.
+6. **Gerekçe** — uygulanacak norm (MCP'den `[Arthur TR — kanun m. X — GG.AA.YYYY]`) + varsa emsal içtihat (`[Arthur TR — kurum — Esas/Karar — GG.AA.YYYY]`) + somut olaya uygulama. **İki yönlü:** kabul gerekçesi ile ret gerekçesi ayrı ayrı kurulur; hangisinin daha güçlü olduğunu hâkim takdir eder.
 7. **Hüküm (iskelet)** — HMK m. 297/1-ç (hüküm sonucu, yargılama giderleri, avansın iadesi, kanun yolu ve süresi) ve m. 297/2 (her talep hakkında sıra numaralı, açık hüküm) unsurları: talep kalemleri tek tek, vekâlet ücreti, yargılama gideri, kanun yolu/süre. **Sonuç boş bırakılır veya seçenekli sunulur.**
 
 ## Adımlar
@@ -60,7 +60,7 @@ Kullanıcı şunları sağlamalı (eksikse iste, varsayma):
 2. **Uyuşmazlığı daralt.** Çekişmesiz vakıaları ayır (ispat gerektirmez, HMK m. 187/2).
 3. **İspat yükünü dağıt.** Her çekişmeli vakıa için kim ispatla yükümlü (m. 190) ve ispat edildi mi.
 4. **Normu MCP'den çek.** İlgili TBK/TMK/TTK/HMK maddelerini verbatim al, atıf et. Çekmeden madde numarası yazma.
-5. **Emsal varsa** ArthurLegal MCP (`tr_`)'den çek; yoksa "emsal teyidi gerekir" notu düş.
+5. **Emsal varsa** Arthur MCP (`tr_`)'den çek; yoksa "emsal teyidi gerekir" notu düş.
 6. **İki yönlü gerekçe** kur, sonucu dayatma.
 
 ## İnceleyen notu (çıktının sonunda)
@@ -72,7 +72,7 @@ Kullanıcı şunları sağlamalı (eksikse iste, varsayma):
 ## Sıradaki adımlar (öner)
 
 - `/hukuk-hakim:delil-degerlendirme` — ispat yükü derinleştirme
-- Emsal içtihat taraması (ArthurLegal MCP (`tr_`))
+- Emsal içtihat taraması (Arthur MCP (`tr_`))
 - Bilirkişi raporuna itirazların ayrı değerlendirmesi (`bilirkisilik-rehberi.md`)
 
 ---

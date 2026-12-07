@@ -53,8 +53,8 @@ Kalan süre < 15 gün → 🔴 ACİL; `Outside counsel roster`'daki avukatla hem
 | İş ürünü / görünüm | TTK m. 55/1-c (başkasının iş ürününden yetkisiz yararlanma, teknik çoğaltma) | TTK m. 56 | — |
 
 - **Görevli mahkeme:** fikri ve sınai haklar hukuk/ceza mahkemesi, yoksa asliye (SMK m. 156/1; FSEK davalarında da bu mahkemeler, FSEK m. 76/1). **Yetki:** hak sahibinin davası için davacının yerleşim yeri, fiilin gerçekleştiği ya da etkilerinin görüldüğü yer (SMK m. 156/3).
-- **Ülkesellik:** fikri mülkiyet hakları koruma talep edilen ülkenin hukukuna tabidir (MÖHUK m. 23/1). Fiil ya da karşı taraf `Registered in:` dışındaysa taslaktan önce işaretle; o ülke için ArthurLegal'da kaynak varsa ilgili önekle ara (ör. AB marka: `eu_search_eu_law(query="European Union trade mark")`), yoksa "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
-- **Tescil teyidi:** TÜRKPATENT kayıtları ArthurLegal MCP'de **yoktur**; tescil no, sınıf ve durum TÜRKPATENT'in kendi arama ekranından elle çekilir ve kaynağıyla tarih damgası alır. Çekilmediyse "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.turkpatent.gov.tr/" yaz.
+- **Ülkesellik:** fikri mülkiyet hakları koruma talep edilen ülkenin hukukuna tabidir (MÖHUK m. 23/1). Fiil ya da karşı taraf `Registered in:` dışındaysa taslaktan önce işaretle; o ülke için Arthur'da kaynak varsa ilgili önekle ara (ör. AB marka: `eu_search_eu_law(query="European Union trade mark")`), yoksa "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+- **Tescil teyidi:** TÜRKPATENT kayıtları Arthur MCP'de **yoktur**; tescil no, sınıf ve durum TÜRKPATENT'in kendi arama ekranından elle çekilir ve kaynağıyla tarih damgası alır. Çekilmediyse "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.turkpatent.gov.tr/" yaz.
 - **İçtihat:** karar numarasını ezberden yazma. Ara: `tr_ictihat_ara(courts=["YARGITAYKARARI"], query="+marka +karıştırılma +ihtimali")`, `tr_ictihat_ara(courts=["YARGITAYKARARI"], query="+FSEK +tecavüzün +men'i")`; anlamsal: `tr_ictihat_semantik_ara(initial_keyword="ihtarname marka tecavüz", query="ihtarnamede aşırı talep kötüniyet sayılır mı")`. Dönen künyeyi birebir kullan.
 
 ## Gönderme modu — ihtarname taslağı
@@ -131,7 +131,7 @@ Boş bir "tamam" yetmez: "Taslaktan önce — incelemede hesabı değiştiren bi
 - **Olgu sıfattan önce.** Tarih, URL, tescil no, örnek.
 - **Kapsamı şişirme.** Başka sınıftaki kullanımı tescil kapsamındaymış gibi yazma. Karşı tarafın müşterilerine ya da platformlara giden yanlış veya gereksiz incitici beyan, kötüleme sayılan haksız rekabet (TTK m. 55/1-a-1) iddiasına dönebilir.
 - **Ceza şikâyetini pazarlık kozu yapma.** "Şu tutarı ödemezseniz şikâyet ederiz" dili, hakkı olan bir şeyi yapacağından bahisle haksız çıkar sağlamaya zorlama olarak şantaj (TCK m. 107/1) tartışması doğurabilir — **tartışmalı; avukat değerlendirsin.** Ceza yolunu sonuç ihtarında genel olarak "saklı haklar" içinde an.
-- **Atıflar:** her madde `tr_mevzuat_madde_getir` ile çekilir ve `[ArthurLegal TR — 6769 SMK m. X — GG.AA.YYYY]` etiketi alır; kullanıcının verdiği `[kullanıcı verdi]`, hafızadan `[model bilgisi — doğrula]`, web'den `[web araması — doğrula]`. Etiketleri silme. Çekilemeyen madde: "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/".
+- **Atıflar:** her madde `tr_mevzuat_madde_getir` ile çekilir ve `[Arthur TR — 6769 SMK m. X — GG.AA.YYYY]` etiketi alır; kullanıcının verdiği `[kullanıcı verdi]`, hafızadan `[model bilgisi — doğrula]`, web'den `[web araması — doğrula]`. Etiketleri silme. Çekilemeyen madde: "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/".
 - **Sonuç dili duruşa göre:** Aggressive → somut yollar (tespit, men, tazminat davası; ihtiyati tedbir). Measured → "her türlü hakkımız saklıdır." Conservative → "başka adım düşünmeden önce görüşmek isteriz."
 
 ### Adım 7: Teslimden önce kapı
@@ -185,7 +185,7 @@ Gönderen (unvan, imzalayan, vekil) · muhatap (hangi şirketimiz/kişimiz) · t
 
 ### Adım 2: İddiayı değerlendir (hukuki görüş değil, yapılandırılmış okuma)
 
-- **Hak geçerli mi?** Tescil gerçek ve yürürlükte mi — TÜRKPATENT/EUIPO aramasından elle; ArthurLegal'da TÜRKPATENT yok. Sınıflar fiili kapsıyor mu? Tescilsiz iddiada hangi delil var?
+- **Hak geçerli mi?** Tescil gerçek ve yürürlükte mi — TÜRKPATENT/EUIPO aramasından elle; Arthur'da TÜRKPATENT yok. Sınıflar fiili kapsıyor mu? Tescilsiz iddiada hangi delil var?
 - **Karıştırılma / benzerlik:** markada karıştırılma ihtimali (SMK m. 7/2-b) içtihatla şekillenen bir değerlendirmedir — `tr_ictihat_ara` ile emsal çek. Dürüst kullanım istisnaları: kendi ad/adres, tanımlayıcı açıklama, yedek parça ve aksesuarda kullanım amacını belirtme (SMK m. 7/5). Telifte: eser niteliği (hususiyet, FSEK m. 1/B-a), fikir-ifade ayrımı (bilgisayar programında temel düşünce ve ilkeler eser değildir, m. 2/son), kanuni istisnalar (m. 33-35, 38).
 - **Aşırılık:** talepler fiili aşıyor mu (yalnız etiket değişikliği gerekirken marka devri; tek kanal ihlalinde tüm satışlar)?
 - **Zaman:** karşı taraf markasını beş yıldır kullanmıyorsa kullanmama def'i (SMK m. 29/2'nin yollamasıyla m. 19/2); bilerek beş yıl sessiz kaldıysa (m. 25/6); tazminat zamanaşımı (TBK m. 72).
@@ -227,7 +227,7 @@ Gönderenin süresi (bağlamaz ama not et) · iç karar tarihimiz (cevap taslağ
 ## Hakkın geçerliliği
 [sicilden çekildi mi — kaynak ve tarih; çekilmediyse UYARI satırı]
 ## Dayanak gösterilen hukuk
-[her atıf: `[ArthurLegal TR — … — tarih]` ya da `[doğrula]`]
+[her atıf: `[Arthur TR — … — tarih]` ya da `[doğrula]`]
 ## Makullük
 - Karıştırılma/benzerlik/tecavüz: · Aşırılık: · Zaman (kullanmama, sessiz kalma, zamanaşımı): · Mahkeme ve menfi tespit imkânı:
 ## Maruziyetimiz
@@ -265,4 +265,4 @@ Kesin cevap → `--send` (kapı yeniden çalışır) · müzakere → matter'da 
 - **Alma tarafında esası kesin karara bağlamaz** — derece yönlendirme içindir.
 - **Gönderenin dayanağını kendiliğinden geçerli/geçersiz saymaz** — işaretler.
 - **Matter açma kararını vermez** — önerir, kullanıcı karar verir.
-- **TÜRKPATENT kaydını araçla çekmez** — o kaynak ArthurLegal MCP'de yoktur; elle teyit edilir.
+- **TÜRKPATENT kaydını araçla çekmez** — o kaynak Arthur MCP'de yoktur; elle teyit edilir.

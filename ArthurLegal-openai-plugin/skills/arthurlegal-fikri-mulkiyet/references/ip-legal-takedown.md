@@ -122,7 +122,7 @@ Kullanıcı avukat değilse ekle: "Kaldırma talebi, özellikle savcılık aşam
 
 - **Asıl:** `<matter-klasörü>/takedown/<slug>/notice-v<N>.md` (platform formuna yapıştırmaya ya da KEP/noter ile göndermeye hazır metin; hangi kanalın beklendiğini yaz). Önce sohbette düz metin.
 - **İnceleyen notu** (yalnız sohbette): "⚠️ Bu, avukat incelemesi için kaldırma talebi taslağıdır; gönderilmeye hazır değildir."
-- **Atıf etiketleri:** `[ArthurLegal TR — 5846 FSEK ek m. 4 — GG.AA.YYYY]`, `[kullanıcı verdi]`, `[model bilgisi — doğrula]`; sessiz tamamlama yok.
+- **Atıf etiketleri:** `[Arthur TR — 5846 FSEK ek m. 4 — GG.AA.YYYY]`, `[kullanıcı verdi]`, `[model bilgisi — doğrula]`; sessiz tamamlama yok.
 - **Gönderim kaydı** `submission.md`: kanal (adres, form, KEP/noter), tarih, onay numarası, hedef URL'ler, **üç günlük süre sonu**, Aşama 2 hazırlığı, delil koruma.
 
 ## Alma modu (--respond) — size gelen talebin triyajı
@@ -176,7 +176,7 @@ Kapanış: "Bu bir triyaj notudur, görüş değildir; bildirimin dört köşesi
 - **Hak sahibinin doğrudan başvurusuyla (FSEK ek m. 4/3) içeriği siz kaldırdıysanız:** gönderene cevap → ``ip-legal-cease-desist` iş akışı (`arthurlegal-fikri-mulkiyet` becerisi, `../arthurlegal-fikri-mulkiyet/references/ip-legal-cease-desist.md`) --send` (cevabi ihtarname).
 - **Savcılık ya da hâkim kararıyla kaldırıldıysa:** itiraz yolu ve süresi avukatındır; bu skill yalnız olgu ve delil özetini hazırlar.
 - **Uyuşmazlığı kesin çözmek gerekiyorsa:** tecavüz olmadığının tespiti için tespit davası (HMK m. 106) — dış avukata eskale, taslak yok.
-- **Yabancı platformda DMCA bildirimiyle kaldırıldıysa:** karşı bildirim ABD hukukudur ve kaynak kitapçığın ABD çerçevesine göre ABD federal mahkemelerinin yargı yetkisine rıza beyanı içerir. ArthurLegal'da ABD mevzuat kaynağı yoktur (kuruluysa CourtListener bağlayıcısı içtihat için); ABD'de yetkili bir avukattan görüş al.
+- **Yabancı platformda DMCA bildirimiyle kaldırıldıysa:** karşı bildirim ABD hukukudur ve kaynak kitapçığın ABD çerçevesine göre ABD federal mahkemelerinin yargı yetkisine rıza beyanı içerir. Arthur'da ABD mevzuat kaynağı yoktur (kuruluysa CourtListener bağlayıcısı içtihat için); ABD'de yetkili bir avukattan görüş al.
 
 ### Adım 1: Ön şartlar
 
@@ -218,7 +218,7 @@ Kullanıcı avukat değilse: "Bu adım lisanslı mesleki muhakeme ister (Av.K. m
 ## Yabancı platform ve AB
 
 - **AB:** çevrim içi platformlarda bildirim ve işlem usulü — `eu_get_document_text(celex="32022R2065")` (Dijital Hizmetler Tüzüğü; bildirim ve işlem, şikâyet sistemi hükümlerini metinden oku); içerik paylaşım platformlarının telif sorumluluğu — `eu_get_document_text(celex="32019L0790")` (Dijital Tek Pazarda Telif Direktifi; ilgili madde ve üye devlet iç hukuku). Kuralı ezberden yazma; metinden alıntıla.
-- **Diğer ülkeler:** ArthurLegal'da kaynak varsa ilgili önekle ara (`uk_`, `de_`, `nl_`…); yoksa "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+- **Diğer ülkeler:** Arthur'da kaynak varsa ilgili önekle ara (`uk_`, `de_`, `nl_`…); yoksa "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
 ## Karar duruşu
 

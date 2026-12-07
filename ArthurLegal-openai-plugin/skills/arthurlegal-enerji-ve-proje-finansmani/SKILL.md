@@ -1,12 +1,12 @@
 ---
 name: arthurlegal-enerji-ve-proje-finansmani
 description: >-
-  ArthurLegal Enerji ve proje finansmanı (Energy and project finance): Proje finansmanı belgeleri, Enerji sektörü DD, Ortak girişim sözleşmesi, Uzun vadeli enerji tedariki. Bu alanda bir iş istendiğinde kullanılır; adımlar references/ dosyalarındadır.
+  Arthur Enerji ve proje finansmanı (Energy and project finance): Proje finansmanı belgeleri, Enerji sektörü DD, Ortak girişim sözleşmesi, Uzun vadeli enerji tedariki. Bu alanda bir iş istendiğinde kullanılır; adımlar references/ dosyalarındadır.
 ---
 
 # Enerji ve proje finansmanı (Energy and project finance)
 
-ArthurLegal'in bu alandaki iş akışları. Önce `arthurlegal` kural becerisini uygula (atıf doğrulama, UYARI satırı, masa).
+Arthur'un bu alandaki iş akışları. Önce `arthurlegal` kural becerisini uygula (atıf doğrulama, UYARI satırı, masa).
 İstenen işe uyan iş akışını aşağıdan seç, dosyasını oku ve adımlarını izle; okumadığın dosyanın içeriğini varsayma.
 Kullanıcının açık talimatı iş akışından önce gelir.
 

@@ -63,7 +63,7 @@
 - Asliye Ticaret (TTK m. 4-5), İş Mahkemesi (7036), Tüketici, Aile, Kadastro, FSH gibi özel görevli mahkemeler — görev itirazı re'sen incelenir.
 - TTK m. 5/A dava şartı arabuluculuk (ticari davalarda konusu bir miktar para olan alacak, tazminat, itirazın iptali, menfi tespit ve istirdat davaları) — görev/dava şartı kontrolünde gözetilir.
 
-## ArthurLegal MCP (`tr_`) ile çekme
+## Arthur MCP (`tr_`) ile çekme
 
 ```
 tr_mevzuat_ara(number="6100", types=["KANUN"])
@@ -75,7 +75,7 @@ tr_mevzuat_madde_getir(madde_id=<madde_id>)
 tr_mevzuat_icinde_ara(mevzuat_id=<id>, query="<konu kelimeleri>")   # konu araması; madde numarasıyla madde bulmaz
 ```
 
-Atıf: `[ArthurLegal TR — HMK m. XXX — GG.AA.YYYY]`
+Atıf: `[Arthur TR — HMK m. XXX — GG.AA.YYYY]`
 
 ## Yargıtay yorumu için
 
@@ -102,5 +102,5 @@ HGK kararları kural olarak emsal niteliğindedir; HGK'nın direnme (m. 373/5) v
 - [UYAP rehberi](uyap-rehberi.md) — mahkeme tarafı UYAP iş akışı
 - [Gerekçe yazım rehberi](gerekce-yazim-rehberi.md) — HMK m. 297 gerekçe tekniği
 - [Bilirkişilik rehberi](bilirkisilik-rehberi.md) — m. 266-287 + m. 293
-- [ArthurLegal MCP TR mevzuat rehberi](mevzuat-mcp-rehberi.md) — madde çekme pattern'ları
-- [ArthurLegal MCP TR rehberi](yargi-mcp-rehberi.md) — İçtihat çekme pattern'ları
+- [Arthur MCP TR mevzuat rehberi](mevzuat-mcp-rehberi.md) — madde çekme pattern'ları
+- [Arthur MCP TR rehberi](yargi-mcp-rehberi.md) — İçtihat çekme pattern'ları

@@ -71,9 +71,9 @@ Kurtarıcılar: kullanımla kazanılmış ayırt edicilik b, c, d bentlerine gö
 Amaç karıştırılmaya yol açabilecek önceki işaretleri **bulmak**; karıştırılma olup olmadığına karar vermek avukatındır.
 
 **Arama kaynakları.**
-- **TÜRKPATENT:** ArthurLegal MCP'de TÜRKPATENT aracı **yoktur** (resmî uç çalışmıyor). Aramayı TÜRKPATENT web sitesindeki marka araştırma ekranından elle yap ya da yaptır; Bülten ve sınıf/sahip aramasının pratiği için `../arthurlegal/references/turkpatent-rehberi.md`. Ekran görüntüsü ya da dışa aktarımı kullanıcıdan iste; sonuçları ondan aktar.
+- **TÜRKPATENT:** Arthur MCP'de TÜRKPATENT aracı **yoktur** (resmî uç çalışmıyor). Aramayı TÜRKPATENT web sitesindeki marka araştırma ekranından elle yap ya da yaptır; Bülten ve sınıf/sahip aramasının pratiği için `../arthurlegal/references/turkpatent-rehberi.md`. Ekran görüntüsü ya da dışa aktarımı kullanıcıdan iste; sonuçları ondan aktar.
 - **Bağlı marka arama bağlayıcısı** (`## Available integrations` — ör. Solve Intelligence ya da başka bir sicil MCP'si) varsa onu çalıştır; her sonucu kaynağına, tarihine, kapsamına (sicil, sınıf, tam/bulanık eşleşme, şekil araması) bağla.
-- **Tescilsiz haklar:** ticaret unvanı ve işletme adı (m. 6/3, m. 6/6), alan adı, sosyal medya — ArthurLegal'da bunlar için araç yok; elle arama ya da kullanıcı bilgisi olarak işaretle.
+- **Tescilsiz haklar:** ticaret unvanı ve işletme adı (m. 6/3, m. 6/6), alan adı, sosyal medya — Arthur'da bunlar için araç yok; elle arama ya da kullanıcı bilgisi olarak işaretle.
 - **Uyuşmazlık geçmişi:** `tr_ictihat_ara(courts=["YARGITAYKARARI"], chamber="H11", query="<marka adı>", kelime_modu="hepsi")`; dönen kararın künyesini birebir kullan.
 
 **Hiç arama yapılamadıysa** çıktıya aynen yaz:
@@ -122,7 +122,7 @@ Etkenlerin ağırlığı ve "esas unsur" tespiti **tartışmalı — içtihadı 
 - AB: `eu_get_document_text(celex="32017R1001")` (AB Marka Tüzüğü 2017/1001; nispi ret ve hak kapsamı maddelerini metinden bul).
 - Birleşik Krallık: `uk_get_section(year="1994", number="26", section="5")` (Trade Marks Act 1994 — nispi ret).
 - Almanya: `de_norm_getir(kanun="MarkenG", norm="14")`.
-- Listede olmayan ülke: önce ArthurLegal önekine bak (`eu_`, `uk_`, `de_`, `nl_`, `pl_`, `at_`, `ie_`, `fi_`, `es_`, `jp_`, `az_`) ve o ülkenin marka kanununu araçla ara. Madrid/WIPO ve öneki olmayan ülkeler: "ArthurLegal'da bu kaynak yok; yerel marka vekilinin görüşünü alın." Türk ölçütünü sessizce başka ülkeye uygulama.
+- Listede olmayan ülke: önce Arthur önekine bak (`eu_`, `uk_`, `de_`, `nl_`, `pl_`, `at_`, `ie_`, `fi_`, `es_`, `jp_`, `az_`) ve o ülkenin marka kanununu araçla ara. Madrid/WIPO ve öneki olmayan ülkeler: "Arthur'da bu kaynak yok; yerel marka vekilinin görüşünü alın." Türk ölçütünü sessizce başka ülkeye uygulama.
 
 ## Önerilen sonraki adımlar
 
@@ -130,7 +130,7 @@ Etkenlerin ağırlığı ve "esas unsur" tespiti **tartışmalı — içtihadı 
 - **Benzer işaret bulundu:** benimseme, başvuru ve pazarlamadan önce avukat incelemesi; çoğunlukla sıradaki adım tam araştırmadır.
 - **Arama yapılmadı:** benimsemeden önce tam araştırma; hangi kaynakların taranacağını say (TÜRKPATENT, Bülten, ticaret unvanı, hedef ülke sicilleri, alan adı).
 - **Önceki işaret zayıf/eski/kullanılmıyor görünüyor:** avukata işaretle — kullanım ispatı talebi (m. 19/2), iptal talebi (m. 26), noter onaylı muvafakat (m. 5/3) seçenekleri onun kararıdır.
-- **Madrid planı:** Madrid Protokolü kapsamındaki uluslararası başvuru Türkiye bakımından Kuruma doğrudan yapılmış başvuruyla aynı sonucu doğurur (m. 14/1); WIPO tarafı için ArthurLegal'da kaynak yok.
+- **Madrid planı:** Madrid Protokolü kapsamındaki uluslararası başvuru Türkiye bakımından Kuruma doğrudan yapılmış başvuruyla aynı sonucu doğurur (m. 14/1); WIPO tarafı için Arthur'da kaynak yok.
 - **Her zaman:** yatırımın büyüklüğüne uygun, yetkili uzmandan tam ön araştırma görüşü; yönlendirme `## IP practice profile` → `Outside counsel roster`.
 
 ## Çıktı
@@ -180,7 +180,7 @@ yetkili uzman değerlendirmelidir.
 
 ## Atıf doğrulaması
 Her başvuru/tescil numarası, sınıf, tarih ve karar künyesi yetkili kaynaktan açılarak
-doğrulanır; açamadığın sonucu atfetme. Atıf: `[ArthurLegal TR — 6769 SMK m. X — GG.AA.YYYY]`,
+doğrulanır; açamadığın sonucu atfetme. Atıf: `[Arthur TR — 6769 SMK m. X — GG.AA.YYYY]`,
 `[TÜRKPATENT — başvuru/tescil no — GG.AA.YYYY]` (elle arama).
 ```
 
@@ -211,7 +211,7 @@ Matter etkin ve aktifse `Hafıza › Pratik/ip-legal/matters/<matter-slug>/outpu
 - Yabancı ülkenin kuralını ezberden uygulamaz; araçla çeker ya da "kaynak yok" der.
 - Çıktıyı müşteriye, karşı tarafa ya da basına aktarmaz.
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_madde_getir(number="6769", madde_no=["4","5","6","7","9","11","14","16","18","19"])

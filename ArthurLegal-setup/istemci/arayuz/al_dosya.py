@@ -42,7 +42,7 @@ DOSYA_AZAMI = 5
 ICERIK_SINIRI = 400_000      # karakter, dosya başına
 BOYUT_SINIRI = 8_000_000     # bayt, kurulan dosya
 AD_SINIRI = 80               # karakter, uzantısız
-VARSAYILAN_AD = "ArthurLegal belge"
+VARSAYILAN_AD = "Arthur belge"
 _YASAK = re.compile(r'[<>:"/\\|?*\x00-\x1f\x7f]')
 _AYRILMIS = {"CON", "PRN", "AUX", "NUL"} | {"COM%d" % i for i in range(1, 10)} | {"LPT%d" % i for i in range(1, 10)}
 _XML_DISI = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
@@ -447,7 +447,7 @@ def _ozellikler(baslik: str) -> str:
             '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" '
             'xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" '
             'xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'
-            "<dc:title>%s</dc:title><dc:creator>ArthurLegal</dc:creator>"
+            "<dc:title>%s</dc:title><dc:creator>Arthur</dc:creator>"
             '<dcterms:created xsi:type="dcterms:W3CDTF">%s</dcterms:created>'
             '<dcterms:modified xsi:type="dcterms:W3CDTF">%s</dcterms:modified></cp:coreProperties>'
             % (_x(baslik), zaman, zaman))
@@ -710,7 +710,7 @@ def html(md: str, baslik: str = "") -> bytes:
              "blockquote{margin:.5rem 0;padding-left:.8rem;border-left:3px solid #a0a4ae;font-style:italic}"
              "pre{background:#f2f3f5;padding:.5rem;overflow:auto}a{color:#12285a}"
              "@media print{body{margin:0;max-width:none}}</style></head><body>\n%s\n</body></html>\n"
-             % (escape(baslik or "ArthurLegal"), "\n".join(govde)))
+             % (escape(baslik or "Arthur"), "\n".join(govde)))
     return sayfa.encode("utf-8")
 
 

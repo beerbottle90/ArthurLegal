@@ -24,7 +24,7 @@ Kullanıcı profilindeki bir şeyi — bir işyeri, risk duruşu, eskalasyon ki�
    - **Yönetmelik** — dosya yolu, TİS, gözden geçirme sıklığı
    - **Soruşturma** — gizlilik başlığı, A/B dosya ayrımı, görüşme açılış bildirimi metni, özet şablonları
    - **İş akışı** — matter workspaces, izin takibi sıklığı, genişleme takip dosyaları
-   - **Entegrasyonlar** — ArthurLegal MCP, İK/bordro sistemi, belge deposu, Slack; düşüş yolları
+   - **Entegrasyonlar** — Arthur MCP, İK/bordro sistemi, belge deposu, Slack; düşüş yolları
 
 3. **Sor:** "Neyi ayarlayalım? Bir bölüm seçin ya da değişikliği kendi cümlenizle anlatın."
 

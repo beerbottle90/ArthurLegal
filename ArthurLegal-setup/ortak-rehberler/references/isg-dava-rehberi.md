@@ -46,7 +46,7 @@ Bir İSG kazası genelde **3 paralel dava süreci** doğurur — her biri ayrı 
 - Bilinçli taksir: 3-6 yıl hapis (ertelemesiz)
 - Birden fazla ölü: ağırlatma
 
-ArthurLegal MCP (`tr_`) ile teyit:
+Arthur MCP (`tr_`) ile teyit:
 ```
 tr_ictihat_ara(
   courts=["YARGITAYKARARI"],
@@ -150,7 +150,7 @@ tr_ictihat_ara(
 2. **1-24 saat:** Savcılık beklenti planlaması, çalışan vekalet, belge kontrol, iletişim
 3. **24-72 saat:** Olay raporu inceleme, stratejik karar, KAP açıklama ([HALKA AÇIK İŞTİRAK])
 
-## ArthurLegal MCP (`tr_`) — temel maddeler
+## Arthur MCP (`tr_`) — temel maddeler
 
 ```
 tr_mevzuat_ara(number="6331", types=["KANUN"])  # İSG K.
@@ -164,5 +164,5 @@ tr_mevzuat_ara(number="5510", types=["KANUN"])  # SGK K.
 ## Bağlantılı
 
 - [HMK rehberi](hmk-rehberi.md)
-- [ArthurLegal MCP TR rehberi](yargi-mcp-rehberi.md)
+- [Arthur MCP TR rehberi](yargi-mcp-rehberi.md)
 - {{AL_ISG_PROFIL}}

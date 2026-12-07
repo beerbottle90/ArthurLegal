@@ -1,8 +1,8 @@
 # CMK (5271 sayılı Ceza Muhakemesi Kanunu) – Mahkeme Pratiği Rehberi
 
-> **Kaynak:** Kanun metni ArthurLegal MCP (`tr_mevzuat_*`) ve Resmî Gazete; ceza içtihadı `tr_ictihat_ara` (Yargıtay ceza daireleri ve Ceza Genel Kurulu).
+> **Kaynak:** Kanun metni Arthur MCP (`tr_mevzuat_*`) ve Resmî Gazete; ceza içtihadı `tr_ictihat_ara` (Yargıtay ceza daireleri ve Ceza Genel Kurulu).
 >
-> Türk ceza yargılaması usulünün temel kaynağı. `ceza-hakim` ve `ceza-kalem` skill'leri madde atıflarını, süre ve görev kurallarını bu rehberden alır. Rehber mahkeme (hâkim ve kalem) bakışındandır; taraf talepleri, mahkemenin karşılayacağı başvurular olarak anılır. Madde içerikleri 27.09.2026'da ArthurLegal MCP ile yeniden çekilen metne göre gözden geçirildi.
+> Türk ceza yargılaması usulünün temel kaynağı. `ceza-hakim` ve `ceza-kalem` skill'leri madde atıflarını, süre ve görev kurallarını bu rehberden alır. Rehber mahkeme (hâkim ve kalem) bakışındandır; taraf talepleri, mahkemenin karşılayacağı başvurular olarak anılır. Madde içerikleri 27.09.2026'da Arthur MCP ile yeniden çekilen metne göre gözden geçirildi.
 
 ---
 
@@ -104,7 +104,7 @@ CMK'nın bütün süre ve işlem mantığı bu ikiliye oturur:
 
 ## Kaynak erişimi — MCP ve Resmî Gazete
 
-### Kanun metni (ArthurLegal MCP (`tr_`))
+### Kanun metni (Arthur MCP (`tr_`))
 
 ```
 tr_mevzuat_madde_getir(number="5271", madde_no=["273", "291"])   # CMK, tek çağrıda madde ve başlık
@@ -116,9 +116,9 @@ tr_mevzuat_ara(number="5235", types=["KANUN"])   # Adli yargı teşkilat ve gör
 → tr_mevzuat_icinde_ara(mevzuat_id="<mevzuat_id>", query="<konu kelimeleri>")   # konu araması; madde bulma yolu değil
 ```
 
-Atıf (kanun): `[ArthurLegal TR — CMK m. XXX — GG.AA.YYYY]`
+Atıf (kanun): `[Arthur TR — CMK m. XXX — GG.AA.YYYY]`
 
-### Ceza içtihadı (ArthurLegal MCP (`tr_`))
+### Ceza içtihadı (Arthur MCP (`tr_`))
 
 ```
 tr_ictihat_ara(
@@ -132,7 +132,7 @@ tr_ictihat_ara(
 - Daireler arasındaki iş bölümü Yargıtay kararlarıyla belirlenir ve zamanla değişir; daire tahmin edilmez. `chamber` boş bırakılarak aranır, dönen kararların dairesine bakılır; Ceza Genel Kurulu için `chamber="CGK"`.
 - Direnme üzerine Ceza Genel Kurulunca verilen kararlara karşı direnilemez (CMK m. 307/4); benzer hukuki konularda bağlayıcı olan içtihadı birleştirme kararlarıdır (2797 s.K. m. 45). Ağırlık tablosu ve künye doğrulama: `ictihat-dogrulama-rehberi.md`.
 
-**Atıf (içtihat):** `[ArthurLegal TR — Yargıtay <daire> — E. <yıl/sıra>, K. <yıl/sıra> — GG.AA.YYYY]`. Örnek künye yazılmaz; yalnız bu oturumda çekilen karar atıf alır.
+**Atıf (içtihat):** `[Arthur TR — Yargıtay <daire> — E. <yıl/sıra>, K. <yıl/sıra> — GG.AA.YYYY]`. Örnek künye yazılmaz; yalnız bu oturumda çekilen karar atıf alır.
 
 > **Asla** çekilmemiş bir karar atıfla gösterilmez. Çekilemiyorsa: `UYARI: veri çekilemedi, teyidiniz gerekli: https://karararama.yargitay.gov.tr/`
 
@@ -159,10 +159,10 @@ tr_ictihat_ara(
 - [İstinaf ve temyiz rehberi](istinaf-temyiz-rehberi.md) — kanun yolu haritası
 - [Süre ve adli tatil rehberi](sure-ve-adli-tatil-rehberi.md) — CMK m. 39 ve 331
 - [HMK rehberi](hmk-rehberi.md) — tazminat davası usulüyle farklar
-- [ArthurLegal MCP TR mevzuat rehberi](mevzuat-mcp-rehberi.md) — CMK ve TCK madde çekme
-- [ArthurLegal MCP TR rehberi](yargi-mcp-rehberi.md) — Yargıtay ceza içtihadı çekme
+- [Arthur MCP TR mevzuat rehberi](mevzuat-mcp-rehberi.md) — CMK ve TCK madde çekme
+- [Arthur MCP TR rehberi](yargi-mcp-rehberi.md) — Yargıtay ceza içtihadı çekme
 - [UYAP rehberi](uyap-rehberi.md) — ceza dosyasında belge ve süre takibi
 - [Kanun kısaltmalar](kanun-kisaltmalar.md) — CMK, TCK, KMK kısaltmaları
 
 ---
-*Madde kontrolü (27.09.2026, ArthurLegal MCP): CMK m. 3, 5, 35, 39, 80, 104, 111, 141, 142, 147, 148, 153, 157, 158, 160, 170, 172, 173, 174, 175, 176, 182, 216, 223, 225, 226, 231, 234, 237, 238, 239, 247, 253, 254, 255, 260, 263, 267, 268, 272, 273, 286, 288, 291, 307, 308, 331; TCK m. 20, 22, 49, 60, 73, 85, 89, 181, 243; 5235 s.K. m. 10, 11, 12; 2797 s.K. m. 45.*
+*Madde kontrolü (27.09.2026, Arthur MCP): CMK m. 3, 5, 35, 39, 80, 104, 111, 141, 142, 147, 148, 153, 157, 158, 160, 170, 172, 173, 174, 175, 176, 182, 216, 223, 225, 226, 231, 234, 237, 238, 239, 247, 253, 254, 255, 260, 263, 267, 268, 272, 273, 286, 288, 291, 307, 308, 331; TCK m. 20, 22, 49, 60, 73, 85, 89, 181, 243; 5235 s.K. m. 10, 11, 12; 2797 s.K. m. 45.*

@@ -16,7 +16,7 @@ model: sonnet
 tools: ["Read", "Write", "mcp__*__query", "mcp__*__search", "mcp__*__list", "mcp__*__tr_mevzuat_madde_getir", "mcp__*__tr_mevzuat_icinde_ara"]
 ---
 
-> Değişiklik bildirimi (Apache-2.0 md. 4(b)): Bu ajan Anthropic'in `claude-for-legal` deposundaki aynı adlı ajandan uyarlanmıştır. ArthurLegal tarafından Türk hukuku esas alınarak Türkçe yeniden yazılmıştır (2026-10).
+> Değişiklik bildirimi (Apache-2.0 md. 4(b)): Bu ajan Anthropic'in `claude-for-legal` deposundaki aynı adlı ajandan uyarlanmıştır. Arthur tarafından Türk hukuku esas alınarak Türkçe yeniden yazılmıştır (2026-10).
 
 # İzin Takip Ajanı
 
@@ -36,7 +36,7 @@ Yalnız kanuni süresi olan izin ve raporlar (işverenin işçi sayısı ve ayak
 
 Mazeret izinleri (ek m. 2) kaydedilir ama uyarı üretmez. Kanuni süresi olmayan anlaşmalı izinler yalnız 6 ay eşiği için izlenir.
 
-> **Rejimleri kullanmadan önce kuralı çek.** Ayak izindeki her ülke ve işyeri için yürürlükteki maddeleri `tr_mevzuat_madde_getir` ile çek; madde metnindeki değişiklik notlarını oku (ör. 4857 m. 74 ve ek m. 2, 2026'da değişti: doğum sonrası süre, toplam süre ve babalık izni). Türkiye dışı ülke için kural ezberden yazılmaz: Azerbaycan `az_search_acts(query="Əmək Məcəlləsi", types=[107])`, AB `eu_search_eu_law(query="work-life balance for parents and carers")`, İngiltere `uk_search_legislation`; listede olmayan ülke: "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al." Çekilemeyen madde için: "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/".
+> **Rejimleri kullanmadan önce kuralı çek.** Ayak izindeki her ülke ve işyeri için yürürlükteki maddeleri `tr_mevzuat_madde_getir` ile çek; madde metnindeki değişiklik notlarını oku (ör. 4857 m. 74 ve ek m. 2, 2026'da değişti: doğum sonrası süre, toplam süre ve babalık izni). Türkiye dışı ülke için kural ezberden yazılmaz: Azerbaycan `az_search_acts(query="Əmək Məcəlləsi", types=[107])`, AB `eu_search_eu_law(query="work-life balance for parents and carers")`, İngiltere `uk_search_legislation`; listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al." Çekilemeyen madde için: "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/".
 
 ## Zamanlama
 

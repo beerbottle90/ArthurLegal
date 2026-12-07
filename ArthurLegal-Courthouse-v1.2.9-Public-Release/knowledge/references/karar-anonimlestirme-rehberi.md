@@ -1,7 +1,7 @@
 # Karar Anonimleştirme Rehberi
 
 > Kullanan: `karar-yayim:anonimlestirme`, `karar-yayim:karar-kunye-ozeti`, `karar-yayim:sade-dil-ozeti`; ayrıca bir belgenin mahkeme dışına çıkan her sürümü. Dosya belgelerinin asistana verilmeden önce bilgisayarda maskelenmesi (takma adlandırma) ayrı bir iştir: `arthur-mask-rehberi.md`.
-> Madde içerikleri 27.09.2026'da ArthurLegal MCP ile çekilen metne dayanır. Dosyadaki asıl karar ve UYAP kaydı değiştirilmez; anonimleştirme yalnız mahkeme dışına çıkan sürüm içindir. Hangi sürümün hangi kanalda paylaşılacağına mahkeme ve kurum karar verir: `[DOLDUR — kurum yayın ve paylaşım politikası]`.
+> Madde içerikleri 27.09.2026'da Arthur MCP ile çekilen metne dayanır. Dosyadaki asıl karar ve UYAP kaydı değiştirilmez; anonimleştirme yalnız mahkeme dışına çıkan sürüm içindir. Hangi sürümün hangi kanalda paylaşılacağına mahkeme ve kurum karar verir: `[DOLDUR — kurum yayın ve paylaşım politikası]`.
 
 ## 1. Hukuki çerçeve
 
@@ -74,4 +74,4 @@ Onay: [ad soyad değil, unvan] — [tarih]
 - Maskelenmemiş belge kurum kuralları izin vermedikçe dış bir sisteme yüklenmez (`yargida-yapay-zeka-rehberi.md`).
 
 ---
-*Madde kontrolü (27.09.2026, ArthurLegal MCP): AY m. 20, 141; KVKK m. 3, 4, 6, 28; 5395 s.K. m. 4; CMK m. 58, 80, 157, 182, 185, 232, 236; HMK m. 28, 297; TMK m. 184; 6284 s.K. m. 8; TCK m. 102, 103 (CMK m. 236/5-6'nın yollama yaptığı suçların başlıkları). AB: Regulation (EU) 2024/1689 recital 61, `eu_get_document_text` ile okundu.*
+*Madde kontrolü (27.09.2026, Arthur MCP): AY m. 20, 141; KVKK m. 3, 4, 6, 28; 5395 s.K. m. 4; CMK m. 58, 80, 157, 182, 185, 232, 236; HMK m. 28, 297; TMK m. 184; 6284 s.K. m. 8; TCK m. 102, 103 (CMK m. 236/5-6'nın yollama yaptığı suçların başlıkları). AB: Regulation (EU) 2024/1689 recital 61, `eu_get_document_text` ile okundu.*

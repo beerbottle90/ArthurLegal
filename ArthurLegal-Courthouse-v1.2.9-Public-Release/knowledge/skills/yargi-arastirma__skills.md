@@ -1,6 +1,6 @@
 # yargi-arastirma — Skill Referans Kitapçığı
 
-> Alan: Ortak araştırma katmanı (dal fark etmez: hukuk, ceza, idari, vergi) · Rol: **Hâkim + kalem** · Araç: ArthurLegal MCP (`tr_`)
+> Alan: Ortak araştırma katmanı (dal fark etmez: hukuk, ceza, idari, vergi) · Rol: **Hâkim + kalem** · Araç: Arthur MCP (`tr_`)
 > Toplam skill: 4
 > Kullanım: `/yargi-arastirma:<skill-adı>` komutunu yaz, aşağıdaki ilgili bölümü uygula.
 > ⚖️ Konum: **tarafsız / yargısal.** Bu plugin kendi başına karar metni üretmez; gerekçe ve usul skill'lerinin dayanağını bulur ve doğrular. Araştırma iki yönlüdür: taslaktaki yönü destekleyen ve ona aykırı içtihat birlikte raporlanır. Her çıktı **TASLAK — hâkim/heyet onayı şart**.
@@ -21,7 +21,7 @@
 name: ictihat-dogrulama
 description: >
   Dilekçede, bilirkişi raporunda, taslak gerekçede ya da hafızada geçen bir karar
-  künyesini (kurum/daire, esas, karar, tarih) ArthurLegal MCP ile bulur; künyenin
+  künyesini (kurum/daire, esas, karar, tarih) Arthur MCP ile bulur; künyenin
   bütün parçalarının aynı karara ait olduğunu ve kararın kendisine yüklenen ilkeyi
   gerçekten içerdiğini denetler. Doğrulanamayan künye gövdeye girmez.
 user-invocable: true
@@ -76,7 +76,7 @@ Kullanıcıdan (eksikse iste, varsayma):
 | 1 | [DOLDUR] | dilekçe / rapor / taslak | `tr_ictihat_ara(...)` | [araç çıktısı] | ✓ / ✗ her alan için | örtüşüyor / örtüşmüyor | doğrulandı / karışık / bulunamadı | 🟢/🟠/🔴 |
 
 2. **İçerik notu:** doğrulanan her karar için ilke cümlesi (metinden), olay özeti, dayandığı norm ve sürümü.
-3. **Gerekçeye aktarım:** yalnız "doğrulandı" satırları; atıf biçimi `[ArthurLegal TR — kurum — E./K. — GG.AA.YYYY]`, AYM için `[ArthurLegal TR — AYM — B. No — GG.AA.YYYY]`. Taraf ve başvurucu adı yazılmaz.
+3. **Gerekçeye aktarım:** yalnız "doğrulandı" satırları; atıf biçimi `[Arthur TR — kurum — E./K. — GG.AA.YYYY]`, AYM için `[Arthur TR — AYM — B. No — GG.AA.YYYY]`. Taraf ve başvurucu adı yazılmaz.
 
 **Risk skalası:**
 - 🔴 Taslak gerekçenin taşıyıcı dayanağı doğrulanamadı veya künye karışık; gövdeden çıkarılmadan imzaya gidemez.
@@ -245,7 +245,7 @@ Gerekçeye girecek içtihadın güncel, isabetli, okunmuş ve ağırlığı doğ
 
 3. **Yerleşiklik değerlendirmesi:** yerleşik / dağınık / aykırı kararlar mevcut / tespit edilemedi.
 4. **Tarama yöntemi:** sorgular, süzgeçler, tarih kontrolü sonucu, kapsam sınırı.
-5. **Gerekçeye aktarım önerisi:** yalnız okunan kararlar; atıf `[ArthurLegal TR — kurum — E./K. — GG.AA.YYYY]`.
+5. **Gerekçeye aktarım önerisi:** yalnız okunan kararlar; atıf `[Arthur TR — kurum — E./K. — GG.AA.YYYY]`.
 
 **Risk skalası:**
 - 🔴 Gerekçede okunmamış karara atıf var ya da doğrulanmamış künye kullanılmış.
@@ -311,9 +311,9 @@ Taslak kararı imzadan önce Anayasa ve AİHS'in adil yargılanma ve kişi özg�
 
 ## Standart kontrol listesi
 
-1. **Gerekçeli karar hakkı.** AYM içtihadına göre mahkeme her iddiaya ayrıntılı yanıt vermek zorunda değildir; ancak davanın sonucunu değiştirebilecek nitelikteki esaslı iddialara ilgili ve yeterli bir yanıt verilmeli, davanın esas sorunlarının incelendiği gerekçeden anlaşılmalıdır `[ArthurLegal TR — AYM — B. No: 2014/8891 — 10.05.2017]` (27.09.2026'da çekildi). Yöntem: taslaktaki esaslı iddia listesi → her biri için gerekçede karşılık var mı. Dal bağlantısı: HMK m. 297/1-c; CMK m. 34, 230 ve m. 289/1-g (hükmün m. 230 gereğince gerekçeyi içermemesi hukuka kesin aykırılıktır); idari ve vergi yargısında AY m. 141.
-2. **Silahların eşitliği ve çelişmeli yargılama.** Her delil, rapor ve görüş taraflara bildirildi mi; görüş bildirme ve itiraz imkânı tanındı mı (bilirkişi raporu tebliği ve itiraz: HMK m. 280-281; istinaf dilekçesine cevap: HMK m. 347, CMK m. 277; idari yargıda dilekçe teatisi: İYUK m. 16). AYM'ye göre bu ilkeler mutlak değildir; aykırılığın yargılamanın bütünü içinde hakkaniyeti zedeleyip zedelemediğine bakılır. Doğrulanmış örnek: istinaf dilekçesine cevap süresi dolmadan dosyanın bölge adliye mahkemesine gönderilmesi ve dairenin bu süre dolmadan kesin karar vermesi, silahların eşitliği ve çelişmeli yargılama ilkelerinin ihlali sayılmıştır `[ArthurLegal TR — AYM — B. No: 2017/18458 — 10.02.2021]` (27.09.2026'da çekildi). Çıktıya girecekse `tr_aym_getir` ile yeniden çekilir.
-3. **Makul süre.** AYM'nin kullandığı ölçütler: davanın karmaşıklığı, yargılamanın kaç dereceli olduğu, tarafların ve ilgili makamların yargılama sürecindeki tutumu, başvurucunun davanın hızla sonuçlandırılmasındaki menfaatinin niteliği; ceza muhakemesinde sürenin başlangıcı isnadın bildirilmesi, tedbir uygulanması veya kamu davasının açılmasıdır `[ArthurLegal TR — AYM — B. No: 2014/176 — 09.09.2015]` (27.09.2026'da çekildi). Taslak aşamasında somut kontroller: duruşmalar arası süre (HMK m. 147/3: üç aydan uzun olamaz, zorunlu hâlde gerekçeyle daha uzun), bilirkişi süresi (HMK m. 274), idari yargıda tekemmül sırası ve altı ay (İYUK m. 20/5), tutuklu işlerde azami süreler (CMK m. 102).
+1. **Gerekçeli karar hakkı.** AYM içtihadına göre mahkeme her iddiaya ayrıntılı yanıt vermek zorunda değildir; ancak davanın sonucunu değiştirebilecek nitelikteki esaslı iddialara ilgili ve yeterli bir yanıt verilmeli, davanın esas sorunlarının incelendiği gerekçeden anlaşılmalıdır `[Arthur TR — AYM — B. No: 2014/8891 — 10.05.2017]` (27.09.2026'da çekildi). Yöntem: taslaktaki esaslı iddia listesi → her biri için gerekçede karşılık var mı. Dal bağlantısı: HMK m. 297/1-c; CMK m. 34, 230 ve m. 289/1-g (hükmün m. 230 gereğince gerekçeyi içermemesi hukuka kesin aykırılıktır); idari ve vergi yargısında AY m. 141.
+2. **Silahların eşitliği ve çelişmeli yargılama.** Her delil, rapor ve görüş taraflara bildirildi mi; görüş bildirme ve itiraz imkânı tanındı mı (bilirkişi raporu tebliği ve itiraz: HMK m. 280-281; istinaf dilekçesine cevap: HMK m. 347, CMK m. 277; idari yargıda dilekçe teatisi: İYUK m. 16). AYM'ye göre bu ilkeler mutlak değildir; aykırılığın yargılamanın bütünü içinde hakkaniyeti zedeleyip zedelemediğine bakılır. Doğrulanmış örnek: istinaf dilekçesine cevap süresi dolmadan dosyanın bölge adliye mahkemesine gönderilmesi ve dairenin bu süre dolmadan kesin karar vermesi, silahların eşitliği ve çelişmeli yargılama ilkelerinin ihlali sayılmıştır `[Arthur TR — AYM — B. No: 2017/18458 — 10.02.2021]` (27.09.2026'da çekildi). Çıktıya girecekse `tr_aym_getir` ile yeniden çekilir.
+3. **Makul süre.** AYM'nin kullandığı ölçütler: davanın karmaşıklığı, yargılamanın kaç dereceli olduğu, tarafların ve ilgili makamların yargılama sürecindeki tutumu, başvurucunun davanın hızla sonuçlandırılmasındaki menfaatinin niteliği; ceza muhakemesinde sürenin başlangıcı isnadın bildirilmesi, tedbir uygulanması veya kamu davasının açılmasıdır `[Arthur TR — AYM — B. No: 2014/176 — 09.09.2015]` (27.09.2026'da çekildi). Taslak aşamasında somut kontroller: duruşmalar arası süre (HMK m. 147/3: üç aydan uzun olamaz, zorunlu hâlde gerekçeyle daha uzun), bilirkişi süresi (HMK m. 274), idari yargıda tekemmül sırası ve altı ay (İYUK m. 20/5), tutuklu işlerde azami süreler (CMK m. 102).
 4. **Masumiyet karinesi (ceza).** Ara kararlarda, tutukluluk kararlarında ve gerekçede suçluluğu peşin kabul eden ifade var mı (AY m. 38); "yüklenen suçun sanık tarafından işlendiğinin sabit olmaması" beraat nedenidir (CMK m. 223/2-e).
 5. **Hukuka aykırı delil.** Hükme esas alınan delillerin hukuka uygun elde edildiği tartışıldı mı; hukuka aykırı deliller gerekçede ayrıca ve açıkça gösterildi mi (AY m. 38; CMK m. 206/2-a, 217/2, 230/1-b, 289/1-i).
 6. **Kişi özgürlüğü (tutukluluk).** Kuvvetli suç şüphesi, tutuklama nedeni, ölçülülük ve adli kontrolün yetersizliği somut olgularla gösterilmiş mi (CMK m. 101/2); matbu ifade var mı → `/ceza-hakim:tutukluluk-incelemesi`.

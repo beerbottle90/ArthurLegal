@@ -1,6 +1,6 @@
 # regulatory-legal - Skill Referans Kitapcigi
 
-> Değişiklik bildirimi (Apache-2.0 md. 4(b)): Bu kitapçık Anthropic'in `claude-for-legal` deposundaki aynı adlı eklentiden uyarlanmıştır. ArthurLegal tarafından Türk hukuku esas alınarak Türkçe yeniden yazılmıştır (2026-10); yabancı yargı çevreleri için yalnız ArthurLegal MCP araçlarına yönlendirir. Üst kaynak ve sürüm izi: ATTRIBUTION.md.
+> Değişiklik bildirimi (Apache-2.0 md. 4(b)): Bu kitapçık Anthropic'in `claude-for-legal` deposundaki aynı adlı eklentiden uyarlanmıştır. Arthur tarafından Türk hukuku esas alınarak Türkçe yeniden yazılmıştır (2026-10); yabancı yargı çevreleri için yalnız Arthur MCP araçlarına yönlendirir. Üst kaynak ve sürüm izi: ATTRIBUTION.md.
 
 > Alan: Regulasyon - EPDK/SPK/Rekabet, RG digest, yapay zeka ajani onayi, hukuk birimi yapay zeka politikasi
 > Toplam skill: 11
@@ -397,7 +397,7 @@ Sonra eskalasyonu sade sor: "Bir inceleme üst onay gerektiren bir şey bulduğu
 ### Ne bağlı?
 
 Yapılandırılmış ile **çalışan** bağlantı farklıdır.
-- **ArthurLegal MCP (`tr_`)** — dene: `tr_resmi_gazete_fihrist()` (bugünün fihristi) ve izlenecek kurumlardan biri için `tr_kurum_karari_ara(kurum="rekabet", query="birleşme", limit=3)`. Cevap geldiyse ✓. Sonuç ince gelirse önce `status`: yüklenememiş kaynak "karar yok" demek değildir.
+- **Arthur MCP (`tr_`)** — dene: `tr_resmi_gazete_fihrist()` (bugünün fihristi) ve izlenecek kurumlardan biri için `tr_kurum_karari_ara(kurum="rekabet", query="birleşme", limit=3)`. Cevap geldiyse ✓. Sonuç ince gelirse önce `status`: yüklenememiş kaynak "karar yok" demek değildir.
 - **Yabancı ülke araçları** (`eu_`, `uk_`, `de_` …) — yalnız yabancı rejim izlenecekse dene.
 - **Thomson Reuters Regulatory Intelligence** (ücretli, isteğe bağlı), **belge deposu** (Google Drive, SharePoint, Box), **Slack** — deneyebiliyorsan dene; deneyemiyorsan ⚪.
 
@@ -406,7 +406,7 @@ Rapor:
 > - ⚪ [Bağlantı] — yapılandırılmış, doğrulanmadı; MCP ayarlarınızdan teyit edin
 > - ✗ [Bağlantı] — yok; [özellik] [manuel yönteme] düşer. Sonra bağlarsanız `--check-integrations` çalıştırın.
 
-ArthurLegal MCP ✗ ise: "Türk kaynakları için otomatik akış yok; yalnız yapıştırdığınız metinle çalışırım ve her atıf 'doğrulanmadı' işaretiyle, UYARI satırıyla gelir."
+Arthur MCP ✗ ise: "Türk kaynakları için otomatik akış yok; yalnız yapıştırdığınız metinle çalışırım ve her atıf 'doğrulanmadı' işaretiyle, UYARI satırıyla gelir."
 
 **Hemen yaz:** `## Who's using this`, `## Available integrations` ve `## Outputs` (role göre üst başlık).
 
@@ -418,7 +418,7 @@ ArthurLegal MCP ✗ ise: "Türk kaynakları için otomatik akış yok; yalnız y
 
 Önce sor: "Mevcut bir izleme tablonuz, uyum takviminiz ya da eski bir açık analizi notunuz var mı? Yapıştırın; kurumları ve önemlilik ölçütlerini ben çıkarayım." Yoksa satır satır kur (her kurum için **neden** izlendiğini de yaz):
 
-| Kurum | Ne zaman izlenir (doğrulanmış dayanak) | ArthurLegal aracı |
+| Kurum | Ne zaman izlenir (doğrulanmış dayanak) | Arthur aracı |
 |---|---|---|
 | **EPDK** | Elektrik piyasasında üretim, iletim, dağıtım, toptan ve perakende satış, piyasa işletim, ithalat, ihracat ve toplayıcılık lisans almak koşuluyla yürütülür (6446 s. Kanun m. 4/1). Doğal gaz, petrol, LPG lisansı varsa ilgili kanunu `tr_mevzuat_ara(query="Doğal Gaz Piyasası", types=["KANUN"])` ile bul, maddeyi ilk konuda çek. | `tr_kurum_karari_ara(kurum="epdk", market="elektrik"\|"dogalgaz"\|"petrol"\|"lpg")` — yalnız yapısal Kurul kararları; bireysel lisans işlemleri RG fihristinde. RG: `tr_resmi_gazete_tara(konu="enerji", query=…)` |
 | **BDDK** | Mevduat, katılım, kalkınma ve yatırım bankaları, yabancı bankaların Türkiye şubeleri ve finansal holding şirketleri Bankacılık Kanununa tabidir (5411 s. Kanun m. 2); Kurul ikincil düzenleme yapar (m. 88/a). | `tr_kurum_karari_ara(kurum="bddk", query=…)` (başlıkta arar); metin için `tr_semantik_ara(kurum="bddk", query=…)` |
@@ -434,11 +434,11 @@ ArthurLegal MCP ✗ ise: "Türk kaynakları için otomatik akış yok; yalnız y
 
 `konu` bir ön elemedir, kapsam garantisi değildir; yayım teyidi için `query` ve fihrist kullanılır.
 
-**ArthurLegal'da olmayanlar:** KİK, Sayıştay, TÜRKPATENT ve İSTAÇ için kaynak yok (resmî uçları cevap vermiyor). Kullanıcı bunları sayarsa açıkça söyle; RG'de yayımlanan yönetmelik ve tebliğleri `tr_resmi_gazete_tara` ile yakalayabileceğini, kurul kararları için kurumun sitesinden manuel izleme ya da RSS adresi gerektiğini ekle. Sonuç uydurma.
+**Arthur'da olmayanlar:** KİK, Sayıştay, TÜRKPATENT ve İSTAÇ için kaynak yok (resmî uçları cevap vermiyor). Kullanıcı bunları sayarsa açıkça söyle; RG'de yayımlanan yönetmelik ve tebliğleri `tr_resmi_gazete_tara` ile yakalayabileceğini, kurul kararları için kurumun sitesinden manuel izleme ya da RSS adresi gerektiğini ekle. Sonuç uydurma.
 
 **Yabancı rejimler** — varsayma; AB'ye ihracat, AB'de şube, AB'li müşteri, yabancı halka arz var mı, sor.
 - **AB:** `eu_search_eu_law(query="…")`, metin `eu_get_document_text(celex=…)`. **Birleşik Krallık:** `uk_search_legislation`, değişiklik etkileri `uk_get_effects`. **Almanya:** yeni yayımlar `de_recent_changes(since_iso=…)`. **Finlandiya** `fi_recent_changes`, **İspanya** günlük resmî gazete `es_get_daily_gazette`; **Hollanda, Polonya, Avusturya, İrlanda, Japonya, Azerbaycan:** ilgili önekli arama aracı (`nl_`, `pl_`, `at_`, `ie_`, `jp_`, `az_`).
-- **ABD ve listede olmayan ülkeler:** "ArthurLegal'da bu ülkenin kaynağı yok; ABD kurumu izlenecekse Federal Register API (herkese açık uç) ya da kurumun RSS adresi `Free feeds` tablosuna yazılır; yorum için o ülkenin hukukçusu."
+- **ABD ve listede olmayan ülkeler:** "Arthur'da bu ülkenin kaynağı yok; ABD kurumu izlenecekse Federal Register API (herkese açık uç) ya da kurumun RSS adresi `Free feeds` tablosuna yazılır; yorum için o ülkenin hukukçusu."
 
 Sonda: "İzlemediğiniz ama belki izlemeniz gereken bir kurum var mı?" ve izleme listesi yüklenmediyse: "Bunu ekibe dağıtabileceğiniz ayrı bir izleme listesi notu olarak da yazayım mı?"
 
@@ -472,7 +472,7 @@ Dizin yüklenmediyse sonda öner: "Yeni gelen hukuk müdürü ya da uyum yöneti
 
 ## Bölüm 4 — Akışlar, sıklık, alıcılar (2-3 dk)
 
-**Adım 1 — Ücretsiz akışlar (her zaman etkin):** ArthurLegal MCP bağlıysa izleme listesindeki her Türk kurumu için yukarıdaki araç; RG için `tr_resmi_gazete_tara`. Kurumun duyuru sayfası ya da RSS adresini kullanıcıdan al — adresler değişir, ezberden adres yazma. Akışı olmayan kurum için: "Bu kurumu şimdi nasıl takip ediyorsunuz?" diye sor ve manuel girişi kaydet.
+**Adım 1 — Ücretsiz akışlar (her zaman etkin):** Arthur MCP bağlıysa izleme listesindeki her Türk kurumu için yukarıdaki araç; RG için `tr_resmi_gazete_tara`. Kurumun duyuru sayfası ya da RSS adresini kullanıcıdan al — adresler değişir, ezberden adres yazma. Akışı olmayan kurum için: "Bu kurumu şimdi nasıl takip ediyorsunuz?" diye sor ve manuel girişi kaydet.
 
 **Adım 2 — Ücretli abonelikler (ek, zorunlu değil):** Thomson Reuters Regulatory Intelligence var mı, hangi uyarılar? Ticari mevzuat veri tabanı aboneliği varsa uyarı e-postaları manuel girişle işlenir. CourtListener ücretli değildir; ABD izleniyorsa abonelik aranmadan kullanılır (`courtlistener-rehberi.md`).
 
@@ -500,7 +500,7 @@ Dizin yüklenmediyse sonda öner: "Yeni gelen hukuk müdürü ya da uyum yöneti
 ## Available integrations
 | Integration | Status | Fallback if unavailable |
 |---|---|---|
-| ArthurLegal MCP (tr_) | [✓/⚪/✗] | Yapıştırılan metin; atıflar UYARI satırıyla |
+| Arthur MCP (tr_) | [✓/⚪/✗] | Yapıştırılan metin; atıflar UYARI satırıyla |
 | Thomson Reuters Regulatory Intelligence | [✓/⚪/✗] | Ücretsiz akışlar + manuel giriş |
 | Document storage | [✓/⚪/✗] | Yerel klasörden dizin |
 | Slack | [✓/⚪/✗] | Özet yalnız dosya olarak |
@@ -535,7 +535,7 @@ Dizin yüklenmediyse sonda öner: "Yeni gelen hukuk müdürü ya da uyum yöneti
 **Free feeds (always active):**
 | Regulator | Source | URL/method |
 |---|---|---|
-| [kurum] | ArthurLegal tr_ / RSS / manual | [araç çağrısı, adres ya da "manual entry"] |
+| [kurum] | Arthur tr_ / RSS / manual | [araç çağrısı, adres ya da "manual entry"] |
 
 **Paid feeds (if configured):**
 | Service | Subscription | Alerts |
@@ -554,7 +554,7 @@ Dizin yüklenmediyse sonda öner: "Yeni gelen hukuk müdürü ya da uyum yöneti
 **Enabled:** [✓/✗] · **Active matter:** none · **Cross-matter context:** off
 ```
 
-Kaynak etiketi: `[ArthurLegal TR — <citation> — GG.AA.YYYY]`; araç veri getiremezse "UYARI: veri çekilemedi, teyidiniz gerekli: <aracın source_url'si ya da kaynağın resmî giriş sayfası>".
+Kaynak etiketi: `[Arthur TR — <citation> — GG.AA.YYYY]`; araç veri getiremezse "UYARI: veri çekilemedi, teyidiniz gerekli: <aracın source_url'si ya da kaynağın resmî giriş sayfası>".
 
 ## Yazdıktan sonra
 
@@ -570,7 +570,7 @@ Kaynak etiketi: `[ArthurLegal TR — <citation> — GG.AA.YYYY]`; araç veri get
 ## Hata kalıpları
 
 - **Kurumu kanunla eşleştirmeden listeye alma.** Her satırın bir "neden"i olsun; dayanak maddeyi `tr_mevzuat_madde_getir` ile çek.
-- **Ödeme kuruluşunu BDDK'ya, Sigorta Tahkim'i düzenleyiciye yazma; ArthurLegal'da olmayan kurum (KİK, Sayıştay, TÜRKPATENT, İSTAÇ) için araç önerme.**
+- **Ödeme kuruluşunu BDDK'ya, Sigorta Tahkim'i düzenleyiciye yazma; Arthur'da olmayan kurum (KİK, Sayıştay, TÜRKPATENT, İSTAÇ) için araç önerme.**
 - **`konu` ön elemesini kapsam garantisi sayma.** "Bu hafta başka bir şey çıkmadı" deme; elenen ve belirsiz sayısını yaz.
 - **Kurul kararı numarasını ya da para cezası tutarını ezberden yazma.** Yalnız araçtan dönen `citation` alanı.
 
@@ -622,7 +622,7 @@ comments:
     regulator: "[kurum]"
     title: "[taslağın adı]"
     link: "[duyuru bağlantısı — uydurma]"
-    source_tag: "[kurum sitesi]"   # ya da [kullanıcı verdi], [ikincil kaynak], [ArthurLegal TR — <araç> — GG.AA.YYYY]
+    source_tag: "[kurum sitesi]"   # ya da [kullanıcı verdi], [ikincil kaynak], [Arthur TR — <araç> — GG.AA.YYYY]
     deadline: 2026-11-20      # duyurudaki son tarih; yoksa null ve not
     decision: undecided       # undecided | filing | not-filing | waived
     owner: "[ad]"
@@ -703,7 +703,7 @@ Açık bir "evet" olmadan `filing` kararı kaydetme ve sunulmaya hazır taslak �
 
 - Görüş metnini yazmaz; ayrı bir avukat işidir (EPDK için `/administrative-legal:epdk-proaktif-gorus`).
 - Görüş verme kararını vermez; kararı kaydeder, kararı avukat verir.
-- Kurumların taslak duyurularını kendiliğinden bulmaz; ArthurLegal araçlarında taslak akışı yoktur. Duyuru sayfası profilde tanımlıysa reg-feed-watcher okur, değilse kullanıcı yapıştırır.
+- Kurumların taslak duyurularını kendiliğinden bulmaz; Arthur araçlarında taslak akışı yoktur. Duyuru sayfası profilde tanımlıysa reg-feed-watcher okur, değilse kullanıcı yapıştırır.
 - Görüş sunulduktan sonraki süreci izlemez; kural yayımlanınca `/regulatory-legal:reg-feed-watcher` yakalar, dava süresi buraya işlenir.
 
 > `comment-decision` `gap_type` anlamı ve gönderim başına onay kuralı **gap-surfacer** referans skill'indedir; asıl işe başlamadan önce onu yükle.
@@ -741,21 +741,21 @@ Kullanıcı profilindeki bir şeyi — izlenen bir kurumu, önemlilik eşiğini,
    - **Politika kütüphanesi** (`## Policy library`) — politikalar, yerleri, sahipleri
    - **Önemlilik eşiği** (`## Materiality threshold`) — anında / haftalık özet / FYI; `/regulatory-legal:reg-feed-watcher` çıktısını nasıl süzdüğü
    - **Açık yönetimi** (`## Gap response process`) — kim triyaj yapar, kim politikayı günceller, nerede takip edilir, eskalasyon
-   - **Akışlar** (`## Feed configuration`) — ArthurLegal araçları, RSS adresleri, ücretli abonelik, `**Check cadence:**`, `**Digest channel:**`, `Digest output path`, taslak görüş takibi ve karar sahibi
+   - **Akışlar** (`## Feed configuration`) — Arthur araçları, RSS adresleri, ücretli abonelik, `**Check cadence:**`, `**Digest channel:**`, `Digest output path`, taslak görüş takibi ve karar sahibi
    - **Kişiler** — hukuk müdürü, uyum yöneticisi, politika sahipleri, görüş yazısı hazırlayan, eskalasyon zinciri
    - **İş akışı** — matter workspaces, açık takip kaydı, `comment-tracker.yaml`, özet yayım sıklığı
-   - **Entegrasyonlar** — ArthurLegal MCP, Thomson Reuters, Slack, belge deposu; düşüş yolları
+   - **Entegrasyonlar** — Arthur MCP, Thomson Reuters, Slack, belge deposu; düşüş yolları
 
 3. **Sor:** "Neyi ayarlayalım? Bir bölüm seçin ya da değişikliği kendi cümlenizle anlatın."
 
 4. **Değişikliği yap.** Mevcut değeri göster, yenisini al, aşağı akış etkisini açıkla, onay al, yaz. Örnekler:
    - *Kurum ekleme (EPDK, elektrik):* "Satıra neden ve akış yazılır: `tr_kurum_karari_ara(kurum="epdk", market="elektrik")` + `tr_resmi_gazete_tara(konu="enerji", query=…)`. `reg-feed-watcher` bir sonraki taramada bu kurumu süzer; `/regulatory-legal:policy-diff` bu kurumdan gelen düzenlemeyi girdi olarak kabul eder. Dayanak: lisanslı piyasa faaliyetleri 6446 s. Kanun m. 4/1."
-   - *Kullanıcı KİK, Sayıştay, TÜRKPATENT ya da İSTAÇ eklemek istiyor:* "ArthurLegal'da bu kaynaklar yok (resmî uçları cevap vermiyor). Satırı `Feed source: manual` ile ekleyebilirim; RG'de yayımlanan yönetmelik ve tebliğleri `tr_resmi_gazete_tara(query=…)` yakalar, kurul kararları için kurumun sitesini ya da RSS adresini siz verirsiniz."
+   - *Kullanıcı KİK, Sayıştay, TÜRKPATENT ya da İSTAÇ eklemek istiyor:* "Arthur'da bu kaynaklar yok (resmî uçları cevap vermiyor). Satırı `Feed source: manual` ile ekleyebilirim; RG'de yayımlanan yönetmelik ve tebliğleri `tr_resmi_gazete_tara(query=…)` yakalar, kurul kararları için kurumun sitesini ya da RSS adresini siz verirsiniz."
    - *Ödeme kuruluşu için BDDK ekleme talebi:* "Ödeme kuruluşu faaliyet iznini Merkez Bankası verir (6493 s. Kanun m. 3/1-b, m. 15/1); doğru satır TCMB'dir ve akışı RG'dir. BDDK'yı da tutalım mı?"
    - *Eşiği sıkılaştırma:* "Haftalık özet kısalır; yeni eşiğin altındaki kalemler özetten düşer ama aranabilir kalır."
    - *Sıklık haftalık → günlük:* "`reg-change-monitor` her gün çalışır; RG taraması gün başına bir istek atar ve tek seferde en çok 60 günlük aralık tarar."
    - *Yeni politika eklendi:* "`/regulatory-legal:policy-diff` yeni kuralları bu politikayla da karşılaştırır; görüş takibi bu politikayı etkileyen taslakları etiketler. Sahibi boşsa açıklar `owner: [unassigned]` düşer."
-   - *Yabancı rejim (AB):* "Satır eklenir; kaynak `eu_search_eu_law`. ABD için ArthurLegal kaynağı yok — Federal Register API ya da kurum RSS'i `Free feeds` tablosuna, yorum için ABD'li avukat."
+   - *Yabancı rejim (AB):* "Satır eklenir; kaynak `eu_search_eu_law`. ABD için Arthur kaynağı yok — Federal Register API ya da kurum RSS'i `Free feeds` tablosuna, yorum için ABD'li avukat."
    - *Özet alıcısı değişti:* "`**Digest channel:**` güncellenir; Slack bağlı değilse özet yalnız dosya olarak yazılır."
 
    Kullanıcı bir madde, süre ya da eşik söylüyorsa yazmadan önce `tr_mevzuat_madde_getir` ile doğrula; idari para cezası tutarlarını sabit yazma (güncel tutarı teyit et — dönemsel güncellenir).
@@ -929,7 +929,7 @@ Gönderdikten sonra kayıtta `notified: true` yap. Kanal bağlı değilse durum 
 
 ---
 
-**Atıfları doğrula.** Bu izleyicideki künyeler önceki adımlarda (reg-feed-watcher ve policy-diff) yapay zekâ desteğiyle üretildi. Bir açığı kapatmadan ya da risk kabulüne almadan — veya bir iç beyan, yönetim kurulu raporu ya da kuruma cevapta kullanmadan — dayanak kuralı Resmî Gazete, mevzuat.gov.tr ya da kurumun sitesinden doğrula. Önceki adımlardan taşınan kaynak etiketleri (ör. `[ArthurLegal TR — tr_resmi_gazete_tara — GG.AA.YYYY]`, `[web araması — doğrula]`) künyenin nereden geldiğini gösterir; `doğrula` etiketliler önce kontrol edilir. Etiketleri silme.
+**Atıfları doğrula.** Bu izleyicideki künyeler önceki adımlarda (reg-feed-watcher ve policy-diff) yapay zekâ desteğiyle üretildi. Bir açığı kapatmadan ya da risk kabulüne almadan — veya bir iç beyan, yönetim kurulu raporu ya da kuruma cevapta kullanmadan — dayanak kuralı Resmî Gazete, mevzuat.gov.tr ya da kurumun sitesinden doğrula. Önceki adımlardan taşınan kaynak etiketleri (ör. `[Arthur TR — tr_resmi_gazete_tara — GG.AA.YYYY]`, `[web araması — doğrula]`) künyenin nereden geldiğini gösterir; `doğrula` etiketliler önce kontrol edilir. Etiketleri silme.
 ```
 
 ## Ayar eksikse
@@ -1277,9 +1277,9 @@ Metni araçla çek:
 - Yayımlanan değişiklik metni: `tr_resmi_gazete_getir(url="<fihrist url>")`.
 - Konsolide madde: `tr_mevzuat_madde_getir(number="<no>" | mevzuat_id="<id>", madde_no=[...])` (en çok 10); kimlik için `tr_mevzuat_ara`.
 - Kurul kararı: `tr_kurum_karari_getir(kurum="<kurum>", id="<id>")`.
-- Yabancı: `eu_get_document_text`, `uk_get_section`, `de_norm_getir` vb.; listede olmayan ülke için "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+- Yabancı: `eu_get_document_text`, `uk_get_section`, `de_norm_getir` vb.; listede olmayan ülke için "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
-**Kaynak etiketi.** Düzenleme künyesi, atıflar ve politika alıntıları dâhil her öğeye nereden geldiğini yaz: `[ArthurLegal TR — <araç> — GG.AA.YYYY]`, `[politika kütüphanesi]`, `[web araması — doğrula]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`. Etiketleri silme.
+**Kaynak etiketi.** Düzenleme künyesi, atıflar ve politika alıntıları dâhil her öğeye nereden geldiğini yaz: `[Arthur TR — <araç> — GG.AA.YYYY]`, `[politika kütüphanesi]`, `[web araması — doğrula]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`. Etiketleri silme.
 
 Her ayrık yeni ya da değişen gerekliliği listele:
 
@@ -1526,10 +1526,10 @@ Etkilenen politika bölümünün işaretli hâli.
 - Eklenen metin: **eklenen metin**
 - Her değişiklik NEDENİNİ açıklayan satır içi yorum taşır — kural, atıf, kapanan açık:
 
-  > `[Değişiklik: standart sözleşmenin Kuruma bildirimi eklendi — imzaların tamamlanmasından itibaren beş iş günü; bildirim tarafı sözleşmede belirlenmemişse veri aktaran (Kişisel Verilerin Yurt Dışına Aktarılmasına İlişkin Usul ve Esaslar Hakkında Yönetmelik m. 14/5) [ArthurLegal TR — tr_mevzuat_madde_getir — GG.AA.YYYY]]`
+  > `[Değişiklik: standart sözleşmenin Kuruma bildirimi eklendi — imzaların tamamlanmasından itibaren beş iş günü; bildirim tarafı sözleşmede belirlenmemişse veri aktaran (Kişisel Verilerin Yurt Dışına Aktarılmasına İlişkin Usul ve Esaslar Hakkında Yönetmelik m. 14/5) [Arthur TR — tr_mevzuat_madde_getir — GG.AA.YYYY]]`
 
 - Model bilgisinden ya da doğrulanmamış kaynaktan gelen her yürürlük tarihi, eşik, atıf ya da gereklilik satır içinde `[doğrula]` etiketi alır; yalnız değişiklik özetinde değil.
-- Karşılaştırmadan gelen kaynak etiketlerini taşı: `[ArthurLegal TR — <araç> — GG.AA.YYYY]`, `[web araması — doğrula]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`. Karşılaştırmadan taslağa geçerken silme.
+- Karşılaştırmadan gelen kaynak etiketlerini taşı: `[Arthur TR — <araç> — GG.AA.YYYY]`, `[web araması — doğrula]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`. Karşılaştırmadan taslağa geçerken silme.
 
 ### Kapsam disiplini
 
@@ -1543,7 +1543,7 @@ Taslağı yazarken ikinci bir açık görürsen (kuralla açıkça uyumsuz ama a
 [ÜST BAŞLIK — ## Outputs; role göre]
 
 > **⚠️ İnceleyen notu**
-> - **Kaynaklar:** [ArthurLegal MCP (`tr_`) ✓ doğrulandı | bağlı değil — atıflar model bilgisinden, dayanmadan önce doğrula]
+> - **Kaynaklar:** [Arthur MCP (`tr_`) ✓ doğrulandı | bağlı değil — atıflar model bilgisinden, dayanmadan önce doğrula]
 > - **Okunan:** [politikanın incelenen bölümleri; okunmayanlar]
 > - **Takdirinize bırakılan:** [satır içinde `[incele]` işaretli N kalem | yok]
 > - **Güncellik:** [kural durumu [kaynak], [tarih] itibarıyla doğrulandı | doğrulanmadı — yukarıdaki başlığa bakın]
@@ -1568,8 +1568,8 @@ Taslağı yazarken ikinci bir açık görürsen (kuralla açıkça uyumsuz ama a
 
 | # | Hüküm | Mevcut | Önerilen | Neden | Kaynak |
 |---|---|---|---|---|---|
-| 1 | §3.2 Yurt dışı aktarım dayanağı | "…kişisel verileri ilgili kişinin açık rızasıyla yurt dışına aktarırız…" | "…yeterlilik kararı bulunan ülkelere; yoksa Kurulun ilan ettiği standart sözleşme gibi uygun güvencelerden biriyle; bunlar da yoksa yalnız arızi hâllerde aktarırız…" | 7499 s. Kanunla değişen KVKK m. 9: yeterlilik kararı → uygun güvence → arızi istisna (m. 9/1, 9/4, 9/6) | `[ArthurLegal TR — tr_mevzuat_madde_getir — GG.AA.YYYY]` |
-| 2 | §3.5 Bildirim | (yok) | "Standart sözleşme değiştirilmeden kullanılır ve imzaların tamamlanmasından itibaren beş iş günü içinde Kuruma bildirilir." | KVKK m. 9/5; Yönetmelik m. 14/3, 14/5 | `[ArthurLegal TR — tr_mevzuat_madde_getir — GG.AA.YYYY]` |
+| 1 | §3.2 Yurt dışı aktarım dayanağı | "…kişisel verileri ilgili kişinin açık rızasıyla yurt dışına aktarırız…" | "…yeterlilik kararı bulunan ülkelere; yoksa Kurulun ilan ettiği standart sözleşme gibi uygun güvencelerden biriyle; bunlar da yoksa yalnız arızi hâllerde aktarırız…" | 7499 s. Kanunla değişen KVKK m. 9: yeterlilik kararı → uygun güvence → arızi istisna (m. 9/1, 9/4, 9/6) | `[Arthur TR — tr_mevzuat_madde_getir — GG.AA.YYYY]` |
+| 2 | §3.5 Bildirim | (yok) | "Standart sözleşme değiştirilmeden kullanılır ve imzaların tamamlanmasından itibaren beş iş günü içinde Kuruma bildirilir." | KVKK m. 9/5; Yönetmelik m. 14/3, 14/5 | `[Arthur TR — tr_mevzuat_madde_getir — GG.AA.YYYY]` |
 | 3 | §6.1 İdari para cezası | "[tutar] TL'ye kadar" | "kanunda öngörülen idari para cezası" | Tutar dönemsel güncellenir; politikaya sabit yazılmaz | `[doğrula — güncel tutar]` |
 
 ### Uygulamadan önce — kontrol listesi
@@ -1678,7 +1678,7 @@ Watchlist ve feed yapılandırmasını `source-catalog.md` ile karşılaştır:
 Belirgin boşluk varsa digest'in başında **bir kez** göster. Türkiye'de sık görülenler:
 - [ŞİRKET ADI] EPDK lisans sahibi ama `epdk` kurum akışı yapılandırılmamış.
 - Halka açık ama SPK bülteni izlenmiyor; banka ya da finansal kuruluş ama BDDK yok.
-- `**Comment tracking:**` Enabled ama `**Free feeds (always active):**` tablosunda hiçbir kurumun taslak duyuru sayfası yok. Görüşe açılan taslaklar Resmî Gazete'de yayımlanmaz ve ArthurLegal araçlarında taslak akışı yoktur; bu sayfa tanımlanmadan görüş süreleri kaçar.
+- `**Comment tracking:**` Enabled ama `**Free feeds (always active):**` tablosunda hiçbir kurumun taslak duyuru sayfası yok. Görüşe açılan taslaklar Resmî Gazete'de yayımlanmaz ve Arthur araçlarında taslak akışı yoktur; bu sayfa tanımlanmadan görüş süreleri kaçar.
 
 > **Kapsam boşluğu:** Watchlist'inizde [kategori] var ama yalnız [N] kaynak yapılandırılmış. `source-catalog.md` bu kategoride [ör. 2-3 ad] öneriyor. Ekleyeyim mi? `/regulatory-legal:cold-start-interview --redo` çalıştırın ya da `~/.claude/plugins/config/claude-for-legal/regulatory-legal/CLAUDE.md` dosyasını düzenleyin.
 
@@ -1694,7 +1694,7 @@ Genel kurallar:
 - Araç veri getiremezse (hata, `unavailable`, `upstream_blocked`) boş sonuç sayma. O kalem için şunu yaz: `UYARI: veri çekilemedi, teyidiniz gerekli: <aracın source_url'si ya da resmî giriş sayfası>`. Bağlantı uydurma.
 - Pencere: `--since` verildiyse o tarih, yoksa son kontrol zamanı, o da yoksa son 7 gün.
 
-**Tier 1 — Ücretsiz akışlar (her zaman açık): ArthurLegal MCP**
+**Tier 1 — Ücretsiz akışlar (her zaman açık): Arthur MCP**
 
 1. **Resmî Gazete (birincil akış).** Neyin yayımlandığının ölçüsü fihristtir; mevzuat araması RG akışını vermez.
    ```
@@ -1739,8 +1739,8 @@ Genel kurallar:
    - Almanya: `de_recent_changes(since_iso="2026-10-19")`
    - Finlandiya: `fi_recent_changes()` (yalnız son değişen beş akt)
    - Hollanda, Polonya, Avusturya, İrlanda, İspanya, Japonya, Azerbaycan: kendi arama araçlarıyla (`nl_`, `pl_`, `at_`, `ie_`, `es_`, `jp_`, `az_`).
-   - Listede olmayan ülke: "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
-6. **Araç dışı kaynaklar.** KİK, Sayıştay, TÜRKPATENT ve İSTAÇ ArthurLegal'da yoktur (resmî uçları cevap vermiyor); bunlar için araç önerme, sonuç uydurma. TBMM'deki kanun teklifleri, KAP bildirimleri, kurumların taslak duyuruları, MASAK, KGK ve bakanlık duyuruları da araçlarda yoktur. Profilde sayfa adresi tanımlıysa (ajanda WebFetch ile) oku ve `[kurum sitesi]` etiketi koy; tanımlı değilse kullanıcının manuel girişine bırak. Yaptırım listeleri (OFAC, AB, Birleşik Krallık) için `source-catalog.md`.
+   - Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+6. **Araç dışı kaynaklar.** KİK, Sayıştay, TÜRKPATENT ve İSTAÇ Arthur'da yoktur (resmî uçları cevap vermiyor); bunlar için araç önerme, sonuç uydurma. TBMM'deki kanun teklifleri, KAP bildirimleri, kurumların taslak duyuruları, MASAK, KGK ve bakanlık duyuruları da araçlarda yoktur. Profilde sayfa adresi tanımlıysa (ajanda WebFetch ile) oku ve `[kurum sitesi]` etiketi koy; tanımlı değilse kullanıcının manuel girişine bırak. Yaptırım listeleri (OFAC, AB, Birleşik Krallık) için `source-catalog.md`.
 
 **Tier 2 — Ek bağlayıcılar (`**Paid feeds (if configured):**`)**
 
@@ -1751,7 +1751,7 @@ Bağlıysa Thomson Reuters Regulatory Intelligence (son kontrolden bu yana, watc
 
 Daha düşük güvenilirlikteki kaynağı kabul etme kararı avukatındır.
 
-**Kaynak etiketi.** Her kaleme nereden geldiğini yaz. Araçtan gelen kalem: `[ArthurLegal TR — <araç> — GG.AA.YYYY]` (ör. `[ArthurLegal TR — tr_resmi_gazete_tara — 26.10.2026]`, `[ArthurLegal TR — tr_kurum_karari_ara:epdk — 26.10.2026]`); yabancı araçta önek değişir (`[ArthurLegal EU — eu_search_eu_law — …]`). Diğerleri: `[TR Regulatory Intelligence]`, `[kurum sitesi]`, `[web araması — doğrula]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`. `doğrula` etiketli kalemlerin uydurma riski daha yüksektir; önce onlar kontrol edilir. Etiketleri silme ya da birleştirme.
+**Kaynak etiketi.** Her kaleme nereden geldiğini yaz. Araçtan gelen kalem: `[Arthur TR — <araç> — GG.AA.YYYY]` (ör. `[Arthur TR — tr_resmi_gazete_tara — 26.10.2026]`, `[Arthur TR — tr_kurum_karari_ara:epdk — 26.10.2026]`); yabancı araçta önek değişir (`[Arthur EU — eu_search_eu_law — …]`). Diğerleri: `[TR Regulatory Intelligence]`, `[kurum sitesi]`, `[web araması — doğrula]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`. `doğrula` etiketli kalemlerin uydurma riski daha yüksektir; önce onlar kontrol edilir. Etiketleri silme ya da birleştirme.
 
 **İkincil kaynak.** Büro bültenleri, meslek kuruluşu ve dernek duyuruları, haber siteleri, Lexology ve benzeri yorumcular birincil kaynak değildir. Bunlardan gelen kaleme ayrıca `[ikincil kaynak]` etiketi koy ve şu notu ekle: "→ Birincil kaynağa git: RG fihristi ya da ilgili kurumun kararı; bulunmadan güvenme." İkincil kaynağa dayanan kalemi tek başına Always material yapma; birincil kaynak bulunana kadar bir kademe aşağıda tut.
 
@@ -1772,7 +1772,7 @@ Her kalem profildeki `## Materiality threshold` kademelerinden birine girer: `**
 | AYM iptal kararı; Danıştay yürütmeyi durdurma ya da iptal kararı | İzlenen kuralı etkiliyorsa Always material. Bu bir durum değişikliğidir: ilgili açıkların `status_verified` alanını yeniden değerlendir (`/regulatory-legal:gaps`). |
 | Görüşe açılan düzenleme taslağı | Genelde Review-worthy; görüş son tarihini her zaman kaydet (`item_type: draft`). |
 | Taslaksız istişare, tartışma metni, görüş çağrısı | Uyum için değil strateji için Review-worthy (`item_type: consultation`). |
-| TBMM'ye sunulan kanun teklifi | İzleme (`item_type: bill`). ArthurLegal'da TBMM kaynağı yok; teklif metnini kullanıcı verir. |
+| TBMM'ye sunulan kanun teklifi | İzleme (`item_type: bill`). Arthur'da TBMM kaynağı yok; teklif metnini kullanıcı verir. |
 | Bireysel Kurul kararı, idari para cezası | Sektör eşleşmesi → material; benzer uygulama → Review-worthy; ikisi de yoksa FYI ya da atla. |
 | Kılavuz, rehber, ilke kararı, duyuru | Review-worthy. |
 | Konuşma, sunum, basın açıklaması | Eşiğe göre FYI ya da atla. |
@@ -1880,7 +1880,7 @@ Profildeki `## Outputs` karar ağacıyla bitir. Seçenekleri bu çıktıya uyarl
 
 - Her kalemi baştan sona okumaz. Sınıflandırır ve zenginleştirir; derin okuma süzgeçten geçenler içindir.
 - Önemlilik eşiğini değiştirmez. Süzgeç yanlışsa profil düzenlenir.
-- Ücretli kaynak gerektirmez. ArthurLegal araçları tabandır; ek bağlayıcılar derinlik katar.
+- Ücretli kaynak gerektirmez. Arthur araçları tabandır; ek bağlayıcılar derinlik katar.
 - Taslakları kendiliğinden bulmaz. Kurum duyuru sayfası profilde tanımlı değilse taslak ancak kullanıcı yapıştırınca girer.
 
 ---
@@ -1891,14 +1891,14 @@ Profildeki `## Outputs` karar ağacıyla bitir. Seçenekleri bu çıktıya uyarl
 name: yz-kullanim-politikasi
 description: >
   Şirket hukuk biriminin yazılı yapay zekâ kullanım politikası taslağı; TBB'nin "Avukatlar İçin Yapay Zekâ
-  Kullanımı Tavsiye Rehberi" (2026) esas alınır. Şirket profilini ve bu bilgisayardaki ArthurLegal
-  kurulumunu okur, her ArthurLegal aracını rehberin dört kullanım kategorisine yerleştirir; şirket ve ilgili kişi
+  Kullanımı Tavsiye Rehberi" (2026) esas alınır. Şirket profilini ve bu bilgisayardaki Arthur
+  kurulumunu okur, her Arthur aracını rehberin dört kullanım kategorisine yerleştirir; şirket ve ilgili kişi
   verisi kurallarını (ArthurMask, Hafıza, UYAP Dashboard, Claude planı), doğrulama yükümlülüğünü, avukat onayını,
   KVKK m. 9 ve m. 12 yönünü, eğitim ve gözden geçirme takvimini yazar. Ayrıca kısa iş birimi bilgilendirme notu,
   ilgili kişi aydınlatma eki ve hukuk birimi yöneticisinin karar sayfası. Tetikleyiciler: "hukuk birimi yapay
   zekâ politikası", "TBB yapay zekâ rehberine uyum", "şirket avukatları yapay zekâ kuralları". Taslak hukuki
   görüş değildir.
-argument-hint: "[şirket ve hukuk birimi, kadro, şirketin Claude planı, kurulu ArthurLegal modülleri]"
+argument-hint: "[şirket ve hukuk birimi, kadro, şirketin Claude planı, kurulu Arthur modülleri]"
 user-invocable: true
 ---
 
@@ -1906,7 +1906,7 @@ user-invocable: true
 
 ## Tetikleyici
 
-- Hukuk birimi ArthurLegal'i ya da başka bir yapay zekâ aracını ilk kez kullanmaya başlıyor.
+- Hukuk birimi Arthur'u ya da başka bir yapay zekâ aracını ilk kez kullanmaya başlıyor.
 - Yeni bir modül kuruldu, şirketin Claude planı değişti ya da yeni bir uygulama (e-posta, takvim, belge deposu)
   bağlandı.
 - Yıllık gözden geçirme zamanı geldi ya da bir olay yaşandı (yanlış atıf iş birimine ya da mahkemeye gitti, veri
@@ -2016,7 +2016,7 @@ pakette doğrulanmadı.
 1. **Şirket profili** (`knowledge/company-profile.md`): şirket, sektör, hukuk biriminin yapısı ve onay zinciri,
    KVKK sorumlusu ya da irtibat kişisi. Profilde `[DOLDUR]` varsa `/regulatory-legal:cold-start-interview` öner ya
    da yalnız bu skill'in istediği alanları sor.
-2. **ArthurLegal kurulumu.** Claude Desktop yerel kurulumunda `arthurlegal_durum` çağır: seçilen modüller (paketler,
+2. **Arthur kurulumu.** Claude Desktop yerel kurulumunda `arthurlegal_durum` çağır: seçilen modüller (paketler,
    `tapu`, `mask`, `hafiza`), ArthurMask sürümü. UYAP Dashboard, Kurumsal paketi ve ArthurMask birlikte seçildiyse
    Windows'ta kurulur; masa açıksa durumunu masadaki UYAP ekranı gösterir. Araç yoksa (Project, web, eklenti)
    kullanıcıya sor: hangi modüller kurulu. Bilinmeyen modül tabloda "kurulu değil ya da bilinmiyor" diye kalır.
@@ -2033,20 +2033,20 @@ pakette doğrulanmadı.
 
 ## Akış
 
-### 1. ArthurLegal araç haritası (kurulumdan önceden doldur)
+### 1. Arthur araç haritası (kurulumdan önceden doldur)
 
 Her satırı kurulum durumuna göre doldur; kurulu olmayan bileşeni "kurulu değil" diye bırak. Kategori sütunu TBB
 rehberinin dört kategorisidir.
 
-| ArthurLegal bileşeni | Veri nereye gider | Kategori | Birim kuralı |
+| Arthur bileşeni | Veri nereye gider | Kategori | Birim kuralı |
 |---|---|---|---|
-| Araştırma bağlantısı: mevzuat, içtihat, kurum kararları, Resmî Gazete, yabancı hukuk (Claude'u resmî kaynaklara bağlayan hat) | Arama ifadesi ArthurLegal araştırma sunucusuna, oradan resmî kaynaklara | Serbest yardımcı | Aramaya şirket içi bilgi, kişi adı ya da karşı taraf yazılmaz; soyut hukuki kavram yazılır |
+| Araştırma bağlantısı: mevzuat, içtihat, kurum kararları, Resmî Gazete, yabancı hukuk (Claude'u resmî kaynaklara bağlayan hat) | Arama ifadesi Arthur araştırma sunucusuna, oradan resmî kaynaklara | Serbest yardımcı | Aramaya şirket içi bilgi, kişi adı ya da karşı taraf yazılmaz; soyut hukuki kavram yazılır |
 | Masa: Mevzuat ve kararlar, İçtihat ekranları | Aynı | Serbest yardımcı | Aynı |
 | Masa: atıf teyidi | Yapıştırılan metin ekranda kalır; sunucuya yalnız kanun ve madde numarası gider | Serbest yardımcı | "Cümleleri Claude'a kontrol ettir" cümleleri Claude'a gönderir: o adım Sınırlı ve kontrollüdür, kişi verisi varsa önce ArthurMask |
 | Claude ile taslak, özet, çeviri (sohbet, Project, masanın Sohbet ekranı) | İçerik Claude'a gider; sağlayıcı Türkiye dışında yerleşiktir (yurt dışına aktarım, Madde 8) | Anonim ya da maskeli veriyle Sınırlı ve kontrollü; maskesiz kişi verisi ya da ticari sırla güvence yoksa Yasak | ArthurMask varsayılan; çıktı avukat onayından geçer |
 | ArthurMask | Belge bu bilgisayarda maskelenir; Claude'a yalnız etiketli metin gider; gerçek değerler bilgisayarda şifreli kasada | Hassas belgeyle iş Özel güvenceye bağlıdır; ArthurMask o güvencenin bir parçasıdır, tamamı değil | Maskeleme takma adlandırmadır, anonimleştirme değildir: maskeli metin kişisel veri sayılmaya devam edebilir, yurt dışı aktarım analizi yine gerekir. Tarih ve tutar maskelenmez; ticari sırrı ve olaya özgü ayrıntıyı avukat ayrıca kontrol eder |
 | UYAP Dashboard ve `arthur-uyap` | UYAP'a hiçbir şey yazmaz; listeler bilgisayarda şifreli arşivde; Claude'a giden ad, esas numarası ve konu etiketlidir | Dashboard tek başına yapay zekâ kullanımı değildir. Claude'a sabah taraması ya da evrak okutma Özel güvenceye bağlıdır | Evrak okuma avukat onayıyla; son günü avukat hesaplar; dosya içeriği maskesiz Claude'a verilmez |
-| ArthurLegal Hafıza (Beyin) | Kasa bu bilgisayarda; Claude okuduğu notu sohbete alır | Sınırlı ve kontrollü | Hafızaya kişi adı, ticari sır ve dosya ayrıntısı yazılmaz; tercih, üslup ve düzeltme yazılır |
+| Arthur Hafıza (Beyin) | Kasa bu bilgisayarda; Claude okuduğu notu sohbete alır | Sınırlı ve kontrollü | Hafızaya kişi adı, ticari sır ve dosya ayrıntısı yazılmaz; tercih, üslup ve düzeltme yazılır |
 | ArthurTapu: parsel sorgu, kroki, harita | TKGM Parsel Sorgu'nun kamuya açık verisi; malik bilgisi içermez | Serbest yardımcı | Bilgi amaçlıdır, resmî işlemde kullanılmaz |
 | ArthurTapu: tapu kaydı okuma | Kayıt bu bilgisayarda maskelenir | Özel güvenceye bağlı | Şirket belgesi gibi işlem görür |
 | Donna ve bağlı uygulamalar (e-posta, takvim) | Bağlı uygulamadaki içerik Claude'a gider | İş yazışması ve kişi verisi varsa Özel güvenceye bağlı | Hangi uygulamanın bağlanacağına birim yöneticisi bilgi güvenliğiyle birlikte yazılı karar verir; Donna göndermeden önce sorar |
@@ -2115,7 +2115,7 @@ gerekli tek terimi ofis karşılığıyla tanımla. Her maddeyi şirket bilgisiy
     iş birimine ya da mahkemeye giden metinde yapay zekâ çıktısının kullanıldığı birim içi kayda yazılır (TBB rehberi s. 33).
 - **Madde 6: Doğrulama yükümlülüğü.**
   - Her mevzuat atfı resmî kaynaktan teyit edilir: madde numarası, yürürlük ve maddeye yüklenen içerik.
-  - ArthurLegal'in madde atfı kuralı: madde yazılmadan önce resmî metinden çekilir, dönen künye birebir kullanılır
+  - Arthur'un madde atfı kuralı: madde yazılmadan önce resmî metinden çekilir, dönen künye birebir kullanılır
     ve içerik metinle karşılaştırılır; çekilemeyen madde "UYARI: veri çekilemedi, teyidiniz gerekli" satırıyla
     işaretlenir.
   - Masadaki atıf teyidi numarayı ve başlığı doğrular; içerik uyumu avukatın okumasıyla tamamlanır.
@@ -2180,7 +2180,7 @@ gerekli tek terimi ofis karşılığıyla tanımla. Her maddeyi şirket bilgisiy
   onaylayan avukat, tarih. Böylece ilgili kişi m. 11 kapsamında verisinin
   aktarıldığı kişileri sorduğunda cevap kayıttan verilir. Atıf teyitleri için masanın doğrulama kaydı kullanılır (aşağıda).
   Prompt, çıktı ve yüklenen belgeler şirketin belirlediği saklama süresi sonunda silinir; kullanım kaydı kalır (TBB
-  rehberi s. 22). Bu bilgisayardaki ArthurLegal kayıtlarının süresi ve elle silme yolu "Verileriniz nereye gider"
+  rehberi s. 22). Bu bilgisayardaki Arthur kayıtlarının süresi ve elle silme yolu "Verileriniz nereye gider"
   sayfasındadır.
 - **Madde 11: Olay müdahalesi.** Yanlış ya da uydurma çıktı dışarı çıktıysa sorumlu avukata ve birim yöneticisine
   hemen bildirilir, işe etkisi değerlendirilir, mümkünse düzeltilir, gerekiyorsa ilgili merci bilgilendirilir.
@@ -2193,7 +2193,7 @@ gerekli tek terimi ofis karşılığıyla tanımla. Her maddeyi şirket bilgisiy
   destekli çalışması "garantili sonuç" gibi ifadelerle sunulmaz.
 - **Madde 13: Eğitim.** Eğitim almayan kişi kritik kullanım yapmaz. Stajyer ve uzmanlar avukatın açık talimatı ve
   denetimi olmadan kişi verili dosyada yapay zekâ kullanmaz.
-- **Madde 14: Gözden geçirme takvimi.** Aşağıdaki öneri; birimin ölçeğine göre değiştirilir. Süreler ArthurLegal'in
+- **Madde 14: Gözden geçirme takvimi.** Aşağıdaki öneri; birimin ölçeğine göre değiştirilir. Süreler Arthur'un
   önerisidir, TBB rehberi süre belirlemez.
   - Başlangıçta ve işe girişte: kısa temel eğitim (onaylı araçlar, ArthurMask akışı, atıf teyidi, olay bildirimi).
   - İlk 30 gün: birim yöneticisi kritik kullanım kayıtlarından örnek seçip gözden geçirir (pilot).

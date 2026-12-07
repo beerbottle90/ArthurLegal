@@ -212,7 +212,7 @@ Saygılarımla,
 
 - `[KEP gönderim no — tarih GG.AA.YYYY HH:MM]`
 - `[e-Tebligat — UYAP — tebligat no — tarih]`
-- `[ArthurLegal TR — 5070 sayılı K. / TBK m. 117 / 7201 m. 7/A — GG.AA.YYYY]`
+- `[Arthur TR — 5070 sayılı K. / TBK m. 117 / 7201 m. 7/A — GG.AA.YYYY]`
 
 ---
 

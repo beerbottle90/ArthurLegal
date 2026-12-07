@@ -16,7 +16,7 @@
 ## 🔴 ZORUNLU UYUM (X gün içinde aksiyon)
 
 ### [Mevzuat adı + sayı]
-**Kaynak:** RG [GG.AA.YYYY] sayı [N] [ArthurLegal TR — GG.AA.YYYY]
+**Kaynak:** RG [GG.AA.YYYY] sayı [N] [Arthur TR — GG.AA.YYYY]
 **Yürürlük tarihi:** [GG.AA.YYYY]
 **Etkilenen birim:** [İK / Finans / IT / Operasyon]
 
@@ -55,7 +55,7 @@
 
 ## ⚠️ İnceleyen notu
 
-- Kaynaklar: ArthurLegal MCP (`tr_`) ✓ verify | Resmi Gazete tarama ✓ | konu süzgeci: elenen [n], belirsiz [n]
+- Kaynaklar: Arthur MCP (`tr_`) ✓ verify | Resmi Gazete tarama ✓ | konu süzgeci: elenen [n], belirsiz [n]
 - Okudum: RG [n] adet (mükerrer dahil), kurum kararları [n] adet
 - Flagged: [n] adet [review] etiketli ürün etki gerektiriyor
 - Güncellik: [GG.AA.YYYY] itibarıyla teyit
@@ -79,12 +79,12 @@
 ## Production akışı
 
 1. **Pazartesi 07:00** — Otomatik trigger (cron / agent)
-2. **Geçen 7 günün Resmî Gazete'lerini ArthurLegal MCP (`tr_`) üzerinden tara** (mevzuat araması RG akışını vermez; akış fihristtedir):
+2. **Geçen 7 günün Resmî Gazete'lerini Arthur MCP (`tr_`) üzerinden tara** (mevzuat araması RG akışını vermez; akış fihristtedir):
    - `tr_resmi_gazete_tara(konu="enerji", date_from="<pazartesi>", date_to="<pazar>")`; izlenen her konu için tekrarla (`enerji`, `rekabet`, `vergi`, `icra`). Başlığında konu adı geçmeyen kalemi de bulur.
    - `tr_resmi_gazete_tara(query="<sektör anahtar kelimesi>", date_from=…, date_to=…)`; `konu` bir ön elemedir, anahtar kelime taramasıyla tamamlanır. Dört konunun dışındaki alanlar (KVKK, iş hukuku, sermaye piyasası) yalnız `query` ile taranır.
    - Haftanın kanunları, torba kanunlar dâhil: `tr_mevzuat_ara(types=["KANUN"], rg_date_from=…, rg_date_to=…, konu="<konu>")`; `konu_kaynak: "belirsiz"` dönen kanunu `tr_mevzuat_getir` ile aç.
    - İnceleyen notuna her tarama için `konu_elenen` ve `konu_belirsiz` sayısını yaz. `konu` kapsam garantisi değildir (`mevzuat-mcp-rehberi.md` bölüm 4); bültende "bu hafta başka düzenleme yok" denmez.
-3. **Sektör kurumu kararlarını ArthurLegal MCP (`tr_`) üzerinden çek:** `tr_kurum_karari_ara(kurum="epdk" | "bddk" | "spk" | "kvkk" | "rekabet" | "btk" | "gib" | "sigorta_tahkim")`; SPK için `tr_spk_bulten_icinde_ara`. Kurum sitesi web fetch yalnız bu sekiz kurumun dışındakiler (KGK, MASAK, TÜRKPATENT, bakanlıklar) içindir.
+3. **Sektör kurumu kararlarını Arthur MCP (`tr_`) üzerinden çek:** `tr_kurum_karari_ara(kurum="epdk" | "bddk" | "spk" | "kvkk" | "rekabet" | "btk" | "gib" | "sigorta_tahkim")`; SPK için `tr_spk_bulten_icinde_ara`. Kurum sitesi web fetch yalnız bu sekiz kurumun dışındakiler (KGK, MASAK, TÜRKPATENT, bakanlıklar) içindir.
 4. **Politika kütüphanesi diff:** Her yeni regülasyonun şirket politika kataloğundaki ilgili dokümanı belirle
 5. **Sınıflandır:** 🔴/🟠/🟡/🟢 — bkz. `regulatory-legal__skills.md`, önemlilik eşiği (`## Materiality threshold`)
 6. **Önceki haftanın aksiyonlarını çek** (verification-log + tracker)
@@ -99,7 +99,7 @@
 | Kaynak | URL | Periyot | Sorumluluk |
 |---|---|---|---|
 | Resmi Gazete | https://www.resmigazete.gov.tr | Günlük (09:30) | Tüm grup |
-| Mevzuat Bilgi Sistemi | https://www.mevzuat.gov.tr (ArthurLegal MCP (`tr_`)) | Sürekli | Hukuk |
+| Mevzuat Bilgi Sistemi | https://www.mevzuat.gov.tr (Arthur MCP (`tr_`)) | Sürekli | Hukuk |
 | TBMM tasarı/teklif takibi | https://www.tbmm.gov.tr | Haftalık | Hukuk |
 
 ### Sektör düzenleyici kurum kararları (EPDK, SPK, Rekabet, KVKK, BTK kararları `tr_kurum_karari_ara` ile çekilir; aşağıdaki adresler duyuru takibi ve connector'da olmayan kurumlar içindir)
@@ -118,7 +118,7 @@
 | **BTK** | https://www.btk.gov.tr | [TELEKOM İŞTİRAK], [ŞİRKET ADI] Fiber |
 | **Sanayi ve Teknoloji Bakanlığı** | https://www.sanayi.gov.tr | [ÖZEL ENDÜSTRİ BÖLGESİ] rejimi |
 
-### Uluslararası izleme (ArthurLegal MCP (`tr_`) kapsamı dışında)
+### Uluslararası izleme (Arthur MCP (`tr_`) kapsamı dışında)
 | Kaynak | URL | Etki |
 |---|---|---|
 | **OFAC Recent Actions** | https://ofac.treasury.gov/recent-actions | Haftalık SDN List + sectoral updates — **kritik** |

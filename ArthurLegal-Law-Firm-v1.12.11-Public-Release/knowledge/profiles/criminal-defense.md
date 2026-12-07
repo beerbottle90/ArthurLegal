@@ -35,9 +35,9 @@
 
 | Entegrasyon | Durum | Alternatif |
 |---|---|---|
-| **ArthurLegal MCP (`tr_`) — Yargıtay Ceza Daireleri (1-23 ceza)** | ✓ | UYAP |
-| **ArthurLegal MCP (`tr_`) — AYM bireysel başvuru** | ✓ | AYM sitesi |
-| **ArthurLegal MCP (`tr_`)** (TCK, CMK, KVKK, sektör cezası kanunları) | ✓ | mevzuat.gov.tr |
+| **Arthur MCP (`tr_`) — Yargıtay Ceza Daireleri (1-23 ceza)** | ✓ | UYAP |
+| **Arthur MCP (`tr_`) — AYM bireysel başvuru** | ✓ | AYM sitesi |
+| **Arthur MCP (`tr_`)** (TCK, CMK, KVKK, sektör cezası kanunları) | ✓ | mevzuat.gov.tr |
 | **UYAP — ceza dosya** | [DOLDUR — müdafiilik avukatı sıfatıyla] | E-tebligat |
 | **Baro CMK Servisi** | [DOLDUR — büro telefon/uygulama] | — |
 | **Adli Tıp Kurumu (ATK)** rapor | Manuel | — |
@@ -147,9 +147,9 @@ Hazırlayan: Claude – avukat incelemesi öncesi
 
 ### Atıf disiplini
 
-- `[ArthurLegal TR — yargitay — ceza-X-daire — GG.AA.YYYY]`
-- `[ArthurLegal TR — aym-bireysel — GG.AA.YYYY]`
-- `[ArthurLegal TR — TCK/CMK m. X — GG.AA.YYYY]`
+- `[Arthur TR — yargitay — ceza-X-daire — GG.AA.YYYY]`
+- `[Arthur TR — aym-bireysel — GG.AA.YYYY]`
+- `[Arthur TR — TCK/CMK m. X — GG.AA.YYYY]`
 - `[CMK görevli atama no — Baro — GG.AA.YYYY]`
 - `[ATK raporu — rapor no — GG.AA.YYYY]` (Adli Tıp Kurumu)
 

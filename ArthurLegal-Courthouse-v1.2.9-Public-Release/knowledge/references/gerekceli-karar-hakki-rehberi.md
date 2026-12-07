@@ -1,7 +1,7 @@
 # Gerekçeli Karar Hakkı Rehberi — Anayasal Standart ve Denetim Listesi
 
 > Kullanan: `hukuk-hakim:gerekceli-karar`, `ceza-hakim:hukum-taslagi`, `ceza-hakim:gerekce-denetimi`, `idari-hakim:idari-karar`, `vergi-hakim:vergi-karar`, `istinaf-hakim` skill'leri, `yargi-arastirma:aym-aihm-standart-kontrolu`. Yazım tekniği için `gerekce-yazim-rehberi.md` ile birlikte okunur.
-> Madde içerikleri 27.09.2026'da ArthurLegal MCP ile çekilen metne, AYM kararı `tr_aym_getir` ile okunan metne dayanır. Gerekçeyi hâkim kurar; asistan yalnız taslak ve denetim listesi üretir.
+> Madde içerikleri 27.09.2026'da Arthur MCP ile çekilen metne, AYM kararı `tr_aym_getir` ile okunan metne dayanır. Gerekçeyi hâkim kurar; asistan yalnız taslak ve denetim listesi üretir.
 
 ## 1. Dayanak
 
@@ -66,4 +66,4 @@ Denetim soruları:
 - **Karşı görüşün yok sayılması:** tarafın esaslı itirazı veya karşı oy gerekçesi (HMK m. 298/3; CMK m. 34/1, 232/3) taslakta karşılıksız kalmamalı; `karsi-gorus-rehberi.md`.
 
 ---
-*Madde kontrolü (27.09.2026, ArthurLegal MCP): AY m. 36, 40, 141; HMK m. 27, 281, 282, 294, 297, 298, 370, 371, 391; CMK m. 34, 101, 223, 230, 232, 289; İYUK m. 24, 27; 6216 s.K. m. 50. AYM B. No: 2015/439 kararı `tr_aym_getir` ile okundu (§§ 17-26).*
+*Madde kontrolü (27.09.2026, Arthur MCP): AY m. 36, 40, 141; HMK m. 27, 281, 282, 294, 297, 298, 370, 371, 391; CMK m. 34, 101, 223, 230, 232, 289; İYUK m. 24, 27; 6216 s.K. m. 50. AYM B. No: 2015/439 kararı `tr_aym_getir` ile okundu (§§ 17-26).*

@@ -93,8 +93,8 @@ Maks 1 sayfa — dış vekil bunu hızla okur. **Zaman çizgisi (timeline)** kro
 ### İçerideki ilgili emsal davalar
 - [Önceki dosya / sonuç / vekili]
 
-### İç araştırma (ArthurLegal MCP (`tr_`)'den çekilenler)
-- [Karar 1] `[ArthurLegal MCP (`tr_`) — daire — GG.AA.YYYY]` — [özet/eğilim]
+### İç araştırma (Arthur MCP (`tr_`)'den çekilenler)
+- [Karar 1] `[Arthur MCP (`tr_`) — daire — GG.AA.YYYY]` — [özet/eğilim]
 - [Karar 2] — [...]
 ```
 
@@ -193,7 +193,7 @@ Bu brief'i kabul etmeden önce lütfen kontrol edin:
 Yazılı çıkar çatışması beyanı brief'in kabulüyle birlikte alınır.
 ```
 
-## ArthurLegal MCP (`tr_`) — emsal araştırması
+## Arthur MCP (`tr_`) — emsal araştırması
 
 Brief hazırlanırken **mutlaka** karşı tarafın hukuki dayanağına ilişkin son emsal kararları çek:
 
@@ -230,7 +230,7 @@ Bunları brief'in **"İç araştırma"** bölümünde özetle — dış vekilin 
 [olay özeti + timeline]
 
 ## 3. İç hukuk pozisyonu
-[argümanlar + ArthurLegal MCP (`tr_`)'den çekilen emsal]
+[argümanlar + Arthur MCP (`tr_`)'den çekilen emsal]
 
 ## 4. Dış vekilden talepler
 [aksiyonlar + sorular + ekler + bütçe]

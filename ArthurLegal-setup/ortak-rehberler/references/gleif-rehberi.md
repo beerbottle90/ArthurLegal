@@ -1,12 +1,12 @@
 # GLEIF LEI Verisi — Kullanım Rehberi (WebFetch yöntemi)
 
-> **Birincil yol ArthurLegal MCP `gleif_` araçlarıdır** (bu rehberin sonundaki bölüm);
+> **Birincil yol Arthur MCP `gleif_` araçlarıdır** (bu rehberin sonundaki bölüm);
 > aşağıdaki WebFetch prosedürü yedek rotadır. Bu rehber karşı taraf kimlik çözümleme
 > (counterparty identity resolution) prosedürünü tanımlar.
 >
 > **Durum:** ✅ Açık erişim — API anahtarı gerekmez, kayıt gerekmez.
 >
-> **Yargı çevresi notu:** ArthurLegal'in birincil yargı çevresi **Türkiye**'dir. GLEIF
+> **Yargı çevresi notu:** Arthur'un birincil yargı çevresi **Türkiye**'dir. GLEIF
 > küresel bir kimlik katmanıdır; dosya yabancı bir karşı tarafa, çapraz sınır işleme
 > veya KYC/yaptırım taramasına dokunduğunda devreye girer. Çok-yargı-çevresi analiz
 > sırası için `karsilastirmali-hukuk-rehberi.md`.
@@ -27,7 +27,7 @@
 - 3,4 milyon+ LEI kaydı; günde 3 kez güncellenen Golden Copy dosyaları
 - Küresel kapsama: TR, AZ, RU, CN, JP, RS dahil tüm yargı çevrelerinden tüzel kişiler
 
-**ArthurLegal için neden gerekli?** Karşı-taraf incelemesinin ilk adımı, taranan
+**Arthur için neden gerekli?** Karşı-taraf incelemesinin ilk adımı, taranan
 varlığın **hangi tüzel kişi olduğunu** deterministik biçimde sabitlemektir. Serbest
 metin unvanla yaptırım taraması yanlış pozitif/negatif üretir; LEI ise tek ve
 küresel benzersiz kimliktir. Akış: **önce GLEIF ile kimlik çözümle (LEI + tescilli
@@ -200,11 +200,11 @@ Ticari kullanım, kopyalama ve yeniden dağıtım serbesttir.
 
 ---
 
-## ArthurLegal MCP — `gleif_` araçları
+## Arthur MCP — `gleif_` araçları
 
 | Alan | Değer |
 |------|-------|
-| **MCP endpoint** | `https://arthurlegal-mcp.fly.dev/mcp` — ArthurLegal MCP (Türkiye ve diğer yargı çevreleri tek uçta; güncel liste için `status`) |
+| **MCP endpoint** | `https://arthurlegal-mcp.fly.dev/mcp` — Arthur MCP (Türkiye ve diğer yargı çevreleri tek uçta; güncel liste için `status`) |
 | **Araç öneki** | `gleif_` |
 | **Auth** | **Yok** |
 

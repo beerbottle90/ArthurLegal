@@ -1,4 +1,4 @@
-// ArthurLegal ortak görünüm kodu: her görünümün <script type="module"> bloğuna sunucuda gömülür
+// Arthur ortak görünüm kodu: her görünümün <script type="module"> bloğuna sunucuda gömülür
 // (sunucu/al_arayuz.py, AL:JS yer tutucusu). Resmî MCP Apps istemcisine (App) bağlı değildir;
 // App gerektiren yardımcılar onu parametre olarak alır.
 //

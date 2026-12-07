@@ -34,7 +34,7 @@
 - **İnceleme değerlendirme komisyonu:** değerlendirmenin gerekçesi ve bilimsel dayanağı.
 - **Bilirkişi ve keşif:** mahkeme dava konusu hakkında her türlü incelemeyi kendiliğinden yapar (İYUK m. 20); ivedi yargılamada bu işlemler ivedilikle sonuçlandırılır (m. 20/A/2-f). Bilirkişi seçimi ve soruların yazımı: `bilirkisilik-rehberi.md`.
 
-## ArthurLegal MCP (`tr_`) ile çekme
+## Arthur MCP (`tr_`) ile çekme
 
 ```
 tr_mevzuat_madde_getir(number="2577", madde_no=["20/A", "45"])   # ivedi yargılama ve istinaf yasağı
@@ -53,4 +53,4 @@ Danıştay'da ÇED davalarına bakan daire, iş bölümü kararlarıyla belirlen
 
 ---
 
-*Madde kontrolü (27.09.2026, ArthurLegal MCP): İYUK m. 7, 11, 20, 20/A, 27, 32, 45. 2872 s.K. maddeleri bu oturumda çekilmedi, numarasız anıldı (UYARI). Önceki sürümdeki "doğrudan Danıştay'a temyiz", Danıştay daire eşlemesi, "çevre idari para cezasında 60 gün / 30 gün" ifadeleri ile avukat bakışlı "büro pratiği" ve "hukuki argümanlar" bölümleri doğrulanamadığı veya mahkeme kullanımına uymadığı için kaldırıldı.*
+*Madde kontrolü (27.09.2026, Arthur MCP): İYUK m. 7, 11, 20, 20/A, 27, 32, 45. 2872 s.K. maddeleri bu oturumda çekilmedi, numarasız anıldı (UYARI). Önceki sürümdeki "doğrudan Danıştay'a temyiz", Danıştay daire eşlemesi, "çevre idari para cezasında 60 gün / 30 gün" ifadeleri ile avukat bakışlı "büro pratiği" ve "hukuki argümanlar" bölümleri doğrulanamadığı veya mahkeme kullanımına uymadığı için kaldırıldı.*

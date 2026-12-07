@@ -131,7 +131,7 @@
 
 ---
 
-## ArthurLegal MCP (`tr_`) entegrasyonu
+## Arthur MCP (`tr_`) entegrasyonu
 
 ```
 tr_mevzuat_ara(number="6446", types=["KANUN"])  → Elektrik Piyasası K.
@@ -140,7 +140,7 @@ tr_mevzuat_ara(query="elektrik üretim lisans devir", types=["TEBLIGLER"], searc
 tr_mevzuat_ara(query="enerji yatırımı", types=["CB_KARARNAME"], search_in="fulltext")
 ```
 
-EPDK Kurul kararları: `tr_kurum_karari_ara(kurum="epdk", market="elektrik")` (ArthurLegal MCP)
+EPDK Kurul kararları: `tr_kurum_karari_ara(kurum="epdk", market="elektrik")` (Arthur MCP)
 
 ---
 

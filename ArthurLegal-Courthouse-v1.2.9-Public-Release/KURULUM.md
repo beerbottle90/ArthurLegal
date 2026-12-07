@@ -1,4 +1,4 @@
-# Kurulum — ArthurLegal Courthouse
+# Kurulum — Arthur Courthouse
 
 **Hedef ortam:** Windows ve Mac'te Claude Desktop (kurulum dosyası) · web'de [Claude.ai Projects](https://claude.ai/projects) (elle kurulum)
 **Sürüm:** v1.2.9 · 2026-12-07
@@ -12,10 +12,10 @@
    dosyasını indirin ve çift tıklayın. Edge ya da Windows uyarı verirse resimli anlatım bu paketin
    [README](README.md#kurulum) dosyasında.
 2. Kurulum dilini seçin ve lisansı kabul edin.
-3. **Modüller** ekranında **Courthouse**'u işaretleyin. **ArthurLegal Tapu** (taşınmaz ve parsel bilgisi) ve
+3. **Modüller** ekranında **Courthouse**'u işaretleyin. **ArthurTapu** (taşınmaz ve parsel bilgisi) ve
    **ArthurMask** (dosya belgelerini bilgisayarda maskeleme) önerilir. Hukuk Bürosu, Kurumsal Asistan ve Akademisyen
    başka meslekler içindir; gerekmiyorsa boş bırakın.
-4. **Kur**'a tıklayın. Bitince masaüstünde **ArthurLegal · Courthouse**, **ArthurLegal · Tapu** ve **ArthurMask**
+4. **Kur**'a tıklayın. Bitince masaüstünde **Arthur · Courthouse**, **Arthur · Tapu** ve **ArthurMask**
    simgeleri olur.
 5. Claude Desktop'ta yeni bir sohbet açıp işi yazın. Claude bir aracı ilk kez kullanırken izin sorarsa
    **Always allow**'u seçin. Proje açmak, talimat yapıştırmak, dosya yüklemek gerekmez; güncellemeler arka planda
@@ -25,7 +25,7 @@
 
 **[ArthurLegal-Kurulum.pkg](https://github.com/beerbottle90/ArthurLegal/releases/latest/download/ArthurLegal-Kurulum.pkg)** (macOS 11 ve sonrası; Apple Silicon ve Intel) aynı modülleri kurar. İlk
 açılışta macOS dosyayı durdurursa **Sistem Ayarları → Gizlilik ve Güvenlik → Yine de Aç**; resimli anlatım bu
-paketin [README](README.md#mac) dosyasında. **Yükleme Türü** ekranında **Courthouse**, **ArthurLegal Tapu** ve
+paketin [README](README.md#mac) dosyasında. **Yükleme Türü** ekranında **Courthouse**, **ArthurTapu** ve
 **ArthurMask**'i işaretleyip **Sürdür**'e, sonraki sayfada **Yükle**'ye tıklayın. ArthurMask Mac'te Apple Silicon ve macOS 14 ister ve
 kurulumdan sonra arka planda iner.
 
@@ -39,7 +39,7 @@ aynı paketi kurar.
 3. **`knowledge/`** klasöründeki dosyaları Project Knowledge'a sürükle-bırak ile yükleyin.
 4. **`knowledge/mahkeme-profili.md`** içindeki `[DOLDUR]` alanlarını kendi mahkemenize göre özelleştirin; "Mahkeme türü" alanı `knowledge/profiles/` altındaki profili seçer (opsiyonel ama önerilir).
 
-## ArthurLegal MCP bağlantısı (yalnız elle kurulumda)
+## Arthur MCP bağlantısı (yalnız elle kurulumda)
 
 Kurulum dosyasıyla kurduysanız bu adımı atlayın: yerel köprü (`arthurlegal-yerel`) araştırma araçlarını zaten getirir,
 aynı uç bir de connector olarak eklenirse araçlar iki kez görünür. Elle kurulumda yargı ve mevzuat araçları için Claude.ai → Settings → Connectors → **Add custom connector**:
@@ -51,7 +51,7 @@ Uyuşmazlık Mahkemesi, mevzuat, Resmî Gazete, 8 düzenleyici kurum, semantik a
 connector'da yoktur; gerekiyorsa TR Legal MCP (yargi-mcp-pro, OAuth) ikinci connector olarak
 eklenir.
 
-> **Paket kullanmadan doğrudan bağlanmak.** Aynı uç, ArthurLegal paketi yüklemeden herhangi bir MCP
+> **Paket kullanmadan doğrudan bağlanmak.** Aynı uç, Arthur paketi yüklemeden herhangi bir MCP
 > istemcisinde tek başına çalışır (Streamable HTTP, auth yok):
 > - **Claude (claude.ai / Claude Desktop):** Settings → Connectors → Add custom connector, URL `https://arthurlegal-mcp.fly.dev/mcp`
 > - **Claude Code:** `claude mcp add --transport http arthurlegal https://arthurlegal-mcp.fly.dev/mcp`
@@ -133,9 +133,9 @@ A: Önce kurum kurallarınızın harici bir yapay zekâ hizmetinin kullanılmas�
 
 ## Güncelleme notları
 
-Bu sürüm **v1.2.9**'dur. v1.2.8'den geçiş: `SYSTEM_PROMPT.md` yalnız sürüm satırlarında değişti, yeniden yapıştırmak gerekmez. Project knowledge'da CHANGELOG'un 1.2.9 girdisindeki dosyalar yenilenir. ArthurLegal kurulumu paket dosyalarını kendiliğinden yeniler.
+Bu sürüm **v1.2.9**'dur. v1.2.8'den geçiş: `SYSTEM_PROMPT.md` yalnız sürüm satırlarında değişti, yeniden yapıştırmak gerekmez. Project knowledge'da CHANGELOG'un 1.2.9 girdisindeki dosyalar yenilenir. Arthur kurulumu paket dosyalarını kendiliğinden yeniler.
 
-v1.2.4'ten v1.2.5'e geçiş: Project knowledge'ı bu sürümün `knowledge/` klasörüyle baştan yükleyin (dört skill kitapçığı, 11 rehber, iki mahkeme profili, iki izleyici ve `mahkeme-profili.md` değişti; liste `CHANGELOG.md`'de). `SYSTEM_PROMPT.md` değişti; elle kurulumda yeniden yapıştırın. ArthurLegal kurulumu paket dosyalarını kendiliğinden yeniler.
+v1.2.4'ten v1.2.5'e geçiş: Project knowledge'ı bu sürümün `knowledge/` klasörüyle baştan yükleyin (dört skill kitapçığı, 11 rehber, iki mahkeme profili, iki izleyici ve `mahkeme-profili.md` değişti; liste `CHANGELOG.md`'de). `SYSTEM_PROMPT.md` değişti; elle kurulumda yeniden yapıştırın. Arthur kurulumu paket dosyalarını kendiliğinden yeniler.
 
 v1.2.3'ten v1.2.4'e geçiş: Project knowledge'da `knowledge/references/connector-saglik-fallback-rehberi.md` yenilenir.
 
@@ -143,7 +143,7 @@ v1.2.2'den v1.2.3'e geçiş: Project knowledge'da `knowledge/references/otv-rehb
 
 v1.2.1'den v1.2.2'ye geçiş: Project knowledge'da `knowledge/references/mevzuat-mcp-rehberi.md` yenilenir.
 
-v1.2.0'dan v1.2.1'e geçiş: Project knowledge'da şu yedi dosyayı yenileyin: `knowledge/references/connector-saglik-fallback-rehberi.md`, `knowledge/references/damga-vergisi-rehberi.md`, `knowledge/references/hmk-rehberi.md`, `knowledge/references/kanun-kisaltmalar.md`, `knowledge/skills/ceza-hakim__skills.md`, `knowledge/skills/hukuk-hakim__skills.md`; `SYSTEM_PROMPT.md`'de yalnız sürüm satırları değişti. ArthurLegal yerel kurulumu paket dosyalarını kendiliğinden yeniler.
+v1.2.0'dan v1.2.1'e geçiş: Project knowledge'da şu yedi dosyayı yenileyin: `knowledge/references/connector-saglik-fallback-rehberi.md`, `knowledge/references/damga-vergisi-rehberi.md`, `knowledge/references/hmk-rehberi.md`, `knowledge/references/kanun-kisaltmalar.md`, `knowledge/skills/ceza-hakim__skills.md`, `knowledge/skills/hukuk-hakim__skills.md`; `SYSTEM_PROMPT.md`'de yalnız sürüm satırları değişti. Arthur yerel kurulumu paket dosyalarını kendiliğinden yeniler.
 
 v1.1.1'den v1.2.0'a geçiş: `SYSTEM_PROMPT.md` yeniden yapıştırılır (12 plugin, profiller, izleyiciler, içtihat künyesi doğrulaması). Project knowledge'a yeni klasörler `knowledge/profiles/` ve `knowledge/agents/` eklenir; `knowledge/skills/` altındaki 12 dosyanın tamamı ve `knowledge/references/` altındaki yeni ve değişen dosyalar yenilenir (liste: [CHANGELOG.md](CHANGELOG.md)). Kurulum dosyasıyla kurulan bilgisayarda bunların hepsini yeni kurulum yapar.
 

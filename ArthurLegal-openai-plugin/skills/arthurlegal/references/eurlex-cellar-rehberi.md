@@ -1,6 +1,6 @@
 # EUR-Lex Cellar — Kullanım Rehberi (SPARQL + REST / web erişimi yöntemi)
 
-> **MCP durumu:** Birincil yol ArthurLegal MCP `eu_` araçlarıdır (aşağıdaki "ArthurLegal MCP"
+> **MCP durumu:** Birincil yol Arthur MCP `eu_` araçlarıdır (aşağıdaki "Arthur MCP"
 > bölümü); CELLAR'ı sunucu tarafında sorgular. Aşağıdaki SPARQL ve web erişimi prosedürü yedek
 > rotadır ve kimlik şemasını belgeler.
 >
@@ -24,7 +24,7 @@ fazla "work" (eser) RDF olarak modellenmiş ve kalıcı tanımlayıcılarla eri�
 - Hazırlık belgeleri (COM önerileri, görüşler — yasama tarihi)
 - Tüm içerik 24 resmî dilde, çok formatlı (HTML, XML/Formex, PDF, RDF)
 
-**ArthurLegal için neden gerekli?** EUR-Lex'in HTML arayüzü web erişimi'e belge metni
+**Arthur için neden gerekli?** EUR-Lex'in HTML arayüzü web erişimi'e belge metni
 vermez (Resmî Gazete tarih dizini döner; bkz. `eu-legislation-rehberi.md` bölüm 1).
 Cellar ise her belgeye **kararlı CELEX/ELI URI'si** ve makine-okunur metadata verir:
 "kaynaksız hukuk yok" ilkesinin istediği kaynak + tarih bilgisi, kazıma yerine
@@ -169,11 +169,11 @@ erişilemeyen yargı çevrelerinde **AB-türevli mevzuatı ana dilinde** almanı
 
 ---
 
-## ArthurLegal MCP — `eu_` araçları
+## Arthur MCP — `eu_` araçları
 
 | Alan | Değer |
 |------|-------|
-| **MCP endpoint** | `https://arthurlegal-mcp.fly.dev/mcp` — ArthurLegal MCP (Türkiye ve diğer yargı çevreleri tek uçta; güncel liste için `status`) |
+| **MCP endpoint** | `https://arthurlegal-mcp.fly.dev/mcp` — Arthur MCP (Türkiye ve diğer yargı çevreleri tek uçta; güncel liste için `status`) |
 | **Araç öneki** | `eu_` |
 | **Auth** | **Yok** |
 
@@ -268,7 +268,7 @@ Court Reports'ta yayımlanan sürümdür.
 
 ## Karar kaydı (mini-ADR)
 
-> **Güncel karar:** birincil yol ArthurLegal MCP `eu_` araçlarıdır. Aşağıdaki kayıt
+> **Güncel karar:** birincil yol Arthur MCP `eu_` araçlarıdır. Aşağıdaki kayıt
 > tarihseldir: EUR-Lex HTML kazıması 30.08.2026 testinde belge metni vermedi,
 > cyanheads notu da bugünkü kurulumu anlatmaz.
 
@@ -305,9 +305,9 @@ Open Data lisans rejimi.
 
 ## MCP connector olarak eklemek
 
-Ayrı bir connector ya da sarmalayıcı gerekmez: CELLAR, ArthurLegal MCP'de `eu_` önekiyle hazırdır
-(`eu_search_eu_law`, `eu_get_metadata`, `eu_get_document_text`, `eu_sparql`; yukarıdaki "ArthurLegal MCP"
+Ayrı bir connector ya da sarmalayıcı gerekmez: CELLAR, Arthur MCP'de `eu_` önekiyle hazırdır
+(`eu_search_eu_law`, `eu_get_metadata`, `eu_get_document_text`, `eu_sparql`; yukarıdaki "Arthur MCP"
 bölümü). Önek araç adının parçasıdır ve sunucuda sabittir; araçlar bu adlarla çağrılır.
 
-ArthurLegal MCP yanıt vermezse bu rehberdeki SPARQL ve üç adımlı CELLAR prosedürü `web erişimi` ile çalışır;
+Arthur MCP yanıt vermezse bu rehberdeki SPARQL ve üç adımlı CELLAR prosedürü `web erişimi` ile çalışır;
 bağlayıcı kurulumu gerektirmez.

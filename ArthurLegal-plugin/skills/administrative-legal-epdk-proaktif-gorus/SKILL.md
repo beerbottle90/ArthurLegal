@@ -40,8 +40,8 @@ Bu kanal başarılı olursa **dava açmaktan kaçınılır** — zaman + maliyet
 
 ### 2. Dayanak araştırma
 
-- **ArthurLegal MCP (`tr_`)** — ilgili kanun/tebliğ + EPDK Kanunu (4628 + 5015 + 4646 + 6446)
-- **ArthurLegal MCP (`tr_`) — Danıştay 13. Daire** — benzer konularda Danıştay yorumu (EPDK aleyhine olan emsaller bizim için anchor)
+- **Arthur MCP (`tr_`)** — ilgili kanun/tebliğ + EPDK Kanunu (4628 + 5015 + 4646 + 6446)
+- **Arthur MCP (`tr_`) — Danıştay 13. Daire** — benzer konularda Danıştay yorumu (EPDK aleyhine olan emsaller bizim için anchor)
 - **GİB özelge** — vergi yönü varsa
 - **Sektör emsali** — diğer enerji şirketleri benzer pozisyon mu? (Tüpraş, Aygaz, Akenerji)
 
@@ -130,7 +130,7 @@ Bazı görüşler **sektör koalisyonu** halinde (Türkiye Petrolleri, Tüpraş,
 ## ⚠️ İnceleyen notu
 - **Senaryo:** A/B/C/D/E
 - **Hedef:** [Tebliğ değişikliği / Kurul karar etkisi / Yorum alma / Lisans şart revizyonu]
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) (Danıştay 13. [N]); ArthurLegal MCP (`tr_`)
+- **Kaynaklar:** Arthur MCP (`tr_`) (Danıştay 13. [N]); Arthur MCP (`tr_`)
 - **Compliance koordinasyon:** [Uyum Direktörü] + [Compliance Manager] ✓/⚠
 - **İş birimi koordinasyon:** [[İş Birimi Başkanı]/[İş Birimi Başkanı]]
 - **Mali etki:** [TL]

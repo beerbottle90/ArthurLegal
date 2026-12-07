@@ -1,7 +1,7 @@
 # Makul Süre Rehberi
 
 > Kullanan: `makul-sure-izleyici`, `durusma-hazirlik`, `yargi-arastirma:aym-aihm-standart-kontrolu`, bütün hâkim plugin'lerinin ara karar skill'leri.
-> Madde içerikleri 27.09.2026'da ArthurLegal MCP ile çekilen metne, AYM kararı `tr_aym_getir` ile okunan metne dayanır. Asistan "ihlal" tespiti yapmaz; yalnız risk işareti ve kanuni süre karşılaştırması üretir. Mahkemenin kendi hedef süreleri `[DOLDUR]` alanıdır; asistan istatistik veya ortalama süre uydurmak yerine alanı boş bırakır; model yine de hata yapabilir.
+> Madde içerikleri 27.09.2026'da Arthur MCP ile çekilen metne, AYM kararı `tr_aym_getir` ile okunan metne dayanır. Asistan "ihlal" tespiti yapmaz; yalnız risk işareti ve kanuni süre karşılaştırması üretir. Mahkemenin kendi hedef süreleri `[DOLDUR]` alanıdır; asistan istatistik veya ortalama süre uydurmak yerine alanı boş bırakır; model yine de hata yapabilir.
 
 ## 1. Dayanak
 
@@ -67,4 +67,4 @@ Kanun ve diğer mevzuat ile karar ve talimatlarda açıkça belirtilen konularda
 - Mahkeme hedefleri: `[DOLDUR — örn. tensipten ön incelemeye hedef gün sayısı]`.
 
 ---
-*Madde kontrolü (27.09.2026, ArthurLegal MCP): AY m. 36, 141; HMK m. 30, 140, 147, 150, 274, 294, 320, 347, 369; CMK m. 102, 232, 277; İYUK m. 20, 20/A, 24, 27, 48; İİK m. 18; 4857 s.K. m. 20; 6384 s.K. m. 2, 5/A, 7, 8, geçici m. 2, geçici m. 3; 2802 s.K. m. 63; 7201 s.K. m. 7/a. AYM B. No: 2014/176 kararı `tr_aym_getir` ile okundu (§§ 30-36).*
+*Madde kontrolü (27.09.2026, Arthur MCP): AY m. 36, 141; HMK m. 30, 140, 147, 150, 274, 294, 320, 347, 369; CMK m. 102, 232, 277; İYUK m. 20, 20/A, 24, 27, 48; İİK m. 18; 4857 s.K. m. 20; 6384 s.K. m. 2, 5/A, 7, 8, geçici m. 2, geçici m. 3; 2802 s.K. m. 63; 7201 s.K. m. 7/a. AYM B. No: 2014/176 kararı `tr_aym_getir` ile okundu (§§ 30-36).*

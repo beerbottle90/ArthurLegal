@@ -1,12 +1,12 @@
 ---
 name: arthurlegal-sozlesme
 description: >-
-  ArthurLegal Sözleşme (Contracts): Ticari sözleşme incelemesi, Gizlilik sözleşmesi elemesi, Tedarikçi sözleşmesi incelemesi, SaaS ve abonelik sözleşmesi, Yabancı unsurlu sözleşme, Sözleşme değişiklik geçmişi, Fesih bildirimi takibi, İş birimine özet, Türk hukuku playbook incelemesi, Emsalden sözleşme türet, Sözleşmeyi redline'la, Ek ve tadil protokolü, İki sürümü karşılaştır, Mal alımı ve çerçeve sözleşme, Hizmet, danışmanlık ve eğitim sözleşmesi, Eser ve inşaat sözleşmesi, Karayolu taşıma sözleşmesi, Sponsorluk sözleşmesi, İş birliği ve mutabakat zaptı, Aracılar arası iş birliği, Satınalma…
+  Arthur Sözleşme (Contracts): Ticari sözleşme incelemesi, Gizlilik sözleşmesi elemesi, Tedarikçi sözleşmesi incelemesi, SaaS ve abonelik sözleşmesi, Yabancı unsurlu sözleşme, Sözleşme değişiklik geçmişi, Fesih bildirimi takibi, İş birimine özet, Türk hukuku playbook incelemesi, Emsalden sözleşme türet, Sözleşmeyi redline'la, Ek ve tadil protokolü, İki sürümü karşılaştır, Mal alımı ve çerçeve sözleşme, Hizmet, danışmanlık ve eğitim sözleşmesi, Eser ve inşaat sözleşmesi, Karayolu taşıma sözleşmesi, Sponsorluk sözleşmesi, İş birliği ve mutabakat zaptı, Aracılar arası iş birliği, Satınalma…
 ---
 
 # Sözleşme (Contracts)
 
-ArthurLegal'in bu alandaki iş akışları. Önce `arthurlegal` kural becerisini uygula (atıf doğrulama, UYARI satırı, masa).
+Arthur'un bu alandaki iş akışları. Önce `arthurlegal` kural becerisini uygula (atıf doğrulama, UYARI satırı, masa).
 İstenen işe uyan iş akışını aşağıdan seç, dosyasını oku ve adımlarını izle; okumadığın dosyanın içeriğini varsayma.
 Kullanıcının açık talimatı iş akışından önce gelir.
 

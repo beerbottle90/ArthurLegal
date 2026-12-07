@@ -1,6 +1,6 @@
 # commercial-legal - Skill Referans Kitapcigi
 
-> Değişiklik bildirimi (Apache-2.0 md. 4(b)): Bu kitapçık Anthropic'in `claude-for-legal` deposundaki aynı adlı eklentiden uyarlanmıştır. ArthurLegal tarafından Türk hukuku esas alınarak Türkçe yeniden yazılmıştır (2026-10); yabancı yargı çevreleri için önce ArthurLegal MCP'nin önekli araçlarına yönlendirir; öneki olmayan ülkede ilgili rehberin resmî kaynağı yalnız yedektir, o da yoksa yerel hukukçu görüşü istenir. Üst kaynak ve sürüm izi: ATTRIBUTION.md.
+> Değişiklik bildirimi (Apache-2.0 md. 4(b)): Bu kitapçık Anthropic'in `claude-for-legal` deposundaki aynı adlı eklentiden uyarlanmıştır. Arthur tarafından Türk hukuku esas alınarak Türkçe yeniden yazılmıştır (2026-10); yabancı yargı çevreleri için önce Arthur MCP'nin önekli araçlarına yönlendirir; öneki olmayan ülkede ilgili rehberin resmî kaynağı yalnız yedektir, o da yoksa yerel hukukçu görüşü istenir. Üst kaynak ve sürüm izi: ATTRIBUTION.md.
 
 > Alan: Ticari sozlesmeler - NDA, MSA, SaaS, vendor
 > Toplam skill: 13
@@ -195,7 +195,7 @@ Yalnız değişeni göster; hükme dokunmayan değişiklikleri tamamen atla.
 
 Hüküm ana sözleşmeden sonra hiç değişmediyse: "Bu hüküm hiçbir değişiklikle değiştirilmemiştir. Ana metin geçerlidir. m. [X.X], ana sözleşme, [tarih]."
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_madde_getir(number="6098", madde_no=["13","17","19","23","133","205"])
@@ -203,7 +203,7 @@ tr_mevzuat_madde_getir(number="5070", madde_no="5")
 tr_mevzuat_icinde_ara(number="6102", query="külli halefiyet")
 ```
 
-Atıf etiketi: `[ArthurLegal TR — 6098 m. X — GG.AA.YYYY]`. Çekilemeyen madde: "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/".
+Atıf etiketi: `[Arthur TR — 6098 m. X — GG.AA.YYYY]`. Çekilemeyen madde: "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/".
 
 ## Kapanış
 
@@ -304,12 +304,12 @@ Dallanma ve kayıt (`## Who we are` altında `**Practice setting:**` satırı):
 ### Ne bağlı?
 
 Yapılandırılmış ile **çalışan** bağlantıyı karıştırma.
-- **ArthurLegal MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="6098", madde_no="115")`. Cevap geldiyse ✓.
+- **Arthur MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="6098", madde_no="115")`. Cevap geldiyse ✓.
 - **Sözleşme emsali (`contracts_`)** — yalnız petrol, gaz ve maden sözleşmeleri (ResourceContracts): `contracts_search_contracts`. Ticari NDA/SaaS/tedarik kloz kıyası için uygun değildir.
 - **Yabancı ülke araçları** (`eu_`, `uk_`, `de_` …) — yalnız yabancı hukuka tabi sözleşme varsa; önce `status`.
 - **CLM (Ironclad vb.), e-imza (DocuSign vb.), belge deposu (Drive, SharePoint, Box), Slack** — deneyebiliyorsan dene; deneyemiyorsan ⚪. KEP için MCP yoktur; KEP adresi varsa `## House style`'a not et.
 
-Raporla: ✓ bağlı (denendi) · ⚪ yapılandırılmış, doğrulanmadı — MCP ayarlarından teyit edin · ✗ yok — [özellik] [manuel yönteme] düşer, nasıl bağlanır, sonra `--check-integrations`. "Hepsine gerek yok; çekirdek özellikler dosya erişimiyle çalışır." ArthurLegal MCP ✗ ise: "Her madde ve karar atfı 'doğrulanmadı' işaretlenir ve UYARI satırı taşır."
+Raporla: ✓ bağlı (denendi) · ⚪ yapılandırılmış, doğrulanmadı — MCP ayarlarından teyit edin · ✗ yok — [özellik] [manuel yönteme] düşer, nasıl bağlanır, sonra `--check-integrations`. "Hepsine gerek yok; çekirdek özellikler dosya erişimiyle çalışır." Arthur MCP ✗ ise: "Her madde ve karar atfı 'doğrulanmadı' işaretlenir ve UYARI satırı taşır."
 
 **Hemen yaz:** `## Who's using this` ve `## Available integrations` bölümlerini `## Who we are`'dan hemen sonra yaz; `## Outputs` üst başlığını role göre kur.
 
@@ -424,7 +424,7 @@ Ekip: [N kişi, roller]. Son karar: [isim/rol]. Aylık ~[N] sözleşme, ağırl�
 ## Available integrations
 | Integration | Status | Fallback if unavailable |
 |---|---|---|
-| ArthurLegal MCP (`tr_`) | [✓/⚪/✗] | Atıflar "doğrulanmadı" + UYARI satırı |
+| Arthur MCP (`tr_`) | [✓/⚪/✗] | Atıflar "doğrulanmadı" + UYARI satırı |
 | CLM | [✓/⚪/✗] | Yerel yenileme kaydı ve manuel kayıt |
 | E-imza | [✓/⚪/✗] | İmza eklenti dışında yürür |
 | Belge deposu (Drive / SharePoint / Box) | [✓/⚪/✗] | Her incelemede dosya yüklenir |
@@ -484,7 +484,7 @@ Cross-matter context: off
 
 > **Neler yapabildiğimi görmek ister misiniz?** Tedarikçi sözleşmesini playbook'a göre inceleme ve NDA triyajı (`/commercial-legal:review`), fesih bildirimi son günleri (`/commercial-legal:renewal-tracker`), bir klozun değişiklikler boyunca izi (`/commercial-legal:amendment-history`), yetkiyi aşan sapmayı eskale etme (`/commercial-legal:escalation-flagger`), bekleyen playbook önerileri (`/commercial-legal:review-proposals`). **Önerim:** bekleyen bir NDA'yı triyaj edelim — playbook'un nasıl okunduğunu iki dakikada gösterir.
 
-Kullanıcı somut bir iş söylediyse listeyi atla. Uygunsa ekle: "Yenilemeler gözden kaçıyor dediniz — CLM'de 90 gün içinde bitenleri tarayayım mı?" · "ArthurLegal MCP bağlı değil — bağlarsanız madde atıflarını canlı doğrularım."
+Kullanıcı somut bir iş söylediyse listeyi atla. Uygunsa ekle: "Yenilemeler gözden kaçıyor dediniz — CLM'de 90 gün içinde bitenleri tarayayım mı?" · "Arthur MCP bağlı değil — bağlarsanız madde atıflarını canlı doğrularım."
 
 **Kapanış:**
 > "Tamam. Profiliniz `~/.claude/plugins/config/claude-for-legal/commercial-legal/CLAUDE.md` dosyasında — düz metin, doğrudan düzenleyebilirsiniz. Tam yeniden görüşme `--redo`, bağlantı kontrolü `--check-integrations`, tek değişiklik `/commercial-legal:customize`. En sık ayarlananlar: **eskalasyon eşikleri ve onay matrisi**, **sorumluluk sınırı / tazmin / veri koruma duruşları** ve **vazgeçilmez tek şart**.
@@ -526,7 +526,7 @@ argument-hint: "[bölüm adı ya da değiştirmek istediğiniz şey]"
    - **İnceleme tercihleri** — redline üslubu, açıklama derinliği, varsayılan paydaş özeti, `confirm_routing`
    - **Ev üslubu** — belge biçimi, imza bloğu, `**Renewal alerts:**` kanalı, KEP adresi, sapma günlüğü biçimi
    - **İş akışı** — matter klasörleri, renewal-watcher sıklığı, `## Playbook monitor settings` (`pattern_threshold`, `lookback_months`)
-   - **Entegrasyonlar** — ArthurLegal MCP, CLM, e-imza, Slack, belge deposu ve geri dönüş yolları
+   - **Entegrasyonlar** — Arthur MCP, CLM, e-imza, Slack, belge deposu ve geri dönüş yolları
 
 3. **Sor:** "Neyi ayarlamak istersiniz? Bir bölüm seçin ya da değişikliği kendi sözlerinizle anlatın."
 
@@ -773,25 +773,25 @@ Karşı taraf tüzel kişiyi resmî yaptırım listelerinde tara (`yaptirim-tara
 Eşleşme varsa → Adım 3b'ye geçme, dur ve [Uyum Direktörü]'e eskalasyon öner.
 
 ### 3b. Ülke bazlı mevzuat kontrol
-Karşı tarafın hukuku governing law değilse bile taraf yükümlülükleri yerel mevzuata tabi olabilir. İlgili rehberi oku ve bağımlı kanunu önce ArthurLegal MCP'nin ülke önekli aracıyla çek (`uk_`, `eu_`, `de_`, `jp_`, `nl_`, `pl_`, `at_`, `ie_`, `fi_`, `es_`, `az_`); öneki olmayan ülkede rehberdeki WebFetch yolu yedektir:
+Karşı tarafın hukuku governing law değilse bile taraf yükümlülükleri yerel mevzuata tabi olabilir. İlgili rehberi oku ve bağımlı kanunu önce Arthur MCP'nin ülke önekli aracıyla çek (`uk_`, `eu_`, `de_`, `jp_`, `nl_`, `pl_`, `at_`, `ie_`, `fi_`, `es_`, `az_`); öneki olmayan ülkede rehberdeki WebFetch yolu yedektir:
 
 | Karşı taraf ülkesi | Rehber | Kritik kontrol |
 |---|---|---|
-| 🇬🇧 İngiltere | ArthurLegal MCP (`uk_`) · `uk-legislation-mcp-rehberi.md` | Arbitration Act 1996, UCTA 1977 s.3 |
+| 🇬🇧 İngiltere | Arthur MCP (`uk_`) · `uk-legislation-mcp-rehberi.md` | Arbitration Act 1996, UCTA 1977 s.3 |
 | 🇺🇸 ABD | `us-legislation-rehberi.md` + `courtlistener-rehberi.md` | CISG opt-out, UCC Art.2, FAA §2 |
-| 🇩🇪 Almanya | ArthurLegal MCP (`de_`) · `de-eli-mcp-rehberi.md` | BGB §307 standart şart denetimi, HGB |
+| 🇩🇪 Almanya | Arthur MCP (`de_`) · `de-eli-mcp-rehberi.md` | BGB §307 standart şart denetimi, HGB |
 | 🇫🇷 Fransa | `france-legislation-rehberi.md` | Code civil m.1171 (haksız şart), m.1442 |
 | 🇨🇭 İsviçre | `switzerland-caselaw-rehberi.md` | IPRG m.178 tahkim sözleşmesi, OR m.19 |
 | 🇮🇹 İtalya | `italy-legislation-rehberi.md` | Codice Civile, D.Lgs. 231/2001 |
-| 🇯🇵 Japonya | ArthurLegal MCP (`jp_`) · `japan-egov-api-rehberi.md` | Companies Act, FEFTA (yabancı taraf ise) |
+| 🇯🇵 Japonya | Arthur MCP (`jp_`) · `japan-egov-api-rehberi.md` | Companies Act, FEFTA (yabancı taraf ise) |
 | 🇳🇱 Hollanda | **`nl-rechtspraak-mcp-rehberi.md`** | BW Boek 6 (borçlar), Boek 2 (şirketler) — holding yapılarının varsayılan yargı çevresi |
 | 🇵🇱 Polonya | **`pl-sejm-mcp-rehberi.md`** | Kodeks cywilny, KSH; **akt statüsü** (`obowiązujący`) atıfın parçası |
 | 🇦🇹 Avusturya | **`at-ris-mcp-rehberi.md`** | ABGB, AktG/GmbHG; Konkurrenzklausel için OGH içtihadı |
 | 🇮🇪 İrlanda | **`ie-statutebook-mcp-rehberi.md`** | Companies Act 2014; AB içi common law forumu |
 | 🇫🇮 Finlandiya | **`fi-finlex-mcp-rehberi.md`** | Osakeyhtiölaki; iki resmî dil eşit yetkili |
 | 🇪🇸 İspanya | **`es-boe-mcp-rehberi.md`** | Código Civil, LSC; LNG terminal erişimi (Ley 34/1998) |
-| 🇪🇺 AB şirketi | ArthurLegal MCP (`eu_`) · `eurlex-cellar-rehberi.md` | GDPR, AI Act, NIS2 uyum yükümlülüğü |
-| 🇦🇿 Azerbaycan | ArthurLegal MCP (`az_`) + model | Azerbaycan hukuku — özel dikkat |
+| 🇪🇺 AB şirketi | Arthur MCP (`eu_`) · `eurlex-cellar-rehberi.md` | GDPR, AI Act, NIS2 uyum yükümlülüğü |
+| 🇦🇿 Azerbaycan | Arthur MCP (`az_`) + model | Azerbaycan hukuku — özel dikkat |
 
 Çekilen kanunlara `[DE Mevzuat — ...]` / `[UK Legislation — ...]` vb. atıf koy.
 Çekemediğin hukuku `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` etiketle.
@@ -801,20 +801,20 @@ Karşı tarafın hukuku governing law değilse bile taraf yükümlülükleri yer
 ## Adım 4 — İcra-edilebilirlik: governing law connector teyidi
 
 **Governing law**'u fiilen çek:
-- İngiliz hukuku → ArthurLegal MCP `uk_search_legislation` / `uk_get_section` (`uk-legislation-mcp-rehberi.md`); yedek: `legislation.gov.uk` WebFetch (`uk-legislation-rehberi.md`)
+- İngiliz hukuku → Arthur MCP `uk_search_legislation` / `uk_get_section` (`uk-legislation-mcp-rehberi.md`); yedek: `legislation.gov.uk` WebFetch (`uk-legislation-rehberi.md`)
 - ABD hukuku → `us-legislation-rehberi.md` + `courtlistener-rehberi.md` → citation verification zorunlu
-- Alman hukuku → ArthurLegal MCP (`de_`): madde metni `de_gesetz_ara` → `de_norm_getir`, künye ve ELI `de_search` (`de-eli-mcp-rehberi.md`) ⚠️ `gesetze-im-internet.de` WebFetch ile bu ortamdan **erişilemez**; MCP kendi egress'inden çeker
-- Hollanda hukuku → ArthurLegal MCP (`nl_`) (`nl-rechtspraak-mcp-rehberi.md`) ⚠️ içtihat resmî API'den kelimeyle **aranamaz**
-- Polonya hukuku → ArthurLegal MCP (`pl_`) (`pl-sejm-mcp-rehberi.md`) — statü + değişiklik grafiği
-- Avusturya hukuku → ArthurLegal MCP (`at_`) (`at-ris-mcp-rehberi.md`) ⚠️ Rechtssatz karar değildir
-- İrlanda hukuku → ArthurLegal MCP (`ie_`) (`ie-statutebook-mcp-rehberi.md`) ⚠️ varsayılan metin *as enacted*
-- Finlandiya hukuku → ArthurLegal MCP (`fi_`) (`fi-finlex-mcp-rehberi.md`) ⚠️ `statute` ≠ `statute-consolidated`
-- İspanya hukuku → ArthurLegal MCP (`es_`) (`es-boe-mcp-rehberi.md`) ⚠️ konsolide ≠ yayımlandığı hâl
-- Fransız hukuku → ArthurLegal'da öneki yok: `france-legislation-rehberi.md` → Légifrance (resmî kaynak, yalnız yedek yol); çekilemezse UYARI satırı ve yerel hukukçu görüşü
+- Alman hukuku → Arthur MCP (`de_`): madde metni `de_gesetz_ara` → `de_norm_getir`, künye ve ELI `de_search` (`de-eli-mcp-rehberi.md`) ⚠️ `gesetze-im-internet.de` WebFetch ile bu ortamdan **erişilemez**; MCP kendi egress'inden çeker
+- Hollanda hukuku → Arthur MCP (`nl_`) (`nl-rechtspraak-mcp-rehberi.md`) ⚠️ içtihat resmî API'den kelimeyle **aranamaz**
+- Polonya hukuku → Arthur MCP (`pl_`) (`pl-sejm-mcp-rehberi.md`) — statü + değişiklik grafiği
+- Avusturya hukuku → Arthur MCP (`at_`) (`at-ris-mcp-rehberi.md`) ⚠️ Rechtssatz karar değildir
+- İrlanda hukuku → Arthur MCP (`ie_`) (`ie-statutebook-mcp-rehberi.md`) ⚠️ varsayılan metin *as enacted*
+- Finlandiya hukuku → Arthur MCP (`fi_`) (`fi-finlex-mcp-rehberi.md`) ⚠️ `statute` ≠ `statute-consolidated`
+- İspanya hukuku → Arthur MCP (`es_`) (`es-boe-mcp-rehberi.md`) ⚠️ konsolide ≠ yayımlandığı hâl
+- Fransız hukuku → Arthur'da öneki yok: `france-legislation-rehberi.md` → Légifrance (resmî kaynak, yalnız yedek yol); çekilemezse UYARI satırı ve yerel hukukçu görüşü
 - İsviçre hukuku → `switzerland-caselaw-rehberi.md` → OpenCaseLaw.ch MCP + Fedlex
-- AB hukuku → ArthurLegal MCP `eu_search_eu_law` → `eu_get_document_text` (CELEX; yürürlük `eu_get_metadata`; `eurlex-cellar-rehberi.md`)
-- Türk hukuku → ArthurLegal MCP (`tr_`) (MÖHUK m.24 — hukuk seçimi)
-- Listede olmayan ülke: "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+- AB hukuku → Arthur MCP `eu_search_eu_law` → `eu_get_document_text` (CELEX; yürürlük `eu_get_metadata`; `eurlex-cellar-rehberi.md`)
+- Türk hukuku → Arthur MCP (`tr_`) (MÖHUK m.24 — hukuk seçimi)
+- Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
 **Tahkim seat** ayrıca kontrol et: seat ülkesinin tahkim mevzuatı arbitral prosedürü yönetir.
 - İsviçre seat → IPRG m.176-194 (OpenCaseLaw.ch)
@@ -859,7 +859,7 @@ Governing law ≠ seat ≠ counterparty ülkesi ise her katman için:
 ```
 Katman 1 — Governing law [örn. İngiliz hukuku]:
   → Maddi hukuk: sözleşme yorumu, sorumluluk, fesih [Adım 4]
-  → Connector: ArthurLegal MCP (`uk_`)
+  → Connector: Arthur MCP (`uk_`)
 
 Katman 2 — Arbitration seat [örn. Cenevre/İsviçre]:
   → Usul hukuku: tahkim yürütmesi, delil, hakem reddi
@@ -867,7 +867,7 @@ Katman 2 — Arbitration seat [örn. Cenevre/İsviçre]:
 
 Katman 3 — Karşı taraf ülkesi [örn. Almanya]:
   → Taraf yükümlülükleri: iş hukuku, veri, rekabet uyumu
-  → Connector: ArthurLegal MCP (`de_`: `de_gesetz_ara`, `de_norm_getir`, `de_search`)
+  → Connector: Arthur MCP (`de_`: `de_gesetz_ara`, `de_norm_getir`, `de_search`)
 
 Katman 4 — Türkiye ([Müvekkil] taraf):
   → İcra ayağı: MÖHUK 5718 / NY Konvansiyonu [Adım 5]
@@ -899,7 +899,7 @@ GİZLİDİR – HUKUK MÜŞAVİRLİĞİ DAHİLİ ÇALIŞMA NOTU
 # Cross-Border Yargı & İcra Analizi — [Sözleşme adı]
 
 ## ⚠️ Reviewer note
-- **Kaynaklar:** [ArthurLegal MCP (`tr_`) / UK / DE / FR / CH / EU / CourtListener — hangileri çekildi]
+- **Kaynaklar:** [Arthur MCP (`tr_`) / UK / DE / FR / CH / EU / CourtListener — hangileri çekildi]
 - **Governing law:** [...] | **Seat:** [...] | **Karşı taraf ülkesi:** [...]
 - **Çoklu katman:** [evet/hayır — kaç katman]
 - **Türkiye icra:** [MÜMKÜN / SORUNLU / BELİRSİZ]
@@ -1249,7 +1249,7 @@ Redline bir müzakere belgesidir, yeniden yazım değildir. En küçük düzeltm
 
 **Büyük kurumsal karşı taraf** NDA'sını genelde müzakere etmez: KIRMIZI gerçekten anlaşma bozucu mu, "bizim formdan farklı" mı? İlişki önemliyse onların metnini kabul kararını eskalasyona götür, kendin verme. **Girişimler** genelde bizim metni kabul eder; en hızlı yol çoğu zaman "bizimkini kullanalım"dır. **CLM** bağlıysa: YEŞİL → standart NDA akışında kayıt öner; SARI → işaretli noktaları not olarak ekleyip öner; KIRMIZI → kayıt açma, sonraki adıma avukat karar verir.
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_madde_getir(number="6102", madde_no=["5/A","22","55","56","82"])
@@ -1259,7 +1259,7 @@ tr_ictihat_ara(courts=["YARGITAYKARARI"], query="gizlilik sözleşmesi cezai şa
 tr_kurum_karari_ara(kurum="rekabet", query="işgücü piyasası centilmenlik anlaşması ayartmama")
 ```
 
-Dönen kararın künyesini birebir kullan; karar numarası ezberden yazılmaz. Sonuç azsa sessizce doldurma: "[araç] [N] sonuç döndü; kapsam ince. Seçenekler: (1) sorguyu genişlet, (2) başka araç, (3) web — `[web — doğrula]` etiketiyle, (4) burada dur ve avukat teyidine işaretle." Atıf etiketi: `[ArthurLegal TR — 6102 m. X — GG.AA.YYYY]`; ezberden gelen için `[model bilgisi — doğrula]`.
+Dönen kararın künyesini birebir kullan; karar numarası ezberden yazılmaz. Sonuç azsa sessizce doldurma: "[araç] [N] sonuç döndü; kapsam ince. Seçenekler: (1) sorguyu genişlet, (2) başka araç, (3) web — `[web — doğrula]` etiketiyle, (4) burada dur ve avukat teyidine işaretle." Atıf etiketi: `[Arthur TR — 6102 m. X — GG.AA.YYYY]`; ezberden gelen için `[model bilgisi — doğrula]`.
 
 ## Sonuç doğuran işlem kapısı (imza)
 
@@ -1363,7 +1363,7 @@ Kayıttaki son gün, bildirimin hüküm doğurduğu **son iş günüdür**, takv
 5. **İki tarihi de yaz.** `cancel_by_calendar` ham hesap; `cancel_by_effective` son iş günü; `cancel_by_roll_note` farkın nedeni. Her hesaplanan `cancel_by_effective` `cancel_by_provenance: "[model hesabı — fesih bildirimi klozuyla teyit et]"` taşır; doğrulama bayrağı tarihle birlikte gider.
 6. **Uyarıyı etkin tarihten ver.** Bantlar `send_by_effective`'e göre hesaplanır; geri çekme olduysa ayrıntı sütununda `cancel_by_calendar` ve `cancel_by_roll_note` görünür.
 
-**Yabancı hukuka tabi sözleşme:** o ülkenin tatil takvimini yerel kaynaktan teyit et (ArthurLegal araçları tatil takvimi vermez); bildirim ve süre kuralı için ilgili önek (ör. `uk_search_legislation`, `de_gesetz_ara`, `eu_search_eu_law`) ya da `/commercial-legal:governing-law-review`. Takvim belirlenemiyorsa: "Uygulanacak hukuk [X] — geri çekme yer tutucu olarak Türkiye tatilleriyle yapıldı; [ülke] takvimiyle teyit edin."
+**Yabancı hukuka tabi sözleşme:** o ülkenin tatil takvimini yerel kaynaktan teyit et (Arthur araçları tatil takvimi vermez); bildirim ve süre kuralı için ilgili önek (ör. `uk_search_legislation`, `de_gesetz_ara`, `eu_search_eu_law`) ya da `/commercial-legal:governing-law-review`. Takvim belirlenemiyorsa: "Uygulanacak hukuk [X] — geri çekme yer tutucu olarak Türkiye tatilleriyle yapıldı; [ülke] takvimiyle teyit edin."
 
 Mod 2'de haftanın günü ve uyarı olmadan basılan `cancel_by: 2026-11-01` (Pazar) sessizce yanlış bir son gündür.
 
@@ -1541,7 +1541,7 @@ Gelen sözleşmeyi `~/.claude/plugins/config/claude-for-legal/commercial-legal/C
    - İzlenen değişikliklerle redline .docx
    - [CLM] kaydı (bağlıysa)
    - Otomatik yenileme bulunduysa yenileme kaydı → `/commercial-legal:renewal-tracker`
-   - Yabancı hukuk, yabancı yargı yeri ya da asimetrik yetki/tahkim → `/commercial-legal:governing-law-review` (yabancı kural araçla çekilir: İngiltere `uk_search_legislation`, Almanya `de_gesetz_ara`, AB `eu_search_eu_law`; listede olmayan ülke için "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al")
+   - Yabancı hukuk, yabancı yargı yeri ya da asimetrik yetki/tahkim → `/commercial-legal:governing-law-review` (yabancı kural araçla çekilir: İngiltere `uk_search_legislation`, Almanya `de_gesetz_ara`, AB `eu_search_eu_law`; listede olmayan ülke için "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al")
    - Damga vergisi sorusu → `/tax-legal` skill'leri (oran ve tutar bu eklentide yazılmaz)
 
 ## confirm_routing ayarı
@@ -1556,14 +1556,14 @@ confirm_routing: true   # Set to false to skip routing confirmation and proceed 
 
 Cold-start görüşmesi bu tercihi sorar. Varsayılan `true`; güven oluştukça kullanıcı `false` yapabilir.
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_madde_getir(number="6102", madde_no=["3","4","5/A","18","22"])
 tr_mevzuat_madde_getir(number="6502", madde_no=["3","5","52"])
 ```
 
-Atıf etiketi: `[ArthurLegal TR — 6102 m. X — GG.AA.YYYY]`; ezberden gelen için `[model bilgisi — doğrula]`; kullanıcıdan gelen için `[kullanıcı verdi]`. Çekilemeyen madde: "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/".
+Atıf etiketi: `[Arthur TR — 6102 m. X — GG.AA.YYYY]`; ezberden gelen için `[model bilgisi — doğrula]`; kullanıcıdan gelen için `[kullanıcı verdi]`. Çekilemeyen madde: "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/".
 
 ## Örnekler
 
@@ -1642,7 +1642,7 @@ Eklenti ayarında `## Matter workspaces` → `Enabled` `✗` ise bu paragrafı a
 Otomatik yenileme, fiyat, veri taşınabilirliği ve alt işleyen kuralları yargı çevresine duyarlıdır. Bu inceleme eklenti ayarındaki pozisyonları ve Türk hukukunu esas alır. Sözleşme başka bir hukuku seçmişse ya da kullanıcılar AB'deyse işaretle; analiz olduğu gibi aktarılamaz → `/commercial-legal:governing-law-review` (AB: `eu_search_eu_law`; İngiltere: `uk_search_legislation`; Almanya: `de_gesetz_ara`).
 
 - **Sessiz tamamlama yok.** Araç bir emredici kural için az sonuç dönerse dur: "[araç] [N] sonuç döndü; kapsam ince. Seçenekler: (1) sorguyu genişlet, (2) başka araç, (3) web — `[web — doğrula]` etiketiyle, (4) burada dur ve avukat teyidine işaretle." Düşük güvenli kaynağı kabul kararını avukat verir.
-- **Kaynak etiketi:** `[ArthurLegal TR — 6098 m. X — GG.AA.YYYY]`, yabancı araç için `[ArthurLegal UK/DE/EU — … — GG.AA.YYYY]`, `[web — doğrula]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`. Etiketleri silme ya da birleştirme.
+- **Kaynak etiketi:** `[Arthur TR — 6098 m. X — GG.AA.YYYY]`, yabancı araç için `[Arthur UK/DE/EU — … — GG.AA.YYYY]`, `[web — doğrula]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`. Etiketleri silme ya da birleştirme.
 
 ## Playbook'u yükle
 
@@ -1747,7 +1747,7 @@ Playbook pozisyonu seçilen hukukta uygulanamıyorsa işaretle: "Playbook'unuz [
 
 vendor-agreement-review'daki kural: en küçük düzeltme (kelime → ifade → alt bent → cümle → madde); tüm maddeyi değiştirdiysen ileti notunda söyle.
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_madde_getir(number="6098", madde_no=["20","21","23","24","25","99","115","116","138","148"])
@@ -2145,9 +2145,9 @@ Playbook tek bir hukuk tercihini her yere uygular; geçerlilik hukuka göre değ
 - AB: `eu_search_eu_law(query="late payment in commercial transactions")`
 - Hollanda `nl_`, Polonya `pl_`, Avusturya `at_`, İrlanda `ie_`, Finlandiya `fi_`, İspanya `es_`, Japonya `jp_`, Azerbaycan `az_`
 - ABD: yalnız kuruluysa üçüncü taraf CourtListener bağlayıcısı (`courtlistener-rehberi.md`)
-- Listede olmayan ülke: "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+- Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
-Çektiğin kurala araç etiketi koy (`[ArthurLegal UK — … — GG.AA.YYYY]`); çekemediğini "UYARI: veri çekilemedi, teyidiniz gerekli: <aracın source_url'si ya da resmî giriş sayfası>" diye bırak. Karar Türkiye'de icra edilecekse (yabancı mahkeme ya da hakem kararı) bunu da işaretle → governing-law-review Adım 5.
+Çektiğin kurala araç etiketi koy (`[Arthur UK — … — GG.AA.YYYY]`); çekemediğini "UYARI: veri çekilemedi, teyidiniz gerekli: <aracın source_url'si ya da resmî giriş sayfası>" diye bırak. Karar Türkiye'de icra edilecekse (yabancı mahkeme ya da hakem kararı) bunu da işaretle → governing-law-review Adım 5.
 
 ### Adım 4: Lehte şartlar ve eksikler
 
@@ -2185,7 +2185,7 @@ Başa eklenti ayarı `## Outputs` → üst başlığı koy (role göre). Not ve 
 Uygulanan pozisyonlar eklenti ayarındaki `Governing law and venue`'ya göredir; farklı hukuk ya da hukuk seçimi sorusu varsa notta işaretle.
 
 - **Sessiz tamamlama yok:** Araç gereken bir kural için az sonuç dönerse dur: "[araç] [N] sonuç döndü; kapsam ince. Seçenekler: (1) sorguyu genişlet, (2) başka araç, (3) web — `[web — doğrula]` etiketiyle, (4) burada dur ve avukat teyidine işaretle."
-- **Kaynak etiketi:** `[ArthurLegal TR — 6098 m. X — GG.AA.YYYY]`, `[web — doğrula]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`; `doğrula` etiketliler önce kontrol edilir; etiketleri silme.
+- **Kaynak etiketi:** `[Arthur TR — 6098 m. X — GG.AA.YYYY]`, `[web — doğrula]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`; `doğrula` etiketliler önce kontrol edilir; etiketleri silme.
 
 ```markdown
 [ÜST BAŞLIK — profil ## Outputs]
@@ -2196,7 +2196,7 @@ Uygulanan pozisyonlar eklenti ayarındaki `Governing law and venue`'ya göredir;
 **Playbook:** [Satış / Alım tarafı]   **Taraflar:** [tacir–tacir]   **Nitelik:** [eser / vekâlet / karma]   **Hukuk / yargı yeri:** [...]
 
 ## ⚠️ İnceleyen notu
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) — [madde sayısı]; doğrulanamayan: [liste]
+- **Kaynaklar:** Arthur MCP (`tr_`) — [madde sayısı]; doğrulanamayan: [liste]
 - **Tartışmalı noktalar:** [liste]
 - **Eksik belge:** [sipariş formu / veri eki (atıfla, okunmadı) / yok]
 
@@ -2237,7 +2237,7 @@ Açık "evet" olmadan geçme.
 - **Kanal özeti:** iki satır ve bağlantı — `[Karşı taraf] [tür] — DÜZELTME GEREKLİ. 1🔴 (sınırsız sorumluluk m. 8.2), 2🟠. Tam inceleme: [bağlantı]. [GC] onayı gerekli.`
 - **Redline belgesi:** istenirse izlenen değişikliklerle .docx (docx skill'i); her değişikliğin yorumu playbook pozisyonuna atıf yapar.
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_madde_getir(number="6098", madde_no=["99","112","114","115","116","117","120","126","128","136"])   ← en çok 10 madde/çağrı; kalanlar (138, 146-148, 179-184, 205, 20-25, 470, 484, 502, 512) ayrı çağrılarla

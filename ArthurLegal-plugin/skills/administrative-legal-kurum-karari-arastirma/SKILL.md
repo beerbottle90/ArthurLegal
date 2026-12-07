@@ -1,12 +1,16 @@
 ---
 name: administrative-legal-kurum-karari-arastirma
 description: >
-  Kurum ve kurul kararı araştırması: düzenleyici kurumların, kurulların, TBMM'nin, AİHM
-  Türkçe çevirilerinin ve içtihadı birleştirme kararlarının kayıtlarını ArthurLegal
-  araçlarıyla bulur, metnini okur, künyesini ve resmî sayfasını verir. "Son 5 EPDK kurul
-  kararı", "Sayıştay Temyiz Kurulu kamu zararı kararı", "TBB disiplin reklam yasağı",
-  "son 3 RTÜK üst kurul kararı" gibi isteklerde kullan. Kaynak listesini sunucudan okur;
-  sunucuya yeni eklenen kurumu da kapsar.
+  Kurum ve kurul kararı araştırması: Arthur'daki bütün kurum ve kurulların kararlarını
+  bulur, metnini okur, künyesini ve resmî sayfasını verir. Kaynaklar: Rekabet Kurumu, EPDK,
+  SPK bültenleri, BDDK (Kurul kararları, genelge, rehber, Tekdüzen Hesap Planı, taslak ve
+  mülga belgeler), KVKK, BTK, GİB özelgeleri, Sigorta Tahkim Komisyonu, TİHEK, TBB Disiplin
+  Kurulu, RTÜK, Sayıştay Temyiz Kurulu, Reklam Kurulu, Yüksek Seçim Kurulu, Kamu Görevlileri
+  Etik Kurulu, Hâkimler ve Savcılar Kurulu, AİHM kararlarının Türkçe çevirileri, TBMM (kanun
+  teklifleri, komisyon raporları, kabul edilen kanunlar) ve Yargıtay ile Danıştay içtihadı
+  birleştirme kararları. "Son 5 EPDK kurul kararı", "Sayıştay Temyiz Kurulu kamu zararı
+  kararı", "TBB disiplin reklam yasağı", "son 3 RTÜK üst kurul kararı" gibi isteklerde
+  kullan. Kaynak listesini sunucudan okur; sunucuya yeni eklenen kurumu da kapsar.
 user-invocable: true
 ---
 
@@ -25,7 +29,7 @@ Araçlar ve kuruma özgü parametreler: `${CLAUDE_PLUGIN_ROOT}/references/yargi-
 
 `tr_kurum_listesi` ile kaynakları oku (sohbette bir kez yeter). Her kaynakta `key`, `label`, `tur` (canlı; canlı ve yerel indeks; yalnız yerel indeks), `homepage`, `notes` ve `search_params` vardır. Liste rehberdeki tablodan yenidir: sunucuya yeni eklenen kaynak buradan görünür ve aynı akışla aranır.
 
-Kullanıcının sözünü bu listedeki bir `key`'e eşle. Listede olmayan kurum için arama ya da sonuç uydurma; şunu söyle: "Bu kurumun kararları ArthurLegal araçlarında yok." Sonra seçenek sun: kullanıcı kararı ya da bağlantıyı verir, ya da web araması yapılır (sonuçlar `[web araması, doğrula]` etiketi taşır ve kurumun sitesinden kontrol edilmeden kullanılmaz). Bağlantı uydurma.
+Kullanıcının sözünü bu listedeki bir `key`'e eşle. Listede olmayan kurum için arama ya da sonuç uydurma; şunu söyle: "Bu kurumun kararları Arthur araçlarında yok." Sonra seçenek sun: kullanıcı kararı ya da bağlantıyı verir, ya da web araması yapılır (sonuçlar `[web araması, doğrula]` etiketi taşır ve kurumun sitesinden kontrol edilmeden kullanılmaz). Bağlantı uydurma.
 
 ## Adım 2: Netleştir
 
@@ -69,7 +73,7 @@ Her karar için:
 - Künye: araçtan dönen `citation` birebir
 - Bağlantı: araçtan dönen `url` ya da `source_url`; yoksa kaynağın `homepage`'i
 - Kaynağa özgü not (Adım 5)
-- Kaynak etiketi: `[ArthurLegal TR: tr_kurum_karari_ara:<key>, GG.AA.YYYY]`
+- Kaynak etiketi: `[Arthur TR: tr_kurum_karari_ara:<key>, GG.AA.YYYY]`
 
 Veri çekilemezse (hata, `unavailable`, `error_code`): `UYARI: veri çekilemedi, teyidiniz gerekli: <kaynağın homepage'i>`. Boş sonuç "karar yok" değildir: "bu araçta bu sorguyla sonuç gelmedi" yaz.
 

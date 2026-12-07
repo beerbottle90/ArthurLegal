@@ -134,14 +134,14 @@ Tasarımlar için ayrı hükümler vardır (m. 73: Hizmet ilişkisi ile diğer i
 
 `udrp-domain-rehberi.md` rehberine bak — `sahte-domain-ornegi.com` benzeri vakalar.
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_ara(number="6769", types=["KANUN"])  # SMK
 tr_mevzuat_ara(query="Türk Patent", types=["KKY"])             # TÜRKPATENT yönetmelikleri
 ```
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 tr_ictihat_ara(courts=["YARGITAYKARARI"], chamber="H11", query="+marka +iltibas +karıştırılma +ihtimali")

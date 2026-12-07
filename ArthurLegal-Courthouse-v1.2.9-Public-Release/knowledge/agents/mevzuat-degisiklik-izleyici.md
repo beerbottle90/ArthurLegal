@@ -92,10 +92,10 @@ Profil güncellemesi gerekenler: [profiles/…]
 
 ## Sınırlar
 
-- UYAP'a veya mevzuat sistemine bağlanmaz, kayıt eklemez; yalnız ArthurLegal MCP ile kamuya açık metni okur.
+- UYAP'a veya mevzuat sistemine bağlanmaz, kayıt eklemez; yalnız Arthur MCP ile kamuya açık metni okur.
 - Hangi metnin derdest dosyaya uygulanacağına karar vermez; geçiş hükmünü ve genel kuralı aktarır.
 - Konu süzgeci ön elemedir. "Bu dönemde başka değişiklik yok" demez; taranan sorguları ve elenen kalem sayısını yazar.
 - Açılamayan metin için yorum yapmaz; UYARI satırı yazar.
 
 ---
-*Madde kontrolü (27.09.2026, ArthurLegal MCP): HMK m. 107, 109, 147, 149, 166, 168, 362, 448; TCK m. 7, 158; CMK m. 80, 174, 231, 247, 308; İYUK m. 28, 45, 46; 2576 s.K. m. 7; İİK m. 114; TMK m. 440, 444; TBK m. 55; 3095 s.K. m. 1; 2802 s.K. m. 63; 5235 s.K. m. 12; 5395 s.K. m. 35; 5651 s.K. m. 9/A. 7589 s.K. metni RG 31.07.2026/33326'dan (`tr_resmi_gazete_getir`) okundu.*
+*Madde kontrolü (27.09.2026, Arthur MCP): HMK m. 107, 109, 147, 149, 166, 168, 362, 448; TCK m. 7, 158; CMK m. 80, 174, 231, 247, 308; İYUK m. 28, 45, 46; 2576 s.K. m. 7; İİK m. 114; TMK m. 440, 444; TBK m. 55; 3095 s.K. m. 1; 2802 s.K. m. 63; 5235 s.K. m. 12; 5395 s.K. m. 35; 5651 s.K. m. 9/A. 7589 s.K. metni RG 31.07.2026/33326'dan (`tr_resmi_gazete_getir`) okundu.*

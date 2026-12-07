@@ -10,7 +10,7 @@
 > ECONNREFUSED sorunu MCP'de görülmez, çünkü çağrıyı sunucu kendi tarafında yapar.
 
 
-> **Erişim tipi:** ArthurLegal MCP `de_` araçları (birincil); aşağıdaki WebFetch rotaları yedektir
+> **Erişim tipi:** Arthur MCP `de_` araçları (birincil); aşağıdaki WebFetch rotaları yedektir
 > **Auth:** Yok
 > **Kapsam:** Tüm Alman federal mevzuatı + BGH/BVerfG kararları
 > **[Müvekkil] bağlamı:** Alman karşı taraflar (M&A, enerji), [BORU HATTI PROJESİ] AB bağlantısı, Alman şirket hukuku
@@ -106,7 +106,7 @@ varsa bundestag/gesetze raw birincil kalır.
 
 ## 1b. AB-türevli Alman hukuku — AB metninin Almancası
 
-GDPR (DSGVO), AB direktiflerinin Alman uyumu vb. için AB metninin Almancası ArthurLegal MCP'den çekilir:
+GDPR (DSGVO), AB direktiflerinin Alman uyumu vb. için AB metninin Almancası Arthur MCP'den çekilir:
 ```
 eu_get_document_text(celex="32016R0679", language="de")
 ```

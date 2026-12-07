@@ -198,7 +198,7 @@ web erişimi:
 >    NATLEX'in verebileceği her şeyi daha güncel ve statü bilgisiyle verir.
 > 2. **e-qanun.az web erişimi** (`https://e-qanun.az/framework/{id}` ✅ 200) — MCP yoksa.
 >    ⚠️ Bu yolda **statü doğrulanmaz**; atıfa `(statü doğrulanmadı)` kaydını düş.
-> 3. **ArthurLegal MCP `scholar_` araçları** — AZ iş hukuku doktrini (**ikincil** kaynak).
+> 3. **Arthur MCP `scholar_` araçları** — AZ iş hukuku doktrini (**ikincil** kaynak).
 
 *(Aşağıdaki desen arşivdir — çağırma.)*
 

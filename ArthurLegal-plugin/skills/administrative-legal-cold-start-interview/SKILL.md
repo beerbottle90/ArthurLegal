@@ -67,8 +67,8 @@ Argümansız çağrılırsa:
 
 ## --check-integrations
 
-1. **ArthurLegal MCP (`tr_`)** — test: `tr_ictihat_ara(courts=["DANISTAYKARAR"], chamber="D13", query="+EPDK +lisans")` → cevap geliyor mu?
-2. **ArthurLegal MCP (`tr_`)** — test: `tr_mevzuat_ara(number="2577", types=["KANUN"])` → İYUK dönüyor mu?
+1. **Arthur MCP (`tr_`)** — test: `tr_ictihat_ara(courts=["DANISTAYKARAR"], chamber="D13", query="+EPDK +lisans")` → cevap geliyor mu?
+2. **Arthur MCP (`tr_`)** — test: `tr_mevzuat_ara(number="2577", types=["KANUN"])` → İYUK dönüyor mu?
 3. **iManage** + diğerleri
 
 Rapor formatı litigation-legal/tax-legal ile aynı.

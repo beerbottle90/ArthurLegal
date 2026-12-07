@@ -51,7 +51,7 @@ Karşı tarafın muhtemel argümanlarını ve hazır cevapları:
 
 | Karşı argüman | Bizim cevap | Dayanak (madde/içtihat) |
 |---|---|---|
-| [...] | [...] | `[ArthurLegal MCP (`tr_`) / ArthurLegal MCP (`tr_`) — GG.AA.YYYY]` |
+| [...] | [...] | `[Arthur MCP (`tr_`) / Arthur MCP (`tr_`) — GG.AA.YYYY]` |
 
 ### 3. Cevap dilekçesi / beyan taslağı (HMK)
 
@@ -149,7 +149,7 @@ Hâkim duruşmada şu soruları sorabilir; cevaplar:
 - **Risk:** [Duruşmadan kötü çıkma olasılığı varsa, neden]
 ```
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 tr_ictihat_ara(

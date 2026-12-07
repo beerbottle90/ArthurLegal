@@ -97,7 +97,7 @@ class DogrulamaKaydiTesti(unittest.TestCase):
         yol = Path(r["dosya"])
         self.assertEqual(yol.name, "dogrulama-kaydi-20261107-120000.md")
         metin = yol.read_text(encoding="utf-8")
-        self.assertIn("# ArthurLegal doğrulama kaydı", metin)
+        self.assertIn("# Arthur doğrulama kaydı", metin)
         self.assertIn(TBK_344, metin)
         self.assertIn("05.11.2026 10:15", metin)
         self.assertIn("javascript", json.dumps(KAYITLAR))

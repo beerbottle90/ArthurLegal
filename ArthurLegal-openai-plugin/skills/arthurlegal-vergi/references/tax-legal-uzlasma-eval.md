@@ -68,7 +68,7 @@ Maliye uzlaşma teklifi geldi veya uzlaşma talebi verilecek — değerlendirme:
 | Vergi davası (kaybederse) | %100 vergi + %100 ceza + gecikme + dava masrafı + vekalet |
 | Karma — uzlaş + dava | [kombinasyon] |
 
-**Kazanma olasılığı tahmini:** ArthurLegal MCP (`tr_`)'den emsal kararlara bakarak.
+**Kazanma olasılığı tahmini:** Arthur MCP (`tr_`)'den emsal kararlara bakarak.
 
 ```
 tr_ictihat_ara(
@@ -137,7 +137,7 @@ Tarih: GG.AA.YYYY
 - **Tavsiye:** UZLAŞMA ÖNERİLİR / ÖNERİLMEZ / KARMA STRATEJİ
 - **Kabul edilebilir aralık:** [TL min - TL max]
 - **Yetki:** [Counsel/Direktör/CFO/CEO]
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) (Danıştay [N] emsal); ArthurLegal MCP (`tr_`)
+- **Kaynaklar:** Arthur MCP (`tr_`) (Danıştay [N] emsal); Arthur MCP (`tr_`)
 - **KAP:** [N/A / gerekli]
 - **Reviewer bekleyen:** N adet
 

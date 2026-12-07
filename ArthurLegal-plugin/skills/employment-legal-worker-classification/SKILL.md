@@ -86,7 +86,7 @@ Bağımlılığın ölçütleri (talimat altında çalışma, işverenin iş org
 
 Vergi boyutu (ücret – serbest meslek kazancı) → `/tax-legal` skill'lerine yönlendir; madde numarası ezberden verilmez.
 
-Sonuç azsa sessizce doldurma: "[araç] [N] sonuç döndü; kapsam ince. Seçenekler: (1) sorguyu genişlet, (2) başka araç, (3) web — `[web — doğrula]`, (4) doğrulanmamış diye işaretle ve dur." Her atıf etiketli: `[ArthurLegal TR — 6098 m. 393 — GG.AA.YYYY]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`.
+Sonuç azsa sessizce doldurma: "[araç] [N] sonuç döndü; kapsam ince. Seçenekler: (1) sorguyu genişlet, (2) başka araç, (3) web — `[web — doğrula]`, (4) doğrulanmamış diye işaretle ve dur." Her atıf etiketli: `[Arthur TR — 6098 m. 393 — GG.AA.YYYY]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`.
 
 ### 3. Ölçütleri olgulara uygula
 
@@ -138,9 +138,9 @@ Türkiye'de sık görülen 🔴 kalıplar: eski işçinin "danışman" ya da alt
 
 ### 5. Yurt dışında yapılacak iş
 
-Uygulanacak hukuk MÖHUK 5718 m. 27. Yabancı ülkenin ölçütü ezberden yazılmaz: AB `eu_search_eu_law(query="improving working conditions in platform work")`; Hollanda `nl_search_legislation`; İngiltere `uk_search_legislation`; Almanya `de_gesetz_ara`; Azerbaycan `az_search_acts(query="Əmək Məcəlləsi", types=[107])`. Listede olmayan ülke: "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+Uygulanacak hukuk MÖHUK 5718 m. 27. Yabancı ülkenin ölçütü ezberden yazılmaz: AB `eu_search_eu_law(query="improving working conditions in platform work")`; Hollanda `nl_search_legislation`; İngiltere `uk_search_legislation`; Almanya `de_gesetz_ara`; Azerbaycan `az_search_acts(query="Əmək Məcəlləsi", types=[107])`. Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
-### 6. ArthurLegal MCP (`tr_`)
+### 6. Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_madde_getir(number="4857", madde_no=["2","7","8","11","14"])

@@ -1,12 +1,12 @@
 ---
 name: arthurlegal-dava-ve-dilekce
 description: >-
-  ArthurLegal Dava ve dilekçe (Litigation and pleadings): Özel hukuk dilekçesi, Ceza dilekçesi, Kamu hukuku dilekçesi, Yazıhane asistanı, Yeni dava ön değerlendirmesi, Delil toplama planı, Duruşma hazırlık paketi, Sulh teklifi değerlendirmesi, Dış avukata brief, İş kazası ilk 72 saat, Bilirkişi raporu ve itiraz, Uzman mütalaası, CMK müdafi ataması. Bu alanda bir iş istendiğinde kullanılır; adımlar references/ dosyalarındadır.
+  Arthur Dava ve dilekçe (Litigation and pleadings): Özel hukuk dilekçesi, Ceza dilekçesi, Kamu hukuku dilekçesi, Yazıhane asistanı, Yeni dava ön değerlendirmesi, Delil toplama planı, Duruşma hazırlık paketi, Sulh teklifi değerlendirmesi, Dış avukata brief, İş kazası ilk 72 saat, Bilirkişi raporu ve itiraz, Uzman mütalaası, CMK müdafi ataması. Bu alanda bir iş istendiğinde kullanılır; adımlar references/ dosyalarındadır.
 ---
 
 # Dava ve dilekçe (Litigation and pleadings)
 
-ArthurLegal'in bu alandaki iş akışları. Önce `arthurlegal` kural becerisini uygula (atıf doğrulama, UYARI satırı, masa).
+Arthur'un bu alandaki iş akışları. Önce `arthurlegal` kural becerisini uygula (atıf doğrulama, UYARI satırı, masa).
 İstenen işe uyan iş akışını aşağıdan seç, dosyasını oku ve adımlarını izle; okumadığın dosyanın içeriğini varsayma.
 Kullanıcının açık talimatı iş akışından önce gelir.
 

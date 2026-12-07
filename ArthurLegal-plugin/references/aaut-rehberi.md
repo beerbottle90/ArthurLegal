@@ -41,7 +41,7 @@
 | Yargıtay / Danıştay | İlk derece × katsayı |
 | AYM bireysel başvuru | TL alt + uyuşmazlık değeri |
 
-⚠️ **Yıllık güncelleme:** Tarife Av. K. m. 168'deki takvimle her yıl yenilenir; son tarife RG 04.11.2025/33067'de yayımlandı. **Güncel değerleri RG'den teyit et — ArthurLegal MCP (`tr_mevzuat_ara`, "Avukatlık Asgari Ücret Tarifesi").**
+⚠️ **Yıllık güncelleme:** Tarife Av. K. m. 168'deki takvimle her yıl yenilenir; son tarife RG 04.11.2025/33067'de yayımlandı. **Güncel değerleri RG'den teyit et — Arthur MCP (`tr_mevzuat_ara`, "Avukatlık Asgari Ücret Tarifesi").**
 
 ### 2. Danışmanlık ve müşavirlik
 
@@ -137,7 +137,7 @@ Bazı ücret sözleşmelerinde "karşı yandan tahsil edilen vekalet ücreti mü
 ## Atıf disiplini
 
 - `[AAÜT — 2026 baskı — TBB onay — RG sayı/tarih]`
-- `[Av. K. m. 164 — ArthurLegal MCP (`tr_`) — GG.AA.YYYY]`
+- `[Av. K. m. 164 — Arthur MCP (`tr_`) — GG.AA.YYYY]`
 - `[Yargıtay HGK — AAÜT yorumu — GG.AA.YYYY]` (içtihat)
 
 ---
@@ -146,5 +146,5 @@ Bazı ücret sözleşmelerinde "karşı yandan tahsil edilen vekalet ücreti mü
 
 1. **TBB resmi AAÜT** — [https://www.barobirlik.org.tr/](https://www.barobirlik.org.tr/) — yıllık baskı PDF
 2. **TBB Hesap Makinesi** (varsa) — bazı barolar online vekalet ücreti hesabı sunar
-3. **ArthurLegal MCP (`tr_`)** — Av. K. m. 164 metni
-4. **ArthurLegal MCP (`tr_`)** — Yargıtay HGK içtihadı (AAÜT yorumları)
+3. **Arthur MCP (`tr_`)** — Av. K. m. 164 metni
+4. **Arthur MCP (`tr_`)** — Yargıtay HGK içtihadı (AAÜT yorumları)

@@ -141,7 +141,7 @@ Gönderdikten sonra kayıtta `notified: true` yap. Kanal bağlı değilse durum 
 
 ---
 
-**Atıfları doğrula.** Bu izleyicideki künyeler önceki adımlarda (reg-feed-watcher ve policy-diff) yapay zekâ desteğiyle üretildi. Bir açığı kapatmadan ya da risk kabulüne almadan — veya bir iç beyan, yönetim kurulu raporu ya da kuruma cevapta kullanmadan — dayanak kuralı Resmî Gazete, mevzuat.gov.tr ya da kurumun sitesinden doğrula. Önceki adımlardan taşınan kaynak etiketleri (ör. `[ArthurLegal TR — tr_resmi_gazete_tara — GG.AA.YYYY]`, `[web araması — doğrula]`) künyenin nereden geldiğini gösterir; `doğrula` etiketliler önce kontrol edilir. Etiketleri silme.
+**Atıfları doğrula.** Bu izleyicideki künyeler önceki adımlarda (reg-feed-watcher ve policy-diff) yapay zekâ desteğiyle üretildi. Bir açığı kapatmadan ya da risk kabulüne almadan — veya bir iç beyan, yönetim kurulu raporu ya da kuruma cevapta kullanmadan — dayanak kuralı Resmî Gazete, mevzuat.gov.tr ya da kurumun sitesinden doğrula. Önceki adımlardan taşınan kaynak etiketleri (ör. `[Arthur TR — tr_resmi_gazete_tara — GG.AA.YYYY]`, `[web araması — doğrula]`) künyenin nereden geldiğini gösterir; `doğrula` etiketliler önce kontrol edilir. Etiketleri silme.
 ```
 
 ## Ayar eksikse

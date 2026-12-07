@@ -1,6 +1,6 @@
-# ArthurLegal MCP (`tr_`): Yargı, AYM, Uyuşmazlık ve Kurum Kararları Rehberi
+# Arthur MCP (`tr_`): Yargı, AYM, Uyuşmazlık ve Kurum Kararları Rehberi
 
-> Türkiye ArthurLegal MCP'nin içindedir: aynı connector, `tr_` öneki, kimlik doğrulama yok. Bu rehber içtihat, AYM, Uyuşmazlık Mahkemesi ve düzenleyici kurum araçlarını anlatır; mevzuat, Resmî Gazete ve `konu` süzgeci `mevzuat-mcp-rehberi.md` içindedir.
+> Türkiye Arthur MCP'nin içindedir: aynı connector, `tr_` öneki, kimlik doğrulama yok. Bu rehber içtihat, AYM, Uyuşmazlık Mahkemesi ve düzenleyici kurum araçlarını anlatır; mevzuat, Resmî Gazete ve `konu` süzgeci `mevzuat-mcp-rehberi.md` içindedir.
 > Araç adları ve parametreler 20.09.2026'da Türkiye backend'inin (arthur-tr-hukuk-mcp, eski adı ArthurLegalTR) 0.4.0 sürümünden ve canlı Bedesten, BTK ve GİB çağrılarından doğrulanmış, 23.09.2026'da 0.5.0'ın canlı şemasıyla yeniden karşılaştırılmıştır. `status` çıktısında `backend_status.tr.version` 0.4.0'dan küçükse bölüm 3'teki tarih düzeltmesi o uçta yoktur: tarih aralığının iki ucunu da ver. `search_bedesten_unified`, `ictihat_ara`, `semantik_ictihat_ara`, `aym_ictihat_ara` gibi öneksiz adlar bu connector'da yoktur; her araç `tr_` ile başlar.
 
 ## 0. Bağlantı
@@ -184,12 +184,12 @@ tr_ictihat_semantik_ara(query="kira sözleşmesinde ihtiyaç sebebiyle tahliyede
 Kararı yalnız o oturumda fiilen çektiysen etiketle; alanlar virgülle ayrılır ve araç çıktısındaki `citation` alanı birebir kullanılır:
 
 ```
-[ArthurLegal TR, Yargıtay <daire>, E. <yıl/sıra>, K. <yıl/sıra>, GG.AA.YYYY]
-[ArthurLegal TR, Danıştay <daire>, E. <yıl/sıra>, K. <yıl/sıra>, GG.AA.YYYY]
-[ArthurLegal TR, AYM, B. No: <yıl/sıra>, GG.AA.YYYY]
-[ArthurLegal TR, Rekabet Kurulu, GG.AA.YYYY tarih ve <sayı> sayılı karar]
-[ArthurLegal TR, EPDK, GG.AA.YYYY tarihli ve <sayı> sayılı Kurul Kararı (RG GG.AA.YYYY/<sayı>)]
-[ArthurLegal TR, GİB, GG.AA.YYYY tarih ve <no> sayılı özelge]
+[Arthur TR, Yargıtay <daire>, E. <yıl/sıra>, K. <yıl/sıra>, GG.AA.YYYY]
+[Arthur TR, Danıştay <daire>, E. <yıl/sıra>, K. <yıl/sıra>, GG.AA.YYYY]
+[Arthur TR, AYM, B. No: <yıl/sıra>, GG.AA.YYYY]
+[Arthur TR, Rekabet Kurulu, GG.AA.YYYY tarih ve <sayı> sayılı karar]
+[Arthur TR, EPDK, GG.AA.YYYY tarihli ve <sayı> sayılı Kurul Kararı (RG GG.AA.YYYY/<sayı>)]
+[Arthur TR, GİB, GG.AA.YYYY tarih ve <no> sayılı özelge]
 ```
 
 Araç çıktısında `source_url` varsa atıfa eklenir; yoksa URL uydurulmaz. Çekmediğin kararı çekmiş gibi gösterme; çekemiyorsan `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` yaz; bağlantı aracın `source_url`'si veya kaynağın resmî giriş sayfasıdır (ör. https://karararama.yargitay.gov.tr/, https://karararama.danistay.gov.tr/, https://kararlarbilgibankasi.anayasa.gov.tr/). Köşeli parantez içindeki yer tutucular örnektir; gerçek künye yalnız araç çıktısından alınır.

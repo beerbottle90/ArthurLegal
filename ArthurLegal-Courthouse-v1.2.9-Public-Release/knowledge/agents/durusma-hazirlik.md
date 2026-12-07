@@ -104,4 +104,4 @@ Sıradaki adımlar: ara karar taslağı (/hukuk-hakim:ara-karar), tebligat yenil
 - Mağdur, çocuk ve tanık kimliği tekrarlanmaz; maskeli etiket kullanılır (CMK m. 58/2 kimliği saklı tanık, CMK m. 236/7 kayıt gizliliği).
 
 ---
-*Madde kontrolü (27.09.2026, ArthurLegal MCP): HMK m. 28, 139, 140, 147, 149, 150, 186, 280, 281, 320; TMK m. 184; CMK m. 58, 67, 150, 176, 180, 182, 185, 188, 196, 216, 226, 236; İYUK m. 17; İİK m. 18, 134, 169/a; 7201 s.K. m. 7/a, 21. 7589 s.K. yürürlük hükmü RG 31.07.2026/33326 metninden okundu.*
+*Madde kontrolü (27.09.2026, Arthur MCP): HMK m. 28, 139, 140, 147, 149, 150, 186, 280, 281, 320; TMK m. 184; CMK m. 58, 67, 150, 176, 180, 182, 185, 188, 196, 216, 226, 236; İYUK m. 17; İİK m. 18, 134, 169/a; 7201 s.K. m. 7/a, 21. 7589 s.K. yürürlük hükmü RG 31.07.2026/33326 metninden okundu.*

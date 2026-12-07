@@ -1,7 +1,7 @@
 # Süre ve Adli Tatil Rehberi — HMK, CMK, İYUK, İİK Yan Yana
 
 > Kullanan: `kanun-yolu-kesinlesme-izleyici`, `durusma-hazirlik`, `hukuk-kalem:tebligat`, `ceza-kalem:ceza-tebligat`, `idari-kalem:idari-tebligat`, `vergi-kalem:vergi-sure-takip`.
-> Madde içerikleri 27.09.2026'da ArthurLegal MCP ile çekilen metne dayanır. Süre hesabı hatırlatmadır; son günü hâkim veya yazı işleri müdürü teyit eder. Tebliğ tarihi bilinmiyorsa en erken olası tarih esas alınır ve uyarı yazılır. Resmî tatil takvimi mahkemece teyit edilir; asistan tatil günü uydurmak yerine teyidi mahkemeye bırakır; model yine de hata yapabilir.
+> Madde içerikleri 27.09.2026'da Arthur MCP ile çekilen metne dayanır. Süre hesabı hatırlatmadır; son günü hâkim veya yazı işleri müdürü teyit eder. Tebliğ tarihi bilinmiyorsa en erken olası tarih esas alınır ve uyarı yazılır. Resmî tatil takvimi mahkemece teyit edilir; asistan tatil günü uydurmak yerine teyidi mahkemeye bırakır; model yine de hata yapabilir.
 
 ## 1. Hesap kuralları
 
@@ -72,4 +72,4 @@ Belirsizlik: [tebliğ tarihi bilinmiyor → en erken olası tarih esas alındı]
 - 🟡 Kanun yolu bildiriminin kararda eksik yazılması (AY m. 40/2; CMK m. 34/2, 40/2; HMK m. 297/1-ç).
 
 ---
-*Madde kontrolü (27.09.2026, ArthurLegal MCP): HMK m. 90, 91, 92, 93, 94, 95, 96, 102, 103, 104, 297; CMK m. 34, 35, 39, 40, 41, 331; İYUK m. 8, 61; İİK m. 18, 19; 7201 s.K. m. 7/a, 10, 21, 32, 35; AY m. 40.*
+*Madde kontrolü (27.09.2026, Arthur MCP): HMK m. 90, 91, 92, 93, 94, 95, 96, 102, 103, 104, 297; CMK m. 34, 35, 39, 40, 41, 331; İYUK m. 8, 61; İİK m. 18, 19; 7201 s.K. m. 7/a, 10, 21, 32, 35; AY m. 40.*

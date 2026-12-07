@@ -32,9 +32,9 @@
 
 | Entegrasyon | Durum | Alternatif |
 |---|---|---|
-| **ArthurLegal MCP (`tr_`) — Danıştay vergi daireleri (3/4/7/9)** | ✓ | UYAP |
-| **ArthurLegal MCP (`tr_`) — GİB özelge** | ✓ | gib.gov.tr |
-| **ArthurLegal MCP (`tr_`)** (VUK, KVK, GVK, KDVK, ÖTV) | ✓ | mevzuat.gov.tr |
+| **Arthur MCP (`tr_`) — Danıştay vergi daireleri (3/4/7/9)** | ✓ | UYAP |
+| **Arthur MCP (`tr_`) — GİB özelge** | ✓ | gib.gov.tr |
+| **Arthur MCP (`tr_`)** (VUK, KVK, GVK, KDVK, ÖTV) | ✓ | mevzuat.gov.tr |
 | **GİB İnternet Vergi Dairesi** | [DOLDUR — müvekkil oturumu] | — |
 | **UYAP** | [DOLDUR ✓/✗] | E-tebligat |
 
@@ -108,7 +108,7 @@ aşan usulsüzlük ve özel usulsüzlük cezaları). Verginin aslı uzlaşma kon
 | 7. Daire | KDV, damga, BSMV, gümrük |
 | 9. Daire | **KDV iade**, KDV mahsup, KDV indirim |
 
-ArthurLegal MCP (`tr_`)'den arama yaparken daire filtresi şart — yanlış daire kararı emsal etkisini değiştirir.
+Arthur MCP (`tr_`)'den arama yaparken daire filtresi şart — yanlış daire kararı emsal etkisini değiştirir.
 
 ---
 
@@ -160,9 +160,9 @@ Konu: [VUK/KDV/KV/ÖTV tarhiyatı] — değerlendirme ve önerilen yol
 
 ### Atıf disiplini
 
-- `[ArthurLegal TR — danistay — 3./4./7./9. Daire — GG.AA.YYYY]`
-- `[ArthurLegal TR — gib-ozelge — özelge no — GG.AA.YYYY]`
-- `[ArthurLegal TR — VUK m. X — GG.AA.YYYY]`
+- `[Arthur TR — danistay — 3./4./7./9. Daire — GG.AA.YYYY]`
+- `[Arthur TR — gib-ozelge — özelge no — GG.AA.YYYY]`
+- `[Arthur TR — VUK m. X — GG.AA.YYYY]`
 - `[GİB — özelge talep no — GG.AA.YYYY]`
 - `[YMM raporu — büro adı — GG.AA.YYYY]` (müvekkilin YMM raporu varsa)
 
