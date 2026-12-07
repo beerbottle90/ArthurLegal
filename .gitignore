@@ -35,3 +35,6 @@ Desktop.ini
 .idea/
 *.swp
 *~
+
+# T078 Windows denemesinin kanıtları (ekran görüntüleri yol ve masaüstü gösterir): yalnız yerelde, rapor metni ofiste
+/kanit/

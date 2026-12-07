@@ -31,16 +31,23 @@
 .PARAMETER YalnizDenetim
     Hiçbir şeyi değiştirmeden ön denetim: Python, ISCC, kurulu sürüm, kayıt sayıları, önceki seçim.
 
+.PARAMETER BaslangicAdimi
+    0 (varsayılan): bütün adımlar. 4: adım 0'daki yedekten sonra 4 ile 12 koşar; 1 ile 3 (ve 3'te ölçülen 9) koşmaz,
+    onların ölçümleri önceki koşunun raporundan geçerlidir. Kurulu sürüm aday olmalı (A96 sapma 5: resmî 3.6.0 yeniden
+    kurulmaz) ve önceki koşunun aday kurulum dosyası rapor klasöründe durmalı.
+
 .PARAMETER Ayrik
     İç kullanım: asıl koşu (ayrık pencerede).
 
 .EXAMPLE
     powershell -NoProfile -ExecutionPolicy Bypass -File .\t078_windows_denemesi.ps1 -YalnizDenetim
     powershell -NoProfile -ExecutionPolicy Bypass -File .\t078_windows_denemesi.ps1
+    powershell -NoProfile -ExecutionPolicy Bypass -File .\t078_windows_denemesi.ps1 -BaslangicAdimi 4
 #>
 [CmdletBinding()]
 param(
     [switch]$YalnizDenetim,
+    [ValidateSet(0, 4)][int]$BaslangicAdimi = 0,
     [switch]$Ayrik
 )
 
@@ -59,7 +66,8 @@ $RaporDir = Join-Path $env:LOCALAPPDATA 'Temp\T078-deneme'
 $RaporMd = Join-Path $RaporDir 'rapor.md'
 $GunlukDosyasi = Join-Path $RaporDir 'gunluk.txt'
 $Kilit = Join-Path $RaporDir 'calisiyor.kilit'
-$Kanit = Join-Path $Wt 'kanit'
+$Kanit = Join-Path $Wt 'kanit'          # .gitignore'da: ekran görüntüleri yol ve masaüstü gösterir, depoya girmez
+$AdayKopya = Join-Path $RaporDir 'ArthurLegal-Kurulum-T078.exe'
 $KaldirmaAnahtari = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{5B7A1E2C-9D4F-4C8B-A6E3-2F1D0C9B8A71}_is1'
 $ClaudeUygulama = 'Claude_pzs8sxrjxfjjc!Claude'
 $ChatGPTUygulama = 'OpenAI.Codex_2p2nqsd0c76g0!App'
@@ -137,7 +145,8 @@ function Show-OnDenetim {
     [void]$satirlar.Add("Claude paketi: $(Test-Path -LiteralPath $ClaudePaketi), ChatGPT paketi: $(@(Get-ChildItem (Join-Path $env:LOCALAPPDATA 'Packages') -Filter 'OpenAI.Codex_*' -ErrorAction SilentlyContinue).Count -gt 0)")
     $disk = Get-PSDrive -Name ($env:LOCALAPPDATA.Substring(0, 1))
     [void]$satirlar.Add("Boş disk: $([math]::Round($disk.Free / 1GB, 1)) GB")
-    [void]$satirlar.Add("Rapor klasörü: $RaporDir (koşuda yazılır), kanıt: $Kanit")
+    [void]$satirlar.Add("Başlangıç adımı 4 için: kurulu tür aday mı: $((Get-KuruluTur) -eq 'aday'), önceki aday kurulum dosyası: $(if (Test-Path -LiteralPath $AdayKopya) { "var, sha256 $((Get-FileHash -LiteralPath $AdayKopya).Hash.ToLower())" } else { 'YOK' })")
+    [void]$satirlar.Add("Rapor klasörü: $RaporDir (koşuda yazılır; önceki koşunun dosyaları onceki-<saat> altına taşınır), kanıt: $Kanit\<saat> (depoya girmez)")
     $satirlar | ForEach-Object { Write-Host $_ }
 }
 
@@ -157,7 +166,7 @@ if (-not $Ayrik) {
             exit 1
         }
     }
-    $komut = "powershell.exe -NoProfile -NoExit -ExecutionPolicy Bypass -File `"$BetikYolu`" -Ayrik"
+    $komut = "powershell.exe -NoProfile -NoExit -ExecutionPolicy Bypass -File `"$BetikYolu`" -Ayrik -BaslangicAdimi $BaslangicAdimi"
     $baslat = Join-Path $RaporDir 'baslat.cmd'
     [IO.File]::WriteAllText($baslat, "@echo off`r`n$komut`r`n", [Text.Encoding]::ASCII)
     $yontem = 'explorer'
@@ -176,7 +185,7 @@ if (-not $Ayrik) {
         $r = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{ CommandLine = $komut; CurrentDirectory = $PSScriptRoot }
         if ($r.ReturnValue -ne 0) { Write-Host "Ayrık pencere açılamadı (WMI $($r.ReturnValue))."; exit 1 }
     }
-    Write-Host "T078 denemesi ayrık pencerede başladı ($yontem). Claude Desktop kapanacak; bitince yeniden açılır."
+    Write-Host "T078 denemesi ayrık pencerede başladı ($yontem, başlangıç adımı $BaslangicAdimi). Claude Desktop kapanacak; bitince yeniden açılır."
     Write-Host "Rapor: $RaporMd"
     exit 0
 }
@@ -188,6 +197,14 @@ $Host.UI.RawUI.WindowTitle = 'T078 Windows denemesi'
 New-Item -ItemType Directory -Force -Path $RaporDir | Out-Null
 [IO.File]::WriteAllText($Kilit, "$PID")
 $Damga = Get-Date -Format 'yyyyMMdd-HHmmss'
+# Önceki koşunun rapor, günlük ve görüntüleri ezilmesin: onceki-<saat> altına taşınır (aday kurulum dosyası yerinde kalır).
+$OncekiKosu = ''
+if (Test-Path -LiteralPath $RaporMd) {
+    $OncekiKosu = Join-Path $RaporDir "onceki-$Damga"
+    New-Item -ItemType Directory -Force -Path $OncekiKosu | Out-Null
+    Get-ChildItem -LiteralPath $RaporDir -File | Where-Object { $_.Extension -in @('.md', '.txt', '.log', '.png') } |
+        Move-Item -Destination $OncekiKosu -Force
+}
 $Yedek = Join-Path $env:USERPROFILE "ArthurLegal-masa-gecmisi-yedek\$Damga"
 $script:Satirlar = New-Object System.Collections.ArrayList
 $script:Notlar = New-Object System.Collections.ArrayList
@@ -200,6 +217,7 @@ $script:IzinKapali = $false
 $script:AdayExe = ''
 $script:Onceki = $null
 $script:PanoOzeti = $null
+$script:Deneme = 0          # yeni yerde beklenen deneme kaydı (adım 2: 1, adım 3: 2, adım 4: 1)
 $Baslangic = Get-Date
 
 function Write-Gunluk([string]$Metin) {
@@ -305,11 +323,60 @@ function Start-Uygulama([string]$Kimlik) {
     Write-Gunluk "Açıldı: $Kimlik"
 }
 
-function Get-LogMetni([string]$Yol) { if (Test-Path -LiteralPath $Yol) { return [IO.File]::ReadAllText($Yol) } return '' }
+function Get-LogMetni([string]$Yol, [int]$Saniye = 30) {
+    <# Günlüğü paylaşımlı açar (yazan süreç kapatmamış olsa da okunur); açılamazsa sınırlı süre yeniden dener. #>
+    if (-not (Test-Path -LiteralPath $Yol)) { return '' }
+    $son = ''
+    for ($i = 0; $i -le $Saniye; $i++) {
+        try {
+            $fs = New-Object IO.FileStream($Yol, [IO.FileMode]::Open, [IO.FileAccess]::Read, ([IO.FileShare]::ReadWrite -bor [IO.FileShare]::Delete))
+            try {
+                $sr = New-Object IO.StreamReader($fs, (New-Object Text.UTF8Encoding $false), $true)
+                return $sr.ReadToEnd()
+            } finally { $fs.Dispose() }
+        } catch {
+            $son = $_.Exception.Message
+            Start-Sleep -Seconds 1
+        }
+    }
+    throw "günlük $Saniye sn içinde okunamadı: $Yol ($son)"
+}
+
+function Get-KaldiriciSurecleri {
+    <# Inno 6.7 kaldırıcısı: ilk evre unins000.exe, ikinci evre %TEMP%\is-*-uninstall.tmp\_unins.tmp (koşu 1 günlüğü,
+       "Current Uninstall EXE"); eski sürümler _iu*.tmp. Ad ya da yol tutan her süreç sayılır. #>
+    return @(Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object {
+        $_.ProcessId -ne $PID -and ($_.Name -like 'unins0*' -or $_.Name -like '_unins*' -or $_.Name -like '_iu*' -or
+                                    ($_.ExecutablePath -and $_.ExecutablePath -like '*\is-*-uninstall.tmp\*')) })
+}
+
+function Wait-KaldiriciBitti([datetime]$Bitis) {
+    <# Bütün kaldırıcı süreçleri art arda 3 sn görünmeyene kadar bekler; görülen süreç adlarını da döndürür. #>
+    $bos = 0; $gorulen = @{}
+    while ((Get-Date) -lt $Bitis) {
+        $s = Get-KaldiriciSurecleri
+        foreach ($p in $s) { $gorulen[$p.Name] = $true }
+        if ($s.Count -eq 0) { $bos++; if ($bos -ge 3) { break } } else { $bos = 0 }
+        Start-Sleep -Seconds 1
+    }
+    return [pscustomobject]@{ Bitti = ($bos -ge 3); Gorulen = (@($gorulen.Keys) -join ', ') }
+}
 
 function Wait-KokGitti([int]$Saniye = 30) {
     for ($i = 0; $i -lt $Saniye; $i++) { if (-not (Test-Path -LiteralPath $Kok)) { return $true }; Start-Sleep -Seconds 1 }
     return -not (Test-Path -LiteralPath $Kok)
+}
+
+function Test-KokDuruyor([int]$Saniye, [string]$Adim) {
+    <# Kurulum klasörü $Saniye sn içinde gitmezse kalan dosyaları ve klasörü tutan süreçleri nota yazar. #>
+    if (Wait-KokGitti $Saniye) { return $false }
+    $kalan = @(Get-ChildItem -LiteralPath $Kok -Recurse -File -Force -ErrorAction SilentlyContinue | Select-Object -First 8 |
+               ForEach-Object { $_.FullName.Substring($Kok.Length + 1) })
+    $surec = @(Get-CimInstance Win32_Process | Where-Object {
+        ($_.ExecutablePath -and $_.ExecutablePath -like "$Kok\*") -or ($_.CommandLine -and $_.CommandLine -like "*$Kok\*") } |
+        ForEach-Object { "$($_.Name) ($($_.ProcessId))" })
+    Add-Not "Adım $Adim`: kurulum klasörü $Saniye sn sonra duruyor; kalan dosyalar (ilk 8): $($kalan -join ', '); klasörün içinden çalışan süreç: $(if ($surec.Count) { $surec -join ', ' } else { 'yok' })"
+    return $true
 }
 
 function Install-Aday([string]$Exe, [string]$LogAdi, [string]$Adim) {
@@ -328,31 +395,42 @@ function Install-Aday([string]$Exe, [string]$LogAdi, [string]$Adim) {
     if ($p.ExitCode -ne 0 -or -not (Test-Path -LiteralPath (Join-Path $Kok 'bin\al.py'))) { throw "kurulum başarısız ($LogAdi, kod $($p.ExitCode))" }
 }
 
-function Invoke-Kaldirici([string[]]$Argumanlar, [int]$Dakika) {
+function Invoke-Kaldirici([string]$Log, [string[]]$Argumanlar, [int]$Dakika) {
+    <# Etkileşimli ve sessiz kaldırma aynı yoldan: süreçlerin hepsi bitene, günlük "Log closed." yazana kadar
+       beklenir; günlüğün metni döner. #>
     $unins = Join-Path $Kok 'unins000.exe'
     if (-not (Test-Path -LiteralPath $unins)) { throw "kaldırıcı yok: $unins" }
-    Write-Gunluk "Kaldırıcı başlıyor: $($Argumanlar -join ' ')"
+    Close-Uygulamalar   # Ertuğ'u beklerken yeniden açılan bir süreç dosya tutmasın (koşu 1: runtime\*.pyd silinemedi, 5)
+    $arg = @($Argumanlar) + "/LOG=`"$Log`""
+    Write-Gunluk "Kaldırıcı başlıyor: $($arg -join ' ')"
     $bas = Get-Date
-    [void](Start-Process -FilePath $unins -ArgumentList $Argumanlar -PassThru)
-    # unins000.exe kendini %TEMP%'e _iu*.tmp olarak kopyalayıp onu çalıştırır: ikisi de bitene kadar beklenir.
-    $bitis = $bas.AddMinutes($Dakika); $bos = 0
+    $p = Start-Process -FilePath $unins -ArgumentList $arg -PassThru
+    $null = $p.Handle
     Start-Sleep -Seconds 2
-    while ((Get-Date) -lt $bitis) {
-        $var = @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Name -like '_iu*' -or $_.Name -like 'unins0*' }).Count
-        if ($var -eq 0) { $bos++; if ($bos -ge 3) { break } } else { $bos = 0 }
+    $w = Wait-KaldiriciBitti ($bas.AddMinutes($Dakika))
+    if (-not $w.Bitti) { throw "kaldırıcı $Dakika dakikada bitmedi (görülen süreçler: $($w.Gorulen))" }
+    $metin = ''
+    $bitis = (Get-Date).AddSeconds(30)
+    do {
+        $metin = Get-LogMetni $Log
+        if ($metin -match 'Log closed\.') { break }
         Start-Sleep -Seconds 1
-    }
-    if ($bos -lt 3) { throw "kaldırıcı $Dakika dakikada bitmedi" }
-    Write-Gunluk "Kaldırıcı bitti ($([int]((Get-Date) - $bas).TotalSeconds) sn)"
+    } while ((Get-Date) -lt $bitis)
+    $kapandi = $metin -match 'Log closed\.'
+    Write-Gunluk "Kaldırıcı bitti ($([int]((Get-Date) - $bas).TotalSeconds) sn; görülen süreçler: $($w.Gorulen); günlük kapandı: $kapandi)"
+    if (-not $kapandi) { Add-Not "Kaldırıcı günlüğü 30 sn içinde 'Log closed.' yazmadı: $Log (okunan kadarıyla denetlendi)" }
+    return $metin
 }
 
 function Invoke-KaldirCmd([string]$Ad, [switch]$Etkilesimli) {
     $cmd = Join-Path $Kok 'KALDIR.cmd'
     if (-not (Test-Path -LiteralPath $cmd)) { throw "KALDIR.cmd yok: $cmd" }
+    Close-Uygulamalar
     if ($Etkilesimli) {
         $p = Start-Process -FilePath "$env:WINDIR\System32\cmd.exe" -ArgumentList '/c', "`"$cmd`"" -PassThru
         $null = $p.Handle
         $p.WaitForExit()
+        Wait-KaldirCmdArtigi $Ad
         return [pscustomobject]@{ Kod = $p.ExitCode; Cikti = '' }
     }
     # Konsolsuz: girdi boş satırlar (pause geçer, kur soruyu sormaz: stdin konsol değil), çıktı dosyaya.
@@ -364,7 +442,15 @@ function Invoke-KaldirCmd([string]$Ad, [switch]$Etkilesimli) {
         -RedirectStandardInput $girdi -RedirectStandardOutput $out -RedirectStandardError $err
     $null = $p.Handle
     $p.WaitForExit()
+    Wait-KaldirCmdArtigi $Ad
     return [pscustomobject]@{ Kod = $p.ExitCode; Cikti = (Get-LogMetni $out) + (Get-LogMetni $err) }
+}
+
+function Wait-KaldirCmdArtigi([string]$Ad) {
+    <# KALDIR.cmd bir kaldırıcı süreci bıraktıysa onun da bitmesi beklenir (en çok 5 dk). #>
+    $w = Wait-KaldiriciBitti ((Get-Date).AddMinutes(5))
+    if ($w.Gorulen) { Write-Gunluk "$Ad`: KALDIR.cmd sonrası kaldırıcı süreçleri beklendi ($($w.Gorulen), bitti: $($w.Bitti))" }
+    if (-not $w.Bitti) { Add-Not "$Ad`: KALDIR.cmd sonrası kaldırıcı süreci 5 dk içinde bitmedi ($($w.Gorulen))" }
 }
 
 function Get-Resmi360Kurulumu {
@@ -460,7 +546,7 @@ function Invoke-Adim1 {
            Sort-Object LastWriteTime -Descending | Select-Object -First 1
     Add-Satir '1' 'kurulum dosyası üretildi' 'var' $(if ($exe) { 'var' } else { 'yok' })
     if (-not $exe) { throw 'derleme kurulum dosyası üretmedi' }
-    $script:AdayExe = Join-Path $RaporDir 'ArthurLegal-Kurulum-T078.exe'
+    $script:AdayExe = $AdayKopya
     Copy-Item -LiteralPath $exe.FullName -Destination $script:AdayExe -Force
     $sha = (Get-FileHash -LiteralPath $script:AdayExe).Hash.ToLower()
     [void]$script:Ust.Add("Aday kurulum: $($exe.Name), $([math]::Round($exe.Length / 1MB, 1)) MB, sha256 $sha")
@@ -479,6 +565,7 @@ function Invoke-Adim2 {
     $script:DegisiklikBasladi = $true
     $once = (Get-Kayitlar $Eski).Count
     $j = Invoke-Yardimci @('yaz', '--kok', $Kok, '--soru', "$Onek 1 (3.6.0 masasi)")
+    $script:Deneme += 1
     Add-Satir '2' '3.6.0 masası eski yere yazdı (eski yerde kayıt)' ($once + 1) (Get-Kayitlar $Eski).Count
     $beklenen = @(($script:Gercek + (Get-Kayitlar $Eski)) | Sort-Object -Unique)
     Install-Aday $script:AdayExe 'kur-1-gecis.log' '2'
@@ -490,8 +577,9 @@ function Invoke-Adim2 {
 
 function Invoke-Adim3 {
     $j = Invoke-Yardimci @('yaz', '--kok', $Kok, '--soru', "$Onek 2 (masa)", '--soru', "$Onek 3 (masa)")
+    $script:Deneme += 2
     $deneme = @($j.liste | Where-Object { $_.baslik -like "$Onek*" }).Count
-    Add-Satir '3' 'Geçmiş listesinde (al_gecmis) deneme kaydı' 3 $deneme
+    Add-Satir '3' 'Geçmiş listesinde (al_gecmis) deneme kaydı' $script:Deneme $deneme
     $ids = @($j.liste | ForEach-Object { $_.id })
     Add-Satir '3' 'Geçmiş listesinde gerçek kayıtlar' $script:Gercek.Count @($script:Gercek | Where-Object { $ids -contains $_ }).Count
     Add-Satir '3' 'kayıtlar yalnız yeni yerde (eski yer yok)' 'False' (Test-Path -LiteralPath $Eski)
@@ -503,9 +591,19 @@ function Invoke-Adim3 {
     Add-Satir '3' 'Claude Geçmiş ekranı görüntüsü' 'var' $(if ($g) { 'var' } else { 'yok' }) $(if ($g) { 'GEÇTİ' } else { 'ELLE' })
     $sonra = Get-Kayitlar $Yeni
     $yeniKayit = @($sonra | Where-Object { $once -notcontains $_ })
+    # Yönlenme ancak iki biçimde olur: Claude paketinin ArthurLegal program yolu altında bir masa-gecmisi ya da paketin
+    # herhangi bir yerinde bu koşu başladıktan sonra yazılmış bir kayıt. Öncekiler sayılmaz (koşu 1: T084 kurtarma
+    # kopyası LocalCache\Local\ArthurLegal-kurtarma\masa-gecmisi yanlış alarm verdi).
     $paket = @()
     if (Test-Path -LiteralPath $ClaudePaketi) {
-        $paket = @(Get-ChildItem -LiteralPath $ClaudePaketi -Recurse -Directory -Depth 6 -Filter 'masa-gecmisi' -ErrorAction SilentlyContinue)
+        $programYolu = Join-Path $ClaudePaketi 'LocalCache\Local\Programs\ArthurLegal'
+        $tum = @(Get-ChildItem -LiteralPath $ClaudePaketi -Recurse -Directory -Depth 6 -Filter 'masa-gecmisi' -ErrorAction SilentlyContinue)
+        foreach ($d in $tum) {
+            $yeniYazilan = @(Get-ChildItem -LiteralPath $d.FullName -File -ErrorAction SilentlyContinue |
+                             Where-Object { $_.Name -match $KayitDeseni -and $_.LastWriteTime -ge $Baslangic }).Count
+            if ($d.FullName -like "$programYolu\*" -or $yeniYazilan -gt 0) { $paket += $d }
+            else { Add-Not "Adım 9: sayılmadı (ArthurLegal program yolu dışında, koşudan önce yazılmış): $($d.FullName)" }
+        }
     }
     if ($yeniKayit.Count -ge 1) {
         Add-Satir '9' "MSIX: Claude Desktop'un sunucusunun kaydı ev klasöründe ($($yeniKayit -join ', '))" 'en az 1' $yeniKayit.Count 'GEÇTİ'
@@ -526,18 +624,31 @@ function Invoke-Adim3 {
     }
 }
 
+function Invoke-Atlama {
+    <# -BaslangicAdimi 4: derleme, 3.6.0'dan geçiş ve masa kayıtları önceki koşuda ölçüldü; aday kurulu kalır. #>
+    $tur = Get-KuruluTur
+    Add-Satir '1-3' 'başlangıç adımı 4: kurulu sürüm aday (resmî 3.6.0 yeniden kurulmaz, A96 sapma 5)' 'aday' $tur
+    if ($tur -ne 'aday') { throw "kurulu sürüm aday değil ($tur): -BaslangicAdimi 4 koşamaz" }
+    if (-not (Test-Path -LiteralPath $AdayKopya)) { throw "önceki koşunun aday kurulum dosyası yok: $AdayKopya" }
+    $script:AdayExe = $AdayKopya
+    $script:DegisiklikBasladi = $true
+    $sha = (Get-FileHash -LiteralPath $script:AdayExe).Hash.ToLower()
+    [void]$script:Ust.Add("Başlangıç adımı 4; aday kurulum (önceki koşudan): $script:AdayExe, sha256 $sha")
+    Add-Not "Adım 1, 2, 3 ve 9 koşmadı: ölçümleri önceki koşunun raporunda$(if ($OncekiKosu) { " ($OncekiKosu\rapor.md)" })"
+}
+
 function Invoke-Adim4 {
     Close-Uygulamalar
     $j = Invoke-Yardimci @('eski-yaz', '--klasor', $Eski, '--baslik', "$Onek 4 (kaldirma aninda eski yerde)")
+    $script:Deneme += 1
     Add-Satir '4' 'kaldırma anında eski yerde kayıt' 1 (Get-Kayitlar $Eski).Count
     $once = (Get-Kayitlar $Yeni).Count
     $log = Join-Path $RaporDir 'al-kaldir-1.log'
     Request-Ertug "Kaldırma penceresinde önce Evet'e basın, 'Masa geçmişi de silinsin mi?' sorusunun görüntüsünü Win+Shift+S ile alıp Hayır'a basın, en sonda Tamam'a basın; hazırsanız şimdi Enter'a basın."
-    Invoke-Kaldirici @("/LOG=`"$log`"") 30
+    $metin = Invoke-Kaldirici $log @() 30
     $g = Save-PanoGoruntusu 'adim4-gecmis-sorusu'
     Add-Satir '4' "'Masa geçmişi de silinsin mi?' penceresi görüntüsü" 'var' $(if ($g) { 'var' } else { 'yok' }) $(if ($g) { 'GEÇTİ' } else { 'ELLE' })
-    $metin = Get-LogMetni $log
-    Add-Satir '4' 'kurulum klasörü duruyor mu' 'False' (-not (Wait-KokGitti 30))
+    Add-Satir '4' 'kurulum klasörü duruyor mu' 'False' (Test-KokDuruyor 30 '4')
     Add-Satir '4' 'yeni yerde kayıt (önceki + kaldırma anında taşınan)' ($once + 1) (Get-Kayitlar $Yeni).Count
     Add-Satir '4' 'kaldırıcı günlüğü: soru cevabı (0 = Hayır)' 0 $(if ($metin -match 'silinsin mi: (\d)') { $Matches[1] } else { 'satır yok' })
     Add-Satir '4' 'kaldırıcı günlüğü: kur --gecmisi-tasi çıkış kodu' 0 $(if ($metin -match 'gecmisi-tasi .{1,16}kodu (-?\d+)') { $Matches[1] } else { 'satır yok' })
@@ -546,7 +657,7 @@ function Invoke-Adim4 {
 function Invoke-Adim5 {
     Install-Aday $script:AdayExe 'kur-2-yeniden.log' '5'
     $j = Invoke-Yardimci @('liste', '--kok', $Kok)
-    Add-Satir '5' 'yeniden kurulumdan sonra Geçmiş listesinde deneme kaydı' 4 @($j.liste | Where-Object { $_.baslik -like "$Onek*" }).Count
+    Add-Satir '5' 'yeniden kurulumdan sonra Geçmiş listesinde deneme kaydı' $script:Deneme @($j.liste | Where-Object { $_.baslik -like "$Onek*" }).Count
     $ids = @($j.liste | ForEach-Object { $_.id })
     Add-Satir '5' 'yeniden kurulumdan sonra Geçmiş listesinde gerçek kayıtlar' $script:Gercek.Count @($script:Gercek | Where-Object { $ids -contains $_ }).Count
     Start-Uygulama $ClaudeUygulama
@@ -555,7 +666,7 @@ function Invoke-Adim5 {
     Add-Satir '5' 'Claude Geçmiş ekranı görüntüsü (yeniden kurulumdan sonra)' 'var' $(if ($g) { 'var' } else { 'yok' }) $(if ($g) { 'GEÇTİ' } else { 'ELLE' })
     if ($script:Onceki.Asistan -in @('chatgpt', 'ikisi') -and @(Get-ChildItem (Join-Path $env:LOCALAPPDATA 'Packages') -Filter 'OpenAI.Codex_*' -ErrorAction SilentlyContinue).Count) {
         Start-Uygulama $ChatGPTUygulama
-        Request-Ertug "Yeniden kurulumdan sonra ChatGPT'de ArthurLegal masasının Geçmiş ekranını açın, görüntüsünü Win+Shift+S ile alın ve Enter'a basın."
+        Request-Ertug "Yeniden kurulumdan sonra ChatGPT'de ArthurLegal masasının Geçmiş ekranını açın, görüntüsünü Win+Shift+S ile alın ve Enter'a basın (ChatGPT açılmıyorsa ya da kullanım sınırı doluysa yalnız Enter: ELLE yazılır)."
         $g = Save-PanoGoruntusu 'adim5-chatgpt-gecmis'
         Add-Satir '5' 'ChatGPT Geçmiş ekranı görüntüsü (yeniden kurulumdan sonra)' 'var' $(if ($g) { 'var' } else { 'yok' }) $(if ($g) { 'GEÇTİ' } else { 'ELLE' })
     }
@@ -565,9 +676,8 @@ function Invoke-Adim6 {
     Close-Uygulamalar
     $once = (Get-Kayitlar $Yeni).Count
     $log = Join-Path $RaporDir 'al-kaldir-2.log'
-    Invoke-Kaldirici @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/LOG=`"$log`"") 15
-    $metin = Get-LogMetni $log
-    Add-Satir '6' 'sessiz kaldırma: kurulum klasörü duruyor mu' 'False' (-not (Wait-KokGitti 30))
+    $metin = Invoke-Kaldirici $log @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART') 15
+    Add-Satir '6' 'sessiz kaldırma: kurulum klasörü duruyor mu' 'False' (Test-KokDuruyor 30 '6')
     Add-Satir '6' 'sessiz kaldırma: yeni yerde kayıt aynı' $once (Get-Kayitlar $Yeni).Count
     Add-Satir '6' 'sessiz kaldırma günlüğü: soru sorulmadı (0)' 0 $(if ($metin -match 'silinsin mi: (\d)') { $Matches[1] } else { 'satır yok' })
     Install-Aday $script:AdayExe 'kur-3-yeniden.log' '6'
@@ -578,9 +688,8 @@ function Invoke-Adim7 {
     $uyapOnce = Test-Path -LiteralPath $Uyap
     $log = Join-Path $RaporDir 'al-kaldir-3.log'
     Request-Ertug "Kaldırma penceresinde önce Evet'e, 'Masa geçmişi de silinsin mi?' sorusunda bu kez Evet'e, en sonda Tamam'a basın; hazırsanız şimdi Enter'a basın."
-    Invoke-Kaldirici @("/LOG=`"$log`"") 30
-    $metin = Get-LogMetni $log
-    Add-Satir '7' 'Evet: kurulum klasörü duruyor mu' 'False' (-not (Wait-KokGitti 30))
+    $metin = Invoke-Kaldirici $log @() 30
+    Add-Satir '7' 'Evet: kurulum klasörü duruyor mu' 'False' (Test-KokDuruyor 30 '7')
     Add-Satir '7' 'Evet: masa geçmişi klasörü var mı' 'False' (Test-Path -LiteralPath $Yeni)
     Add-Satir '7' 'Evet: .arthurlegal\uyap önceki gibi' $uyapOnce (Test-Path -LiteralPath $Uyap)
     Add-Satir '7' 'kaldırıcı günlüğü: soru cevabı (1 = Evet)' 1 $(if ($metin -match 'silinsin mi: (\d)') { $Matches[1] } else { 'satır yok' })
@@ -595,7 +704,7 @@ function Invoke-Adim8 {
     Request-Ertug "Açılacak siyah pencerede 'Masa geçmişi de silinsin mi?' sorusu çıkınca yalnız Enter'a basın (geçmiş kalsın); hazırsanız şimdi Enter'a basın."
     $r = Invoke-KaldirCmd 'kaldir-cmd-8' -Etkilesimli
     Add-Satir '8' 'KALDIR.cmd çıkış kodu' 0 $r.Kod
-    Add-Satir '8' 'KALDIR.cmd: kurulum klasörü duruyor mu' 'False' (-not (Wait-KokGitti 60))
+    Add-Satir '8' 'KALDIR.cmd: kurulum klasörü duruyor mu' 'False' (Test-KokDuruyor 60 '8')
     Add-Satir '8' 'KALDIR.cmd: yeni yerde kayıt kaldı' 2 (Get-Kayitlar $Yeni).Count
     Install-Aday $script:AdayExe 'kur-5-yeniden.log' '8'
 }
@@ -622,8 +731,7 @@ function Invoke-Adim10 {
     try {
         Add-Satir '10' 'F4: yeni yere yazma izni kapatıldı (icacls)' 0 $r.Kod
         $log = Join-Path $RaporDir 'al-kaldir-4.log'
-        Invoke-Kaldirici @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/LOG=`"$log`"") 10
-        $metin = Get-LogMetni $log
+        $metin = Invoke-Kaldirici $log @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART') 10
         Add-Satir '10' 'F4 kaldırıcı: günlükte "Kaldırma durdu"' 'var' $(if ($metin -match 'rma durdu: kurulum') { 'var' } else { 'yok' })
         Add-Satir '10' 'F4 kaldırıcı: sahte kayıt eski yerde' 'True' (Test-Path -LiteralPath $sahte)
         Add-Satir '10' 'F4 kaldırıcı: bin\al.py yerinde' 'True' (Test-Path -LiteralPath $al)
@@ -675,7 +783,7 @@ function Invoke-Adim11 {
     }
     $c = Invoke-KaldirCmd 'kaldir-cmd-11c'
     Add-Satir '11' 'F6 (c) geri konunca KALDIR.cmd çıkış kodu' 0 $c.Kod
-    Add-Satir '11' 'F6 (c) kurulum klasörü duruyor mu' 'False' (-not (Wait-KokGitti 60))
+    Add-Satir '11' 'F6 (c) kurulum klasörü duruyor mu' 'False' (Test-KokDuruyor 60 '11')
     Add-Satir '11' 'F6 (c) sahte kayıt yeni yere taşındı' 'True' (Test-Path -LiteralPath (Join-Path $Yeni "$kimlik.json"))
 }
 
@@ -692,7 +800,8 @@ function Invoke-Adim12 {
 # ---------------------------------------------------------------- akış
 $git = Invoke-Yerel 'git' @('-C', $Wt, 'rev-parse', '--short', 'HEAD')
 [void]$script:Ust.Add("Başlangıç: $($Baslangic.ToString('yyyy-MM-dd HH:mm:ss')), bilgisayar $env:COMPUTERNAME, betik $BetikYolu (commit $($git.Cikti -join ''))")
-[void]$script:Ust.Add("Kurulum kökü: $Kok; eski yer: $Eski; yeni yer: $Yeni")
+[void]$script:Ust.Add("Kurulum kökü: $Kok; eski yer: $Eski; yeni yer: $Yeni; başlangıç adımı $BaslangicAdimi")
+if ($OncekiKosu) { [void]$script:Ust.Add("Önceki koşunun dosyaları: $OncekiKosu") }
 $script:PanoOzeti = (Get-PanoGoruntusu).Ozet
 Write-Gunluk '=== T078 Windows denemesi başladı ==='
 Write-RaporMd
@@ -711,6 +820,10 @@ $adimlar = @(
     @{ No = '11'; Ad = 'F6 runtime python kapısı'; Is = { Invoke-Adim11 } },
     @{ No = '12'; Ad = 'son kurulum ve gerçek geçmişin geri konması'; Is = { Invoke-Adim12 } }
 )
+if ($BaslangicAdimi -eq 4) {
+    $adimlar = @($adimlar[0]) + @(@{ No = '1-3'; Ad = 'başlangıç adımı 4 (aday kurulu, önceki koşu)'; Is = { Invoke-Atlama } }) +
+               @($adimlar | Where-Object { $_.No -notin @('0', '1', '2', '3') })
+}
 try {
     foreach ($a in $adimlar) {
         Write-Gunluk "--- Adım $($a.No): $($a.Ad)"
@@ -750,10 +863,11 @@ try {
     [void]$script:Ust.Add("Bitiş: $((Get-Date).ToString('yyyy-MM-dd HH:mm:ss')), süre $sure dk")
     Write-RaporMd
     try {
-        New-Item -ItemType Directory -Force -Path $Kanit | Out-Null
+        $kanitDir = Join-Path $Kanit $Damga
+        New-Item -ItemType Directory -Force -Path $kanitDir | Out-Null
         Get-ChildItem -LiteralPath $RaporDir -File | Where-Object { $_.Extension -in @('.md', '.txt', '.log', '.png') } |
-            Copy-Item -Destination $Kanit -Force
-        Write-Gunluk "Kanıt kopyalandı: $Kanit"
+            Copy-Item -Destination $kanitDir -Force
+        Write-Gunluk "Kanıt kopyalandı (depoya girmez): $kanitDir"
     } catch { Write-Gunluk "Kanıt kopyalanamadı: $($_.Exception.Message)" }
     try { Start-Uygulama $ClaudeUygulama } catch { Write-Gunluk "Claude Desktop açılamadı: $($_.Exception.Message)" }
     Remove-Item -LiteralPath $Kilit -Force -ErrorAction SilentlyContinue
