@@ -8,7 +8,13 @@
     al.py kur --zip-kurulum  zip'ten kurulum: modülleri konsolda sorar, içeriği %LOCALAPPDATA%\\Programs\\ArthurLegal'e
                              taşır, kısayolları ve oturum açılışı güncellemesini de kendisi yazar
     al.py kur --kaydet       yalnız Claude Desktop ve/veya ChatGPT kaydını tazele (güncelleyici kullanır)
-    al.py kur --kaldir       Claude Desktop ve ChatGPT girdilerini (becerilerle), kısayolları ve Run anahtarını sil
+    al.py kur --kaldir       Claude Desktop ve ChatGPT girdilerini (becerilerle), kısayolları ve Run anahtarını sil.
+                             Masa geçmişi (ortak.MASA_GECMISI) kalır; --gecmisi-sor ile (KALDIR.cmd) konsolda sorulur,
+                             varsayılan cevap hayırdır. Her kipte önce eski yerdeki geçmiş yeni yere taşınır (T078).
+                             Taşımadan sonra kurulum klasöründe (veri/masa-gecmisi) kayıt kaldıysa hiçbir şey silmez,
+                             nedenini yazar ve 3 döner: KALDIR.cmd ve KALDIR.command kurulum klasörünü de silmez.
+    al.py kur --gecmisi-tasi yalnız masa geçmişini eski yerden taşır; kurulum klasöründe kayıt kaldıysa 3 döner (Inno
+                             kaldırıcısı InitializeUninstall'da çağırır, öyleyse kaldırmayı durdurur)
 
 Zip yolu, Windows 11 Akıllı Uygulama Denetimi açık bilgisayarlar içindir: imzasız kurulum motoru
 (.exe içindeki .tmp) orada engellenir, PSF imzalı python.exe engellenmez. O makinelerde ArthurMask
@@ -608,11 +614,82 @@ def kisayollar_yaz() -> None:
     kalacak = {y for y, *_ in _kisayol_listesi()} | {menu / (_kaldir_adi(ortak.urun_adi()) + ".lnk")}
     eski_kisayollari_temizle(menu, kalacak)
     mask_kisayolu_esitle()
+    (ortak.KOK / "KALDIR.cmd").write_text(kaldir_cmd_metni(), encoding="ascii")
+
+
+def kaldir_cmd_metni() -> str:
+    """KALDIR.cmd: kayıtları siler (kur --kaldir; masa geçmişini sorar, varsayılan kalır), sonra kurulum klasörünü
+    siler. Masa geçmişi kurulum klasörünün dışındadır (ortak.MASA_GECMISI): rmdir ona dokunmaz (T078).
+    Kurulum klasörü yalnız kur 0 döndüyse ve eski yerde (veri\\masa-gecmisi) 2*.json kalmadıysa silinir (T078 F4, F6)."""
     kok = "%LOCALAPPDATA%\\Programs\\ArthurLegal"
-    (ortak.KOK / "KALDIR.cmd").write_text(
-        "@echo off\r\nchcp 65001 >nul\r\n"
-        f'"{kok}\\runtime\\python.exe" -B "{kok}\\bin\\al.py" kur --kaldir\r\n'
-        f'start "" cmd /c "timeout /t 3 >nul & rmdir /s /q "{kok}""\r\n', encoding="ascii")
+    # 3: kurulum klasöründe taşınamayan masa kaydı var (T078 F4); kur nedenini konsola kendi dilinde yazdı, hiçbir şey
+    # silmedi. Python yoksa, başka bir kodla bittiyse (çöktü) ya da eski yerde yine kayıt varsa (Inno EskiGecmisKaldi
+    # gibi dosyaya bakılır) klasör silinmez; Python'a güvenilemediği için neden .cmd'nin kendisinden, üç dilde ASCII
+    # yazımıyla gelir (F6). %errorlevel% her satırda ayrı açılır; eksi çıkış kodları (Windows çökmesi) da yakalanır.
+    return ("@echo off\r\nchcp 65001 >nul\r\n"
+            f'if not exist "{kok}\\runtime\\python.exe" goto durdu\r\n'
+            f'"{kok}\\runtime\\python.exe" -B "{kok}\\bin\\al.py" kur --kaldir --gecmisi-sor\r\n'
+            "if %errorlevel% equ 3 (pause & exit /b 3)\r\n"
+            "if %errorlevel% neq 0 goto durdu\r\n"
+            f'if exist "{kok}\\veri\\masa-gecmisi\\2*.json" goto durdu\r\n'
+            f'start "" cmd /c "timeout /t 3 >nul & rmdir /s /q "{kok}""\r\n'
+            "exit /b 0\r\n"
+            ":durdu\r\n"
+            + "".join(_echo_satirlari(ortak.KALDIRMA_YARIDA[d].format(yol=f"{kok}\\veri\\masa-gecmisi")) + "echo.\r\n"
+                      for d in ("tr", "az", "en"))
+            + "pause\r\nexit /b 3\r\n")
+
+
+# KALDIR.cmd ASCII yazılır (cmd.exe dosyayı açılıştaki kod sayfasıyla okur; chcp 65001 satırı ondan sonra gelir).
+# Türkçe ve Azerbaycanca harfler en yakın Latin harfine iner: ı i, ş s, ğ g, ç c, ö o, ü u, ə e, â a (T078 F6).
+_ASCII_YAZIM = str.maketrans("ıİşŞğĞçÇöÖüÜəƏâÂîÎûÛ", "iIsSgGcCoOuUeEaAiIuU")
+
+
+def ascii_yazim(metin: str) -> str:
+    """Metni KALDIR.cmd'ye yazılabilir ASCII'ye indirir; eşlenmeyen bir harf kalırsa UnicodeEncodeError (test yakalar)."""
+    sonuc = metin.translate(_ASCII_YAZIM)
+    sonuc.encode("ascii")
+    return sonuc
+
+
+def _echo_satirlari(metin: str) -> str:
+    """Çok satırlı metni cmd echo satırlarına çevirir: boş satır echo., cmd'nin özel karakterleri ^ ile kaçışlı."""
+    satirlar = []
+    for satir in ascii_yazim(metin).split("\n"):
+        for c in "^&|<>":
+            satir = satir.replace(c, "^" + c)
+        satirlar.append(f"echo {satir}\r\n" if satir else "echo.\r\n")
+    return "".join(satirlar)
+
+
+GECMIS_EVET = {"tr": ("e", "evet"), "en": ("y", "yes"), "az": ("b", "bəli", "beli")}
+GECMIS_ISTEMI = {"tr": "Silinsin mi? (e = evet, sil; Enter = hayır, kalsın): ",
+                 "en": "Delete it? (y = yes, delete; Enter = no, keep it): ",
+                 "az": "Silinsin? (b = bəli, sil; Enter = xeyr, qalsın): "}
+
+
+def gecmisi_sor(girdi=input, cikti=print) -> bool:
+    """KALDIR.cmd'nin konsolunda masa geçmişinin de silinip silinmeyeceğini kurulumun dilinde sorar. Yalnız açık
+    "evet" siler; boş cevap, başka her cevap, konsol yokluğu (sessiz kaldırma) ya da okuma hatası geçmişi bırakır.
+    Silinen yalnız masa geçmişi klasörüdür. Silindiyse True."""
+    d = ortak.dil()
+    yol = ortak.MASA_GECMISI
+    if yol is None or not yol.exists():   # ev klasörü bulunamadı (ortak.gecerli_ev): sorulmaz, silinmez
+        return False
+    try:
+        if girdi is input and not sys.stdin.isatty():
+            return False
+        cikti("\n" + ortak.GECMIS_SORUSU[d].format(yol=yol) + "\n")
+        cevap = girdi(GECMIS_ISTEMI[d]).strip().casefold()
+    except (EOFError, OSError, KeyboardInterrupt):
+        return False
+    if cevap not in GECMIS_EVET[d]:
+        ortak.gunluk("kurulum", "kaldırma: masa geçmişi kaldı")
+        return False
+    shutil.rmtree(yol, ignore_errors=True)
+    silindi = not yol.exists()
+    ortak.gunluk("kurulum", f"kaldırma: masa geçmişi {'silindi' if silindi else 'silinemedi'} (kullanıcı istedi)")
+    return silindi
 
 
 def eski_kisayollari_temizle(menu: Path, kalacak: set) -> None:
@@ -904,6 +981,10 @@ def main(argv=None) -> int:
     g.add_argument("--zip-kurulum", action="store_true")
     g.add_argument("--kaydet", action="store_true")
     g.add_argument("--kaldir", action="store_true")
+    g.add_argument("--gecmisi-tasi", action="store_true",
+                   help="yalnız masa geçmişini eski yerden taşı; kurulum klasöründe kayıt kaldıysa 3 dön (Inno kaldırıcısı)")
+    ap.add_argument("--gecmisi-sor", action="store_true",
+                    help="--kaldir ile: masa geçmişi de silinsin mi diye konsolda sor (KALDIR.cmd; varsayılan: kalır)")
     ap.add_argument("--kisayol", action="store_true", help="kısayolları ve oturum açılışı güncellemesini de yaz")
     ap.add_argument("--kisayol-esitle", action="store_true",
                     help="kısayollar çalışan sürümden başka bir numara taşıyorsa yeniden yaz (güncelleyici)")
@@ -916,6 +997,26 @@ def main(argv=None) -> int:
     ap.add_argument("--asistan", choices=ortak.ASISTAN_SECIMLERI,
                     help="kurulumda seçilen yapay zekâ uygulaması: claude, chatgpt ya da ikisi")
     args = ap.parse_args(argv)
+    # Masa geçmişi kurulum klasörünün dışına (T078): kurulum, güncelleme ve kaldırma da taşır; kaldırıcı kurulum
+    # klasörünü silmeden önce (Inno [UninstallRun], KALDIR.cmd, KALDIR.command) eski yerdeki kayıtlar kurtulur.
+    try:
+        sonuc = ortak.masa_gecmisini_tasi()
+        if any(sonuc.values()):
+            ortak.gunluk("gecmis", f"eski yerden taşındı (kur): {sonuc}")
+    except OSError as e:
+        ortak.gunluk("gecmis", f"eski yerden taşınamadı (kur): {e!r}")
+    # Taşınamayan kayıt kurulum klasöründe kaldıysa kaldırma hiçbir şeyi silmez (T078 F4): klasörle birlikte giderdi.
+    kalan = ortak.eski_gecmis_sayisi() if (args.kaldir or args.gecmisi_tasi) else 0
+    if kalan:
+        ortak.gunluk("gecmis", f"kaldırma durdu: kurulum klasöründe {kalan} masa kaydı taşınamadı")
+        if args.kaldir:
+            try:   # KALDIR.cmd konsolunda okunur; konsolsuz çalışmada (Inno runhidden) yazılamasa da 3 döner
+                print(ortak.GECMIS_TASINAMADI[ortak.dil()].format(yol=ortak.ESKI_MASA_GECMISI))
+            except (OSError, UnicodeError):
+                pass
+        return 3
+    if args.gecmisi_tasi:
+        return 0
     if not args.zip_kurulum:  # kurulum dosyası ayar.json'u ayar.yeni.json olarak bırakır; yayıncı anahtarları işlenir
         try:
             if ortak.ayar_birlestir():
@@ -950,6 +1051,8 @@ def main(argv=None) -> int:
             bildirim.windows_kimligini_sil()
         proje.kaldir()
         ortak.gunluk("kurulum", f"kaldırma: {sum(silinen.values())} yapılandırmadan silindi")
+        if args.gecmisi_sor:
+            gecmisi_sor()
         return 0
     if args.kurulum:
         mevcut = ortak.surumler()

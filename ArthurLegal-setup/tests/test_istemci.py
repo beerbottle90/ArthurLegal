@@ -949,8 +949,11 @@ class SunucuTesti(unittest.TestCase):
         cls.uzak, url = sunucu_baslat(SahteUzak)
         kok = Path(cls.gecici.name) / "kok"
         sahte_kok(kok, uzak=url + "/mcp")
+        # Masa geçmişi ev klasöründedir (ortak.MASA_GECMISI, T078): test gerçek ev klasörüne yazmasın, silmesin.
+        cls.ev, cls.kok = Path(cls.gecici.name) / "ev", kok
+        env = {**ENV, "HOME": str(cls.ev), "USERPROFILE": str(cls.ev)}
         cls.surec = subprocess.Popen([sys.executable, "-B", str(kok / "bin" / "al.py"), "sunucu"], stdin=subprocess.PIPE,
-                                     stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=ENV, text=True, encoding="utf-8")
+                                     stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env, text=True, encoding="utf-8")
         cls.kuyruk = queue.Queue()
         threading.Thread(target=lambda: [cls.kuyruk.put(json.loads(s)) for s in cls.surec.stdout], daemon=True).start()
         cls.no = 0
@@ -1096,6 +1099,9 @@ class SunucuTesti(unittest.TestCase):
         self.assertNotIn("TBK m. 344", teslim["content"][0]["text"])
         # Cevap teslim anında diske yazılır: kayıt masanın penceresine (tarayıcı deposuna, sohbete) bağlı değildir.
         kimlik = teslim["structuredContent"]["teslim"]["gecmis_id"]
+        # Kayıt kurulum klasörünün dışında, ev klasöründeki .arthurlegal/masa-gecmisi'nde (T078: kaldırma silmez).
+        self.assertTrue((self.ev / ".arthurlegal" / "masa-gecmisi" / f"{kimlik}.json").is_file())
+        self.assertFalse((self.kok / "veri" / "masa-gecmisi").exists(), "kurulum klasörüne geçmiş yazılmaz")
         yazilan = self.arac("al_gecmis", islem="getir", id=kimlik)["structuredContent"]["kayit"]
         self.assertEqual((yazilan["baslik"], yazilan["tur"], yazilan["anlik"]["cevap"]),
                          ("Kira artışı?", "cevap", "TBK m. 344 uyarınca"))
@@ -3510,7 +3516,10 @@ class MacKurulumTesti(unittest.TestCase):
         import mac
         metin = mac.kaldirma_betigi(PurePosixPath("/Users/a b/Library/Application Support/ArthurLegal"), 'Örnek "Büro"', "tr")
         self.assertIn("KOK='/Users/a b/Library/Application Support/ArthurLegal'", metin)
-        self.assertIn('kur --kaldir\nrm -rf "$KOK"\n', metin)
+        # kur --kaldir 3 dönerse (kurulum klasöründe taşınamayan masa kaydı, T078 F4) klasör silinmez; başka sıfır olmayan
+        # çıkışta ya da eski yerde kayıt veya okunamayan klasör kaldıysa da (T078 F6) rm -rf'ye varılmaz.
+        self.assertRegex(metin, r'(?s)kur --kaldir\nDURUM=\$\?\n(#[^\n]*\n)?if \[ \$DURUM -eq 3 \]; then\n.*?\n  exit 3\nfi\n'
+                                r'.*\[ \$DURUM -ne 0 \] && KALDI=1\n.*if \[ \$KALDI = 1 \]; then\n.*?\n  exit 3\nfi\nrm -rf "\$KOK"\n')
         self.assertIn('Örnek \\"Büro\\"', metin, "AppleScript dizgesinde tırnak kaçışlı")
         self.assertIn("Kaldır", metin)
         self.assertIn("Uninstall", mac.kaldirma_betigi(PurePosixPath("/k"), "ArthurLegal", "en"))

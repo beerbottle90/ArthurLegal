@@ -3,7 +3,8 @@ hata verir. GitHub Actions'ta (.github/workflows/macos-kurulum.yml) çalışır;
 
     python3 tests/mac_kurulum_denetimi.py adliye,tapu,mask            kurulumu denetler
     python3 tests/mac_kurulum_denetimi.py adliye,tapu,mask --mask     ArthurMask'i kurar ve denetler (~1,2 GB indirir)
-    python3 tests/mac_kurulum_denetimi.py adliye,tapu,mask --kaldir   kaldırır ve geride bir şey kalmadığını denetler
+    python3 tests/mac_kurulum_denetimi.py adliye,tapu,mask --kaldir   kaldırır ve geride bir şey kalmadığını denetler;
+                                                                       masa geçmişi kaldırıp yeniden kurunca durur (T078)
 
 Denetlenenler: kurulum günlüğü, işlemciye uyan Python ve HTTPS, modül seçimi, Claude Desktop kaydı, uygulamalar ve
 masaüstü takma adları, kaldırma betiği, oturum açılışı güncellemesi (LaunchAgent), başlangıç sayfası, Courthouse
@@ -32,6 +33,9 @@ AJAN = EV / "Library" / "LaunchAgents" / "com.arthurlegal.guncelleme.plist"
 BURASI = Path(__file__).resolve().parents[1]
 PAKETLER = ("hukuk-burosu", "kurumsal", "adliye", "akademisyen", "profesyonel", "bireysel")
 HAFIZA = EV / "ArthurLegal-Hafiza" / "🔮 850-Companion"  # ArthurLegal Hafıza'nın kasası (Beyin düzeni)
+GECMIS = EV / ".arthurlegal" / "masa-gecmisi"   # masa geçmişi, kurulum klasörünün dışında (ortak.MASA_GECMISI, T078)
+ESKI_GECMIS = KOK / "veri" / "masa-gecmisi"     # 3.6.0 ve öncesinin yeri
+PKG = BURASI / "yayin" / "cikti" / "ArthurLegal-Kurulum.pkg"
 
 hatalar: list = []
 uyarilar: list = []
@@ -315,9 +319,100 @@ def mask(surum: str) -> None:
                 print("    stderr: " + hata.replace("\n", "\n    "))
 
 
+def _eski_kayit(baslik: str) -> None:
+    """3.6.0 ve öncesinin yazdığı yerde (kurulum kökü, veri/masa-gecmisi) bir masa kaydı; kurulu istemciyle yazılır."""
+    kurulu_python("import os; sys.path.insert(0, os.path.join(sys.path[0], 'arayuz')); import al_arayuz, ortak; "
+                  "print(al_arayuz.Gecmis(str(ortak.ESKI_MASA_GECMISI)).kaydet({'ekran': 'sohbet', 'kategori': "
+                  f"'claude', 'tur': 'cevap', 'baslik': {baslik!r}}})['id'])")
+
+
+def _gecmis_listesi(s: "Sunucu") -> list:
+    r = s.iste("tools/call", {"name": "al_gecmis", "arguments": {"islem": "listele"}}, zaman=120)["result"]
+    return sorted(k["baslik"] for k in r["structuredContent"]["kayitlar"])
+
+
+def _yerel_sunucu() -> "Sunucu":
+    s = Sunucu(json.loads(CLAUDE.read_text(encoding="utf-8"))["mcpServers"]["arthurlegal-yerel"])
+    s.el_sikis()
+    return s
+
+
+def gecmis_once() -> list:
+    """Kaldırmadan önce: 3.6.0'dan kalan bir kayıt, masaya teslim edilen iki cevap (al_masaya_yaz); kaldırma anında
+    eski yerde bir kayıt daha (kur --kaldir taşır). Beklenen başlıklar döner."""
+    print("\n10a. Masa geçmişi (T078): kaldırmadan önce")
+    _eski_kayit("3.6.0'dan kalan kayıt")
+    s = _yerel_sunucu()
+    try:
+        for soru in ("Kira artışı sınırı?", "Tahliye taahhüdü geçerli mi?"):
+            s.iste("tools/call", {"name": "al_masaya_yaz", "arguments": {"soru": soru, "cevap": "Deneme cevabı."}},
+                   zaman=120)
+        liste = _gecmis_listesi(s)
+    finally:
+        hata = s.kapat()
+    beklenen = sorted(["3.6.0'dan kalan kayıt", "Kira artışı sınırı?", "Tahliye taahhüdü geçerli mi?"])
+    denetle(liste == beklenen, f"Geçmiş ekranı (al_gecmis): {liste}" + (f"; stderr: {hata[-300:]}" if liste != beklenen else ""))
+    denetle(not ESKI_GECMIS.exists(), "ilk açılışta eski yerdeki (veri/masa-gecmisi) kayıt yeni yere taşındı")
+    denetle(len(list(GECMIS.glob("2*.json"))) == 3, f"kayıtlar kurulum klasörünün dışında: {GECMIS}")
+    _eski_kayit("kaldırma anında eski yerde")
+    return sorted(beklenen + ["kaldırma anında eski yerde"])
+
+
+def secim_xml(isaretler: list) -> bytes:
+    """Kurulum sihirbazının seçimleri (installer -applyChoiceChangesXML): onceki/ işaretleri (modül, kimlik-<kod>,
+    asistan-<ad>) işaretli, arayuz-klasik işareti varsa yeni arayüz kutusu işaretsiz. İş akışının ilk kurulumundaki
+    secim.xml ile aynı biçim."""
+    secimler = [{"choiceIdentifier": i, "choiceAttribute": "selected", "attributeSetting": 1}
+                for i in isaretler if i != "arayuz-klasik"]
+    if "arayuz-klasik" in isaretler:
+        secimler.append({"choiceIdentifier": "arayuz-yeni", "choiceAttribute": "selected", "attributeSetting": 0})
+    return plistlib.dumps(secimler)
+
+
+def gecmis_sonra(beklenen: list) -> None:
+    """KALDIR.command'ın kalanı (kurulum klasörü silinir; geçmiş sorusuna cevap verilmedi: kalır) ve yeniden kurulum:
+    Geçmiş ekranı aynı kayıtları gösterir (görev T078, ölçülmüş test kalemi d).
+
+    Yeniden kurulum, kullanıcının önceki seçimini sihirbazda yeniden işaretlemesidir. Paketler yalnız kurulum
+    klasöründeki onceki/ işaretlerinden önden işaretli gelir; tam kaldırma onları da siler, yeniden kurulum ilk kurulum
+    gibi seçim ister. Seçimsiz "installer -pkg" hiçbir paket seçmez, kur "en az bir paket seçilmeli" der ve kayıt
+    yazmaz (iş akışının ilk kurulumu da bu yüzden secim.xml verir). Burada seçim, silinmeden önceki onceki/'den gelir."""
+    print("\n10b. Masa geçmişi (T078): kaldır ve yeniden kur")
+    denetle(not list(ESKI_GECMIS.glob("2*.json")), "kur --kaldir eski yerdeki kaydı kurulum klasörü silinmeden taşıdı")
+    isaretler = sorted(p.name for p in (KOK / "onceki").iterdir()) if (KOK / "onceki").is_dir() else []
+    denetle(any(i in PAKETLER for i in isaretler), f"önceki seçim (onceki/): {isaretler}")
+    calistir(["rm", "-rf", KOK])
+    denetle(not KOK.exists() and len(list(GECMIS.glob("2*.json"))) == len(beklenen),
+            f"kurulum klasörü silindi, geçmiş kaldı: {len(list(GECMIS.glob('2*.json')))} kayıt")
+    if not PKG.exists():
+        denetle(False, f"yeniden kurulum için paket yok: {PKG}")
+        return
+    xml = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "secim-yeniden.xml"
+    xml.write_bytes(secim_xml(isaretler))
+    r = calistir(["installer", "-pkg", PKG, "-target", "CurrentUserHomeDirectory", "-applyChoiceChangesXML", xml],
+                 zaman=600)
+    denetle(r.returncode == 0, "yeniden kurulum (önceki seçimle)"
+            + ("" if r.returncode == 0 else f": {(r.stdout + r.stderr)[-300:]}"))
+    if r.returncode:
+        return
+    sunucular = json.loads(CLAUDE.read_text(encoding="utf-8")).get("mcpServers", {}) if CLAUDE.exists() else {}
+    if not denetle("arthurlegal-yerel" in sunucular, f"yeniden kurulum Claude Desktop'a kaydetti: {sorted(sunucular)}"):
+        gunluk = KOK / "veri" / "gunluk" / "kurulum-pkg.log"
+        if gunluk.exists():
+            print("    kurulum-pkg.log: " + gunluk.read_text(encoding="utf-8", errors="replace")[-600:].replace("\n", "\n    "))
+        return
+    s = _yerel_sunucu()
+    try:
+        liste = _gecmis_listesi(s)
+    finally:
+        s.kapat()
+    denetle(liste == beklenen, f"yeniden kurulumdan sonra Geçmiş ekranı: {liste}")
+
+
 def kaldir(secim: list) -> None:
     """KALDIR.command'ın işi (onay penceresi olmadan): kayıt, uygulamalar, takma adlar ve LaunchAgent gider; kullanıcının
-    verisi olan hafıza kasası kalır."""
+    verisi olan hafıza kasası ve masa geçmişi kalır; yeniden kurulumda geçmiş yerindedir (T078)."""
+    beklenen = gecmis_once()
     print("\n10. Kaldırma")
     r = calistir([PY, "-B", AL, "kur", "--kaldir"])
     denetle(r.returncode == 0, "kur --kaldir" + ("" if r.returncode == 0 else f": {r.stderr[-300:]}"))
@@ -330,6 +425,7 @@ def kaldir(secim: list) -> None:
     denetle(not {"arthurlegal-yerel", "arthur-tapu"} & set(sunucular), f"Claude Desktop kaydı silindi: {sorted(sunucular)}")
     if "hafiza" in secim:
         denetle((HAFIZA / "Kurallar.md").exists(), "hafıza kasası kaldı (kaldırma kullanıcının notlarını silmez)")
+    gecmis_sonra(beklenen)
 
 
 def main(argv: list) -> int:

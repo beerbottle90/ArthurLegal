@@ -722,7 +722,7 @@ def masa_araclari(ev=None):
     # al_masasi taşır; Claude Desktop'ta (23.11.2026) tam ekrandaki masa öteki pencereler görünmese de işi buradan okur.
     if hasattr(al_arayuz, "canli_araci"):
         araclar.append(al_arayuz.canli_araci())
-    # Masa geçmişi (al_gecmis): yalnız bu bilgisayarda, veri/masa-gecmisi; eski arayüz kopyasında yoksa eklenmez.
+    # Masa geçmişi (al_gecmis): yalnız bu bilgisayarda, ortak.MASA_GECMISI (kurulum klasörünün dışı); eski arayüz kopyasında yoksa eklenmez.
     if hasattr(al_arayuz, "gecmis_araci"):
         araclar.append(al_arayuz.gecmis_araci())
         # Doğrulama kaydı (al_dogrulama_kaydi): geçmişteki atıf teyitlerini dosyaya döker; görünüm açmaz.
@@ -803,10 +803,22 @@ _GECMIS = None
 
 
 def masa_gecmisi():
-    """Masa geçmişinin deposu; ilk çağrıda kurulur (klasör ilk kayıtta açılır)."""
+    """Masa geçmişinin deposu; ilk çağrıda kurulur (klasör ilk kayıtta açılır). Yer kurulum klasörünün dışındadır
+    (ortak.MASA_GECMISI, T078): kaldırıp yeniden kurmak geçmişi silmez. İlk çağrıda 3.6.0 ve öncesinin
+    veri/masa-gecmisi kayıtları oraya taşınır; taşınamayan kayıt eski yerde kalır ve bir sonraki açılışta yeniden denenir."""
     global _GECMIS
     if _GECMIS is None:
-        _GECMIS = al_arayuz.Gecmis(str(ortak.VERI / "masa-gecmisi"))
+        try:
+            sonuc = ortak.masa_gecmisini_tasi()
+            if any(sonuc.values()):
+                ortak.gunluk("gecmis", f"eski yerden taşındı: {sonuc}")
+        except OSError as e:
+            ortak.gunluk("gecmis", f"eski yerden taşınamadı: {e!r}")
+        yer = ortak.MASA_GECMISI
+        if yer is None:   # ev klasörü bulunamadı (ortak.gecerli_ev): masa eski yere yazar; kaldırıcı o zaman durur
+            ortak.gunluk("gecmis", "ev klasörü bulunamadı; masa geçmişi kurulum klasöründe (veri/masa-gecmisi)")
+            yer = ortak.ESKI_MASA_GECMISI
+        _GECMIS = al_arayuz.Gecmis(str(yer))
     return _GECMIS
 
 
@@ -1147,7 +1159,7 @@ class Sunucu:
         return {"content": [{"type": "text", "text": json.dumps(veri, ensure_ascii=False)}], "structuredContent": veri}
 
     def _teslim(self, a):
-        """al_masaya_yaz: cevap masada açılır ve o anda bu bilgisayardaki geçmişe yazılır (veri/masa-gecmisi). Cevapla
+        """al_masaya_yaz: cevap masada açılır ve o anda bu bilgisayardaki geçmişe yazılır (ortak.MASA_GECMISI). Cevapla
         gelen dosyalar (3.5.0) Belgeler içindeki ArthurLegal klasörüne kaydedilir; masa açar ve indirir.
 
         Kayıt masanın penceresine bağlı değildir: pencere atıf teyidi bitmeden kapansa da cevap geçmiştedir; masa

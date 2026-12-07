@@ -417,6 +417,14 @@ az.Baglaniyor_chatgpt=ChatGPT-yə qoşulur...
 en.Baglaniyor_ikisi=Connecting to Claude Desktop and ChatGPT...
 tr.Baglaniyor_ikisi=Claude Desktop'a ve ChatGPT'ye bağlanıyor...
 az.Baglaniyor_ikisi=Claude Desktop-a və ChatGPT-yə qoşulur...
+; Kaldırırken (Kod: CurUninstallStepChanged; T078). %1: masa geçmişinin klasörü. Varsayılan düğme Hayır: geçmiş kalır.
+; Metin istemci ortak.GECMIS_SORUSU ile aynıdır (KALDIR.cmd ve macOS penceresi; test_istemci denetler).
+en.GecmisSilinsinMi=Delete the desk history too?%n%nThe questions, answers and research on the History screen of the ArthurLegal desk are kept in a separate folder on this computer:%n%1%n%nIf you answer No, they stay and appear on the History screen when you install ArthurLegal again. If you answer Yes, only this folder is deleted; this cannot be undone.
+tr.GecmisSilinsinMi=Masa geçmişi de silinsin mi?%n%nArthurLegal Masası'nın Geçmiş ekranındaki sorular, cevaplar ve araştırmalar bu bilgisayarda ayrı bir klasörde durur:%n%1%n%nHayır derseniz kalır; ArthurLegal'i yeniden kurduğunuzda Geçmiş ekranında görünür. Evet derseniz yalnız bu klasör silinir; geri alınamaz.
+az.GecmisSilinsinMi=Masanın tarixçəsi də silinsin?%n%nArthurLegal Masasının Tarixçə ekranındakı suallar, cavablar və araşdırmalar bu kompüterdə ayrıca qovluqda saxlanılır:%n%1%n%nXeyr desəniz, qalır; ArthurLegal-ı yenidən quraşdırdığınızda Tarixçə ekranında görünür. Bəli desəniz, yalnız bu qovluq silinir; geri qaytarıla bilməz.
+en.GecmisTasinamadi=Uninstall stopped; nothing was deleted.%n%nSome desk history records could not be moved to their new place and are still in the installation folder:%n%1%n%nDeleting the installation folder would have deleted them too. Free some disk space, fix the folder's permissions or restart the computer, then uninstall ArthurLegal again. If you like, copy the records somewhere else first.
+tr.GecmisTasinamadi=Kaldırma durduruldu; hiçbir şey silinmedi.%n%nMasa geçmişindeki bazı kayıtlar yeni yerine taşınamadı ve hâlâ kurulum klasöründe:%n%1%n%nKurulum klasörü silinseydi bu kayıtlar da silinirdi. Diskte yer açın, klasörün izinlerini düzeltin ya da bilgisayarı yeniden başlatın; sonra ArthurLegal'i yeniden kaldırın. İsterseniz kayıtları önce başka bir yere kopyalayın.
+az.GecmisTasinamadi=Silmə dayandırıldı; heç nə silinmədi.%n%nMasanın tarixçəsindəki bəzi qeydlər yeni yerinə köçürülə bilmədi və hələ quraşdırma qovluğundadır:%n%1%n%nQuraşdırma qovluğu silinsəydi, bu qeydlər də silinərdi. Diskdə yer açın, qovluğun icazələrini düzəldin və ya kompüteri yenidən başladın; sonra ArthurLegal-ı yenidən silin. İstəsəniz, qeydləri əvvəlcə başqa yerə köçürün.
 
 [Files]
 Source: "{#Kaynak}\runtime\*"; DestDir: "{app}\runtime"; Flags: ignoreversion recursesubdirs createallsubdirs
@@ -457,6 +465,9 @@ Filename: "{app}\runtime\python.exe"; Parameters: "-B ""{app}\bin\al.py"" kur --
 [UninstallDelete]
 ; Kurulumdan sonra yazılanlar (güncellemeyle gelen sürüm klasörleri, durum.js, KALDIR.cmd, günlükler)
 ; Inno'nun dosya listesinde yok; klasör tümüyle silinir. Klasör yalnız ArthurLegal'e aittir.
+; Masa geçmişi bu klasörde DEĞİLDİR (%USERPROFILE%\.arthurlegal\masa-gecmisi, ortak.MASA_GECMISI; T078): buraya hiçbir
+; zaman eklenmez (test_istemci denetler). [UninstallRun]'daki kur --kaldir, klasör silinmeden önce 3.6.0 ve öncesinin
+; {app}\veri\masa-gecmisi kayıtlarını oraya taşır. Silinmesini avukat isterse CurUninstallStepChanged siler.
 Type: filesandordirs; Name: "{app}"
 
 [Code]
@@ -1455,4 +1466,73 @@ begin
        ExpandConstant('{app}'), SW_HIDE, ewWaitUntilTerminated, Sonuc);
   if Sonuc <> 0 then
     Log('kur --kurulum çıkış kodu ' + IntToStr(Sonuc));
+end;
+
+
+{ Masa geçmişi (T078, A85): kurulum klasörünün dışında, ortak.MASA_GECMISI ile aynı yer (Python'un Path.home()'u
+  Windows'ta USERPROFILE'dır). Etkileşimli kaldırmada kaldırmanın başında sorulur, varsayılan düğme Hayır; sessiz
+  kaldırma (/SILENT, /VERYSILENT) ve /SUPPRESSMSGBOXES sormaz, geçmişe dokunmaz. Evet denirse kaldırmanın sonunda,
+  kur --kaldir eski yerdeki kayıtları taşıdıktan sonra, yalnız bu klasör silinir. }
+var
+  GecmisiSil: Boolean;
+
+function GecmisKlasoru: String;
+begin
+  Result := GetEnv('USERPROFILE');
+  if Result <> '' then
+    Result := AddBackslash(Result) + '.arthurlegal\masa-gecmisi';
+end;
+
+procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
+begin
+  if CurUninstallStep = usUninstall then
+  begin
+    GecmisiSil := False;
+    if (not UninstallSilent) and (GecmisKlasoru <> '') and
+       (DirExists(GecmisKlasoru) or DirExists(ExpandConstant('{app}\veri\masa-gecmisi'))) then
+      GecmisiSil := SuppressibleMsgBox(FmtMessage(CustomMessage('GecmisSilinsinMi'), [GecmisKlasoru]),
+                                       mbConfirmation, MB_YESNO or MB_DEFBUTTON2, IDNO) = IDYES;
+    Log('Masa geçmişi silinsin mi: ' + IntToStr(Ord(GecmisiSil)));
+  end
+  else if (CurUninstallStep = usPostUninstall) and GecmisiSil then
+  begin
+    if DelTree(GecmisKlasoru, True, True, True) then
+      Log('Masa geçmişi silindi (kullanıcı istedi)')
+    else
+      Log('Masa geçmişi silinemedi');
+  end;
+end;
+
+{ Kaldırma kapısı (T078 F4): kurulum klasörünün veri\masa-gecmisi'nde 3.6.0 ve öncesinin kaydı varsa önce
+  kur --gecmisi-tasi onları yeni yere taşır. Taşınamayan kayıt kalırsa (klasör silinince onlar da giderdi) kaldırma hiç başlamaz: hiçbir şey
+  silinmez, neden ve klasör gösterilir (sessiz kaldırmada /SUPPRESSMSGBOXES ile gösterilmeden). Bu kod yalnız bu
+  kaldırıcıdadır; güncelleyiciyle gelen sürümlerde eski unins000.exe kalır (bilinen sınır). }
+function EskiGecmisKaldi: Boolean;
+var
+  Bulunan: TFindRec;
+begin
+  Result := FindFirst(ExpandConstant('{app}\veri\masa-gecmisi\2*.json'), Bulunan);
+  if Result then
+    FindClose(Bulunan);
+end;
+
+function InitializeUninstall(): Boolean;
+var
+  Sonuc: Integer;
+begin
+  Result := True;
+  if not EskiGecmisKaldi then
+    Exit;
+  if Exec(ExpandConstant('{app}\runtime\python.exe'), '-B "' + ExpandConstant('{app}\bin\al.py') + '" kur --gecmisi-tasi',
+          '', SW_HIDE, ewWaitUntilTerminated, Sonuc) then
+    Log('kur --gecmisi-tasi çıkış kodu ' + IntToStr(Sonuc))
+  else
+    Log('kur --gecmisi-tasi çalışmadı');
+  if EskiGecmisKaldi then
+  begin
+    Log('Kaldırma durdu: kurulum klasöründe taşınamayan masa kaydı var');
+    SuppressibleMsgBox(FmtMessage(CustomMessage('GecmisTasinamadi'), [ExpandConstant('{app}\veri\masa-gecmisi')]),
+                       mbCriticalError, MB_OK, IDOK);
+    Result := False;
+  end;
 end;

@@ -339,6 +339,195 @@ def uyap_ozeti() -> dict:
             sonuc["durduruldu"] = True
     return sonuc
 
+
+def gecerli_ev(ham: str, yol_sinifi=Path) -> Path | None:
+    """Ev klasörü (os.path.expanduser("~")) güvenilir mi: boşsa, çözülmediyse ("~"), göreliyse ya da diskin köküyse None.
+    macOS'ta HOME="" kökü ("/"), Windows'ta USERPROFILE="" boş dizgeyi (çalışma klasörüne göreli yol) verir; masa geçmişi
+    o zaman yeni yere taşınmaz ve silinmez (T078 F3)."""
+    if not ham or ham.startswith("~"):
+        return None
+    ev = yol_sinifi(ham)
+    if not ev.is_absolute() or ev == yol_sinifi(ev.anchor):
+        return None
+    return ev
+
+
+# Masa geçmişi (al_gecmis, al_masaya_yaz, doğrulama kaydı; T078, A85): kurulum klasörünün DIŞINDA, kullanıcının ev
+# klasöründe, UYAP verisinin yanında. Kaldırıcı ({app}, KALDIR.cmd, KALDIR.command) kurulum kökünü siler, bunu silmez;
+# silmek isteyen avukat kaldırırken açıkça "Evet" der. AppData altında değil: Claude Desktop'un Windows paketi (MSIX)
+# AppData'ya yazılanı kendi klasörüne yönlendirebilir (2026-11-24); Hafıza kasası da ev klasöründedir ve çalışır.
+# 3.6.0 ve öncesi kurulum kökündeki veri/masa-gecmisi'ne yazıyordu (ESKI_MASA_GECMISI); masa_gecmisini_tasi oradan alır.
+_EV = gecerli_ev(os.path.expanduser("~"))
+# Ev klasörü bulunamazsa None: taşıma yapılmaz (kayıtlar eski yerde kalır), masa eski yere yazar, kaldırıcılar kurulum
+# klasöründe kayıt kaldığı için durur (eski_gecmis_sayisi), "sil" cevabı hiçbir şey silmez.
+MASA_GECMISI = _EV / ".arthurlegal" / "masa-gecmisi" if _EV else None
+ESKI_MASA_GECMISI = VERI / "masa-gecmisi"
+_GECMIS_KAYDI = re.compile(r"^\d{8}-\d{6}-[0-9a-f]{6}\.json$")   # al_arayuz.Gecmis'in kayıt dosyası adı
+# Kaldırırken sorulan soru (KALDIR.cmd konsolu, macOS KALDIR.command penceresi; Windows kaldırıcısındaki karşılığı
+# ArthurLegal.iss [CustomMessages] GecmisSilinsinMi). Varsayılan cevap hayırdır: geçmiş kalır.
+GECMIS_SORUSU = {
+    "tr": "Masa geçmişi de silinsin mi?\n\nArthurLegal Masası'nın Geçmiş ekranındaki sorular, cevaplar ve araştırmalar "
+          "bu bilgisayarda ayrı bir klasörde durur:\n{yol}\n\nHayır derseniz kalır; ArthurLegal'i yeniden kurduğunuzda "
+          "Geçmiş ekranında görünür. Evet derseniz yalnız bu klasör silinir; geri alınamaz.",
+    "en": "Delete the desk history too?\n\nThe questions, answers and research on the History screen of the ArthurLegal "
+          "desk are kept in a separate folder on this computer:\n{yol}\n\nIf you answer No, they stay and appear on the "
+          "History screen when you install ArthurLegal again. If you answer Yes, only this folder is deleted; this "
+          "cannot be undone.",
+    "az": "Masanın tarixçəsi də silinsin?\n\nArthurLegal Masasının Tarixçə ekranındakı suallar, cavablar və araşdırmalar "
+          "bu kompüterdə ayrıca qovluqda saxlanılır:\n{yol}\n\nXeyr desəniz, qalır; ArthurLegal-ı yenidən "
+          "quraşdırdığınızda Tarixçə ekranında görünür. Bəli desəniz, yalnız bu qovluq silinir; geri qaytarıla bilməz.",
+}
+GECMIS_DUGMELERI = {"tr": ("Hayır, kalsın", "Evet, sil"), "en": ("No, keep it", "Yes, delete"),
+                    "az": ("Xeyr, qalsın", "Bəli, sil")}   # (varsayılan, sil)
+# Kaldırma durduğunda (T078 F4): kur --kaldir taşımadan sonra kurulum klasöründe (eski yer) kayıt kalırsa hiçbir şey
+# silinmez. KALDIR.cmd konsolu ve KALDIR.command penceresi bunu gösterir; Inno karşılığı [CustomMessages] GecmisTasinamadi.
+GECMIS_TASINAMADI = {
+    "tr": "Kaldırma durduruldu; hiçbir şey silinmedi.\n\nMasa geçmişindeki bazı kayıtlar yeni yerine taşınamadı ve "
+          "hâlâ kurulum klasöründe:\n{yol}\n\nKurulum klasörü silinseydi bu kayıtlar da silinirdi. Diskte yer açın, "
+          "klasörün izinlerini düzeltin ya da bilgisayarı yeniden başlatın; sonra ArthurLegal'i yeniden kaldırın. "
+          "İsterseniz kayıtları önce başka bir yere kopyalayın.",
+    "en": "Uninstall stopped; nothing was deleted.\n\nSome desk history records could not be moved to their new place "
+          "and are still in the installation folder:\n{yol}\n\nDeleting the installation folder would have deleted "
+          "them too. Free some disk space, fix the folder's permissions or restart the computer, then uninstall "
+          "ArthurLegal again. If you like, copy the records somewhere else first.",
+    "az": "Silmə dayandırıldı; heç nə silinmədi.\n\nMasanın tarixçəsindəki bəzi qeydlər yeni yerinə köçürülə bilmədi "
+          "və hələ quraşdırma qovluğundadır:\n{yol}\n\nQuraşdırma qovluğu silinsəydi, bu qeydlər də silinərdi. Diskdə "
+          "yer açın, qovluğun icazələrini düzəldin və ya kompüteri yenidən başladın; sonra ArthurLegal-ı yenidən silin. "
+          "İstəsəniz, qeydləri əvvəlcə başqa yerə köçürün.",
+}
+# Kaldırma betiği kendisi durduğunda (T078 F6): kur --kaldir çalışamadı (Python yok, çöktü, sıfır olmayan çıkış) ya da
+# betiğin kendi denetimi kurulum klasöründe eski kayıt (2*.json) ya da okunamayan geçmiş klasörü buldu. kur bazı
+# kayıtları silmiş olabilir; kurulum klasörü silinmez. KALDIR.command penceresi bu metni gösterir, KALDIR.cmd ise
+# Python'a güvenemediği için üç dili ASCII yazımıyla kendisi yazar (kur.kaldir_cmd_metni).
+KALDIRMA_YARIDA = {
+    "tr": "Kaldırma durduruldu; kurulum klasörü silinmedi.\n\nKaldırma adımı tamamlanamadı (ArthurLegal'in Python'u "
+          "bulunamadı ya da hata verdi) ya da masa geçmişinin eski kayıtları hâlâ kurulum klasöründe:\n{yol}\n\n"
+          "Kurulum klasörü silinseydi bu kayıtlar da silinebilirdi. ArthurLegal'i aynı sürümle yeniden kurun (kurulum "
+          "eksik dosyaları tamamlar ve kayıtları yeni yerine taşır), sonra yeniden kaldırın. İsterseniz kayıtları önce "
+          "başka bir yere kopyalayın.",
+    "en": "Uninstall stopped; the installation folder was not deleted.\n\nThe uninstall step could not finish "
+          "(ArthurLegal's Python was not found or failed), or old desk history records are still in the installation "
+          "folder:\n{yol}\n\nDeleting the installation folder could have deleted them too. Install ArthurLegal again "
+          "with the same version (the installer restores missing files and moves the records to their new place), "
+          "then uninstall it again. If you like, copy the records somewhere else first.",
+    "az": "Silmə dayandırıldı; quraşdırma qovluğu silinmədi.\n\nSilmə addımı başa çatmadı (ArthurLegal-ın Python-u "
+          "tapılmadı və ya xəta verdi) və ya masanın tarixçəsinin köhnə qeydləri hələ quraşdırma qovluğundadır:\n{yol}"
+          "\n\nQuraşdırma qovluğu silinsəydi, bu qeydlər də silinə bilərdi. ArthurLegal-ı eyni versiya ilə yenidən "
+          "quraşdırın (quraşdırma çatışmayan faylları bərpa edir və qeydləri yeni yerinə köçürür), sonra yenidən silin. "
+          "İstəsəniz, qeydləri əvvəlcə başqa yerə köçürün.",
+}
+
+
+def _gecmis_dizini(klasor: Path):
+    """dizin.json'daki özetler; dosya yoksa ya da bozuksa None (Gecmis o zaman kayıt dosyalarından yeniden kurar)."""
+    try:
+        kayitlar = json.loads((klasor / "dizin.json").read_text(encoding="utf-8")).get("kayitlar")
+    except (OSError, ValueError, AttributeError):
+        return None
+    if not isinstance(kayitlar, list):
+        return None
+    return [k for k in kayitlar if isinstance(k, dict) and _GECMIS_KAYDI.match(str(k.get("id", "")) + ".json")]
+
+
+def _kayit_gecerli(yol: Path, kimlik: str) -> bool:
+    try:
+        k = json.loads(yol.read_bytes().decode("utf-8"))
+    except (OSError, ValueError):
+        return False
+    return isinstance(k, dict) and k.get("id") == kimlik
+
+
+def _atomik_yaz(yol: Path, veri: bytes) -> None:
+    """Geçici dosya (süreç numarasıyla: aynı anda taşıyan iki süreç birbirinin yarım dosyasını taşımaz) + değiştirme."""
+    gecici = yol.with_name(f"{yol.name}.{os.getpid()}.tasiniyor")
+    try:
+        gecici.write_bytes(veri)
+        os.replace(gecici, yol)
+    finally:
+        gecici.unlink(missing_ok=True)
+
+
+def masa_gecmisini_tasi(eski: Path | None = None, yeni: Path | None = None) -> dict:
+    """Eski yerdeki (kurulum kökü, veri/masa-gecmisi) masa geçmişini yeni yere kayıpsız taşır; yeni yerde kayıt varsa
+    dizinler birleşir. Her açılışta ve kurulumda çağrılır; taşınacak bir şey yoksa hiçbir şey yazmaz.
+
+    Sıra: (1) her kayıt dosyası yeni yere kopyalanır ve geri okunup baytı baytına doğrulanır; aynı kimlik yeni yerde
+    varsa yeni yerdeki geçerli kayıt kalır (iki kez yazılmaz). (2) dizin.json birleşir (yeni yerdekiler önce, kimlikle,
+    en yeni önce); eski dizin okunamıyorsa ya da kapsamadığı kayıt varsa yeni dizin silinir ve Gecmis onu kayıt
+    dosyalarından yeniden kurar. (3) eski yerde yalnız doğrulanmış kayıt silinir, dizin en son. Yarıda kesilirse bir
+    sonraki çağrı kaldığı yerden tamamlar: her adım tekrarlanabilir. 90 gün ve 2.000 kayıt sınırını Gecmis uygular.
+    Sonuç yalnız sayılardır (günlüğe yazılabilir; kayıt içeriği yoktur)."""
+    eski, yeni = Path(eski or ESKI_MASA_GECMISI), yeni or MASA_GECMISI
+    sonuc = {"tasinan": 0, "ayni": 0, "korunan": 0, "kalan": 0}
+    try:
+        adlar = sorted(a for a in os.listdir(eski) if _GECMIS_KAYDI.match(a))
+    except OSError:  # eski yer yok: taşınacak bir şey yok
+        return sonuc
+    if not adlar and not (eski / "dizin.json").exists():
+        return sonuc
+    if yeni is None:   # ev klasörü bulunamadı (gecerli_ev): hiçbir şey yazılmaz, eski kayıtlar yerinde kalır
+        sonuc["kalan"] = len(adlar)
+        return sonuc
+    yeni = Path(yeni)
+    if eski.resolve() == yeni.resolve():
+        return sonuc
+    try:
+        yeni.mkdir(parents=True, exist_ok=True)
+        onceden_vardi = any(_GECMIS_KAYDI.match(a) for a in os.listdir(yeni))
+    except OSError:    # yeni yer yazılamıyor: eski kayıtlar yerinde kalır, bir sonraki çağrı yeniden dener
+        sonuc["kalan"] = len(adlar)
+        return sonuc
+    dogrulanan = []
+    for ad in adlar:
+        kaynak, hedef, kimlik = eski / ad, yeni / ad, ad[:-5]
+        try:
+            veri = kaynak.read_bytes()
+            if hedef.exists() and hedef.read_bytes() == veri:
+                sonuc["ayni"] += 1
+            elif hedef.exists() and _kayit_gecerli(hedef, kimlik):
+                sonuc["korunan"] += 1   # aynı kimlik iki yerde, içerik farklı: yeni yerdeki (son yazılan) kalır
+            else:
+                _atomik_yaz(hedef, veri)
+                if hedef.read_bytes() != veri:
+                    raise OSError("kopya doğrulanamadı")
+                sonuc["tasinan"] += 1
+            dogrulanan.append(ad)
+        except OSError:
+            sonuc["kalan"] += 1   # eski kayıt yerinde kalır; bir sonraki açılış yeniden dener
+    eski_dizin, yeni_dizin = _gecmis_dizini(eski), _gecmis_dizini(yeni)
+    kapsanan = {k["id"] for k in eski_dizin or []}
+    if eski_dizin is None or any(a[:-5] not in kapsanan for a in dogrulanan) or (yeni_dizin is None and onceden_vardi):
+        (yeni / "dizin.json").unlink(missing_ok=True)   # Gecmis kayıt dosyalarından yeniden kurar
+    else:
+        kimlikler = {k["id"] for k in yeni_dizin or []}
+        birlesik = list(yeni_dizin or []) + [k for k in eski_dizin if k["id"] not in kimlikler
+                                              and (yeni / (k["id"] + ".json")).exists()]
+        birlesik.sort(key=lambda k: k["id"], reverse=True)
+        _atomik_yaz(yeni / "dizin.json", json.dumps({"surum": 1, "kayitlar": birlesik}, ensure_ascii=False,
+                                                    separators=(",", ":")).encode("utf-8"))
+    for ad in dogrulanan:
+        (eski / ad).unlink(missing_ok=True)
+    if sonuc["kalan"] == 0:
+        (eski / "dizin.json").unlink(missing_ok=True)
+        try:
+            eski.rmdir()   # boş değilse (ör. yarım kalmış geçici dosya) kalır; zararsız
+        except OSError:
+            pass
+    return sonuc
+
+
+def eski_gecmis_sayisi(eski: Path | None = None) -> int:
+    """Eski yerde (kurulum kökü, veri/masa-gecmisi) kalan masa kaydı sayısı. Sıfır değilse kaldırıcılar kurulum
+    klasörünü silmez (kur --kaldir ve kur --gecmisi-tasi 3 döner; T078 F4). Klasör yoksa 0. Var ama okunamıyorsa
+    (izin, disk hatası) içinde kayıt kalmış olabilir: 1 sayılır, kaldırma durur (T078 F7)."""
+    try:
+        return sum(1 for a in os.listdir(eski or ESKI_MASA_GECMISI) if _GECMIS_KAYDI.match(a))
+    except (FileNotFoundError, NotADirectoryError):
+        return 0
+    except OSError:
+        return 1
+
+
 _ACIK_ANAHTAR = re.compile(r"[0-9a-fA-F]{64}")
 
 
