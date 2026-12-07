@@ -9,7 +9,7 @@ with the local Arthur servers, when ChatGPT is chosen during setup. The plugin i
 plugin directory, and ChatGPT on the web and on a phone is in preparation. It is generated from the same package as
 Arthur's other plugin, so the two stay in step.
 
-Version 1.12.35, generated from the Arthur Law Firm package 1.12.11 by
+Version 1.12.36, generated from the Arthur Law Firm package 1.12.12 by
 `ArthurLegal-setup/yayin/openai_eklenti_uret.py`. Do not edit this folder by hand.
 
 ChatGPT and OpenAI are trademarks of OpenAI.

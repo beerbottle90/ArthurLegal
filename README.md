@@ -102,7 +102,7 @@ yaradığı yazar ve ilk kurulumda hiçbir kutu işaretli gelmez. En az bir pake
 |---|---|
 | **Hukuk Bürosu** | Avukatlar ve hukuk büroları |
 | **Kurumsal Asistan** | Şirket hukuk birimleri |
-| **Courthouse** | Hâkim ve kalem ([Courthouse sayfası](ArthurLegal-Courthouse-v1.2.9-Public-Release/)) |
+| **Courthouse** | Hâkim ve kalem ([Courthouse sayfası](ArthurLegal-Courthouse-v1.2.10-Public-Release/)) |
 | **Akademisyen** | Hukuk akademisyenleri |
 | **ArthurTapu** | Ada/parsel ya da yer adıyla canlı parsel bilgisi, kroki ve harç |
 | **ArthurMask** | Belgeleri yapay zekâya (Claude ya da ChatGPT) vermeden önce bu bilgisayarda maskeler (yaklaşık 1 GB indirilir). Hukuk Bürosu ya da Kurumsal ile birlikte seçilirse Windows'ta [UYAP Dashboard](#uyap) da gelir |
@@ -343,7 +343,7 @@ description under it, and nothing is ticked on a first installation. At least on
 |---|---|
 | **Law Firm** | Lawyers and law firms |
 | **Corporate Assistant** | In-house legal teams |
-| **Courthouse** | Judges and court clerks (Turkish procedure; [Courthouse page](ArthurLegal-Courthouse-v1.2.9-Public-Release/), in Turkish) |
+| **Courthouse** | Judges and court clerks (Turkish procedure; [Courthouse page](ArthurLegal-Courthouse-v1.2.10-Public-Release/), in Turkish) |
 | **Academician** | Legal academics |
 | **ArthurTapu** | Live Turkish land-registry parcels by block/parcel or place name, with sketch and fees |
 | **ArthurMask** | Masks documents on this computer before the AI (Claude or ChatGPT) sees them (about 1 GB download). Ticked together with Law Firm or Corporate, it also brings the [UYAP Dashboard](#uyap-en) on Windows |
@@ -630,14 +630,14 @@ question is one workflow, not four.
 
 | Profile | Current version | For | Scope |
 |---|---|---|---|
-| **Corporate Assistant** | **[v1.12.10](ArthurLegal-CorporateAssistant-v1.12.10-Public-Release/)** | In-house legal teams | 12 practice areas · 28 jurisdictions · one primary MCP connector (Türkiye + 12 jurisdictions + land registry) · 104 knowledge files · ArthurMask local privacy gate |
-| **Law Firm Assistant** | **[v1.12.11](ArthurLegal-Law-Firm-v1.12.11-Public-Release/)** | Law firms, 0 to 30 staff | 16 practice areas · 28 jurisdictions · one primary MCP connector (Türkiye + 12 jurisdictions + land registry) · 129 knowledge files · ArthurMask local privacy gate |
-| Academician | [v1.1.10](ArthurLegal-Academician-v1.1.10-Public-Release/) | Legal academics | Publication strategy, journal selection, associate-professorship track, ethics board · installer module (Windows, macOS) |
-| **Courthouse** | **[v1.2.9](ArthurLegal-Courthouse-v1.2.9-Public-Release/)** | Judges and court clerks | 12 plugins, 56 skills · 10 court-type profiles · 7 reminder watchers · neutral drafts for the judge or panel to approve · installer module (Windows, macOS) · ArthurMask local privacy gate |
+| **Corporate Assistant** | **[v1.12.11](ArthurLegal-CorporateAssistant-v1.12.11-Public-Release/)** | In-house legal teams | 12 practice areas · 28 jurisdictions · one primary MCP connector (Türkiye + 12 jurisdictions + land registry) · 104 knowledge files · ArthurMask local privacy gate |
+| **Law Firm Assistant** | **[v1.12.12](ArthurLegal-Law-Firm-v1.12.12-Public-Release/)** | Law firms, 0 to 30 staff | 16 practice areas · 28 jurisdictions · one primary MCP connector (Türkiye + 12 jurisdictions + land registry) · 129 knowledge files · ArthurMask local privacy gate |
+| Academician | [v1.1.11](ArthurLegal-Academician-v1.1.11-Public-Release/) | Legal academics | Publication strategy, journal selection, associate-professorship track, ethics board · installer module (Windows, macOS) |
+| **Courthouse** | **[v1.2.10](ArthurLegal-Courthouse-v1.2.10-Public-Release/)** | Judges and court clerks | 12 plugins, 56 skills · 10 court-type profiles · 7 reminder watchers · neutral drafts for the judge or panel to approve · installer module (Windows, macOS) · ArthurMask local privacy gate |
 
 <h3 id="courthouse">Courthouse</h3>
 
-Hâkim ve kalem için paket; güncel sürüm **[Courthouse v1.2.9](ArthurLegal-Courthouse-v1.2.9-Public-Release/)** (Türkçe sayfa). · Package for judges and court clerks; current version **[Courthouse v1.2.9](ArthurLegal-Courthouse-v1.2.9-Public-Release/)** (page in Turkish). Bu bölümün bağlantısı sürüm değişse de aynı kalır: https://github.com/beerbottle90/ArthurLegal#courthouse
+Hâkim ve kalem için paket; güncel sürüm **[Courthouse v1.2.10](ArthurLegal-Courthouse-v1.2.10-Public-Release/)** (Türkçe sayfa). · Package for judges and court clerks; current version **[Courthouse v1.2.10](ArthurLegal-Courthouse-v1.2.10-Public-Release/)** (page in Turkish). Bu bölümün bağlantısı sürüm değişse de aynı kalır: https://github.com/beerbottle90/ArthurLegal#courthouse
 
 The two flagship packages (Corporate, Law Firm) are multi-jurisdictional. The
 Academician and Courthouse packages are built around Turkish academic-promotion
@@ -821,6 +821,86 @@ same as a working source.
 
 Plus `references/MCP-ROADMAP.md` — an evidence-based ranking of which jurisdictions
 justify building an MCP server, and which already have a good enough public API.
+
+<a id="setup-370"></a>
+
+## Setup 3.7.0: the name Arthur, sports law, 40 institutions on the desk, new countries and the ECtHR (2026-12-07)
+
+**Name.** The product is now called Arthur everywhere: the desk, the packages, the plugins, the installer and the start
+page.
+
+**Sports law.** Decisions of the TFF Arbitration Board, PFDK and AFDK are found by meeting, date and docket number and
+shown with their finality note. Only the CAS or FIBA BAT award you ask for is read, from the body's own page; for FIFA,
+UEFA, the Swiss Federal Supreme Court and the other sports bodies Arthur gives the official page.
+
+**Institutions.** New sources: the Right to Information Review Board's (BEDK) precedent and principle decisions, the EPDK
+licence registry, TİTCK circulars and drug and cosmetics lists, KGK Board decisions and the Labour Ministry's opinions on
+public servants' collective agreements. Arthur reads the decisions or records of 29 bodies; the desk's institution
+picker knows 40 and gives the official page link for the others. For public procurement (KİK) Arthur gives the official
+pages for Board decisions, decision minutes, complaint and debarment queries and the EKAP tender search.
+
+**Company questions.** LEI, MERSİS number, the Ankara Chamber of Commerce record and the official TTSG, MERSİS and İTO
+search links. A trade registry record is read from a page you open in your own session or from a PDF you save.
+
+**Foreign law.** Italy, Czechia and the original text of ECtHR judgments live from the official source, with the
+source's own citation and a permanent official link; US Federal Register documents and federal regulations (eCFR);
+Swiss (Fedlex) and Israeli law citations; Kazakh acts by registration number; French codes and Conseil constitutionnel
+decisions from DILA open data, without a PISTE account.
+
+**Installation.** On a first install the Lawyer profile, the Law Firm package and every tool come ticked; the Arthur
+desktop icon opens the start page in the arthurlegal.ai look, in Turkish. The user guide is renewed in three languages.
+Fixed: GLEIF city search.
+
+**Packages.** Law Firm 1.12.12, Corporate Assistant 1.12.11, Courthouse 1.2.10, Academician 1.1.11, Professional and Personal
+1.0.2. The system instructions changed (the name Arthur; in Law Firm and Corporate Assistant also the foreign routing
+table in section 6), so paste them again in a manual Claude.ai Projects install; earlier versions are in `arsiv/`.
+Plugins: Claude 1.12.45, ChatGPT 1.12.36.
+
+Desk 3.7.0. How it arrives: the updater installs 3.7.0 on Windows and on a Mac by itself; installed packages stay the
+same and the update asks nothing; the change applies after Claude Desktop is restarted.
+
+**Türkçe:** Ürünün adı artık her yerde Arthur: masa, paketler, eklentiler, kurulum ve başlangıç sayfası. Spor hukuku:
+TFF Tahkim Kurulu, PFDK ve AFDK kararları toplantı, tarih ve esas numarasıyla bulunur, kesinlik notuyla gösterilir; CAS
+ve FIBA BAT kararlarından yalnız sorduğunuz, kurumun kendi sayfasından okunur; FIFA, UEFA, İsviçre Federal Mahkemesi ve
+öteki spor kurulları için resmî sayfa verilir. Yeni kurum kaynakları: Bilgi Edinme Değerlendirme Kurulunun emsal ve
+ilke kararları, EPDK lisans sicili, TİTCK genelgeleri ile ilaç ve kozmetik listeleri, KGK Kurul kararları ve Çalışma
+Bakanlığının kamu görevlileri toplu sözleşme görüşleri. Arthur 29 kurum ve kurulun kararını ya da kaydını okur; masanın
+kurum seçicisi 40 kurumu tanır, ötekiler için resmî sayfa bağlantısı verir. KİK sorularında Kurul kararları, karar
+tutanakları, itirazen şikâyet ve yasak sorgulama ile EKAP ihale aramasının resmî sayfaları verilir. Şirket sorusu: LEI,
+MERSİS numarası, Ankara Ticaret Odası kaydı ve TTSG, MERSİS, İTO resmî sorgu bağlantıları; ticaret sicili kaydı kendi
+oturumunuzda açtığınız sayfadan ya da kaydettiğiniz PDF'ten okunur. Yabancı hukuk: İtalya, Çekya ve AİHM kararlarının
+özgün metni resmî kaynaktan canlı, kaynağın kendi künyesi ve kalıcı resmî bağlantısıyla; ABD'de Federal Register
+belgeleri ve federal düzenlemeler (eCFR); İsviçre (Fedlex) ve İsrail'de yasa künyesi; Kazakistan'da tescil numarasıyla
+mevzuat metni; Fransız kanunnameleri ve Anayasa Konseyi kararları PISTE hesabı olmadan DILA açık verisinden. İlk
+kurulumda Avukat, Hukuk Bürosu ve bütün araçlar işaretli gelir; masaüstündeki Arthur simgesi başlangıç sayfasını
+arthurlegal.ai görünümünde ve Türkçe açar. Kullanıcı rehberi üç dilde yenilendi. Düzeltildi: GLEIF şehir araması.
+Paketler: Hukuk Bürosu 1.12.12, Kurumsal 1.12.11, Courthouse 1.2.10, Akademisyen 1.1.11, Profesyonel ve Bireysel 1.0.2; sistem
+talimatları değişti (ad Arthur; Hukuk Bürosu ve Kurumsal'da ayrıca bölüm 6'daki yabancı yönlendirme tablosu), elle
+Claude.ai Projects kurulumunda yeniden yapıştırın; önceki sürümler `arsiv/` klasöründe. Eklentiler: Claude 1.12.45,
+ChatGPT 1.12.36. Masa 3.7.0. Güncelleyici 3.7.0 sürümünü Windows'ta ve Mac'te kendisi kurar; paketleriniz aynı kalır,
+güncelleme soru sormaz; değişiklik Claude Desktop yeniden açılınca geçerli olur.
+
+**Azərbaycanca:** Məhsulun adı artıq hər yerdə Arthur: masa, paketlər, plaginlər, quraşdırma və başlanğıc səhifəsi.
+İdman hüququ: TFF Arbitraj Şurası, PFDK və AFDK qərarları iclas, tarix və iş nömrəsi ilə tapılır, qətilik qeydi ilə
+göstərilir; CAS və FIBA BAT qərarlarından yalnız soruşduğunuz qurumun öz səhifəsindən oxunur; FIFA, UEFA, İsveçrə
+Federal Ali Məhkəməsi və digər idman qurumları üçün rəsmi səhifə verilir. Yeni qurum mənbələri: Bilgi Edinme
+Değerlendirme Kurulunun (BEDK) presedent və prinsip qərarları, EPDK lisenziya reyestri, TİTCK sirkulyarları, dərman və
+kosmetika siyahıları, KGK Şura qərarları və Türkiyə Əmək Nazirliyinin dövlət qulluqçularının kollektiv müqaviləsinə
+dair rəyləri. Arthur 29 qurum və şuranın qərarını və ya qeydini oxuyur; masanın qurum seçicisi 40 qurumu tanıyır,
+digərləri üçün rəsmi səhifə keçidi verir. KİK suallarında Şura qərarları, qərar protokolları, etiraz şikayəti və qadağa
+sorğuları ilə EKAP tender axtarışının rəsmi səhifələri verilir. Şirkət sualı: LEI, MERSİS nömrəsi, Ankara Ticarət
+Palatası qeydi və TTSG, MERSİS, İTO rəsmi sorğu keçidləri; ticarət reyestri qeydi öz sessiyanızda açdığınız səhifədən
+və ya saxladığınız PDF faylından oxunur. Xarici hüquq: İtaliya, Çexiya və AİHM qərarlarının orijinal mətni rəsmi
+mənbədən canlı, mənbənin öz rekvizitləri və daimi rəsmi keçidi ilə; ABŞ üçün Federal Register sənədləri və federal
+tənzimləmələr (eCFR); İsveçrə (Fedlex) və İsraildə qanun rekvizitləri; Qazaxıstanda qeydiyyat nömrəsi ilə qanunvericilik
+mətni; Fransa məcəllələri və Konstitusiya Şurasının qərarları PISTE hesabı olmadan DILA açıq məlumatlarından. İlk
+quraşdırmada Vəkil, Hüquq Bürosu və bütün alətlər seçilmiş gəlir; iş masasındakı Arthur nişanı başlanğıc səhifəsini
+arthurlegal.ai görünüşündə və türk dilində açır. İstifadəçi bələdçisi üç dildə yeniləndi. Düzəldildi: GLEIF şəhər
+axtarışı. Paketlər: Hüquq Bürosu 1.12.12, Korporativ 1.12.11, Courthouse 1.2.10, Akademik 1.1.11, Peşəkar və Fərdi 1.0.2;
+sistem təlimatları dəyişdi (ad Arthur; Hüquq Bürosu və Korporativdə həm də 6-cı bölmədəki xarici yönləndirmə cədvəli),
+əl ilə Claude.ai Projects quraşdırmasında yenidən yapışdırın; əvvəlki versiyalar `arsiv/` qovluğundadır. Plaginlər:
+Claude 1.12.45, ChatGPT 1.12.36. Masa 3.7.0. Yeniləyici 3.7.0 versiyasını Windows və Mac üzərində özü quraşdırır;
+paketləriniz eyni qalır, yeniləmə sual vermir; dəyişiklik Claude Desktop yenidən açılanda qüvvəyə minir.
 
 <a id="setup-361"></a>
 

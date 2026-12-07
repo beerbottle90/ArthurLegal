@@ -1,4 +1,27 @@
 {
+ "3.7.0": {
+  "tr": [
+   "Ürünün adı artık her yerde Arthur. Spor hukuku: TFF Tahkim Kurulu, PFDK ve AFDK kararları kesinlik notuyla; CAS ve FIBA BAT'tan yalnız sorduğunuz karar, kurumun kendi sayfasından.",
+   "Yeni kurum kaynakları: BEDK emsal kararları, EPDK lisans sicili, TİTCK genelge ve listeleri, KGK kararları, toplu sözleşme görüşleri. Arthur 29 kurumu okur; masa 40 kurumu tanır.",
+   "Şirket sorusu: LEI, MERSİS numarası, Ankara Ticaret Odası kaydı ve resmî sorgu bağlantıları. Ticaret sicili kaydını kendi oturumunuzda açtığınız sayfadan ya da kaydettiğiniz PDF'ten okur.",
+   "İtalya, Çekya ve AİHM metni resmî kaynaktan canlı; ABD'de Federal Register ve eCFR, İsviçre ve İsrail'de yasa künyesi, Kazakistan'da tescil numarasıyla metin. Fransa kanunnameleri DILA'dan.",
+   "İlk kurulumda Avukat, Hukuk Bürosu ve bütün araçlar işaretli gelir; Arthur simgesi başlangıç sayfasını açar. Kullanıcı rehberi üç dilde yenilendi. Düzeltildi: GLEIF şehir araması."
+  ],
+  "az": [
+   "Məhsulun adı artıq hər yerdə Arthur. İdman hüququ: TFF Arbitraj Şurası, PFDK və AFDK qərarları qətilik qeydi ilə; CAS və FIBA BAT'dan yalnız soruşduğunuz qərar, qurumun öz səhifəsindən.",
+   "Yeni qurum mənbələri: BEDK presedent qərarları, EPDK lisenziya reyestri, TİTCK sirkulyar və siyahıları, KGK qərarları, kollektiv müqavilə rəyləri. Arthur 29 qurumu oxuyur; masa 40 qurumu tanıyır.",
+   "Şirkət sualı: LEI, MERSİS nömrəsi, Ankara Ticarət Palatası qeydi və rəsmi sorğu keçidləri. Ticarət reyestri qeydini öz sessiyanızda açdığınız səhifədən və ya saxladığınız PDF faylından oxuyur.",
+   "İtaliya, Çexiya və AİHM mətni rəsmi mənbədən canlı; ABŞ üçün Federal Register və eCFR, İsveçrə və İsraildə qanun rekvizitləri, Qazaxıstanda qeydiyyat nömrəsi ilə mətn. Fransa məcəllələri DILA'dan.",
+   "İlk quraşdırmada Vəkil, Hüquq Bürosu və bütün alətlər seçilmiş gəlir; Arthur nişanı başlanğıc səhifəsini açır. İstifadəçi bələdçisi üç dildə yeniləndi. Düzəldildi: GLEIF şəhər axtarışı."
+  ],
+  "en": [
+   "The product is now called Arthur everywhere. Sports law: TFF Arbitration Board, PFDK and AFDK decisions with their finality note; only the CAS or FIBA BAT award you ask for, from the body's own page.",
+   "New institution sources: BEDK precedent decisions, the EPDK licence registry, TİTCK circulars and lists, KGK decisions, collective agreement opinions. Arthur reads 29 bodies; the desk knows 40.",
+   "Company questions: LEI, MERSİS number, the Ankara Chamber of Commerce record and official search links. A trade registry record is read from a page you open in your own session or a PDF you save.",
+   "Italy, Czechia and ECtHR texts live from the official source; US Federal Register and eCFR, Swiss and Israeli law citations, Kazakh acts by registration number. French codes from DILA open data.",
+   "On first install the Lawyer profile, Law Firm package and every tool come ticked; the Arthur icon opens the start page. The user guide is renewed in three languages. Fixed: GLEIF city search."
+  ]
+ },
  "3.6.1": {
   "tr": [
    "Düzeltildi: kurulumun modül ekranı artık kayar; ArthurMask 1.5.2 başlıkta ayrı satıra, çizgiyle ya da kısa etiketle yazılan dosya numaralarını da maskeler, emsal olabilecek numarayı sorar.",

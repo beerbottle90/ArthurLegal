@@ -1,6 +1,6 @@
 <img src="varlik/banner.png" alt="Arthur logosu" width="360">
 
-# Arthur Setup v3.6.1
+# Arthur Setup v3.7.0
 
 **Tek dosyalık kurulum, Windows ve macOS.** Kullanıcı indirir (Windows'ta `ArthurLegal-Kurulum.exe`, Mac'te
 `ArthurLegal-Kurulum.pkg`), çift tıklar, modül ekranında işine yarayan paketleri (Hukuk Bürosu, Kurumsal Asistan,

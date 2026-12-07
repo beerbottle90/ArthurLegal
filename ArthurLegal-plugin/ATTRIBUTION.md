@@ -1,4 +1,4 @@
-# Atıf: Arthur Claude Law Firm Assistant v1.12.11
+# Atıf: Arthur Claude Law Firm Assistant v1.12.12
 
 ## Yapı
 
@@ -7,7 +7,7 @@
 | **Author** (kod & içerik üretimi) | Claude (Anthropic) — Opus 4.7 (`claude-opus-4-7`) |
 | **Designer** (proje tasarımı & domain bilgisi) | Ertuğ Demir |
 | **Knowledge base** (temel hukuk asistanı paketi) | Anthropic — [claude-for-legal](https://github.com/anthropics/claude-for-legal) (Apache 2.0) |
-| **Kardeş paket** | Arthur Claude Corporate Assistant v1.12.10 (in-house tarafı; aynı metodoloji) |
+| **Kardeş paket** | Arthur Claude Corporate Assistant v1.12.11 (in-house tarafı; aynı metodoloji) |
 
 ## Türk Mevzuat & Yargı entegrasyonu
 

@@ -75,7 +75,9 @@ SURUM = r"v?(\d+\.\d+\.\d+)"
 ETIKET = re.compile(r"^[>\s*_]*(?:sürüm|versiyon|version)[\s*_]*:[\s*_]*(?:[^\W\d_]+\s+)?" + SURUM, re.I)
 # Sistem talimatı başlığında iki nokta olmadan da: "> Sürüm 1.11.0. Talimat revizyonu ..."
 ETIKET_BASLIK = re.compile(r"^[>\s*_]*(?:sürüm|versiyon|version)\b[\s*_:]*(?:[^\W\d_]+\s+)?" + SURUM, re.I)
-OZET_SATIRI = re.compile(r"^>\s*\*\*v(\d+\.\d+\.\d+)\s*[—–-]")
+# Özet satırı sürümden sonra tire ya da orta nokta ile sürer ("> **v1.1.11 · 8 plugin"); metinde tire
+# kullanılmadığı için yeni satırlar orta noktalıdır, eskiler tireli kalabilir.
+OZET_SATIRI = re.compile(r"^>\s*\*\*v(\d+\.\d+\.\d+)\s*[—–\-·]")
 AGAC_SATIRI = re.compile(r"VERSION\.md\s*←\s*" + SURUM)
 BU_SURUM = re.compile(r"(?:bu\s+(?:sürüm|versiyon)|this\s+is\s+version)\s*\**\s*" + SURUM, re.I)
 CHANGELOG_GIRDISI = re.compile(r"^##\s*\[v?(\d+\.\d+\.\d+)\]")
