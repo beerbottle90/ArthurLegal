@@ -97,6 +97,17 @@ KIMLIKLER = ("avukat", "sirket", "adliye", "akademisyen", "profesyonel", "bireys
 KIMLIK_PAKETI = dict(zip(KIMLIKLER, PAKETLER))
 AVUKAT_OLMAYAN = ("profesyonel", "bireysel")
 AVUKAT_PAKETLERI = tuple(p for p in PAKETLER if p not in AVUKAT_OLMAYAN)
+# İlk kurulumda (önceki kimlik ve seçim yok) sihirbaz bu kimliği ve onun ön seçimini (Hukuk Bürosu ve araçlar) önden
+# işaretli getirir (A107, T086); kullanıcı değiştirebilir. Sessiz ilk kurulum değişmez (ESKI_SECIM).
+VARSAYILAN_KIMLIK = "avukat"
+
+
+def ilk_kurulum_kimligi(paketler=PAKETLER) -> str:
+    """Bu derlemede ilk kurulumda önden seçili gelen kimlik: Avukat; derlemede Hukuk Bürosu paketi yoksa paketi derlemede
+    olan ilk kimlik; hiçbiri yoksa boş. Pascal karşılığı: ArthurLegal.iss VarsayilanKimlik; macOS Distribution'ı da bunu
+    kullanır (derle_macos.dagitim_yaz)."""
+    adaylar = [k for k in KIMLIKLER if KIMLIK_PAKETI[k] in (paketler or ())]
+    return VARSAYILAN_KIMLIK if VARSAYILAN_KIMLIK in adaylar else (adaylar[0] if adaylar else "")
 
 # Project > Custom Instructions alanına BİR KEZ yapıştırılır ve hiç değişmez; asıl talimat
 # her sohbette yerel sunucudan gelir. Metni değiştirmek her avukata yeniden yapıştırtmak demektir.
@@ -366,15 +377,15 @@ _GECMIS_KAYDI = re.compile(r"^\d{8}-\d{6}-[0-9a-f]{6}\.json$")   # al_arayuz.Gec
 # Kaldırırken sorulan soru (KALDIR.cmd konsolu, macOS KALDIR.command penceresi; Windows kaldırıcısındaki karşılığı
 # ArthurLegal.iss [CustomMessages] GecmisSilinsinMi). Varsayılan cevap hayırdır: geçmiş kalır.
 GECMIS_SORUSU = {
-    "tr": "Masa geçmişi de silinsin mi?\n\nArthurLegal Masası'nın Geçmiş ekranındaki sorular, cevaplar ve araştırmalar "
-          "bu bilgisayarda ayrı bir klasörde durur:\n{yol}\n\nHayır derseniz kalır; ArthurLegal'i yeniden kurduğunuzda "
+    "tr": "Masa geçmişi de silinsin mi?\n\nArthur Masası'nın Geçmiş ekranındaki sorular, cevaplar ve araştırmalar "
+          "bu bilgisayarda ayrı bir klasörde durur:\n{yol}\n\nHayır derseniz kalır; Arthur'u yeniden kurduğunuzda "
           "Geçmiş ekranında görünür. Evet derseniz yalnız bu klasör silinir; geri alınamaz.",
-    "en": "Delete the desk history too?\n\nThe questions, answers and research on the History screen of the ArthurLegal "
+    "en": "Delete the desk history too?\n\nThe questions, answers and research on the History screen of the Arthur "
           "desk are kept in a separate folder on this computer:\n{yol}\n\nIf you answer No, they stay and appear on the "
-          "History screen when you install ArthurLegal again. If you answer Yes, only this folder is deleted; this "
+          "History screen when you install Arthur again. If you answer Yes, only this folder is deleted; this "
           "cannot be undone.",
-    "az": "Masanın tarixçəsi də silinsin?\n\nArthurLegal Masasının Tarixçə ekranındakı suallar, cavablar və araşdırmalar "
-          "bu kompüterdə ayrıca qovluqda saxlanılır:\n{yol}\n\nXeyr desəniz, qalır; ArthurLegal-ı yenidən "
+    "az": "Masanın tarixçəsi də silinsin?\n\nArthur Masasının Tarixçə ekranındakı suallar, cavablar və araşdırmalar "
+          "bu kompüterdə ayrıca qovluqda saxlanılır:\n{yol}\n\nXeyr desəniz, qalır; Arthur-u yenidən "
           "quraşdırdığınızda Tarixçə ekranında görünür. Bəli desəniz, yalnız bu qovluq silinir; geri qaytarıla bilməz.",
 }
 GECMIS_DUGMELERI = {"tr": ("Hayır, kalsın", "Evet, sil"), "en": ("No, keep it", "Yes, delete"),
@@ -384,15 +395,15 @@ GECMIS_DUGMELERI = {"tr": ("Hayır, kalsın", "Evet, sil"), "en": ("No, keep it"
 GECMIS_TASINAMADI = {
     "tr": "Kaldırma durduruldu; hiçbir şey silinmedi.\n\nMasa geçmişindeki bazı kayıtlar yeni yerine taşınamadı ve "
           "hâlâ kurulum klasöründe:\n{yol}\n\nKurulum klasörü silinseydi bu kayıtlar da silinirdi. Diskte yer açın, "
-          "klasörün izinlerini düzeltin ya da bilgisayarı yeniden başlatın; sonra ArthurLegal'i yeniden kaldırın. "
+          "klasörün izinlerini düzeltin ya da bilgisayarı yeniden başlatın; sonra Arthur'u yeniden kaldırın. "
           "İsterseniz kayıtları önce başka bir yere kopyalayın.",
     "en": "Uninstall stopped; nothing was deleted.\n\nSome desk history records could not be moved to their new place "
           "and are still in the installation folder:\n{yol}\n\nDeleting the installation folder would have deleted "
           "them too. Free some disk space, fix the folder's permissions or restart the computer, then uninstall "
-          "ArthurLegal again. If you like, copy the records somewhere else first.",
+          "Arthur again. If you like, copy the records somewhere else first.",
     "az": "Silmə dayandırıldı; heç nə silinmədi.\n\nMasanın tarixçəsindəki bəzi qeydlər yeni yerinə köçürülə bilmədi "
           "və hələ quraşdırma qovluğundadır:\n{yol}\n\nQuraşdırma qovluğu silinsəydi, bu qeydlər də silinərdi. Diskdə "
-          "yer açın, qovluğun icazələrini düzəldin və ya kompüteri yenidən başladın; sonra ArthurLegal-ı yenidən silin. "
+          "yer açın, qovluğun icazələrini düzəldin və ya kompüteri yenidən başladın; sonra Arthur-u yenidən silin. "
           "İstəsəniz, qeydləri əvvəlcə başqa yerə köçürün.",
 }
 # Kaldırma betiği kendisi durduğunda (T078 F6): kur --kaldir çalışamadı (Python yok, çöktü, sıfır olmayan çıkış) ya da
@@ -400,19 +411,19 @@ GECMIS_TASINAMADI = {
 # kayıtları silmiş olabilir; kurulum klasörü silinmez. KALDIR.command penceresi bu metni gösterir, KALDIR.cmd ise
 # Python'a güvenemediği için üç dili ASCII yazımıyla kendisi yazar (kur.kaldir_cmd_metni).
 KALDIRMA_YARIDA = {
-    "tr": "Kaldırma durduruldu; kurulum klasörü silinmedi.\n\nKaldırma adımı tamamlanamadı (ArthurLegal'in Python'u "
+    "tr": "Kaldırma durduruldu; kurulum klasörü silinmedi.\n\nKaldırma adımı tamamlanamadı (Arthur'un Python'u "
           "bulunamadı ya da hata verdi) ya da masa geçmişinin eski kayıtları hâlâ kurulum klasöründe:\n{yol}\n\n"
-          "Kurulum klasörü silinseydi bu kayıtlar da silinebilirdi. ArthurLegal'i aynı sürümle yeniden kurun (kurulum "
+          "Kurulum klasörü silinseydi bu kayıtlar da silinebilirdi. Arthur'u aynı sürümle yeniden kurun (kurulum "
           "eksik dosyaları tamamlar ve kayıtları yeni yerine taşır), sonra yeniden kaldırın. İsterseniz kayıtları önce "
           "başka bir yere kopyalayın.",
     "en": "Uninstall stopped; the installation folder was not deleted.\n\nThe uninstall step could not finish "
-          "(ArthurLegal's Python was not found or failed), or old desk history records are still in the installation "
-          "folder:\n{yol}\n\nDeleting the installation folder could have deleted them too. Install ArthurLegal again "
+          "(Arthur's Python was not found or failed), or old desk history records are still in the installation "
+          "folder:\n{yol}\n\nDeleting the installation folder could have deleted them too. Install Arthur again "
           "with the same version (the installer restores missing files and moves the records to their new place), "
           "then uninstall it again. If you like, copy the records somewhere else first.",
-    "az": "Silmə dayandırıldı; quraşdırma qovluğu silinmədi.\n\nSilmə addımı başa çatmadı (ArthurLegal-ın Python-u "
+    "az": "Silmə dayandırıldı; quraşdırma qovluğu silinmədi.\n\nSilmə addımı başa çatmadı (Arthur-un Python-u "
           "tapılmadı və ya xəta verdi) və ya masanın tarixçəsinin köhnə qeydləri hələ quraşdırma qovluğundadır:\n{yol}"
-          "\n\nQuraşdırma qovluğu silinsəydi, bu qeydlər də silinə bilərdi. ArthurLegal-ı eyni versiya ilə yenidən "
+          "\n\nQuraşdırma qovluğu silinsəydi, bu qeydlər də silinə bilərdi. Arthur-u eyni versiya ilə yenidən "
           "quraşdırın (quraşdırma çatışmayan faylları bərpa edir və qeydləri yeni yerinə köçürür), sonra yenidən silin. "
           "İstəsəniz, qeydləri əvvəlcə başqa yerə köçürün.",
 }
@@ -544,7 +555,11 @@ def guvenilen_anahtarlar(a: dict) -> list:
     return gecerli or ([tek.lower()] if _ACIK_ANAHTAR.fullmatch(tek) else [])
 
 
-URUN_VARSAYILAN = "ArthurLegal"
+URUN_VARSAYILAN = "Arthur"
+# Ürünün görünen adı 3.6.2'ye kadar ArthurLegal'di (A62, A108, T086): o adla kalan kısayollar, Başlat menüsü
+# klasörü ve kaldırma kısayolu güncellemede ve kaldırmada silinir (kur._desenler, kur._kisayol_klasorleri, mac).
+# Kurulum klasörü, AppId, paket kimlikleri ve dosya adları teknik adlardır, değişmez.
+ESKI_URUN_ADLARI = ("ArthurLegal",)
 # Kısayol, Başlat menüsü ve programlar listesi adı olur: Windows dosya adında ve kurulum metninde güvenli
 # karakterler (\ / : * ? " < > | { } % yok), en çok 60 karakter, aygıt adı (CON, NUL…) değil.
 _URUN_DESENI = re.compile(r"^[\w .&'()·-]{1,60}$")
@@ -552,7 +567,7 @@ _AYGIT_ADLARI = {"CON", "PRN", "AUX", "NUL"} | {f"{o}{n}" for o in ("COM", "LPT"
 
 
 def _tema_adi(alan: str, firma_dizini: Path | None) -> str:
-    """Büro temasındaki bir ad (``firma/marka/tema.json``); yoksa ya da güvenli değilse ArthurLegal."""
+    """Büro temasındaki bir ad (``firma/marka/tema.json``); yoksa ya da güvenli değilse Arthur."""
     tema = json_oku((firma_dizini or FIRMA) / "marka" / "tema.json")
     ad = " ".join(str(tema.get(alan) or "").split()) if isinstance(tema, dict) else ""
     if not _URUN_DESENI.match(ad) or ad.endswith(".") or ad.upper() in _AYGIT_ADLARI:
@@ -563,13 +578,13 @@ def _tema_adi(alan: str, firma_dizini: Path | None) -> str:
 def urun_adi(firma_dizini: Path | None = None) -> str:
     """Kısayolların, Başlat menüsünün, başlangıç sayfasının ve programlar listesinin adı. Büroya özel
     kurulumda büronun markasındaki ürün adıdır (``firma/marka/tema.json`` → ``urun``); yoksa ya da
-    güvenli değilse ArthurLegal. Kurulum betiği (derle.py) ve kısayollar (kur.py) aynı adı buradan alır."""
+    güvenli değilse Arthur. Kurulum betiği (derle.py) ve kısayollar (kur.py) aynı adı buradan alır."""
     return _tema_adi("urun", firma_dizini)
 
 
 def kisa_ad(firma_dizini: Path | None = None) -> str:
     """UYAP Dashboard simgesinin adı: "<kısa ad> · UYAP Dashboard" (``tema.json`` → ``kisa_ad``; yoksa
-    ArthurLegal). UYAP köprüsü Dashboard penceresinin başlığını aynı alandan alır."""
+    Arthur). UYAP köprüsü Dashboard penceresinin başlığını aynı alandan alır."""
     return _tema_adi("kisa_ad", firma_dizini)
 
 
@@ -656,14 +671,14 @@ def metin(tr: str, en: str, az: str | None = None) -> str:
     return az if d == "az" and az is not None else tr
 
 
-# Başlangıç rehberinin sayfası, dile göre (derle.py rehber_yaz üçünü de yazar).
+# Başlangıç rehberinin sayfaları (derle.py rehber_yaz üçünü de yazar); bayraklar birbirine bağlar.
 REHBER_SAYFALARI = {"tr": "baslangic.html", "en": "baslangic-en.html", "az": "baslangic-az.html"}
 
 
 def rehber_dosyasi() -> Path:
-    """Başlangıç rehberi, kurulumun dilinde. O dildeki sayfa yoksa (eski kurulumun rehber klasörü) Türkçesi."""
-    sayfa = KOK / "rehber" / REHBER_SAYFALARI[dil()]
-    return sayfa if sayfa.exists() else KOK / "rehber" / "baslangic.html"
+    """Başlangıç rehberi: kurulumun dili ne olursa olsun Türkçe sayfa açılır (A107, T086); Azerbaycanca ve İngilizcesi
+    sayfanın üstündeki bayraklardan açılır."""
+    return KOK / "rehber" / REHBER_SAYFALARI["tr"]
 
 
 def akilli_denetim_acik() -> bool:

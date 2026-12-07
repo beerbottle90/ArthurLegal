@@ -2,11 +2,11 @@ ARTHURLEGAL SETUP PACKAGE — LICENSE AGREEMENT
 
 This setup installs the following components on your computer:
 
-  • ArthurLegal packages: Law Firm, Corporate Assistant, Courthouse, Academician,
+  • Arthur packages: Law Firm, Corporate Assistant, Courthouse, Academician,
     Professional and Personal ..................................... ArthurLegal License (1)
-  • ArthurLegal local server and updater ........................... ArthurLegal License (1)
+  • Arthur local server and updater ................................ ArthurLegal License (1)
   • ArthurMask local privacy gate (downloaded separately) ......... ArthurMask License (2)
-  • ArthurLegal Tapu (tkgm-mcp) .................................... MIT License (3)
+  • ArthurTapu (tkgm-mcp) .......................................... MIT License (3)
   • Third-party content ............................................ Apache 2.0 notice (4)
   • Python 3.12 runtime ............................................ PSF License (runtime\LICENSE.txt)
 
@@ -35,7 +35,7 @@ Before you install:
   • Updates install in the background from the ArthurLegal releases on GitHub. Every update
     is signed with the ArthurLegal release key; a file whose signature does not verify is not
     installed.
-  • The research tools send the search queries Claude writes to the ArthurLegal research
+  • The research tools send the search queries Claude writes to the Arthur research
     server (arthurlegal-mcp.fly.dev). Do not put client names or confidential information
     into these queries.
   • The UYAP bridge (Turkey's court information system) is distributed separately. If it is
