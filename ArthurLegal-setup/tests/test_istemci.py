@@ -2676,7 +2676,13 @@ class PaketYokTesti(unittest.TestCase):
 
     def cekirdek_mi(self, hata, talimat):
         self.assertFalse(hata, "talimat hata döndürmez: asistan kuralları uygulayabilmeli")
-        self.assertTrue(talimat.startswith("# Arthur — çekirdek kurallar (paket yüklenemedi)"), talimat[:80])
+        self.assertTrue(talimat.startswith("# Arthur: çekirdek kurallar (paket yüklenemedi)"), talimat[:80])
+        # Geçiş provasının kapısı bu başlığı tanımalı: başlık değişip kapı eski başlıkta kalınca prova paketi
+        # yüklenemeyen kurulumu geçiriyordu (Kalite T087 r1, F1). Bu denetim gömülü Python gerektirmez.
+        if str(BURASI / "yayin") not in sys.path:
+            sys.path.insert(0, str(BURASI / "yayin"))
+        import gecis_provasi
+        self.assertTrue(talimat.startswith(gecis_provasi.CEKIRDEK_BASLARI), talimat[:80])
         for parca in ("İlk cevabının EN BAŞINA", "Madde atfı kapısı", "tr_mevzuat_madde_getir", "Karar künyesi kapısı",
                       "UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>", 'sort="ilgi"', 'sort="yeni"',
                       "en az üç farklı ifadeyle", "aksi yöndeki kararı ayrıca ara", "kaç adaydan kaçını okuduğunu",

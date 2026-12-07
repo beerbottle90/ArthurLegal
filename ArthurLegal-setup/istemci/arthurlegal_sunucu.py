@@ -467,7 +467,7 @@ def paket_bilgisi(sorun: dict, ev=None) -> dict:
 def cekirdek_talimat(sorun: dict, ev=None) -> str:
     """arthurlegal_talimat'ın paket yüklenemediğindeki cevabı: onarım cümlesi ve çekirdek kurallar."""
     return (
-        "# Arthur — çekirdek kurallar (paket yüklenemedi)\n"
+        "# Arthur: çekirdek kurallar (paket yüklenemedi)\n"
         f"Yerel kurulum {ortak.SURUM_DIZINI.name}. Bu bilgisayardaki Arthur paketi (sistem talimatı ve bilgi "
         f"dosyaları) okunamadı: {SORUN_ACIKLAMASI[sorun['sorun']]}. Paketin tam kuralları, becerileri ve rehberleri bu "
         "sohbette YOK; `arthurlegal_bilgi_ara` ve `arthurlegal_bilgi_getir` de çalışmaz. Aşağıdaki çekirdek kurallar "
