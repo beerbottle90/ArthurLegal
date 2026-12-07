@@ -1,7 +1,7 @@
 # İçtihat Doğrulama Rehberi — Künye ve İçerik Kontrolü
 
 > `yargi-arastirma:ictihat-dogrulama` skill'i ve bütün hâkim plugin'leri, bir karar künyesini gerekçeye, ara karara veya çalışma notuna koymadan önce bu rehbere bakar. Amaç, var olmayan, yanlış künyeli veya içeriği çarpıtılmış kararın karara girmesini önlemektir.
-> Araç ayrıntısı: `yargi-mcp-rehberi.md`. Madde ve künye kontrolü 27.09.2026'da ArthurLegal MCP ile yapılmıştır.
+> Araç ayrıntısı: `yargi-mcp-rehberi.md`. Madde ve künye kontrolü 27.09.2026'da Arthur MCP ile yapılmıştır.
 
 ## Neden
 
@@ -69,4 +69,4 @@ DOĞRULAMA SONUCU — [künye]
 Karar başlığında kişi adı geçse bile çıktıda künye esas ve karar numarasıyla verilir; AYM bireysel başvuru kararlarında başvuru numarası ve tarih yeterlidir.
 
 ---
-*Madde kontrolü (27.09.2026, ArthurLegal MCP): 2797 s.K. m. 45; 2575 s.K. m. 40; HMK m. 107, 373; CMK m. 307; İYUK m. 50; AY m. 153; 6216 s.K. m. 50; 5235 s.K. m. 35. Örnek künye `tr_ictihat_ara` ile bulundu.*
+*Madde kontrolü (27.09.2026, Arthur MCP): 2797 s.K. m. 45; 2575 s.K. m. 40; HMK m. 107, 373; CMK m. 307; İYUK m. 50; AY m. 153; 6216 s.K. m. 50; 5235 s.K. m. 35. Örnek künye `tr_ictihat_ara` ile bulundu.*

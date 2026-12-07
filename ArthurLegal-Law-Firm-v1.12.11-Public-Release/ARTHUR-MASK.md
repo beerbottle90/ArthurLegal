@@ -1,6 +1,6 @@
 # ArthurMask — Kullanım Rehberi
 
-**ArthurMask 1.0.0** · ArthurLegal Law Firm Assistant v1.8.0 ile birlikte · 13.09.2026
+**ArthurMask 1.0.0** · Arthur Law Firm Assistant v1.8.0 ile birlikte · 13.09.2026
 English → [ARTHUR-MASK-EN.md](ARTHUR-MASK-EN.md)
 
 ArthurMask, müvekkil belgelerini Claude'a vermeden önce **kendi bilgisayarınızda**
@@ -12,7 +12,7 @@ yalnız maskeli metni görür; cevabı yine bilgisayarınızda gerçek adlarla W
 UDF olarak açılır.
 
 > **Önemli.** ArthurMask yalnız **Claude Desktop** ile çalışır (Windows; Mac'te Apple Silicon ve macOS 14 ya da sonrası). claude.ai
-> web sürümünde ve mobil uygulamalarda çalışmaz. ArthurLegal Project'inizi Claude
+> web sürümünde ve mobil uygulamalarda çalışmaz. Arthur Project'inizi Claude
 > Desktop'tan açmanız yeterlidir; Project'ler web ile masaüstü arasında ortaktır.
 
 > **[⬇ Kurulum dosyasını indirin (Windows, yaklaşık 1 GB)](https://github.com/beerbottle90/ArthurLegal/releases/download/arthur-mask/ArthurMask-Kurulum.exe)** · **[⬇ Mac: ArthurMask-Kurulum.dmg](https://github.com/beerbottle90/ArthurLegal/releases/download/arthur-mask/ArthurMask-Kurulum.dmg)** (Apple Silicon, macOS 14 ya da sonrası) · tıklayınca iner, GitHub hesabı gerekmez
@@ -26,7 +26,7 @@ UDF olarak açılır.
 - **Kararsız kaldığınızda:** belgede bir kişiyi veya şirketi tanıtan tek bir bilgi bile varsa ArthurMask'ten geçirin.
   Belgeyi ya da içeriğini Claude sohbetine doğrudan yapıştırmayın veya eklemeyin; o yol ArthurMask'ten geçmez.
 
-ArthurLegal Project'inizi henüz kurmadıysanız önce [KURULUM.md](KURULUM.md) dosyasındaki adımları tamamlayın.
+Arthur Project'inizi henüz kurmadıysanız önce [KURULUM.md](KURULUM.md) dosyasındaki adımları tamamlayın.
 
 ---
 
@@ -43,7 +43,7 @@ ArthurLegal Project'inizi henüz kurmadıysanız önce [KURULUM.md](KURULUM.md) 
 Belge verileriniz bilgisayarınızdan çıkmaz. Dışarı çıkan tek şey, Claude Desktop'un
 aldığı maskeli metindir. Bu metin Claude'a, yani Anthropic'e gider; Claude hesabınızın
 veri kullanımı ve saklama ayarları bu metin için de geçerlidir. Program ayrıca günde bir kez
-ArthurLegal sürüm sayfasından yalnız en son sürüm numarasını okur (belge verisi göndermez).
+Arthur sürüm sayfasından yalnız en son sürüm numarasını okur (belge verisi göndermez).
 
 ---
 
@@ -104,7 +104,7 @@ dosyadaki belgelerde aynı kişi hep aynı etiketi alır.
 ArthurMask'teki belge-1'i incele
 ```
 
-Kopyalayıp **Claude Desktop'taki ArthurLegal Project sohbetine** yapıştırın ve ne
+Kopyalayıp **Claude Desktop'taki Arthur Project sohbetine** yapıştırın ve ne
 istediğinizi ekleyin ("kira bedeli maddesini değerlendir", "cevap dilekçesi taslağı
 hazırla" gibi). **Orijinal belgeyi ayrıca sohbete eklemeyin.**
 

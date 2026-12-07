@@ -26,7 +26,7 @@ dönemsel raporlarını ve özel durum bildirimlerini EDGAR'a elektronik verir.
 - Ekler (exhibits): `EX-2` (birleşme sözleşmesi), `EX-10` (önemli sözleşmeler — material contracts), `EX-21` (bağlı ortaklık listesi)
 - Tam metin arama endeksi: **2001'den bu yana** verilen beyanlar + tüm ekleri
 
-**ArthurLegal için neden gerekli?** ABD paketinde birincil kaynak kurumsal
+**Arthur için neden gerekli?** ABD paketinde birincil kaynak kurumsal
 beyan delili sağlar: birleşme duyurusu `8-K`'ları, `10-K` risk faktörlerindeki
 antitrust/HSR (Hart-Scott-Rodino) dili, `EX-10` önemli sözleşme ekleri.
 Rekabet hukuku işlerinde karşı taraf / pazar bağlamı üretir (ABD'de işlem
@@ -258,7 +258,7 @@ Referans uygulamalar: `github.com/beerbottle90/arthurlegal-mcp/tree/master/eqanu
 2. MCP endpoint URL'sini gir (`https://<DEPLOY-FQDN>/mcp`)
 3. Auth: **None**
 4. Araçlar bağlantı sonrası otomatik keşfedilir. Tek sunucu olarak bağlarsan
-   önek connector adına göre üretilir — **sabit varsayma**. ArthurLegal MCP
+   önek connector adına göre üretilir — **sabit varsayma**. Arthur MCP
    toplayıcısına eklenirse önek orada sabitlenir (`edgar_` gibi).
 
 > ⚠️ Geçici tünel (`*.trycloudflare.com`) kullanma: adres **her yeniden

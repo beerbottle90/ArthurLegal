@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>ArthurLegal Masası</title>
+<title>Arthur Masası</title>
 <!--
-  AL Masası: ArthurLegal'in tek panelli yüzü (one app). al_masasi aracıyla açılır, Claude'da tam ekran
+  AL Masası: Arthur'un tek panelli yüzü (one app). al_masasi aracıyla açılır, Claude'da tam ekran
   çalışır. Sohbet Claude'undur (yazma kutusu altta); masa kaynakları getirir, doğrular, adımları
   gösterir ve modülleri tek panelden açar.
 
@@ -15,7 +15,7 @@
   Ortak tasarım ve kod sunucuda gömülür (sunucu/al_arayuz.py).
 
   Sohbet kaydı masanın arkasında kalır ve masa onu okuyamaz. Claude soruyu al_masada_basla ile yazar, araştırır, cevabı
-  al_masaya_yaz ile teslim eder. Bütün ArthurLegal araçları bu görünümü açar; pencereler çalışmayı, yazılan cevabı ve
+  al_masaya_yaz ile teslim eder. Bütün Arthur araçları bu görünümü açar; pencereler çalışmayı, yazılan cevabı ve
   sohbetin bitmiş turlarını tarayıcı deposunda paylaşır, ekrandaki masa (hangi pencere olursa olsun) Sohbet ekranında
   konuşmanın tamamını çizer. Bilgisayardaki kurulumda masa işi kurulumdan da okur (al_masa_durumu): Claude Desktop
   14.11.2026'dan beri pencerelerin kendiliğinden tam ekrana geçmesini reddediyor, öteki pencereler görünmeyebilir.
@@ -572,7 +572,6 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
   <div class="onizleme" aria-busy="true">
     <header class="kimlik">
       <!--AL:ARMA-->
-      <span class="marka">Arthur<span>Legal</span></span>
       <span class="ayrac" aria-hidden="true"></span>
       <span class="bolum" data-cev>Masa</span>
     </header>
@@ -616,8 +615,8 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
   EV.ozel(cevN("ArthurMask {0} indirildi; Claude Desktop, ChatGPT ve ArthurMask kapanınca kendiliğinden kurulur."), cevN("ArthurMask {0} indirildi; ChatGPT, öteki yapay zekâ uygulamaları ve ArthurMask kapanınca kendiliğinden kurulur."));
   EV.ozel(cevN("Bağlayıcıları Claude'da Customize › Connectors ekranında bir kez kurarsınız; telefonda da çalışır. Masa sunucuları ve durumlarını gösterir, araçlarını göstermez."),
     cevN("Uygulamaları ve MCP sunucularını ChatGPT'de Ayarlar › Plugins bölümünden (Apps ve MCPs sekmeleri) bir kez bağlarsınız. Masa sunucuları ve durumlarını gösterir, araçlarını göstermez."));
-  EV.ozel(cevN("ArthurLegal hangi Claude modeli ve effort ile en güvenilir sonucu verir, bu sohbet hangisiyle çalışıyor, nasıl değiştirilir."),
-    cevN("ArthurLegal'in model tavsiyesi ve ChatGPT'de modelin nasıl seçildiği."));
+  EV.ozel(cevN("Arthur hangi Claude modeli ve effort ile en güvenilir sonucu verir, bu sohbet hangisiyle çalışıyor, nasıl değiştirilir."),
+    cevN("Arthur'un model tavsiyesi ve ChatGPT'de modelin nasıl seçildiği."));
   // 24.11.2026: masanın kendi soru kutusu kalktı; soru ev sahibinin kutusuna yazılır (Claude Desktop tam ekranda
   // "Yanıtla", ChatGPT'de sohbetin kendi kutusu).
   // T015 Dosya ekle: ChatGPT'de ev sahibinin + düğmesi dosyayı OpenAI'ye gönderir.
@@ -642,7 +641,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
 
   const { ogesi, ikon, dugme, cagir, sor, baglantiAc, kopyala, sayiEki } = AL;
   const $ = (id) => document.getElementById(id);
-  const app = new App({ name: "ArthurLegal Masası", version: AL.SURUM });
+  const app = new App({ name: "Arthur Masası", version: AL.SURUM });
   const ortam = { app, duyuru: $("duyuru") };
   const BAGLAYICILAR = "https://claude.ai/customize/connectors";
   const BAGLAYICILAR_CHATGPT = "https://chatgpt.com/#settings/Connectors";
@@ -650,7 +649,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
   const MODEL = /*AL:MODEL*/;
   // Masanın her sürümünün "Yenilikler"i, üç dilde (tasarim/yenilikler.json): uzak masada da ⓘ menüsü boş kalmaz.
   const YENILIKLER = /*AL:YENILIK*/;
-  const AKISLAR = /*AL:AKIS*/;   // ArthurLegal eklentisinin iş becerileri, üç dilde (tasarim/is-akislari.json)
+  const AKISLAR = /*AL:AKIS*/;   // Arthur eklentisinin iş becerileri, üç dilde (tasarim/is-akislari.json)
 
   // Sunucunun al_masasi cevabı gelene kadar en temkinli varsayım: uzak uç, yerel modül yok.
   const DURUM = {
@@ -680,7 +679,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     { id: "hesap", ad: cevN("Hesap kartları"), simge: "hesap", bolum: cevN("Çalışma"),
       baslik: cevN("Hesap kartları"), alt: cevN("Vekâlet ücreti, yargı harcı ve gider avansı, faiz dökümü, kıdem ve ihbar tazminatı. Hesabı kod yapar; her kalem dayanağı ve resmî kaynağıyla gelir.") },
     { id: "akislar", ad: cevN("İş akışları"), simge: "liste", bolum: cevN("Çalışma"),
-      baslik: cevN("İş akışları"), alt: cevN("ArthurLegal'in hazır iş akışları: dilekçe, sözleşme incelemesi, şirket ve büro işleri. Birini seçin; Claude adım adım yürütür, cevap bu masaya gelir."),
+      baslik: cevN("İş akışları"), alt: cevN("Arthur'un hazır iş akışları: dilekçe, sözleşme incelemesi, şirket ve büro işleri. Birini seçin; Claude adım adım yürütür, cevap bu masaya gelir."),
       altKendi: cevN("Sohbet'te kaydettiğiniz kendi iş akışlarınız. Birini seçin; Claude adım adım yürütür, cevap bu masaya gelir.") },
     { id: "izleme", ad: cevN("İzleme"), simge: "takvim", bolum: cevN("Çalışma"),
       baslik: cevN("İzleme"), alt: cevN("Resmî Gazete'de ve kurum kararlarında ne çıktı: bir gün ya da son 7 gün, konu süzgeciyle; isterseniz Claude haftalık özet yazar.") },
@@ -689,7 +688,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     { id: "tapu", ad: "ArthurTapu", simge: "harita", bolum: cevN("Modüller"),
       baslik: "ArthurTapu", alt: cevN("Parseli il, ilçe, mahalle ve ada/parselle ya da yer adıyla sorgulayın; rapor ve kroki Claude'da gelir.") },
     { id: "beyin", ad: cevN("Beyin"), simge: "beyin", bolum: cevN("Modüller"),
-      baslik: cevN("Beyin"), alt: cevN("ArthurLegal Hafıza: tercihleriniz, düzeltmeleriniz ve son oturum kartlarınız bu bilgisayarda.") },
+      baslik: cevN("Beyin"), alt: cevN("Arthur Hafıza: tercihleriniz, düzeltmeleriniz ve son oturum kartlarınız bu bilgisayarda.") },
     { id: "mask", ad: "ArthurMask", simge: "maske", bolum: cevN("Modüller"),
       baslik: "ArthurMask", alt: cevN("Müvekkil belgesi Claude'a gitmeden önce bu bilgisayarda maskelenir.") },
     { id: "uyap", ad: "UYAP Dashboard", simge: "bina", bolum: cevN("Modüller"),
@@ -697,9 +696,9 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     { id: "donna", ad: "Donna", donna: true, bolum: cevN("Modüller"),
       baslik: "Donna", alt: cevN("İşlerinizi bağlı uygulamalarınızdan toplar, hatırlatır ve planlar.") },
     { id: "mcp", ad: cevN("MCP'ler"), simge: "fis", bolum: cevN("Bağlantılar"),
-      baslik: cevN("MCP'ler"), alt: cevN("Bağlı sunucularınız ve durumları: ArthurLegal ve Claude bağlayıcılarınız (Gmail, Takvim, Slack …).") },
+      baslik: cevN("MCP'ler"), alt: cevN("Bağlı sunucularınız ve durumları: Arthur ve Claude bağlayıcılarınız (Gmail, Takvim, Slack …).") },
     { id: "model", ad: cevN("Model ve effort"), simge: "ayar", bolum: cevN("Bağlantılar"),
-      baslik: cevN("Model ve effort"), alt: cevN("ArthurLegal hangi Claude modeli ve effort ile en güvenilir sonucu verir, bu sohbet hangisiyle çalışıyor, nasıl değiştirilir.") },
+      baslik: cevN("Model ve effort"), alt: cevN("Arthur hangi Claude modeli ve effort ile en güvenilir sonucu verir, bu sohbet hangisiyle çalışıyor, nasıl değiştirilir.") },
   ];
 
   // "Kimsiniz?" (T051): avukat olmayan iki kimlikte (Profesyonel, Bireysel) UYAP Dashboard sol panelde yer almaz.
@@ -727,7 +726,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
 
   function sablon(id) {
     const el = $(id).content.firstElementChild.cloneNode(true);
-    if (id === "t-arma") el.setAttribute("aria-label", cev("ArthurLegal arması"));
+    if (id === "t-arma") el.setAttribute("aria-label", cev("Arthur arması"));
     return el;
   }
 
@@ -735,7 +734,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
   // kullanıcı mesajıyla gönderir ve her not öncekinin yerini alır: masanın açık olduğu ve cevabın nereye yazılacağı her
   // notta yeniden söylenir (sohbet kaydı masanın arkasında kalır, kullanıcı cevabı ancak masada okur).
   // Teslim aracı olmayan uçta (Claude dizini profili) kural söylenmez; cevap orada sohbette kalır.
-  const MASA_ACIK = "ArthurLegal Masası: ekranda açık.";
+  const MASA_ACIK = "Arthur Masası: ekranda açık.";
   // Masa Türkçe dışında bir dildeyse Claude cevabı o dilde yazar (not Claude'a gider, Türkçe kalır).
   const DIL_NOTU = {
     az: " Masanın dili Azerbaycanca: kullanıcı başka bir dilde yazmadıkça cevabı Azerbaycanca yazın.",
@@ -745,19 +744,19 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
   // sohbete cevabın kısa özeti de yazılır. Masa hangi nedenle görünmezse görünsün cevabın özü sohbettedir; tamamı masada.
   // İlk araç (T007, 25.11.2026): metin al_arayuz.TESLIM_KURALI'nın birebir kopyasıdır, tek satırda durur; test ikisini
   // karşılaştırır (masa Python'u okuyamaz). Kuralı değiştirirken ikisini birlikte değiştirin.
-  const TESLIM_NOTU = " " + "Bu sohbette ArthurLegal Masası açıldıysa (al_masasi çağrıldıysa) kullanıcının her mesajında, soru işareti olmasa da (soru, tablo ya da belge hazırlama gibi bir istek, devam sorusu, netleştirme sorusuna verilen cevap), ilk araç çağrınız al_masada_basla olur: arthurlegal_talimat, hafiza_baslangic, al_gecmis, araştırma araçları ve arthur-uyap, arthur-tapu, arthur-mask gibi öteki sunucuların araçlarından önce ve netleştirme sorusu sormadan önce; ondan önce yalnız araç arama aracı gelebilir. Sonra araştırın, cevabın tamamını al_masaya_yaz ile teslim edin; sonra sohbete cevabın iki üç cümlelik özetini yazın ve tamamının masada olduğunu söyleyin; cevabın tamamını sohbete ikinci kez yazmayın. al_masaya_yaz hata verirse cevabın tamamını sohbete yazın. Kullanıcı dosya isterse (Word, Excel, CSV) içeriğini al_masaya_yaz'ın dosyalar alanına yazın: dosya masada açılır ve indirilir; kod ortamında ayrıca üretmeyin.";
+  const TESLIM_NOTU = " " + "Bu sohbette Arthur Masası açıldıysa (al_masasi çağrıldıysa) kullanıcının her mesajında, soru işareti olmasa da (soru, tablo ya da belge hazırlama gibi bir istek, devam sorusu, netleştirme sorusuna verilen cevap), ilk araç çağrınız al_masada_basla olur: arthurlegal_talimat, hafiza_baslangic, al_gecmis, araştırma araçları ve arthur-uyap, arthur-tapu, arthur-mask gibi öteki sunucuların araçlarından önce ve netleştirme sorusu sormadan önce; ondan önce yalnız araç arama aracı gelebilir. Sonra araştırın, cevabın tamamını al_masaya_yaz ile teslim edin; sonra sohbete cevabın iki üç cümlelik özetini yazın ve tamamının masada olduğunu söyleyin; cevabın tamamını sohbete ikinci kez yazmayın. al_masaya_yaz hata verirse cevabın tamamını sohbete yazın. Kullanıcı dosya isterse (Word, Excel, CSV) içeriğini al_masaya_yaz'ın dosyalar alanına yazın: dosya masada açılır ve indirilir; kod ortamında ayrıca üretmeyin.";
   // Uzak uçta (web, telefon, ChatGPT /openai/mcp) talimat, hafıza ve geçmiş araçları yoktur: al_arayuz.TESLIM_KURALI_UZAK.
-  const TESLIM_NOTU_UZAK = " " + "Bu sohbette ArthurLegal Masası açıldıysa (al_masasi çağrıldıysa) kullanıcının her mesajında, soru işareti olmasa da (soru, tablo ya da belge hazırlama gibi bir istek, devam sorusu, netleştirme sorusuna verilen cevap), ilk araç çağrınız al_masada_basla olur: araştırma araçları ve öteki sunucuların araçlarından önce ve netleştirme sorusu sormadan önce; ondan önce yalnız araç arama aracı gelebilir. Sonra araştırın, cevabın tamamını al_masaya_yaz ile teslim edin; sonra sohbete cevabın iki üç cümlelik özetini yazın ve tamamının masada olduğunu söyleyin; cevabın tamamını sohbete ikinci kez yazmayın. al_masaya_yaz hata verirse cevabın tamamını sohbete yazın. Kullanıcı dosya isterse (Word, Excel, CSV) içeriğini al_masaya_yaz'ın dosyalar alanına yazın: dosya masada açılır ve indirilir; kod ortamında ayrıca üretmeyin.";
+  const TESLIM_NOTU_UZAK = " " + "Bu sohbette Arthur Masası açıldıysa (al_masasi çağrıldıysa) kullanıcının her mesajında, soru işareti olmasa da (soru, tablo ya da belge hazırlama gibi bir istek, devam sorusu, netleştirme sorusuna verilen cevap), ilk araç çağrınız al_masada_basla olur: araştırma araçları ve öteki sunucuların araçlarından önce ve netleştirme sorusu sormadan önce; ondan önce yalnız araç arama aracı gelebilir. Sonra araştırın, cevabın tamamını al_masaya_yaz ile teslim edin; sonra sohbete cevabın iki üç cümlelik özetini yazın ve tamamının masada olduğunu söyleyin; cevabın tamamını sohbete ikinci kez yazmayın. al_masaya_yaz hata verirse cevabın tamamını sohbete yazın. Kullanıcı dosya isterse (Word, Excel, CSV) içeriğini al_masaya_yaz'ın dosyalar alanına yazın: dosya masada açılır ve indirilir; kod ortamında ayrıca üretmeyin.";
   // Claude Desktop açılırken bilgisayardaki sunucular araç listesine birkaç saniye geç girer (24.11.2026 ölçümü: masa
   // açılıştan 18 sn sonra istendi, Claude'un listesinde arthurlegal-yerel yoktu, masa uzaktan açıldı ve geçmiş gelmedi).
   // Masaüstündeki uzak masa her notta sonraki sorunun bilgisayardaki masaya geçmesini söyler.
-  const UZAK_MASAUSTU_NOTU = " Masa uzak ArthurLegal bağlantısından açık. Araç listenizde arthurlegal-yerel " +
+  const UZAK_MASAUSTU_NOTU = " Masa uzak Arthur bağlantısından açık. Araç listenizde arthurlegal-yerel " +
     "sunucusunun al_masada_basla aracı varsa (uygulama yeni açıldığında birkaç saniye geç gelir) sonraki soruda onu " +
     "çağırın ve bu sohbette al_masada_basla, araştırma araçları ve al_masaya_yaz için arthurlegal-yerel sunucusunu " +
     "kullanın: sorgu geçmişi, Beyin ve dosyalar yalnız oradaki masada kalıcıdır.";
   // Masa bu bilgisayardaki kurulumdan açıksa masa araçları da oradan çağrılır: cevap bu bilgisayarın geçmişine yazılır.
   const YEREL_NOTU = " Masa bu bilgisayardaki kurulumdan açık: al_masada_basla ve al_masaya_yaz araçlarını " +
-    "arthurlegal-yerel sunucusundan çağırın, uzak ArthurLegal bağlayıcısındaki aynı adlı araçları kullanmayın.";
+    "arthurlegal-yerel sunucusundan çağırın, uzak Arthur bağlayıcısındaki aynı adlı araçları kullanmayın.";
   // Devir aynı sohbette bir kez denenir. Kayıt bu sohbetin pencereleri arasında ortaktır (tarayıcı deposu); depo
   // kapalıysa kayıt tutulamaz ve kart her çağrıda çizilir, kullanıcı "Bu masayla devam et" ile çıkar.
   const DEVIR_KAYDI = "al.masa.devir";
@@ -775,8 +774,8 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
   // Devirde masa açık değildir: not, masanın açık olduğunu söyleyen önceki notun yerini alır.
   async function yonlendirmeyiBildir() {
     const not = (DURUM.yoklama
-      ? "ArthurLegal Masası bu bağlantıdan henüz açılmadı: önce bilgisayardaki kurulum deneniyor. "
-      : "ArthurLegal Masası bu bağlantıdan açılmadı: bu bilgisayarda ArthurLegal kurulu. ") +
+      ? "Arthur Masası bu bağlantıdan henüz açılmadı: önce bilgisayardaki kurulum deneniyor. "
+      : "Arthur Masası bu bağlantıdan açılmadı: bu bilgisayarda Arthur kurulu. ") +
       "arthurlegal-yerel sunucusunun al_masasi aracını çağırın ve bu sohbette masa araçlarını o sunucudan kullanın. " +
       "O araç araç listenizde yoksa uzak al_masasi aracını uzakta_kal=true ile hemen yeniden çağırın.";
     try { await app.updateModelContext({ content: [{ type: "text", text: not }] }); } catch { /* ev sahibi desteklemiyor */ }
@@ -794,7 +793,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     try { await app.updateModelContext({ content: [{ type: "text", text: not }] }); } catch { /* ev sahibi desteklemiyor */ }
   }
   // Kaynak anahtarı (T016): sohbet başına; varsayılan yalnız resmî kaynaklar, genel web kapalı. Claude'a giden not Türkçe.
-  const KAYNAK_NOTU_KAPALI = " Kaynak anahtarı: bu sohbette yalnız resmî kaynaklar (ArthurLegal araçları ve resmî siteler) kullanılır; genel web araması yapılmaz.";
+  const KAYNAK_NOTU_KAPALI = " Kaynak anahtarı: bu sohbette yalnız resmî kaynaklar (Arthur araçları ve resmî siteler) kullanılır; genel web araması yapılmaz.";
   const KAYNAK_NOTU_ACIK = " Kaynak anahtarı: bu sohbette genel web de açık; web kaynaklarını cevapta resmî kaynaklardan ayrı, \"Web kaynakları\" başlığı altında verin.";
   const kaynakNotu = () => (seciliSohbet().web ? KAYNAK_NOTU_ACIK : KAYNAK_NOTU_KAPALI);
   // Anahtar sohbetle saklanır: bu cihazda sohbet kimliğine göre, ayrıca her cevap kaydının sohbet alanında (Geçmiş'ten
@@ -875,7 +874,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
   // Geçmişin kalıcı olduğu tek yer bilgisayardaki kurulumun diskidir; hiçbir sunucuya yazılmaz. Depolar:
   //  - disk: yerel AL sunucusu al_gecmis veriyorsa bu bilgisayarın diski (ev klasöründe ~/.arthurlegal/masa-gecmisi,
   //    kurulum klasörünün dışında; 3.6.1'den beri kaldırıp yeniden kurmak da silmez, T078): oturumdan ve
-  //    ArthurLegal sürümünden bağımsız, 90 gün;
+  //    Arthur sürümünden bağımsız, 90 gün;
   //  - cihaz: yoksa (uzak bağlantı: Claude Desktop'taki uzak bağlayıcı, web, telefon) masanın tarayıcı deposu. KALICI
   //    DEĞİLDİR: Claude masa pencerelerine her sohbette yeni bir köken verir (10.11.2026 ölçümü: 14 günde 29 köken),
   //    depo yalnız aynı sohbetin pencereleri arasında ortaktır. Ekran bunu "bu sohbetin geçmişi" diye söyler ve
@@ -964,11 +963,9 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     if (telefonMu()) masa.classList.add("telefon");
     const panel = ogesi("aside", "panel");
     const ust = ogesi("div", "panel-ust");
-    const marka = ogesi("span", "marka", "Arthur");
-    marka.append(ogesi("span", null, "Legal"));
-    ust.append(sablon("t-arma"), marka);
+    ust.append(sablon("t-arma"));   // logo tek başına durur, yanında ad etiketi yok (A61)
     const nav = ogesi("nav");
-    nav.setAttribute("aria-label", cev("ArthurLegal modülleri"));
+    nav.setAttribute("aria-label", cev("Arthur modülleri"));
     let bolum = "";
     for (const e of gorunenEkranlar()) {
       if (e.bolum !== bolum) { bolum = e.bolum; nav.append(ogesi("div", "bolum-adi", bolum)); }
@@ -998,7 +995,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     mg.type = "button";
     mg.id = "model-gosterge";
     mg.onclick = () => git("model");
-    alt.append(mg, seg, ogesi("div", "surum", `ArthurLegal ${DURUM.surum}`));
+    alt.append(mg, seg, ogesi("div", "surum", `Arthur ${DURUM.surum}`));
     panel.append(ust, sohbetlerKur(), nav, alt);
 
     const icerik = ogesi("main", "icerik");
@@ -1236,8 +1233,8 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     if (!yerelGuncelleme()) {
       menuAc(b, (m) => {
         m.append(ogesi("p", null, DURUM.ortam === "uzak"
-          ? cev("Bu masa ArthurLegal sunucusunda çalışıyor; her açılışta en son sürüm gelir. Bu bilgisayardaki kurulum için kurulum sayfasına bakın.")
-          : cev("ArthurLegal kurulumu bulunamadı.")), eylemler(kurulumDugmesi()));
+          ? cev("Bu masa Arthur sunucusunda çalışıyor; her açılışta en son sürüm gelir. Bu bilgisayardaki kurulum için kurulum sayfasına bakın.")
+          : cev("Arthur kurulumu bulunamadı.")), eylemler(kurulumDugmesi()));
       });
       return;
     }
@@ -1462,11 +1459,11 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
       try { t = (await cagir(app, "al_guncelleme", { islem: "tani" })).veri || {}; } catch { /* yalnız masanın bildikleri */ }
     }
     const s = t.surumler || {};
-    const ADLAR = { al: "ArthurLegal", masa: cev("masa"), tapu: "ArthurTapu", uyap: "UYAP", mask: "ArthurMask" };
+    const ADLAR = { al: "Arthur", masa: cev("masa"), tapu: "ArthurTapu", uyap: "UYAP", mask: "ArthurMask" };
     const surumler = Object.keys(ADLAR).filter((k) => s[k]).map((k) => ADLAR[k] + " " + s[k]).join(" · ");
     const satirlar = [
-      cev("ArthurLegal sistem bilgisi"),
-      cev("Arayüz: {0}", cev("ArthurLegal Masası") + " v" + DURUM.surum + " (" + (DURUM.ortam === "masaustu" ? cev("bu bilgisayar") : cev("sunucu")) + ")"),
+      cev("Arthur sistem bilgisi"),
+      cev("Arayüz: {0}", cev("Arthur Masası") + " v" + DURUM.surum + " (" + (DURUM.ortam === "masaustu" ? cev("bu bilgisayar") : cev("sunucu")) + ")"),
     ];
     if (surumler) satirlar.push(cev("Sürümler: {0}", surumler));
     if (t.isletim_sistemi) satirlar.push(cev("İşletim sistemi: {0}", t.isletim_sistemi + (t.mimari ? " (" + t.mimari + ")" : "")));
@@ -1497,7 +1494,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
   // -- Hata bildir (T011): rapor masada hazırlanır, kullanıcının kendi posta uygulamasıyla gider. Masa hiçbir şeyi
   // kendisi göndermez: sunucu, anahtar ve yeni ağ çağrısı yok. Ekran görüntüsü yalnız masanın kendi sayfasıdır. --
   const HATA_ADRESI = "ertug@datsproject.io";
-  const HATA_KONUSU = "ArthurLegal hata bildirimi v";   // ekip aramada bulsun diye her dilde aynı
+  const HATA_KONUSU = "Arthur hata bildirimi v";   // ekip aramada bulsun diye her dilde aynı
   const MAILTO_SINIRI = 1900;   // Windows'ta çok uzun mailto bağlantısı posta uygulamasına ulaşmayabilir
   function mailtoAdresi(konu, govde, kisaltmaNotu) {
     const bas = "mailto:" + HATA_ADRESI + "?subject=" + encodeURIComponent(konu) + "&body=";
@@ -1799,7 +1796,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
   // Claude bu sohbette yerel kurulumu (arthurlegal-yerel) bildirdiyse masayı oradan yeniden açtırır.
   const INDIR = "https://github.com/beerbottle90/ArthurLegal#indir";
   const MODUL_TANITIMI = {
-    beyin: { ad: cevN("Beyin (ArthurLegal Hafıza)"), maddeler: [
+    beyin: { ad: cevN("Beyin (Arthur Hafıza)"), maddeler: [
       ["kitap", cevN("Tercihlerinizi hatırlar"), cevN("Üslubunuz ve düzeltmeleriniz her sohbette geçerli olur.")],
       ["saat", cevN("Nerede kaldığınızı bilir"), cevN("Son oturum kartı: ne yapıldı, ne kaldı, sonraki adım.")],
       ["beyin", cevN("Bu bilgisayarda durur"), cevN("Hafıza kasası bilgisayarınızda; Claude'a yalnız istediğiniz not gider.")]] },
@@ -1833,7 +1830,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
   // girmez, Claude o durumda uzak masayı açar ve nedenini söyler.
   const ARAC_MENUSU = cevN("Claude'un araç menüsünde arthurlegal-yerel'in araçları kapalı olabilir; açınca masa bu bilgisayardan açılır ve geçmiş kalıcı olur");
   function yerelMasaIstegi(id) {
-    return cev("ArthurLegal Masası'nı bu bilgisayardaki kurulumdan açın: arthurlegal-yerel sunucusunun al_masasi aracını bolum={0} ile çağırın. O araç araç listenizde yoksa (sunucu bağlı olsa da araçları kapalı olabilir) uzak masayı uzakta_kal=true ve bolum={1} ile açın ve tek cümleyle şunu söyleyin: {2}.", id, id, ARAC_MENUSU);
+    return cev("Arthur Masası'nı bu bilgisayardaki kurulumdan açın: arthurlegal-yerel sunucusunun al_masasi aracını bolum={0} ile çağırın. O araç araç listenizde yoksa (sunucu bağlı olsa da araçları kapalı olabilir) uzak masayı uzakta_kal=true ve bolum={1} ile açın ve tek cümleyle şunu söyleyin: {2}.", id, id, ARAC_MENUSU);
   }
 
   // Uzak masa, sohbette bilgisayardaki kurulum bağlıyken açıksa bunu ve çıkış yolunu söyler. devirOlmadi: devir bu
@@ -1862,10 +1859,10 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     const s = ogesi("div", "paket-serit");
     s.setAttribute("role", "alert");
     const bas = ogesi("div", "paket-baslik");
-    bas.append(ikon("uyari"), ogesi("b", null, cev("ArthurLegal paketi bu kurulumda yüklenemedi")));
+    bas.append(ikon("uyari"), ogesi("b", null, cev("Arthur paketi bu kurulumda yüklenemedi")));
     s.append(bas, ogesi("p", null, cev("{0} bu sohbette paketin tam kuralları olmadan, yalnız çekirdek kurallarla çalışıyor. Süreli bir işe başlamadan önce onarın:", EV.asistan)));
     const buyuk = (t) => t.charAt(0).toLocaleUpperCase(DIL.secili) + t.slice(1);
-    const kurulum = a.kurulum || cev("güncel ArthurLegal kurulumunu yeniden çalıştırıp en az bir asistan paketi seçin");
+    const kurulum = a.kurulum || cev("güncel Arthur kurulumunu yeniden çalıştırıp en az bir asistan paketi seçin");
     const ol = ogesi("ol", "adim-listesi");
     if (a.kapat_ac) ol.append(ogesi("li", null, buyuk(a.kapat_ac) + "."), ogesi("li", null, cev("Sorun sürerse {0}.", kurulum)));
     else ol.append(ogesi("li", null, buyuk(kurulum) + "."));
@@ -1896,21 +1893,21 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     const satir = ogesi("div", "satir");
     const ac = dugme(cev("Masayı bu bilgisayarda aç"), { sinif: "birincil", simge: "dis" });
     ac.onclick = () => claudeaSor(yerelMasaIstegi(id), null);
-    const indir = dugme(cev("ArthurLegal'i indir"), { sinif: yerel === false ? "birincil" : "", simge: "dis" });
+    const indir = dugme(cev("Arthur'u indir"), { sinif: yerel === false ? "birincil" : "", simge: "dis" });
     indir.onclick = () => baglantiAc(app, INDIR, ortam.duyuru);
     if (yerel) satir.append(ac);
     else if (yerel === false) satir.append(indir);
     else satir.append(ac, indir);
     const not = yerel
-      ? cev("{0} bu bilgisayardaki ArthurLegal kurulumunda çalışıyor. Bu masa uzak bağlantıdan açıldı; düğme masayı kurulumun kendi bağlantısıyla (arthurlegal-yerel) yeniden açar.", t.ad)
-      : cev("{0} yalnız ArthurLegal'in kurulu olduğu bilgisayarda çalışır; müvekkil verisi bu yüzden buluta çıkmaz. {1}", t.ad, yerel === false ? cev("Web'de ve telefonda mevzuat, içtihat ve kurul kararları ekranları çalışır.")
+      ? cev("{0} bu bilgisayardaki Arthur kurulumunda çalışıyor. Bu masa uzak bağlantıdan açıldı; düğme masayı kurulumun kendi bağlantısıyla (arthurlegal-yerel) yeniden açar.", t.ad)
+      : cev("{0} yalnız Arthur'un kurulu olduğu bilgisayarda çalışır; müvekkil verisi bu yüzden buluta çıkmaz. {1}", t.ad, yerel === false ? cev("Web'de ve telefonda mevzuat, içtihat ve kurul kararları ekranları çalışır.")
           : cev("Bilgisayardaysanız masayı kurulumun kendi bağlantısıyla açın; kurulu değilse indirin."));
     kesit.append(satir, bilgi(not));
     ekran.append(izgara, kesit);
   }
 
   function kuruluDegil(ekran, ne) {
-    ekran.append(bilgi(cev("{0} bu kurulumda seçilmemiş. ArthurLegal kurulumunu yeniden çalıştırıp modül ekranında işaretleyebilirsiniz.", ne)));
+    ekran.append(bilgi(cev("{0} bu kurulumda seçilmemiş. Arthur kurulumunu yeniden çalıştırıp modül ekranında işaretleyebilirsiniz.", ne)));
   }
 
   async function modulAc(modul, dugmeEl) {
@@ -1984,7 +1981,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
       web.setAttribute("aria-pressed", String(acik));
       web.replaceChildren(ikon(acik ? "onay" : "carpi"), ogesi("span", null, acik ? cev("Genel web: açık") : cev("Genel web: kapalı")));
       web.title = acik ? cev("Bu sohbette web kaynakları da kullanılır; cevapta ayrı grupta görünür.")
-        : cev("Bu sohbette yalnız ArthurLegal araçlarının kaynakları ve resmî siteler kullanılır; genel web kapalı. Açmak için tıklayın.");
+        : cev("Bu sohbette yalnız Arthur araçlarının kaynakları ve resmî siteler kullanılır; genel web kapalı. Açmak için tıklayın.");
     };
     web.onclick = () => {
       const s = seciliSohbet();
@@ -2021,7 +2018,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
       : cev("Karar ya da mevzuat PDF'i gibi müvekkil bilgisi taşımayan dosyaları Claude'un Yanıtla (Reply) kutusundaki + ile ya da sürükleyerek ekleyin; bu dosyalar Claude'a gönderilir.")));
     oteki.append(otekiYazi);
     panel.replaceChildren(mask, oteki);
-    if (d === "masaustu") panel.append(ogesi("p", "not", cev("ArthurMask yalnız ArthurLegal'in kurulu olduğu bilgisayardaki masada açılır; düğme ne yapacağınızı gösterir.")));
+    if (d === "masaustu") panel.append(ogesi("p", "not", cev("ArthurMask yalnız Arthur'un kurulu olduğu bilgisayardaki masada açılır; düğme ne yapacağınızı gösterir.")));
   }
   // Salt okunur: Claude'un bildirdiği model (DURUM.model), effort'u masa göremez; tahmin yok.
   function modelSatiriYenile() {
@@ -2048,7 +2045,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
   }
 
   // ---- İş akışları ----
-  // ArthurLegal eklentisinin iş becerileri alanlarına göre. Liste kısaltılmaz: arama ve alan süzgeci yalnız daraltır.
+  // Arthur eklentisinin iş becerileri alanlarına göre. Liste kısaltılmaz: arama ve alan süzgeci yalnız daraltır.
   // "Başlat" işi Claude'a mesajla gönderir (masa beceri çalıştıramaz); Claude beceriyi ya da bilgisayardaki
   // kurulumun bilgi dosyasındaki adımları izler, eksik bilgiyi sorar ve cevabı masaya yazar.
   let akisAlani = "";
@@ -2060,7 +2057,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     const [ad, ne] = akisMetni(a);
     dugmeEl.disabled = true;
     const gitti = await claudeaSor(
-      cev("ArthurLegal iş akışını başlat: {0} ({1}). {2} Bu iş akışının adımlarını izleyin: beceri yüklüyse onu kullanın, değilse arthurlegal_bilgi_ara ile “{1}” arayıp bilgi dosyasındaki adımları uygulayın. Başlamadan önce eksik bilgileri bana seçenekli sorularla sorun.", ad, a.id, ne),
+      cev("Arthur iş akışını başlat: {0} ({1}). {2} Bu iş akışının adımlarını izleyin: beceri yüklüyse onu kullanın, değilse arthurlegal_bilgi_ara ile “{1}” arayıp bilgi dosyasındaki adımları uygulayın. Başlamadan önce eksik bilgileri bana seçenekli sorularla sorun.", ad, a.id, ne),
       cev("İş akışı başlatıldı: {0}", ad));
     dugmeEl.disabled = false;
     if (gitti) dugmeEl.lastElementChild.textContent = cev("Gönderildi");
@@ -2094,7 +2091,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
 
   async function akislarimCiz(kap) {
     if (gecmisDeposu() !== "disk") {
-      kap.append(bilgi(cev("Kendi iş akışlarınızı kaydetmek için masayı bilgisayarınızdaki ArthurLegal'den açın; bu masada kalıcı bir yer yok.")));
+      kap.append(bilgi(cev("Kendi iş akışlarınızı kaydetmek için masayı bilgisayarınızdaki Arthur'dan açın; bu masada kalıcı bir yer yok.")));
       return;
     }
     const { veri } = await cagir(app, "al_gecmis", { islem: "listele", kategori: "akis", en_fazla: 200 }).catch(() => ({}));
@@ -2114,7 +2111,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
         const { veri: v } = await cagir(app, "al_gecmis", { islem: "getir", id: k.id }).catch(() => ({}));
         const s = (v && v.kayit && v.kayit.sorgu) || {};
         const plan = Array.isArray(s.plan) && s.plan.length ? cev("\nÖnceki plan: {0}", s.plan.join(" → ")) : "";
-        await claudeaSor(cev("ArthurLegal kayıtlı iş akışım: {0}\n\n{1}{2}", k.baslik, s.metin || ozet, plan), cev("İş akışı başlatıldı: {0}", k.baslik));
+        await claudeaSor(cev("Arthur kayıtlı iş akışım: {0}\n\n{1}{2}", k.baslik, s.metin || ozet, plan), cev("İş akışı başlatıldı: {0}", k.baslik));
         bas.disabled = false;
       };
       sil.onclick = async () => {
@@ -2156,7 +2153,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     const sayac = ogesi("div", "kunye");
     const liste = ogesi("div");
     ekran.append(ust, sayac, liste,
-      bilgi(cev("Başlat, işi Claude'a gönderir; Claude adımları yürütür, eksik bilgiyi sorar ve cevabı bu masaya yazar. Bilgisayarınızda ArthurLegal kuruluysa iş akışının ayrıntılı adımları oradan okunur.")));
+      bilgi(cev("Başlat, işi Claude'a gönderir; Claude adımları yürütür, eksik bilgiyi sorar ve cevabı bu masaya yazar. Bilgisayarınızda Arthur kuruluysa iş akışının ayrıntılı adımları oradan okunur.")));
 
     function listeyiCiz() {
       liste.replaceChildren();
@@ -2343,7 +2340,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
       e.preventDefault();
       const k = ozKonu.value.trim();
       if (!k) { ozKonu.focus(); return; }
-      claudeaSor(cev("ArthurLegal haftalık izleme özeti: “{0}”. Son 7 günün Resmî Gazete fihristini (tr_resmi_gazete_fihrist, her gün) ve ilgili kurumların son kararlarını (tr_kurum_karari_ara; kurumlar: {1}) tarayın; ilgili her kalemi künyesi ve resmî bağlantısıyla, bir cümlelik önemiyle yazın. İlgili kalem yoksa bunu açıkça söyleyin.", k, ISTEK.BILGI.map((x) => x.anahtar).join(", ")),
+      claudeaSor(cev("Arthur haftalık izleme özeti: “{0}”. Son 7 günün Resmî Gazete fihristini (tr_resmi_gazete_fihrist, her gün) ve ilgili kurumların son kararlarını (tr_kurum_karari_ara; kurumlar: {1}) tarayın; ilgili her kalemi künyesi ve resmî bağlantısıyla, bir cümlelik önemiyle yazın. İlgili kalem yoksa bunu açıkça söyleyin.", k, ISTEK.BILGI.map((x) => x.anahtar).join(", ")),
         cev("Haftalık izleme özeti istendi: {0}", k));
     };
     oz.append(ozForm);
@@ -3423,7 +3420,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
   }
 
   // ---- Çalışma akışı ----
-  // Bütün ArthurLegal araçları masayı açar ve her pencere bir rol üstlenir: masa (al_masasi), basla (al_masada_basla:
+  // Bütün Arthur araçları masayı açar ve her pencere bir rol üstlenir: masa (al_masasi), basla (al_masada_basla:
   // soru masada, çalışma başlar), adim (araştırma aracı: çalışmaya bir satır), teslim (al_masaya_yaz: cevap). Pencereler
   // aynı kaynaktan açıldığı için çalışmayı tarayıcı deposunda paylaşır; ekrandaki pencere (eskiden hep en yenisi; 14.11.2026'dan
   // beri çoğu zaman kullanıcının tam ekrana aldığı ilk masa) Sohbet ekranında soruyu, adımları ve gelirse cevabı çizer.
@@ -3839,7 +3836,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
   // Adımın Türkçe adı ve aranan şey: "İçtihat aranıyor: “yeni malik …”".
   const ULKE = { tr: cevN("Türkiye"), eu: "AB", de: cevN("Almanya"), az: cevN("Azerbaycan"), uk: cevN("Birleşik Krallık"), nl: cevN("Hollanda"),
     pl: cevN("Polonya"), at: cevN("Avusturya"), ie: cevN("İrlanda"), fi: cevN("Finlandiya"), es: cevN("İspanya"), fr: cevN("Fransa"), jp: cevN("Japonya"), gleif: cevN("Tüzel kişi (LEI)"),
-    scholar: cevN("Doktrin"), contracts: cevN("Sözleşme emsali"), tkgm: cevN("Tapu"), hafiza: cevN("Hafıza"), arthurlegal: "ArthurLegal",
+    scholar: cevN("Doktrin"), contracts: cevN("Sözleşme emsali"), tkgm: cevN("Tapu"), hafiza: cevN("Hafıza"), arthurlegal: "Arthur",
     hesap: cevN("Hesap") };
   const ADIM_ADI = {
     tr_hukuk_arastirma_rehberi: cevN("Araştırma yolu belirleniyor"), tr_kurum_listesi: cevN("Kurumlar listeleniyor"),
@@ -3853,7 +3850,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     tr_resmi_gazete_tara: cevN("Resmî Gazete taranıyor"), tr_resmi_gazete_fihrist: cevN("Resmî Gazete fihristi açılıyor"),
     tr_resmi_gazete_getir: cevN("Resmî Gazete metni açılıyor"), tr_semantik_ara: cevN("Arşivde anlam araması"),
     tr_belge_getir: cevN("Belge açılıyor"), tr_spk_bulten_icinde_ara: cevN("SPK bülteninde aranıyor"),
-    status: cevN("Kaynakların durumu yoklanıyor"), arthurlegal_talimat: cevN("ArthurLegal talimatı yükleniyor"),
+    status: cevN("Kaynakların durumu yoklanıyor"), arthurlegal_talimat: cevN("Arthur talimatı yükleniyor"),
     arthurlegal_bilgi_ara: cevN("Bilgi dosyalarında aranıyor"), arthurlegal_bilgi_getir: cevN("Bilgi dosyası okunuyor"),
     arthurlegal_durum: cevN("Kurulum durumu okunuyor"), hafiza_baslangic: cevN("Hafıza yükleniyor"), hafiza_ara: cevN("Hafızada aranıyor"),
     hafiza_getir: cevN("Hafıza notu okunuyor"), hafiza_yaz: cevN("Hafızaya yazılıyor"), hafiza_oturum_karti: cevN("Oturum kartı yazılıyor"),
@@ -3868,7 +3865,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
   function adimMetni(arac, g) {
     const bilgi = aracBilgisi();
     const on = ULKE[arac.split("_")[0]];
-    const ad = ADIM_ADI[arac] || (on ? `${on}: ` : "") + ((bilgi.tool && bilgi.tool.title) || arac || cev("ArthurLegal aracı"));
+    const ad = ADIM_ADI[arac] || (on ? `${on}: ` : "") + ((bilgi.tool && bilgi.tool.title) || arac || cev("Arthur aracı"));
     g = g && typeof g === "object" ? g : {};
     if (g.madde_no || g.madde) {
       const no = [].concat(g.madde_no || g.madde).join(", ");
@@ -3976,17 +3973,15 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     masaKuruldu = false;
     const kart = ogesi("article", "kart");
     const ust = ogesi("header", "kimlik");
-    const marka = ogesi("span", "marka", "Arthur");
-    marka.append(ogesi("span", null, "Legal"));
     const tur = KARTLI[ARAC];
-    ust.append(sablon("t-arma"), marka, Object.assign(ogesi("span", "ayrac"), { ariaHidden: "true" }),
+    ust.append(sablon("t-arma"), Object.assign(ogesi("span", "ayrac"), { ariaHidden: "true" }),
       ogesi("span", "bolum", tur === "madde" ? cev("Mevzuat") : tur === "ictihat" ? cev("İçtihat") : cev("Araştırma")));
     kart.append(ust);
     if (tur && ADIM_SONUC && !yalnizSerit) kart.append(tur === "madde" ? KART.madde(ADIM_SONUC, ortam) : KART.ictihat(ADIM_SONUC, ortam));
     else {
       const serit = ogesi("div", "serit");
       serit.append(adimSatiri(ADIM ? ADIM.durum : "suruyor",
-        ADIM ? [ADIM.baslik, ADIM.ozet].filter(Boolean).join(" · ") : cev("ArthurLegal aracı çalışıyor…")));
+        ADIM ? [ADIM.baslik, ADIM.ozet].filter(Boolean).join(" · ") : cev("Arthur aracı çalışıyor…")));
       kart.append(serit);
     }
     $("kok").replaceChildren(kart);
@@ -4072,7 +4067,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
   // Claude'a bırakma: çözücünün anlamadığı ya da yorum isteyen soru sohbete gider, masa kaynağı yine gösterir.
   function claudeaBirak(kap, q, yazi = cev("Claude'a sor"), birincil = false) {
     const b = dugme(yazi, { sinif: birincil ? "birincil" : "kucuk", simge: "sohbet" });
-    b.onclick = () => claudeaSor(cev("ArthurLegal araçlarıyla (mevzuat ve kurum kararları) bul, maddeyi resmî metinden getir ve künyeleri birebir kullan: {0}", q), `Claude: ${q}`);
+    b.onclick = () => claudeaSor(cev("Arthur araçlarıyla (mevzuat ve kurum kararları) bul, maddeyi resmî metinden getir ve künyeleri birebir kullan: {0}", q), `Claude: ${q}`);
     kap.append(b);
   }
 
@@ -4166,8 +4161,8 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     gib: cevN("Özelge bağlayıcı değildir; idarenin görüşüdür."),
     tbmm: cevN("Kanun teklifi ve komisyon raporu yürürlükte değildir; yürürlük yalnız Resmî Gazete'den okunur."),
     aihm_ceviri: cevN("Adalet Bakanlığının Türkçe çevirisidir; bağlayıcı metin HUDOC'taki İngilizce ya da Fransızca metindir."),
-    reklam_kurulu: cevN("Kurulun arama sayfası yok: toplantı bültenleri ArthurLegal yerel indeksinde aranır; en yeni bülten indekse sonradan girer."),
-    ibk: cevN("Yalnız Resmî Gazete'de yayımlanmış içtihadı birleştirme kararları; dizin ArthurLegal yerel indeksindedir, dizinde olmaması kararın olmadığı demek değildir."),
+    reklam_kurulu: cevN("Kurulun arama sayfası yok: toplantı bültenleri Arthur yerel indeksinde aranır; en yeni bülten indekse sonradan girer."),
+    ibk: cevN("Yalnız Resmî Gazete'de yayımlanmış içtihadı birleştirme kararları; dizin Arthur yerel indeksindedir, dizinde olmaması kararın olmadığı demek değildir."),
     hsk: cevN("Kurulun yayımladığı anonimleştirilmiş seçkidir, tam arşiv değildir."),
     etik_kurulu: cevN("Kurulun yayımladığı seçkidir, tam arşiv değildir."),
   };
@@ -4299,7 +4294,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     adimlar.ekle("").tamam(cev("İstek: {0}", ISTEK.ozet(c)));
     // Yalnız yerel indeksle aranan kaynak konusuz liste vermez: kaynağı boşuna çağırmadan konu istenir.
     if (yalnizYerel(c.kurum) && !c.konu) {
-      adimlar.ekle("").uyar(cev("{0} ArthurLegal yerel indeksinde konuyla aranır; isteğe bir konu ekleyin, örneğin “{1}”.",
+      adimlar.ekle("").uyar(cev("{0} Arthur yerel indeksinde konuyla aranır; isteğe bir konu ekleyin, örneğin “{1}”.",
         c.kurum_adi, c.kurum === "ibk" ? "İBK faiz" : `${c.kurum_adi} aldatıcı reklam`));
       sonuc.append(...kurumUyarisi(c));
       if (KURUM_NOTU[c.kurum]) sonuc.append(bilgi(cevVeri(KURUM_NOTU[c.kurum])));
@@ -4310,7 +4305,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     try {
       // SPK kararları haftalık bültenlerde: konu verildiyse bülten arşivinde anlamca aranır.
       if (!(c.kurum === "spk" && c.konu)) {
-        const a = adimlar.ekle(yalnizYerel(c.kurum) ? cev("{0} ArthurLegal yerel indeksinde aranıyor…", c.kurum_adi)
+        const a = adimlar.ekle(yalnizYerel(c.kurum) ? cev("{0} Arthur yerel indeksinde aranıyor…", c.kurum_adi)
           : cev("{0} resmî listesinden getiriliyor…", c.kurum_adi));
         const r = await kurumCanli(c);
         liste = r.liste;
@@ -4333,7 +4328,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
       }
     } catch (e) {
       const bos = e instanceof KaynakYok && e.veri.error_code === "INDEX_EMPTY";
-      adimlar.ekle("").hata(bos ? cev("{0}: ArthurLegal yerel dizini bu kaynak için henüz dolmadı.", c.kurum_adi)
+      adimlar.ekle("").hata(bos ? cev("{0}: Arthur yerel dizini bu kaynak için henüz dolmadı.", c.kurum_adi)
         : c.kurum === "ibk" ? cev("İçtihadı birleştirme kararları getirilemedi.") : cev("{0} kararları getirilemedi.", c.kurum_adi));
       sonuc.append(...kurumUyarisi(c));
       if (KURUM_NOTU[c.kurum]) sonuc.append(bilgi(cevVeri(KURUM_NOTU[c.kurum])));
@@ -4346,7 +4341,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     const alt = ogesi("div", "alt-satir");
     const ey = ogesi("div", "eylemler");
     claudeaBirak(ey, q);
-    const kanalYazi = kanal !== "canlı" ? cev("ArthurLegal arşivi") : yalnizYerel(c.kurum) ? cev("ArthurLegal yerel indeksi") : cev("resmî liste, canlı");
+    const kanalYazi = kanal !== "canlı" ? cev("Arthur arşivi") : yalnizYerel(c.kurum) ? cev("Arthur yerel indeksi") : cev("resmî liste, canlı");
     alt.append(ogesi("span", "zaman", `${cevVeri(c.kurum_adi)} · ${kanalYazi}`), ey);
     kap.append(alt);
     sonuc.append(kap);
@@ -4812,7 +4807,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
       ust.append(bk, KART.durumRozeti(dogru, atiflar.length));
       const kontrol = dugme(cev("Cümleleri Claude'a kontrol ettir"), { simge: "sohbet" });
       kontrol.onclick = () => claudeaSor(
-        cev("ArthurLegal atıf teyidi: aşağıdaki cümlelerdeki madde atıflarının içeriği maddenin başlığı ve metniyle örtüşüyor mu? Her maddeyi tr_mevzuat_madde_getir ile çek, atfı citation alanıyla birebir yaz, uyuşmayanı açıkça belirt.\n\n{0}", atiflar.map((a, i) => `${i + 1}. [${kanunAdi(a.kanun)} m. ${a.madde}] … ${a.cumle} …`).join("\n")),
+        cev("Arthur atıf teyidi: aşağıdaki cümlelerdeki madde atıflarının içeriği maddenin başlığı ve metniyle örtüşüyor mu? Her maddeyi tr_mevzuat_madde_getir ile çek, atfı citation alanıyla birebir yaz, uyuşmayanı açıkça belirt.\n\n{0}", atiflar.map((a, i) => `${i + 1}. [${kanunAdi(a.kanun)} m. ${a.madde}] … ${a.cumle} …`).join("\n")),
         cev("Atıf teyidi: {0} atfın içerik uyumu Claude'a soruldu", atiflar.length), { metinSaklanmaz: true });
       kap.append(ust, tablo, bilgi(cev("Numaraların doğruluğu burada kontrol edildi. Maddeye yüklenen içeriğin (hakkın sahibi, şart, süre) metinle örtüşmesini Claude'a kontrol ettirebilirsiniz; bu, atıfların geçtiği cümleleri sohbete gönderir. Müvekkil bilgisi varsa önce ArthurMask'ten geçirin.")));
       const alt = ogesi("div", "alt-satir");
@@ -4875,7 +4870,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
         kap.append(KART.ictihat(veri, ortam));
         sonuc.append(kap);
         const derin = dugme(cev("Claude'a derin araştırma yaptır"), { simge: "sohbet" });
-        derin.onclick = () => claudeaSor(cev("ArthurLegal ile şu konuda içtihat araştırması yap; kararları künyeleriyle birebir ver: {0}", q), cev("İçtihat araştırması: {0}", q));
+        derin.onclick = () => claudeaSor(cev("Arthur ile şu konuda içtihat araştırması yap; kararları künyeleriyle birebir ver: {0}", q), cev("İçtihat araştırması: {0}", q));
         sonuc.append(derin);
         gecmiseEkle(cev("İçtihat: “{0}”", q), [["tamam", cev("{0} tarandı", yer)], [n ? "tamam" : "uyar", n ? cev("{0} karar listelendi", n) : cev("Sonuç yok")]],
           { kategori: "ictihat", tur: "ictihat", sorgu: { q, mahkeme, daire: daire.value.trim(), sayi: Number(sayi.value) },
@@ -4934,7 +4929,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
 
   CIZIM.hesap = (ekran) => {
     if (!HESAP_ARACLARI.every((a) => DURUM.yetenekler.has(a))) {
-      ekran.append(bilgi(cev("Hesap kartları bu bağlantıda yok. Avukatlık asgari ücreti, yargı harcı ve gider avansı ArthurLegal'in kendi bağlantısında (arthurlegal-mcp) hesaplanır; Claude'a sorarsanız aynı araçlarla hesaplatır.")));
+      ekran.append(bilgi(cev("Hesap kartları bu bağlantıda yok. Avukatlık asgari ücreti, yargı harcı ve gider avansı Arthur'un kendi bağlantısında (arthurlegal-mcp) hesaplanır; Claude'a sorarsanız aynı araçlarla hesaplatır.")));
       return;
     }
     const kartlar = HESAP_KARTLARI.filter((k) => DURUM.yetenekler.has(k[2]));
@@ -5328,14 +5323,14 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     const satir = ogesi("div", "satir");
     const ac = dugme(cev("Masayı bu bilgisayarda aç"), { sinif: "birincil", simge: "dis" });
     ac.onclick = () => claudeaSor(yerelMasaIstegi("gecmis"), null);
-    const indir = dugme(cev("ArthurLegal'i indir"), { sinif: yerel === false ? "birincil" : "", simge: "dis" });
+    const indir = dugme(cev("Arthur'u indir"), { sinif: yerel === false ? "birincil" : "", simge: "dis" });
     indir.onclick = () => baglantiAc(app, INDIR, ortam.duyuru);
     if (yerel) satir.append(ac);
     else if (yerel === false) satir.append(indir);
     else satir.append(ac, indir);
     kesit.append(satir, bilgi(yerel
-      ? cev("Eski sorgularınız bu bilgisayardaki ArthurLegal kurulumunda, 90 gün boyunca durur. Düğme masayı kurulumun kendi bağlantısıyla (arthurlegal-yerel) açar; geçmişiniz orada. Düğme işe yaramazsa Claude'un araç menüsünde arthurlegal-yerel'in araçlarını açın.")
-      : cev("Sorgu geçmişi, ArthurLegal'in kurulu olduğu bilgisayarda 90 gün tutulur ve oradaki masada her sohbette görünür; sorgularınız bu yüzden buluta çıkmaz. {0}", yerel === false ? cev("Web'de ve telefonda geçmiş yalnız açık sohbet boyunca durur.")
+      ? cev("Eski sorgularınız bu bilgisayardaki Arthur kurulumunda, 90 gün boyunca durur. Düğme masayı kurulumun kendi bağlantısıyla (arthurlegal-yerel) açar; geçmişiniz orada. Düğme işe yaramazsa Claude'un araç menüsünde arthurlegal-yerel'in araçlarını açın.")
+      : cev("Sorgu geçmişi, Arthur'un kurulu olduğu bilgisayarda 90 gün tutulur ve oradaki masada her sohbette görünür; sorgularınız bu yüzden buluta çıkmaz. {0}", yerel === false ? cev("Web'de ve telefonda geçmiş yalnız açık sohbet boyunca durur.")
           : cev("Bilgisayardaysanız masayı kurulumun kendi bağlantısıyla açın; kurulu değilse indirin."))));
     return kesit;
   }
@@ -5345,7 +5340,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     const depo = gecmisDeposu();
     const ORTAK = cev(" Atıf teyidinde yapıştırdığınız metin değil, yalnız bulunan atıflar saklanır. UYAP işleri geçmişe yazılmaz.");
     ekran.append(ogesi("p", "kapsam-notu", {
-      disk: cev("Bu bilgisayarda tutulur ve 90 gün sonra kendiliğinden silinir; hiçbir sunucuya gönderilmez. Yeni sohbette ve ArthurLegal güncellendiğinde de durur.{0}", ORTAK),
+      disk: cev("Bu bilgisayarda tutulur ve 90 gün sonra kendiliğinden silinir; hiçbir sunucuya gönderilmez. Yeni sohbette ve Arthur güncellendiğinde de durur.{0}", ORTAK),
       cihaz: cev("Bu masa uzak bağlantıdan açıldı: burada yalnız bu sohbette yaptığınız işler görünür, yeni sohbette liste boş başlar. Hiçbir sunucuya gönderilmez.{0}", ORTAK),
       pencere: cev("Bu pencerede tarayıcı deposu kapalı: geçmiş yalnız pencere açıkken durur ve hiçbir yere yazılmaz."),
     }[depo]));
@@ -5591,7 +5586,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
       if (a.metinde) s.append(ogesi("div", "kunye", cev("Metninde arandı; liste Resmî Gazete tarihine göre, ilgiye göre değil.")));
       for (const m of a.liste || []) s.append(mevzuatSatiri(m));
     } else if (k.tur === "kurum") {
-      s.append(ogesi("div", "kunye", [a.istek && cev("İstek: {0}", a.istek), a.kanal === "arşiv" ? cev("ArthurLegal arşivi") : cev("resmî liste")].filter(Boolean).join(" · ")));
+      s.append(ogesi("div", "kunye", [a.istek && cev("İstek: {0}", a.istek), a.kanal === "arşiv" ? cev("Arthur arşivi") : cev("resmî liste")].filter(Boolean).join(" · ")));
       for (const v of a.liste || []) s.append(kararSatiri(v));
     } else if (k.tur === "madde" && a.veri) {
       s.append(KART.madde(a.veri, ortam));
@@ -5665,7 +5660,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     const d = modulDurumu("tapu");
     // Tapu araçları bu uçta yoksa (Claude dizinindeki sürüm) form Claude'a yapamayacağı bir iş bırakmasın.
     if (d === "masaustu") {
-      ekran.append(bilgi(cev("ArthurTapu bu bağlantıda yok. Parsel sorgusu ArthurLegal kurulumunda ve ArthurLegal'in kendi bağlantısında çalışır.")));
+      ekran.append(bilgi(cev("ArthurTapu bu bağlantıda yok. Parsel sorgusu Arthur kurulumunda ve Arthur'un kendi bağlantısında çalışır.")));
       return;
     }
     const form = ogesi("form", "form");
@@ -5679,7 +5674,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
       e.preventDefault();
       const m = yer.value.trim();
       if (!m) return;
-      claudeaSor(cev("ArthurLegal Tapu: {0} parselini getir; parsel raporu ve kroki ile.", m), cev("Parsel: {0}", m));
+      claudeaSor(cev("ArthurTapu: {0} parselini getir; parsel raporu ve kroki ile.", m), cev("Parsel: {0}", m));
     };
     ekran.append(form);
     if (DURUM.ortam === "masaustu" && d === "hazir") {
@@ -5692,7 +5687,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
         const m = yer.value.trim();
         if (!m) { yer.focus(); ortam.duyuru.textContent = cev("Önce yer ve ada/parseli yazın."); return; }
         const k = Number.parseInt(kat.value, 10);
-        claudeaSor(cev("ArthurLegal Tapu: {0} parselini getir ve arazi_3d ile çevre binalarla tahmini 3D görünümünü üret{1}. Araç çıktısındaki uyari_3d metnini aynen ilet; arayuzde_ac bağlantısı varsa onu ver.", m, k >= 1 && k <= 80 ? cev("; parseldeki bina {0} katlı", k) : cev("; kat sayısını söylemedim, parseldeki bina için kat uydurma")), cev("Tahmini 3D: {0}", m));
+        claudeaSor(cev("ArthurTapu: {0} parselini getir ve arazi_3d ile çevre binalarla tahmini 3D görünümünü üret{1}. Araç çıktısındaki uyari_3d metnini aynen ilet; arayuzde_ac bağlantısı varsa onu ver.", m, k >= 1 && k <= 80 ? cev("; parseldeki bina {0} katlı", k) : cev("; kat sayısını söylemedim, parseldeki bina için kat uydurma")), cev("Tahmini 3D: {0}", m));
       };
       const ac = dugme(cev("Tapu arayüzünü aç"), { simge: "dis" });
       ac.onclick = () => modulAc("tapu", ac);
@@ -5700,7 +5695,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
       s3.append(alan(cev("Parseldeki binanın kat sayısı (isteğe bağlı)"), kat, "alan dar"), uc, ac);
       ekran.append(s3, bilgi(UYARI_3D));
     } else if (d === "kurulu-degil") {
-      kuruluDegil(ekran, cev("ArthurLegal Tapu"));
+      kuruluDegil(ekran, cev("ArthurTapu"));
     }
   };
 
@@ -5708,7 +5703,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
   CIZIM.beyin = (ekran) => {
     const d = modulDurumu("beyin");
     if (d === "masaustu") return masaustuTanitimi(ekran, "beyin");
-    if (d === "kurulu-degil") return kuruluDegil(ekran, cev("ArthurLegal Hafıza"));
+    if (d === "kurulu-degil") return kuruluDegil(ekran, cev("Arthur Hafıza"));
     const form = ogesi("form", "form");
     const q = girdi("text", cev("kira tespiti davası tercihlerim"));
     const satir = ogesi("div", "satir");
@@ -5718,13 +5713,13 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     form.append(satir);
     form.onsubmit = (e) => {
       e.preventDefault();
-      if (q.value.trim()) claudeaSor(cev("ArthurLegal Hafıza'da ara ve bulduklarını kaynak notlarıyla göster: {0}", q.value.trim()), cev("Hafıza: {0}", q.value.trim()));
+      if (q.value.trim()) claudeaSor(cev("Arthur Hafıza'da ara ve bulduklarını kaynak notlarıyla göster: {0}", q.value.trim()), cev("Hafıza: {0}", q.value.trim()));
     };
     const izgara = ogesi("div", "izgara");
     for (const [s, b, n, m] of [
-      ["beyin", cev("Son oturum kartım"), cev("En son nerede kalmıştık?"), cev("ArthurLegal Hafıza'dan son oturum kartımı ve açık işleri göster.")],
-      ["onay", cev("Bu oturumu kaydet"), cev("Ne yapıldı, ne kaldı, sonraki adım."), cev("Bu oturumun kartını ArthurLegal Hafıza'ya yaz: ne yapıldı, neden, açık kalan, sonraki adım. Yazmadan önce bana göster.")],
-      ["kitap", cev("Tercihlerim"), cev("Üslup ve düzeltmeleriniz."), cev("ArthurLegal Hafıza'daki tercihlerimi ve düzeltmelerimi listele.")],
+      ["beyin", cev("Son oturum kartım"), cev("En son nerede kalmıştık?"), cev("Arthur Hafıza'dan son oturum kartımı ve açık işleri göster.")],
+      ["onay", cev("Bu oturumu kaydet"), cev("Ne yapıldı, ne kaldı, sonraki adım."), cev("Bu oturumun kartını Arthur Hafıza'ya yaz: ne yapıldı, neden, açık kalan, sonraki adım. Yazmadan önce bana göster.")],
+      ["kitap", cev("Tercihlerim"), cev("Üslup ve düzeltmeleriniz."), cev("Arthur Hafıza'daki tercihlerimi ve düzeltmelerimi listele.")],
     ]) {
       const k = ogesi("button", "eylem-karti");
       k.type = "button";
@@ -5788,7 +5783,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     const d = modulDurumu("uyap");
     if (d === "masaustu") return masaustuTanitimi(ekran, "uyap");
     if (d === "kurulu-degil") {
-      ekran.append(bilgi(cev("UYAP Dashboard bu kurulumda açık değil. Windows'ta Hukuk Bürosu ya da Kurumsal paketiyle birlikte ArthurMask seçilince kendiliğinden gelir: ArthurLegal kurulumunu yeniden çalıştırıp modül ekranında işaretleyin.")));
+      ekran.append(bilgi(cev("UYAP Dashboard bu kurulumda açık değil. Windows'ta Hukuk Bürosu ya da Kurumsal paketiyle birlikte ArthurMask seçilince kendiliğinden gelir: Arthur kurulumunu yeniden çalıştırıp modül ekranında işaretleyin.")));
       return;
     }
     const satir = ogesi("div", "satir");
@@ -5821,7 +5816,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
   };
 
   // ---- Donna ----
-  const DONNA = cevN("Donna olarak cevap ver: ArthurLegal'in yönetici asistanısın; kısa, sıcak ve net yaz. Bağlı uygulamalarımı (e-posta, takvim, Slack, görev uygulaması) yalnız gerekeni okumak için kullan. Bir şey göndermeden, oluşturmadan ya da silmeden önce bana göster ve onay iste. Hukuki süre hesaplama; tarih ve saatleri benim verdiğim gibi kullan. ");
+  const DONNA = cevN("Donna olarak cevap ver: Arthur'un yönetici asistanısın; kısa, sıcak ve net yaz. Bağlı uygulamalarımı (e-posta, takvim, Slack, görev uygulaması) yalnız gerekeni okumak için kullan. Bir şey göndermeden, oluşturmadan ya da silmeden önce bana göster ve onay iste. Hukuki süre hesaplama; tarih ve saatleri benim verdiğim gibi kullan. ");
 
   CIZIM.donna = (ekran) => {
     const ust = ogesi("div", "donna-ust");
@@ -5891,10 +5886,10 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
   };
 
   // ---- MCP'ler ----
-  // Araçlar değil, sunucular ve durumları. ArthurLegal'in kendi uçlarının durumu sunucudan gelir; Claude bağlayıcıları
+  // Araçlar değil, sunucular ve durumları. Arthur'un kendi uçlarının durumu sunucudan gelir; Claude bağlayıcıları
   // (Gmail, Slack ...) yalnız Claude'un bildirdiği listeden: ev sahibi bu listeyi masaya vermez, masa kendisi göremez.
   const BAGLAYICI_KAYDI = "al.masa.baglayicilar";
-  const AL_SUNUCUSU = /arthur|^al[\s_-]/;   // ArthurLegal'in kendi sunucuları kendi bölümünde
+  const AL_SUNUCUSU = /arthur|^al[\s_-]/;   // Arthur'un kendi sunucuları kendi bölümünde
   const BAGLAYICI_SIMGESI = [[/mail|posta|outlook/, "posta"], [/calendar|takvim/, "takvim"], [/slack|teams|chat/, "sohbet"],
     [/drive|notion|docs|box|dropbox|sharepoint|confluence/, "kitap"]];
   const BAGLAYICI_DURUMU = { bagli: [cevN("Bağlı"), "nane"], "giris-gerekli": [cevN("Giriş gerekli"), "amber"], hata: [cevN("Hata"), "kirmizi"] };
@@ -5920,9 +5915,9 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     bilinmiyor: [cevN("Doğrulanmadı"), ""] };
   const AYAR_HUKMU = { onerilen: [cevN("Önerilen ayar"), "nane"], yeterli: [cevN("Önerinin altında"), "mavi"], dusuk: [cevN("Önerilmez"), "kirmizi"] };
   const AYAR_ACIKLAMASI = {
-    onerilen: cevN("ArthurLegal'in tavsiye ettiği ayarın içinde."),
+    onerilen: cevN("Arthur'un tavsiye ettiği ayarın içinde."),
     yeterli: cevN("Tavsiye edilen en az modelin altında. Madde, künye ve hesap işlerinde ölçümde sorun çıkmadı; süre, usul ve görüş işlerinde tavsiye edilen ayara geçin."),
-    dusuk: cevN("ArthurLegal bu ayarı hukuki iş için önermez."),
+    dusuk: cevN("Arthur bu ayarı hukuki iş için önermez."),
   };
   const aileBilgisi = (aile) => MODEL.aileler.find((a) => a.aile === aile) || null;
   const aileAdi = (aile) => (aileBilgisi(aile) || { ad: aile }).ad;
@@ -5936,7 +5931,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
   const kurucuNotu = () => (EV.chatgpt || !MODEL.kurucu_notu ? "" : cevVeri(MODEL.kurucu_notu));
   const oneriVeNot = () => [oneriCumlesi(), kurucuNotu()].filter(Boolean).join(" ");
   const aileUyarisi = (aile) => (aileBilgisi(aile) || {}).uyari ||
-    cev("ArthurLegal'in ölçümünde bu model sınıfı zor sorularda daha çok ağır hata yaptı");
+    cev("Arthur'un ölçümünde bu model sınıfı zor sorularda daha çok ağır hata yaptı");
   const modelKisaAdi = (m) => dizgi(m && m.ad).replace(/^claude[\s-]*/i, "").trim() || aileAdi(m && m.aile);
 
   function modelAl(m) {
@@ -6040,7 +6035,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
   }
 
   function modelIstegi() {
-    return cev("ArthurLegal Masası: bu sohbette hangi Claude modeliyle çalıştığınızı masaya bildirin. al_masasi'yi bolum=model ile yeniden açın ve model alanına kendi model adınızı yazın.");
+    return cev("Arthur Masası: bu sohbette hangi Claude modeliyle çalıştığınızı masaya bildirin. al_masasi'yi bolum=model ile yeniden açın ve model alanına kendi model adınızı yazın.");
   }
 
   // Seçilen model + effort için hüküm: ölçülmüş hücre varsa onun sonucu, yoksa öneri ve en az ayara göre.
@@ -6101,10 +6096,10 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     oneri.append(ogesi("h3", null, cev("Tavsiyemiz")), ogesi("p", "oneri-cumlesi", oneriCumlesi()));
     if (kurucuNotu()) oneri.append(ogesi("p", "kurucu-notu", kurucuNotu()));
     oneri.append(
-      ogesi("p", "zaman", cev("Bu bir tavsiyedir: ArthurLegal her modelle çalışır, hiçbir işi model yüzünden durdurmaz. Seçim sizindir.")));
+      ogesi("p", "zaman", cev("Bu bir tavsiyedir: Arthur her modelle çalışır, hiçbir işi model yüzünden durdurmaz. Seçim sizindir.")));
     // ChatGPT: ölçüm tabloları Claude içindir; yalnız nötr tavsiye ve seçimin nerede yapıldığı.
     if (EV.chatgpt) {
-      ekran.append(oneri, bilgi(cev("ChatGPT'de modeli ve düşünme düzeyini yazma kutusundaki model menüsünden seçersiniz. ArthurLegal'in model ve effort ölçümleri şimdiye kadar yalnız Anthropic modelleriyle yapıldı; ChatGPT modelleri henüz ölçülmedi.")));
+      ekran.append(oneri, bilgi(cev("ChatGPT'de modeli ve düşünme düzeyini yazma kutusundaki model menüsünden seçersiniz. Arthur'un model ve effort ölçümleri şimdiye kadar yalnız Anthropic modelleriyle yapıldı; ChatGPT modelleri henüz ölçülmedi.")));
       return;
     }
 
@@ -6180,7 +6175,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
   };
 
   function listeIstegi(bolum) {
-    return cev("ArthurLegal Masası: bu sohbette bağlı MCP sunucularımı ve Claude bağlayıcılarımı masada göster. al_masasi'yi bolum={0} ile yeniden açın ve baglayicilar'a sunucu adlarını durumlarıyla yazın.", bolum);
+    return cev("Arthur Masası: bu sohbette bağlı MCP sunucularımı ve Claude bağlayıcılarımı masada göster. al_masasi'yi bolum={0} ile yeniden açın ve baglayicilar'a sunucu adlarını durumlarıyla yazın.", bolum);
   }
 
   // Claude'un bildirdiği liste (al_masasi girdisi ya da sonucu). Aynı sunucunun bütün masa pencerelerinde ortaktır.
@@ -6227,15 +6222,15 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     const yenile = dugme(cev("Durumu yenile"), { simge: "yenile" });
     ust.append(yonet, yenile);
 
-    // ArthurLegal: araştırma ucu (status) ve bu kurulumun modülleri (masa durumu).
+    // Arthur: araştırma ucu (status) ve bu kurulumun modülleri (masa durumu).
     const al = ogesi("div", "kesit");
-    al.append(ogesi("h3", null, "ArthurLegal"));
+    al.append(ogesi("h3", null, "Arthur"));
     const alListe = ogesi("div", "liste");
-    const alNe = DURUM.ortam === "masaustu" ? cev("Bu bilgisayardaki ArthurLegal ve araştırma ucu") : cev("Araştırma ucu (web ve telefon)");
-    let arastirma = sunucuSatiri("arma", cev("ArthurLegal araştırma"), alNe, [cev("Yoklanıyor"), ""]);
+    const alNe = DURUM.ortam === "masaustu" ? cev("Bu bilgisayardaki Arthur ve araştırma ucu") : cev("Araştırma ucu (web ve telefon)");
+    let arastirma = sunucuSatiri("arma", cev("Arthur araştırma"), alNe, [cev("Yoklanıyor"), ""]);
     alListe.append(arastirma);
     for (const [id, ad, ne] of [["tapu", "ArthurTapu", cev("Tapu ve kadastro")], ["uyap", "UYAP Dashboard", cev("Tebligat ve duruşmalar, salt okunur")],
-      ["mask", "ArthurMask", cev("Belgeyi Claude'a gitmeden maskeler")], ["beyin", cev("Beyin"), cev("ArthurLegal Hafıza")]]) {
+      ["mask", "ArthurMask", cev("Belgeyi Claude'a gitmeden maskeler")], ["beyin", cev("Beyin"), cev("Arthur Hafıza")]]) {
       if (!ekranGorunur(id)) continue;
       const d = modulDurumu(id);
       // Uzak masa yerel modülü çalıştıramaz, ama Claude bu sohbette kurulumu bildirdiyse modül bu bilgisayarda bağlıdır.
@@ -6287,15 +6282,15 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
         DURUM.mcpSaglik = hatali.length ? "kirmizi" : "yesil";
         durumNoktasiYenile();
         const ne = [alNe, veri.version && cev("sürüm {0}", veri.version)].filter(Boolean).join(" · ");
-        yeni = sunucuSatiri("arma", cev("ArthurLegal araştırma"), ne,
+        yeni = sunucuSatiri("arma", cev("Arthur araştırma"), ne,
           hatali.length ? [cev("{0}/{1} kaynak", yuklu.length, yuklu.length + hatali.length), "amber"] : [cev("Çalışıyor"), "nane"]);
         if (hatali.length) {
           alNot.append(bilgi(cev("Erişilemeyen kaynak: {0}. Bu kaynaklardan gelen “sonuç yok” cevabı “karar yok” demek değildir.", hatali.map((x) => x.label || x.prefix).join(", "))));
         }
-        bildir(`MCP'ler ekranında: ArthurLegal araştırma ${hatali.length ? `${hatali.length} kaynak erişilemiyor` : "çalışıyor"}.`);
+        bildir(`MCP'ler ekranında: Arthur araştırma ${hatali.length ? `${hatali.length} kaynak erişilemiyor` : "çalışıyor"}.`);
       } catch {
         DURUM.mcpSaglik = "kirmizi";
-        yeni = sunucuSatiri("arma", cev("ArthurLegal araştırma"), alNe, [cev("Ulaşılamıyor"), "kirmizi"]);
+        yeni = sunucuSatiri("arma", cev("Arthur araştırma"), alNe, [cev("Ulaşılamıyor"), "kirmizi"]);
       } finally {
         yenile.disabled = false;
       }
@@ -6319,20 +6314,18 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     document.body.classList.remove("kart-modu");
     const kap = ogesi("div", "onizleme");
     const ust = ogesi("header", "kimlik");
-    const marka = ogesi("span", "marka", "Arthur");
-    marka.append(ogesi("span", null, "Legal"));
     // Satır içindeki cevap penceresi kendi cevabını gösterir (yeni bir iş başlamış olsa da).
     const c = ROL === "teslim" ? CEVAP || gosterilenCevap() : ROL && ROL !== "masa" ? gosterilenCevap() : null;
     // Soru penceresi kendi sorusunu çalışma bittikten sonra da gösterir (cevap gelince ortak çalışma kapanır).
     const soru = ROL === "basla" ? ((BENIM_CALISMA && BENIM_CALISMA.soru) || (c && c.soru) || "") : "";
     const icerikVar = !!(c || soru);
-    ust.append(sablon("t-arma"), marka, Object.assign(ogesi("span", "ayrac"), { ariaHidden: "true" }), ogesi("span", "bolum", icerikVar ? cev("Sohbet") : cev("Masa")));
+    ust.append(sablon("t-arma"), Object.assign(ogesi("span", "ayrac"), { ariaHidden: "true" }), ogesi("span", "bolum", icerikVar ? cev("Sohbet") : cev("Masa")));
     const ac = dugme(icerikVar ? cev("Masada tam ekran aç") : cev("Masayı tam ekran aç"), { sinif: "birincil", simge: "genislet" });
     ac.onclick = tamEkran;
     const sat = ogesi("div", "alt-satir");
     const ey = ogesi("div", "eylemler sol");
     ey.append(ac);
-    sat.append(ey, ogesi("span", "zaman", `ArthurLegal ${DURUM.surum}`));
+    sat.append(ey, ogesi("span", "zaman", `Arthur ${DURUM.surum}`));
     if (icerikVar) {
       const kok = ogesi("div", "cevap-kok");
       if (ROL === "basla") {
@@ -6353,7 +6346,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
         const d = modulDurumu(e.id);
         mod.append(ogesi("span", "rozet" + (d === "hazir" || d === "claude" ? " nane" : ""), e.ad));
       }
-      kap.append(ust, ogesi("h2", null, cev("ArthurLegal Masası hazır")), mod, sat);
+      kap.append(ust, ogesi("h2", null, cev("Arthur Masası hazır")), mod, sat);
     }
     $("kok").replaceChildren(kap);
   }
@@ -6366,12 +6359,10 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     masaKuruldu = false;
     const kap = ogesi("div", "onizleme");
     const ust = ogesi("header", "kimlik");
-    const marka = ogesi("span", "marka", "Arthur");
-    marka.append(ogesi("span", null, "Legal"));
-    ust.append(sablon("t-arma"), marka, Object.assign(ogesi("span", "ayrac"), { ariaHidden: "true" }), ogesi("span", "bolum", cev("Masa")));
+    ust.append(sablon("t-arma"), Object.assign(ogesi("span", "ayrac"), { ariaHidden: "true" }), ogesi("span", "bolum", cev("Masa")));
     const ad = ogesi("div", "adimlar");
     ad.append(adimSatiri("suruyor", DURUM.yoklama
-      ? cev("Masa açılıyor: önce bu bilgisayardaki ArthurLegal kurulumu deneniyor…")
+      ? cev("Masa açılıyor: önce bu bilgisayardaki Arthur kurulumu deneniyor…")
       : cev("Claude masayı bu bilgisayardaki kurulumdan (arthurlegal-yerel) açıyor…")));
     const ac = dugme(cev("Masayı bu bilgisayarda aç"), { sinif: "birincil", simge: "dis" });
     ac.onclick = () => claudeaSor(yerelMasaIstegi(DURUM.acilis), null);
@@ -6387,11 +6378,11 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     const ey = ogesi("div", "eylemler sol");
     ey.append(ac, kal);
     const sat = ogesi("div", "alt-satir");
-    sat.append(ey, ogesi("span", "zaman", `ArthurLegal ${DURUM.surum}`));
+    sat.append(ey, ogesi("span", "zaman", `Arthur ${DURUM.surum}`));
     if (DURUM.yoklama) ey.replaceChildren(kal);   // kurulum olmayabilir: "bu bilgisayarda aç" sözü verilmez
-    kap.append(ust, ogesi("h2", null, DURUM.yoklama ? cev("Masa açılıyor") : cev("Masa bu bilgisayardaki ArthurLegal'den açılıyor")), ad,
+    kap.append(ust, ogesi("h2", null, DURUM.yoklama ? cev("Masa açılıyor") : cev("Masa bu bilgisayardaki Arthur'dan açılıyor")), ad,
       bilgi(DURUM.yoklama
-        ? cev("Bilgisayarınızda ArthurLegal kuruluysa masa oradan açılır; sorgu geçmişiniz, Beyin, ArthurMask ve UYAP Dashboard orada çalışır. Kurulu değilse (web, telefon) masa birkaç saniye içinde burada açılır.")
+        ? cev("Bilgisayarınızda Arthur kuruluysa masa oradan açılır; sorgu geçmişiniz, Beyin, ArthurMask ve UYAP Dashboard orada çalışır. Kurulu değilse (web, telefon) masa birkaç saniye içinde burada açılır.")
         : cev("Sorgu geçmişiniz, Beyin, ArthurMask ve UYAP Dashboard bu bilgisayardaki kurulumun masasında çalışır. Masa birkaç saniyede açılmazsa ilk düğmeye basın; yine açılmazsa Claude'un araç menüsünde arthurlegal-yerel'in araçları kapalıdır, açıp yeniden deneyin. İkinci düğme uzak masayı açar: orada geçmiş yalnız bu sohbet boyunca durur.")),
       sat);
     $("kok").replaceChildren(kap);
@@ -6409,9 +6400,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     masaKuruldu = false;
     const kap = ogesi("div", "onizleme");
     const ust = ogesi("header", "kimlik");
-    const marka = ogesi("span", "marka", "Arthur");
-    marka.append(ogesi("span", null, "Legal"));
-    ust.append(sablon("t-arma"), marka, Object.assign(ogesi("span", "ayrac"), { ariaHidden: "true" }), ogesi("span", "bolum", cev("Masa")));
+    ust.append(sablon("t-arma"), Object.assign(ogesi("span", "ayrac"), { ariaHidden: "true" }), ogesi("span", "bolum", cev("Masa")));
     kap.append(ust, bilgi(cev("Masa daha yeni bir pencerede açık; sorunuz, adımlar ve cevap orada görünür.")));
     $("kok").replaceChildren(kap);
   }

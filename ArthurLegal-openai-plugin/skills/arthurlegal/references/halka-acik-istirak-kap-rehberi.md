@@ -106,7 +106,7 @@ KAP açıklaması mutlaka içermeli:
 
 **Önemli işlem:** [Halka Açık İştirak]'in mali tablosu açısından materyal işlem.
 
-### Eşikler ([Halka Açık İştirak] için 2026 — ArthurLegal MCP (`tr_`)'den teyit)
+### Eşikler ([Halka Açık İştirak] için 2026 — Arthur MCP (`tr_`)'den teyit)
 
 | İşlem tipi | Eşik |
 |---|---|
@@ -166,7 +166,7 @@ Her [Halka Açık İştirak]-ilgili çıktıda **mutlaka** şu satır olmalı:
 
 ---
 
-## ArthurLegal MCP (`tr_`) entegrasyonu
+## Arthur MCP (`tr_`) entegrasyonu
 
 ```
 tr_mevzuat_ara(number="6362", types=["KANUN"])  → SPK Kanunu

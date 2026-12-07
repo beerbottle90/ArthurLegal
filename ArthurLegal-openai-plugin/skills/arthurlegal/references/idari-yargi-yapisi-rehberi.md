@@ -74,7 +74,7 @@ Her BİM içinde:
 
 İDDK kararları **bağlayıcıdır** — alt mahkemeler için.
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 `tr_ictihat_ara` idari yargıda yalnız **Danıştay** kararlarını getirir. İdare mahkemesi ve
 bölge idare mahkemesi (BİM) kararları bu araçta **yoktur**: sonuç çıkmaması "karar yok"
@@ -110,4 +110,4 @@ tr_ictihat_ara(
 - [İYUK rehberi](iyuk-rehberi.md)
 - [ÇED rehberi](ced-rehberi.md)
 - [EPDK rehberi](epdk-rehberi.md)
-- [ArthurLegal MCP TR rehberi](yargi-mcp-rehberi.md)
+- [Arthur MCP TR rehberi](yargi-mcp-rehberi.md)

@@ -1,4 +1,4 @@
-# ArthurLegal MCP (`tr_`): Mevzuat ve Resmî Gazete Rehberi
+# Arthur MCP (`tr_`): Mevzuat ve Resmî Gazete Rehberi
 
 > Bu rehber mevzuat ve Resmî Gazete araçlarını anlatır. Yargı, AYM, Uyuşmazlık ve kurum kararları `yargi-mcp-rehberi.md` içindedir; ikisi aynı connector'dır (endpoint `arthurlegal-mcp.fly.dev/mcp`, auth yok, önek `tr_`).
 > Araç adları ve parametreler 20.09.2026'da Türkiye backend'inin (arthur-tr-hukuk-mcp, eski adı ArthurLegalTR) 0.4.0 sürümünden ve canlı Bedesten çağrılarından doğrulanmış, 23.09.2026'da 0.5.0'ın canlı şemasıyla yeniden karşılaştırılmıştır. `status` çıktısında `backend_status.tr.version` 0.4.0'dan küçükse bölüm 4'teki `konu` süzgeci, sorgusuz listeleme ve tarih aralığı düzeltmesi o uçta yoktur; o durumda `query` ile çalış ve tarih aralığının iki ucunu da ver. `search_mevzuat`, `mevzuat_ara`, `mevzuat_getir(id_type=...)`, `search_kanun`, `search_teblig` gibi öneksiz veya eski adlar bu connector'da yoktur.
@@ -167,9 +167,9 @@ Resmî Gazete gün bazlıdır; RG metni yalnız değişiklik hükmüdür, yürü
 ## 6. Atıf
 
 ```
-[ArthurLegal TR, 6098 sayılı TBK m. 350, GG.AA.YYYY]
-[ArthurLegal TR, Kişisel Verilerin Silinmesi, Yok Edilmesi veya Anonim Hale Getirilmesi Hakkında Yönetmelik m. 8, GG.AA.YYYY]
-[ArthurLegal TR, 7429 sayılı Kanun gerekçesi, madde 3, GG.AA.YYYY]
+[Arthur TR, 6098 sayılı TBK m. 350, GG.AA.YYYY]
+[Arthur TR, Kişisel Verilerin Silinmesi, Yok Edilmesi veya Anonim Hale Getirilmesi Hakkında Yönetmelik m. 8, GG.AA.YYYY]
+[Arthur TR, 7429 sayılı Kanun gerekçesi, madde 3, GG.AA.YYYY]
 [Resmî Gazete, 33361, 05.09.2026]
 ```
 

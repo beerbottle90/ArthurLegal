@@ -27,9 +27,9 @@
 
 | Entegrasyon | Durum | Alternatif |
 |---|---|---|
-| **ArthurLegal MCP (`tr_`)** (TBK + TTK + KEP + DVK + SMK) | ✓ | mevzuat.gov.tr |
-| **ArthurLegal MCP (`tr_`)** (ticari uyuşmazlık emsalleri) | ✓ | UYAP |
-| **ArthurLegal MCP (`tkgm_`)** (taşınmaz satışı, kira, teminat: parsel ve harç ön hesabı; bilgi amaçlı) | ✓ | Parsel Sorgu manuel |
+| **Arthur MCP (`tr_`)** (TBK + TTK + KEP + DVK + SMK) | ✓ | mevzuat.gov.tr |
+| **Arthur MCP (`tr_`)** (ticari uyuşmazlık emsalleri) | ✓ | UYAP |
+| **Arthur MCP (`tkgm_`)** (taşınmaz satışı, kira, teminat: parsel ve harç ön hesabı; bilgi amaçlı) | ✓ | Parsel Sorgu manuel |
 | **iManage / SharePoint** (sözleşme arşivi) | [DOLDUR] | Drive |
 | **KEP** (sözleşme teslim) | [DOLDUR] | E-posta |
 | Şablon kütüphanesi (büro içi) | [DOLDUR — varsa konum] | — |
@@ -159,8 +159,8 @@ Bulgu sınıflandırma: 🔴 N – 🟠 N – 🟡 N – 🟢 N
 
 ### Atıf disiplini
 
-- `[ArthurLegal TR — TBK/TTK m. X — GG.AA.YYYY]`
-- `[ArthurLegal TR — yargitay — emsal — GG.AA.YYYY]`
+- `[Arthur TR — TBK/TTK m. X — GG.AA.YYYY]`
+- `[Arthur TR — yargitay — emsal — GG.AA.YYYY]`
 - `[Müvekkil pozisyonu — A/B/C-tarafı — atanan ortak değerlendirmesi]`
 - `[Damga vergisi — DVK Tablo I — 2026 oran]`
 
@@ -184,8 +184,8 @@ Sözleşme yazımında **risk-getiri** dengesinin sahibi **müvekkil**. Avukat:
 `dispute-litigation.md` ile aynı çerçeve.
 
 **Sözleşme özel:**
-- **Hiçbir zaman kanun atıfını "hatırlayarak" yazma** — ArthurLegal MCP (`tr_`)'den çek (TBK/TTK madde no'ları sık değişir).
-- **ArthurLegal MCP (`tr_`) emsal arama** — özellikle TBK 115 + sorumsuzluk şartı / aksi takdirde / aşırı yararlanma tipi davalarda yeni Yargıtay görüşü kontrol et.
+- **Hiçbir zaman kanun atıfını "hatırlayarak" yazma** — Arthur MCP (`tr_`)'den çek (TBK/TTK madde no'ları sık değişir).
+- **Arthur MCP (`tr_`) emsal arama** — özellikle TBK 115 + sorumsuzluk şartı / aksi takdirde / aşırı yararlanma tipi davalarda yeni Yargıtay görüşü kontrol et.
 - **Standart şablon kullanırken** son güncellemenin tarihi `[review]` ile kontrol et.
 
 ---

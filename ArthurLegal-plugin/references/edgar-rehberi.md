@@ -26,7 +26,7 @@ dönemsel raporlarını ve özel durum bildirimlerini EDGAR'a elektronik verir.
 - Ekler (exhibits): `EX-2` (birleşme sözleşmesi), `EX-10` (önemli sözleşmeler — material contracts), `EX-21` (bağlı ortaklık listesi)
 - Tam metin arama endeksi: **2001'den bu yana** verilen beyanlar + tüm ekleri
 
-**ArthurLegal için neden gerekli?** ABD paketinde birincil kaynak kurumsal
+**Arthur için neden gerekli?** ABD paketinde birincil kaynak kurumsal
 beyan delili sağlar: birleşme duyurusu `8-K`'ları, `10-K` risk faktörlerindeki
 antitrust/HSR (Hart-Scott-Rodino) dili, `EX-10` önemli sözleşme ekleri.
 Rekabet hukuku işlerinde karşı taraf / pazar bağlamı üretir (ABD'de işlem

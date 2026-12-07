@@ -131,9 +131,9 @@ Uyarılar, savunma tutanakları, performans kayıtları tutarlı bir hikâye anl
 
 ### 8. Yurt dışında çalışan işçi
 
-Uygulanacak hukuk: tarafların seçtiği hukuk, işçinin mutad işyeri hukukunun emredici asgari koruması saklı kalmak üzere (MÖHUK 5718 m. 27). Yabancı kural ezberden yazılmaz: AB `eu_search_eu_law(query="collective redundancies")`; İngiltere `uk_search_legislation`; Almanya `de_gesetz_ara`; Azerbaycan `az_search_acts(query="Əmək Məcəlləsi", types=[107])`. Listede olmayan ülke: "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+Uygulanacak hukuk: tarafların seçtiği hukuk, işçinin mutad işyeri hukukunun emredici asgari koruması saklı kalmak üzere (MÖHUK 5718 m. 27). Yabancı kural ezberden yazılmaz: AB `eu_search_eu_law(query="collective redundancies")`; İngiltere `uk_search_legislation`; Almanya `de_gesetz_ara`; Azerbaycan `az_search_acts(query="Əmək Məcəlləsi", types=[107])`. Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
-### 9. ArthurLegal MCP (`tr_`)
+### 9. Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_madde_getir(number="4857", madde_no=["17","18","19","20","21","25","26"])
@@ -144,7 +144,7 @@ tr_ictihat_ara(courts=["YARGITAYKARARI"], query="ikale makul yarar irade fesadı
 tr_ictihat_semantik_ara(initial_keyword="savunma alınmadan fesih", query="iş güvencesi dışındaki işçide savunma zorunluluğu")
 ```
 
-Daire dağılımı değişebilir; sonuç ince ise `chamber` boş bırakıp tekrar dene. Dönen kararın künyesini birebir kullan; karar numarası ezberden yazılmaz. Sonuç azsa sessizce doldurma: "[araç] [N] sonuç döndü; kapsam ince. Seçenekler: (1) sorguyu genişlet, (2) başka araç, (3) web — `[web — doğrula]` etiketiyle, (4) burada dur ve avukat teyidine işaretle." Atıf etiketi: `[ArthurLegal TR — 4857 m. X — GG.AA.YYYY]`, ezberden gelen için `[model bilgisi — doğrula]`, kullanıcıdan gelen için `[kullanıcı verdi]`.
+Daire dağılımı değişebilir; sonuç ince ise `chamber` boş bırakıp tekrar dene. Dönen kararın künyesini birebir kullan; karar numarası ezberden yazılmaz. Sonuç azsa sessizce doldurma: "[araç] [N] sonuç döndü; kapsam ince. Seçenekler: (1) sorguyu genişlet, (2) başka araç, (3) web — `[web — doğrula]` etiketiyle, (4) burada dur ve avukat teyidine işaretle." Atıf etiketi: `[Arthur TR — 4857 m. X — GG.AA.YYYY]`, ezberden gelen için `[model bilgisi — doğrula]`, kullanıcıdan gelen için `[kullanıcı verdi]`.
 
 ## Çıktı
 
@@ -159,7 +159,7 @@ Eklenti ayarında örnek fesih notu varsa onun biçimini izle; yoksa:
 - **Fesih türü:** [Geçerli m. 18 / Haklı m. 25 / Süreli m. 17 / İkale]
 - **Süre:** [6 iş günü sonu GG.AA.YYYY / işe iade başvuru penceresi] 🔴/🟠/🟡
 - **İş güvencesi:** [kapsamda / dışında — gerekçe]
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) — [madde sayısı, içtihat sayısı]; doğrulanamayan: [liste]
+- **Kaynaklar:** Arthur MCP (`tr_`) — [madde sayısı, içtihat sayısı]; doğrulanamayan: [liste]
 - **Tartışmalı noktalar:** [liste]
 - **Eskalasyon:** [yok / [isim] — hangi bayrak]
 

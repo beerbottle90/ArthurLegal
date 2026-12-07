@@ -240,7 +240,7 @@ Mahkeme / daire      : [DOLDUR]
 E. / K. / tarih      : [DOLDUR]
 Kesinleşme           : [kesinleşti / kesinleşmedi / bilinmiyor — kaynak]
 Dava / suç / işlem   : [DOLDUR]
-Uygulanan normlar    : [ArthurLegal TR — kanun m. X — çekim tarihi] (sürüm notu)
+Uygulanan normlar    : [Arthur TR — kanun m. X — çekim tarihi] (sürüm notu)
 Mesele               : [soru biçiminde]
 İlke (karardan)      : "[birebir cümle]"
 Özetleyenin notu     : [tek cümle — karar değildir]

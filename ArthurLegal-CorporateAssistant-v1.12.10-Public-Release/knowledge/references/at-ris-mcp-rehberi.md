@@ -17,17 +17,17 @@
 
 | Alan | Değer |
 |------|-------|
-| **MCP endpoint** | `https://arthurlegal-mcp.fly.dev/mcp` — ArthurLegal MCP (Türkiye ve diğer yargı çevreleri tek uçta; güncel liste için `status`) |
+| **MCP endpoint** | `https://arthurlegal-mcp.fly.dev/mcp` — Arthur MCP (Türkiye ve diğer yargı çevreleri tek uçta; güncel liste için `status`) |
 | **Araç öneki** | `at_` |
 | **Transport** | Streamable HTTP (`POST /mcp`) · stdio da destekli |
 | **Auth** | **Yok** |
 | **Sunucu kaynağı** | `github.com/beerbottle90/arthurlegal-mcp/tree/master/at-ris-mcp` |
 | **Sürüm** | `at-ris-mcp` v1.0.0 — 3 araç |
 
-**Bağlantı:** Bu araçlar ArthurLegal MCP bağlantısıyla gelir (önek `at_`): masaüstü kurulumunda yerel `arthurlegal-yerel` sunucusundan,
-Claude eklentisinde eklentinin kendi ArthurLegal bağlantısından, claude.ai Projelerinde KURULUM Adım 4'teki ArthurLegal MCP bağlayıcısından. Bu kaynak için ayrı connector eklenmez.
+**Bağlantı:** Bu araçlar Arthur MCP bağlantısıyla gelir (önek `at_`): masaüstü kurulumunda yerel `arthurlegal-yerel` sunucusundan,
+Claude eklentisinde eklentinin kendi Arthur bağlantısından, claude.ai Projelerinde KURULUM Adım 4'teki Arthur MCP bağlayıcısından. Bu kaynak için ayrı connector eklenmez.
 
-> ⚠️ **Araç öneki sabittir.** Bu sunucu artık ArthurLegal MCP toplayıcısının
+> ⚠️ **Araç öneki sabittir.** Bu sunucu artık Arthur MCP toplayıcısının
 > arkasında; araçları **`at_`** önekiyle çağır. Önek connector adına göre
 > değişmez — alttaki sunucularda `get_act` altı ayrı şey demek, önek doğru
 > yargı çevresine yönlendiren tek şeydir.

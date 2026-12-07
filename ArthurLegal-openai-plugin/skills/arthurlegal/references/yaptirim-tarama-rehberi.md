@@ -163,7 +163,7 @@ Eğer counterparty veya yaptırım eşleşmesi **[Halka Açık İştirak]'i etki
 
 ---
 
-## ArthurLegal MCP (`tr_`) entegrasyonu
+## Arthur MCP (`tr_`) entegrasyonu
 
 Bu rehberin yaslandığı TR mevzuatı için MCP sorguları:
 
@@ -174,7 +174,7 @@ tr_mevzuat_ara(number="5549", types=["KANUN"])  → MASAK Suç Gelirlerinin Akla
 tr_mevzuat_ara(query="yaptırım", types=["CB_KARARNAME"], search_in="fulltext")
 ```
 
-Yabancı yaptırım rejimleri (OFAC, AB, BM, UK) ArthurLegal MCP (`tr_`)'de YOK — doğrudan resmi sitelerden veya screening service'ten çek.
+Yabancı yaptırım rejimleri (OFAC, AB, BM, UK) Arthur MCP (`tr_`)'de YOK — doğrudan resmi sitelerden veya screening service'ten çek.
 
 ---
 

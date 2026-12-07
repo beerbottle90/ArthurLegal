@@ -1,6 +1,6 @@
 # privacy-legal - Skill Referans Kitapcigi
 
-> Değişiklik bildirimi (Apache-2.0 md. 4(b)): Bu kitapçık Anthropic'in `claude-for-legal` deposundaki aynı adlı eklentiden uyarlanmıştır. ArthurLegal tarafından Türk hukuku esas alınarak Türkçe yeniden yazılmıştır (2026-10); yabancı yargı çevreleri için yalnız ArthurLegal MCP araçlarına yönlendirir. Üst kaynak ve sürüm izi: ATTRIBUTION.md.
+> Değişiklik bildirimi (Apache-2.0 md. 4(b)): Bu kitapçık Anthropic'in `claude-for-legal` deposundaki aynı adlı eklentiden uyarlanmıştır. Arthur tarafından Türk hukuku esas alınarak Türkçe yeniden yazılmıştır (2026-10); yabancı yargı çevreleri için yalnız Arthur MCP araçlarına yönlendirir. Üst kaynak ve sürüm izi: ATTRIBUTION.md.
 
 > Alan: KVKK/GDPR - DSAR, DPIA, DPA review
 > Toplam skill: 9
@@ -128,7 +128,7 @@ Cevabı `## Who we are` altına `**Practice setting:**` olarak yaz.
 ### Ne bağlı?
 
 Yapılandırılmış ile **çalışan** bağlantı farklıdır.
-- **ArthurLegal MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="6698", madde_no="10")` ve `tr_kurum_karari_ara(kurum="kvkk", params={"scan_pages": 1}, limit=3)`. Cevap geldiyse ✓.
+- **Arthur MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="6698", madde_no="10")` ve `tr_kurum_karari_ara(kurum="kvkk", params={"scan_pages": 1}, limit=3)`. Cevap geldiyse ✓.
 - **Yabancı ülke araçları** — yalnız ilgili kişileri ya da şirket grubu yurt dışındaysa: AB için `eu_search_eu_law`, Birleşik Krallık için `uk_search_legislation`; sonuç ince gelirse önce `status`.
 - **Belge deposu (Google Drive, SharePoint, Box), Slack, zamanlanmış görev** — deneyebiliyorsan dene; deneyemiyorsan ⚪.
 
@@ -137,7 +137,7 @@ Rapor:
 > - ⚪ [Bağlantı] — yapılandırılmış, doğrulanmadı; MCP ayarlarınızdan teyit edin
 > - ✗ [Bağlantı] — yok; [özellik] [manuel yönteme] düşer. Sonra bağlarsanız `--check-integrations` çalıştırın.
 
-ArthurLegal MCP ✗ ise: "Her madde ve Kurul kararı atfı 'doğrulanmadı' işaretlenir ve UYARI satırı taşır."
+Arthur MCP ✗ ise: "Her madde ve Kurul kararı atfı 'doğrulanmadı' işaretlenir ve UYARI satırı taşır."
 
 **Hemen yaz:** `## Who's using this`, `## Available integrations` ve `## Outputs` (role göre üst başlık) bölümlerini `## Who we are`'dan sonra yaz.
 
@@ -175,7 +175,7 @@ Belge varsa önce iste (VERBİS kaydı ekran çıktısı, kişisel veri işleme 
 - **AB (GDPR):** kaynak `eu_search_eu_law(query="General Data Protection Regulation")` → CELEX 32016R0679; hüküm gerekirse `eu_get_document_text(celex="32016R0679", offset=...)`. Madde numarasını ezberden verme.
 - **Birleşik Krallık:** `uk_search_legislation(title="Data Protection", year="2018", type="ukpga")` → Data Protection Act 2018; bölüm için `uk_get_section`.
 - **Almanya, Hollanda, Polonya, Avusturya, İrlanda, Finlandiya, İspanya, Japonya, Azerbaycan:** ilgili önekli araçla ara (`de_`, `nl_`, `pl_`, `at_`, `ie_`, `fi_`, `es_`, `jp_`, `az_`).
-- **ABD ve listede olmayan ülkeler:** "ArthurLegal'da bu ülkenin mevzuat kaynağı yok; yerel hukukçu görüşü alın." (ABD içtihadı yalnız kuruluysa CourtListener bağlayıcısıyla.)
+- **ABD ve listede olmayan ülkeler:** "Arthur'da bu ülkenin mevzuat kaynağı yok; yerel hukukçu görüşü alın." (ABD içtihadı yalnız kuruluysa CourtListener bağlayıcısıyla.)
 
 Satır kuramadığın yer için kural uydurma: `[Ülke/sektör: ilk konuda araştır]`.
 
@@ -233,7 +233,7 @@ Satır kuramadığın yer için kural uydurma: `[Ülke/sektör: ilk konuda araş
 ## Regulatory footprint
 | Kalem | Durum | Dayanak / not |
 |---|---|---|
-| KVKK | Uygulanır | [ArthurLegal TR — 6698 — GG.AA.YYYY] |
+| KVKK | Uygulanır | [Arthur TR — 6698 — GG.AA.YYYY] |
 | VERBİS | [Kayıtlı / istisna — Kurul kararı künyesi araçtan / kayıtsız] | m. 16 |
 | Yurt dışı aktarım | [ülke → yol: yeterlilik / standart sözleşme (bildirim tarihi) / BCR / taahhütname / arızi] | m. 9 |
 | Sektör | [5411 / 5809 / sağlık / yok] | |
@@ -255,7 +255,7 @@ Outputs folder · Naming convention · Privacy policy document · Policy last up
 Enabled: [✓/✗] · Active matter: none — practice-level context only · Cross-matter context: off
 ```
 
-Kaynak etiketi: `[ArthurLegal TR — <citation> — GG.AA.YYYY]`. Sözleşme duruşları az müzakereden geliyorsa: `[POSITIONS UNTESTED — başlangıç noktası, yerleşik duruş değil]`.
+Kaynak etiketi: `[Arthur TR — <citation> — GG.AA.YYYY]`. Sözleşme duruşları az müzakereden geliyorsa: `[POSITIONS UNTESTED — başlangıç noktası, yerleşik duruş değil]`.
 
 ## Yazdıktan sonra
 
@@ -319,7 +319,7 @@ Kullanıcı profilindeki bir şeyi — bir sözleşme duruşu, bir aktarım yolu
    - **PIA üslubu** — bölüm sırası, risk puanlama, tetikler
    - **Başvuru süreci** (`## DSAR process`) — kanallar, kimlik doğrulama, iç SLA, sistemler, cevap şablonu
    - **İş akışı** — matter workspaces, `/policy-monitor` tarama sıklığı ve son tarama tarihleri
-   - **Entegrasyonlar** — ArthurLegal MCP, belge deposu, Slack; düşüş yolları
+   - **Entegrasyonlar** — Arthur MCP, belge deposu, Slack; düşüş yolları
 
 3. **Sor:** "Neyi ayarlayalım? Bir bölüm seçin ya da değişikliği kendi cümlenizle anlatın."
 
@@ -491,7 +491,7 @@ Uyumsuzluğu bayrakla; çoğunlukla eski olan politikadır, ama biri değişmeli
 
 En küçük düzeltme: kelime → ifade → alt bent → cümle → ancak gerekirse tüm madde. Tüm maddeyi değiştirdiysen ileti notunda söyle: "8.2'yi değişiklikler kapsamlı olduğu için işaretlemek yerine yeniden yazdık; farkı birlikte geçebiliriz." Küçük redline dikkatli okunduğunu gösterir.
 
-## ArthurLegal MCP
+## Arthur MCP
 
 ```
 tr_mevzuat_madde_getir(number="6698", madde_no=["3","6","8","9","10","12","16","18"])
@@ -503,7 +503,7 @@ tr_kurum_karari_ara(kurum="kvkk", query="veri ihlal bildirimi")   ← yalnız so
 eu_get_document_text(celex="32016R0679", offset=211000)           ← GDPR Art. 28 (veri işleyen sözleşmesi); Art. 33 (ihlal) ≈ offset 221500
 ```
 
-Dönen kararın künyesini birebir kullan; karar numarası ezberden yazılmaz. Çekilemeyen madde için: "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/". Atıf etiketi: `[ArthurLegal TR — 6698 m. X — GG.AA.YYYY]`, `[ArthurLegal EU — CELEX … — GG.AA.YYYY]`, ezberden gelen için `[model bilgisi — doğrula]`, kullanıcıdan gelen için `[kullanıcı verdi]`.
+Dönen kararın künyesini birebir kullan; karar numarası ezberden yazılmaz. Çekilemeyen madde için: "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/". Atıf etiketi: `[Arthur TR — 6698 m. X — GG.AA.YYYY]`, `[Arthur EU — CELEX … — GG.AA.YYYY]`, ezberden gelen için `[model bilgisi — doğrula]`, kullanıcıdan gelen için `[kullanıcı verdi]`.
 
 ## Çıktı
 
@@ -518,7 +518,7 @@ Dönen kararın künyesini birebir kullan; karar numarası ezberden yazılmaz. �
 - **Önceki çıktılar:** [triage/PIA/DPA — tarih ve sonuç / yok]
 - **Sektörel katman:** [yok — kontrol edildi / 5411 / sağlık / …]
 - **Yurt dışı aktarım:** [yok / yeterlilik / standart sözleşme — bildirim son günü GG.AA.YYYY / BCR / taahhütname / arızi]
-- **Kaynaklar:** ArthurLegal MCP — [madde sayısı, Kurul kararı]; doğrulanamayan: [liste]
+- **Kaynaklar:** Arthur MCP — [madde sayısı, Kurul kararı]; doğrulanamayan: [liste]
 - **Tartışmalı noktalar:** [liste]
 - **Eskalasyon:** [yok / [isim] — hangi kloz]
 
@@ -753,10 +753,10 @@ Profilin `## Escalation` bölümüne göre, en az şu hâllerde:
 - **AB (GDPR):** `eu_get_document_text(celex="32016R0679")` ile süre ve uzatma (Art. 12), haklar (Art. 15–22) ve sınırlamalar (Art. 23) metnini çek; ezberden yazma. KVKK ile birlikte uygulanıyorsa her hak ve süre için iki rejimi yan yana koy, farkı iç notta yaz.
 - **İngiltere:** `uk_search_legislation(title="Data Protection Act", type="ukpga", year="2018")`, ardından `uk_get_section`.
 - **Almanya ek kuralları:** `de_gesetz_ara(sorgu="Bundesdatenschutzgesetz")`.
-- Listede olmayan ülke: "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+- Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 - *Karşılaştırmalı not:* ABD eyalet gizlilik yasalarının kendi cevap süreleri ve uzatma mekanizmaları vardır; yalnız CourtListener bağlayıcısı kuruluysa `courtlistener-rehberi.md` üzerinden araştırılır, ezberden yazılmaz.
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_madde_getir(number="6698", madde_no=["3","7","11","13","14","15","28"])
@@ -770,7 +770,7 @@ tr_kurum_karari_ara(kurum="kvkk", query="başvuru")   ← yalnız son ~30 özeti
 tr_kurum_karari_getir(kurum="kvkk", id=<sonuçtaki id>)
 ```
 
-Dönen kararın künyesini birebir kullan; karar numarası ezberden yazılmaz. Sonuç azsa sessizce doldurma: "[araç] [N] sonuç döndü; kapsam ince. Seçenekler: (1) sorguyu genişlet, (2) başka araç, (3) web — `[web — doğrula]` etiketiyle, (4) burada dur ve avukat teyidine işaretle." Araç veri getiremezse: "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/" (Kurul kararında https://www.kvkk.gov.tr/). Atıf etiketi: `[ArthurLegal TR — 6698 m. X — GG.AA.YYYY]`, ezberden gelen için `[model bilgisi — doğrula]`, kullanıcıdan gelen için `[kullanıcı verdi]`.
+Dönen kararın künyesini birebir kullan; karar numarası ezberden yazılmaz. Sonuç azsa sessizce doldurma: "[araç] [N] sonuç döndü; kapsam ince. Seçenekler: (1) sorguyu genişlet, (2) başka araç, (3) web — `[web — doğrula]` etiketiyle, (4) burada dur ve avukat teyidine işaretle." Araç veri getiremezse: "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/" (Kurul kararında https://www.kvkk.gov.tr/). Atıf etiketi: `[Arthur TR — 6698 m. X — GG.AA.YYYY]`, ezberden gelen için `[model bilgisi — doğrula]`, kullanıcıdan gelen için `[kullanıcı verdi]`.
 
 ## Çıktı (iç not — mektuplardan ayrı)
 
@@ -783,7 +783,7 @@ Dönen kararın künyesini birebir kullan; karar numarası ezberden yazılmaz. S
 - **Talep:** [m. 11/1 bentleri]
 - **Süre:** başvuru GG.AA.YYYY → son gün GG.AA.YYYY 🔴/🟠/🟡
 - **Kimlik:** [teyit edildi / bekliyor — adım]
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) — [madde sayısı, Kurul kararı sayısı]; doğrulanamayan: [liste]
+- **Kaynaklar:** Arthur MCP (`tr_`) — [madde sayısı, Kurul kararı sayısı]; doğrulanamayan: [liste]
 - **Tartışmalı noktalar:** [liste]
 - **Eskalasyon:** [yok / [isim] — neden]
 
@@ -1019,8 +1019,8 @@ PIA, ürün ekibiyle yapılan bir konuşmanın kaydıdır: hangi veri, neden, ne
 ## Hukuki çerçeve (önce bunu bil)
 
 - **KVKK:** 6698'de GDPR Art. 35 benzeri genel bir etki değerlendirmesi yükümlülüğü yoktur; Kanun metninde "etki değerlendirmesi" ifadesi geçmez (`tr_mevzuat_icinde_ara(number="6698", query="etki değerlendirmesi")` — yeni değişiklik ihtimaline karşı yeniden tara). PIA burada **iyi uygulama ve ispat aracıdır**: m. 4 ilkelerine uyumu ve m. 12/1'deki "uygun güvenlik düzeyi"ne yönelik tedbirleri belgelemenin düzenli yolu. PIA'yı "kanunen zorunlu" diye sunma.
-- **Kurul:** karar özetleri `tr_semantik_ara(kurum="kvkk", …)` ile aranır (`tr_kurum_karari_ara(kurum="kvkk")` yalnız son sayfaları tarar). Kurum'un yayımladığı rehberler ArthurLegal araçlarında yoktur; bir rehbere dayanacaksan kullanıcıdan teyit iste ve "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.kvkk.gov.tr/" yaz.
-- **AB'ye dönük işleme:** GDPR'ın uygulanıp uygulanmadığını Art. 3'ü çekerek belirle. Uygulanıyorsa veri koruma etki değerlendirmesi (VKED/DPIA) zorunlu olabilir; metni ezberden yazma: `eu_get_document_text(celex="32016R0679", offset=224000)` ile Art. 35–36'yı çek. Çekilen metne göre Art. 35(3) özellikle üç hâli sayar (otomatik işlemeye dayalı, hukuki ya da benzeri önemli etki doğuran sistematik ve kapsamlı değerlendirme; özel kategori ya da mahkûmiyet verisinin büyük ölçekte işlenmesi; kamuya açık alanın büyük ölçekte sistematik izlenmesi); Art. 35(4) denetim makamlarının listelerini, Art. 35(7) asgari içeriği, Art. 36 yüksek kalıntı riskte önceden danışmayı düzenler `[ArthurLegal EU — CELEX 32016R0679 — 26.10.2026]`. Üye devlet listeleri ve uygulaması için ilgili ülke aracı (`de_gesetz_ara`, `nl_search_legislation`, `at_search_legislation`, `ie_search_acts` …); İngiltere `uk_search_legislation`. Listede olmayan ülke: "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+- **Kurul:** karar özetleri `tr_semantik_ara(kurum="kvkk", …)` ile aranır (`tr_kurum_karari_ara(kurum="kvkk")` yalnız son sayfaları tarar). Kurum'un yayımladığı rehberler Arthur araçlarında yoktur; bir rehbere dayanacaksan kullanıcıdan teyit iste ve "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.kvkk.gov.tr/" yaz.
+- **AB'ye dönük işleme:** GDPR'ın uygulanıp uygulanmadığını Art. 3'ü çekerek belirle. Uygulanıyorsa veri koruma etki değerlendirmesi (VKED/DPIA) zorunlu olabilir; metni ezberden yazma: `eu_get_document_text(celex="32016R0679", offset=224000)` ile Art. 35–36'yı çek. Çekilen metne göre Art. 35(3) özellikle üç hâli sayar (otomatik işlemeye dayalı, hukuki ya da benzeri önemli etki doğuran sistematik ve kapsamlı değerlendirme; özel kategori ya da mahkûmiyet verisinin büyük ölçekte işlenmesi; kamuya açık alanın büyük ölçekte sistematik izlenmesi); Art. 35(4) denetim makamlarının listelerini, Art. 35(7) asgari içeriği, Art. 36 yüksek kalıntı riskte önceden danışmayı düzenler `[Arthur EU — CELEX 32016R0679 — 26.10.2026]`. Üye devlet listeleri ve uygulaması için ilgili ülke aracı (`de_gesetz_ara`, `nl_search_legislation`, `at_search_legislation`, `ie_search_acts` …); İngiltere `uk_search_legislation`. Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
 ## Destination check
 
@@ -1087,7 +1087,7 @@ Profildeki örnek PIA yapısını kullan; yoksa aşağıdaki varsayılan. Başa 
 ## ⚠️ İnceleyen notu
 - **Önceki çıktılar:** [triage/PIA/DPA — tarih ve sonuç / soğuk başlangıç]
 - **Rejimler:** KVKK [+ GDPR Art. 35 — zorunlu / değil] [+ sektör]
-- **Kaynaklar:** ArthurLegal MCP — [madde, Kurul kararı]; doğrulanamayan: [liste]
+- **Kaynaklar:** Arthur MCP — [madde, Kurul kararı]; doğrulanamayan: [liste]
 - **Tartışmalı noktalar:** [liste]
 
 ## Yönetici özeti
@@ -1171,7 +1171,7 @@ Her uyumsuzluğu bayrakla; biri lansmandan önce değişmeli.
 
 Açık "evet" olmadan sunuma yönlendirme.
 
-## ArthurLegal MCP
+## Arthur MCP
 
 ```
 tr_mevzuat_madde_getir(number="6698", madde_no=["3","4","5","6","7","9","10","11","12","16"])
@@ -1183,7 +1183,7 @@ tr_mevzuat_madde_getir(number="6563", madde_no=["6","8"])
 eu_get_document_text(celex="32016R0679", offset=224000)    ← Art. 35–36; Art. 3 (uygulama alanı) ≈ offset 156000; Art. 6 ve 9 ikisinin arasında
 ```
 
-Dönen kararın künyesini birebir kullan; karar numarası ezberden yazılmaz. Çekilemeyen madde için "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/". Atıf etiketi: `[ArthurLegal TR — 6698 m. X — GG.AA.YYYY]`, `[ArthurLegal EU — CELEX … — GG.AA.YYYY]`, ezberden gelen için `[model bilgisi — doğrula]`, kullanıcıdan gelen için `[kullanıcı verdi]`; etiketleri silme ya da birleştirme.
+Dönen kararın künyesini birebir kullan; karar numarası ezberden yazılmaz. Çekilemeyen madde için "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/". Atıf etiketi: `[Arthur TR — 6698 m. X — GG.AA.YYYY]`, `[Arthur EU — CELEX … — GG.AA.YYYY]`, ezberden gelen için `[model bilgisi — doğrula]`, kullanıcıdan gelen için `[kullanıcı verdi]`; etiketleri silme ya da birleştirme.
 
 ## Kapanış
 
@@ -1490,7 +1490,7 @@ Metni ezberden özetleme; çek:
 
 Profildeki `## Outputs` üst başlığını ekle (role göre değişir).
 
-**Araştırma bağlantısı ön kontrolü.** Planı yazmadan önce bu oturumda ArthurLegal MCP'nin cevap verip vermediğini kontrol et. Vermediyse inceleyen notunun **Kaynaklar:** satırına yaz: "ArthurLegal MCP bağlı değil — atıflar model bilgisinden; önce yürürlük/geçiş tarihlerini, madde-fıkra-bent numaralarını ve Kurul kararı künyelerini kontrol edin." Satır içi etiketler kalır; çıktının üstüne ayrı afiş koyma.
+**Araştırma bağlantısı ön kontrolü.** Planı yazmadan önce bu oturumda Arthur MCP'nin cevap verip vermediğini kontrol et. Vermediyse inceleyen notunun **Kaynaklar:** satırına yaz: "Arthur MCP bağlı değil — atıflar model bilgisinden; önce yürürlük/geçiş tarihlerini, madde-fıkra-bent numaralarını ve Kurul kararı künyelerini kontrol edin." Satır içi etiketler kalır; çıktının üstüne ayrı afiş koyma.
 
 ```markdown
 [ÜST BAŞLIK — ## Outputs]
@@ -1517,7 +1517,7 @@ Profildeki `## Outputs` üst başlığını ekle (role göre değişir).
 ## Kaynak etiketleri ve sessiz tamamlama yasağı
 
 Her atfı kaynağıyla etiketle; etiketleri silme ya da birleştirme:
-- `[ArthurLegal TR — <citation> — GG.AA.YYYY]` — `tr_` aracından birebir.
+- `[Arthur TR — <citation> — GG.AA.YYYY]` — `tr_` aracından birebir.
 - `[eu_ — CELEX <no>]`, `[uk_ — <citation>]` — yabancı rejim araçlarından.
 - `[kullanıcı verdi]` — kullanıcının sağladığı metin.
 - `[model bilgisi — doğrula]` — araçla doğrulanamayan; tarih, eşik, yürürlük, Kurul kararı.
@@ -1531,7 +1531,7 @@ Her atfı kaynağıyla etiketle; etiketleri silme ya da birleştirme:
 Yalnız haritada varsa ve araçla:
 - **GDPR:** `eu_search_eu_law(query="General Data Protection Regulation")` → CELEX 32016R0679; metin `eu_get_document_text(celex="32016R0679", offset=..., max_chars=...)` (~350.000 karakter; `next_offset` ile ilerle). Madde numarasını dönen metinden al.
 - **Birleşik Krallık:** `uk_search_legislation(title="Data Protection", year="2018", type="ukpga")`, `uk_get_section(year="2018", number="12", section="...")`; alıntıdan önce `uk_get_effects` ile güncelliği kontrol et.
-- **ABD (karşılaştırmalı not):** eyalet gizlilik yasaları için ArthurLegal'da mevzuat kaynağı yok; yerel hukukçu görüşü al. Yalnız yapı benzetmesi yapılabilir (ör. "çoğu yeni eyalet yasası tek bir temel modelin varyantıdır; farkı çıkar") — kural olarak atıf yapma.
+- **ABD (karşılaştırmalı not):** eyalet gizlilik yasaları için Arthur'da mevzuat kaynağı yok; yerel hukukçu görüşü al. Yalnız yapı benzetmesi yapılabilir (ör. "çoğu yeni eyalet yasası tek bir temel modelin varyantıdır; farkı çıkar") — kural olarak atıf yapma.
 
 ## Tartışmalı — içtihadı ve Kurul kararlarını kontrol et
 
@@ -1651,7 +1651,7 @@ VERBİS istisnası Kurul kararıyla getirilir (m. 16/2) → `tr_semantik_ara(kur
 ### 4. Zorunlu değerlendirme kontrolü
 
 - **KVKK:** zorunlu etki değerlendirmesi yok → bu adım KVKK için "uygulanmaz".
-- **GDPR** `## Regulatory footprint`'te varsa: uygulama alanı için Art. 3'ü, tetikler için Art. 35'i `eu_get_document_text(celex="32016R0679")` ile çek (Art. 3 ≈ offset 156000, Art. 35 ≈ offset 224000). Art. 35(3)'teki hâllerden biri ya da ilgili üye devlet denetim makamının listesi (Art. 35(4)) tetikleniyorsa → **VKED ZORUNLU**. Üye devlet listesi için ilgili ülke aracı (`de_gesetz_ara`, `nl_search_legislation` …); bulunamazsa "ArthurLegal'da bu listenin kaynağı yok; yerel hukukçu görüşü al."
+- **GDPR** `## Regulatory footprint`'te varsa: uygulama alanı için Art. 3'ü, tetikler için Art. 35'i `eu_get_document_text(celex="32016R0679")` ile çek (Art. 3 ≈ offset 156000, Art. 35 ≈ offset 224000). Art. 35(3)'teki hâllerden biri ya da ilgili üye devlet denetim makamının listesi (Art. 35(4)) tetikleniyorsa → **VKED ZORUNLU**. Üye devlet listesi için ilgili ülke aracı (`de_gesetz_ara`, `nl_search_legislation` …); bulunamazsa "Arthur'da bu listenin kaynağı yok; yerel hukukçu görüşü al."
 - **UK GDPR:** `uk_search_legislation(title="Data Protection Act", type="ukpga", year="2018")` → `uk_get_section`.
 - *Karşılaştırmalı not:* ABD eyalet yasalarının kendi risk değerlendirmesi tetikleri vardır; yalnız CourtListener kuruluysa `courtlistener-rehberi.md` üzerinden, ezberden değil.
 
@@ -1687,7 +1687,7 @@ Başa profilin `## Outputs` bölümündeki role göre üst başlığı koy.
 **Aydınlatma/politika çelişkisi:** [Yok / Var — hangi taahhüt]
 **Hukuki sebep:** [m. 5/2-… / m. 6/3-… / açık rıza / "belirsiz — PIA'da belirlenecek"]
 **Gerekçe:** [1–3 cümle]
-**Kaynaklar:** ArthurLegal MCP — [madde, Kurul kararı]; doğrulanamayan: [liste] · **Tartışmalı:** [liste]
+**Kaynaklar:** Arthur MCP — [madde, Kurul kararı]; doğrulanamayan: [liste] · **Tartışmalı:** [liste]
 
 *PIA GEREKLİ ya da VKED ZORUNLU ise — ilerlemeden önce koşullar:*
 | Gereklilik | Sahibi | Tamam? |
@@ -1734,7 +1734,7 @@ Yalnız gerçekten ilgiliyse ekle; ikisini birden kalıp olarak ekleme.
 - **"Tedarikçi gizliliği hallediyor."** Tedarikçi altyapıyı yönetir; amaçları belirleyen veri sorumlusu sizsiniz (m. 3/1-ı) ve güvenlik tedbirlerinden onunla müştereken sorumlusunuz (m. 12/2). Sözleşme gerekir, triage amaç için yine uygulanır.
 - **Çıkarım ve türetilmiş veri sayılır.** Davranış skoru, tahmini tercih gibi kişi hakkında üretilen bilgi, belirlenebilir kişiye ilişkin her türlü bilgi olarak kişisel veridir (m. 3/1-d). "Sadece skor hesaplıyoruz" skorun neyi temsil ettiğini gizlemesin.
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_madde_getir(number="6698", madde_no=["2","3","4","5","6","8","9","10","16","18"])
@@ -1746,7 +1746,7 @@ tr_kurum_karari_ara(kurum="kvkk", query="aydınlatma")   ← yalnız son sayfala
 tr_kurum_karari_getir(kurum="kvkk", id=<sonuçtaki id>)
 ```
 
-Dönen kararın künyesini birebir kullan; karar numarası ezberden yazılmaz. Çekilemeyen madde için "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/" (Kurul kararında https://www.kvkk.gov.tr/). Atıf etiketi: `[ArthurLegal TR — 6698 m. X — GG.AA.YYYY]`, ezberden gelen için `[model bilgisi — doğrula]`, kullanıcıdan gelen için `[kullanıcı verdi]`.
+Dönen kararın künyesini birebir kullan; karar numarası ezberden yazılmaz. Çekilemeyen madde için "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/" (Kurul kararında https://www.kvkk.gov.tr/). Atıf etiketi: `[Arthur TR — 6698 m. X — GG.AA.YYYY]`, ezberden gelen için `[model bilgisi — doğrula]`, kullanıcıdan gelen için `[kullanıcı verdi]`.
 
 ## Kapanış
 

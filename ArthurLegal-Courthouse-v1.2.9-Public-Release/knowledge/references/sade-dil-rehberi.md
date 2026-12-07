@@ -1,7 +1,7 @@
 # Sade Dil Rehberi — Kararın Anlaşılır Özeti
 
 > Kullanan: `karar-yayim:sade-dil-ozeti`, `karar-yayim:karar-kunye-ozeti`; tebligat ve bilgilendirme yazısı hazırlayan kalem skill'leri.
-> Madde içerikleri 27.09.2026'da ArthurLegal MCP ile çekilen metne dayanır. Sade dil özeti kararın yerine geçmez, yeni bir hukuki değerlendirme içermez ve hâkim onayı olmadan mahkeme dışına çıkmaz.
+> Madde içerikleri 27.09.2026'da Arthur MCP ile çekilen metne dayanır. Sade dil özeti kararın yerine geçmez, yeni bir hukuki değerlendirme içermez ve hâkim onayı olmadan mahkeme dışına çıkmaz.
 
 ## 1. Neden
 
@@ -67,4 +67,4 @@ Hazırlayan: asistan taslağı — Onaylayan: [hâkim] — Tarih: [..]
 - [ ] Hâkim onayı alındı mı?
 
 ---
-*Madde kontrolü (27.09.2026, ArthurLegal MCP): AY m. 40; HMK m. 95, 115, 150, 294, 297, 302, 341, 361; CMK m. 34, 35, 40, 109, 231, 232, 272, 286; İYUK m. 27, 45, 46; 5395 s.K. m. 4; 6284 s.K. m. 8.*
+*Madde kontrolü (27.09.2026, Arthur MCP): AY m. 40; HMK m. 95, 115, 150, 294, 297, 302, 341, 361; CMK m. 34, 35, 40, 109, 231, 232, 272, 286; İYUK m. 27, 45, 46; 5395 s.K. m. 4; 6284 s.K. m. 8.*

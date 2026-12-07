@@ -54,15 +54,15 @@ Hâkim, savcı ve kalemin UYAP'ı iç ağdadır; herkese açık bir adresi yoktu
 | Gerekçeli karar | UYAP + e-imza | Hâkim imzalar, tebliğe çıkar |
 | Tebligat mazbatası | UYAP/UETS/fiziksel | Kalem takip eder |
 
-## UYAP Emsal — içtihat arşivi (ArthurLegal MCP (`tr_`) üzerinden)
+## UYAP Emsal — içtihat arşivi (Arthur MCP (`tr_`) üzerinden)
 
-UYAP karar arşivindeki emsal kararlara **ArthurLegal MCP (`tr_`)** ile erişilir (gerekçe/karar yazımında emsal taraması için):
+UYAP karar arşivindeki emsal kararlara **Arthur MCP (`tr_`)** ile erişilir (gerekçe/karar yazımında emsal taraması için):
 
 ```
 mevzuat/yargı araçları → Bedesten/Emsal birleşik arama (konu + tarih aralığı)
 ```
 
-> Bu **karar arşivi** araştırmasıdır; canlı dosya durumu hâkim/kalem ekranındadır. Emsal atıfları daima **verbatim** çekilir: `[ArthurLegal TR — kurum — Esas/Karar — GG.AA.YYYY]`.
+> Bu **karar arşivi** araştırmasıdır; canlı dosya durumu hâkim/kalem ekranındadır. Emsal atıfları daima **verbatim** çekilir: `[Arthur TR — kurum — Esas/Karar — GG.AA.YYYY]`.
 
 ## Tipik teknik sorunlar (mahkeme)
 
@@ -77,4 +77,4 @@ mevzuat/yargı araçları → Bedesten/Emsal birleşik arama (konu + tarih aral�
 
 - [HMK rehberi](hmk-rehberi.md) · [CMK rehberi](cmk-rehberi.md) · [İYUK rehberi](iyuk-rehberi.md)
 - [Tebligat 7201 rehberi](tebligat-7201-rehberi.md) · [KEP/e-tebligat rehberi](kep-etebligat-rehberi.md)
-- [ArthurLegal MCP TR rehberi](yargi-mcp-rehberi.md)
+- [Arthur MCP TR rehberi](yargi-mcp-rehberi.md)

@@ -109,4 +109,4 @@ OLGU EKSİK ([N]): dosya — eksik alan — varsayılan en erken gün
 - Kanun değişikliği bu dosyayı eskitebilir; `mevzuat-degisiklik-izleyici` ve `ictihat-ve-aym-izleyici` ile birlikte çalıştırılır.
 
 ---
-*Madde kontrolü (27.09.2026, ArthurLegal MCP `tr_mevzuat_madde_getir`): CMK m. 100, 101, 102, 108, 110, 112, 268, 270, 331; 5395 s.K. m. 4, 21. Bu dosyadaki numaralar neyin çekileceğini gösterir; karara girmeden önce yeniden çekilir.*
+*Madde kontrolü (27.09.2026, Arthur MCP `tr_mevzuat_madde_getir`): CMK m. 100, 101, 102, 108, 110, 112, 268, 270, 331; 5395 s.K. m. 4, 21. Bu dosyadaki numaralar neyin çekileceğini gösterir; karara girmeden önce yeniden çekilir.*

@@ -1,6 +1,6 @@
 # Bireysel profili: okur kim, ne yapabilir, nerede durur
 
-Bu dosya ArthurLegal Bireysel paketinin okurunu anlatır. Asistan her oturumun başında okur.
+Bu dosya Arthur Bireysel paketinin okurunu anlatır. Asistan her oturumun başında okur.
 
 ## Okur
 

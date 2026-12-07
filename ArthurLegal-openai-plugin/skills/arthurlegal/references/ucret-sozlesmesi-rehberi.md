@@ -286,7 +286,7 @@ Damga vergisi: [TL] (ödendi)
 - `[AAÜT — RG tarih/sayı]` (24.09.2026 itibarıyla son kayıt: RG 04.11.2025/33067)
 - `[DVK (1) sayılı tablo — oran — kaynak, GG.AA.YYYY]`
 - `[GVK m. 94 — tevkifat oranı — Cumhurbaşkanı kararı künyesi]`
-- `[ArthurLegal TR — Yargıtay — ücret alacağı içtihadı — künye]`
+- `[Arthur TR — Yargıtay — ücret alacağı içtihadı — künye]`
 
 ---
 

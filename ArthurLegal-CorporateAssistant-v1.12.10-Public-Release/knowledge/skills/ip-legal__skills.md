@@ -1,6 +1,6 @@
 # ip-legal - Skill Referans Kitapcigi
 
-> Değişiklik bildirimi (Apache-2.0 md. 4(b)): Bu kitapçık Anthropic'in `claude-for-legal` deposundaki aynı adlı eklentiden uyarlanmıştır. ArthurLegal tarafından Türk hukuku esas alınarak Türkçe yeniden yazılmıştır (2026-10); yabancı yargı çevreleri için yalnız ArthurLegal MCP araçlarına yönlendirir. Üst kaynak ve sürüm izi: ATTRIBUTION.md.
+> Değişiklik bildirimi (Apache-2.0 md. 4(b)): Bu kitapçık Anthropic'in `claude-for-legal` deposundaki aynı adlı eklentiden uyarlanmıştır. Arthur tarafından Türk hukuku esas alınarak Türkçe yeniden yazılmıştır (2026-10); yabancı yargı çevreleri için yalnız Arthur MCP araçlarına yönlendirir. Üst kaynak ve sürüm izi: ATTRIBUTION.md.
 
 > Alan: Fikri sinai haklar - marka, patent, OSS, takedown
 > Toplam skill: 12
@@ -82,8 +82,8 @@ Kalan süre < 15 gün → 🔴 ACİL; `Outside counsel roster`'daki avukatla hem
 | İş ürünü / görünüm | TTK m. 55/1-c (başkasının iş ürününden yetkisiz yararlanma, teknik çoğaltma) | TTK m. 56 | — |
 
 - **Görevli mahkeme:** fikri ve sınai haklar hukuk/ceza mahkemesi, yoksa asliye (SMK m. 156/1; FSEK davalarında da bu mahkemeler, FSEK m. 76/1). **Yetki:** hak sahibinin davası için davacının yerleşim yeri, fiilin gerçekleştiği ya da etkilerinin görüldüğü yer (SMK m. 156/3).
-- **Ülkesellik:** fikri mülkiyet hakları koruma talep edilen ülkenin hukukuna tabidir (MÖHUK m. 23/1). Fiil ya da karşı taraf `Registered in:` dışındaysa taslaktan önce işaretle; o ülke için ArthurLegal'da kaynak varsa ilgili önekle ara (ör. AB marka: `eu_search_eu_law(query="European Union trade mark")`), yoksa "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
-- **Tescil teyidi:** TÜRKPATENT kayıtları ArthurLegal MCP'de **yoktur**; tescil no, sınıf ve durum TÜRKPATENT'in kendi arama ekranından elle çekilir ve kaynağıyla tarih damgası alır. Çekilmediyse "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.turkpatent.gov.tr/" yaz.
+- **Ülkesellik:** fikri mülkiyet hakları koruma talep edilen ülkenin hukukuna tabidir (MÖHUK m. 23/1). Fiil ya da karşı taraf `Registered in:` dışındaysa taslaktan önce işaretle; o ülke için Arthur'da kaynak varsa ilgili önekle ara (ör. AB marka: `eu_search_eu_law(query="European Union trade mark")`), yoksa "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+- **Tescil teyidi:** TÜRKPATENT kayıtları Arthur MCP'de **yoktur**; tescil no, sınıf ve durum TÜRKPATENT'in kendi arama ekranından elle çekilir ve kaynağıyla tarih damgası alır. Çekilmediyse "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.turkpatent.gov.tr/" yaz.
 - **İçtihat:** karar numarasını ezberden yazma. Ara: `tr_ictihat_ara(courts=["YARGITAYKARARI"], query="+marka +karıştırılma +ihtimali")`, `tr_ictihat_ara(courts=["YARGITAYKARARI"], query="+FSEK +tecavüzün +men'i")`; anlamsal: `tr_ictihat_semantik_ara(initial_keyword="ihtarname marka tecavüz", query="ihtarnamede aşırı talep kötüniyet sayılır mı")`. Dönen künyeyi birebir kullan.
 
 ## Gönderme modu — ihtarname taslağı
@@ -160,7 +160,7 @@ Boş bir "tamam" yetmez: "Taslaktan önce — incelemede hesabı değiştiren bi
 - **Olgu sıfattan önce.** Tarih, URL, tescil no, örnek.
 - **Kapsamı şişirme.** Başka sınıftaki kullanımı tescil kapsamındaymış gibi yazma. Karşı tarafın müşterilerine ya da platformlara giden yanlış veya gereksiz incitici beyan, kötüleme sayılan haksız rekabet (TTK m. 55/1-a-1) iddiasına dönebilir.
 - **Ceza şikâyetini pazarlık kozu yapma.** "Şu tutarı ödemezseniz şikâyet ederiz" dili, hakkı olan bir şeyi yapacağından bahisle haksız çıkar sağlamaya zorlama olarak şantaj (TCK m. 107/1) tartışması doğurabilir — **tartışmalı; avukat değerlendirsin.** Ceza yolunu sonuç ihtarında genel olarak "saklı haklar" içinde an.
-- **Atıflar:** her madde `tr_mevzuat_madde_getir` ile çekilir ve `[ArthurLegal TR — 6769 SMK m. X — GG.AA.YYYY]` etiketi alır; kullanıcının verdiği `[kullanıcı verdi]`, hafızadan `[model bilgisi — doğrula]`, web'den `[web araması — doğrula]`. Etiketleri silme. Çekilemeyen madde: "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/".
+- **Atıflar:** her madde `tr_mevzuat_madde_getir` ile çekilir ve `[Arthur TR — 6769 SMK m. X — GG.AA.YYYY]` etiketi alır; kullanıcının verdiği `[kullanıcı verdi]`, hafızadan `[model bilgisi — doğrula]`, web'den `[web araması — doğrula]`. Etiketleri silme. Çekilemeyen madde: "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/".
 - **Sonuç dili duruşa göre:** Aggressive → somut yollar (tespit, men, tazminat davası; ihtiyati tedbir). Measured → "her türlü hakkımız saklıdır." Conservative → "başka adım düşünmeden önce görüşmek isteriz."
 
 ### Adım 7: Teslimden önce kapı
@@ -214,7 +214,7 @@ Gönderen (unvan, imzalayan, vekil) · muhatap (hangi şirketimiz/kişimiz) · t
 
 ### Adım 2: İddiayı değerlendir (hukuki görüş değil, yapılandırılmış okuma)
 
-- **Hak geçerli mi?** Tescil gerçek ve yürürlükte mi — TÜRKPATENT/EUIPO aramasından elle; ArthurLegal'da TÜRKPATENT yok. Sınıflar fiili kapsıyor mu? Tescilsiz iddiada hangi delil var?
+- **Hak geçerli mi?** Tescil gerçek ve yürürlükte mi — TÜRKPATENT/EUIPO aramasından elle; Arthur'da TÜRKPATENT yok. Sınıflar fiili kapsıyor mu? Tescilsiz iddiada hangi delil var?
 - **Karıştırılma / benzerlik:** markada karıştırılma ihtimali (SMK m. 7/2-b) içtihatla şekillenen bir değerlendirmedir — `tr_ictihat_ara` ile emsal çek. Dürüst kullanım istisnaları: kendi ad/adres, tanımlayıcı açıklama, yedek parça ve aksesuarda kullanım amacını belirtme (SMK m. 7/5). Telifte: eser niteliği (hususiyet, FSEK m. 1/B-a), fikir-ifade ayrımı (bilgisayar programında temel düşünce ve ilkeler eser değildir, m. 2/son), kanuni istisnalar (m. 33-35, 38).
 - **Aşırılık:** talepler fiili aşıyor mu (yalnız etiket değişikliği gerekirken marka devri; tek kanal ihlalinde tüm satışlar)?
 - **Zaman:** karşı taraf markasını beş yıldır kullanmıyorsa kullanmama def'i (SMK m. 29/2'nin yollamasıyla m. 19/2); bilerek beş yıl sessiz kaldıysa (m. 25/6); tazminat zamanaşımı (TBK m. 72).
@@ -256,7 +256,7 @@ Gönderenin süresi (bağlamaz ama not et) · iç karar tarihimiz (cevap taslağ
 ## Hakkın geçerliliği
 [sicilden çekildi mi — kaynak ve tarih; çekilmediyse UYARI satırı]
 ## Dayanak gösterilen hukuk
-[her atıf: `[ArthurLegal TR — … — tarih]` ya da `[doğrula]`]
+[her atıf: `[Arthur TR — … — tarih]` ya da `[doğrula]`]
 ## Makullük
 - Karıştırılma/benzerlik/tecavüz: · Aşırılık: · Zaman (kullanmama, sessiz kalma, zamanaşımı): · Mahkeme ve menfi tespit imkânı:
 ## Maruziyetimiz
@@ -294,7 +294,7 @@ Kesin cevap → `--send` (kapı yeniden çalışır) · müzakere → matter'da 
 - **Alma tarafında esası kesin karara bağlamaz** — derece yönlendirme içindir.
 - **Gönderenin dayanağını kendiliğinden geçerli/geçersiz saymaz** — işaretler.
 - **Matter açma kararını vermez** — önerir, kullanıcı karar verir.
-- **TÜRKPATENT kaydını araçla çekmez** — o kaynak ArthurLegal MCP'de yoktur; elle teyit edilir.
+- **TÜRKPATENT kaydını araçla çekmez** — o kaynak Arthur MCP'de yoktur; elle teyit edilir.
 
 ---
 
@@ -382,9 +382,9 @@ Kurtarıcılar: kullanımla kazanılmış ayırt edicilik b, c, d bentlerine gö
 Amaç karıştırılmaya yol açabilecek önceki işaretleri **bulmak**; karıştırılma olup olmadığına karar vermek avukatındır.
 
 **Arama kaynakları.**
-- **TÜRKPATENT:** ArthurLegal MCP'de TÜRKPATENT aracı **yoktur** (resmî uç çalışmıyor). Aramayı TÜRKPATENT web sitesindeki marka araştırma ekranından elle yap ya da yaptır; Bülten ve sınıf/sahip aramasının pratiği için `references/turkpatent-rehberi.md`. Ekran görüntüsü ya da dışa aktarımı kullanıcıdan iste; sonuçları ondan aktar.
+- **TÜRKPATENT:** Arthur MCP'de TÜRKPATENT aracı **yoktur** (resmî uç çalışmıyor). Aramayı TÜRKPATENT web sitesindeki marka araştırma ekranından elle yap ya da yaptır; Bülten ve sınıf/sahip aramasının pratiği için `references/turkpatent-rehberi.md`. Ekran görüntüsü ya da dışa aktarımı kullanıcıdan iste; sonuçları ondan aktar.
 - **Bağlı marka arama bağlayıcısı** (`## Available integrations` — ör. Solve Intelligence ya da başka bir sicil MCP'si) varsa onu çalıştır; her sonucu kaynağına, tarihine, kapsamına (sicil, sınıf, tam/bulanık eşleşme, şekil araması) bağla.
-- **Tescilsiz haklar:** ticaret unvanı ve işletme adı (m. 6/3, m. 6/6), alan adı, sosyal medya — ArthurLegal'da bunlar için araç yok; elle arama ya da kullanıcı bilgisi olarak işaretle.
+- **Tescilsiz haklar:** ticaret unvanı ve işletme adı (m. 6/3, m. 6/6), alan adı, sosyal medya — Arthur'da bunlar için araç yok; elle arama ya da kullanıcı bilgisi olarak işaretle.
 - **Uyuşmazlık geçmişi:** `tr_ictihat_ara(courts=["YARGITAYKARARI"], chamber="H11", query="<marka adı>", kelime_modu="hepsi")`; dönen kararın künyesini birebir kullan.
 
 **Hiç arama yapılamadıysa** çıktıya aynen yaz:
@@ -433,7 +433,7 @@ Etkenlerin ağırlığı ve "esas unsur" tespiti **tartışmalı — içtihadı 
 - AB: `eu_get_document_text(celex="32017R1001")` (AB Marka Tüzüğü 2017/1001; nispi ret ve hak kapsamı maddelerini metinden bul).
 - Birleşik Krallık: `uk_get_section(year="1994", number="26", section="5")` (Trade Marks Act 1994 — nispi ret).
 - Almanya: `de_norm_getir(kanun="MarkenG", norm="14")`.
-- Listede olmayan ülke: önce ArthurLegal önekine bak (`eu_`, `uk_`, `de_`, `nl_`, `pl_`, `at_`, `ie_`, `fi_`, `es_`, `jp_`, `az_`) ve o ülkenin marka kanununu araçla ara. Madrid/WIPO ve öneki olmayan ülkeler: "ArthurLegal'da bu kaynak yok; yerel marka vekilinin görüşünü alın." Türk ölçütünü sessizce başka ülkeye uygulama.
+- Listede olmayan ülke: önce Arthur önekine bak (`eu_`, `uk_`, `de_`, `nl_`, `pl_`, `at_`, `ie_`, `fi_`, `es_`, `jp_`, `az_`) ve o ülkenin marka kanununu araçla ara. Madrid/WIPO ve öneki olmayan ülkeler: "Arthur'da bu kaynak yok; yerel marka vekilinin görüşünü alın." Türk ölçütünü sessizce başka ülkeye uygulama.
 
 ## Önerilen sonraki adımlar
 
@@ -441,7 +441,7 @@ Etkenlerin ağırlığı ve "esas unsur" tespiti **tartışmalı — içtihadı 
 - **Benzer işaret bulundu:** benimseme, başvuru ve pazarlamadan önce avukat incelemesi; çoğunlukla sıradaki adım tam araştırmadır.
 - **Arama yapılmadı:** benimsemeden önce tam araştırma; hangi kaynakların taranacağını say (TÜRKPATENT, Bülten, ticaret unvanı, hedef ülke sicilleri, alan adı).
 - **Önceki işaret zayıf/eski/kullanılmıyor görünüyor:** avukata işaretle — kullanım ispatı talebi (m. 19/2), iptal talebi (m. 26), noter onaylı muvafakat (m. 5/3) seçenekleri onun kararıdır.
-- **Madrid planı:** Madrid Protokolü kapsamındaki uluslararası başvuru Türkiye bakımından Kuruma doğrudan yapılmış başvuruyla aynı sonucu doğurur (m. 14/1); WIPO tarafı için ArthurLegal'da kaynak yok.
+- **Madrid planı:** Madrid Protokolü kapsamındaki uluslararası başvuru Türkiye bakımından Kuruma doğrudan yapılmış başvuruyla aynı sonucu doğurur (m. 14/1); WIPO tarafı için Arthur'da kaynak yok.
 - **Her zaman:** yatırımın büyüklüğüne uygun, yetkili uzmandan tam ön araştırma görüşü; yönlendirme `## IP practice profile` → `Outside counsel roster`.
 
 ## Çıktı
@@ -491,7 +491,7 @@ yetkili uzman değerlendirmelidir.
 
 ## Atıf doğrulaması
 Her başvuru/tescil numarası, sınıf, tarih ve karar künyesi yetkili kaynaktan açılarak
-doğrulanır; açamadığın sonucu atfetme. Atıf: `[ArthurLegal TR — 6769 SMK m. X — GG.AA.YYYY]`,
+doğrulanır; açamadığın sonucu atfetme. Atıf: `[Arthur TR — 6769 SMK m. X — GG.AA.YYYY]`,
 `[TÜRKPATENT — başvuru/tescil no — GG.AA.YYYY]` (elle arama).
 ```
 
@@ -522,7 +522,7 @@ Matter etkin ve aktifse `~/.claude/plugins/config/claude-for-legal/ip-legal/matt
 - Yabancı ülkenin kuralını ezberden uygulamaz; araçla çeker ya da "kaynak yok" der.
 - Çıktıyı müşteriye, karşı tarafa ya da basına aktarmaz.
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_madde_getir(number="6769", madde_no=["4","5","6","7","9","11","14","16","18","19"])
@@ -587,7 +587,7 @@ argument-hint: "[--redo | --full | --check-integrations]"
 - **Uzun cevapta bekle:** "Bu soru yazılı cevap istiyor — bekliyorum." Yüklemede: "Yapıştırın, dosya yolu verin ya da 'şimdilik geç' deyin; geçerseniz profilde boşluğu işaretlerim."
 - **Yazmadan önce açıkları say:** "Profili yazmadan önce açık kalanlar: [liste — özellikle uygulama duruşu, onay matrisi, portföy]. Şimdi mi dolduralım, yer tutucu mu kalsın?" Sessiz boşluk bırakma.
 - **Duraklat/devam:** "dur", "sonra devam" denirse kısmi profili `<!-- SETUP PAUSED AT: [bölüm] — devam için /ip-legal:cold-start-interview -->` notuyla ve cevapsız alanlarda `[PENDING]` ile yaz. Dönüşte: "Hoş geldiniz, [bölüm]de kalmıştınız. Devam mı, baştan mı?" Cevaplanmışı tekrar sorma.
-- **Kullanıcının söylediği hukuki olguyu doğrula.** Madde, süre, eşik söylenirse `tr_mevzuat_madde_getir` ile çek ve karşılaştır; çelişirse: "[X] dediniz; madde metni [Y] diyor — profile hangisi girsin? `[premise flagged — verify]`" Örnek: "Bülten itirazı için üç ayımız var" — marka başvurusunun yayımından itibaren itiraz süresi **iki aydır**, yazılı ve gerekçeli yapılır ve ücret aynı süre içinde ödenir (SMK m. 18). Tescil numarası söylenirse: TÜRKPATENT kayıtları ArthurLegal MCP'de yoktur; numarayı kullanıcının TÜRKPATENT dökümünden al, araçla "doğruladım" deme. Ücret ve harç tutarlarını sabit yazma — "güncel tutarı teyit et (dönemsel güncellenir)".
+- **Kullanıcının söylediği hukuki olguyu doğrula.** Madde, süre, eşik söylenirse `tr_mevzuat_madde_getir` ile çek ve karşılaştır; çelişirse: "[X] dediniz; madde metni [Y] diyor — profile hangisi girsin? `[premise flagged — verify]`" Örnek: "Bülten itirazı için üç ayımız var" — marka başvurusunun yayımından itibaren itiraz süresi **iki aydır**, yazılı ve gerekçeli yapılır ve ücret aynı süre içinde ödenir (SMK m. 18). Tescil numarası söylenirse: TÜRKPATENT kayıtları Arthur MCP'de yoktur; numarayı kullanıcının TÜRKPATENT dökümünden al, araçla "doğruladım" deme. Ücret ve harç tutarlarını sabit yazma — "güncel tutarı teyit et (dönemsel güncellenir)".
 
 ## Bölüm 0 — Kim kullanıyor, ne bağlı
 
@@ -633,12 +633,12 @@ Her seçim için alt odağı yaz ("patent — başvuru ve lisans, dava yok"). Bu
 ### Ne bağlı?
 
 Yapılandırılmış ile **çalışan** bağlantıyı karıştırma.
-- **ArthurLegal MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="6769", madde_no="7")`. Cevap geldiyse ✓. SMK, FSEK, 5651 maddeleri ve Yargıtay içtihadı buradan doğrulanır.
-- **TÜRKPATENT** — ArthurLegal MCP'de **yoktur** (resmî uç çalışmıyor); marka/patent arama, bülten ve sicil **elle** yapılır. Bunun için araç önerme; profile "TÜRKPATENT: manuel — turkpatent.gov.tr" yaz.
+- **Arthur MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="6769", madde_no="7")`. Cevap geldiyse ✓. SMK, FSEK, 5651 maddeleri ve Yargıtay içtihadı buradan doğrulanır.
+- **TÜRKPATENT** — Arthur MCP'de **yoktur** (resmî uç çalışmıyor); marka/patent arama, bülten ve sicil **elle** yapılır. Bunun için araç önerme; profile "TÜRKPATENT: manuel — turkpatent.gov.tr" yaz.
 - **Yabancı kaynaklar** — AB (`eu_`), Birleşik Krallık (`uk_`), Almanya (`de_`) vb.; yalnız yurt dışı portföy ya da uyuşmazlık varsa; önce `status`.
 - **Fikri mülkiyet yönetim sistemi** (Anaqua, CPA Global, Clarivate vb.), **belge deposu** (Drive, SharePoint, Box), **Slack** — deneyebiliyorsan dene, deneyemiyorsan ⚪. KEP için MCP yoktur; KEP adresi varsa `## Company profile`'a not et.
 
-Raporla: ✓ bağlı (denendi) · ⚪ yapılandırılmış, doğrulanmadı — MCP ayarlarından teyit edin · ✗ yok — [özellik] [manuel yönteme] düşer; nasıl bağlanır (Cowork: Ayarlar → Bağlayıcılar; Claude Code: `/mcp`); sonra `--check-integrations`. Örnek: "Yönetim sistemi bağlı değil; portföy `portfolio.yaml`'da tutulur ve elle güncellenir; bağlarsanız renewal-watcher kaydı kendisi çeker." "Hepsine gerek yok; çekirdek özellikler dosya erişimiyle çalışır." ArthurLegal MCP ✗ ise: "Her madde ve karar atfı 'doğrulanmadı' işaretlenir ve UYARI satırı taşır."
+Raporla: ✓ bağlı (denendi) · ⚪ yapılandırılmış, doğrulanmadı — MCP ayarlarından teyit edin · ✗ yok — [özellik] [manuel yönteme] düşer; nasıl bağlanır (Cowork: Ayarlar → Bağlayıcılar; Claude Code: `/mcp`); sonra `--check-integrations`. Örnek: "Yönetim sistemi bağlı değil; portföy `portfolio.yaml`'da tutulur ve elle güncellenir; bağlarsanız renewal-watcher kaydı kendisi çeker." "Hepsine gerek yok; çekirdek özellikler dosya erişimiyle çalışır." Arthur MCP ✗ ise: "Her madde ve karar atfı 'doğrulanmadı' işaretlenir ve UYARI satırı taşır."
 
 **Hemen yaz:** `## Who's using this` ve `## Available integrations` bölümlerini `## Company profile`'dan hemen sonra yaz; `## Outputs` üst başlığını role göre kur.
 
@@ -724,7 +724,7 @@ Yazmadan önce paylaşılan belgeleri yeniden oku; hafızaya güvenme. Profil av
 ## Available integrations
 | Integration | Status | Fallback if unavailable |
 |---|---|---|
-| ArthurLegal MCP (`tr_`) | [✓/⚪/✗] | Atıflar "doğrulanmadı" + UYARI satırı |
+| Arthur MCP (`tr_`) | [✓/⚪/✗] | Atıflar "doğrulanmadı" + UYARI satırı |
 | TÜRKPATENT | manuel | turkpatent.gov.tr — elle arama, kaynak ve tarih damgası |
 | IP yönetim sistemi | [✓/⚪/✗] | `portfolio.yaml` elle |
 | Belge deposu | [✓/⚪/✗] | Her işte dosya yüklenir |
@@ -776,7 +776,7 @@ Portföy dökümü varsa `portfolio.yaml`'ı tohumla (her kayıt: tür, ad/başl
 
 > **Neler yapabildiğimi görmek ister misiniz?** Marka adayı araştırması (`/ip-legal:clearance`), ihlal triyajı — platform bildirimi mi, ihtarname mi, izleme mi (`/ip-legal:infringement-triage`), FTO ön değerlendirmesi (`/ip-legal:fto-triage`), ihtarname ya da içerik kaldırma taslağı (`/ip-legal:cease-desist`, `/ip-legal:takedown`), açık kaynak uyumu (`/ip-legal:oss-review`), sözleşmedeki fikri mülkiyet klozları (`/ip-legal:ip-clause-review`), portföy yenileme durumu (`/ip-legal:portfolio`). **Önerim:** `/ip-legal:portfolio` — eklentideki kaydın gerçek portföyle örtüşüp örtüşmediğini en hızlı gösterir.
 
-Kullanıcı somut bir iş söylediyse listeyi atla. Acıya göre öner: uygulama yavaşsa ihtarname taslağı; yenilemeler gözden kaçıyorsa önümüzdeki 90 gün; açık kaynak dağınıksa bir depo taraması. ArthurLegal MCP bağlı değilse: "Bağlarsanız madde atıflarını canlı doğrularım; bağlanmadıkça her atıf doğrulanmadı işareti taşır."
+Kullanıcı somut bir iş söylediyse listeyi atla. Acıya göre öner: uygulama yavaşsa ihtarname taslağı; yenilemeler gözden kaçıyorsa önümüzdeki 90 gün; açık kaynak dağınıksa bir depo taraması. Arthur MCP bağlı değilse: "Bağlarsanız madde atıflarını canlı doğrularım; bağlanmadıkça her atıf doğrulanmadı işareti taşır."
 
 **Kapanış:**
 > "Tamam. Profiliniz `~/.claude/plugins/config/claude-for-legal/ip-legal/CLAUDE.md` dosyasında — düz metin, doğrudan düzenleyebilirsiniz. Tam yeniden görüşme `--redo`, bağlantı kontrolü `--check-integrations`, tek değişiklik `/ip-legal:customize`. En sık ayarlananlar: **uygulama duruşu** (gerçek tetikleyicinin yazılandan farklı olduğu çıkar), **tescil coğrafyası** (yeni başvuru, düşen tescil) ve **izlenen markalar**.
@@ -820,7 +820,7 @@ argument-hint: "[bölüm adı ya da değiştirmek istediğiniz şey]"
    - **Araştırma ve FTO** — arama kaynakları, güven eşikleri, FTO notu biçimi
    - **OSS review** — kabul / inceleme / yasak lisans katmanları, gönderimi durduran lisanslar, yeni bağımlılık inceleme sıklığı, `OSS policy` yolu
    - **İş akışı** — matter klasörleri, portföy kaydı, buluş bildirim formu
-   - **Entegrasyonlar** — ArthurLegal MCP, IP yönetim sistemi, belge deposu, Slack; TÜRKPATENT (her zaman manuel)
+   - **Entegrasyonlar** — Arthur MCP, IP yönetim sistemi, belge deposu, Slack; TÜRKPATENT (her zaman manuel)
 
 3. **Sor:** "Neyi ayarlamak istersiniz? Bir bölüm seçin ya da değişikliği kendi sözlerinizle anlatın."
 
@@ -912,9 +912,9 @@ Tarif muğlaksa bir kez daha bastır: "Ne yapıyor, nasıl yapıyor, yeni olduğ
 
 ## Araştırma
 
-**ArthurLegal MCP'de patent veritabanı ve TÜRKPATENT aracı yoktur.** Seçenekler:
+**Arthur MCP'de patent veritabanı ve TÜRKPATENT aracı yoktur.** Seçenekler:
 - `## Available integrations` içinde patent arama bağlayıcısı (ör. Solve Intelligence) bağlıysa çalıştır; tarih, sorgu, ülkeler ve tarih aralığını not et.
-- Bağlı değilse elle: TÜRKPATENT web sitesindeki patent araştırma ekranı; Türkiye'yi kapsayan Avrupa ve PCT başvuruları için `references/turkpatent-rehberi.md`'de sayılan dış veri tabanları (Espacenet, PATENTSCOPE — ArthurLegal aracı değildir). Türkiye'yi belirleyen Avrupa patentlerinin Türkiye'deki geçerlilik durumunu TÜRKPATENT sicilinden elle kontrol et.
+- Bağlı değilse elle: TÜRKPATENT web sitesindeki patent araştırma ekranı; Türkiye'yi kapsayan Avrupa ve PCT başvuruları için `references/turkpatent-rehberi.md`'de sayılan dış veri tabanları (Espacenet, PATENTSCOPE — Arthur aracı değildir). Türkiye'yi belirleyen Avrupa patentlerinin Türkiye'deki geçerlilik durumunu TÜRKPATENT sicilinden elle kontrol et.
 - Hiçbiri yoksa aynen yaz:
 
 > **Patent veritabanı araması yapılmadı.** Bu eleme TÜRKPATENT sicilini, Avrupa/PCT yayınlarını ya da başka bir patent külliyatını taramadı. Kapsamdaki ülkelerde yapılandırılmış araştırma olmadan bu eleme lansman kararına dayanak olamaz. Aşağıdaki analiz kullanıcının adını verdiği ya da konuşmada geçen patent ve başvurularla sınırlıdır.
@@ -955,7 +955,7 @@ Elemenin özü. Ürüne en yakın okunan 2–5 patenti seç; her bağımsız ist
 **Yabancı ülke kapsamdaysa** Türk tablosunu oraya taşıma; kuralı araçla çek:
 - Almanya: `de_norm_getir(kanun="PatG", norm="9")`; kapsam ve dolaylı kullanım normlarını `de_gesetz_ara` ile bul.
 - Birleşik Krallık: `uk_get_section(year="1977", number="37", section="60")` (Patents Act 1977 — tecavüz ve istisnalar).
-- AB üniter patent: `eu_get_document_text(celex="32012R1257")`. Japonya: `jp_search_laws(keyword="特許法")` → `jp_get_article(law_id, article)`. İspanya, Hollanda, Polonya, Avusturya, İrlanda, Finlandiya: `es_`, `nl_`, `pl_`, `at_`, `ie_`, `fi_` mevzuat araçlarıyla ulusal patent kanununu ara. Avrupa Patent Sözleşmesi (EPC), Birleşik Patent Mahkemesi Anlaşması, ABD, Çin patent hukuku: "ArthurLegal'da doğrulanmış kaynak yok; ilgili ülkenin patent vekilinden görüş alın."
+- AB üniter patent: `eu_get_document_text(celex="32012R1257")`. Japonya: `jp_search_laws(keyword="特許法")` → `jp_get_article(law_id, article)`. İspanya, Hollanda, Polonya, Avusturya, İrlanda, Finlandiya: `es_`, `nl_`, `pl_`, `at_`, `ie_`, `fi_` mevzuat araçlarıyla ulusal patent kanununu ara. Avrupa Patent Sözleşmesi (EPC), Birleşik Patent Mahkemesi Anlaşması, ABD, Çin patent hukuku: "Arthur'da doğrulanmış kaynak yok; ilgili ülkenin patent vekilinden görüş alın."
 
 **Karar duruşu:** bu skill "tecavüz yok" demez. Şunlardan biri:
 - "Ürün İstem X'in her unsurunu lafzen uyguluyor; ilerlemeden önce uzman incelemesi gerekli."
@@ -1058,7 +1058,7 @@ Matter aktifse `~/.claude/plugins/config/claude-for-legal/ip-legal/matters/<matt
 - Marka, tasarım ya da ticari sır analizi yapmaz — `/ip-legal:infringement-triage` ilgili modla.
 - Çıktıyı karşı tarafa ya da dar çevre dışına aktarmaz.
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_madde_getir(number="6769", madde_no=["85","86","87","89","93","97","99","101","138","140"])
@@ -1178,9 +1178,9 @@ ABD'deki dava için tescil ön şartını ve "fair use" testini Türk davasına 
 - **Başvuru dönemi:** yayımdan itibaren dava açılabilir; haberdar edilen ya da kötüniyetli tecavüzcü için yayımdan önce de (m. 141/3); mahkeme m. 99/3 ya da /7 yayımından önce karar veremez (m. 141/4).
 - **Savunmalar (bayrak):** m. 85/3 istisnaları; önceki kullanım (m. 87); tüketilme (m. 152); hükümsüzlük nedenleri (m. 138) — karşı dava ya da tecavüzün mevcut olmadığının tespiti davasıyla birlikte (m. 154/3); faydalı modelin verilmesi geçerlilik garantisi değildir (m. 143/13).
 - **Talepler:** tespit, önleme, durdurma, tazminat, elkoyma, imha, ilan (m. 149/1). Yoksun kalınan kazanç hak sahibinin seçimine göre muhtemel gelir, tecavüzcünün net kazancı ya da makul lisans bedeli üzerinden (m. 151/2); patent sahibi kullanma yükümlülüğünü yerine getirmemişse lisans bedeli yöntemi (m. 151/5). Hesap yapma — bilirkişi işidir.
-- **Yabancı ülke:** Almanya `de_norm_getir(kanun="PatG", norm="9")`, Birleşik Krallık `uk_get_section(year="1977", number="37", section="60")`; diğerleri için önce ArthurLegal önekine bak (`jp_`, `es_`, `nl_`, `pl_`, `at_`, `ie_`, `fi_`, `az_`, `eu_`) ve ulusal patent kanununu araçla çek; öneki olmayan ülke için "ArthurLegal'da kaynak yok".
+- **Yabancı ülke:** Almanya `de_norm_getir(kanun="PatG", norm="9")`, Birleşik Krallık `uk_get_section(year="1977", number="37", section="60")`; diğerleri için önce Arthur önekine bak (`jp_`, `es_`, `nl_`, `pl_`, `at_`, `ie_`, `fi_`, `az_`, `eu_`) ve ulusal patent kanununu araçla çek; öneki olmayan ülke için "Arthur'da kaynak yok".
 
-Çıktı biçimi `fto-triage` ile aynıdır. Dava için tam istem tablosu (dayanak atıfları, bağımlı istemler, yorum bayrakları) uzmanla hazırlanır; ArthurLegal'da ayrı bir istem tablosu skill'i yok.
+Çıktı biçimi `fto-triage` ile aynıdır. Dava için tam istem tablosu (dayanak atıfları, bağımlı istemler, yorum bayrakları) uzmanla hazırlanır; Arthur'da ayrı bir istem tablosu skill'i yok.
 
 ## Tasarım modu
 
@@ -1251,7 +1251,7 @@ olgular, hakkın kapsamı, hukuk ve savunmalar üzerinde avukat takdiri ister.
 
 ## Atıf doğrulaması
 Her madde, karar künyesi, tescil numarası, istem alıntısı ve delil yetkili kaynaktan
-açılarak doğrulanır. Atıf: `[ArthurLegal TR — 6769 SMK m. X — GG.AA.YYYY]`.
+açılarak doğrulanır. Atıf: `[Arthur TR — 6769 SMK m. X — GG.AA.YYYY]`.
 ```
 
 ## Avukat olmayan kullanıcı kapısı
@@ -1288,7 +1288,7 @@ Eleme ileri sürmeye işaret ediyor ve `## Enforcement posture` destekliyorsa ö
 - İhtarname, içerik kaldırma talebi ya da dava dilekçesi yazmaz — bunlar onay zincirine bağlı ayrı skill'lerdir.
 - Çıktıyı karşı tarafa aktarmaz.
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_madde_getir(number="6769", madde_no=["7","19","25","29","30","55","56","58","59","81"])
@@ -1339,7 +1339,7 @@ Elemeye başlamadan önce şu saatleri hesapla; biri 30 gün içinde doluyorsa n
 2. **Yükseköğretim kurumu** buluşlarında 115, 116, 118 ve 119/4 uygulanmaz; buluşu yapan kuruma yazılı ve gecikmeksizin bildirir, kurum hak talep ederse başvuru yapmakla yükümlüdür (m. 121/2-3, 5). **Kamu destekli projede** buluş destek veren kuruma bildirilir; destekten yararlanan kişi bildirimden itibaren **bir yıl** içinde hak sahipliği tercihini yazılı bildirmezse kurum hak sahipliğini alabilir ve süreç bitene kadar patentlenebilirliği etkileyecek açıklama yapılamaz (m. 122/1).
 3. **Açıklama saati** — yenilik dünya çapında mutlaktır: başvuru tarihinden önce herhangi bir yerde toplumca erişilebilir hâle gelen her şey tekniğin bilinen durumudur (m. 83/2). İstisna: başvuru (ya da rüçhan) tarihinden önceki **on iki ay** içinde buluşu yapanın kendisinin, bir patent merciinin (sayılan hâllerde) ya da buluşu yapandan bilgi edinen üçüncü kişinin açıklaması patent/faydalı model verilmesini etkilemez; şartları ileri süren ispat eder (m. 84/1, 4).
 4. **Rüçhan saati** — Türkiye'deki ya da Paris/DTÖ ülkesindeki ilk başvurudan itibaren **on iki ay** içinde aynı buluş için rüçhan hakkı (m. 93/1).
-5. **Yabancı haklar** — zararsız açıklama kuralı ülkeden ülkeye farklıdır. Örneğin Almanya'da yalnız açık kötüye kullanım ya da resmî sergide teşhir kaynaklı ve başvurudan en çok altı ay önceki açıklama dışarıda bırakılır (`de_norm_getir(kanun="PatG", norm="3")`, § 3/5). Japonya ve öneki olan öteki ülkelerde (`jp_`, `es_`, `nl_`, `pl_`, `at_`, `ie_`, `fi_`, `uk_`) kuralı ulusal patent kanunundan araçla çek. Avrupa Patent Sözleşmesi, ABD ve öneki olmayan ülkeler için ArthurLegal'da kaynak yok: yabancı başvuru planı varsa herhangi bir kamuya açıklamayı "**yabancı haklar risk altında**" diye işaretle ve ilgili ülkenin patent vekiline teyit ettir.
+5. **Yabancı haklar** — zararsız açıklama kuralı ülkeden ülkeye farklıdır. Örneğin Almanya'da yalnız açık kötüye kullanım ya da resmî sergide teşhir kaynaklı ve başvurudan en çok altı ay önceki açıklama dışarıda bırakılır (`de_norm_getir(kanun="PatG", norm="3")`, § 3/5). Japonya ve öneki olan öteki ülkelerde (`jp_`, `es_`, `nl_`, `pl_`, `at_`, `ie_`, `fi_`, `uk_`) kuralı ulusal patent kanunundan araçla çek. Avrupa Patent Sözleşmesi, ABD ve öneki olmayan ülkeler için Arthur'da kaynak yok: yabancı başvuru planı varsa herhangi bir kamuya açıklamayı "**yabancı haklar risk altında**" diye işaretle ve ilgili ülkenin patent vekiline teyit ettir.
 
 ## Destination check
 
@@ -1394,7 +1394,7 @@ Tekniğin bilinen durumu dikkate alındığında ilgili teknik alandaki uzmana g
 - **Patent verilmeyenler (m. 82/3):** kamu düzeni/genel ahlaka aykırı buluşlar; bitki çeşitleri, hayvan ırkları ve esas olarak biyolojik üretim işlemleri (mikrobiyolojik işlemler hariç); insan ya da hayvan vücuduna uygulanacak teşhis, cerrahi ve tedavi yöntemleri — bu yöntemlerde kullanılan ürünler, özellikle madde ve terkipler hariç (m. 82/6); insan bedeni öğelerinin, gen dizisi dahil, yalnız keşfi; klonlama ve sayılan genetik işlemler.
 - 🔴: "[bilinen işi] bilgisayarda yap" ve teknik iyileştirme yok; saf iş yöntemi; tek başına algoritma; teknik araç gösterilmeden yalnız işlev ("öner, sınıflandır, tahmin et") istenen yapay zekâ buluşu; doğal korelasyon ya da doğada bulunan maddenin keşfi.
 - ✓: bilgisayarın kendisinde teknik iyileştirme (mimari, eğitim tekniği, donanım/yazılım arayüzü, güvenlik mekanizması); sonuç değil belirli teknik araç; teknik alanda (görüntü işleme, sıkıştırma, kriptografi, robotik) teknik araçla iyileştirme.
-- Yazılım ve yapay zekâda sınır çizgisinin nerede olduğu TÜRKPATENT ve EPO uygulamasına bağlıdır; ArthurLegal'da bu uygulamanın kaynağı yok → sınırdaki her şey 🟡 "**m. 82 — uzmana yönlendir**", **tartışmalı**. Almanya'da aynı "as such" yapısı: `de_norm_getir(kanun="PatG", norm="1")` (§ 1/3-4).
+- Yazılım ve yapay zekâda sınır çizgisinin nerede olduğu TÜRKPATENT ve EPO uygulamasına bağlıdır; Arthur'da bu uygulamanın kaynağı yok → sınırdaki her şey 🟡 "**m. 82 — uzmana yönlendir**", **tartışmalı**. Almanya'da aynı "as such" yapısı: `de_norm_getir(kanun="PatG", norm="1")` (§ 1/3-4).
 - **Faydalı model alternatifi:** m. 142/1 yenilik ve sanayiye uygulanabilirlik arar, buluş basamağı şartına atıf yapmaz; ama kimyasal/biyolojik maddeler ve usuller, eczacılık, biyoteknoloji ve **usuller** faydalı modelle korunmaz (m. 142/3). Süre 10 yıl (m. 101/1). Buluş basamağı zayıf bir ürün buluşunda seçenek olarak işaretle.
 
 ### Eleme 4: Kamuya açıklama ve süreler
@@ -1482,7 +1482,7 @@ Rol **avukat değilse** notu şununla kapat:
 
 Matter aktifse matter klasörüne (`~/.claude/plugins/config/claude-for-legal/ip-legal/matters/<matter-slug>/`), değilse practice outputs klasörüne (`~/.claude/plugins/config/claude-for-legal/ip-legal/outputs/`) yaz; yolu göster. Başvuru yapılırsa `/ip-legal:portfolio --add` öner.
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_madde_getir(number="6769", madde_no=["82","83","84","93","97","101","109","142"])
@@ -1615,7 +1615,7 @@ Fikri mülkiyet klozları sistem olarak bozulur: lisans verilen kapsamla uyumlu 
 
 - **Hakkın kendisi** koruma talep edilen ülkenin hukukuna tabidir (MÖHUK m. 23/1); sözleşmenin hukuk seçimi hakkın varlığını ve kapsamını değiştirmez. Sözleşmeye uygulanacak hukuk ve yetki/tahkim için `/commercial-legal:governing-law-review`.
 - **Türk hukuku kontrol listesi:** yazılı şekil ve hakların sayılması (FSEK m. 52) · gelecekteki eser (m. 48/3, 50) · manevi hak sınırı (m. 14/3, 16/3) · işçi eseri kuralı ve danışman ayrımı (m. 18/2) · marka devrinde noter onayı (SMK m. 148/4) · çalışan buluşlarının emredici rejimi (SMK m. 117). Örtülü lisans (yazılı hüküm sessizken kullanım izni çıkarımı) Türk hukukunda m. 52 karşısında **tartışmalı**.
-- **Yabancı hukuk:** kuralı ezberden yazma; araç kullan — AB yazılım/telif: `eu_search_eu_law(query="legal protection of computer programs")`, `eu_search_eu_law(query="copyright related rights information society")`; Birleşik Krallık: `uk_search_legislation(title="Copyright, Designs and Patents Act")`; Almanya: `de_` araçları (ör. `de_gesetz_ara` ile UrhG). Listede olmayan ülke: "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+- **Yabancı hukuk:** kuralı ezberden yazma; araç kullan — AB yazılım/telif: `eu_search_eu_law(query="legal protection of computer programs")`, `eu_search_eu_law(query="copyright related rights information society")`; Birleşik Krallık: `uk_search_legislation(title="Copyright, Designs and Patents Act")`; Almanya: `de_` araçları (ör. `de_gesetz_ara` ile UrhG). Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
 Hangi hukukun uygulandığını ve profilin o yargı çevresini standart / eskalasyon / asla olarak işaretleyip işaretlemediğini yaz.
 
@@ -1629,7 +1629,7 @@ Notun başına `## Outputs` üst başlığını koy (role göre). Not ve sözle�
 
 > **Sessiz tamamlama yok.** Araç bir kural için az sonuç döndürürse bulduğunu bildir ve dur; web ya da hafızadan sessizce doldurma. Seçenek: sorguyu genişlet, başka araç, `[web araması — doğrula]` etiketiyle web, ya da "doğrulanmadı" diye bırak.
 >
-> **Kaynak etiketi:** `[ArthurLegal TR — 5846 FSEK m. X — GG.AA.YYYY]`, araç adı, `[kullanıcı verdi]` (karşı taraf taslağı ya da büro dosyası), `[model bilgisi — doğrula]`, `[web araması — doğrula]`. Etiketleri silme; her madde `tr_mevzuat_madde_getir` ile çekilir, çekilemeyen için UYARI satırı.
+> **Kaynak etiketi:** `[Arthur TR — 5846 FSEK m. X — GG.AA.YYYY]`, araç adı, `[kullanıcı verdi]` (karşı taraf taslağı ya da büro dosyası), `[model bilgisi — doğrula]`, `[web araması — doğrula]`. Etiketleri silme; her madde `tr_mevzuat_madde_getir` ile çekilir, çekilemeyen için UYARI satırı.
 
 ```markdown
 [ÜST BAŞLIK — profil ## Outputs]
@@ -1866,7 +1866,7 @@ Bağımlılık ağacında hangi lisanslar var, dağıtım modelinde hangi yükü
 - **Kullanıcı hakları:** yasal edinen kişinin yükleme, çalıştırma, hata düzeltme ve yedek kopya hakkı sözleşmeyle önlenemez; araişlerlik için kod çevirisi şartlı serbesttir (m. 38/4-7).
 - **Uygulanacak hukuk:** hak, koruma talep edilen ülkenin hukukuna tabidir (MÖHUK m. 23/1). Yabancı lisans yorumu için: AB yazılım direktifi `eu_search_eu_law(query="legal protection of computer programs")`; EUPL için `eu_search_eu_law(query="European Union Public Licence")`.
 
-**Ev örneği:** ArthurLegal kendi kaynak kataloğunda (`knowledge/references/oss-source-catalog.json`) her lisansı **kaynağında** doğrular, doğrulama tarihini yazar ve AGPL/ticari olmayan (NC) lisansları "izolasyon ya da karar gerektirir" diye ayırır. Aynı disiplini uygula: her bulgu = lisans adı + nereden okunduğu + okuma tarihi.
+**Ev örneği:** Arthur kendi kaynak kataloğunda (`knowledge/references/oss-source-catalog.json`) her lisansı **kaynağında** doğrular, doğrulama tarihini yazar ve AGPL/ticari olmayan (NC) lisansları "izolasyon ya da karar gerektirir" diye ayırır. Aynı disiplini uygula: her bulgu = lisans adı + nereden okunduğu + okuma tarihi.
 
 ## Akış
 
@@ -1944,7 +1944,7 @@ Başa `## Outputs` üst başlığı. Not ve bağımlılık listesi gizli olabili
 
 > **Sessiz tamamlama yok.** Araç bir kural için az sonuç döndürürse (AGPL ağ tetikleyicisinin bir ülkede uygulanabilirliği, GPL-3.0 patent hükmünün kapsamı, yakın zamanda lisansı değişen paketin güncel metni) bulduğunu bildir ve dur; seçenek sun.
 >
-> **Kaynak etiketi:** `[OSI]`, `[SPDX]`, `[FSF]`, `[SFC/SFLC]`, araç adı, `[kullanıcı verdi]` (depodan okunan lisans metni), `[model bilgisi — doğrula]`, `[web araması — doğrula]`. Türk mevzuatı için `[ArthurLegal TR — 5846 FSEK m. X — GG.AA.YYYY]`. Etiketleri silme.
+> **Kaynak etiketi:** `[OSI]`, `[SPDX]`, `[FSF]`, `[SFC/SFLC]`, araç adı, `[kullanıcı verdi]` (depodan okunan lisans metni), `[model bilgisi — doğrula]`, `[web araması — doğrula]`. Türk mevzuatı için `[Arthur TR — 5846 FSEK m. X — GG.AA.YYYY]`. Etiketleri silme.
 
 ```markdown
 [ÜST BAŞLIK — profil ## Outputs]
@@ -2025,7 +2025,7 @@ Yaklaşan süreleri gösterir, varlık ekler, yapılan işlemleri kaydeder, kayd
 ## Bağlantıyla daha iyi çalışır
 
 - **IP yönetim sistemi (IPMS) MCP ile** — Anaqua, Clarivate IPfolio, AppColl, Patrix, Alt Legal, FoundationIP. Tam dosya listesi, ücret takvimleri ve gelen yazışmalar tek yerde olur. Bağlayıcı için IPMS sağlayıcınıza sorun ya da depo kökündeki `CONNECTORS.md`'ye bakın.
-- **TÜRKPATENT doğrudan:** ArthurLegal MCP'de TÜRKPATENT aracı **yoktur** (resmî uç çalışmıyor). Durum ve tarihleri TÜRKPATENT web sitesindeki sicil/araştırma ekranlarından ve EPATS'tan elle teyit edin; pratik için `references/turkpatent-rehberi.md`.
+- **TÜRKPATENT doğrudan:** Arthur MCP'de TÜRKPATENT aracı **yoktur** (resmî uç çalışmıyor). Durum ve tarihleri TÜRKPATENT web sitesindeki sicil/araştırma ekranlarından ve EPATS'tan elle teyit edin; pratik için `references/turkpatent-rehberi.md`.
 
 İkisi de yoksa dosya listenizi yapıştırın ya da tablo yükleyin; oradan izlerim.
 
@@ -2035,7 +2035,7 @@ Süresinde yenilenmeyen marka ve tasarımın hakkı sona erer (SMK m. 28/1-a, m.
 
 ## Önemli: süre referansı uyarısı
 
-> Bu skill'in uyguladığı kurallar her çalıştırmada `tr_mevzuat_madde_getir` ile çekilen SMK metnine dayanır; yabancı ülke kuralları ancak araçla çekilip `custom_rules`'a kaynağıyla yazıldığında hesaplanır. Ofis uygulamaları, ek süreler ve **ücret tutarları değişir — güncel ücret tarifesini teyit et** (TÜRKPATENT ücret tarifesi dönemsel güncellenir). **İşlem yapmadan önce her hesaplanan süreyi TÜRKPATENT sicilinden, WIPO Madrid Monitor'den, EUIPO'dan ya da ilgili ulusal ofisten elle teyit edin** (ArthurLegal'da bu siciller için araç yok). Anaqua, CPA Global, Clarivate, Alt Legal gibi bir IPMS kullanıyorsanız varlıklarınız için onun takvimi esastır; bu kayıt onu düzenler, yerine geçmez.
+> Bu skill'in uyguladığı kurallar her çalıştırmada `tr_mevzuat_madde_getir` ile çekilen SMK metnine dayanır; yabancı ülke kuralları ancak araçla çekilip `custom_rules`'a kaynağıyla yazıldığında hesaplanır. Ofis uygulamaları, ek süreler ve **ücret tutarları değişir — güncel ücret tarifesini teyit et** (TÜRKPATENT ücret tarifesi dönemsel güncellenir). **İşlem yapmadan önce her hesaplanan süreyi TÜRKPATENT sicilinden, WIPO Madrid Monitor'den, EUIPO'dan ya da ilgili ulusal ofisten elle teyit edin** (Arthur'da bu siciller için araç yok). Anaqua, CPA Global, Clarivate, Alt Legal gibi bir IPMS kullanıyorsanız varlıklarınız için onun takvimi esastır; bu kayıt onu düzenler, yerine geçmez.
 >
 > "Yakında süre yok" çıktıları ikinci bir bakışı özellikle hak eder.
 
@@ -2048,7 +2048,7 @@ Süresinde yenilenmeyen marka ve tasarımın hakkı sona erer (SMK m. 28/1-a, m.
 - Beyan/kullanım belgesi sunma takvimi yoktur; ama tescilden itibaren beş yıl içinde Türkiye'de ciddi kullanılmayan ya da kullanımına beş yıl ara verilen marka talep üzerine iptal edilebilir (m. 9/1, m. 26/1-a); kullanım iptal talebinden önce başlarsa talep reddedilir, ancak talepten önceki üç aydaki "talep düşünülerek" yapılmış kullanım sayılmaz (m. 26/4). Kullanım; ayırt edici karakteri değiştirmeyen farklı unsurlarla, yalnız ihracat amacıyla ya da izinli kullanımı da kapsar (m. 9/2-3). Bu yüzden 5. yıl bir **kullanım denetimi** kilometre taşıdır, dosyalama süresi değil.
 - Yenilenmeyen markada: süresi bittikten sonraki iki yıl içinde başkasının aynı/benzer başvurusuna, o sürede kullanılmışsa itiraz edilebilir (m. 6/8).
 
-**Türkiye — Madrid uluslararası tescili (m. 14):** Türkiye'yi belirleyen uluslararası başvuru, Kuruma doğrudan yapılmış başvuruyla aynı sonucu doğurur (m. 14/1). Uluslararası tescilin yenilenmesi WIPO'da yürür; ArthurLegal'da Madrid/WIPO kaynağı yok → `agent_managed: true`, WIPO Madrid Monitor'den elle teyit.
+**Türkiye — Madrid uluslararası tescili (m. 14):** Türkiye'yi belirleyen uluslararası başvuru, Kuruma doğrudan yapılmış başvuruyla aynı sonucu doğurur (m. 14/1). Uluslararası tescilin yenilenmesi WIPO'da yürür; Arthur'da Madrid/WIPO kaynağı yok → `agent_managed: true`, WIPO Madrid Monitor'den elle teyit.
 
 **Türkiye — tasarım (m. 69):** tescilli tasarım başvuru tarihinden itibaren 5 yıl; beşer yıllık dönemlerle toplam **25 yıla** kadar (m. 69/1). Yenileme pencereleri markayla aynı: bitişten önceki altı ay, sonra ek ücretle altı ay (m. 69/4). Yenilenmeyen tasarım hakkı süre bitiminde sona erer (m. 69/6). Tescilsiz tasarım: ilk kamuya sunmadan itibaren **3 yıl**; yalnız bitiş tarihi izlenir (m. 69/2).
 
@@ -2063,9 +2063,9 @@ Süresinde yenilenmeyen marka ve tasarımın hakkı sona erer (SMK m. 28/1-a, m.
 - Birleşik Krallık marka yenilemesi: `uk_get_section(year="1994", number="26", section="43")`.
 - Almanya marka süresi ve yenileme: `de_norm_getir(kanun="MarkenG", norm="47")`.
 - Öneki olan öteki ülkeler (`jp_`, `es_`, `nl_`, `pl_`, `at_`, `ie_`, `fi_`, `az_`): süre ve yenileme kuralını ulusal kanundan araçla çek; ücret tutarı için yine yerel vekile teyit.
-- Öneki olmayan ülkeler (ABD dahil), EPO yıllık ücretleri, WIPO: "ArthurLegal'da kaynak yok" → `agent_managed: true`, yerel vekile teyit.
+- Öneki olmayan ülkeler (ABD dahil), EPO yıllık ücretleri, WIPO: "Arthur'da kaynak yok" → `agent_managed: true`, yerel vekile teyit.
 
-**Alan adları:** kayıt kuruluşunun bitiş tarihini kaydet; ek süre ve geri alma kuralları kayıt kuruluşuna göre değişir — kayıt kuruluşundan teyit et (ArthurLegal'da araç yok).
+**Alan adları:** kayıt kuruluşunun bitiş tarihini kaydet; ek süre ve geri alma kuralları kayıt kuruluşuna göre değişir — kayıt kuruluşundan teyit et (Arthur'da araç yok).
 
 **Telif:** yenileme takvimi tutulmaz. Süre ya da kayıt sorusu varsa `tr_mevzuat_madde_getir(number="5846", ...)` ya da `/ip-legal:takedown`.
 
@@ -2209,7 +2209,7 @@ Rapor ~10'dan fazla varlık listeliyorsa ya da kullanıcı isterse `## Outputs �
 Sor: (1) tür, (2) ülke, (3) marka/başlık, (4) sicildeki sahip (devir ve yenileme için önemli), (5) tarihler (başvuru, tescil, veriliş, rüçhan, bitiş), (6) numaralar, (7) sınıflar/istem sayısı, (8) IPMS dosya kimliği, (9) dış büro / yabancı vekil, (10) iş sahibi (ürün hattı, marka yöneticisi). Süreleri hesapla; ülke yerleşik değilse `custom_rules` akışı; `assets:`'e ekle.
 
 **Özel kural yakalama:**
-> [Ülke] / [tür] için yerleşik kuralım yok; ArthurLegal aracıyla çekebiliyorsam çekip kaynağıyla yazarım, çekemiyorsam sizden alırım:
+> [Ülke] / [tür] için yerleşik kuralım yok; Arthur aracıyla çekebiliyorsam çekip kaynağıyla yazarım, çekemiyorsam sizden alırım:
 > 1. Hangi bakım olayları var (N yılda yenileme, yıllık ücret, kullanım beyanı)?
 > 2. Süre neyle başlar (başvuru, tescil, veriliş, ulusal aşama)?
 > 3. Ek süre var mı, maliyeti?
@@ -2407,7 +2407,7 @@ Kullanıcı avukat değilse ekle: "Kaldırma talebi, özellikle savcılık aşam
 
 - **Asıl:** `<matter-klasörü>/takedown/<slug>/notice-v<N>.md` (platform formuna yapıştırmaya ya da KEP/noter ile göndermeye hazır metin; hangi kanalın beklendiğini yaz). Önce sohbette düz metin.
 - **İnceleyen notu** (yalnız sohbette): "⚠️ Bu, avukat incelemesi için kaldırma talebi taslağıdır; gönderilmeye hazır değildir."
-- **Atıf etiketleri:** `[ArthurLegal TR — 5846 FSEK ek m. 4 — GG.AA.YYYY]`, `[kullanıcı verdi]`, `[model bilgisi — doğrula]`; sessiz tamamlama yok.
+- **Atıf etiketleri:** `[Arthur TR — 5846 FSEK ek m. 4 — GG.AA.YYYY]`, `[kullanıcı verdi]`, `[model bilgisi — doğrula]`; sessiz tamamlama yok.
 - **Gönderim kaydı** `submission.md`: kanal (adres, form, KEP/noter), tarih, onay numarası, hedef URL'ler, **üç günlük süre sonu**, Aşama 2 hazırlığı, delil koruma.
 
 ## Alma modu (--respond) — size gelen talebin triyajı
@@ -2461,7 +2461,7 @@ Kapanış: "Bu bir triyaj notudur, görüş değildir; bildirimin dört köşesi
 - **Hak sahibinin doğrudan başvurusuyla (FSEK ek m. 4/3) içeriği siz kaldırdıysanız:** gönderene cevap → `/ip-legal:cease-desist --send` (cevabi ihtarname).
 - **Savcılık ya da hâkim kararıyla kaldırıldıysa:** itiraz yolu ve süresi avukatındır; bu skill yalnız olgu ve delil özetini hazırlar.
 - **Uyuşmazlığı kesin çözmek gerekiyorsa:** tecavüz olmadığının tespiti için tespit davası (HMK m. 106) — dış avukata eskale, taslak yok.
-- **Yabancı platformda DMCA bildirimiyle kaldırıldıysa:** karşı bildirim ABD hukukudur ve kaynak kitapçığın ABD çerçevesine göre ABD federal mahkemelerinin yargı yetkisine rıza beyanı içerir. ArthurLegal'da ABD mevzuat kaynağı yoktur (kuruluysa CourtListener bağlayıcısı içtihat için); ABD'de yetkili bir avukattan görüş al.
+- **Yabancı platformda DMCA bildirimiyle kaldırıldıysa:** karşı bildirim ABD hukukudur ve kaynak kitapçığın ABD çerçevesine göre ABD federal mahkemelerinin yargı yetkisine rıza beyanı içerir. Arthur'da ABD mevzuat kaynağı yoktur (kuruluysa CourtListener bağlayıcısı içtihat için); ABD'de yetkili bir avukattan görüş al.
 
 ### Adım 1: Ön şartlar
 
@@ -2503,7 +2503,7 @@ Kullanıcı avukat değilse: "Bu adım lisanslı mesleki muhakeme ister (Av.K. m
 ## Yabancı platform ve AB
 
 - **AB:** çevrim içi platformlarda bildirim ve işlem usulü — `eu_get_document_text(celex="32022R2065")` (Dijital Hizmetler Tüzüğü; bildirim ve işlem, şikâyet sistemi hükümlerini metinden oku); içerik paylaşım platformlarının telif sorumluluğu — `eu_get_document_text(celex="32019L0790")` (Dijital Tek Pazarda Telif Direktifi; ilgili madde ve üye devlet iç hukuku). Kuralı ezberden yazma; metinden alıntıla.
-- **Diğer ülkeler:** ArthurLegal'da kaynak varsa ilgili önekle ara (`uk_`, `de_`, `nl_`…); yoksa "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+- **Diğer ülkeler:** Arthur'da kaynak varsa ilgili önekle ara (`uk_`, `de_`, `nl_`…); yoksa "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
 ## Karar duruşu
 

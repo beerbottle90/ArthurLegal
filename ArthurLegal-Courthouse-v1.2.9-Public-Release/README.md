@@ -1,4 +1,4 @@
-<h1 id="indir">ArthurLegal Courthouse</h1>
+<h1 id="indir">Arthur Courthouse</h1>
 
 <p align="center">
   <a href="https://github.com/beerbottle90/ArthurLegal/releases/latest/download/ArthurLegal-Kurulum.exe"><img src="../docs/kurulum/indir-dugmesi.svg" width="600" alt="Windows için indir: ArthurLegal-Kurulum.exe, her zaman en güncel sürüm"></a><br>
@@ -9,7 +9,7 @@
   <a href="https://github.com/beerbottle90/ArthurLegal/releases/latest"><img src="https://img.shields.io/github/v/release/beerbottle90/ArthurLegal?label=g%C3%BCncel%20s%C3%BCr%C3%BCm&color=14233c" alt="Güncel sürüm"></a>
 </p>
 
-**Hâkim ve kalem için tarafsız taslak asistanı.** ArthurLegal Courthouse; gerekçeli karar iskeleti, ön inceleme,
+**Hâkim ve kalem için tarafsız taslak asistanı.** Arthur Courthouse; gerekçeli karar iskeleti, ön inceleme,
 tensip zaptı, müzekkere, tebligat, duruşma tutanağı, kanun yolu ve süre kontrolü gibi işlerde Türk usul hukukuna
 uygun **taslak** hazırlar. Asistan karar vermez ve sonuç önermez: iki tarafı dengeli inceler, kaynağını gösterir;
 her çıktı **"MAHKEME DAHİLİ ÇALIŞMA NOTU — TASLAK"** başlığını taşır ve hâkim ya da heyet onayından geçer.
@@ -18,14 +18,14 @@ Kurulumdan sonra masaüstünde üç simge olur:
 
 | Simge | Ne açar |
 |---|---|
-| **ArthurLegal · Courthouse** | Claude Desktop'u ve başlangıç panelini açar; sohbette asistan Courthouse talimatıyla çalışır |
-| **ArthurLegal · Tapu** | Ada/parsel ya da yer adıyla TKGM Parsel Sorgu'dan canlı parsel bilgisi, kroki ve harç |
+| **Arthur · Courthouse** | Claude Desktop'u ve başlangıç panelini açar; sohbette asistan Courthouse talimatıyla çalışır |
+| **Arthur · Tapu** | Ada/parsel ya da yer adıyla TKGM Parsel Sorgu'dan canlı parsel bilgisi, kroki ve harç |
 | **ArthurMask** | Dosya belgelerini Claude'a vermeden önce bu bilgisayarda maskeler |
 
-Mac'te simgeler Uygulamalar klasöründe de durur ve adlarında tire yoktur: **ArthurLegal Courthouse**,
-**ArthurLegal Tapu**.
+Mac'te simgeler Uygulamalar klasöründe de durur ve adlarında tire yoktur: **Arthur Courthouse**,
+**ArthurTapu**.
 
-Sürüm: **Courthouse v1.2.9** (2026-12-07) · kurulum dosyası ArthurLegal Setup 2.5.0 ve sonrası (Mac: 2.6.0) ·
+Sürüm: **Courthouse v1.2.9** (2026-12-07) · kurulum dosyası Arthur Setup 2.5.0 ve sonrası (Mac: 2.6.0) ·
 [sürüm notları](CHANGELOG.md) · [lisans](LICENSE)
 
 ---
@@ -34,7 +34,7 @@ Sürüm: **Courthouse v1.2.9** (2026-12-07) · kurulum dosyası ArthurLegal Setu
 
 Aşağıdaki adımlar Windows içindir; Mac'te kurulum [aşağıda](#mac). Düğme açılmazsa bu bağlantıya tıklayın:
 **[ArthurLegal-Kurulum.exe](https://github.com/beerbottle90/ArthurLegal/releases/latest/download/ArthurLegal-Kurulum.exe)**.
-Bağlantı her zaman en son sürümü indirir. Kurduktan sonra ArthurLegal yeni sürümleri arka planda, imzalarını
+Bağlantı her zaman en son sürümü indirir. Kurduktan sonra Arthur yeni sürümleri arka planda, imzalarını
 doğrulayarak kendisi kurar; bu dosyayı yeniden indirmeniz gerekmez.
 
 **Gerekenler:** Windows 10 ya da 11 (64 bit), internet bağlantısı ve bir Claude hesabı. Claude Desktop kurulu
@@ -73,7 +73,7 @@ korkmayın, kod imzası taşımayan her yeni programda çıkar. Fareyle önce **
 ne işe yaradığı yazar; ilk kurulumda hiçbir kutu işaretli gelmez. Şunları işaretleyin:
 
 1. **Courthouse**: hâkim ve kalem paketi. Bu sayfanın anlattığı asistan budur.
-2. **ArthurLegal Tapu**: tapu iptal ve tescil, ortaklığın giderilmesi, kamulaştırma, ecrimisil gibi dosyalarda
+2. **ArthurTapu**: tapu iptal ve tescil, ortaklığın giderilmesi, kamulaştırma, ecrimisil gibi dosyalarda
    parsel bilgisi, kroki ve harç için.
 3. **ArthurMask**: dosya belgelerini (UYAP UDF, Word, PDF, tarama) Claude'a vermeden önce bilgisayarda maskelemek
    için. Kurulum sırasında yaklaşık 1 GB iner.
@@ -83,14 +83,14 @@ Hukuk Bürosu, Kurumsal Asistan ve Akademisyen başka meslekler içindir; gerekm
 seçmeden ilerlenmez.
 
 <p align="center">
-  <img src="../docs/kurulum/moduller-courthouse.svg" width="560" alt="Örnek çizim: modül ekranında Courthouse (1), ArthurLegal Tapu (2) ve ArthurMask (3) işaretli; sonra Sonraki düğmesi (4)">
+  <img src="../docs/kurulum/moduller-courthouse.svg" width="560" alt="Örnek çizim: modül ekranında Courthouse (1), ArthurTapu (2) ve ArthurMask (3) işaretli; sonra Sonraki düğmesi (4)">
 </p>
 
 **4. Kurun.** **Kurulmaya hazır** sayfası seçtiğiniz modülleri listeler. **Kur**'a tıklayın. Claude Desktop
 açıksa kurulum onu kapatır; başlamadan önce yazdığınız mesajı gönderin. ArthurMask'in indirilmesi internet
 hızınıza göre birkaç dakika sürer; beklemek istemezseniz **İndirmeyi durdur**'a basıp çıkan iki soruya
 **Evet** deyin, ArthurMask sonra arka planda kendiliğinden iner. Son sayfada **Bitti**'ye tıklayın: başlangıç
-paneli ve Claude Desktop açılır, masaüstünde **ArthurLegal · Courthouse**, **ArthurLegal · Tapu** ve
+paneli ve Claude Desktop açılır, masaüstünde **Arthur · Courthouse**, **Arthur · Tapu** ve
 **ArthurMask** simgeleri olur.
 
 <h3 id="mac">Mac'te kurulum</h3>
@@ -109,21 +109,21 @@ girin ve çıkan pencerede yine **Yine de Aç**'ı seçin. Bunu yalnız ilk aç�
 </p>
 
 **2. Modülleri seçin.** **Sürdür**'e tıklayarak ilerleyin; lisanstan sonra **Kabul Ediyorum**'u seçin. **Yükleme
-Türü** ekranında **Courthouse**, **ArthurLegal Tapu** ve **ArthurMask**'i işaretleyip **Sürdür**'e tıklayın;
+Türü** ekranında **Courthouse**, **ArthurTapu** ve **ArthurMask**'i işaretleyip **Sürdür**'e tıklayın;
 bir modülün adına tıklayınca ne işe yaradığı altta yazar.
 
 <p align="center">
-  <img src="../docs/kurulum/mac-3-moduller-courthouse.svg" width="560" alt="Örnek çizim: macOS kurulumunun Yükleme Türü ekranında Courthouse (1), ArthurLegal Tapu (2) ve ArthurMask (3) işaretli; sonra Sürdür düğmesi (4)">
+  <img src="../docs/kurulum/mac-3-moduller-courthouse.svg" width="560" alt="Örnek çizim: macOS kurulumunun Yükleme Türü ekranında Courthouse (1), ArthurTapu (2) ve ArthurMask (3) işaretli; sonra Sürdür düğmesi (4)">
 </p>
 
 **3. Kurun.** Sonraki sayfada **Yükle**'ye, son sayfada **Kapat**'a tıklayın: başlangıç paneli tarayıcıda açılır. Masaüstünde ve
-Uygulamalar klasöründe **ArthurLegal Courthouse** ve **ArthurLegal Tapu** simgeleri olur. ArthurMask kurulumdan
+Uygulamalar klasöründe **Arthur Courthouse** ve **ArthurTapu** simgeleri olur. ArthurMask kurulumdan
 sonra arka planda iner (yaklaşık 1,2 GB); hazır olunca bildirim gelir ve masaüstüne **ArthurMask** simgesi
 eklenir.
 
 **4. Claude Desktop'u yeniden açın.** Açıksa **Cmd+Q** ile tamamen çıkıp yeniden açın; kurulu değilse
 [claude.ai/download](https://claude.ai/download) adresinden kurun. Sonrası aşağıdaki **İlk kullanım** ile aynıdır.
-Kaldırmak için: Uygulamalar → ArthurLegal → **ArthurLegal'i Kaldır**.
+Kaldırmak için: Uygulamalar → Arthur → **Arthur'u Kaldır**.
 
 <h3 id="ilk-kullanim">İlk kullanım</h3>
 
@@ -144,7 +144,7 @@ birlikte dolduralım" deyin. Komutların tam listesi: [KURULUM.md](KURULUM.md#ko
 <details>
 <summary><b>Bu uyarılar neden çıkıyor, dosya güvenli mi?</b></summary>
 
-Windows ve tarayıcılar, az indirilmiş ve kod imzası taşımayan her programı tanımadıkları için uyarır. ArthurLegal
+Windows ve tarayıcılar, az indirilmiş ve kod imzası taşımayan her programı tanımadıkları için uyarır. Arthur
 kurulum dosyası henüz ücretli bir kod imzalama sertifikasıyla imzalanmadı; yayımcının "bilinmeyen" görünmesi
 bundandır, dosyanın zararlı olduğu anlamına gelmez. Yine de yalnız bu sayfadaki düğmeden ya da
 [yayın sayfasından](https://github.com/beerbottle90/ArthurLegal/releases/latest) indirdiğiniz dosya için
@@ -260,8 +260,8 @@ karşılaştırıldı.
 
 | Kaynak | Ne verir |
 |---|---|
-| **ArthurLegal araştırma bağlantısı** (`tr_` önekli araçlar) | Yargıtay, Danıştay, bölge adliye mahkemeleri, yerel mahkemeler ve kanun yararına bozma kararları; Anayasa Mahkemesi ve Uyuşmazlık Mahkemesi kararları; mevzuat metni, madde ağacı ve gerekçe; Resmî Gazete; sekiz düzenleyici kurumun kararları ve anlamsal arşiv. Kurulumla gelir, ayrıca bağlantı eklemek gerekmez |
-| **ArthurLegal Tapu** | TKGM Parsel Sorgu'nun herkese açık verisinden canlı parsel, parsel raporu, ölçekli kroki ve harç. Bilgi amaçlıdır: bilirkişi raporu, kadastro ve tapu kaydı yerine geçmez; malik ve şerh bilgisi içermez |
+| **Arthur araştırma bağlantısı** (`tr_` önekli araçlar) | Yargıtay, Danıştay, bölge adliye mahkemeleri, yerel mahkemeler ve kanun yararına bozma kararları; Anayasa Mahkemesi ve Uyuşmazlık Mahkemesi kararları; mevzuat metni, madde ağacı ve gerekçe; Resmî Gazete; sekiz düzenleyici kurumun kararları ve anlamsal arşiv. Kurulumla gelir, ayrıca bağlantı eklemek gerekmez |
+| **ArthurTapu** | TKGM Parsel Sorgu'nun herkese açık verisinden canlı parsel, parsel raporu, ölçekli kroki ve harç. Bilgi amaçlıdır: bilirkişi raporu, kadastro ve tapu kaydı yerine geçmez; malik ve şerh bilgisi içermez |
 | İsteğe bağlı ek bağlantılar | AİHM, KİK, Sayıştay ve öteki kaynaklar için ikinci bir bağlantı; karşılaştırmalı hukuk için ABD ve İsviçre içtihadı |
 
 Araştırma sorgularına taraf adı ya da dosyaya özgü gizli bilgi yazılmaz; asistan hukuki soruyu soyut terimlerle

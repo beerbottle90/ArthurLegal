@@ -203,7 +203,7 @@ Conflict check yazılımı şu alanları tutar:
 
 ## Atıf disiplini
 
-- `[ArthurLegal TR — Av. K. m. 38 — GG.AA.YYYY]`
+- `[Arthur TR — Av. K. m. 38 — GG.AA.YYYY]`
 - `[TBB Meslek Kuralları m. 35-36 — TBB baskı]`
 - `[Conflict check sistemi — tarama tarihi — N matter karşılaştırıldı]`
 - `[MERSİS — şirket no — ortaklık yapısı tarihi]`

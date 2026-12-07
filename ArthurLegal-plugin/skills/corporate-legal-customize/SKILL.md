@@ -26,7 +26,7 @@ argument-hint: "[bölüm adı ya da değiştirmek istediğiniz şey]"
    - **Public Company** — KAP açıklama süreci, SPK finansal raporlama takvimi, kurumsal yönetim komiteleri
    - **Entity Management** — şirket tablosu, mali müşavir / yerel ajan, ülkeler, `compliance-tracker.yaml` rapor sıklığı
    - **İş akışı** — matter klasörleri, `closing-checklist.yaml` yeri, dataroom-watcher sıklığı
-   - **Entegrasyonlar** — ArthurLegal MCP, `gleif_`, Box / Intralinks / Datasite, takvim, Slack ve geri dönüş yolları
+   - **Entegrasyonlar** — Arthur MCP, `gleif_`, Box / Intralinks / Datasite, takvim, Slack ve geri dönüş yolları
 
 3. **Sor:** "Neyi ayarlamak istersiniz? Bir bölüm seçin ya da değişikliği kendi sözlerinizle anlatın."
 

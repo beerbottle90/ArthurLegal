@@ -1,6 +1,6 @@
 # Mahkeme Türü Profili — Asliye Hukuk Mahkemesi
 
-> Bu profil `mahkeme-profili.md` ile birlikte okunur: bu dosya mahkeme türünün usul çerçevesini, `mahkeme-profili.md` mahkemeye özgü bilgiyi tutar. Madde numaraları 27.09.2026'da ArthurLegal MCP ile çekilmiş metne dayanır; karar veya tutanak gövdesine girmeden önce yeniden çekilir (`mevzuat-mcp-rehberi.md` bölüm 9).
+> Bu profil `mahkeme-profili.md` ile birlikte okunur: bu dosya mahkeme türünün usul çerçevesini, `mahkeme-profili.md` mahkemeye özgü bilgiyi tutar. Madde numaraları 27.09.2026'da Arthur MCP ile çekilmiş metne dayanır; karar veya tutanak gövdesine girmeden önce yeniden çekilir (`mevzuat-mcp-rehberi.md` bölüm 9).
 
 ## Kim kullanır
 
@@ -97,4 +97,4 @@ Adli tatil 20 Temmuz - 31 Ağustos arasıdır; tatilde görülecek işler HMK m.
 - Yerel uygulama notları (tensip şablonu, keşif günleri): [DOLDUR]
 
 ---
-*Madde kontrolü (27.09.2026, ArthurLegal MCP): HMK m. 1, 2, 4, 6, 12, 16, 19, 20, 28, 102, 103, 104, 107, 109, 114, 115, 120, 127, 136, 137, 138, 139, 140, 141, 147, 149, 150, 154, 168, 184, 186, 266, 274, 280, 281, 294, 297, 298, 302, 316, 320, 345, 383, 393, 394, 397; 5235 s.K. m. 5; TTK m. 5; 7036 s.K. m. 2, 5; 4787 s.K. m. 2, 4; 6502 s.K. m. 73; TMK m. 397; İİK m. 72; HUAK m. 18/A; TBK m. 55; 3095 s.K. m. 1; 492 s.K. m. 28, 30, 32; 7201 s.K. m. 7/a, 10, 21; KVKK m. 6.*
+*Madde kontrolü (27.09.2026, Arthur MCP): HMK m. 1, 2, 4, 6, 12, 16, 19, 20, 28, 102, 103, 104, 107, 109, 114, 115, 120, 127, 136, 137, 138, 139, 140, 141, 147, 149, 150, 154, 168, 184, 186, 266, 274, 280, 281, 294, 297, 298, 302, 316, 320, 345, 383, 393, 394, 397; 5235 s.K. m. 5; TTK m. 5; 7036 s.K. m. 2, 5; 4787 s.K. m. 2, 4; 6502 s.K. m. 73; TMK m. 397; İİK m. 72; HUAK m. 18/A; TBK m. 55; 3095 s.K. m. 1; 492 s.K. m. 28, 30, 32; 7201 s.K. m. 7/a, 10, 21; KVKK m. 6.*

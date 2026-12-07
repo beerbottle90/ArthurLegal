@@ -1,10 +1,10 @@
 # Türk Yargı Kararı Künye Doğrulama Rehberi
 
-> **Kural:** Bir yargı kararının künyesi (mahkeme veya daire, esas, karar, tarih) bu sohbette ArthurLegal araçlarıyla
+> **Kural:** Bir yargı kararının künyesi (mahkeme veya daire, esas, karar, tarih) bu sohbette Arthur araçlarıyla
 > bulunmadıkça metne yazılmaz. Bulunamayan künye **"doğrulanmadı"** diye işaretlenir; tamamlanmaz, düzeltilmez,
 > tahmin edilmez. Bu, SYSTEM_PROMPT bölüm 4'teki madde doğrulama kapısının içtihat karşılığıdır.
 >
-> Uygulama skill'i: `/legal-research:tr-atif-dogrulama`. Yöntem 24.09.2026'da ArthurLegal MCP'nin canlı ucunda
+> Uygulama skill'i: `/legal-research:tr-atif-dogrulama`. Yöntem 24.09.2026'da Arthur MCP'nin canlı ucunda
 > denendi; aşağıdaki davranışlar o denemeden. ABD karşılığı: `abd-atif-dogrulama-rehberi.md`.
 
 ---
@@ -88,7 +88,7 @@ numarasıyla arar. Tarih araçta GG/AA/YYYY biçimindedir.
 
 ## Çıktıda gösterim
 
-- **Doğrulanan:** `[ArthurLegal TR — <citation alanı birebir> — GG.AA.YYYY çekim]`
+- **Doğrulanan:** `[Arthur TR — <citation alanı birebir> — GG.AA.YYYY çekim]`
 - **Doğrulanamayan:** `[doğrulanmadı — verilen künye: …]`
 - **İnceleme notu**, tek cümle, "İçtihat kontrolü:" ile başlar: "İçtihat kontrolü: Yargıtay 9. HD E. 2024/13727,
   K. 2024/16274 bulundu; karşı taraf dilekçesindeki 'Yargıtay 9. HD E. 2024/12332, 17.11.2024' künyesi bulunamadı,

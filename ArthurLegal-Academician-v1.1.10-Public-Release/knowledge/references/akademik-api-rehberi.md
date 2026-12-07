@@ -22,11 +22,11 @@ programatiktir. Bu, sıfır-halüsinasyon kuralını **fiilen uygulanabilir** k�
 | **Semantic Scholar** | Makale metadata, atıf/referans grafiği | Gerekmez (anahtarla yüksek limit) | `[Semantic Scholar — ID — GG.AA.YYYY]` |
 | **DOAJ** | Denetlenmiş açık erişim dergiler | Gerekmez | `[DOAJ — ISSN — GG.AA.YYYY]` |
 | **ORCID** | Araştırmacı kimliği ve eser listesi | Public API ücretsiz | `[ORCID — iD — GG.AA.YYYY]` |
-| **EUR-Lex** | AB hukuku (CELEX no ile); birincil yol ArthurLegal MCP `eu_` araçları | Gerekmez | `[EUR-Lex — CELEX — GG.AA.YYYY]` |
+| **EUR-Lex** | AB hukuku (CELEX no ile); birincil yol Arthur MCP `eu_` araçları | Gerekmez | `[EUR-Lex — CELEX — GG.AA.YYYY]` |
 | **HUDOC** | AİHM kararları (App. no ile) | Gerekmez | `[HUDOC — App. no — GG.AA.YYYY]` |
 
 > **HUDOC ve CURIA'nın resmî belgelenmiş API durumu net değildir; doğrulanmalıdır.**
-> AB hukukunda birincil yol ArthurLegal MCP `eu_` araçlarıdır (`eu_search_eu_law` →
+> AB hukukunda birincil yol Arthur MCP `eu_` araçlarıdır (`eu_search_eu_law` →
 > `eu_get_metadata` / `eu_get_document_text`, CELEX ile); MCP yoksa EUR-Lex CELLAR (SPARQL).
 
 ---
@@ -35,9 +35,9 @@ programatiktir. Bu, sıfır-halüsinasyon kuralını **fiilen uygulanabilir** k�
 
 | Sunucu | Kapsam |
 |---|---|
-| **ArthurLegal MCP (`tr_`)** (Mevzuat + Yargı) | TR mevzuat + Yargıtay / Danıştay / AYM / Emsal |
-| **ArthurLegal MCP (`scholar_`)** (Hukuk doktrini) | `scholar_search_legal_scholarship` (DergiPark, DOAJ, HAL, SciELO, Dialnet, OpenAIRE, Law Review Commons, OpenAlex), `scholar_resolve_doi` (Crossref + Unpaywall), `scholar_get_scholarship_article` / `scholar_get_scholarship_fulltext`, `scholar_compare_jurisdictions`; güncel dizin listesi `scholar_list_sources` |
-| **ArthurLegal MCP (`eu_`)** (AB hukuku) | `eu_search_eu_law`, `eu_get_metadata`, `eu_get_document_text` (CELEX) |
+| **Arthur MCP (`tr_`)** (Mevzuat + Yargı) | TR mevzuat + Yargıtay / Danıştay / AYM / Emsal |
+| **Arthur MCP (`scholar_`)** (Hukuk doktrini) | `scholar_search_legal_scholarship` (DergiPark, DOAJ, HAL, SciELO, Dialnet, OpenAIRE, Law Review Commons, OpenAlex), `scholar_resolve_doi` (Crossref + Unpaywall), `scholar_get_scholarship_article` / `scholar_get_scholarship_fulltext`, `scholar_compare_jurisdictions`; güncel dizin listesi `scholar_list_sources` |
+| **Arthur MCP (`eu_`)** (AB hukuku) | `eu_search_eu_law`, `eu_get_metadata`, `eu_get_document_text` (CELEX) |
 | **CourtListener** | ABD federal + eyalet içtihadı, RECAP dockets (resmî MCP) |
 | **Fedlex** | İsviçre federal mevzuatı |
 | **OpenCaseLaw.ch** | İsviçre içtihadı + doktrin ↔ karar köprüsü, citation graph |
@@ -51,7 +51,7 @@ programatiktir. Bu, sıfır-halüsinasyon kuralını **fiilen uygulanabilir** k�
 2. Uygun kaynağa git:
    - DOI varsa      → `scholar_resolve_doi` (Crossref + Unpaywall); yedek Crossref REST
    - DOI yoksa      → `scholar_search_legal_scholarship`; yedek OpenAlex / Semantic Scholar (başlık + yazar araması)
-   - TR karar/mevzuat → Yargı / ArthurLegal MCP (`tr_`)
+   - TR karar/mevzuat → Yargı / Arthur MCP (`tr_`)
    - AB / AİHM      → `eu_` araçları (CELEX) / HUDOC
    - Kitap          → genellikle API yok → UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>
 3. Künye alanlarını KARŞILAŞTIR (yıl, cilt, sayı, sayfa)

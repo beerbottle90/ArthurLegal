@@ -1,6 +1,6 @@
 # corporate-legal-entity-compliance
 
-Şirket uyum takvimi — kurulum, yaklaşan son günler raporu, durum güncelleme, sağlık denetimi, CSV dışa aktarma. Şirket tablosundan compliance-tracker.yaml kurar; her şirket ve ülke için TTK takvimini hesaplar: olağan genel kurul (m. 409/1, 617/1), finansal tablolar ve faaliyet raporu (m. 514), defter açılış/kapanış onayları (m. 64/3), denetçi seçimi (m. 399), bağlılık raporu (m. 199), YK görev süresi (m. 362), tescil ve ilan, pay edinim bildirimleri (m. 198); 30/60/90 gün içinde ne var gösterir. Yabancı bağlı şirketler için ArthurLegal MCP araçlarına yönlendirir. Kullanıcı "şirket uyumu", "genel kurul takvimi", "defter onayı ne zaman", "tescil son günleri", "şirket takibi", "entity compliance", "good standing" dediğinde kullan.
+Şirket uyum takvimi — kurulum, yaklaşan son günler raporu, durum güncelleme, sağlık denetimi, CSV dışa aktarma. Şirket tablosundan compliance-tracker.yaml kurar; her şirket ve ülke için TTK takvimini hesaplar: olağan genel kurul (m. 409/1, 617/1), finansal tablolar ve faaliyet raporu (m. 514), defter açılış/kapanış onayları (m. 64/3), denetçi seçimi (m. 399), bağlılık raporu (m. 199), YK görev süresi (m. 362), tescil ve ilan, pay edinim bildirimleri (m. 198); 30/60/90 gün içinde ne var gösterir. Yabancı bağlı şirketler için Arthur MCP araçlarına yönlendirir. Kullanıcı "şirket uyumu", "genel kurul takvimi", "defter onayı ne zaman", "tescil son günleri", "şirket takibi", "entity compliance", "good standing" dediğinde kullan.
 
 # /entity-compliance
 
@@ -45,8 +45,8 @@ Takip, her şirket için kayıtlı kuruluş ülkesine göre hesaplar. Gerçek ay
 - Almanya: `de_norm_getir(kanun="HGB", norm="325")` (yıllık hesapların açıklanması — teyit et), GmbH için `de_norm_getir(kanun="GmbHG", norm="[madde]")`.
 - Hollanda: `nl_search_legislation(query="Burgerlijk Wetboek Boek 2")`. AB düzeyi: `eu_search_eu_law(query="Directive (EU) 2017/1132 company law")`.
 - Azerbaycan, İrlanda, Polonya, Avusturya, İspanya, Finlandiya, Japonya: `az_`, `ie_`, `pl_`, `at_`, `es_`, `fi_`, `jp_` araçları.
-- Listede olmayan ülke: "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu ya da yerel sicil ajanı görüşü alın."
-- **ABD bağlı ortaklığı (karşılaştırmalı not):** eyalet ve tür (corporation / LLC / LP) ayrımı takvimi ve vergiyi değiştirir; registered agent takvimi esastır. ArthurLegal'da ABD eyalet şirket sicili kaynağı yok.
+- Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu ya da yerel sicil ajanı görüşü alın."
+- **ABD bağlı ortaklığı (karşılaştırmalı not):** eyalet ve tür (corporation / LLC / LP) ayrımı takvimi ve vergiyi değiştirir; registered agent takvimi esastır. Arthur'da ABD eyalet şirket sicili kaynağı yok.
 
 ## Takip dosyası
 

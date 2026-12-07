@@ -1,12 +1,12 @@
 ---
 name: arthurlegal-is-hukuku
 description: >-
-  ArthurLegal İş hukuku (Employment): İş sözleşmesi incelemesi, Fesih incelemesi, Ücret ve çalışma süresi, Çalışma ilişkisi sınıflandırması, İşyeri politikası taslağı, Personel yönetmeliği değişikliği, İzin ve rapor süreleri, İzin kaydı ekle, İç soruşturma aç, Soruşturmaya belge ekle, Soruşturma kaydına soru, Soruşturma notu, Soruşturma özeti, Yurt dışına işe alım başlangıcı, Yurt dışı işe alım durumu. Bu alanda bir iş istendiğinde kullanılır; adımlar references/ dosyalarındadır.
+  Arthur İş hukuku (Employment): İş sözleşmesi incelemesi, Fesih incelemesi, Ücret ve çalışma süresi, Çalışma ilişkisi sınıflandırması, İşyeri politikası taslağı, Personel yönetmeliği değişikliği, İzin ve rapor süreleri, İzin kaydı ekle, İç soruşturma aç, Soruşturmaya belge ekle, Soruşturma kaydına soru, Soruşturma notu, Soruşturma özeti, Yurt dışına işe alım başlangıcı, Yurt dışı işe alım durumu. Bu alanda bir iş istendiğinde kullanılır; adımlar references/ dosyalarındadır.
 ---
 
 # İş hukuku (Employment)
 
-ArthurLegal'in bu alandaki iş akışları. Önce `arthurlegal` kural becerisini uygula (atıf doğrulama, UYARI satırı, masa).
+Arthur'un bu alandaki iş akışları. Önce `arthurlegal` kural becerisini uygula (atıf doğrulama, UYARI satırı, masa).
 İstenen işe uyan iş akışını aşağıdan seç, dosyasını oku ve adımlarını izle; okumadığın dosyanın içeriğini varsayma.
 Kullanıcının açık talimatı iş akışından önce gelir.
 

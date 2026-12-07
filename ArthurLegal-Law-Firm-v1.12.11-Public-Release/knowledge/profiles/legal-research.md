@@ -15,7 +15,7 @@ alanları `/firm-operations:cold-start-interview` ile doldurulabilir.*
 
 `firm-profile.md` oku. Bu eklentiye özel:
 
-**ArthurLegal MCP:** `https://arthurlegal-mcp.fly.dev/mcp` — Türkiye dâhil 13 yargı çevresi ile LEI, doktrin, sözleşme arşivi, tapu-kadastro (`tkgm_`) ve hesap kartları, 139 araç
+**Arthur MCP:** `https://arthurlegal-mcp.fly.dev/mcp` — Türkiye dâhil 13 yargı çevresi ile LEI, doktrin, sözleşme arşivi, tapu-kadastro (`tkgm_`) ve hesap kartları, 139 araç
 tek connector'da (`az_` `at_` `de_` `nl_` `pl_` `es_` `fi_` `ie_` `uk_` `eu_` `jp_` `scholar_`
 `contracts_`). Kurulum dosyası bu araçları kendiliğinden bağlar; ayrı connector kurmak gerekmez.
 Bir araç görünmüyorsa önce `status` çağrılır; araç erişilemezse AZ mevzuatında **yürürlük statüsü doğrulanmaz**.
@@ -24,7 +24,7 @@ Bir araç görünmüyorsa önce `status` çağrılır; araç erişilemezse AZ me
 **Araştırma sorumlusu:** `[DOLDUR — örn. kıdemli avukat / stajyer koordinatörü]`
 **Araştırma notu saklama yeri:** `[DOLDUR — örn. dosya klasörü / DMS]`
 
-> `az_`, `scholar_` ve `contracts_` araçları ArthurLegal MCP'nin parçasıdır. Biri erişilemezse
+> `az_`, `scholar_` ve `contracts_` araçları Arthur MCP'nin parçasıdır. Biri erişilemezse
 > AZ mevzuatında **statü doğrulanmaz**, doktrin ve sözleşme
 > emsali kapsam dışı kalır. Bu durumda çıktıda **kapsam notu** zorunludur.
 
@@ -50,7 +50,7 @@ kullanılır; tek başına gerekçe olmaz.
 
 ## Üç kaynak — kapsam ve rol
 
-| Kaynak (ArthurLegal MCP öneki) | Rol | Kapsam | Kritik disiplin |
+| Kaynak (Arthur MCP öneki) | Rol | Kapsam | Kritik disiplin |
 |---|---|---|---|
 | **e-qanun (`az_`)** | **BİRİNCİL** | AZ mevzuatı (resmî `api.e-qanun.az`) | **`az_get_act` ile yürürlük statüsü doğrulaması zorunlu** |
 | **LexScholar (`scholar_`)** | **İKİNCİL** | 10 indeks; **DergiPark 19 TR hukuk dergisi** dâhil | Hakemlilik **üç durumlu**; sorgu dili tuzağı |
@@ -153,5 +153,5 @@ Bir dosyaya konan araştırma notu şunları taşımalı:
 
 ---
 
-*ArthurLegal Law Firm Assistant v1.12.8: kaynak katmanı profili.
+*Arthur Law Firm Assistant v1.12.8: kaynak katmanı profili.
 Companion skill: `skills/legal-research__skills.md`.*

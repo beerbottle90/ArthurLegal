@@ -109,7 +109,7 @@ tr_ictihat_ara(
 - **Görevli mahkeme:** [Ankara / ilgili il İdare Mah.]
 - **Yürütmenin durdurulması:** evet (gerekçe: [...])
 - **Tahsil paralel başladı mı:** evet/hayır → ödeme emri geldiyse tebliğden itibaren 15 gün içinde dava (6183 m. 58) ve o davada yürütmenin durdurulması istemi (İYUK m. 27) ek yol
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) (Danıştay [N])
+- **Kaynaklar:** Arthur MCP (`tr_`) (Danıştay [N])
 - **Reviewer bekleyen:** N adet
 
 [Ceza analizi + argümanlar + dilekçe taslak]

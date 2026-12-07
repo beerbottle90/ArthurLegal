@@ -97,14 +97,14 @@ Yönetmeliğin Ek-1'inde tehlikeli madde miktarı eşiklerine göre:
 - [ ] Güvenlik Raporu son revizyon tarihi kontrol — yenilenmesi gerekiyorsa kaza sonrası dönemde acil
 - [ ] DADP tatbikat kayıtları arşivlenmiş mi — savcılık delili
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_ara(query="Endüstriyel Kazaların", types=["KKY","TEBLIGLER"])  # yönetmelik (KKY) ve dört tebliğ; başlık araması ifadeyi birebir arar
 tr_mevzuat_ara(number="2872", types=["KANUN"])  # Çevre K. m. 10/A
 ```
 
-## ArthurLegal MCP (`tr_`) — emsal kararlar
+## Arthur MCP (`tr_`) — emsal kararlar
 
 ```
 tr_ictihat_ara(

@@ -1,6 +1,6 @@
 # Bilirkişilik + Uzman Görüşü Rejimi — Pratik Rehber
 
-> **Durum:** ✅ Açık erişim — API anahtarı gerekmez. Mevzuat (6754 / HMK / CMK) **ArthurLegal MCP (`tr_`)** ile, içtihat **ArthurLegal MCP (`tr_`)** ile çekilir. Bu rehber **expert-opinion** plugin'ini (`bilirkisi-raporu`, `uzman-mutalaasi` skill'leri) destekler. **Asıl kullanım** = karşı taraf/mahkeme bilirkişi raporuna **İTİRAZ** + müvekkil lehine **uzman görüşü (mütalaa)** ürettirme.
+> **Durum:** ✅ Açık erişim — API anahtarı gerekmez. Mevzuat (6754 / HMK / CMK) **Arthur MCP (`tr_`)** ile, içtihat **Arthur MCP (`tr_`)** ile çekilir. Bu rehber **expert-opinion** plugin'ini (`bilirkisi-raporu`, `uzman-mutalaasi` skill'leri) destekler. **Asıl kullanım** = karşı taraf/mahkeme bilirkişi raporuna **İTİRAZ** + müvekkil lehine **uzman görüşü (mütalaa)** ürettirme.
 
 İki ayrı kurumu birbirinden net ayırır:
 - **Bilirkişi** = mahkemenin atadığı, tarafsız, özel/teknik bilgi sağlayan kişi (HMK m. 266 vd. / CMK m. 62 vd. / 6754 s. Kanun). Mahkeme delili.
@@ -165,7 +165,7 @@ Tarafın **kendi seçtiği uzmandan** aldığı **bilimsel mütalaa**. Bilirkiş
 
 ---
 
-## 10. ArthurLegal MCP (`tr_`) ile çekme
+## 10. Arthur MCP (`tr_`) ile çekme
 
 ```
 # 6754 Bilirkişilik Kanunu
@@ -182,11 +182,11 @@ tr_mevzuat_ara(query="Bilirkişilik Yönetmeliği", types=["KKY"])  # bakanlık 
 tr_mevzuat_ara(query="Bilirkişilik Ücret Tarifesi")
 ```
 
-Atıf: `[ArthurLegal TR — 6754 s. K. m. XX / HMK m. XXX — GG.AA.YYYY]`
+Atıf: `[Arthur TR — 6754 s. K. m. XX / HMK m. XXX — GG.AA.YYYY]`
 
 ---
 
-## 11. ArthurLegal MCP (`tr_`) — emsal kararlar
+## 11. Arthur MCP (`tr_`) — emsal kararlar
 
 ```
 # Hukuki nitelendirme yapan bilirkişi raporu → bozma
@@ -229,6 +229,6 @@ HGK kararları yol göstericidir ancak kural olarak bağlayıcı değildir: benz
 - [İSG dava rehberi](isg-dava-rehberi.md) — kaza davalarında teknik bilirkişi + kusur dağılımı
 - [İYUK rehberi](iyuk-rehberi.md) — idari yargıda bilirkişi (İYUK atfıyla HMK)
 - [EPDK rehberi](epdk-rehberi.md) — enerji uyuşmazlıklarında düzenleyici çerçeve ve teknik claim bağlamı
-- [ArthurLegal MCP TR mevzuat rehberi](mevzuat-mcp-rehberi.md) — madde çekme pattern'ları
-- [ArthurLegal MCP TR rehberi](yargi-mcp-rehberi.md) — içtihat çekme pattern'ları
+- [Arthur MCP TR mevzuat rehberi](mevzuat-mcp-rehberi.md) — madde çekme pattern'ları
+- [Arthur MCP TR rehberi](yargi-mcp-rehberi.md) — içtihat çekme pattern'ları
 - [Kanun kısaltmalar](kanun-kisaltmalar.md) — 6754 / HMK / CMK kısaltma standardı

@@ -108,7 +108,7 @@ Her biri ÇED süreci tetikler. **Çevre Bakanlığı'nın ÇED ret kararı**:
 - Olası mevcut faaliyet kısıtlaması
 - Basın/STK takibi yüksek
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 tr_ictihat_ara(
@@ -158,7 +158,7 @@ tr_ictihat_ara(
 - **Yatırım finansal etkisi:** [TL]
 - **Üretim duruş riski:** [evet/hayır]
 - **Basın etkisi:** [yüksek/orta/düşük]
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) (Danıştay 14./10. [N]); ArthurLegal MCP (`tr_`) (Çevre K. 2872 + ÇED Yön.)
+- **Kaynaklar:** Arthur MCP (`tr_`) (Danıştay 14./10. [N]); Arthur MCP (`tr_`) (Çevre K. 2872 + ÇED Yön.)
 - **Reviewer bekleyen:** N adet
 
 ## ÇED kararının özeti
@@ -174,7 +174,7 @@ tr_ictihat_ara(
 [telafisi güç zarar = yatırım blokesi; hukuka aykırılık = ...]
 
 ## Emsal Danıştay kararları
-[ArthurLegal MCP (`tr_`)]
+[Arthur MCP (`tr_`)]
 
 ## Sonraki adımlar
 
@@ -260,8 +260,8 @@ Argümansız çağrılırsa:
 
 ## --check-integrations
 
-1. **ArthurLegal MCP (`tr_`)** — test: `tr_ictihat_ara(courts=["DANISTAYKARAR"], chamber="D13", query="+EPDK +lisans")` → cevap geliyor mu?
-2. **ArthurLegal MCP (`tr_`)** — test: `tr_mevzuat_ara(number="2577", types=["KANUN"])` → İYUK dönüyor mu?
+1. **Arthur MCP (`tr_`)** — test: `tr_ictihat_ara(courts=["DANISTAYKARAR"], chamber="D13", query="+EPDK +lisans")` → cevap geliyor mu?
+2. **Arthur MCP (`tr_`)** — test: `tr_mevzuat_ara(number="2577", types=["KANUN"])` → İYUK dönüyor mu?
 3. **iManage** + diğerleri
 
 Rapor formatı litigation-legal/tax-legal ile aynı.
@@ -334,8 +334,8 @@ Bu kanal başarılı olursa **dava açmaktan kaçınılır** — zaman + maliyet
 
 ### 2. Dayanak araştırma
 
-- **ArthurLegal MCP (`tr_`)** — ilgili kanun/tebliğ + EPDK Kanunu (4628 + 5015 + 4646 + 6446)
-- **ArthurLegal MCP (`tr_`) — Danıştay 13. Daire** — benzer konularda Danıştay yorumu (EPDK aleyhine olan emsaller bizim için anchor)
+- **Arthur MCP (`tr_`)** — ilgili kanun/tebliğ + EPDK Kanunu (4628 + 5015 + 4646 + 6446)
+- **Arthur MCP (`tr_`) — Danıştay 13. Daire** — benzer konularda Danıştay yorumu (EPDK aleyhine olan emsaller bizim için anchor)
 - **GİB özelge** — vergi yönü varsa
 - **Sektör emsali** — diğer enerji şirketleri benzer pozisyon mu? (Tüpraş, Aygaz, Akenerji)
 
@@ -424,7 +424,7 @@ Bazı görüşler **sektör koalisyonu** halinde (Türkiye Petrolleri, Tüpraş,
 ## ⚠️ İnceleyen notu
 - **Senaryo:** A/B/C/D/E
 - **Hedef:** [Tebliğ değişikliği / Kurul karar etkisi / Yorum alma / Lisans şart revizyonu]
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) (Danıştay 13. [N]); ArthurLegal MCP (`tr_`)
+- **Kaynaklar:** Arthur MCP (`tr_`) (Danıştay 13. [N]); Arthur MCP (`tr_`)
 - **Compliance koordinasyon:** [Uyum Direktörü] + [Compliance Manager] ✓/⚠
 - **İş birimi koordinasyon:** [[İş Birimi Başkanı]/[İş Birimi Başkanı]]
 - **Mali etki:** [TL]
@@ -462,7 +462,7 @@ description: >
   İdari işleme karşı dava açılacak — KRİTİK İLK ADIM görevli mahkeme tespiti
   (İdare Mahkemesi mi, Danıştay mı ilk derece?), İYUK m. 7 (60/30 gün hak düşürücü)
   süre kontrolü, dava dilekçesi taslağı, yürütmenin durdurulması (m. 27),
-  yetkili yer (HMK/İYUK), emsal kararlar (ArthurLegal MCP (`tr_`)). 3 dereceli idari yargı
+  yetkili yer (HMK/İYUK), emsal kararlar (Arthur MCP (`tr_`)). 3 dereceli idari yargı
   yapısına göre.
 user-invocable: true
 ---
@@ -569,7 +569,7 @@ Talep şart, **otomatik gelmez**. İki şart birden:
 
 **Talep dilekçenin içinde** ayrı bölüm olarak.
 
-### 6. ArthurLegal MCP (`tr_`) — emsal arama
+### 6. Arthur MCP (`tr_`) — emsal arama
 
 ```
 # Bireysel idari işlem için Danıştay temyiz emsali
@@ -597,7 +597,7 @@ tr_ictihat_ara(
 
 # İdari kurum birincil kararları
 tr_kurum_karari_ara(kurum="rekabet", query="<konu>")
-# KİK kararları ArthurLegal MCP'de YOK (kurum="kik" geçersiz): kullanıcıya söyle, karar metnini iste
+# KİK kararları Arthur MCP'de YOK (kurum="kik" geçersiz): kullanıcıya söyle, karar metnini iste
 tr_kurum_karari_ara(kurum="kvkk", query="<konu>")
 ```
 
@@ -631,7 +631,7 @@ II. HUKUKİ DAYANAKLARIMIZ
 
 A. **Yetkisizlik** (eğer varsa) [argüman]
 B. **Şekil eksikliği** [varsa]
-C. **Sebep yokluğu** [argüman + emsal Danıştay kararı: `[ArthurLegal MCP (`tr_`) — danistay — daire — esas/karar — GG.AA.YYYY]`]
+C. **Sebep yokluğu** [argüman + emsal Danıştay kararı: `[Arthur MCP (`tr_`) — danistay — daire — esas/karar — GG.AA.YYYY]`]
 D. **Konu hukuka aykırılığı** [argüman]
 E. **Amaç hukuka aykırılığı** [varsa]
 
@@ -683,7 +683,7 @@ EKLER:
 - **Görevli mahkeme:** [tespit] (gerekçe: [...])
 - **Tebliğ tarihi:** GG.AA.YYYY → **Süre sonu: GG.AA.YYYY (kalan: N gün)** 🔴/🟠/🟡
 - **Yürütmenin durdurulması:** evet (gerekçe: [...])
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) (Danıştay [N] + kurum [N]); ArthurLegal MCP (`tr_`)
+- **Kaynaklar:** Arthur MCP (`tr_`) (Danıştay [N] + kurum [N]); Arthur MCP (`tr_`)
 - **Eskalasyon:** [tetiklendi mi?]
 - **KAP açıklama:** [N/A / hazırlanıyor]
 - **Reviewer bekleyen:** N adet
@@ -701,7 +701,7 @@ EKLER:
 [telafisi güç zarar + hukuka aykırılık argümanları]
 
 ## Emsal Danıştay/kurum kararları
-[ArthurLegal MCP (`tr_`)'den çekilen tablolar]
+[Arthur MCP (`tr_`)'den çekilen tablolar]
 
 ## Dava dilekçesi taslağı (dış vekil revize için)
 [yukarıdaki şablon — doldurulmuş]
@@ -832,7 +832,7 @@ tr_ictihat_ara(
 - **Görevli mahkeme:** [Ankara / ilgili il İdare Mah.]
 - **Yürütmenin durdurulması:** evet (gerekçe: [...])
 - **Tahsil paralel başladı mı:** evet/hayır → ödeme emri geldiyse tebliğden itibaren 15 gün içinde dava (6183 m. 58) ve o davada yürütmenin durdurulması istemi (İYUK m. 27) ek yol
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) (Danıştay [N])
+- **Kaynaklar:** Arthur MCP (`tr_`) (Danıştay [N])
 - **Reviewer bekleyen:** N adet
 
 [Ceza analizi + argümanlar + dilekçe taslak]
@@ -1016,7 +1016,7 @@ Danıştay bozdu, dosya BİM'e gönderildi. İki seçenek:
 - Anayasa Mahkemesi'ne, **mülkiyet hakkı** veya **adil yargılanma hakkı ihlali** argümanıyla
 - **Stratejik dava** — büyük tutarlı veya ilkesel dosyalarda
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 # Daire bazlı temyiz emsali
@@ -1057,7 +1057,7 @@ tr_aym_ara(query="<konu> mülkiyet hakkı ihlali")
 - **Karar veren merci:** [...]
 - **Süre kalan:** [...]  🔴/🟠
 - **Bizim için karar:** [İstinaf/Temyiz başvur / Başvurma]
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) [N], ArthurLegal MCP (`tr_`)
+- **Kaynaklar:** Arthur MCP (`tr_`) [N], Arthur MCP (`tr_`)
 - **KAP açıklama:** [N/A / hazırlanıyor]
 - **Reviewer bekleyen:** N adet
 
@@ -1202,10 +1202,10 @@ Ekler:
 - Yürütmenin durdurulması talep (karara itiraz yok — m. 20/A-2-e)
 - İstinaf yok; nihai karara karşı 15 gün içinde Danıştay temyizi (m. 45/8, 20/A-2-g)
 
-### 4. ArthurLegal MCP (`tr_`)
+### 4. Arthur MCP (`tr_`)
 
 ```
-# KİK ArthurLegal MCP'de YOK (EKAP v2 API 500 döndürüyor); yalnız isteğe bağlı TR Legal MCP kuruluysa:
+# KİK Arthur MCP'de YOK (EKAP v2 API 500 döndürüyor); yalnız isteğe bağlı TR Legal MCP kuruluysa:
 kurum_karari_ara(
   kurum="kik",
   keywords="<konu>",
@@ -1239,7 +1239,7 @@ tr_ictihat_ara(
 - **Aşama:** A/B/C/D
 - **Süre kalan:** [10 gün idareye şikâyet / 10 gün KİK'e itirazen şikâyet / 30 gün İdare Mah. dava]
 - **İhale değeri:** [TL]
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) (Danıştay 13. [N]; 4734 sayılı Kanun); KİK kararları [N]: kullanıcının verdiği metin ya da kuruluysa TR Legal MCP (ArthurLegal MCP'de KİK yok)
+- **Kaynaklar:** Arthur MCP (`tr_`) (Danıştay 13. [N]; 4734 sayılı Kanun); KİK kararları [N]: kullanıcının verdiği metin ya da kuruluysa TR Legal MCP (Arthur MCP'de KİK yok)
 - **İhale komisyonu koordinasyon:** [evet/hayır]
 - **Reviewer bekleyen:** N adet
 
@@ -1260,12 +1260,16 @@ tr_ictihat_ara(
 ---
 name: kurum-karari-arastirma
 description: >
-  Kurum ve kurul kararı araştırması: düzenleyici kurumların, kurulların, TBMM'nin, AİHM
-  Türkçe çevirilerinin ve içtihadı birleştirme kararlarının kayıtlarını ArthurLegal
-  araçlarıyla bulur, metnini okur, künyesini ve resmî sayfasını verir. "Son 5 EPDK kurul
-  kararı", "Sayıştay Temyiz Kurulu kamu zararı kararı", "TBB disiplin reklam yasağı",
-  "son 3 RTÜK üst kurul kararı" gibi isteklerde kullan. Kaynak listesini sunucudan okur;
-  sunucuya yeni eklenen kurumu da kapsar.
+  Kurum ve kurul kararı araştırması: Arthur'daki bütün kurum ve kurulların kararlarını
+  bulur, metnini okur, künyesini ve resmî sayfasını verir. Kaynaklar: Rekabet Kurumu, EPDK,
+  SPK bültenleri, BDDK (Kurul kararları, genelge, rehber, Tekdüzen Hesap Planı, taslak ve
+  mülga belgeler), KVKK, BTK, GİB özelgeleri, Sigorta Tahkim Komisyonu, TİHEK, TBB Disiplin
+  Kurulu, RTÜK, Sayıştay Temyiz Kurulu, Reklam Kurulu, Yüksek Seçim Kurulu, Kamu Görevlileri
+  Etik Kurulu, Hâkimler ve Savcılar Kurulu, AİHM kararlarının Türkçe çevirileri, TBMM (kanun
+  teklifleri, komisyon raporları, kabul edilen kanunlar) ve Yargıtay ile Danıştay içtihadı
+  birleştirme kararları. "Son 5 EPDK kurul kararı", "Sayıştay Temyiz Kurulu kamu zararı
+  kararı", "TBB disiplin reklam yasağı", "son 3 RTÜK üst kurul kararı" gibi isteklerde
+  kullan. Kaynak listesini sunucudan okur; sunucuya yeni eklenen kurumu da kapsar.
 user-invocable: true
 ---
 
@@ -1284,7 +1288,7 @@ Araçlar ve kuruma özgü parametreler: `references/yargi-mcp-rehberi.md` bölü
 
 `tr_kurum_listesi` ile kaynakları oku (sohbette bir kez yeter). Her kaynakta `key`, `label`, `tur` (canlı; canlı ve yerel indeks; yalnız yerel indeks), `homepage`, `notes` ve `search_params` vardır. Liste rehberdeki tablodan yenidir: sunucuya yeni eklenen kaynak buradan görünür ve aynı akışla aranır.
 
-Kullanıcının sözünü bu listedeki bir `key`'e eşle. Listede olmayan kurum için arama ya da sonuç uydurma; şunu söyle: "Bu kurumun kararları ArthurLegal araçlarında yok." Sonra seçenek sun: kullanıcı kararı ya da bağlantıyı verir, ya da web araması yapılır (sonuçlar `[web araması, doğrula]` etiketi taşır ve kurumun sitesinden kontrol edilmeden kullanılmaz). Bağlantı uydurma.
+Kullanıcının sözünü bu listedeki bir `key`'e eşle. Listede olmayan kurum için arama ya da sonuç uydurma; şunu söyle: "Bu kurumun kararları Arthur araçlarında yok." Sonra seçenek sun: kullanıcı kararı ya da bağlantıyı verir, ya da web araması yapılır (sonuçlar `[web araması, doğrula]` etiketi taşır ve kurumun sitesinden kontrol edilmeden kullanılmaz). Bağlantı uydurma.
 
 ## Adım 2: Netleştir
 
@@ -1328,7 +1332,7 @@ Her karar için:
 - Künye: araçtan dönen `citation` birebir
 - Bağlantı: araçtan dönen `url` ya da `source_url`; yoksa kaynağın `homepage`'i
 - Kaynağa özgü not (Adım 5)
-- Kaynak etiketi: `[ArthurLegal TR: tr_kurum_karari_ara:<key>, GG.AA.YYYY]`
+- Kaynak etiketi: `[Arthur TR: tr_kurum_karari_ara:<key>, GG.AA.YYYY]`
 
 Veri çekilemezse (hata, `unavailable`, `error_code`): `UYARI: veri çekilemedi, teyidiniz gerekli: <kaynağın homepage'i>`. Boş sonuç "karar yok" değildir: "bu araçta bu sorguyla sonuç gelmedi" yaz.
 
@@ -1405,7 +1409,7 @@ Rekabet Kurulu **olası ihlal alanları:**
 - **Mücbir sebep / makul gerekçe:** Eylem ticari mantıkla açıklanabilir
 - **Ceza orantısız:** Cironun %X'i — kanunda öngörülen aralığın üstünde
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 tr_kurum_karari_ara(
@@ -1445,7 +1449,7 @@ Rekabet Kurulu kararları **bağlayıcı emsal** değil ama Kurulun tutarlılı�
 - **Süre kalan:** [N gün]
 - **Vertical entegrasyon ilişkisi:** [evet/hayır]
 - **Pazar tanımı doğru mu:** [değerlendirme]
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) (Rekabet Kurulu [N], Danıştay 13. [N])
+- **Kaynaklar:** Arthur MCP (`tr_`) (Rekabet Kurulu [N], Danıştay 13. [N])
 - **CEO bilgisi:** [✓/✗]
 - **KAP açıklama:** [N/A / hazırlanıyor]
 - **Reviewer bekleyen:** N adet

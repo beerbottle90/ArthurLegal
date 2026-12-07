@@ -91,7 +91,7 @@ Cevabı `## Who we are` altına `**Practice setting:**` olarak yaz.
 ### Ne bağlı?
 
 Yapılandırılmış ile **çalışan** bağlantı farklıdır.
-- **ArthurLegal MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="6698", madde_no="10")` ve `tr_kurum_karari_ara(kurum="kvkk", params={"scan_pages": 1}, limit=3)`. Cevap geldiyse ✓.
+- **Arthur MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="6698", madde_no="10")` ve `tr_kurum_karari_ara(kurum="kvkk", params={"scan_pages": 1}, limit=3)`. Cevap geldiyse ✓.
 - **Yabancı ülke araçları** — yalnız ilgili kişileri ya da şirket grubu yurt dışındaysa: AB için `eu_search_eu_law`, Birleşik Krallık için `uk_search_legislation`; sonuç ince gelirse önce `status`.
 - **Belge deposu (Google Drive, SharePoint, Box), Slack, zamanlanmış görev** — deneyebiliyorsan dene; deneyemiyorsan ⚪.
 
@@ -100,7 +100,7 @@ Rapor:
 > - ⚪ [Bağlantı] — yapılandırılmış, doğrulanmadı; MCP ayarlarınızdan teyit edin
 > - ✗ [Bağlantı] — yok; [özellik] [manuel yönteme] düşer. Sonra bağlarsanız `--check-integrations` çalıştırın.
 
-ArthurLegal MCP ✗ ise: "Her madde ve Kurul kararı atfı 'doğrulanmadı' işaretlenir ve UYARI satırı taşır."
+Arthur MCP ✗ ise: "Her madde ve Kurul kararı atfı 'doğrulanmadı' işaretlenir ve UYARI satırı taşır."
 
 **Hemen yaz:** `## Who's using this`, `## Available integrations` ve `## Outputs` (role göre üst başlık) bölümlerini `## Who we are`'dan sonra yaz.
 
@@ -138,7 +138,7 @@ Belge varsa önce iste (VERBİS kaydı ekran çıktısı, kişisel veri işleme 
 - **AB (GDPR):** kaynak `eu_search_eu_law(query="General Data Protection Regulation")` → CELEX 32016R0679; hüküm gerekirse `eu_get_document_text(celex="32016R0679", offset=...)`. Madde numarasını ezberden verme.
 - **Birleşik Krallık:** `uk_search_legislation(title="Data Protection", year="2018", type="ukpga")` → Data Protection Act 2018; bölüm için `uk_get_section`.
 - **Almanya, Hollanda, Polonya, Avusturya, İrlanda, Finlandiya, İspanya, Japonya, Azerbaycan:** ilgili önekli araçla ara (`de_`, `nl_`, `pl_`, `at_`, `ie_`, `fi_`, `es_`, `jp_`, `az_`).
-- **ABD ve listede olmayan ülkeler:** "ArthurLegal'da bu ülkenin mevzuat kaynağı yok; yerel hukukçu görüşü alın." (ABD içtihadı yalnız kuruluysa CourtListener bağlayıcısıyla.)
+- **ABD ve listede olmayan ülkeler:** "Arthur'da bu ülkenin mevzuat kaynağı yok; yerel hukukçu görüşü alın." (ABD içtihadı yalnız kuruluysa CourtListener bağlayıcısıyla.)
 
 Satır kuramadığın yer için kural uydurma: `[Ülke/sektör: ilk konuda araştır]`.
 
@@ -196,7 +196,7 @@ Satır kuramadığın yer için kural uydurma: `[Ülke/sektör: ilk konuda araş
 ## Regulatory footprint
 | Kalem | Durum | Dayanak / not |
 |---|---|---|
-| KVKK | Uygulanır | [ArthurLegal TR — 6698 — GG.AA.YYYY] |
+| KVKK | Uygulanır | [Arthur TR — 6698 — GG.AA.YYYY] |
 | VERBİS | [Kayıtlı / istisna — Kurul kararı künyesi araçtan / kayıtsız] | m. 16 |
 | Yurt dışı aktarım | [ülke → yol: yeterlilik / standart sözleşme (bildirim tarihi) / BCR / taahhütname / arızi] | m. 9 |
 | Sektör | [5411 / 5809 / sağlık / yok] | |
@@ -218,7 +218,7 @@ Outputs folder · Naming convention · Privacy policy document · Policy last up
 Enabled: [✓/✗] · Active matter: none — practice-level context only · Cross-matter context: off
 ```
 
-Kaynak etiketi: `[ArthurLegal TR — <citation> — GG.AA.YYYY]`. Sözleşme duruşları az müzakereden geliyorsa: `[POSITIONS UNTESTED — başlangıç noktası, yerleşik duruş değil]`.
+Kaynak etiketi: `[Arthur TR — <citation> — GG.AA.YYYY]`. Sözleşme duruşları az müzakereden geliyorsa: `[POSITIONS UNTESTED — başlangıç noktası, yerleşik duruş değil]`.
 
 ## Yazdıktan sonra
 

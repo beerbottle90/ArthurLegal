@@ -27,7 +27,7 @@ user-invocable: true
 
 - **AZ içtihadı** → Anayasa Mahkemesi kararları bu API'de **YOK**.
   `azerbaycan-hukuk-rehberi.md` (constcourt.gov.az, CODICES).
-- TR mevzuat / içtihat → ArthurLegal MCP (`tr_`).
+- TR mevzuat / içtihat → Arthur MCP (`tr_`).
 - AZ hukuku üzerine akademik şerh → `/arthurlegal:legal-research-karsilastirmali-doktrin`
   (İKİNCİL — aktın kendisinin yerine **asla** geçmez).
 - İmzalı sözleşme emsali (PSA/JOA şartları) → `/arthurlegal:legal-research-sozlesme-emsali`.

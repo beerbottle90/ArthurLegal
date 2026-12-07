@@ -65,7 +65,7 @@ Yatırımcı davaları **İstanbul ATM** (Anadolu; ortaklık merkezi). SPK'nın 
 ### Tahkim seçimi
 [BORU HATTI PROJESİ] işlemlerinde uluslararası tahkim (LCIA, ICC Cenevre). Intra-group [Ana ortak / ilişkili taraf] işlemleri tahkim seçenek (ilgili ikili yatırım anlaşmaları).
 
-## ArthurLegal MCP (`tr_`) ile çekme
+## Arthur MCP (`tr_`) ile çekme
 
 ```
 tr_mevzuat_madde_getir(number="6100", madde_no="<no>")   # tek çağrı: madde metni, başlık, hazır atıf
@@ -74,7 +74,7 @@ tr_mevzuat_icinde_ara(number="6100", query="<konu kelimeleri>")   # konu aramas�
 tr_mevzuat_icindekiler(number="6100", heading_query="<başlık kelimesi>")   # madde ağacı; bulunan madde_no ile ilk çağrı
 ```
 
-Atıf: `[ArthurLegal TR — HMK m. XXX — GG.AA.YYYY]`
+Atıf: `[Arthur TR — HMK m. XXX — GG.AA.YYYY]`
 
 ## Yargıtay yorumu için
 
@@ -102,5 +102,5 @@ HGK kararları kural olarak emsal niteliğindedir; HGK'nın direnme (m. 373/5) v
 - [UYAP rehberi](uyap-rehberi.md) — UYAP avukat portal ve belge çekme
 - [İSG dava rehberi](isg-dava-rehberi.md) — [TESİS LOKASYONU] İSG kazalarında HMK + 6331 entegre
 - [ISTAC rehberi](istac-rehberi.md) — Tahkim klozu yönetimi
-- [ArthurLegal MCP TR mevzuat rehberi](mevzuat-mcp-rehberi.md) — Madde çekme pattern'ları
-- [ArthurLegal MCP TR rehberi](yargi-mcp-rehberi.md) — İçtihat çekme pattern'ları
+- [Arthur MCP TR mevzuat rehberi](mevzuat-mcp-rehberi.md) — Madde çekme pattern'ları
+- [Arthur MCP TR rehberi](yargi-mcp-rehberi.md) — İçtihat çekme pattern'ları

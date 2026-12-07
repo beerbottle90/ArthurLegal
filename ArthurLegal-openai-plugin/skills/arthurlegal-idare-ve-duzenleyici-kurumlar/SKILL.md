@@ -1,18 +1,18 @@
 ---
 name: arthurlegal-idare-ve-duzenleyici-kurumlar
 description: >-
-  ArthurLegal İdare ve düzenleyici kurumlar (Administrative and regulatory): Kurum ve kurul kararı araştırması, İdari dava hazırlığı, İdari para cezasına itiraz, İdari istinaf ve temyiz, Kamu ihalesi itirazı, Rekabet Kurulu kararına dava, ÇED kararına itiraz, EPDK'ya görüş ve talep, Mevzuat akışı taraması, Düzenleme–politika karşılaştırması, Politika düzeltme taslağı, Uyum açıkları listesi, Taslağa görüş takibi, Yapay zekâ ajanı hukuk onayı. Bu alanda bir iş istendiğinde kullanılır; adımlar references/ dosyalarındadır.
+  Arthur İdare ve düzenleyici kurumlar (Administrative and regulatory): Kurum ve kurul kararı araştırması, İdari dava hazırlığı, İdari para cezasına itiraz, İdari istinaf ve temyiz, Kamu ihalesi itirazı, Rekabet Kurulu kararına dava, ÇED kararına itiraz, EPDK'ya görüş ve talep, Mevzuat akışı taraması, Düzenleme–politika karşılaştırması, Politika düzeltme taslağı, Uyum açıkları listesi, Taslağa görüş takibi, Yapay zekâ ajanı hukuk onayı. Bu alanda bir iş istendiğinde kullanılır; adımlar references/ dosyalarındadır.
 ---
 
 # İdare ve düzenleyici kurumlar (Administrative and regulatory)
 
-ArthurLegal'in bu alandaki iş akışları. Önce `arthurlegal` kural becerisini uygula (atıf doğrulama, UYARI satırı, masa).
+Arthur'un bu alandaki iş akışları. Önce `arthurlegal` kural becerisini uygula (atıf doğrulama, UYARI satırı, masa).
 İstenen işe uyan iş akışını aşağıdan seç, dosyasını oku ve adımlarını izle; okumadığın dosyanın içeriğini varsayma.
 Kullanıcının açık talimatı iş akışından önce gelir.
 
 | İş akışı | Ne işe yarar | Dosya |
 |---|---|---|
-| Kurum ve kurul kararı araştırması | Düzenleyici kurum, kurul, TBMM, AİHM çevirisi ve İBK kararlarını bulur; metin, künye ve resmî bağlantı. | `references/administrative-legal-kurum-karari-arastirma.md` |
+| Kurum ve kurul kararı araştırması | Arthur'daki bütün kurum ve kurulların kararlarını bulur: Rekabet Kurumu, EPDK, SPK bültenleri, BDDK (Kurul kararları, genelge, rehber, Tekdüzen Hesap Planı, taslak ve mülga belgeler), KVKK, BTK, GİB özelgeleri, Sigorta Tahkim Komisyonu, TİHEK, TBB Disiplin Kurulu, RTÜK, Sayıştay Temyiz Kurulu, Reklam Kurulu, Yüksek Seçim Kurulu, Kamu Görevlileri Etik Kurulu, Hâkimler ve Savcılar Kurulu, AİHM kararlarının Türkçe çevirileri, TBMM (kanun teklifleri, komisyon raporları, kabul edilen kanunlar) ve Yargıtay ile Danıştay içtihadı birleştirme kararları; metin, künye ve resmî bağlantı. | `references/administrative-legal-kurum-karari-arastirma.md` |
 | İdari dava hazırlığı | Görevli mahkeme, 60/30 günlük süre, dava dilekçesi ve yürütmeyi durdurma. | `references/administrative-legal-idari-dava-prep.md` |
 | İdari para cezasına itiraz | Kurum cezalarına karşı iptal davası ve yürütmeyi durdurma. | `references/administrative-legal-idari-para-cezasi-itiraz.md` |
 | İdari istinaf ve temyiz | BİM istinafı ya da Danıştay temyizi: süre, seçenek, dilekçe. | `references/administrative-legal-istinaf-temyiz-prep.md` |

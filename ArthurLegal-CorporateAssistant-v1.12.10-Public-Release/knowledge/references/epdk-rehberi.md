@@ -82,7 +82,7 @@
 - **İlgili iş birimi başkanı** (rafineri/[petrokimya iştiraki] ya da doğal gaz için [İŞ BİRİMİ BAŞKANI]) — operasyonel
 - **CLCO ([CLCO ADI])** — kritik politika kararları imzası
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 tr_ictihat_ara(
@@ -93,7 +93,7 @@ tr_ictihat_ara(
 )
 ```
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_ara(number="5015", types=["KANUN"])  # PPK

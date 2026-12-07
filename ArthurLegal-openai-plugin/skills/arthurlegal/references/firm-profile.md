@@ -195,8 +195,8 @@
 ## Resmi Gazete / mevzuat takip kanalları
 
 - **Resmi Gazete:** https://www.resmigazete.gov.tr/ (günlük 09:30)
-- **ArthurLegal MCP (`tr_`):** Tek connector (`arthurlegal-mcp.fly.dev`, `tr_` öneki) üzerinden yürürlükteki kanun/KHK/yönetmelik/tebliğ + Yargıtay/Danıştay/AYM ve kurul kararları.
-- **ArthurLegal Tapu (`tkgm_`):** sohbet uygulamasında ArthurLegal connector'ında `tkgm_` önekiyle; masaüstü uygulaması yerel kurulumunda, seçildiyse ayrı ArthurLegal Tapu (`arthur-tapu`) sunucusunda öneksiz (`parsel_sorgula`, `parsel_raporu`, `kroki`). TKGM Parsel Sorgu'dan canlı parsel, parsel raporu, ölçekli kroki ve dayanak köprüsü; taşınmaz dosyalarında bilgi amaçlı kullanılır. Rehber: `tapu-kadastro-rehberi.md`.
+- **Arthur MCP (`tr_`):** Tek connector (`arthurlegal-mcp.fly.dev`, `tr_` öneki) üzerinden yürürlükteki kanun/KHK/yönetmelik/tebliğ + Yargıtay/Danıştay/AYM ve kurul kararları.
+- **ArthurTapu (`tkgm_`):** sohbet uygulamasında Arthur connector'ında `tkgm_` önekiyle; masaüstü uygulaması yerel kurulumunda, seçildiyse ayrı ArthurTapu (`arthur-tapu`) sunucusunda öneksiz (`parsel_sorgula`, `parsel_raporu`, `kroki`). TKGM Parsel Sorgu'dan canlı parsel, parsel raporu, ölçekli kroki ve dayanak köprüsü; taşınmaz dosyalarında bilgi amaçlı kullanılır. Rehber: `tapu-kadastro-rehberi.md`.
 - **Sektör düzenleyicileri (müvekkil portföyüne göre):**
   - **EPDK** — https://www.epdk.gov.tr
   - **Rekabet Kurumu** — https://www.rekabet.gov.tr

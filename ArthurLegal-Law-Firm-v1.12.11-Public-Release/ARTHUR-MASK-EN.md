@@ -1,6 +1,6 @@
 # ArthurMask — User Guide
 
-**ArthurMask 1.0.0** · ships with ArthurLegal Law Firm Assistant v1.8.0 · 2026-09-13
+**ArthurMask 1.0.0** · ships with Arthur Law Firm Assistant v1.8.0 · 2026-09-13
 Türkçe → [ARTHUR-MASK.md](ARTHUR-MASK.md)
 
 ArthurMask is a Windows app that masks client documents **on your own computer**
@@ -13,7 +13,7 @@ text; its answer is turned back into real names on your computer and opened in
 Word or as a UDF file.
 
 > **Important.** ArthurMask works only with **Claude Desktop** (Windows, or a Mac with Apple Silicon and macOS 14 or later). It does
-> not work in claude.ai in the web browser or in the mobile apps. Open your ArthurLegal
+> not work in claude.ai in the web browser or in the mobile apps. Open your Arthur
 > Project from Claude Desktop; Projects are shared between web and desktop.
 
 > **[⬇ Download the installer (Windows, about 1 GB)](https://github.com/beerbottle90/ArthurLegal/releases/download/arthur-mask/ArthurMask-Kurulum.exe)** · **[⬇ macOS: ArthurMask-Kurulum.dmg](https://github.com/beerbottle90/ArthurLegal/releases/download/arthur-mask/ArthurMask-Kurulum.dmg)** (Apple Silicon, macOS 14 or later) · direct download, no GitHub account needed
@@ -26,7 +26,7 @@ Word or as a UDF file.
 - **Not needed for:** legal research questions that name no person or company, legislation and case-law searches, blank templates.
 - **When in doubt:** if a document contains even one detail that identifies a person or company, run it through ArthurMask. Do not paste or attach the document to the Claude chat directly; that path bypasses ArthurMask.
 
-If you have not set up the ArthurLegal Project yet, complete [INSTALLATION.md](INSTALLATION.md) first.
+If you have not set up the Arthur Project yet, complete [INSTALLATION.md](INSTALLATION.md) first.
 
 ---
 
@@ -43,7 +43,7 @@ If you have not set up the ArthurLegal Project yet, complete [INSTALLATION.md](I
 Your document data does not leave your computer. The only thing that goes out is the
 masked text Claude Desktop receives. That text goes to Claude, that is, to Anthropic, and your Claude
 account's data-use and retention settings apply to it. The only other network call is a once-a-day
-update check that reads the latest version number from the ArthurLegal releases page
+update check that reads the latest version number from the Arthur releases page
 (no document data).
 
 ---
@@ -108,7 +108,7 @@ labels: the same person gets the same label in every document.
 ArthurMask'teki belge-1'i incele
 ```
 
-Copy it into the **ArthurLegal Project chat in Claude Desktop** and add what you need.
+Copy it into the **Arthur Project chat in Claude Desktop** and add what you need.
 **Do not also attach the original document to the chat.**
 
 **5. Get the answer.** Claude's answer appears under **Cevaplar** (answers) with real
@@ -147,7 +147,7 @@ firm's retention and destruction rules apply to this folder too.
 
 ## 7. Updates and uninstalling
 
-**Updates.** When a newer installer is published on the ArthurLegal releases page, the
+**Updates.** When a newer installer is published on the Arthur releases page, the
 ArthurMask interface shows a notice. Download the new file from [the same link](https://github.com/beerbottle90/ArthurLegal/releases/download/arthur-mask/ArthurMask-Kurulum.exe) and install it
 over the old one; your matters, vaults and recovery key are kept.
 

@@ -1,4 +1,4 @@
-# ArthurLegal Personal (Bireysel) · TR / AZ / EN
+# Arthur Personal (Bireysel) · TR / AZ / EN
 
 **Sürüm:** Personal v1.0.1 · **Tarih:** 2026-12-07 · **Lisans:** bkz. [LICENSE](LICENSE)
 **Hedef ortam:** [Claude.ai Projects](https://claude.ai/projects) (web) ve Claude Desktop

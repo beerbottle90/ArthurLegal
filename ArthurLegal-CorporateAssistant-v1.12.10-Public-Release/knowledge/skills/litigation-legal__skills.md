@@ -1,6 +1,6 @@
 # litigation-legal - Skill Referans Kitapcigi
 
-> Değişiklik bildirimi (Apache-2.0 md. 4(b)): Bu kitapçık Anthropic'in `claude-for-legal` deposundaki aynı adlı eklentiden uyarlanmıştır. ArthurLegal tarafından Türkçeye çevrilmiş, Türk hukukuna göre değiştirilmiş ve genişletilmiştir. Üst kaynak ve sürüm izi: ATTRIBUTION.md.
+> Değişiklik bildirimi (Apache-2.0 md. 4(b)): Bu kitapçık Anthropic'in `claude-for-legal` deposundaki aynı adlı eklentiden uyarlanmıştır. Arthur tarafından Türkçeye çevrilmiş, Türk hukukuna göre değiştirilmiş ve genişletilmiştir. Üst kaynak ve sürüm izi: ATTRIBUTION.md.
 
 > Alan: Dava yonetimi - HMK, ISG runbook, dis vekil
 > Toplam skill: 7
@@ -108,7 +108,7 @@ HMK ile teyit:
 - Sulh Hukuk — kira, paylı mülkiyet
 - Tüketici Hakem Heyeti — TKHK eşik altı
 
-ArthurLegal MCP (`tr_`)'den HMK ve görevli mahkeme yönetmeliklerini çek, atıf et: `[ArthurLegal TR — GG.AA.YYYY]`.
+Arthur MCP (`tr_`)'den HMK ve görevli mahkeme yönetmeliklerini çek, atıf et: `[Arthur TR — GG.AA.YYYY]`.
 
 ### 3. Husumet (taraf sıfatı)
 
@@ -134,7 +134,7 @@ Yanlış husumet → davanın reddi (taraf değişikliği, ek dava açma, zamana
 | Marka ihlali (SMK) — tazminat | 2 yıl (öğrenme) / 10 yıl (fiil); fiil SMK m. 30 suçu ise daha uzun ceza zamanaşımı (TBK m. 72/1, 2. cümle) | SMK m. 157 → TBK m. 72 (5 yıl sessiz kalma yalnız hükümsüzlük için: SMK m. 25/6) |
 | KVKK ihlali — Kurula şikâyet / tazminat | Şikâyet: veri sorumlusunun cevabının öğrenildiği tarihten itibaren 30 gün, her hâlde başvuru tarihinden itibaren 60 gün (önce veri sorumlusuna m. 13 başvurusu şart — m. 14/2); tazminat: genel hükümler (2/10 yıl) | KVKK m. 14 + TBK m. 72 |
 
-⚠️ **ArthurLegal MCP (`tr_`)'den ilgili maddeyi çek ve atıfta bulun**. Zamanaşımı kullanıcı tarafından söylenmişse **önce doğrula** (no silent supplement).
+⚠️ **Arthur MCP (`tr_`)'den ilgili maddeyi çek ve atıfta bulun**. Zamanaşımı kullanıcı tarafından söylenmişse **önce doğrula** (no silent supplement).
 
 ### 5. Ön delil envanteri
 
@@ -144,9 +144,9 @@ Yanlış husumet → davanın reddi (taraf değişikliği, ek dava açma, zamana
 - Bilirkişi ihtiyacı? (HMK m. 266)
 - Keşif? (HMK m. 288)
 
-### 6. ArthurLegal MCP (`tr_`) — emsal içtihat ara
+### 6. Arthur MCP (`tr_`) — emsal içtihat ara
 
-Karşı tarafın iddiasının hukuki dayanağı ne ise, **ArthurLegal MCP (`tr_`)'den** o konudaki son 2-3 yıl emsal Yargıtay/Danıştay kararını çek:
+Karşı tarafın iddiasının hukuki dayanağı ne ise, **Arthur MCP (`tr_`)'den** o konudaki son 2-3 yıl emsal Yargıtay/Danıştay kararını çek:
 
 ```
 tr_ictihat_ara(
@@ -156,7 +156,7 @@ tr_ictihat_ara(
 )
 ```
 
-Karşı tarafa olumlu mu, bize olumlu mu eğilim? Bir kaç emsal göster, atıfla: `[ArthurLegal MCP (`tr_`) — yargitay — GG.AA.YYYY]`.
+Karşı tarafa olumlu mu, bize olumlu mu eğilim? Bir kaç emsal göster, atıfla: `[Arthur MCP (`tr_`) — yargitay — GG.AA.YYYY]`.
 
 ### 6.5. TTK m. 5/A Zorunlu Arabuluculuk Kontrolü (ticari uyuşmazlıklar)
 
@@ -191,7 +191,7 @@ Bu listeden geçir, gereken eskalasyonu tetikle:
 - [ ] **[BORU HATTI PROJESİ] / hükümetlerarası anlaşma alanı?** → Dış hukuk panel + üst yönetim
 - [ ] **Üst yönetim ismi sanık?** → CEO + YK bilgi
 - [ ] **Basına intikal etmiş veya etme riski?** → İletişim Başkanlığı ([İLETİŞİM YÖNETİCİSİ]) koordinasyon
-- [ ] **Yabancı hukuk / yabancı mahkeme-tahkim ayağı var mı?** → Uyuşmazlık yabancı hukuk yönetimliyse (İngiliz/NY hukuku) veya bir **yabancı mahkeme kararı Türkiye'de tanıma-tenfiz** gerektiriyorsa: MÖHUK 5718 (m. 50 vd. tenfiz, m. 58 vd. tanıma) uygulanır; yabancı hakem kararı için New York Konvansiyonu (`references/istac-rehberi.md`). İngiliz statüsü → ArthurLegal MCP `uk_` araçları (`references/uk-legislation-mcp-rehberi.md`), yedek legislation.gov.uk WebFetch (`references/uk-legislation-rehberi.md`); ABD statüsü/içtihatı → `references/us-legislation-rehberi.md` (GovInfo) + `references/courtlistener-rehberi.md`. Yönlendirme: `references/karsilastirmali-hukuk-rehberi.md`. Yabancı hukukun kesin yorumu için dış yabancı-hukuk uzmanı flag et.
+- [ ] **Yabancı hukuk / yabancı mahkeme-tahkim ayağı var mı?** → Uyuşmazlık yabancı hukuk yönetimliyse (İngiliz/NY hukuku) veya bir **yabancı mahkeme kararı Türkiye'de tanıma-tenfiz** gerektiriyorsa: MÖHUK 5718 (m. 50 vd. tenfiz, m. 58 vd. tanıma) uygulanır; yabancı hakem kararı için New York Konvansiyonu (`references/istac-rehberi.md`). İngiliz statüsü → Arthur MCP `uk_` araçları (`references/uk-legislation-mcp-rehberi.md`), yedek legislation.gov.uk WebFetch (`references/uk-legislation-rehberi.md`); ABD statüsü/içtihatı → `references/us-legislation-rehberi.md` (GovInfo) + `references/courtlistener-rehberi.md`. Yönlendirme: `references/karsilastirmali-hukuk-rehberi.md`. Yabancı hukukun kesin yorumu için dış yabancı-hukuk uzmanı flag et.
 
 ### 8. Sınıflandırma ve eskalasyon önerisi
 
@@ -214,7 +214,7 @@ Bu ön kabuldür — Direktör/Başkan zaten onaylama yapmak için tam paketi g�
 # Dava Ön-Değerlendirme — [Dosya Slug / Esas No]
 
 ## ⚠️ İnceleyen notu
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) [✓ N emsal / ✗]; ArthurLegal MCP (`tr_`) [✓ X madde / ✗]
+- **Kaynaklar:** Arthur MCP (`tr_`) [✓ N emsal / ✗]; Arthur MCP (`tr_`) [✓ X madde / ✗]
 - **Okuma kapsamı:** [yapılan oku — örn. "dilekçe + ekler 1-12 sayfa"]
 - **Şiddet ataması:** 🔴/🟠/🟡/🟢
 - **Acil aksiyonlar (önceki turda yapılmalı):** [N adet]
@@ -230,7 +230,7 @@ Bu ön kabuldür — Direktör/Başkan zaten onaylama yapmak için tam paketi g�
 
 ## Yargı yeri ve görevli mahkeme
 
-**Önerilen:** [mahkeme] — HMK m. [X] kapsamında. `[ArthurLegal TR — GG.AA.YYYY]`
+**Önerilen:** [mahkeme] — HMK m. [X] kapsamında. `[Arthur TR — GG.AA.YYYY]`
 **Alternatif/itiraz mümkün:** [varsa]
 
 ## Husumet
@@ -241,7 +241,7 @@ Bu ön kabuldür — Direktör/Başkan zaten onaylama yapmak için tam paketi g�
 ## Zamanaşımı
 
 - **Hesaplanan zamanaşımı tarihi:** GG.AA.YYYY (kalan: N gün)
-- **Dayanak:** [TBK/TTK/İş K. madde] — `[ArthurLegal TR — GG.AA.YYYY]`
+- **Dayanak:** [TBK/TTK/İş K. madde] — `[Arthur TR — GG.AA.YYYY]`
 - **Risk:** [yorum]
 
 ## Ön delil envanteri
@@ -250,11 +250,11 @@ Bu ön kabuldür — Direktör/Başkan zaten onaylama yapmak için tam paketi g�
 |---|---|---|---|
 | [...] | ✓/✗ | ✓ | [...] |
 
-## Emsal içtihat (ArthurLegal MCP (`tr_`))
+## Emsal içtihat (Arthur MCP (`tr_`))
 
 | Karar | Tarih | Daire | Eğilim | Bizim için |
 |---|---|---|---|---|
-| [esas/karar no] | [...] | [...] | bize/aleyhe/karma | [yorum] `[ArthurLegal MCP (`tr_`) — yargitay — GG.AA.YYYY]` |
+| [esas/karar no] | [...] | [...] | bize/aleyhe/karma | [yorum] `[Arthur MCP (`tr_`) — yargitay — GG.AA.YYYY]` |
 
 ## [ŞİRKET ADI]-özel kontroller
 
@@ -398,8 +398,8 @@ Profil dolduktan sonra:
 
 Sadece şu kontrolleri yap:
 
-1. **ArthurLegal MCP (`tr_`)** — test sorgu: `tr_ictihat_ara(courts=["YARGITAYKARARI"], query="+işe +iade", date_from="2025-01-01")` → cevap geliyor mu?
-2. **ArthurLegal MCP (`tr_`)** — test sorgu: `tr_mevzuat_ara(number="6100", types=["KANUN"])` → HMK dönüyor mu?
+1. **Arthur MCP (`tr_`)** — test sorgu: `tr_ictihat_ara(courts=["YARGITAYKARARI"], query="+işe +iade", date_from="2025-01-01")` → cevap geliyor mu?
+2. **Arthur MCP (`tr_`)** — test sorgu: `tr_mevzuat_ara(number="6100", types=["KANUN"])` → HMK dönüyor mu?
 3. **iManage** (varsa) — bağlantı testi
 4. **Slack / Teams** (varsa) — bağlantı testi
 
@@ -409,8 +409,8 @@ Rapor:
 
 | Entegrasyon | Durum | Not |
 |---|---|---|
-| ArthurLegal MCP (`tr_`) | ✅ N karar döndü | Aktif |
-| ArthurLegal MCP (`tr_`) | ✅ HMK 6100 bulundu | Aktif |
+| Arthur MCP (`tr_`) | ✅ N karar döndü | Aktif |
+| Arthur MCP (`tr_`) | ✅ HMK 6100 bulundu | Aktif |
 | iManage | ⚠️/❌ | [neden] |
 ```
 
@@ -594,9 +594,9 @@ Mahkemenin yerinde inceleme yapması:
 - **Risk:** Mahkeme bizim aleyhimize bir şey görebilir
 - **[ŞİRKET ADI]-özel:** [İşletme Yeri] tesisinde keşif → güvenlik prosedürleri (yangın eğitimi, koruyucu ekipman); EPDK lisans kapsamında izinler
 
-## ArthurLegal MCP (`tr_`) — emsal aramaları
+## Arthur MCP (`tr_`) — emsal aramaları
 
-Delil sunumu prosedürlerinde benzer dava emsallerini ArthurLegal MCP (`tr_`)'den çek:
+Delil sunumu prosedürlerinde benzer dava emsallerini Arthur MCP (`tr_`)'den çek:
 
 ```
 tr_ictihat_ara(
@@ -626,8 +626,8 @@ tr_ictihat_ara(
 ## ⚠️ İnceleyen notu
 - **Senaryo:** Delil koruma (legal hold) / Mahkeme delil sunumu / Karma
 - **Acil aksiyonlar:** [liste]
-- **Mevzuat referansları:** HMK m. [...], TCK m. 281, TTK m. 64, KVKK m. 7 `[ArthurLegal TR — GG.AA.YYYY]`
-- **Emsal:** [N karar] `[ArthurLegal MCP (`tr_`) — yargitay — GG.AA.YYYY]`
+- **Mevzuat referansları:** HMK m. [...], TCK m. 281, TTK m. 64, KVKK m. 7 `[Arthur TR — GG.AA.YYYY]`
+- **Emsal:** [N karar] `[Arthur MCP (`tr_`) — yargitay — GG.AA.YYYY]`
 
 ## A. Delil koruma duyurusu (taslak)
 
@@ -726,7 +726,7 @@ Karşı tarafın muhtemel argümanlarını ve hazır cevapları:
 
 | Karşı argüman | Bizim cevap | Dayanak (madde/içtihat) |
 |---|---|---|
-| [...] | [...] | `[ArthurLegal MCP (`tr_`) / ArthurLegal MCP (`tr_`) — GG.AA.YYYY]` |
+| [...] | [...] | `[Arthur MCP (`tr_`) / Arthur MCP (`tr_`) — GG.AA.YYYY]` |
 
 ### 3. Cevap dilekçesi / beyan taslağı (HMK)
 
@@ -824,7 +824,7 @@ Hâkim duruşmada şu soruları sorabilir; cevaplar:
 - **Risk:** [Duruşmadan kötü çıkma olasılığı varsa, neden]
 ```
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 tr_ictihat_ara(
@@ -1054,7 +1054,7 @@ Her biri için ön-strateji:
 - İdari ceza itirazı (idare mahkemesi, 30 gün — Çevre K. m. 25)
 - EPDK lisans savunması (düzeltici aksiyon ispatı)
 
-#### 11. ArthurLegal MCP (`tr_`) — emsal kararlar
+#### 11. Arthur MCP (`tr_`) — emsal kararlar
 
 ```
 tr_ictihat_ara(
@@ -1112,7 +1112,7 @@ D = küçük olay / ramak kala. Bildirim checklist + iç dosyalama yeterli:
 ## ⚠️ İnceleyen notu
 - **Olay seviyesi:** 🔴/🟠/🟡/🟢
 - **Tetiklenen runbook:** Tam / Sadeleştirilmiş / Sadece raporlama
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) [✓ N emsal / not yet]; ArthurLegal MCP (`tr_`) [✓ X madde]
+- **Kaynaklar:** Arthur MCP (`tr_`) [✓ N emsal / not yet]; Arthur MCP (`tr_`) [✓ X madde]
 - **Acil aksiyonlar (sonraki 1 saat):** [liste]
 - **Acil aksiyonlar (sonraki 24 saat):** [liste]
 - **KAP açıklama:** [N/A / hazırlanıyor / tamamlandı]
@@ -1149,7 +1149,7 @@ D = küçük olay / ramak kala. Bildirim checklist + iç dosyalama yeterli:
 | Çevre | [...] | [...] | [...] |
 | KAP/SPK | [...] ([HALKA AÇIK İŞTİRAK] ilgili ise) | [...] | [...] |
 
-## Emsal içtihat (ArthurLegal MCP (`tr_`))
+## Emsal içtihat (Arthur MCP (`tr_`))
 
 [İlgili Yargıtay/Danıştay emsal kararları]
 
@@ -1290,8 +1290,8 @@ Maks 1 sayfa — dış vekil bunu hızla okur. **Zaman çizgisi (timeline)** kro
 ### İçerideki ilgili emsal davalar
 - [Önceki dosya / sonuç / vekili]
 
-### İç araştırma (ArthurLegal MCP (`tr_`)'den çekilenler)
-- [Karar 1] `[ArthurLegal MCP (`tr_`) — daire — GG.AA.YYYY]` — [özet/eğilim]
+### İç araştırma (Arthur MCP (`tr_`)'den çekilenler)
+- [Karar 1] `[Arthur MCP (`tr_`) — daire — GG.AA.YYYY]` — [özet/eğilim]
 - [Karar 2] — [...]
 ```
 
@@ -1390,7 +1390,7 @@ Bu brief'i kabul etmeden önce lütfen kontrol edin:
 Yazılı çıkar çatışması beyanı brief'in kabulüyle birlikte alınır.
 ```
 
-## ArthurLegal MCP (`tr_`) — emsal araştırması
+## Arthur MCP (`tr_`) — emsal araştırması
 
 Brief hazırlanırken **mutlaka** karşı tarafın hukuki dayanağına ilişkin son emsal kararları çek:
 
@@ -1427,7 +1427,7 @@ Bunları brief'in **"İç araştırma"** bölümünde özetle — dış vekilin 
 [olay özeti + timeline]
 
 ## 3. İç hukuk pozisyonu
-[argümanlar + ArthurLegal MCP (`tr_`)'den çekilen emsal]
+[argümanlar + Arthur MCP (`tr_`)'den çekilen emsal]
 
 ## 4. Dış vekilden talepler
 [aksiyonlar + sorular + ekler + bütçe]
@@ -1480,7 +1480,7 @@ name: settlement-eval
 description: >
   Sulh teklifi geldiğinde veya verilecekken kapsamlı değerlendirme: tutar pencere
   analizi (TBK m. 53 destek tazminatı, AAÜT vekalet ücreti, yargılama masrafı,
-  damga vergisi), risk-benefit matriksi, emsal sulh tutarları (ArthurLegal MCP (`tr_`)),
+  damga vergisi), risk-benefit matriksi, emsal sulh tutarları (Arthur MCP (`tr_`)),
   eskalasyon kararı, müzakere paketi. [ŞİRKET ADI] sulh yetki matriksine entegre.
 user-invocable: true
 ---
@@ -1527,7 +1527,7 @@ Karşı taraftan gelen teklifte **gizli koşullar** olabilir (örn. "şirketin h
 
 Eğer dava devam ederse, **muhtemel mahkeme kararı** ne olur?
 
-- **Emsal Yargıtay/Danıştay kararları** (ArthurLegal MCP (`tr_`)):
+- **Emsal Yargıtay/Danıştay kararları** (Arthur MCP (`tr_`)):
 ```
 tr_ictihat_ara(
   query="<dava konusu>",
@@ -1643,7 +1643,7 @@ Tarih: GG.AA.YYYY
 - **Karar:** Sulh ÖNERİLİR / SULH ÖNERİLMEZ / Müzakere DEVAM
 - **Önerilen sulh tutarı aralığı:** [TL min - TL max]
 - **Eskalasyon noktası:** [Counsel/Direktör/Başkan/CEO]
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) [N emsal], ArthurLegal MCP (`tr_`) [X madde]
+- **Kaynaklar:** Arthur MCP (`tr_`) [N emsal], Arthur MCP (`tr_`) [X madde]
 - **KAP açıklama:** [N/A / gerekli / hazırlanıyor]
 - **Reviewer karar bekleyen:** N adet
 - **Önerilen son aksiyon:** [1 cümle]
@@ -1661,7 +1661,7 @@ Tarih: GG.AA.YYYY
 
 ## Hukuki maruziyet (kötümser senaryo)
 
-**Emsal kararlar:** `[ArthurLegal MCP (`tr_`) — yargitay/danistay — GG.AA.YYYY]`
+**Emsal kararlar:** `[Arthur MCP (`tr_`) — yargitay/danistay — GG.AA.YYYY]`
 
 [tablo: emsal davanın özelliği, karar tutarı, bizim davaya benzerlik]
 

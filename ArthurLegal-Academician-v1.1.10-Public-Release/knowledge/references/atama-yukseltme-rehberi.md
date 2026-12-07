@@ -34,7 +34,7 @@ Akademisyenlerin en sık karıştırdığı nokta:
 | **Profesör** | Doçentlik unvanını aldıktan sonra en az beş yıl açık profesörlük kadrosu ile ilgili bilim alanında çalışmış olmak ve doçentlik unvanını aldıktan sonra ilgili bilim alanında özgün yayınlar veya çalışmalar yapmış olmak; bunlardan biri başvuru dosyasında **başlıca araştırma eseri** olarak belirtilir (2547 m. 26/a). Uluslararası yayın gibi koşullar yasal asgari değildir, ancak üniversitenin YÖK onaylı ek koşulu olabilir. |
 
 > Süreler ve sayılar mevzuat değişikliğiyle değişir. `mevzuat.gov.tr` üzerinden güncel
-> metni teyit edin veya ArthurLegal MCP (`tr_`)'den çekin. Asistan bu değerleri **ezberden vermez**.
+> metni teyit edin veya Arthur MCP (`tr_`)'den çekin. Asistan bu değerleri **ezberden vermez**.
 
 ---
 

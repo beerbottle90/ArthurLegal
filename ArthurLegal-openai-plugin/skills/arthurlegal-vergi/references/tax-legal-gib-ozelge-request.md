@@ -1,6 +1,6 @@
 # tax-legal-gib-ozelge-request
 
-GİB (Gelir İdaresi Başkanlığı) özelge (mukteza) talep dilekçesi hazırlama: VUK m. 413 + Genel Tebliğ formatı, benzer özelgeleri ArthurLegal MCP (`tr_`)'den çekme, talep dilekçesi taslağı, beklenen cevap süresi (6-9 ay) ve risk yönetimi.
+GİB (Gelir İdaresi Başkanlığı) özelge (mukteza) talep dilekçesi hazırlama: VUK m. 413 + Genel Tebliğ formatı, benzer özelgeleri Arthur MCP (`tr_`)'den çekme, talep dilekçesi taslağı, beklenen cevap süresi (6-9 ay) ve risk yönetimi.
 
 # GİB Özelge Talep Hazırlama
 
@@ -27,11 +27,11 @@ Vergi mevzuatında belirsiz bir konuda idarenin **yazılı görüşünü** almak
 Sor:
 
 > Bu konu için özelge talep etmek istiyorsun. Önce:
-> 1. Konuda zaten var olan bir özelge var mı? → ArthurLegal MCP (`tr_`)'den ara
+> 1. Konuda zaten var olan bir özelge var mı? → Arthur MCP (`tr_`)'den ara
 > 2. Cevap olumsuz çıkarsa ne kaybedersin? (özelge'siz pozisyon koru → kovuşturma riski; ya da farklı yaklaş)
 > 3. Süre kritik mi? (6-9 ay beklemek mümkün mü?)
 
-### 2. ArthurLegal MCP (`tr_`) — benzer özelge tarama
+### 2. Arthur MCP (`tr_`) — benzer özelge tarama
 
 ```
 tr_kurum_karari_ara(
@@ -89,7 +89,7 @@ Ekler:
 3. [Benzer GİB özelge örnekleri — bizim pozisyonumuzu destekler]
 ```
 
-### 4. ArthurLegal MCP (`tr_`) — Danıştay vergi içtihatı
+### 4. Arthur MCP (`tr_`) — Danıştay vergi içtihatı
 
 Eğer özelge red gelirse dava açılır → şimdiden Danıştay eğilimini bil:
 
@@ -124,12 +124,12 @@ tr_ictihat_ara(
 
 ## ⚠️ İnceleyen notu
 - **Tavsiye:** Özelge TALEP EDİLSİN / EDİLMESİN / FARKLI YOL
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) (benzer özelge [N]); ArthurLegal MCP (`tr_`) (madde [N])
+- **Kaynaklar:** Arthur MCP (`tr_`) (benzer özelge [N]); Arthur MCP (`tr_`) (madde [N])
 - **Olumlu/olumsuz cevap olasılığı:** [tahmin]
 - **Süre tahmini:** [6-9 ay]
 - **Reviewer karar bekleyen:** N adet
 
-## Mevcut özelge taraması (ArthurLegal MCP (`tr_`)'den)
+## Mevcut özelge taraması (Arthur MCP (`tr_`)'den)
 [tablo: özelge no, tarih, konu, sonuç, bizim için anlamı]
 
 ## Özelge talep dilekçesi taslağı

@@ -15,7 +15,7 @@ Eklenti ayarında `## Matter workspaces` → `Enabled` `✗` ise bu paragrafı a
 Otomatik yenileme, fiyat, veri taşınabilirliği ve alt işleyen kuralları yargı çevresine duyarlıdır. Bu inceleme eklenti ayarındaki pozisyonları ve Türk hukukunu esas alır. Sözleşme başka bir hukuku seçmişse ya da kullanıcılar AB'deyse işaretle; analiz olduğu gibi aktarılamaz → ``commercial-legal-governing-law-review` iş akışı (`arthurlegal-sozlesme` becerisi, `../arthurlegal-sozlesme/references/commercial-legal-governing-law-review.md`)` (AB: `eu_search_eu_law`; İngiltere: `uk_search_legislation`; Almanya: `de_gesetz_ara`).
 
 - **Sessiz tamamlama yok.** Araç bir emredici kural için az sonuç dönerse dur: "[araç] [N] sonuç döndü; kapsam ince. Seçenekler: (1) sorguyu genişlet, (2) başka araç, (3) web — `[web — doğrula]` etiketiyle, (4) burada dur ve avukat teyidine işaretle." Düşük güvenli kaynağı kabul kararını avukat verir.
-- **Kaynak etiketi:** `[ArthurLegal TR — 6098 m. X — GG.AA.YYYY]`, yabancı araç için `[ArthurLegal UK/DE/EU — … — GG.AA.YYYY]`, `[web — doğrula]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`. Etiketleri silme ya da birleştirme.
+- **Kaynak etiketi:** `[Arthur TR — 6098 m. X — GG.AA.YYYY]`, yabancı araç için `[Arthur UK/DE/EU — … — GG.AA.YYYY]`, `[web — doğrula]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`. Etiketleri silme ya da birleştirme.
 
 ## Playbook'u yükle
 
@@ -120,7 +120,7 @@ Playbook pozisyonu seçilen hukukta uygulanamıyorsa işaretle: "Playbook'unuz [
 
 vendor-agreement-review'daki kural: en küçük düzeltme (kelime → ifade → alt bent → cümle → madde); tüm maddeyi değiştirdiysen ileti notunda söyle.
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_madde_getir(number="6098", madde_no=["20","21","23","24","25","99","115","116","138","148"])

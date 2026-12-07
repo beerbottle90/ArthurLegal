@@ -85,7 +85,7 @@ Yazar: "Başlık", <URL> (Erişim tarihi: 09.07.2026).
 ```
 
 MCP/veritabanından çekilmiş kaynaklarda bu paket ayrıca **provenans etiketi** kullanır:
-`[ArthurLegal TR — Yargıtay 11. HD — E. 2023/1234 K. 2024/567 — 09.07.2026]`
+`[Arthur TR — Yargıtay 11. HD — E. 2023/1234 K. 2024/567 — 09.07.2026]`
 
 Provenans etiketi **çalışma notudur**, yayımlanacak dipnota konmaz; doğrulamanın izini tutar.
 

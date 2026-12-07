@@ -2,7 +2,7 @@
 
 > **Durum:** ⚠️ Ayrı bir MCP/connector değil — CourtListener connector'ının kardeş yeteneği (citation-lookup API) + yerel Python kütüphaneleri (eyecite, reporters-db, courts-db, x-ray).
 > **Erişim:** ✅ Kütüphaneler açık kaynak, API anahtarı gerekmez, tamamı offline çalışır. Yalnızca CourtListener `citation-lookup` REST uç noktası token ister (`Authorization: Token ...`).
-> **Yargı çevresi notu:** ArthurLegal'in birincil yargı çevresi **Türkiye**'dir. Bu rehber yalnızca dosya ABD hukukuna dokunduğunda ve ABD atıfları (case citation, statutory citation) doğrulanacağında kullanılır. Çok yargı çevreli dosyalarda önce `karsilastirmali-hukuk-rehberi.md` içindeki yönlendirme kurallarına bakın.
+> **Yargı çevresi notu:** Arthur'un birincil yargı çevresi **Türkiye**'dir. Bu rehber yalnızca dosya ABD hukukuna dokunduğunda ve ABD atıfları (case citation, statutory citation) doğrulanacağında kullanılır. Çok yargı çevreli dosyalarda önce `karsilastirmali-hukuk-rehberi.md` içindeki yönlendirme kurallarına bakın.
 
 ## Bu yığın nedir?
 
@@ -14,7 +14,7 @@ Free Law Project (kâr amacı gütmeyen, CourtListener'ın işletmecisi) tarafı
 - **x-ray** (`github.com/freelawproject/x-ray`): PDF'lerde **kötü redaksiyon** (metnin üzerine yalnızca siyah kutu çizilmiş, altındaki metin hâlâ okunabilir) tespiti. Kurulum projenin kendi sayfasındadır.
 - **CourtListener citation-lookup API** — çıkarılan atıfların gerçek bir karara karşılık gelip gelmediğini teyit eden REST uç noktası (aşağıda).
 
-**ArthurLegal için neden gerekli?** "Kaynaksız hukuk yok" ilkesinin ABD ayağındaki en büyük tehdit uydurma atıftır: biçimsel olarak kusursuz görünen ama var olmayan bir *F.3d* atfı, elle bakışla ayırt edilemez. Bu yığın, taslak cevaptaki her ABD atfını sunumdan **önce** deterministik olarak çıkarıp CourtListener veritabanına karşı doğrulamayı mümkün kılar; doğrulanamayan atıf hiçbir zaman otorite olarak gösterilmez. Bu, paketlerdeki CourtListener MCP'nin mevcut atıf-doğrulama uyarısının ("her atıf sunulmadan önce doğrulanır") operasyonel karşılığıdır.
+**Arthur için neden gerekli?** "Kaynaksız hukuk yok" ilkesinin ABD ayağındaki en büyük tehdit uydurma atıftır: biçimsel olarak kusursuz görünen ama var olmayan bir *F.3d* atfı, elle bakışla ayırt edilemez. Bu yığın, taslak cevaptaki her ABD atfını sunumdan **önce** deterministik olarak çıkarıp CourtListener veritabanına karşı doğrulamayı mümkün kılar; doğrulanamayan atıf hiçbir zaman otorite olarak gösterilmez. Bu, paketlerdeki CourtListener MCP'nin mevcut atıf-doğrulama uyarısının ("her atıf sunulmadan önce doğrulanır") operasyonel karşılığıdır.
 
 ## Kodlanan disiplin (üç kural)
 
@@ -69,7 +69,7 @@ mcp: CourtListener → analyze_citations
 # → her atıf için eşleşme/doğrulama durumu
 ```
 
-Connector'ın bulunmadığı ortamda (ör. Copilot Studio) aynı sonuç REST ile alınır; REST kişisel bir CourtListener anahtarı ister ve ArthurLegal paketlerinde yapılandırılmamıştır, bu yüzden connector yoksa atıf doğrulanmadı denir ve `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.courtlistener.com/` yazılır. Anahtarla REST çağrısı şöyledir:
+Connector'ın bulunmadığı ortamda (ör. Copilot Studio) aynı sonuç REST ile alınır; REST kişisel bir CourtListener anahtarı ister ve Arthur paketlerinde yapılandırılmamıştır, bu yüzden connector yoksa atıf doğrulanmadı denir ve `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.courtlistener.com/` yazılır. Anahtarla REST çağrısı şöyledir:
 
 ```
 POST https://www.courtlistener.com/api/rest/v4/citation-lookup/
@@ -104,7 +104,7 @@ xray indirilen-dava-dosyasi.pdf
 
 ## Türkçe atıf ayrıştırıcısına şablon
 
-eyecite'ın mimarisi — atıf kalıplarının koddan ayrı, sürümlenebilir bir veritabanında (reporters-db) tutulması, çıkarımın deterministik ve offline olması, *id./supra* gibi bağlam-bağımlı kısa atıfların zincir çözümlemesi — ArthurLegal'in planlanan **Türkçe atıf ayrıştırıcısı** için referans şablondur: Yargıtay ("Y. 11. HD, E. 2020/1234, K. 2021/5678"), Danıştay ve AYM (başvuru no / E-K sayısı) atıf kalıpları, reporters-db'nin muadili bir TR kalıp veritabanında tutulacak ve aynı çıkar-doğrula-sonra-göster disiplinine ArthurLegal MCP (`tr_`) doğrulaması eşlik edecektir.
+eyecite'ın mimarisi — atıf kalıplarının koddan ayrı, sürümlenebilir bir veritabanında (reporters-db) tutulması, çıkarımın deterministik ve offline olması, *id./supra* gibi bağlam-bağımlı kısa atıfların zincir çözümlemesi — Arthur'un planlanan **Türkçe atıf ayrıştırıcısı** için referans şablondur: Yargıtay ("Y. 11. HD, E. 2020/1234, K. 2021/5678"), Danıştay ve AYM (başvuru no / E-K sayısı) atıf kalıpları, reporters-db'nin muadili bir TR kalıp veritabanında tutulacak ve aynı çıkar-doğrula-sonra-göster disiplinine Arthur MCP (`tr_`) doğrulaması eşlik edecektir.
 
 ## Atıf disiplini
 

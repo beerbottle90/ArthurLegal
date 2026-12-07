@@ -1,6 +1,6 @@
 # Japonya e-Gov 法令API v2 — Kullanım Rehberi (WebFetch yöntemi)
 
-> **Birincil yol ArthurLegal MCP `jp_` araçlarıdır** (bu rehberin sonundaki bölüm);
+> **Birincil yol Arthur MCP `jp_` araçlarıdır** (bu rehberin sonundaki bölüm);
 > aşağıdaki WebFetch prosedürü yedek rotadır ve API'nin şemasını belgeler.
 >
 > **Durum:** ✅ Açık erişim — **API anahtarı gerekmez**, kayıt gerekmez
@@ -27,7 +27,7 @@ işletilir; v2, Mart 2025'te yayımlandı. Çalışma dili **Japonca**dır.
   revizyonunu çeker; tadil öncesi/sonrası metin karşılaştırılabilir
 - OpenAPI dokümantasyonu: `https://laws.e-gov.go.jp/api/2/swagger-ui`
 
-**ArthurLegal için neden gerekli?** Japonya bugüne dek WebFetch-tahmin
+**Arthur için neden gerekli?** Japonya bugüne dek WebFetch-tahmin
 katmanındaydı: yapılandırılmış arama ve tarihli sürüm çekme yolu yoktu. Bu API,
 "kaynaksız hukuk yok" ilkesinin iki bacağını — kaynak + çekim tarihi — doğrudan
 karşılar; `asof` parametresi sayesinde bir Japon karşı tarafla imzalanan
@@ -197,11 +197,11 @@ gayriresmîlik beyanı kaynağından doğrulandı.*
 
 ---
 
-## ArthurLegal MCP — `jp_` araçları
+## Arthur MCP — `jp_` araçları
 
 | Alan | Değer |
 |------|-------|
-| **MCP endpoint** | `https://arthurlegal-mcp.fly.dev/mcp` — ArthurLegal MCP (Türkiye ve diğer yargı çevreleri tek uçta; güncel liste için `status`) |
+| **MCP endpoint** | `https://arthurlegal-mcp.fly.dev/mcp` — Arthur MCP (Türkiye ve diğer yargı çevreleri tek uçta; güncel liste için `status`) |
 | **Araç öneki** | `jp_` |
 | **Auth** | **Yok** |
 

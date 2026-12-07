@@ -1,4 +1,4 @@
-// ArthurLegal sonuç kartları: madde ve içtihat. Sohbetteki tek başına kartlar ile AL Masası aynı
+// Arthur sonuç kartları: madde ve içtihat. Sohbetteki tek başına kartlar ile AL Masası aynı
 // çizimi kullanır. al.js'ten sonra gömülür (AL:KARTLAR yer tutucusu). ortam = { app, duyuru }.
 
 const KART = (() => {
@@ -188,7 +188,7 @@ const KART = (() => {
         const paragraflar = String(veri.text).split(/\n+/).map((p) => p.trim()).filter(Boolean);
         yer.append(uzunMetin(paragraflar, 700));
         const ozet = dugme(cev("Claude'a özetlet"), { sinif: "kucuk", simge: "sohbet" });
-        ozet.onclick = () => sor(ortam.app, cev("Şu kararı ArthurLegal kurallarıyla özetle ve künyesini birebir kullan: {0} (document_id {1}).", k.citation, k.document_id))
+        ozet.onclick = () => sor(ortam.app, cev("Şu kararı Arthur kurallarıyla özetle ve künyesini birebir kullan: {0} (document_id {1}).", k.citation, k.document_id))
           .catch(() => { if (ortam.duyuru) ortam.duyuru.textContent = cev("Mesaj gönderilemedi."); });
         yer.append(ozet);
       } catch (e) {

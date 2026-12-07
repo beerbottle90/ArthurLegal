@@ -35,8 +35,8 @@
 
 | Entegrasyon | Durum | Alternatif |
 |---|---|---|
-| **ArthurLegal MCP (`tr_`)** (6769 SMK, 5846 FSEK, 5651) | ✓ | mevzuat.gov.tr |
-| **ArthurLegal MCP (`tr_`)** (Yargıtay 11. HD — SMK içtihadı) | ✓ | UYAP |
+| **Arthur MCP (`tr_`)** (6769 SMK, 5846 FSEK, 5651) | ✓ | mevzuat.gov.tr |
+| **Arthur MCP (`tr_`)** (Yargıtay 11. HD — SMK içtihadı) | ✓ | UYAP |
 | **TÜRKPATENT online** (marka arama, EPATS) | Manuel | turkpatent.gov.tr |
 | **EUIPO / WIPO Madrid** | Manuel | euipo.europa.eu / wipo.int |
 | **WIPO UDRP** | Manuel | wipo.int/amc |
@@ -155,8 +155,8 @@ Sonuç: ✓ TEMİZ / ⚠️ ŞÜPHELİ / ⛔ ÇAKIŞMA RİSKİ
 
 ### Atıf disiplini
 
-- `[ArthurLegal TR — 6769 SMK m. X — GG.AA.YYYY]`
-- `[ArthurLegal TR — yargitay 11. HD — GG.AA.YYYY]`
+- `[Arthur TR — 6769 SMK m. X — GG.AA.YYYY]`
+- `[Arthur TR — yargitay 11. HD — GG.AA.YYYY]`
 - `[TÜRKPATENT — başvuru/tescil no — GG.AA.YYYY]`
 - `[WIPO Madrid — IR no — GG.AA.YYYY]`
 - `[EUIPO — EUTM no — GG.AA.YYYY]`
@@ -182,7 +182,7 @@ IP işlemleri **uzun vadeli koruma** — bir markayı kaybetmek 10 yıllık yat�
 `dispute-litigation.md` ile aynı çerçeve.
 
 **IP özel:**
-- **Nice Sınıflandırma yıllık güncellenir** — 2025 baskı, 2026 baskı kontrol et (ArthurLegal MCP (`tr_`)'ye değil, WIPO/TÜRKPATENT sitesine bakılır)
+- **Nice Sınıflandırma yıllık güncellenir** — 2025 baskı, 2026 baskı kontrol et (Arthur MCP (`tr_`)'ye değil, WIPO/TÜRKPATENT sitesine bakılır)
 - **Madrid Protokolü ülkeleri** — 130+ ülke; müvekkilin hedef pazarına göre liste değişir
 - **Açık kaynak lisans uyumu** (GPL, MIT, Apache, vd.) — yazılım müvekkillerinde özel dikkat
 - **UDRP** — üçlü test (Politika 4(a)): (i) alan adının markayla aynı ya da karıştırılacak kadar benzer olması, (ii) alan adı sahibinin hak veya meşru menfaatinin bulunmaması, (iii) kötü niyetle tescil ve kullanım; üçü birlikte ispatlanır

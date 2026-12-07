@@ -1,6 +1,6 @@
 # UK Legislation MCP (legislation-mcp-ts) — Kullanım Rehberi (MCP yöntemi)
 
-> **Birincil yol ArthurLegal MCP `uk_` araçlarıdır** (aşağıdaki "ArthurLegal MCP"
+> **Birincil yol Arthur MCP `uk_` araçlarıdır** (aşağıdaki "Arthur MCP"
 > bölümü): `uk_search_legislation`, `uk_get_legislation`, `uk_get_section`,
 > `uk_get_contents`, `uk_get_effects`. The National Archives'ın kendi
 > `legislation-mcp-ts` sunucusu vardır ama ürün politikası gereği yalnız
@@ -33,7 +33,7 @@ Protocol sunucusu**. Kaynak: `github.com/legislation/legislation-mcp-ts`.
 - İleri XML sorguları (`search_legislation_advanced` — opsiyonel Research API
   kimliği ister) ve **deneysel** semantik arama
 
-**ArthurLegal için neden gerekli?** Uluslararası sözleşmelerde (alım-satım,
+**Arthur için neden gerekli?** Uluslararası sözleşmelerde (alım-satım,
 charter party, EPC, finansman) governing-law klozu sıklıkla İngiliz hukukudur;
 tahkim genelde Londra'dır. web erişimi rotasında her statü için URL kurup XML
 ayrıştırmak gerekiyordu; MCP rotası aynı veriyi **araç tabanlı, yapılandırılmış
@@ -43,11 +43,11 @@ yanıtlar. Detay bağlam: `karsilastirmali-hukuk-rehberi.md`.
 
 ---
 
-## ArthurLegal MCP — `uk_` araçları
+## Arthur MCP — `uk_` araçları
 
 | Alan | Değer |
 |------|-------|
-| **MCP endpoint** | `https://arthurlegal-mcp.fly.dev/mcp` — ArthurLegal MCP (Türkiye ve diğer yargı çevreleri tek uçta; güncel liste için `status`) |
+| **MCP endpoint** | `https://arthurlegal-mcp.fly.dev/mcp` — Arthur MCP (Türkiye ve diğer yargı çevreleri tek uçta; güncel liste için `status`) |
 | **Araç öneki** | `uk_` |
 | **Auth** | **Yok** |
 | **Kaynak** | legislation.gov.uk (The National Archives), Open Government Licence v3.0 |
@@ -160,7 +160,7 @@ Metin oturumda fiilen bu MCP (veya web erişimi yedeği) ile çekildiyse:
 - **Lisans (kaynakta doğrulandı, 13.08.2026):** Repo — "Licensed under the
   Open Government Licence v3.0"; içerik — "Contains public sector information
   licensed under the Open Government Licence v3.0." OGL atfı her çıktıda taşınır.
-- **Yalnızca loopback (TNA `legislation-mcp-ts` için):** Ürün, tünel/uzak host'ları reddeder. ArthurLegal
+- **Yalnızca loopback (TNA `legislation-mcp-ts` için):** Ürün, tünel/uzak host'ları reddeder. Arthur
   bu sunucuyu çalıştırmaz; `uk_` araçları aynı veriye sitenin açık XML ve Atom uçlarından gider.
 - **Sürüm sabitleme:** 13.08.2026 itibarıyla repoda yayımlanmış release **yok**
   — release çıkana kadar belirli bir **commit'e sabitlenir**; entegrasyonda
@@ -176,7 +176,7 @@ Metin oturumda fiilen bu MCP (veya web erişimi yedeği) ile çekildiyse:
 
 ## Karar kaydı (mini-ADR)
 
-> **Güncel durum:** TNA sunucusu barındırılamadığı için kullanılmıyor; birincil yol ArthurLegal MCP `uk_`
+> **Güncel durum:** TNA sunucusu barındırılamadığı için kullanılmıyor; birincil yol Arthur MCP `uk_`
 > araçlarıdır (bu rehberin başı). Aşağıdaki kayıt tarihseldir.
 
 **Bağlam.** UK, 14 yargı çevresi içinde web erişimi katmanındaydı: statü metni

@@ -16,7 +16,7 @@
 - **İzaha davet ve pişmanlık:** özelge konusu, izaha davet (VUK m. 370) veya pişmanlık ve ıslah (VUK m. 371) süreçleriyle birlikte ileri sürülmüşse bu maddelerin şartları ayrıca incelenir (bkz. `vuk-rehberi.md` bölüm 7).
 - **Dava konusu edilebilirlik:** özelgenin tek başına iptal davasına konu olup olmayacağı ve görevli mahkeme kanunda açıkça düzenlenmemiştir; güncel Danıştay içtihadı `tr_ictihat_ara` ile çekilmeden bu konuda görüş yazılmaz. Dava açma süresi özel kanunda ayrı süre yoksa Danıştayda ve idare mahkemelerinde altmış, vergi mahkemelerinde otuz gündür (İYUK m. 7/1).
 
-## ArthurLegal MCP (`tr_`) ile çekme
+## Arthur MCP (`tr_`) ile çekme
 
 Dosyada idarenin dayandığı veya tarafın ileri sürdüğü özelgeyi ve benzer özelgeleri görmek için:
 
@@ -32,8 +32,8 @@ tr_mevzuat_madde_getir(number="213", madde_no=["369", "413"])
 
 - [VUK rehberi](vuk-rehberi.md)
 - [Vergi yargısı rehberi](vergi-yargisi-rehberi.md)
-- [ArthurLegal MCP TR rehberi](yargi-mcp-rehberi.md) — GİB araç ayrıntısı
+- [Arthur MCP TR rehberi](yargi-mcp-rehberi.md) — GİB araç ayrıntısı
 
 ---
 
-*Madde kontrolü (27.09.2026, ArthurLegal MCP): VUK m. 369, 370, 371, 413; İYUK m. 7; AY m. 138. Önceki sürümdeki "VUK m. 369 — Mukteza talep hakkı", doğrulanmamış tebliğ numarası, ortalama cevap süresi ve "Danıştay vergi dairesinde dava, 30 gün" ifadeleri metinle örtüşmediği veya doğrulanamadığı için kaldırıldı.*
+*Madde kontrolü (27.09.2026, Arthur MCP): VUK m. 369, 370, 371, 413; İYUK m. 7; AY m. 138. Önceki sürümdeki "VUK m. 369 — Mukteza talep hakkı", doğrulanmamış tebliğ numarası, ortalama cevap süresi ve "Danıştay vergi dairesinde dava, 30 gün" ifadeleri metinle örtüşmediği veya doğrulanamadığı için kaldırıldı.*

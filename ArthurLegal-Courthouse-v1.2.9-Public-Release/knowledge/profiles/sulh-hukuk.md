@@ -1,6 +1,6 @@
 # Mahkeme Türü Profili — Sulh Hukuk Mahkemesi
 
-> `mahkeme-profili.md` ile birlikte okunur. Madde numaraları 27.09.2026'da ArthurLegal MCP ile çekilen metne dayanır; karar gövdesine girmeden önce yeniden çekilir.
+> `mahkeme-profili.md` ile birlikte okunur. Madde numaraları 27.09.2026'da Arthur MCP ile çekilen metne dayanır; karar gövdesine girmeden önce yeniden çekilir.
 
 ## Kim kullanır
 
@@ -69,7 +69,7 @@ Kira alacağı ve üç aylık kira tutarı temyiz sınırını aşan kira davala
 | Dava ve iş açılışı | `/hukuk-hakim:dava-sarti-kontrolu` (arabuluculuk), `/hukuk-kalem:tensip-zapti` |
 | Kısıtlama, izin kararları | `/hukuk-hakim:ara-karar`, `/hukuk-hakim:gerekceli-karar` |
 | Keşif ve bilirkişi (ortaklığın giderilmesi, kira tespiti) | `/hukuk-hakim:bilirkisi-raporu-denetimi`, `bilirkisi-rapor-izleyici` |
-| Taşınmaz bilgisi | ArthurLegal MCP `tkgm_` araçları (bilgi amaçlı; `tapu-kadastro-rehberi.md`) |
+| Taşınmaz bilgisi | Arthur MCP `tkgm_` araçları (bilgi amaçlı; `tapu-kadastro-rehberi.md`) |
 | Takip | `durusma-hazirlik`, `kanun-yolu-kesinlesme-izleyici`, `makul-sure-izleyici` |
 
 ## Veri hassasiyeti
@@ -85,4 +85,4 @@ Kira alacağı ve üç aylık kira tutarı temyiz sınırını aşan kira davala
 - Bağlı BAM hukuk dairesi: [DOLDUR]
 
 ---
-*Madde kontrolü (27.09.2026, ArthurLegal MCP): HMK m. 4, 103, 274, 316, 320, 322, 345, 362, 382, 383, 385, 387; 5235 s.K. m. 5; TMK m. 397, 405, 409, 440, 444, 462, 598; HUAK m. 18/A, 18/B; İİK m. 114; KVKK m. 6; 7201 s.K. m. 7/a. 7589 s.K. geçiş hükümleri RG 31.07.2026/33326'dan okundu.*
+*Madde kontrolü (27.09.2026, Arthur MCP): HMK m. 4, 103, 274, 316, 320, 322, 345, 362, 382, 383, 385, 387; 5235 s.K. m. 5; TMK m. 397, 405, 409, 440, 444, 462, 598; HUAK m. 18/A, 18/B; İİK m. 114; KVKK m. 6; 7201 s.K. m. 7/a. 7589 s.K. geçiş hükümleri RG 31.07.2026/33326'dan okundu.*

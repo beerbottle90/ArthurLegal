@@ -75,7 +75,7 @@ Bunların dışındaki **tüm bireysel idari işlemler** İdare Mahkemesi'nde ba
 - ❌ **Temyiz süresi kaçırma** — m. 46, 30 gün
 - ❌ **Kesin kararlar (eşik altı tutar veya özel düzenleme)** istinaf/temyiz kapalı — AYM bireysel başvuru bilinmeli
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_ara(number="2577", types=["KANUN"])  # İYUK

@@ -85,4 +85,4 @@ Sıradaki adımlar: bilirkişiye süre hatırlatma veya görevden alma seçeneğ
 - Sağlık, çocuk ve mağdur verisi içeren raporlardan alıntı yapmaz; yalnız tarih ve durum kullanır (KVKK m. 6 özel nitelikli veri).
 
 ---
-*Madde kontrolü (27.09.2026, ArthurLegal MCP): HMK m. 147, 266, 274, 280, 281, 282; CMK m. 63, 66, 67; İYUK m. 31; 6754 s.K. m. 3; 2802 s.K. m. 63; KVKK m. 6.*
+*Madde kontrolü (27.09.2026, Arthur MCP): HMK m. 147, 266, 274, 280, 281, 282; CMK m. 63, 66, 67; İYUK m. 31; 6754 s.K. m. 3; 2802 s.K. m. 63; KVKK m. 6.*

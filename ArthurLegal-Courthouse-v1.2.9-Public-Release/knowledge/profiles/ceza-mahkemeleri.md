@@ -1,6 +1,6 @@
 # Mahkeme Türü Profili — Asliye Ceza ve Ağır Ceza Mahkemeleri
 
-> `mahkeme-profili.md` ile birlikte okunur. Madde numaraları 27.09.2026'da ArthurLegal MCP ile çekilen metne dayanır; hüküm veya tutanak gövdesine girmeden önce yeniden çekilir. Soruşturma evresinin hâkim kararları için `sulh-ceza-hakimligi.md`.
+> `mahkeme-profili.md` ile birlikte okunur. Madde numaraları 27.09.2026'da Arthur MCP ile çekilen metne dayanır; hüküm veya tutanak gövdesine girmeden önce yeniden çekilir. Soruşturma evresinin hâkim kararları için `sulh-ceza-hakimligi.md`.
 
 ## Kim kullanır
 
@@ -85,4 +85,4 @@ Adli tatilde soruşturma ve tutuklu işlerin nasıl yürütüleceğini HSK belir
 - Bağlı BAM ceza daireleri: [DOLDUR]
 
 ---
-*Madde kontrolü (27.09.2026, ArthurLegal MCP): 5235 s.K. m. 9, 11, 12; TCK m. 158; CMK m. 3, 5, 12, 41, 58, 108, 150, 157, 170, 174, 175, 176, 180, 182, 185, 188, 193, 196, 216, 223, 225, 226, 230, 231, 232, 236, 251, 252, 253, 254, 263, 268, 273, 289, 291, 331; 5395 s.K. m. 4, 23; KVKK m. 6.*
+*Madde kontrolü (27.09.2026, Arthur MCP): 5235 s.K. m. 9, 11, 12; TCK m. 158; CMK m. 3, 5, 12, 41, 58, 108, 150, 157, 170, 174, 175, 176, 180, 182, 185, 188, 193, 196, 216, 223, 225, 226, 230, 231, 232, 236, 251, 252, 253, 254, 263, 268, 273, 289, 291, 331; 5395 s.K. m. 4, 23; KVKK m. 6.*

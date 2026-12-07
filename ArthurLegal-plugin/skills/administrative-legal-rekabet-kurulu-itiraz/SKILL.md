@@ -54,7 +54,7 @@ Rekabet Kurulu **olası ihlal alanları:**
 - **Mücbir sebep / makul gerekçe:** Eylem ticari mantıkla açıklanabilir
 - **Ceza orantısız:** Cironun %X'i — kanunda öngörülen aralığın üstünde
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 tr_kurum_karari_ara(
@@ -94,7 +94,7 @@ Rekabet Kurulu kararları **bağlayıcı emsal** değil ama Kurulun tutarlılı�
 - **Süre kalan:** [N gün]
 - **Vertical entegrasyon ilişkisi:** [evet/hayır]
 - **Pazar tanımı doğru mu:** [değerlendirme]
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) (Rekabet Kurulu [N], Danıştay 13. [N])
+- **Kaynaklar:** Arthur MCP (`tr_`) (Rekabet Kurulu [N], Danıştay 13. [N])
 - **CEO bilgisi:** [✓/✗]
 - **KAP açıklama:** [N/A / hazırlanıyor]
 - **Reviewer bekleyen:** N adet

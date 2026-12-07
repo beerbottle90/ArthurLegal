@@ -1,6 +1,6 @@
 # litigation-legal-settlement-eval
 
-Sulh teklifi geldiğinde veya verilecekken kapsamlı değerlendirme: tutar pencere analizi (TBK m. 53 destek tazminatı, AAÜT vekalet ücreti, yargılama masrafı, damga vergisi), risk-benefit matriksi, emsal sulh tutarları (ArthurLegal MCP (`tr_`)), eskalasyon kararı, müzakere paketi. [Müvekkil] sulh yetki matriksine entegre.
+Sulh teklifi geldiğinde veya verilecekken kapsamlı değerlendirme: tutar pencere analizi (TBK m. 53 destek tazminatı, AAÜT vekalet ücreti, yargılama masrafı, damga vergisi), risk-benefit matriksi, emsal sulh tutarları (Arthur MCP (`tr_`)), eskalasyon kararı, müzakere paketi. [Müvekkil] sulh yetki matriksine entegre.
 
 # Settlement Evaluation — Sulh Teklifi Değerlendirme
 
@@ -44,7 +44,7 @@ Karşı taraftan gelen teklifte **gizli koşullar** olabilir (örn. "şirketin h
 
 Eğer dava devam ederse, **muhtemel mahkeme kararı** ne olur?
 
-- **Emsal Yargıtay/Danıştay kararları** (ArthurLegal MCP (`tr_`)):
+- **Emsal Yargıtay/Danıştay kararları** (Arthur MCP (`tr_`)):
 ```
 tr_ictihat_ara(
   query="<dava konusu>",
@@ -160,7 +160,7 @@ Tarih: GG.AA.YYYY
 - **Karar:** Sulh ÖNERİLİR / SULH ÖNERİLMEZ / Müzakere DEVAM
 - **Önerilen sulh tutarı aralığı:** [TL min - TL max]
 - **Eskalasyon noktası:** [Counsel/Direktör/Başkan/CEO]
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) [N emsal], ArthurLegal MCP (`tr_`) [X madde]
+- **Kaynaklar:** Arthur MCP (`tr_`) [N emsal], Arthur MCP (`tr_`) [X madde]
 - **KAP açıklama:** [N/A / gerekli / hazırlanıyor]
 - **Reviewer karar bekleyen:** N adet
 - **Önerilen son aksiyon:** [1 cümle]
@@ -178,7 +178,7 @@ Tarih: GG.AA.YYYY
 
 ## Hukuki maruziyet (kötümser senaryo)
 
-**Emsal kararlar:** `[ArthurLegal MCP (`tr_`) — yargitay/danistay — GG.AA.YYYY]`
+**Emsal kararlar:** `[Arthur MCP (`tr_`) — yargitay/danistay — GG.AA.YYYY]`
 
 [tablo: emsal davanın özelliği, karar tutarı, bizim davaya benzerlik]
 

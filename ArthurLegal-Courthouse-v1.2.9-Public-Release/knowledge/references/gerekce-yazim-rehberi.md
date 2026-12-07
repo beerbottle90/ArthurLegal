@@ -20,10 +20,10 @@
 
 ## İyi gerekçenin ölçütleri
 
-1. **Esaslı iddiaları karşılar** — tarafların sonuca etkili her iddiası ayrı yanıtlanır (AİHS m. 6, AYM bireysel başvuru içtihadı — ArthurLegal MCP (`tr_`) teyidi).
+1. **Esaslı iddiaları karşılar** — tarafların sonuca etkili her iddiası ayrı yanıtlanır (AİHS m. 6, AYM bireysel başvuru içtihadı — Arthur MCP (`tr_`) teyidi).
 2. **Delil–vakıa bağı kurar** — "şu delil şu vakıayı şu nedenle ispatlar/ispatlamaz".
 3. **İki yönlüdür** — kabul ve ret yorumu ayrı kurulur; tercih edilen yön somut nedenle açıklanır.
-4. **Norm verbatim atıflıdır** — `[ArthurLegal TR — kanun m. X — GG.AA.YYYY]`, `[ArthurLegal TR — kurum — Esas/Karar — GG.AA.YYYY]`.
+4. **Norm verbatim atıflıdır** — `[Arthur TR — kanun m. X — GG.AA.YYYY]`, `[Arthur TR — kurum — Esas/Karar — GG.AA.YYYY]`.
 5. **Matbu/şablon gerekçeden kaçınır** — özellikle tutuklama, YD, takdiri indirim gibi alanlarda somut olgu şart.
 
 ## Tarafsız dil kalıpları

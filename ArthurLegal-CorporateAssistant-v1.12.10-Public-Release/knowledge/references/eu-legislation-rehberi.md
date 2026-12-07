@@ -1,6 +1,6 @@
 ﻿# AB Mevzuatı & CJEU/ECHR İçtihatı — Kullanım Rehberi (v1.7.0)
 
-> **Erişim tipi:** ArthurLegal MCP `eu_` araçları (birincil); WebFetch CELLAR zinciri yedek
+> **Erişim tipi:** Arthur MCP `eu_` araçları (birincil); WebFetch CELLAR zinciri yedek
 > **Auth:** Yok
 > **Kapsam:** Tüm AB tüzükleri, direktifler, CJEU kararları (`eu_`); AİHM içtihadı bu araçlarda yok, bölüm 4
 > **[ŞİRKET ADI] bağlamı:** [BORU HATTI PROJESİ] AB bağlantısı, GDPR, AB yaptırım rejimleri, enerji direktifleri
@@ -111,7 +111,7 @@ SELECT ?work ?celex ?title WHERE {
 
 ```
 # (b) CELEX'i başka yoldan öğren, sonra bölüm 1'deki zinciri kullan:
-#     - ArthurLegal MCP scholar_ araçları (doktrin, AB mevzuatına atıf verir)
+#     - Arthur MCP scholar_ araçları (doktrin, AB mevzuatına atıf verir)
 #     - Bu rehberin CELEX tablosu (aşağıda)
 #     - Kullanıcıdan CELEX/başlık iste
 ```

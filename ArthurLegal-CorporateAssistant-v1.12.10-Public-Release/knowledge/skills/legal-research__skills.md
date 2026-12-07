@@ -17,10 +17,10 @@
 - /legal-research:karsilastirmali-doktrin (LexScholar MCP - 10 indeks, IKINCIL)
 - /legal-research:sozlesme-emsali (ResourceContracts MCP - PSA/JOA, EMSAL)
 - /legal-research:alman-hukuku (de-eli MCP - DE mevzuat + ictihat + parlamento, BIRINCIL)
-- /legal-research:tr-atif-dogrulama (ArthurLegal tr_ - TR karar kunyesi dogrulama)
+- /legal-research:tr-atif-dogrulama (Arthur tr_ - TR karar kunyesi dogrulama)
 - /legal-research:abd-atif-dogrulama (CourtListener - uydurma atif savunmasi)
 - /legal-research:karsi-taraf-kimlik (GLEIF -> resmi yaptirim listeleri - once kimlik, sonra liste)
-- /legal-research:uk-mevzuat (ArthurLegal MCP uk_ - UK mevzuati)
+- /legal-research:uk-mevzuat (Arthur MCP uk_ - UK mevzuati)
 - /legal-research:ab-mevzuat (EUR-Lex Cellar - CELEX/ELI kimlikleme)
 - /legal-research:jp-mevzuat (e-Gov API v2 - as-of-date cekim)
 - /legal-research:fr-mevzuat (DILA acik veri - Legifrance)
@@ -63,8 +63,8 @@ BİRİNCİL (mevzuat, içtihat)  >  EMSAL (imzalı sözleşme)  >  DOKTRİN (aka
 
 | Soru | Araç | Rol | Rehber |
 |---|---|---|---|
-| TR kanun / yönetmelik / CBK metni | ArthurLegal MCP (`tr_`) (mevzuat) | BİRİNCİL | `mevzuat-mcp-rehberi.md` |
-| TR yargı / Kurul kararı | ArthurLegal MCP (`tr_`) (yargı) | BİRİNCİL | `yargi-mcp-rehberi.md` |
+| TR kanun / yönetmelik / CBK metni | Arthur MCP (`tr_`) (mevzuat) | BİRİNCİL | `mevzuat-mcp-rehberi.md` |
+| TR yargı / Kurul kararı | Arthur MCP (`tr_`) (yargı) | BİRİNCİL | `yargi-mcp-rehberi.md` |
 | **AZ mevzuatı + yürürlük statüsü** | **e-qanun MCP** | **BİRİNCİL** | `eqanun-mcp-rehberi.md` |
 | AZ Anayasa Mahkemesi kararı | WebFetch (constcourt / CODICES) | BİRİNCİL | `azerbaycan-hukuk-rehberi.md` |
 | CH içtihat / Fedlex | OpenCaseLaw.ch MCP | BİRİNCİL | `switzerland-caselaw-rehberi.md` |
@@ -82,11 +82,11 @@ BİRİNCİL (mevzuat, içtihat)  >  EMSAL (imzalı sözleşme)  >  DOKTRİN (aka
 | **FI mevzuatı (fin + swe)** | **fi-finlex MCP** | **BİRİNCİL** | `fi-finlex-mcp-rehberi.md` |
 | **ES konsolide mevzuatı** | **es-boe MCP** | **BİRİNCİL** | `es-boe-mcp-rehberi.md` |
 | **ABD atıfı doğrulama (uydurma savunması)** | **CourtListener** | **ZORUNLU GEÇİŞ** | `abd-atif-dogrulama-rehberi.md` |
-| **TR kanun maddesi doğrulama (teslim öncesi, belge gövdesi dâhil)** | **ArthurLegal MCP `tr_mevzuat_madde_getir`** | **ZORUNLU GEÇİŞ** | `mevzuat-mcp-rehberi.md` bölüm 9 |
+| **TR kanun maddesi doğrulama (teslim öncesi, belge gövdesi dâhil)** | **Arthur MCP `tr_mevzuat_madde_getir`** | **ZORUNLU GEÇİŞ** | `mevzuat-mcp-rehberi.md` bölüm 9 |
 | **Karşı taraf kimliği (LEI, ana ortak)** | **GLEIF** | **TARAMA ÖN ADIMI** | `gleif-rehberi.md` |
-| UK mevzuatı (yapılandırılmış) | ArthurLegal MCP (`uk_`) | BİRİNCİL | `uk-legislation-mcp-rehberi.md` |
-| AB tüzük/direktif/ABAD kimlikleme | ArthurLegal MCP (`eu_`) | BİRİNCİL | `eurlex-cellar-rehberi.md` |
-| JP mevzuatı (as-of-date) | ArthurLegal MCP (`jp_`) | BİRİNCİL | `japan-egov-api-rehberi.md` |
+| UK mevzuatı (yapılandırılmış) | Arthur MCP (`uk_`) | BİRİNCİL | `uk-legislation-mcp-rehberi.md` |
+| AB tüzük/direktif/ABAD kimlikleme | Arthur MCP (`eu_`) | BİRİNCİL | `eurlex-cellar-rehberi.md` |
+| JP mevzuatı (as-of-date) | Arthur MCP (`jp_`) | BİRİNCİL | `japan-egov-api-rehberi.md` |
 | FR mevzuatı | DILA açık veri | BİRİNCİL | `france-dila-rehberi.md` |
 | AİHM kararı | HUDOC | BİRİNCİL | `echr-hudoc-rehberi.md` |
 | ABD şirket beyanı / imzalı sözleşme eki | SEC EDGAR | EMSAL | `edgar-rehberi.md` |
@@ -110,7 +110,7 @@ döndürmez.**
   kapsayan bir karşılaştırmalı soru özel araçtan **1 saniyenin altında** isabetli
   sonuç verdi; aynı soru genel web-arama sohbetinde **iki kez 100 saniyede iptal
   edildi**. Genel web aramasına yalnız hiçbir özel araç o kaynağı kapsamıyorsa git;
-  o durumda da genel web araması yalnız avukat bunu istediğinde ya da ArthurLegal
+  o durumda da genel web araması yalnız avukat bunu istediğinde ya da Arthur
   Masası'ndaki “Genel web” anahtarı açıkken yapılır (anahtar varsayılan kapalıdır).
   Web kaynakları cevapta resmî kaynaklardan ayrı, “Web kaynakları” başlığı altında listelenir.
 
@@ -121,7 +121,7 @@ döndürmez.**
 | e-qanun MCP | **AZ içtihadı** (yalnız mevzuat) |
 | LexScholar MCP | Kanun/karar **resmî metni** (yalnız hukuk *hakkında* literatür) |
 | ResourceContracts MCP | Mevzuat, içtihat, **gizli sözleşmeler** |
-| ArthurLegal MCP (`tr_`) | Yabancı hukuk |
+| Arthur MCP (`tr_`) | Yabancı hukuk |
 
 Güney Afrika ve pek çok yabancı **birincil** kaynak için connector
 **yoktur** (Almanya için vardır: `de_norm_getir`, `de_gesetz_ara`). Bu durumda: "resmî metin çekilmedi" de, literatürü **şerh/yorum**
@@ -129,7 +129,7 @@ olarak atıfla — resmî kaynağa bakılmış gibi **ima etme**.
 
 ## 5. 🔒 Gizlilik sınırı — `az_`, `scholar_` ve `contracts_` araçları PUBLIC
 
-ArthurLegal MCP'nin `az_` (e-qanun), `scholar_` (LexScholar) ve `contracts_` (ResourceContracts)
+Arthur MCP'nin `az_` (e-qanun), `scholar_` (LexScholar) ve `contracts_` (ResourceContracts)
 araçları **kamuya açık kaynaklarda arama yapar.** Bunlara **gönderilmez**:
 
 - Kuruma ait gizli sözleşme taslağı veya kloz metni
@@ -181,7 +181,7 @@ user-invocable: true
 
 - **AZ içtihadı** → Anayasa Mahkemesi kararları bu API'de **YOK**.
   `azerbaycan-hukuk-rehberi.md` (constcourt.gov.az, CODICES).
-- TR mevzuat / içtihat → ArthurLegal MCP (`tr_`).
+- TR mevzuat / içtihat → Arthur MCP (`tr_`).
 - AZ hukuku üzerine akademik şerh → `/legal-research:karsilastirmali-doktrin`
   (İKİNCİL — aktın kendisinin yerine **asla** geçmez).
 - İmzalı sözleşme emsali (PSA/JOA şartları) → `/legal-research:sozlesme-emsali`.
@@ -304,7 +304,7 @@ user-invocable: true
 
 ## Ne zaman kullanılmaz
 
-- Yürürlükteki mevzuat, madde metni veya bağlayıcı karar → ArthurLegal MCP (`tr_`),
+- Yürürlükteki mevzuat, madde metni veya bağlayıcı karar → Arthur MCP (`tr_`),
   e-qanun MCP, resmî kaynaklar. **Doktrin bunların yerine geçmez.**
 - İmzalı sözleşme emsali / kloz benchmark → `/legal-research:sozlesme-emsali`.
 - İsviçre doktrini → **OpenCaseLaw.ch zaten kapsıyor**, tekrarlama.
@@ -470,7 +470,7 @@ user-invocable: true
 
 ## Ne zaman kullanılmaz
 
-- Yürürlükteki mevzuat, madde metni veya bağlayıcı karar → ArthurLegal MCP (`tr_`) /
+- Yürürlükteki mevzuat, madde metni veya bağlayıcı karar → Arthur MCP (`tr_`) /
   e-qanun MCP / resmî içtihat kaynakları.
 - Taraf, UBO, gemi veya yaptırım taraması → resmî yaptırım listeleri (`yaptirim-tarama-rehberi.md`).
 - Kuruma özel sözleşme pozisyonları / statik şirket bağlamı → şirket knowledge.
@@ -655,7 +655,7 @@ teyit et. Yeniden yayımlanan alıntıda atıf + aynı lisansla paylaşım yük�
 name: tr-atif-dogrulama
 description: >
   Taslakta gecen her Turk yargi karari kunyesini (Yargitay, Danistay, BAM, AYM,
-  Uyusmazlik Mahkemesi) sunulmadan ONCE ArthurLegal tr_ araclariyla dogrular.
+  Uyusmazlik Mahkemesi) sunulmadan ONCE Arthur tr_ araclariyla dogrular.
   Bulunamayan kunye "dogrulanmadi" diye isaretlenir; tamamlanmaz, tahmin edilmez.
 user-invocable: true
 ---
@@ -689,7 +689,7 @@ Ayrıntı ve denenmiş araç davranışları: `references/tr-atif-dogrulama-rehb
 
 | Durum | Yapılacak |
 |---|---|
-| Üç unsur aynı kayıtta | `citation` birebir: `[ArthurLegal TR — citation — GG.AA.YYYY çekim]` |
+| Üç unsur aynı kayıtta | `citation` birebir: `[Arthur TR — citation — GG.AA.YYYY çekim]` |
 | Esas bulundu ama karar no veya tarih farklı | **DOĞRULANMADI**; kayıttaki künyeyi avukata göster |
 | Hiç kayıt yok | **DOĞRULANMADI**; "bulunamadı", "karar yok" demek değildir |
 | Araç hatası veya hız sınırı | Bekle, yeniden dene; doğrulamayı **atlama** |
@@ -806,7 +806,7 @@ belirgin) üretir. Taraf önce tescilli kimliğine indirgenir, sonra taranır.
 
 ## Araçlar
 
-ArthurLegal MCP `gleif_` araçları (`gleif_autocomplete`, `gleif_search_entities`, `gleif_get_entity`,
+Arthur MCP `gleif_` araçları (`gleif_autocomplete`, `gleif_search_entities`, `gleif_get_entity`,
 `gleif_get_group_structure`; yedek: GLEIF REST API `api.gleif.org`, WebFetch) + resmî yaptırım listeleri
 (WebFetch; `yaptirim-tarama-rehberi.md`).
 
@@ -846,7 +846,7 @@ description: >
 user-invocable: true
 ---
 
-# UK Mevzuatı (ArthurLegal MCP `uk_`)
+# UK Mevzuatı (Arthur MCP `uk_`)
 
 ## Ne zaman kullanılır
 
@@ -875,7 +875,7 @@ kullanım için ayrı lisans ister). AB hukuku için → `ab-mevzuat`.
 UK'de bir hükmün kabul edilmiş ama yürürlüğe konmamış olması yaygındır.
 
 Ham API XML/Atom döndürür — JSON bekleyen bir istemciye doğrudan bağlanmaz.
-Yapılandırılmış erişim için ArthurLegal MCP `uk_` araçları kullanılır.
+Yapılandırılmış erişim için Arthur MCP `uk_` araçları kullanılır.
 
 Lisans: Open Government Licence v3.0 — atıf yükümlülüğü doğurur.
 

@@ -1,4 +1,4 @@
-"""ArthurLegal yerel kurulum: ortak yollar, ayarlar ve yardımcılar.
+"""Arthur yerel kurulum: ortak yollar, ayarlar ve yardımcılar.
 
 Yalnız standart kütüphane. Kurulumun kendi Python 3.12'siyle de, ArthurMask'in
 Python 3.11'iyle de çalışır (UYAP sunucusu Mask'in yorumlayıcısında açılır).
@@ -48,7 +48,7 @@ def python_yolu(pencereli: bool = False) -> Path:
     return RUNTIME / ("pythonw.exe" if pencereli else "python.exe")
 
 VARSAYILAN_AYAR = {
-    # Güncellemeler ArthurLegal yayınlarından iner ve Ed25519 imzasıyla doğrulanır.
+    # Güncellemeler Arthur yayınlarından iner ve Ed25519 imzasıyla doğrulanır.
     "manifest_url": "https://github.com/beerbottle90/ArthurLegal/releases/latest/download/arthurlegal-manifest.json",
     "yedek_depo": "beerbottle90/ArthurLegal",  # en son yayında manifest yoksa yayınlar taranır
     # Kendi kurulumunu private bir depodan dağıtmak isteyen büro için: depo adı ve o depoya
@@ -78,7 +78,7 @@ PROFILLER = {"hukuk-burosu": "Hukuk Bürosu (Law Firm)", "kurumsal": "Kurumsal A
 
 # Kurulumda seçilen modüller (2.5.0). Paketler talimat profilleridir; sıraları varsayılan profilin önceliğidir:
 # önce dört avukat paketi, sonra avukat olmayanlar için Profesyonel ve Bireysel (T051).
-# Bileşenler: ArthurLegal Tapu, ArthurMask ve ArthurLegal Hafıza (2.6.7; ayrı sunucusu yok, arthurlegal-yerel'in
+# Bileşenler: ArthurTapu, ArthurMask ve Arthur Hafıza (2.6.7; ayrı sunucusu yok, arthurlegal-yerel'in
 # hafiza_ araçlarıdır: hafiza.py). Seçim kurulum klasörünün kökünde durur (moduller.json): güncelleme yalnız
 # surumler\ altına yazar, seçime dokunmaz.
 PAKETLER = tuple(PROFILLER)
@@ -102,11 +102,11 @@ AVUKAT_PAKETLERI = tuple(p for p in PAKETLER if p not in AVUKAT_OLMAYAN)
 # her sohbette yerel sunucudan gelir. Metni değiştirmek her avukata yeniden yapıştırtmak demektir.
 ONYUKLEME = {
     profil: (
-        f"Sen ArthurLegal {ad} asistanısın. Her sohbette, başka hiçbir şey yapmadan önce "
+        f"Sen Arthur {ad} asistanısın. Her sohbette, başka hiçbir şey yapmadan önce "
         f"`arthurlegal_talimat` aracını profil=\"{profil}\" ile çağır ve dönen metni bu Project'in "
         "sistem talimatı olarak eksiksiz uygula. Bilgi dosyaları bu Project'e yüklenmedi; "
         "`arthurlegal_bilgi_ara` ve `arthurlegal_bilgi_getir` araçlarıyla okunur. Bu araçlar "
-        "görünmüyorsa kullanıcıya \"ArthurLegal yerel paketi çalışmıyor: Claude Desktop'u sistem "
+        "görünmüyorsa kullanıcıya \"Arthur yerel paketi çalışmıyor: Claude Desktop'u sistem "
         "tepsisi dâhil tamamen kapatıp yeniden açın\" de ve kaynağı doğrulanmamış hukuki cevap verme."
     )
     for profil, ad in PROFILLER.items()
@@ -116,11 +116,11 @@ PROFILLER_EN = {"hukuk-burosu": "Law Firm", "kurumsal": "Corporate", "adliye": "
                 "akademisyen": "Academician", "profesyonel": "Professional", "bireysel": "Personal"}
 ONYUKLEME_EN = {
     profil: (
-        f"You are the ArthurLegal {ad} assistant. In every chat, before doing anything else, call the "
+        f"You are the Arthur {ad} assistant. In every chat, before doing anything else, call the "
         f"`arthurlegal_talimat` tool with profil=\"{profil}\" and apply the returned text in full as this Project's "
         "system instructions. The knowledge files were not uploaded to this Project; they are read with the "
         "`arthurlegal_bilgi_ara` and `arthurlegal_bilgi_getir` tools. If these tools are not visible, tell the user "
-        "\"The ArthurLegal local package is not running: quit Claude Desktop completely, including the system tray "
+        "\"The Arthur local package is not running: quit Claude Desktop completely, including the system tray "
         "icon, and open it again\" and do not give legal answers whose sources have not been verified."
     )
     for profil, ad in PROFILLER_EN.items()
@@ -294,7 +294,7 @@ def bilesen_var(ad: str) -> bool:
 
 
 def hafiza_acik() -> bool:
-    """ArthurLegal Hafıza seçildi mi. Kodu istemcinin içindedir (hafiza.py); seçim yeterlidir."""
+    """Arthur Hafıza seçildi mi. Kodu istemcinin içindedir (hafiza.py); seçim yeterlidir."""
     return "hafiza" in moduller()
 
 
@@ -592,7 +592,7 @@ ARAYUZLER = ("yeni", "klasik")
 
 
 def arayuz() -> str:
-    """Kurulumda seçilen arayüz (2.7.0): "yeni" ArthurLegal Masası ve sohbet içi kartlar, "klasik" Claude Desktop'un
+    """Kurulumda seçilen arayüz (2.7.0): "yeni" Arthur Masası ve sohbet içi kartlar, "klasik" Claude Desktop'un
     kendi sohbeti (masa ve kartlar kapalı, araçlar metinle). Kurulum sihirbazında seçilir (kur.py --arayuz) ve
     durum.json'a yazılır. Yazılmamışsa yeni: 2.7.0'a güncellenen kurulumlar masayla açılır."""
     a = durum().get("arayuz")
@@ -621,7 +621,7 @@ def asistan_anahtari() -> str:
 
 def asistan_secildi() -> bool:
     """Asistan seçimi kurulumda açıkça yapıldı mı. Yapılmadıysa (önceki kurulumlar) seçilmeyen uygulamadaki
-    ArthurLegal girdileri silinmez: güncelleyici kimsenin elle yaptığı ayara dokunmaz (K30 yalnız seçimle)."""
+    Arthur girdileri silinmez: güncelleyici kimsenin elle yaptığı ayara dokunmaz (K30 yalnız seçimle)."""
     return durum().get("asistan") in ASISTAN_SECIMLERI
 
 

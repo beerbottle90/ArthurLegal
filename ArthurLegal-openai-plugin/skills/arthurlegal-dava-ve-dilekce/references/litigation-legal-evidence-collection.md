@@ -163,9 +163,9 @@ Mahkemenin yerinde inceleme yapması:
 - **Risk:** Mahkeme bizim aleyhimize bir şey görebilir
 - **sektöre-özel:** [TESİS LOKASYONU] tesisinde keşif → güvenlik prosedürleri (yangın eğitimi, koruyucu ekipman); EPDK lisans kapsamında izinler
 
-## ArthurLegal MCP (`tr_`) — emsal aramaları
+## Arthur MCP (`tr_`) — emsal aramaları
 
-Delil sunumu prosedürlerinde benzer dava emsallerini ArthurLegal MCP (`tr_`)'den çek:
+Delil sunumu prosedürlerinde benzer dava emsallerini Arthur MCP (`tr_`)'den çek:
 
 ```
 tr_ictihat_ara(
@@ -195,8 +195,8 @@ tr_ictihat_ara(
 ## ⚠️ İnceleyen notu
 - **Senaryo:** Delil koruma (legal hold) / Mahkeme delil sunumu / Karma
 - **Acil aksiyonlar:** [liste]
-- **Mevzuat referansları:** HMK m. [...], TCK m. 281, TTK m. 64, KVKK m. 7 `[ArthurLegal TR — GG.AA.YYYY]`
-- **Emsal:** [N karar] `[ArthurLegal MCP (`tr_`) — yargitay — GG.AA.YYYY]`
+- **Mevzuat referansları:** HMK m. [...], TCK m. 281, TTK m. 64, KVKK m. 7 `[Arthur TR — GG.AA.YYYY]`
+- **Emsal:** [N karar] `[Arthur MCP (`tr_`) — yargitay — GG.AA.YYYY]`
 
 ## A. Delil koruma duyurusu (taslak)
 

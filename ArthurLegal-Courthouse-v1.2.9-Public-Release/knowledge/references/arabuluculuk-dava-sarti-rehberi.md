@@ -1,7 +1,7 @@
 # Dava Şartı Olarak Arabuluculuk Rehberi
 
 > Kullanan: `hukuk-hakim:dava-sarti-kontrolu`, `hukuk-hakim:on-inceleme`, `hukuk-kalem:tensip-zapti`; profiller `asliye-hukuk`, `asliye-ticaret`, `is-mahkemesi`, `tuketici-mahkemesi`, `sulh-hukuk`.
-> Madde içerikleri 27.09.2026'da ArthurLegal MCP ile çekilen metne dayanır. Kapsam ve istisna değerlendirmesi hâkime aittir; asistan yalnız kontrol listesi ve işaret üretir.
+> Madde içerikleri 27.09.2026'da Arthur MCP ile çekilen metne dayanır. Kapsam ve istisna değerlendirmesi hâkime aittir; asistan yalnız kontrol listesi ve işaret üretir.
 
 ## 1. Hangi davalarda dava şartı?
 
@@ -56,4 +56,4 @@ Mahkeme dava şartlarını davanın her aşamasında kendiliğinden araştırır
 Bu liste taslaktır; dava şartı yokluğuna ilişkin karar hâkime aittir.
 
 ---
-*Madde kontrolü (27.09.2026, ArthurLegal MCP): HUAK (6325 s.K.) m. 1, 18/A, 18/B; TTK m. 4, 5/A; 7036 s.K. m. 3; 4857 s.K. m. 20; 6502 s.K. m. 73, 73/A, 74; HMK m. 36, 114, 115, 137, 140, 397; İİK m. 72, 264.*
+*Madde kontrolü (27.09.2026, Arthur MCP): HUAK (6325 s.K.) m. 1, 18/A, 18/B; TTK m. 4, 5/A; 7036 s.K. m. 3; 4857 s.K. m. 20; 6502 s.K. m. 73, 73/A, 74; HMK m. 36, 114, 115, 137, 140, 397; İİK m. 72, 264.*

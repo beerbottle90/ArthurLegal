@@ -1,4 +1,4 @@
-# ArthurLegal — Claude Academician Assistant (TR / EN)
+# Arthur — Claude Academician Assistant (TR / EN)
 
 **Sürüm:** v1.1.10 · **Tarih:** 2026-12-07 · **Lisans:** Proprietary — Non-Commercial (bkz. [LICENSE](LICENSE))
 **Hedef ortam:** [Claude.ai Projects](https://claude.ai/projects) (web)
@@ -11,7 +11,7 @@
 
 ---
 
-## Diğer ArthurLegal paketlerinden farkı
+## Diğer Arthur paketlerinden farkı
 
 | | Corporate / Law-Firm | Courthouse | **Academician** |
 |---|---|---|---|
@@ -66,14 +66,14 @@ Kullanım: `/<plugin>:<skill>` — örn. `/yayin-etigi:uyz-beyani`
 
 | Sunucu | Kapsam |
 |---|---|
-| ArthurLegal MCP (`tr_`, auth yok) | TR mevzuat + gerekçe + Yargıtay / Danıştay / AYM + Resmî Gazete + 8 düzenleyici kurum + semantik arşiv; `scholar_` ile DergiPark doktrini; yabancı yargı çevreleri: `eu_`, `de_`, `uk_`, `nl_`, `pl_`, `at_`, `ie_`, `fi_`, `es_`, `jp_`, `az_` |
-| ArthurLegal MCP (`tkgm_`, aynı uç) | Tapu-kadastro: TKGM Parsel Sorgu'dan canlı parsel, parsel raporu, ölçekli kroki (bilgi amaçlı) |
+| Arthur MCP (`tr_`, auth yok) | TR mevzuat + gerekçe + Yargıtay / Danıştay / AYM + Resmî Gazete + 8 düzenleyici kurum + semantik arşiv; `scholar_` ile DergiPark doktrini; yabancı yargı çevreleri: `eu_`, `de_`, `uk_`, `nl_`, `pl_`, `at_`, `ie_`, `fi_`, `es_`, `jp_`, `az_` |
+| Arthur MCP (`tkgm_`, aynı uç) | Tapu-kadastro: TKGM Parsel Sorgu'dan canlı parsel, parsel raporu, ölçekli kroki (bilgi amaçlı) |
 | CourtListener | ABD içtihadı + RECAP (resmî MCP) |
 | Fedlex | İsviçre federal mevzuatı |
 | OpenCaseLaw.ch | İsviçre içtihadı + doktrin ↔ karar köprüsü |
 
 **Ücretsiz REST (anahtar gerekmez):** Crossref/DOI · OpenAlex · Semantic Scholar · DOAJ ·
-ORCID · HUDOC (AB hukuku, EUR-Lex: ArthurLegal MCP `eu_` araçları)
+ORCID · HUDOC (AB hukuku, EUR-Lex: Arthur MCP `eu_` araçları)
 
 **API'si olmayan (manuel doğrulama zorunlu):** Lexpera · Kazancı · Jurix · Legalbank ·
 HeinOnline · Westlaw · LexisNexis · Beck-online
@@ -105,7 +105,7 @@ Türkçe → [KURULUM.md](KURULUM.md) · English → [INSTALLATION.md](INSTALLAT
 ---
 ---
 
-# ArthurLegal — Claude Academician Assistant (English)
+# Arthur — Claude Academician Assistant (English)
 
 **Version:** v1.1.10 · **Date:** 2026-12-07 · **License:** Proprietary — Non-Commercial (see [LICENSE](LICENSE))
 **Target environment:** [Claude.ai Projects](https://claude.ai/projects) (web)
@@ -118,7 +118,7 @@ Türkçe → [KURULUM.md](KURULUM.md) · English → [INSTALLATION.md](INSTALLAT
 
 ---
 
-## How it differs from the other ArthurLegal packages
+## How it differs from the other Arthur packages
 
 | | Corporate / Law-Firm | Courthouse | **Academician** |
 |---|---|---|---|
@@ -170,12 +170,12 @@ Usage: `/<plugin>:<skill>` — e.g. `/yayin-etigi:uyz-beyani`
 
 ## Data sources
 
-**Connected MCP servers:** ArthurLegal MCP (`tr_`: Turkish legislation and case law, plus 12 jurisdictions and DergiPark scholarship) · CourtListener
+**Connected MCP servers:** Arthur MCP (`tr_`: Turkish legislation and case law, plus 12 jurisdictions and DergiPark scholarship) · CourtListener
 (US case law, official MCP) · Fedlex (Swiss federal law) · OpenCaseLaw.ch (Swiss case law +
 scholarship bridge)
 
 **Free REST, no key required:** Crossref/DOI · OpenAlex · Semantic Scholar · DOAJ · ORCID ·
-HUDOC (EU law, EUR-Lex: ArthurLegal MCP `eu_` tools)
+HUDOC (EU law, EUR-Lex: Arthur MCP `eu_` tools)
 
 **No API — manual verification required:** Lexpera · Kazancı · Jurix · Legalbank ·
 HeinOnline · Westlaw · LexisNexis · Beck-online

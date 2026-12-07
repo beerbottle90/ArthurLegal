@@ -1,5 +1,5 @@
 {
-  "name": "ArthurLegal OSS Kaynak Dalgası — Kaynak Kataloğu",
+  "name": "Arthur OSS Kaynak Dalgası — Kaynak Kataloğu",
   "version": "1.0.0",
   "generated": "2026-08-13",
   "basis": "11 ajanlı derin araştırma (GitHub + Hugging Face + legal-oss.com + 14 yargı çevresi); 89 aday, 48 bağımsız vet kararı. Her lisans 13.08.2026'da kaynağında doğrulandı; entegrasyon anında yeniden doğrulayın.",
@@ -134,7 +134,7 @@
       "provenance": "akademik lab; upstream resmî HUDOC (resmî API sözleşmesi YOK — arayüz habersiz değişebilir)",
       "status": "recommend",
       "conditions": "CoE atıf ibaresi çıktıda; HUDOC kırılganlığı izlenir; atıflar daima HUDOC'a çözülür. ECHR-OD koşullu: build güncelliği doğrulanmadan kullanma — pipeline'ı kendin çalıştır, kendi build tarihini damgala",
-      "role": "AİHM ayağını çekim tarihli yapılandırılmış erişime taşır; ArthurLegal MCP'de AİHM yoktur; isteğe bağlı TR Legal MCP kuruluysa aihm_ictihat_ara sonuçlarıyla çapraz referans",
+      "role": "AİHM ayağını çekim tarihli yapılandırılmış erişime taşır; Arthur MCP'de AİHM yoktur; isteğe bağlı TR Legal MCP kuruluysa aihm_ictihat_ara sonuçlarıyla çapraz referans",
       "rehberi": "echr-hudoc-rehberi.md"
     }
   ]

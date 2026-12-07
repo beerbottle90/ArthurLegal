@@ -112,4 +112,4 @@ TEBLİĞ EKSİK ([N]): dosya — tebliğ edilmeyen taraf — kesinleşme hesapla
 - Parasal sınırlarda güncel tutar çekilemezse metindeki tutarla hesap yapmaz; UYARI satırı yazar.
 
 ---
-*Madde kontrolü (27.09.2026, ArthurLegal MCP): HMK m. 92, 93, 103, 104, 302, 341, 344, 345, 346, 347, 348, 361, 362, 366, 367, 373, 387, ek m. 1; CMK m. 39, 231, 263, 268, 272, 273, 276, 277, 286, 291, 307, 331; İYUK m. 8, 20/A, 27, 28, 45, 46, 48, 50, ek m. 1; İİK m. 19, 363, 364, ek m. 1; 7036 s.K. m. 7, 8; 7201 s.K. m. 7/a, 21, 32, 35.*
+*Madde kontrolü (27.09.2026, Arthur MCP): HMK m. 92, 93, 103, 104, 302, 341, 344, 345, 346, 347, 348, 361, 362, 366, 367, 373, 387, ek m. 1; CMK m. 39, 231, 263, 268, 272, 273, 276, 277, 286, 291, 307, 331; İYUK m. 8, 20/A, 27, 28, 45, 46, 48, 50, ek m. 1; İİK m. 19, 363, 364, ek m. 1; 7036 s.K. m. 7, 8; 7201 s.K. m. 7/a, 21, 32, 35.*

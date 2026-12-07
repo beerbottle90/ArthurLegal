@@ -122,10 +122,10 @@ Ekler:
 - Yürütmenin durdurulması talep (karara itiraz yok — m. 20/A-2-e)
 - İstinaf yok; nihai karara karşı 15 gün içinde Danıştay temyizi (m. 45/8, 20/A-2-g)
 
-### 4. ArthurLegal MCP (`tr_`)
+### 4. Arthur MCP (`tr_`)
 
 ```
-# KİK ArthurLegal MCP'de YOK (EKAP v2 API 500 döndürüyor); yalnız isteğe bağlı TR Legal MCP kuruluysa:
+# KİK Arthur MCP'de YOK (EKAP v2 API 500 döndürüyor); yalnız isteğe bağlı TR Legal MCP kuruluysa:
 kurum_karari_ara(
   kurum="kik",
   keywords="<konu>",
@@ -159,7 +159,7 @@ tr_ictihat_ara(
 - **Aşama:** A/B/C/D
 - **Süre kalan:** [10 gün idareye şikâyet / 10 gün KİK'e itirazen şikâyet / 30 gün İdare Mah. dava]
 - **İhale değeri:** [TL]
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) (Danıştay 13. [N]; 4734 sayılı Kanun); KİK kararları [N]: kullanıcının verdiği metin ya da kuruluysa TR Legal MCP (ArthurLegal MCP'de KİK yok)
+- **Kaynaklar:** Arthur MCP (`tr_`) (Danıştay 13. [N]; 4734 sayılı Kanun); KİK kararları [N]: kullanıcının verdiği metin ya da kuruluysa TR Legal MCP (Arthur MCP'de KİK yok)
 - **İhale komisyonu koordinasyon:** [evet/hayır]
 - **Reviewer bekleyen:** N adet
 

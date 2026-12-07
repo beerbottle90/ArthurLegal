@@ -64,7 +64,7 @@ Eşik PROFIL.md'den, işleme özgü fark deal-context.md'den gelir. Eşik "yıll
 - **Olağandışı yükler:** sınırsız sorumluluk, tazmin, cezai şart, şirket kefaleti/garantisi.
 - **Kira:** kiracı kira ilişkisini kiraya verenin yazılı rızası olmadan devredemez; işyeri kirasında kiraya veren haklı sebep olmadıkça rızadan kaçınamaz; devreden işyeri kiracısı sözleşme bitimine kadar, en fazla 2 yıl müteselsil sorumlu kalır (TBK m. 323; maddenin dipnotundaki 8 yıllık uygulanmama dönemi 1/7/2020'de doldu). Pay devrinde kiracı değişmez — CoC klozuna bak.
 - **Kamu ihale sözleşmeleri:** zorunlu hâllerde ihale yetkilisinin yazılı izniyle devredilir; izinsiz devirde fesih ve yaptırım (4735 m. 16) → malvarlığı devrinde 🔴 adayı.
-- **Uygulanacak hukuk / uyuşmazlık çözümü:** yabancı hukuk, yabancı mahkeme ya da yabancı tahkim yeri → tanıma-tenfiz (MÖHUK, New York Sözleşmesi) etkisi; analiz ``commercial-legal-governing-law-review` iş akışı (`arthurlegal-sozlesme` becerisi, `../arthurlegal-sozlesme/references/commercial-legal-governing-law-review.md`)`'da. Yabancı kural ezberden yazılmaz: `uk_search_legislation`, `de_gesetz_ara` / `de_norm_getir`, `eu_search_eu_law`, `nl_`, `pl_`, `at_`, `ie_`, `fi_`, `es_`, `jp_`, `az_`; ABD için yalnız kuruluysa CourtListener (`../arthurlegal/references/courtlistener-rehberi.md`); listede olmayan ülke: "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+- **Uygulanacak hukuk / uyuşmazlık çözümü:** yabancı hukuk, yabancı mahkeme ya da yabancı tahkim yeri → tanıma-tenfiz (MÖHUK, New York Sözleşmesi) etkisi; analiz ``commercial-legal-governing-law-review` iş akışı (`arthurlegal-sozlesme` becerisi, `../arthurlegal-sozlesme/references/commercial-legal-governing-law-review.md`)`'da. Yabancı kural ezberden yazılmaz: `uk_search_legislation`, `de_gesetz_ara` / `de_norm_getir`, `eu_search_eu_law`, `nl_`, `pl_`, `at_`, `ie_`, `fi_`, `es_`, `jp_`, `az_`; ABD için yalnız kuruluysa CourtListener (`../arthurlegal/references/courtlistener-rehberi.md`); listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
 **Şirket ve ortaklık yapısı:**
 - **Pay sahipliği zinciri:** esas sözleşme ve değişiklikleri, ticaret sicili kayıtları ve TTSG ilanları (sicil herkese açıktır, onaylı suret alınabilir — TTK m. 35), pay defteri. Şirketle ilişkide yalnız pay defterinde kayıtlı kişi pay sahibi sayılır (AŞ, TTK m. 499/4; Ltd. pay defteri m. 594). Defter, sicil ve TTSG arasındaki tutarsızlık 🔴 adayıdır.
@@ -79,7 +79,7 @@ Eşik PROFIL.md'den, işleme özgü fark deal-context.md'den gelir. Eşik "yıll
 **Fikrî ve sınai haklar:**
 - Sahiplik zinciri (kurucu, çalışan, yüklenici devirleri). Sınai mülkiyet hakkının devri yazılı ve noter onaylı olmalı; sicile kaydedilmeyen işlemden doğan haklar iyiniyetli üçüncü kişilere karşı ileri sürülemez (SMK m. 148/4-5). Telif (yazılım dahil) için FSEK'teki devir şekil şartlarını `tr_mevzuat_madde_getir(number="5846", ...)` ile çek; ayrıntı ``ip-legal-ip-clause-review` iş akışı (`arthurlegal-fikri-mulkiyet` becerisi, `../arthurlegal-fikri-mulkiyet/references/ip-legal-ip-clause-review.md`)`.
 - Üründe açık kaynak (copyleft) → ``ip-legal-oss-review` iş akışı (`arthurlegal-fikri-mulkiyet` becerisi, `../arthurlegal-fikri-mulkiyet/references/ip-legal-oss-review.md`)`. Kilit hak lisanslı mı, sahip olunan mı; lisansta devir/CoC.
-- TÜRKPATENT sicil durumu: ArthurLegal'da TÜRKPATENT aracı yok — kaydı kurumun kendi sisteminden teyit ettir. Bekleyen ya da tehdit edilen uyuşmazlıklar.
+- TÜRKPATENT sicil durumu: Arthur'da TÜRKPATENT aracı yok — kaydı kurumun kendi sisteminden teyit ettir. Bekleyen ya da tehdit edilen uyuşmazlıklar.
 
 **İş hukuku:**
 - Kontrol değişikliğine bağlı ikramiye/tazminat (yönetici sözleşmeleri) ve maliyeti; kilit çalışan kaybı; rekabet yasağı geçerliliği → ``employment-legal-hiring-review` iş akışı (`arthurlegal-is-hukuku` becerisi, `../arthurlegal-is-hukuku/references/employment-legal-hiring-review.md`)`.
@@ -95,7 +95,7 @@ Eşik PROFIL.md'den, işleme özgü fark deal-context.md'den gelir. Eşik "yıll
 
 ### Adım 4: Her bulguyu yaz
 
-> **Kaynak etiketi.** Kanun, içtihat ya da kurum kararına dayanan her bulguda kaynağı etiketle: `[ArthurLegal TR — 6102 m. X — GG.AA.YYYY]`, `[ArthurLegal TR — Rekabet Kurulu kararı künyesi — GG.AA.YYYY]`, `[web — doğrula]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]` (VDR, işlem ekibi notu, dış avukat görüşü). Belge kaynağında VDR yolu ve dosya adı kalır. `doğrula` etiketliler önce kontrol edilir; etiketleri silme. Karar numarası ezberden yazılmaz; araçtan dönen künye birebir kullanılır.
+> **Kaynak etiketi.** Kanun, içtihat ya da kurum kararına dayanan her bulguda kaynağı etiketle: `[Arthur TR — 6102 m. X — GG.AA.YYYY]`, `[Arthur TR — Rekabet Kurulu kararı künyesi — GG.AA.YYYY]`, `[web — doğrula]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]` (VDR, işlem ekibi notu, dış avukat görüşü). Belge kaynağında VDR yolu ve dosya adı kalır. `doğrula` etiketliler önce kontrol edilir; etiketleri silme. Karar numarası ezberden yazılmaz; araçtan dönen künye birebir kullanılır.
 >
 > **Kullanıcının atfettiği maddeye katılmıyorsan metni getir.** Kullanıcı, işlem ekibi notu ya da satıcı açıklaması bir maddeyi senin beklemediğin bir önerme için atfediyorsa maddenin ne dediğini tahminle anlatma: `tr_mevzuat_madde_getir` ile çek ve alıntıla; çekemiyorsan "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/" yaz ya da metni kullanıcıdan iste. Gerçek bir maddenin kendinden emin yanlış tarifi, "bilmiyorum"dan kötüdür.
 >
@@ -136,7 +136,7 @@ Kategori içinde ciddiyete göre sırala. Başa PROFIL.md `## Outputs` başlığ
 **Bulgular:** [N]🔴 [N]🟠 [N]🟡 [N]🟢
 
 ## ⚠️ İnceleyen notu
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) — [madde sayısı]; doğrulanamayan: [liste]
+- **Kaynaklar:** Arthur MCP (`tr_`) — [madde sayısı]; doğrulanamayan: [liste]
 - **Tartışmalı noktalar:** [liste]
 
 ## Sonuç

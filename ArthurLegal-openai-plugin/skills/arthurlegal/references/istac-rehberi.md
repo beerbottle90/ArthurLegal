@@ -68,7 +68,7 @@ talep edilir. (HMK m. 116/1-b, m. 413/1)
 
 ⚠️ Tahkim itirazı ilk itirazdır, görevsizlik itirazı değildir: mahkeme itirazı kabul ederse davayı usulden reddeder (HMK m. 413/1). **Cevap dilekçesinde** ileri sürülmezse dinlenmez (HMK m. 117/1). Çok kritik süre.
 
-## ArthurLegal MCP (`tr_`) — tahkim emsal
+## Arthur MCP (`tr_`) — tahkim emsal
 
 Tahkim klozu yorumu, tanıma-tenfiz davaları için:
 
@@ -106,5 +106,5 @@ Transfer pricing, ham petrol alım fiyatlandırması gibi konularda [İLİŞKİL
 ## Bağlantılı
 
 - [HMK rehberi](hmk-rehberi.md) — HMK m. 412 vd. tahkim
-- İSTAÇ kural metinleri ArthurLegal MCP'de yoktur (istac.org.tr 06.09.2026'da erişilemez); kuralları kurumdan alın, tahkim itirazı ve tenfiz içtihadı için `tr_ictihat_ara`
-- [ArthurLegal MCP TR rehberi](yargi-mcp-rehberi.md)
+- İSTAÇ kural metinleri Arthur MCP'de yoktur (istac.org.tr 06.09.2026'da erişilemez); kuralları kurumdan alın, tahkim itirazı ve tenfiz içtihadı için `tr_ictihat_ara`
+- [Arthur MCP TR rehberi](yargi-mcp-rehberi.md)

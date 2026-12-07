@@ -48,7 +48,7 @@
 |---|---|
 | redline ve fallback pozisyonlari icin imzali emsal kloz metni | `/legal-research:sozlesme-emsali` |
 | AZ hukuku secilmisse emredici hukum kontrolu: akt + statu | `/legal-research:az-mevzuat` |
-| TR kanun maddesi (kloz govdesindeki atiflar dahil): okuma + baslik ve icerik eslestirme | ArthurLegal MCP `tr_mevzuat_madde_getir` · `references/mevzuat-mcp-rehberi.md` bolum 9 |
+| TR kanun maddesi (kloz govdesindeki atiflar dahil): okuma + baslik ve icerik eslestirme | Arthur MCP `tr_mevzuat_madde_getir` · `references/mevzuat-mcp-rehberi.md` bolum 9 |
 
 Rehberler: `references/eqanun-mcp-rehberi.md` · `references/lex-scholar-rehberi.md` · `references/resourcecontracts-rehberi.md` · `references/karsilastirmali-hukuk-rehberi.md` · `references/nl-rechtspraak-mcp-rehberi.md` · `references/pl-sejm-mcp-rehberi.md` · `references/at-ris-mcp-rehberi.md` · `references/ie-statutebook-mcp-rehberi.md` · `references/fi-finlex-mcp-rehberi.md` · `references/es-boe-mcp-rehberi.md`
 
@@ -108,7 +108,7 @@ Metne yazılacak her kanun maddesini `tr_mevzuat_madde_getir` ile çekin, `citat
 
 ## ADIM 4: Son kontrol
 
-Rehber bölüm 10'daki sık hataları tarayın; bölüm 11'e göre yazım ve Word düzenini uygulayın (tanımlı terimler, numaralandırma, imza bloğu, ek listesi, dosya adı). Taslak notları Word yorumu olarak yazılır (yazar ArthurLegal, baş harfler AL).
+Rehber bölüm 10'daki sık hataları tarayın; bölüm 11'e göre yazım ve Word düzenini uygulayın (tanımlı terimler, numaralandırma, imza bloğu, ek listesi, dosya adı). Taslak notları Word yorumu olarak yazılır (yazar Arthur, baş harfler AL).
 
 ## Çıktı
 
@@ -164,7 +164,7 @@ user-invocable: true
 
 - Yapıyı koru; değişken alanları yeni parametrelerle doldur; bilinmeyenleri **`[DOLDUR — ...]`** bırak.
 - **Standart klozları** `references/redline-konvansiyonlari-rehberi.md` bölüm 5'teki sete göre ekle ve teyit et. Şablon verilmediyse aynı rehberin 7 ile 11. bölümlerini (iskelet, karar listesi, sık hatalar, Word düzeni) örnek al; oradaki ifadeyi birebir aktarma, işe göre yeniden kur.
-- **Emredici hüküm kontrolü:** şablondaki bir kloz emredici kurala aykırıysa düzelt + flag (`[ArthurLegal TR — kanun m. X — GG.AA.YYYY]`, madde çekildikten sonra). (Örn. tüketici/iş sözleşmesinde aleyhe kloz, fahiş cezai şart TBK m.182, çalışan buluşu klozunda SMK m. 117 emredici sınırı.)
+- **Emredici hüküm kontrolü:** şablondaki bir kloz emredici kurala aykırıysa düzelt + flag (`[Arthur TR — kanun m. X — GG.AA.YYYY]`, madde çekildikten sonra). (Örn. tüketici/iş sözleşmesinde aleyhe kloz, fahiş cezai şart TBK m.182, çalışan buluşu klozunda SMK m. 117 emredici sınırı.)
 - **Madde doğrulama kapısı (teslim öncesi, zorunlu):** Belge gövdesine yazılan her kanun maddesi (şablondan gelen, bu kitapçıktaki örneklerden gelen veya yeni eklenen) `tr_mevzuat_madde_getir` ile çekilir; kloz maddeye ne yüklüyorsa (hakkın sahibi, şart, süre, sonuç) başlık ve metinle eşleştirilir. Eşleşmiyorsa numara korunup açıklama uydurulmaz. Çekilemiyorsa madde numarası gövdeden çıkarılır, kloz numarasız kurulur ("ilgili mevzuatın emredici hükümleri saklıdır") ve eksik İnceleyen notuna yazılır. Bu kitapçıktaki örnek madde numaraları (TBK m.13, 136, 138, 182 gibi) doğrulama değildir. Yol: `references/mevzuat-mcp-rehberi.md` bölüm 9.
 - Şablon eski tarihliyse: **mevzuat değişikliği** kontrolü (atıflar güncel mi?).
 
@@ -202,7 +202,7 @@ TASLAK – DIŞ VEKİL VE BAŞ HUKUK MÜŞAVİRLİĞİ ONAYI ALINMADAN İMZALANM
 - **Şablon:** [kaynak emsal] · **Tip:** [...]
 - **Doldurulan / [DOLDUR] kalan:** N / N
 - **Eklenen standart klozlar:** [liste]
-- **Emredici hüküm/güncellik düzeltmesi:** [N adet] `[ArthurLegal TR — kanun m. X — GG.AA.YYYY]`
+- **Emredici hüküm/güncellik düzeltmesi:** [N adet] `[Arthur TR — kanun m. X — GG.AA.YYYY]`
 - **Madde kontrolü:** [belgedeki her madde atfı → okundu ve eşleşti / çekilemedi, gövdeden çıkarıldı] — belgede madde atfı varsa bu satır doldurulmadan teslim edilmez
 - **Onay:** Baş Hukuk Müşaviri + dış vekil şart
 
@@ -322,7 +322,7 @@ Metne yazılacak her kanun maddesini `tr_mevzuat_madde_getir` ile çekin, `citat
 
 ## ADIM 4: Son kontrol
 
-Rehber bölüm 10'daki sık hataları tarayın; bölüm 11'e göre yazım ve Word düzenini uygulayın (tanımlı terimler, numaralandırma, imza bloğu, ek listesi, dosya adı). Taslak notları Word yorumu olarak yazılır (yazar ArthurLegal, baş harfler AL).
+Rehber bölüm 10'daki sık hataları tarayın; bölüm 11'e göre yazım ve Word düzenini uygulayın (tanımlı terimler, numaralandırma, imza bloğu, ek listesi, dosya adı). Taslak notları Word yorumu olarak yazılır (yazar Arthur, baş harfler AL).
 
 ## Çıktı
 
@@ -399,7 +399,7 @@ Metne yazılacak her kanun maddesini `tr_mevzuat_madde_getir` ile çekin, `citat
 
 ## ADIM 4: Son kontrol
 
-Rehber bölüm 10'daki sık hataları tarayın; bölüm 11'e göre yazım ve Word düzenini uygulayın (tanımlı terimler, numaralandırma, imza bloğu, ek listesi, dosya adı). Taslak notları Word yorumu olarak yazılır (yazar ArthurLegal, baş harfler AL).
+Rehber bölüm 10'daki sık hataları tarayın; bölüm 11'e göre yazım ve Word düzenini uygulayın (tanımlı terimler, numaralandırma, imza bloğu, ek listesi, dosya adı). Taslak notları Word yorumu olarak yazılır (yazar Arthur, baş harfler AL).
 
 ## Çıktı
 
@@ -477,7 +477,7 @@ Metne yazılacak her kanun maddesini `tr_mevzuat_madde_getir` ile çekin, `citat
 
 ## ADIM 4: Son kontrol
 
-Rehber bölüm 10'daki sık hataları tarayın; bölüm 11'e göre yazım ve Word düzenini uygulayın (tanımlı terimler, numaralandırma, imza bloğu, ek listesi, dosya adı). Taslak notları Word yorumu olarak yazılır (yazar ArthurLegal, baş harfler AL).
+Rehber bölüm 10'daki sık hataları tarayın; bölüm 11'e göre yazım ve Word düzenini uygulayın (tanımlı terimler, numaralandırma, imza bloğu, ek listesi, dosya adı). Taslak notları Word yorumu olarak yazılır (yazar Arthur, baş harfler AL).
 
 ## Çıktı
 
@@ -557,7 +557,7 @@ Metne yazılacak her kanun maddesini `tr_mevzuat_madde_getir` ile çekin, `citat
 
 ## ADIM 4: Son kontrol
 
-Rehber bölüm 10'daki sık hataları tarayın; bölüm 11'e göre yazım ve Word düzenini uygulayın (tanımlı terimler, numaralandırma, imza bloğu, ek listesi, dosya adı). Taslak notları Word yorumu olarak yazılır (yazar ArthurLegal, baş harfler AL).
+Rehber bölüm 10'daki sık hataları tarayın; bölüm 11'e göre yazım ve Word düzenini uygulayın (tanımlı terimler, numaralandırma, imza bloğu, ek listesi, dosya adı). Taslak notları Word yorumu olarak yazılır (yazar Arthur, baş harfler AL).
 
 ## Çıktı
 
@@ -633,7 +633,7 @@ Metne yazılacak her kanun maddesini `tr_mevzuat_madde_getir` ile çekin, `citat
 
 ## ADIM 4: Son kontrol
 
-Rehber bölüm 10'daki sık hataları tarayın; bölüm 11'e göre yazım ve Word düzenini uygulayın (tanımlı terimler, numaralandırma, imza bloğu, ek listesi, dosya adı). Taslak notları Word yorumu olarak yazılır (yazar ArthurLegal, baş harfler AL).
+Rehber bölüm 10'daki sık hataları tarayın; bölüm 11'e göre yazım ve Word düzenini uygulayın (tanımlı terimler, numaralandırma, imza bloğu, ek listesi, dosya adı). Taslak notları Word yorumu olarak yazılır (yazar Arthur, baş harfler AL).
 
 ## Çıktı
 
@@ -807,7 +807,7 @@ user-invocable: true
 ## ADIM 1 — Bulguları topla / üret
 
 Inceleme bulgusu varsa al; yoksa playbook'a göre çıkar (sözleşme tipini tespit et → `references/` + `commercial-legal` profili + `firm-profile.md` standart pozisyonları). Her bulgu için:
-- **Sorun** (kloz + neden) · **Severity** (🔴🟠🟡🟢) · **Önerilen redline** (somut metin) · **Fallback** ("tercih X; kabul edilmezse asgari Y") · **Hukuki dayanak** (çekilmiş madde, `[ArthurLegal TR — kanun m. X — GG.AA.YYYY]`; önerilen redline metnine yazılan madde numarası da belge-turet ADIM 2'deki doğrulama kapısından geçer, çekilemiyorsa redline numarasız yazılır).
+- **Sorun** (kloz + neden) · **Severity** (🔴🟠🟡🟢) · **Önerilen redline** (somut metin) · **Fallback** ("tercih X; kabul edilmezse asgari Y") · **Hukuki dayanak** (çekilmiş madde, `[Arthur TR — kanun m. X — GG.AA.YYYY]`; önerilen redline metnine yazılan madde numarası da belge-turet ADIM 2'deki doğrulama kapısından geçer, çekilemiyorsa redline numarasız yazılır).
 
 **Standart kontrol listesi (enerji sözleşmesi):**
 - Mücbir sebep + aşırı ifa güçlüğü (TBK m.136/138) — şebeke kısıtı, mevzuat değişikliği, kuraklık (HES)
@@ -840,7 +840,7 @@ yerine getiremezse...
 
 **Form (c) — Yapılandırılmış tablo:** `madde | mevcut | önerilen | gerekçe | severity` (uygulamayı kullanıcı yapar).
 
-> **Claude Code yolu:** python-docx ile `w:del`/`w:ins` (yazar="ArthurLegal", tarih) + `w:comment` üretip `<dosya>_redline.docx` döndürülebilir. Projects'te dosya oluşturma açıksa aynı yol izlenir; kapalıysa metin redline ([silinen: ...] / [eklenen: ...]) + "Word'de Değişiklikleri İzle açıkken uygulayın" notu.
+> **Claude Code yolu:** python-docx ile `w:del`/`w:ins` (yazar="Arthur", tarih) + `w:comment` üretip `<dosya>_redline.docx` döndürülebilir. Projects'te dosya oluşturma açıksa aynı yol izlenir; kapalıysa metin redline ([silinen: ...] / [eklenen: ...]) + "Word'de Değişiklikleri İzle açıkken uygulayın" notu.
 
 ## ADIM 3 — Çıktı
 
@@ -853,7 +853,7 @@ TASLAK – DIŞ VEKİL VE BAŞ HUKUK MÜŞAVİRLİĞİ ONAYI ALINMADAN İMZALANM
 - **Belge / okuma kapsamı:** [tip, N sayfa okundu]
 - **Kağıt:** bizim / karşı taraf · **Form:** (a)/(b)/(c) · **Ortam:** Projects/Code
 - **Değişiklik sayısı:** 🔴 N · 🟠 N · 🟡 N · 🟢 N
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) [✓/✗]
+- **Kaynaklar:** Arthur MCP (`tr_`) [✓/✗]
 - **Madde kontrolü:** [redline, yorum ve gerekçedeki her madde atfı → okundu ve eşleşti / çekilemedi, çıkarıldı]
 - **Onay:** Baş Hukuk Müşaviri + dış vekil şart
 
@@ -925,7 +925,7 @@ Metne yazılacak her kanun maddesini `tr_mevzuat_madde_getir` ile çekin, `citat
 
 ## ADIM 4: Son kontrol
 
-Rehber bölüm 10'daki sık hataları tarayın; bölüm 11'e göre yazım ve Word düzenini uygulayın (tanımlı terimler, numaralandırma, imza bloğu, ek listesi, dosya adı). Taslak notları Word yorumu olarak yazılır (yazar ArthurLegal, baş harfler AL).
+Rehber bölüm 10'daki sık hataları tarayın; bölüm 11'e göre yazım ve Word düzenini uygulayın (tanımlı terimler, numaralandırma, imza bloğu, ek listesi, dosya adı). Taslak notları Word yorumu olarak yazılır (yazar Arthur, baş harfler AL).
 
 ## Çıktı
 
@@ -1004,7 +1004,7 @@ Metne yazılacak her kanun maddesini `tr_mevzuat_madde_getir` ile çekin, `citat
 
 ## ADIM 4: Son kontrol
 
-Rehber bölüm 10'daki sık hataları tarayın; bölüm 11'e göre yazım ve Word düzenini uygulayın (tanımlı terimler, numaralandırma, imza bloğu, ek listesi, dosya adı). Taslak notları Word yorumu olarak yazılır (yazar ArthurLegal, baş harfler AL).
+Rehber bölüm 10'daki sık hataları tarayın; bölüm 11'e göre yazım ve Word düzenini uygulayın (tanımlı terimler, numaralandırma, imza bloğu, ek listesi, dosya adı). Taslak notları Word yorumu olarak yazılır (yazar Arthur, baş harfler AL).
 
 ## Çıktı
 
@@ -1168,7 +1168,7 @@ Metne yazılacak her kanun maddesini `tr_mevzuat_madde_getir` ile çekin, `citat
 
 ## ADIM 4: Son kontrol
 
-Rehber bölüm 10'daki sık hataları tarayın; bölüm 11'e göre yazım ve Word düzenini uygulayın (tanımlı terimler, numaralandırma, imza bloğu, ek listesi, dosya adı). Taslak notları Word yorumu olarak yazılır (yazar ArthurLegal, baş harfler AL).
+Rehber bölüm 10'daki sık hataları tarayın; bölüm 11'e göre yazım ve Word düzenini uygulayın (tanımlı terimler, numaralandırma, imza bloğu, ek listesi, dosya adı). Taslak notları Word yorumu olarak yazılır (yazar Arthur, baş harfler AL).
 
 ## Çıktı
 
@@ -1247,7 +1247,7 @@ Metne yazılacak her kanun maddesini `tr_mevzuat_madde_getir` ile çekin, `citat
 
 ## ADIM 4: Son kontrol
 
-Rehber bölüm 10'daki sık hataları tarayın; bölüm 11'e göre yazım ve Word düzenini uygulayın (tanımlı terimler, numaralandırma, imza bloğu, ek listesi, dosya adı). Taslak notları Word yorumu olarak yazılır (yazar ArthurLegal, baş harfler AL).
+Rehber bölüm 10'daki sık hataları tarayın; bölüm 11'e göre yazım ve Word düzenini uygulayın (tanımlı terimler, numaralandırma, imza bloğu, ek listesi, dosya adı). Taslak notları Word yorumu olarak yazılır (yazar Arthur, baş harfler AL).
 
 ## Çıktı
 
@@ -1303,7 +1303,7 @@ user-invocable: true
 
 Her değişiklik için:
 - **Ne değişti** (kısa) · **Lehimize / aleyhimize / nötr** · **Severity** (🔴🟠🟡🟢) · **Etki** (hukuki/ticari sonuç) · **Aksiyon** (kabul / karşı-revize / müzakere).
-- Emredici hüküm etkisi varsa `[ArthurLegal MCP (`tr_`)]`.
+- Emredici hüküm etkisi varsa `[Arthur MCP (`tr_`)]`.
 
 ## ADIM 3 — Çıktı
 

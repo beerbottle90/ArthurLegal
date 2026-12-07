@@ -1,6 +1,6 @@
 # Mahkeme Türü Profili — Sulh Ceza Hâkimliği
 
-> `mahkeme-profili.md` ve `references/sulh-ceza-hakimligi-rehberi.md` ile birlikte okunur. Madde numaraları 27.09.2026'da ArthurLegal MCP ile çekilen metne dayanır; karar gövdesine girmeden önce yeniden çekilir. Koruma tedbiri kararları temel haklara dokunur: her taslakta "hâkim takdiri ve onayı şart" ibaresi yer alır.
+> `mahkeme-profili.md` ve `references/sulh-ceza-hakimligi-rehberi.md` ile birlikte okunur. Madde numaraları 27.09.2026'da Arthur MCP ile çekilen metne dayanır; karar gövdesine girmeden önce yeniden çekilir. Koruma tedbiri kararları temel haklara dokunur: her taslakta "hâkim takdiri ve onayı şart" ibaresi yer alır.
 
 ## Kim kullanır
 
@@ -93,4 +93,4 @@
 - Nöbet ve SEGBİS düzeni: [DOLDUR]
 
 ---
-*Madde kontrolü (27.09.2026, ArthurLegal MCP): 5235 s.K. m. 10; CMK m. 80, 91, 100, 101, 102, 108, 109, 110, 116, 119, 127, 135, 153, 157, 173, 268, 270, 271; 5651 s.K. m. 8, 9, 9/A; 5395 s.K. m. 4, 21; KVKK m. 6.*
+*Madde kontrolü (27.09.2026, Arthur MCP): 5235 s.K. m. 10; CMK m. 80, 91, 100, 101, 102, 108, 109, 110, 116, 119, 127, 135, 153, 157, 173, 268, 270, 271; 5651 s.K. m. 8, 9, 9/A; 5395 s.K. m. 4, 21; KVKK m. 6.*

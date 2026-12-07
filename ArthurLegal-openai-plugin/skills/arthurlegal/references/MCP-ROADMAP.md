@@ -1,4 +1,4 @@
-# MCP Yol Haritası — durum: 6 sunucu yazıldı, test edildi ve ArthurLegal MCP tek ucunda toplandı
+# MCP Yol Haritası — durum: 6 sunucu yazıldı, test edildi ve Arthur MCP tek ucunda toplandı
 
 > **Güncelleme 05.09.2026:** Altı sunucu ve dört yeni backend (UK, AB, JP, GLEIF) artık tek connector'ın arkasındadır: `https://arthurlegal-mcp.fly.dev/mcp`, 14 backend, 81 araç, önekli adlar (05.09.2026 itibarıyla; güncel sayılar `status` çıktısında). Aşağıdaki tablodaki araç sayıları tekil sunuculara aittir; tek uçta her sunucunun kendi `server_status`'u ortak `status` ile değiştirildiği için birer eksiktir.
 >
@@ -124,7 +124,7 @@ olur. Doğrudan belge çekme ve gezinme indekssiz de çalışır.
 
 Derleme ve çalıştırma adımları her deponun kendi `Dockerfile` ve `start.sh` dosyalarındadır.
 
-✅ **Yayında:** altı sunucu ayrı ayrı dağıtılmadı; ArthurLegal MCP toplayıcısının içinde tek uçta
+✅ **Yayında:** altı sunucu ayrı ayrı dağıtılmadı; Arthur MCP toplayıcısının içinde tek uçta
 çalışır (`https://arthurlegal-mcp.fly.dev/mcp`). Yüklü yargı çevreleri ve indeks kapsamı için `status`.
 Railway'e ayrı dağıtım yapılmadı.
 
@@ -134,7 +134,7 @@ Railway'e ayrı dağıtım yapılmadı.
 
 | MCP | Test | Sonuç |
 |---|---|---|
-| ArthurLegal MCP `tr_` (TR, 06.09.2026) | `tr_mevzuat_ara(number="6698")` · `tr_ictihat_ara(query="+\"rekabet yasağı\" +\"cezai şart\"")` · `tr_semantik_ara(kurum="bddk", mode="semantic")` | ✅ KVKK · içtihat · 8 kurum, 19.404 belge vektörlü |
+| Arthur MCP `tr_` (TR, 06.09.2026) | `tr_mevzuat_ara(number="6698")` · `tr_ictihat_ara(query="+\"rekabet yasağı\" +\"cezai şart\"")` · `tr_semantik_ara(kurum="bddk", mode="semantic")` | ✅ KVKK · içtihat · 8 kurum, 19.404 belge vektörlü |
 | YargiMCP / yargi-mcp-pro (TR, isteğe bağlı) | `mevzuat_no=6698` · `+"rekabet yasağı" +"cezai şart"` | ✅ KVKK + 801 karar (30.08.2026) |
 | e-qanun (AZ) | `az_search_acts("Mülki Məcəllə")` | ✅ 623 akt |
 | OpenCaseLaw.ch | `Konkurrenzverbot…` court=bger | ✅ 57+ karar, pinpoint E. |

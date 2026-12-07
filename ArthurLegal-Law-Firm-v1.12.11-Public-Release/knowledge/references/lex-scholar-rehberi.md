@@ -17,7 +17,7 @@
 
 | Alan | Değer |
 |------|-------|
-| **MCP endpoint** | `https://arthurlegal-mcp.fly.dev/mcp` — ArthurLegal MCP (Türkiye ve diğer yargı çevreleri tek uçta; güncel liste için `status`) |
+| **MCP endpoint** | `https://arthurlegal-mcp.fly.dev/mcp` — Arthur MCP (Türkiye ve diğer yargı çevreleri tek uçta; güncel liste için `status`) |
 | **Araç öneki** | `scholar_` |
 | **Transport** | Streamable HTTP (`/mcp`, SSE-or-JSON) |
 | **Auth** | **Yok** (tüm upstream'ler public) |
@@ -25,8 +25,8 @@
 | **Sunucu kaynağı** | `github.com/beerbottle90/arthurlegal-mcp/tree/master/lex-scholar-api` |
 | **Mimari** | Bağımlılıksız (yalnız Python stdlib); on public API'yi federe eder |
 
-**Bağlantı:** Bu araçlar ArthurLegal MCP bağlantısıyla gelir (önek `scholar_`): masaüstü kurulumunda yerel `arthurlegal-yerel` sunucusundan,
-Claude eklentisinde eklentinin kendi ArthurLegal bağlantısından, claude.ai Projelerinde KURULUM Adım 4'teki ArthurLegal MCP bağlayıcısından. Bu kaynak için ayrı connector eklenmez.
+**Bağlantı:** Bu araçlar Arthur MCP bağlantısıyla gelir (önek `scholar_`): masaüstü kurulumunda yerel `arthurlegal-yerel` sunucusundan,
+Claude eklentisinde eklentinin kendi Arthur bağlantısından, claude.ai Projelerinde KURULUM Adım 4'teki Arthur MCP bağlayıcısından. Bu kaynak için ayrı connector eklenmez.
 
 ---
 

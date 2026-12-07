@@ -1,6 +1,6 @@
 # Mahkeme Türü Profili — Asliye Ticaret Mahkemesi
 
-> `mahkeme-profili.md` ile birlikte okunur. Madde numaraları 27.09.2026'da ArthurLegal MCP ile çekilen metne dayanır; karar gövdesine girmeden önce yeniden çekilir.
+> `mahkeme-profili.md` ile birlikte okunur. Madde numaraları 27.09.2026'da Arthur MCP ile çekilen metne dayanır; karar gövdesine girmeden önce yeniden çekilir.
 
 ## Kim kullanır
 
@@ -97,4 +97,4 @@ Ticari alacak, itirazın iptali, menfi tespit ve istirdat; şirket genel kurul k
 - Bağlı bölge adliye mahkemesi ticaret daireleri: [DOLDUR]
 
 ---
-*Madde kontrolü (27.09.2026, ArthurLegal MCP): TTK m. 4, 5, 5/A; 5235 s.K. m. 5; HMK m. 6, 19, 28, 103, 107, 109, 116, 117, 120, 127, 136, 137, 138, 139, 140, 147, 168, 274, 320, 345, 394, ek m. 1; HUAK m. 18/A; İİK m. 154, 264, 265, 285, 287, 289; 3095 s.K. m. 1; 492 s.K. m. 28, 32; 6754 s.K. m. 3; 7201 s.K. m. 7/a.*
+*Madde kontrolü (27.09.2026, Arthur MCP): TTK m. 4, 5, 5/A; 5235 s.K. m. 5; HMK m. 6, 19, 28, 103, 107, 109, 116, 117, 120, 127, 136, 137, 138, 139, 140, 147, 168, 274, 320, 345, 394, ek m. 1; HUAK m. 18/A; İİK m. 154, 264, 265, 285, 287, 289; 3095 s.K. m. 1; 492 s.K. m. 28, 32; 6754 s.K. m. 3; 7201 s.K. m. 7/a.*

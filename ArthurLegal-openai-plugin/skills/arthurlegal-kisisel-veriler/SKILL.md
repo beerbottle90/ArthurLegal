@@ -1,12 +1,12 @@
 ---
 name: arthurlegal-kisisel-veriler
 description: >-
-  ArthurLegal Kişisel veriler (Personal data): Veri işleme ön elemesi, Veri etki değerlendirmesi, İlgili kişi başvurusu, Veri işleme sözleşmesi, Aydınlatma metni güncelliği, Yeni düzenleme açık analizi. Bu alanda bir iş istendiğinde kullanılır; adımlar references/ dosyalarındadır.
+  Arthur Kişisel veriler (Personal data): Veri işleme ön elemesi, Veri etki değerlendirmesi, İlgili kişi başvurusu, Veri işleme sözleşmesi, Aydınlatma metni güncelliği, Yeni düzenleme açık analizi. Bu alanda bir iş istendiğinde kullanılır; adımlar references/ dosyalarındadır.
 ---
 
 # Kişisel veriler (Personal data)
 
-ArthurLegal'in bu alandaki iş akışları. Önce `arthurlegal` kural becerisini uygula (atıf doğrulama, UYARI satırı, masa).
+Arthur'un bu alandaki iş akışları. Önce `arthurlegal` kural becerisini uygula (atıf doğrulama, UYARI satırı, masa).
 İstenen işe uyan iş akışını aşağıdan seç, dosyasını oku ve adımlarını izle; okumadığın dosyanın içeriğini varsayma.
 Kullanıcının açık talimatı iş akışından önce gelir.
 

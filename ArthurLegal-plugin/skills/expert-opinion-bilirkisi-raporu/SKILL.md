@@ -40,7 +40,7 @@ Bilirkişi: [ad, uzmanlık alanı, sicil no]   Tarih: GG.AA.YYYY
    [her soruya net teknik karşılık; takdir mahkemenindir notu]
 EKLER: hesap tabloları, standartlar, fotoğraf, kroki
 ```
-- Metodoloji + standart (TS/IEC/şebeke yönetmeliği/EPDK tebliği/YEKDEM hesap esasları) atıfla; ArthurLegal MCP (`tr_`) ile çekilir; çekilemezse `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>`.
+- Metodoloji + standart (TS/IEC/şebeke yönetmeliği/EPDK tebliği/YEKDEM hesap esasları) atıfla; Arthur MCP (`tr_`) ile çekilir; çekilemezse `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>`.
 - Belirsizlik/varsayım → açıkça yaz. "Takdir mahkemenindir."
 
 ## MOD (b) — Bilirkişi raporuna itiraz (HMK m.281)
@@ -74,7 +74,7 @@ III. SONUÇ VE TALEP
 EKLER: itiraza esas belgeler, (varsa) uzman görüşü
 ```
 
-## Emsal / dayanak (ArthurLegal MCP (`tr_`))
+## Emsal / dayanak (Arthur MCP (`tr_`))
 ```
 tr_ictihat_ara(query="+bilirkişi +raporu +eksik +inceleme +<teknik +konu>",
   chamber="<ilgili HD/CD>", date_from="2021-01-01")
@@ -100,7 +100,7 @@ Yerleşik içtihat: "denetime elverişli olmayan rapor hükme esas alınamaz" vb
 - **Mod:** (a) rapor taslağı / (b) itiraz
 - **İncelenen rapor kapsamı:** [okunan sayfa/bölüm]
 - **m.266 sınırı:** [rapor hukuki nitelendirme yapmış mı? evet→güçlü itiraz]
-- **Kaynaklar:** Mevzuat/standart [✓/✗]; ArthurLegal MCP (`tr_`) emsal [✓ N / ✗]
+- **Kaynaklar:** Mevzuat/standart [✓/✗]; Arthur MCP (`tr_`) emsal [✓ N / ✗]
 - **Onay:** dış uzman + [Baş Hukuk Müşaviri] şart
 
 ## [Rapor taslağı / İtiraz dilekçesi]

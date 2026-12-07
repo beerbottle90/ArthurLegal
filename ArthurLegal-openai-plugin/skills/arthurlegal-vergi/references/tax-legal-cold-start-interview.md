@@ -89,8 +89,8 @@ Argümansız çağrılırsa sor:
 
 ## --check-integrations
 
-1. **ArthurLegal MCP (`tr_`)** — test: `tr_kurum_karari_ara(kurum="gib", query="transfer fiyatlandırma")` → cevap geliyor mu?
-2. **ArthurLegal MCP (`tr_`)** — test: `tr_mevzuat_ara(number="213", types=["KANUN"])` → VUK dönüyor mu?
+1. **Arthur MCP (`tr_`)** — test: `tr_kurum_karari_ara(kurum="gib", query="transfer fiyatlandırma")` → cevap geliyor mu?
+2. **Arthur MCP (`tr_`)** — test: `tr_mevzuat_ara(number="213", types=["KANUN"])` → VUK dönüyor mu?
 3. **iManage** — test
 4. **(SAP ERP)** — bağlantı raporu
 

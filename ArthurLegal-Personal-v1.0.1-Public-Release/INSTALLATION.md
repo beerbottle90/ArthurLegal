@@ -1,10 +1,10 @@
-# ArthurLegal Personal v1.0.1 installation
+# Arthur Personal v1.0.1 installation
 
 > English installation guide. Türkçe → [KURULUM.md](KURULUM.md)
 >
 > Target: [Claude.ai Projects](https://claude.ai/projects) (web). Time: about 10 minutes.
 
-1. [claude.ai](https://claude.ai) › **Projects** › **Create Project**. Name: `ArthurLegal Personal`.
+1. [claude.ai](https://claude.ai) › **Projects** › **Create Project**. Name: `Arthur Personal`.
 2. **Set custom instructions** › paste the whole of [`SYSTEM_PROMPT.md`](SYSTEM_PROMPT.md) › save.
 3. **Add content** › upload the files under `knowledge/` (15 references and `bireysel-profili.md`). Fill in the `[DOLDURUN]` fields of the profile first.
 4. **Settings** › **Connectors** › **Add custom connector**, URL `https://arthurlegal-mcp.fly.dev/mcp` (no auth). Without it the assistant cannot fetch articles or decisions and marks every basis with `UYARI: veri çekilemedi, teyidiniz gerekli: <link>`.

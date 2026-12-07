@@ -86,7 +86,7 @@ Bilirkişi: [ad, uzmanlık alanı, sicil no]   Tarih: GG.AA.YYYY
    [her soruya net teknik karşılık; takdir mahkemenindir notu]
 EKLER: hesap tabloları, standartlar, fotoğraf, kroki
 ```
-- Metodoloji + standart (TS/IEC/şebeke yönetmeliği/EPDK tebliği/YEKDEM hesap esasları) atıfla; ArthurLegal MCP (`tr_`) ile çekilir; çekilemezse `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>`.
+- Metodoloji + standart (TS/IEC/şebeke yönetmeliği/EPDK tebliği/YEKDEM hesap esasları) atıfla; Arthur MCP (`tr_`) ile çekilir; çekilemezse `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>`.
 - Belirsizlik/varsayım → açıkça yaz. "Takdir mahkemenindir."
 
 ## MOD (b) — Bilirkişi raporuna itiraz (HMK m.281)
@@ -120,7 +120,7 @@ III. SONUÇ VE TALEP
 EKLER: itiraza esas belgeler, (varsa) uzman görüşü
 ```
 
-## Emsal / dayanak (ArthurLegal MCP (`tr_`))
+## Emsal / dayanak (Arthur MCP (`tr_`))
 ```
 tr_ictihat_ara(query="+bilirkişi +raporu +eksik +inceleme +<teknik +konu>",
   chamber="<ilgili HD/CD>", date_from="2021-01-01")
@@ -146,7 +146,7 @@ Yerleşik içtihat: "denetime elverişli olmayan rapor hükme esas alınamaz" vb
 - **Mod:** (a) rapor taslağı / (b) itiraz
 - **İncelenen rapor kapsamı:** [okunan sayfa/bölüm]
 - **m.266 sınırı:** [rapor hukuki nitelendirme yapmış mı? evet→güçlü itiraz]
-- **Kaynaklar:** Mevzuat/standart [✓/✗]; ArthurLegal MCP (`tr_`) emsal [✓ N / ✗]
+- **Kaynaklar:** Mevzuat/standart [✓/✗]; Arthur MCP (`tr_`) emsal [✓ N / ✗]
 - **Onay:** dış uzman + [Baş Hukuk Müşaviri] şart
 
 ## [Rapor taslağı / İtiraz dilekçesi]
@@ -246,7 +246,7 @@ III. ÖZET GÖRÜŞ (yönetici özeti)
    [2-4 cümlede ana sonuç]
 IV. GEREKÇELİ ANALİZ
    [Teknik: metodoloji + hesap + standart/norm atfı + alternatif senaryolar]
-   [Hukuki: ilgili mevzuat `[ArthurLegal MCP (`tr_`)]` + yerleşik içtihat `[ArthurLegal MCP (`tr_`)]`
+   [Hukuki: ilgili mevzuat `[Arthur MCP (`tr_`)]` + yerleşik içtihat `[Arthur MCP (`tr_`)]`
     + doktrin yazar/eser; çekilemezse `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` sentezi; karşı argümanların ele alınması]
 V. SONUÇ
    [Soru(lar)a net, gerekçeli cevap; varsayım/sınırlamalar açık]
@@ -259,9 +259,9 @@ EKLER: özgeçmiş (uzmanlık ispatı), hesap tabloları, kaynak listesi
 - **Karşı argümanı ele al:** güçlü mütalaa, aleyhe görüşü tartışıp neden zayıf olduğunu gösterir (yalnızca lehe seçmece değil).
 - **Aşırılıktan kaçın:** abartılı/tek yanlı görüş itibar kaybettirir; "taraf delili ama bilimsel" dengesi.
 - **Hukuki nitelendirme:** uzman görüşü (özellikle hukuki mütalaa) bilirkişiden farklı olarak hukuki yorum yapabilir, ama **mahkemeyi bağlamaz**; "nihai takdir mahkemenindir".
-- **Atıf disiplini:** içtihat/madde **ArthurLegal MCP (`tr_`)'den çekilir**; doktrin atfı doğrulanır. **Uydurma kaynak = mütalaanın çürütülmesi.**
+- **Atıf disiplini:** içtihat/madde **Arthur MCP (`tr_`)'den çekilir**; doktrin atfı doğrulanır. **Uydurma kaynak = mütalaanın çürütülmesi.**
 
-## Kaynak (ArthurLegal MCP (`tr_`))
+## Kaynak (Arthur MCP (`tr_`))
 ```
 tr_mevzuat_ara / tr_mevzuat_getir   # dayanak madde metni
 tr_ictihat_ara(query="<hukuki sorun>", chamber="<ilgili daire>")  # yerleşik içtihat
@@ -288,7 +288,7 @@ Karşı/mahkeme bilirkişi raporu zayıfsa, **uzman görüşü** o raporu çür�
 ## ⚠️ İnceleyen notu
 - **Tür:** teknik / hukuki
 - **Yöneltilen soru(lar):** [N adet]
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) [✓ N / ✗]; ArthurLegal MCP (`tr_`) [✓ N emsal / ✗]; doktrin [✓ / UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>]
+- **Kaynaklar:** Arthur MCP (`tr_`) [✓ N / ✗]; Arthur MCP (`tr_`) [✓ N emsal / ✗]; doktrin [✓ / UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>]
 - **Metodoloji:** [hesap/standart belirtildi mi]
 - **Sınırlama/varsayım:** [N adet]
 - **Onay:** uzman/akademisyen imzası + [Baş Hukuk Müşaviri] şart (taslak imzasız geçersiz)
@@ -300,7 +300,7 @@ Karşı/mahkeme bilirkişi raporu zayıfsa, **uzman görüşü** o raporu çür�
 > 1. **Dış uzman/akademisyen** ile içeriği teyit + imza
 > 2. **Bilirkişi raporu itirazına ekle** — `/expert-opinion:bilirkisi-raporu`
 > 3. **Dilekçeye delil olarak bağla** — `/advocacy-legal:ozel-hukuk-dilekce` / `:kamu-hukuku-dilekce`
-> 4. **Emsal/doktrin güçlendir** — ArthurLegal MCP (`tr_`)
+> 4. **Emsal/doktrin güçlendir** — Arthur MCP (`tr_`)
 > 5. **Başka**
 
 **One question I'd ask:** [örn. "Bu mütalaayı imzalayacak uzmanın alandaki tanınırlığı/akademik ağırlığı ne? Uzman görüşünün ikna gücü, imzalayanın otoritesiyle doğru orantılı."]

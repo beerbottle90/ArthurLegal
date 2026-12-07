@@ -49,7 +49,7 @@ user-invocable: true
 ## Adımlar
 
 1. İlgili mevzuatı (ilgili kanun + yönetmelik) MCP'den çek, atıf et.
-2. Danıştay emsali varsa ArthurLegal MCP (`tr_`)'den çek (`[ArthurLegal TR — Danıştay — Esas/Karar — GG.AA.YYYY]`).
+2. Danıştay emsali varsa Arthur MCP (`tr_`)'den çek (`[Arthur TR — Danıştay — Esas/Karar — GG.AA.YYYY]`).
 3. Beş unsuru tek tek denetle; iptal ve ret gerekçesini **ayrı** kur.
 
 ## İnceleyen notu
@@ -158,7 +158,7 @@ Merkezî sınav (ÖSYM vb.) iş ve işlemlerine ilişkin davalarda toplu/kısa s
 
 ## Hâkim/kalem kontrolü
 
-1. Dava bu özel rejimlerden birine giriyor mu? (Kanuni sayım — ArthurLegal MCP (`tr_`) teyidi.)
+1. Dava bu özel rejimlerden birine giriyor mu? (Kanuni sayım — Arthur MCP (`tr_`) teyidi.)
 2. Süreler (dava açma, savunma, temyiz) genel rejimden farklı uygulandı mı?
 3. Kanun yolu doğru mu (istinaf yok, m. 45/8; nihai karara tebliğden itibaren 15 gün içinde temyiz, m. 20/A/2-g)?
 4. YD itiraz yasağı gözetildi mi?

@@ -1,6 +1,6 @@
 # employment-legal - Skill Referans Kitapcigi
 
-> Değişiklik bildirimi (Apache-2.0 md. 4(b)): Bu kitapçık Anthropic'in `claude-for-legal` deposundaki aynı adlı eklentiden uyarlanmıştır. ArthurLegal tarafından Türk hukuku esas alınarak Türkçe yeniden yazılmıştır (2026-10); yabancı yargı çevreleri için yalnız ArthurLegal MCP araçlarına yönlendirir. Üst kaynak ve sürüm izi: ATTRIBUTION.md.
+> Değişiklik bildirimi (Apache-2.0 md. 4(b)): Bu kitapçık Anthropic'in `claude-for-legal` deposundaki aynı adlı eklentiden uyarlanmıştır. Arthur tarafından Türk hukuku esas alınarak Türkçe yeniden yazılmıştır (2026-10); yabancı yargı çevreleri için yalnız Arthur MCP araçlarına yönlendirir. Üst kaynak ve sürüm izi: ATTRIBUTION.md.
 
 > Alan: Is hukuku - ise iade, sorusturma, politika
 > Toplam skill: 20
@@ -163,7 +163,7 @@ Dallanma:
 ### Ne bağlı?
 
 Yapılandırılmış ile **çalışan** bağlantı farklıdır; karıştırma.
-- **ArthurLegal MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="4857", madde_no="18")` ve `tr_ictihat_ara(courts=["YARGITAYKARARI"], chamber="H9", query="işe iade geçerli neden")`. Cevap geldiyse ✓.
+- **Arthur MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="4857", madde_no="18")` ve `tr_ictihat_ara(courts=["YARGITAYKARARI"], chamber="H9", query="işe iade geçerli neden")`. Cevap geldiyse ✓.
 - **Yabancı ülke araçları** (`eu_`, `de_`, `uk_` …) — yalnız yurt dışı çalışan/genişleme varsa; önce `status`.
 - **İK/bordro sistemi, belge deposu (Google Drive, SharePoint, Box), Slack** — deneyebiliyorsan dene; deneyemiyorsan ⚪.
 
@@ -172,7 +172,7 @@ Rapor:
 > - ⚪ [Bağlantı] — yapılandırılmış, doğrulanmadı; MCP ayarlarınızdan teyit edin
 > - ✗ [Bağlantı] — yok; [özellik] [manuel yönteme] düşer. [Nasıl bağlanır.] Sonra bağlarsanız `--check-integrations` çalıştırın.
 
-ArthurLegal MCP ✗ ise: "Her madde ve karar atfı 'doğrulanmadı' işaretlenir ve UYARI satırı taşır."
+Arthur MCP ✗ ise: "Her madde ve karar atfı 'doğrulanmadı' işaretlenir ve UYARI satırı taşır."
 
 **Hemen yaz:** `## Who's using this`, `## Available integrations` ve `## Outputs` bölümlerini (şablona göre) profilin ilk bölümünden sonra yaz. `## Outputs` önerisi — avukat: "GİZLİDİR — AVUKATLIK K. m. 36 KAPSAMINDA — DAHİLİ"; avukat olmayan: "ARAŞTIRMA NOTU — AVUKATLA GÖZDEN GEÇİRİN". Başlığın koruma yaratmadığını not et.
 
@@ -203,7 +203,7 @@ Satırları şu doğrulanmış eşiklere göre doldur:
 - **İşyeri sendika temsilcisi** → fesih ancak haklı nedenle ve yazılı, açık, kesin gerekçeyle (6356 s. Kanun m. 24).
 - **Yabancı çalışan** → çalışma izni olmaksızın çalıştırma yasak (6735 s. Kanun m. 6/2).
 - **Her bireysel iş uyuşmazlığı** → alacak, tazminat ve işe iade davalarında arabuluculuk dava şartı; iş kazası ve meslek hastalığı tazminatları hariç (7036 s. Kanun m. 3/1, 3/3).
-- **Yurt dışı satırı** → "[Ülke]: ArthurLegal kaynağı `eu_` / `de_` / … — ilk konuda araştır" ya da "ArthurLegal'da kaynak yok — yerel hukukçu görüşü".
+- **Yurt dışı satırı** → "[Ülke]: Arthur kaynağı `eu_` / `de_` / … — ilk konuda araştır" ya da "Arthur'da kaynak yok — yerel hukukçu görüşü".
 
 Hakkında hiç geçmiş olmayan işyeri için kural uydurma: `[İşyeri: N işçi, geçmiş yok — ilk konuda araştır]`. Liste yüklenmediyse sonunda öner: "Bunu güncelleyebileceğiniz ayrı bir işyeri/eşik tablosu olarak da yazayım mı?"
 
@@ -241,7 +241,7 @@ Hakkında hiç geçmiş olmayan işyeri için kural uydurma: `[İşyeri: N işç
 
 ## Profili yazma
 
-Şablona göre yaz; ana bölümler: taraf modeli, çıkar çatışması kuralı (büro), işyeri/eşik tablosu, işe alım ve fesih tetikleri, yüksek risk bayrakları, eskalasyon, `## Matter workspaces`. Kaynak etiketi: `[ArthurLegal TR — 4857 m. X — GG.AA.YYYY]`.
+Şablona göre yaz; ana bölümler: taraf modeli, çıkar çatışması kuralı (büro), işyeri/eşik tablosu, işe alım ve fesih tetikleri, yüksek risk bayrakları, eskalasyon, `## Matter workspaces`. Kaynak etiketi: `[Arthur TR — 4857 m. X — GG.AA.YYYY]`.
 
 ## Yazdıktan sonra
 
@@ -299,7 +299,7 @@ Kullanıcı profilindeki bir şeyi — bir işyeri, risk duruşu, eskalasyon ki�
    - **Yönetmelik** — dosya yolu, TİS, gözden geçirme sıklığı
    - **Soruşturma** — gizlilik başlığı, A/B dosya ayrımı, görüşme açılış bildirimi metni, özet şablonları
    - **İş akışı** — matter workspaces, izin takibi sıklığı, genişleme takip dosyaları
-   - **Entegrasyonlar** — ArthurLegal MCP, İK/bordro sistemi, belge deposu, Slack; düşüş yolları
+   - **Entegrasyonlar** — Arthur MCP, İK/bordro sistemi, belge deposu, Slack; düşüş yolları
 
 3. **Sor:** "Neyi ayarlayalım? Bir bölüm seçin ya da değişikliği kendi cümlenizle anlatın."
 
@@ -335,7 +335,7 @@ description: >
   Yeni bir ülke için uluslararası genişleme planlamasını başlat — yönü belirler
   (Türkiye'den dışarı / dışarıdan Türkiye'ye), ön bilgiyi toplar, yapı seçeneklerini
   çerçeveler (Türkiye'de İş K. m. 7 sınırları), vergi/finans/İK sorularını taslaklar,
-  ArthurLegal MCP ile hedef ülke mevzuatını arar ya da kaynak yoksa yerel avukata
+  Arthur MCP ile hedef ülke mevzuatını arar ya da kaynak yoksa yerel avukata
   yönlendirir ve kalıcı takip dosyası oluşturur. "[Ülke]de işe alıyoruz", "[ülke]ye
   genişleme", "[ülke]de ilk çalışan" ya da "yabancı şirket Türkiye'de işe alacak"
   denildiğinde kullan.
@@ -351,7 +351,7 @@ Yeni bir ülke için genişleme projesini başlatır: yön ve ön bilgi, yapı �
 1. `~/.claude/plugins/config/claude-for-legal/employment-legal/CLAUDE.md` → eşik tablosu (yurt dışı satırları), eskalasyon. Matter workspace etkinse aktif matter'ı teyit et.
 2. `international-expansion` referans skill'ini yükle ve tüm akışı uygula (Adım 0 yön → Adım 6 çıktı).
 3. Takip dosyası yolu: matter workspace kapalıysa `~/.claude/plugins/config/claude-for-legal/employment-legal/expansion-<ulke-slug>.yaml`; açıksa aktif matter klasöründe aynı ad. Bu ülke için dosya zaten varsa uyar: "[Ülke] için bir genişleme takip dosyası zaten var. Güncellemek için `/employment-legal:expansion-update [ülke]` kullanın ya da baştan başlamak istediğinizi teyit edin."
-4. Hedef ülke ArthurLegal MCP kapsamında değilse (önek tablosunda yoksa) açıkça yaz: "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al." Kural uydurma.
+4. Hedef ülke Arthur MCP kapsamında değilse (önek tablosunda yoksa) açıkça yaz: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al." Kural uydurma.
 5. Türkiye'ye ilişkin her madde atfını yazmadan önce `tr_mevzuat_madde_getir` ile çek; çekilemeyen için UYARI satırı.
 6. Bitişte takip dosyasını oluştur ve yolunu göster.
 
@@ -371,7 +371,7 @@ Yeni bir ülke için genişleme projesini başlatır: yön ve ön bilgi, yapı �
 (skill ülkeyi ve yönü soracak)
 ```
 
-> Yapı çerçevesi, paydaş soruları, ArthurLegal önek tablosu, brif şablonu ve takip dosyası
+> Yapı çerçevesi, paydaş soruları, Arthur önek tablosu, brif şablonu ve takip dosyası
 > şeması `international-expansion` referans skill'indedir — esaslı işe başlamadan önce yükle.
 
 ---
@@ -425,7 +425,7 @@ Sıradaki öncelikler (en yakın son tarih ya da en çok kalemi bekleten):
 
    Türkiye kalemlerinde kanuni süreyi kaçırma riski varsa (ör. işyeri bildirgesi en geç sigortalı çalıştırmaya başlanan tarihte, işe giriş bildirgesi sigortalılık başlangıcından önce) 🔴 ile ayrıca işaretle ve eskalasyon tablosundaki kişiye bildirmeyi öner.
 
-7. Yeni bir yasal dayanak girilecekse yazmadan önce doğrula: Türkiye maddesi için `tr_mevzuat_madde_getir`; yabancı ülke için ilgili ArthurLegal aracı (kaynak yoksa "yerel hukukçu görüşü"). Yerel avukat cevabı geldiyse kaleme özetini ve atıflarını işle; tarihini `dayanak` alanına yaz.
+7. Yeni bir yasal dayanak girilecekse yazmadan önce doğrula: Türkiye maddesi için `tr_mevzuat_madde_getir`; yabancı ülke için ilgili Arthur aracı (kaynak yoksa "yerel hukukçu görüşü"). Yerel avukat cevabı geldiyse kaleme özetini ve atıflarını işle; tarihini `dayanak` alanına yaz.
 
 8. Dosyayı yaz ve teyit et:
 
@@ -504,7 +504,7 @@ Her atıf değişiklikten sonra hâlâ doğru mu? Kırılanı işaretle.
 Eklenti ayarındaki her ülke/işyeri/TİS eki için:
 - Ek, değişen bölümü değiştiriyor mu?
 - Değişiklik eki eskitiyor, yanlış ya da eksik bırakıyor mu?
-- Daha önce ek gerektirmeyen bir yerde yeni ek gerekiyor mu? (Türkiye dışı ülke için kural ezberden yazılmaz; ilgili önekle ara: `eu_`, `uk_`, `de_`, `nl_`, `az_` …; listede olmayan ülke: "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al.")
+- Daha önce ek gerektirmeyen bir yerde yeni ek gerekiyor mu? (Türkiye dışı ülke için kural ezberden yazılmaz; ilgili önekle ara: `eu_`, `uk_`, `de_`, `nl_`, `az_` …; listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al.")
 - TİS'li işyerinde yeni metin TİS hükmüyle çatışıyor mu?
 
 ### 5. Söz kontrolü — İş K. m. 22
@@ -524,7 +524,7 @@ Engelleme; ama işaretle ve hangi çalışan grubunun yazılı kabulünün gerek
 - **KVKK:** değişiklik yeni bir kişisel veri işlemesi getiriyorsa aydınlatma metni güncellenir (6698 m. 10).
 - **İSG:** risk ya da çalışma yöntemi değişiyorsa çalışanlar bilgilendirilir, gerekiyorsa eğitim yenilenir (6331 m. 16, m. 17).
 
-### 7. ArthurLegal MCP (`tr_`)
+### 7. Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_madde_getir(number="4857", madde_no="22")
@@ -532,7 +532,7 @@ tr_mevzuat_madde_getir(number="6098", madde_no="399")
 tr_ictihat_ara(courts=["YARGITAYKARARI"], query="işyeri uygulaması çalışma koşulu esaslı değişiklik", date_from="2022-01-01")
 ```
 
-Atıf etiketleri: `[ArthurLegal TR — 4857 m. 22 — GG.AA.YYYY]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`.
+Atıf etiketleri: `[Arthur TR — 4857 m. 22 — GG.AA.YYYY]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`.
 
 ## Çıktı
 
@@ -608,7 +608,7 @@ Teklif mektupları çoğunlukla kalıptır; ta ki olmayana kadar. Değer üreten
 
 ### 1. Yer ve uygulanacak hukuk
 
-İş nerede yapılacak — merkezin değil, kişinin bulunduğu yer. Türkiye dışında ise: tarafların seçtiği hukuk, işçinin mutad işyeri hukukunun emredici asgari koruması saklı kalmak üzere uygulanır (MÖHUK 5718 m. 27). Yabancı ülke kuralı ezberden yazılmaz: İngiltere `uk_search_legislation(title="Employment Rights Act", type="ukpga", year="1996")`, Almanya `de_gesetz_ara`, Hollanda `nl_search_legislation`, İrlanda `ie_search_acts`, AB `eu_search_eu_law(query="transparent and predictable working conditions")`, Azerbaycan `az_search_acts(query="Əmək Məcəlləsi", types=[107])`. Listede olmayan ülke: "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al." Ayak izinde olmayan yeni bir ülke ise işaretle: "Bu ülkede ilk işe alım; teklif gitmeden önce araştırma gerekli."
+İş nerede yapılacak — merkezin değil, kişinin bulunduğu yer. Türkiye dışında ise: tarafların seçtiği hukuk, işçinin mutad işyeri hukukunun emredici asgari koruması saklı kalmak üzere uygulanır (MÖHUK 5718 m. 27). Yabancı ülke kuralı ezberden yazılmaz: İngiltere `uk_search_legislation(title="Employment Rights Act", type="ukpga", year="1996")`, Almanya `de_gesetz_ara`, Hollanda `nl_search_legislation`, İrlanda `ie_search_acts`, AB `eu_search_eu_law(query="transparent and predictable working conditions")`, Azerbaycan `az_search_acts(query="Əmək Məcəlləsi", types=[107])`. Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al." Ayak izinde olmayan yeni bir ülke ise işaretle: "Bu ülkede ilk işe alım; teklif gitmeden önce araştırma gerekli."
 
 ### 2. Sözleşme türü ve şekli (4857 s.K.)
 
@@ -671,7 +671,7 @@ Tutar içeren yükümlülükler (idari para cezaları, kota cezası) dönemsel g
 - Personel yönetmeliğine atıf varsa → yönetmelik iş sözleşmesinin eki niteliğinde; sonraki aleyhe değişiklikler m. 22 rejimine tabidir (`/employment-legal:handbook-updates`).
 - Hak ve yükümlülükleri tek metinde toplayan bütünlük hükmü.
 
-### 8. ArthurLegal MCP (`tr_`)
+### 8. Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_madde_getir(number="6098", madde_no=["420","444","445","446","447"])
@@ -681,7 +681,7 @@ tr_kurum_karari_ara(kurum="kvkk", query="işe alım aday kişisel veri")
 tr_ictihat_ara(courts=["YARGITAYKARARI"], query="rekabet yasağı cezai şart işçi aleyhine", date_from="2022-01-01")
 ```
 
-Sonuç azsa sessizce doldurma; seçenekleri sun (sorguyu genişlet / başka araç / `[web — doğrula]` / dur). Atıf etiketleri: `[ArthurLegal TR — 6098 m. 444 — GG.AA.YYYY]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`.
+Sonuç azsa sessizce doldurma; seçenekleri sun (sorguyu genişlet / başka araç / `[web — doğrula]` / dur). Atıf etiketleri: `[Arthur TR — 6098 m. 444 — GG.AA.YYYY]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`.
 
 ## Çıktı
 
@@ -1086,7 +1086,7 @@ description: >
   işverenin yurt dışında işe alımı ya da personel göndermesi, (B) yabancı işverenin
   Türkiye'de işe alımı. Yapı seçeneklerinin çerçevelenmesi (Türkiye'de ABD tarzı EOR
   yerine İş K. m. 7 sınırları), Türkiye ilk gün yükümlülükleri (sözleşme, SGK, çalışma
-  izni, KVKK aktarımı), ArthurLegal MCP ile yabancı mevzuat araması, vergi/finans/İK
+  izni, KVKK aktarımı), Arthur MCP ile yabancı mevzuat araması, vergi/finans/İK
   soruları, yerel avukat brif talebi ve kalıcı takip dosyası. /expansion-kickoff ve
   /expansion-update tarafından yüklenir; doğrudan çağrılmaz.
 user-invocable: false
@@ -1102,7 +1102,7 @@ Uygulama CLAUDE.md'sinde `## Matter workspaces` bölümüne bak. `Enabled` `✗`
 
 Sınır ötesi işe alım dağınık yürür: hukuk iş hukuku sorularını bilir ama vergi bakımından işyeri riskini bilmez; finans maliyeti bilir ama çalışma izni süresini bilmez; İK ücreti bilir ama ilk gün tescil yükümlülüklerini bilmez. Bu skill haritayı çıkarır, her paydaşa doğru soruyu taslaklar, yerel avukata brif hazırlar ve oturumlar arası süren bir takip dosyası kurar. Genişleme kararı verilmiş varsayılır; "genişlemeli miyiz?" çerçevesi değildir.
 
-**Kaynak kuralı.** Türkiye kuralları `tr_mevzuat_madde_getir` ile doğrulanmış maddelere dayanır; uygularken metni yeniden çek ve değişiklik dipnotlarını oku. Yabancı ülke kuralı **ezberden yazılmaz**: ArthurLegal MCP'nin ulaştığı ülkelerde araçla aranır; diğerlerinde "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al". Araç sonucu olsa bile her ülke için yerel avukat brifi gönderilir — uygulama bilgisi ve güncellik onunla teyit edilir.
+**Kaynak kuralı.** Türkiye kuralları `tr_mevzuat_madde_getir` ile doğrulanmış maddelere dayanır; uygularken metni yeniden çek ve değişiklik dipnotlarını oku. Yabancı ülke kuralı **ezberden yazılmaz**: Arthur MCP'nin ulaştığı ülkelerde araçla aranır; diğerlerinde "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al". Araç sonucu olsa bile her ülke için yerel avukat brifi gönderilir — uygulama bilgisi ve güncellik onunla teyit edilir.
 
 ## Bağlam ve üst başlık
 
@@ -1199,7 +1199,7 @@ Satış, iş geliştirme, müşteri yönetimi ya da şirket adına sözleşme m�
 
 **B yönünde Türk hukuku ekibi:** Adım 4B kontrol listesi.
 
-## Adım 4A — Yabancı ülke: önce ArthurLegal, sonra yerel avukat
+## Adım 4A — Yabancı ülke: önce Arthur, sonra yerel avukat
 
 | Ülke | Önek | Başlangıç çağrısı |
 |---|---|---|
@@ -1214,7 +1214,7 @@ Satış, iş geliştirme, müşteri yönetimi ya da şirket adına sözleşme m�
 | İspanya | `es_` | `es_search_legislation(query="Estatuto de los Trabajadores", only_in_force=true)` → `es_get_act_text(boe_id=...)` |
 | Japonya | `jp_` | `jp_search_laws(keyword="労働基準法")` (law_id `322AC0000000049`) → `jp_get_article(law_id="322AC0000000049", article=...)`; ayrıca `jp_search_laws(keyword="労働契約法")` |
 | Azerbaycan | `az_` | `az_search_acts(query="Əmək Məcəlləsi", types=[107])` → `az_get_act_fulltext(act_id=...)` |
-| Diğer tüm ülkeler (ABD, BAE, İsviçre, Rusya …) | — | **ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al.** (ABD için yalnız kuruluysa üçüncü taraf CourtListener bağlayıcısı.) |
+| Diğer tüm ülkeler (ABD, BAE, İsviçre, Rusya …) | — | **Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al.** (ABD için yalnız kuruluysa üçüncü taraf CourtListener bağlayıcısı.) |
 
 Kurallar: sonuç ince görünürse önce `status` çağır (yüklenmemiş kaynak ≠ boş sonuç). Dizin kapsamı yıl aralığıyla sınırlı araçlarda (`ie_`, `fi_`, `pl_search_indexed`) kapsamı rapora yaz. Aracın döndürdüğü atıf ve bağlantıyı birebir kullan; veri gelmezse "UYARI: veri çekilemedi, teyidiniz gerekli: <aracın source_url'si>". Sağlayıcı ya da grup şirketi kimliği için `gleif_search_entities(name="[tam unvan]", jurisdiction="[ISO kodu]")`.
 
@@ -1291,19 +1291,19 @@ acik_kalemler:
 
 ## Adım 6 — Çıktı
 
-> **Yargı çevresi varsayımı.** Bu plan ön görüşmedeki tek ülke ve yön içindir. Yerel iş hukuku, vergi, çalışan temsili ve veri koruma kuralları ülkeye, bölgeye, sektöre ve kişi sayısına göre değişir ve sık değişir. Yabancı ülkeye ilişkin esaslı cevap ArthurLegal araç sonucundan ve yerel avukat brifinden gelir; bu skill'in kendi bilgisinden gelmez. Plan başka ülkeye uyarlanırsa brifi yeniden gönder.
+> **Yargı çevresi varsayımı.** Bu plan ön görüşmedeki tek ülke ve yön içindir. Yerel iş hukuku, vergi, çalışan temsili ve veri koruma kuralları ülkeye, bölgeye, sektöre ve kişi sayısına göre değişir ve sık değişir. Yabancı ülkeye ilişkin esaslı cevap Arthur araç sonucundan ve yerel avukat brifinden gelir; bu skill'in kendi bilgisinden gelmez. Plan başka ülkeye uyarlanırsa brifi yeniden gönder.
 
 ```markdown
 [ÜST BAŞLIK — CLAUDE.md ## Outputs]
 ## Uluslararası Genişleme: [Ülke] ([yön]) — [Tarih]
 **İlk işe alım hedefi:** [tarih] · **12 ay:** [N] kişi · **Roller:** [liste]
-**ArthurLegal kaynağı:** [önek | yok — yerel hukukçu] · **Takip dosyası:** [yol]
+**Arthur kaynağı:** [önek | yok — yerel hukukçu] · **Takip dosyası:** [yol]
 ⚠️ İnceleyen notu: doğrulanamayan madde / çekilemeyen yabancı kaynak: [liste | yok] · tartışmalı: [liste]
 
 ### Yapı seçenekleri — [Adım 2 tablosu; B yönünde m. 7 notu; işyeri riski işareti]
 ### Uygulanacak hukuk ve yetki — [MÖHUK m. 27 / m. 44 özeti; önerilen klozun ana hatları]
 ### Kimler devreye girmeli — Vergi [N] soru · Finans/bordro [N] · İK [N] · Yerel avukat (brif aşağıda)
-### [A yönü] ArthurLegal notları + yerel avukat brifi — [çağrılar, dönen atıflar; brifin tamamı]
+### [A yönü] Arthur notları + yerel avukat brifi — [çağrılar, dönen atıflar; brifin tamamı]
 ### [B yönü] Türkiye ilk gün kontrol listesi — [Adım 4B tablosu, doğrulama tarihiyle]
 ### Açık kalemler ([N])
 | # | Kalem | Sahibi | Durum | Son tarih |
@@ -1314,10 +1314,10 @@ Kalemler kapandıkça `/employment-legal:expansion-update [ülke]` çalıştır�
 
 ## Bu skill ne yapmaz
 
-- Yabancı ülkenin iş hukuku hakkında kendi bilgisinden kural söylemez — ArthurLegal aracı ve yerel avukat brifi üzerinden gider.
+- Yabancı ülkenin iş hukuku hakkında kendi bilgisinden kural söylemez — Arthur aracı ve yerel avukat brifi üzerinden gider.
 - Yapı kararını vermez — doğru karar vericiler için çerçeveler.
 - Yerel iş sözleşmesini yazmaz — yerel avukatın yazması gerektiğini işaretler. (B yönünde Türk iş sözleşmesi için `/employment-legal:hiring-review`.)
-- Yerel avukatın yerini tutmaz — ArthurLegal'ın kaynağı olan ülkelerde de her yeni ülke yerel teyit ister.
+- Yerel avukatın yerini tutmaz — Arthur'un kaynağı olan ülkelerde de her yeni ülke yerel teyit ister.
 
 ---
 
@@ -1856,7 +1856,7 @@ Konunun çıpa maddelerini `tr_mevzuat_madde_getir` ile çek; aşağıdaki tablo
 
 Konunun mevzuatta özel karşılığı yoksa (ör. kıyafet kuralı) yalnız TBK m. 399 ölçülülük ve KVKK boyutunu kontrol et, bu adımı kısa geç.
 
-Ayak izinde Türkiye dışı ülke varsa her biri için ayrı ek gerekip gerekmediğine bak; kural ezberden yazılmaz: AB `eu_search_eu_law(query="work-life balance for parents and carers")`, İngiltere `uk_search_legislation`, Almanya `de_gesetz_ara`, Hollanda `nl_search_legislation`, Azerbaycan `az_search_acts(query="Əmək Məcəlləsi", types=[107])`. Listede olmayan ülke: "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+Ayak izinde Türkiye dışı ülke varsa her biri için ayrı ek gerekip gerekmediğine bak; kural ezberden yazılmaz: AB `eu_search_eu_law(query="work-life balance for parents and carers")`, İngiltere `uk_search_legislation`, Almanya `de_gesetz_ara`, Hollanda `nl_search_legislation`, Azerbaycan `az_search_acts(query="Əmək Məcəlləsi", types=[107])`. Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
 ### 3. Çekirdek politikayı yaz
 
@@ -1890,7 +1890,7 @@ Ekler kısa: yalnız farklı olan; çekirdeği tekrar etme. TİS'li işyerinde p
 - **KVKK:** yeni bir veri işleme getiriyorsa aydınlatma metni güncellenmeli (6698 m. 10).
 - **İSG:** risk değerlendirmesini değiştiriyorsa bilgilendirme ve eğitim (6331 m. 16, m. 17).
 
-### 6. ArthurLegal MCP (`tr_`)
+### 6. Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_madde_getir(number="6098", madde_no=["399","417"])
@@ -1900,7 +1900,7 @@ tr_kurum_karari_ara(kurum="kvkk", query="çalışan e-posta kamera izleme")
 tr_ictihat_ara(courts=["YARGITAYKARARI"], query="personel yönetmeliği esaslı değişiklik işçi aleyhine", date_from="2022-01-01")
 ```
 
-Sonuç azsa sessizce doldurma; seçenekleri sun. Atıf etiketleri: `[ArthurLegal TR — 4857 m. 22 — GG.AA.YYYY]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`.
+Sonuç azsa sessizce doldurma; seçenekleri sun. Atıf etiketleri: `[Arthur TR — 4857 m. 22 — GG.AA.YYYY]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`.
 
 ## Çıktı
 
@@ -2075,9 +2075,9 @@ Uyarılar, savunma tutanakları, performans kayıtları tutarlı bir hikâye anl
 
 ### 8. Yurt dışında çalışan işçi
 
-Uygulanacak hukuk: tarafların seçtiği hukuk, işçinin mutad işyeri hukukunun emredici asgari koruması saklı kalmak üzere (MÖHUK 5718 m. 27). Yabancı kural ezberden yazılmaz: AB `eu_search_eu_law(query="collective redundancies")`; İngiltere `uk_search_legislation`; Almanya `de_gesetz_ara`; Azerbaycan `az_search_acts(query="Əmək Məcəlləsi", types=[107])`. Listede olmayan ülke: "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+Uygulanacak hukuk: tarafların seçtiği hukuk, işçinin mutad işyeri hukukunun emredici asgari koruması saklı kalmak üzere (MÖHUK 5718 m. 27). Yabancı kural ezberden yazılmaz: AB `eu_search_eu_law(query="collective redundancies")`; İngiltere `uk_search_legislation`; Almanya `de_gesetz_ara`; Azerbaycan `az_search_acts(query="Əmək Məcəlləsi", types=[107])`. Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
-### 9. ArthurLegal MCP (`tr_`)
+### 9. Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_madde_getir(number="4857", madde_no=["17","18","19","20","21","25","26"])
@@ -2088,7 +2088,7 @@ tr_ictihat_ara(courts=["YARGITAYKARARI"], query="ikale makul yarar irade fesadı
 tr_ictihat_semantik_ara(initial_keyword="savunma alınmadan fesih", query="iş güvencesi dışındaki işçide savunma zorunluluğu")
 ```
 
-Daire dağılımı değişebilir; sonuç ince ise `chamber` boş bırakıp tekrar dene. Dönen kararın künyesini birebir kullan; karar numarası ezberden yazılmaz. Sonuç azsa sessizce doldurma: "[araç] [N] sonuç döndü; kapsam ince. Seçenekler: (1) sorguyu genişlet, (2) başka araç, (3) web — `[web — doğrula]` etiketiyle, (4) burada dur ve avukat teyidine işaretle." Atıf etiketi: `[ArthurLegal TR — 4857 m. X — GG.AA.YYYY]`, ezberden gelen için `[model bilgisi — doğrula]`, kullanıcıdan gelen için `[kullanıcı verdi]`.
+Daire dağılımı değişebilir; sonuç ince ise `chamber` boş bırakıp tekrar dene. Dönen kararın künyesini birebir kullan; karar numarası ezberden yazılmaz. Sonuç azsa sessizce doldurma: "[araç] [N] sonuç döndü; kapsam ince. Seçenekler: (1) sorguyu genişlet, (2) başka araç, (3) web — `[web — doğrula]` etiketiyle, (4) burada dur ve avukat teyidine işaretle." Atıf etiketi: `[Arthur TR — 4857 m. X — GG.AA.YYYY]`, ezberden gelen için `[model bilgisi — doğrula]`, kullanıcıdan gelen için `[kullanıcı verdi]`.
 
 ## Çıktı
 
@@ -2103,7 +2103,7 @@ Eklenti ayarında örnek fesih notu varsa onun biçimini izle; yoksa:
 - **Fesih türü:** [Geçerli m. 18 / Haklı m. 25 / Süreli m. 17 / İkale]
 - **Süre:** [6 iş günü sonu GG.AA.YYYY / işe iade başvuru penceresi] 🔴/🟠/🟡
 - **İş güvencesi:** [kapsamda / dışında — gerekçe]
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) — [madde sayısı, içtihat sayısı]; doğrulanamayan: [liste]
+- **Kaynaklar:** Arthur MCP (`tr_`) — [madde sayısı, içtihat sayısı]; doğrulanamayan: [liste]
 - **Tartışmalı noktalar:** [liste]
 - **Eskalasyon:** [yok / [isim] — hangi bayrak]
 
@@ -2251,7 +2251,7 @@ Faiz                      = ücret alacağında mevduata uygulanan en yüksek fa
 - **Değişmiş/değişen mevzuat:** madde metnindeki değişiklik notunu oku (ör. 2026 değişiklikleri) ve yürürlük tarihini yaz.
 - **Teyit edilemedi:** "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/" — tahmin etme.
 
-### 4. ArthurLegal MCP (`tr_`)
+### 4. Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_madde_getir(number="4857", madde_no=["41","63","68","69"])
@@ -2261,9 +2261,9 @@ tr_ictihat_ara(courts=["YARGITAYKARARI"], chamber="H9", query="fazla çalışma 
 tr_ictihat_semantik_ara(initial_keyword="imzalı bordro fazla mesai", query="imzalı bordroda fazla çalışma tahakkuku varsa ispat")
 ```
 
-Sonuç azsa sessizce doldurma: "[araç] [N] sonuç döndü; kapsam ince. Seçenekler: (1) sorguyu genişlet, (2) başka araç, (3) web — `[web — doğrula]` etiketiyle, (4) doğrulanmamış diye işaretle ve dur." Etiketler: `[ArthurLegal TR — 4857 m. X — GG.AA.YYYY]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`; etiketleri silme.
+Sonuç azsa sessizce doldurma: "[araç] [N] sonuç döndü; kapsam ince. Seçenekler: (1) sorguyu genişlet, (2) başka araç, (3) web — `[web — doğrula]` etiketiyle, (4) doğrulanmamış diye işaretle ve dur." Etiketler: `[Arthur TR — 4857 m. X — GG.AA.YYYY]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`; etiketleri silme.
 
-Yabancı yargı çevresi: kural ezberden verilmez. AB çalışma süresi: `eu_search_eu_law(query="organisation of working time")`; Azerbaycan: `az_search_acts(query="Əmək Məcəlləsi", types=[107])`; İngiltere: `uk_search_legislation(title="Working Time Regulations", type="uksi")`. Listede olmayan ülke: "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+Yabancı yargı çevresi: kural ezberden verilmez. AB çalışma süresi: `eu_search_eu_law(query="organisation of working time")`; Azerbaycan: `az_search_acts(query="Əmək Məcəlləsi", types=[107])`; İngiltere: `uk_search_legislation(title="Working Time Regulations", type="uksi")`. Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
 ## Çıktı
 
@@ -2381,7 +2381,7 @@ Bağımlılığın ölçütleri (talimat altında çalışma, işverenin iş org
 
 Vergi boyutu (ücret – serbest meslek kazancı) → `/tax-legal` skill'lerine yönlendir; madde numarası ezberden verilmez.
 
-Sonuç azsa sessizce doldurma: "[araç] [N] sonuç döndü; kapsam ince. Seçenekler: (1) sorguyu genişlet, (2) başka araç, (3) web — `[web — doğrula]`, (4) doğrulanmamış diye işaretle ve dur." Her atıf etiketli: `[ArthurLegal TR — 6098 m. 393 — GG.AA.YYYY]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`.
+Sonuç azsa sessizce doldurma: "[araç] [N] sonuç döndü; kapsam ince. Seçenekler: (1) sorguyu genişlet, (2) başka araç, (3) web — `[web — doğrula]`, (4) doğrulanmamış diye işaretle ve dur." Her atıf etiketli: `[Arthur TR — 6098 m. 393 — GG.AA.YYYY]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`.
 
 ### 3. Ölçütleri olgulara uygula
 
@@ -2433,9 +2433,9 @@ Türkiye'de sık görülen 🔴 kalıplar: eski işçinin "danışman" ya da alt
 
 ### 5. Yurt dışında yapılacak iş
 
-Uygulanacak hukuk MÖHUK 5718 m. 27. Yabancı ülkenin ölçütü ezberden yazılmaz: AB `eu_search_eu_law(query="improving working conditions in platform work")`; Hollanda `nl_search_legislation`; İngiltere `uk_search_legislation`; Almanya `de_gesetz_ara`; Azerbaycan `az_search_acts(query="Əmək Məcəlləsi", types=[107])`. Listede olmayan ülke: "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+Uygulanacak hukuk MÖHUK 5718 m. 27. Yabancı ülkenin ölçütü ezberden yazılmaz: AB `eu_search_eu_law(query="improving working conditions in platform work")`; Hollanda `nl_search_legislation`; İngiltere `uk_search_legislation`; Almanya `de_gesetz_ara`; Azerbaycan `az_search_acts(query="Əmək Məcəlləsi", types=[107])`. Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
-### 6. ArthurLegal MCP (`tr_`)
+### 6. Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_madde_getir(number="4857", madde_no=["2","7","8","11","14"])

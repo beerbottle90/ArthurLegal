@@ -1,7 +1,7 @@
 # İstinaf ve Temyiz Rehberi — Kanun Yolu Haritası (HMK, CMK, İYUK, İİK)
 
 > Kullanan: `hukuk-kalem:istinaf-gonderme-kontrol`, `ceza-kalem:kanun-yolu-gonderme`, `idari-kalem:kanun-yolu-gonderme`, `istinaf-hakim`, `istinaf-kalem:dosya-kabul-kontrol`, `kanun-yolu-kesinlesme-izleyici`.
-> Madde içerikleri 27.09.2026'da ArthurLegal MCP ile çekilen metne dayanır. Süre hesabı hatırlatmadır; son günü hâkim veya yazı işleri müdürü teyit eder. Tebliğ tarihi bilinmiyorsa en erken olası tarih esas alınır ve uyarı yazılır.
+> Madde içerikleri 27.09.2026'da Arthur MCP ile çekilen metne dayanır. Süre hesabı hatırlatmadır; son günü hâkim veya yazı işleri müdürü teyit eder. Tebliğ tarihi bilinmiyorsa en erken olası tarih esas alınır ve uyarı yazılır.
 
 ## Önce üç soru
 
@@ -123,4 +123,4 @@
 - [ ] Kesinleşme kaydı ve bildirimler (HMK m. 302/4-5; İYUK m. 45/6, 50/1).
 
 ---
-*Madde kontrolü (27.09.2026, ArthurLegal MCP): HMK m. 20, 168, 302, 341, 342, 343, 344, 345, 346, 347, 348, 352, 353, 355, 361, 362, 366, 367, 369, 370, 371, 373, 387, 391, 394, ek m. 1; CMK m. 142, 173, 231, 250, 252, 260, 263, 267, 268, 271, 272, 273, 276, 277, 280, 286, 288, 289, 291, 307; İYUK m. 3, 8, 20/A, 27, 45, 46, 48, 49, 50, 51, ek m. 1; İİK m. 265, 363, 364, ek m. 1; 7036 s.K. m. 7, 8; 4857 s.K. m. 20; 6502 s.K. m. 70; 6284 s.K. m. 9. AYM künyeleri madde dipnotlarından; E. 2025/124 `tr_aym_ara` ile teyit edildi.*
+*Madde kontrolü (27.09.2026, Arthur MCP): HMK m. 20, 168, 302, 341, 342, 343, 344, 345, 346, 347, 348, 352, 353, 355, 361, 362, 366, 367, 369, 370, 371, 373, 387, 391, 394, ek m. 1; CMK m. 142, 173, 231, 250, 252, 260, 263, 267, 268, 271, 272, 273, 276, 277, 280, 286, 288, 289, 291, 307; İYUK m. 3, 8, 20/A, 27, 45, 46, 48, 49, 50, 51, ek m. 1; İİK m. 265, 363, 364, ek m. 1; 7036 s.K. m. 7, 8; 4857 s.K. m. 20; 6502 s.K. m. 70; 6284 s.K. m. 9. AYM künyeleri madde dipnotlarından; E. 2025/124 `tr_aym_ara` ile teyit edildi.*

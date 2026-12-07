@@ -1,6 +1,6 @@
 # advocacy-legal-ozel-hukuk-dilekce
 
-Özel hukuk (HMK 6100) dava dilekçesi ÜRETİMİ — dava dilekçesi (m.119), cevap dilekçesi (m.129), replik/düplik, istinaf (m.341+, 2 hafta), temyiz (m.361+), ihtiyati tedbir (m.389). Görevli/yetkili mahkeme, TTK m.5/A zorunlu arabuluculuk dava şartı, zamanaşımı, deliller, emsal içtihat (ArthurLegal MCP (`tr_`)). Örnek senaryolar: EPC/vendor ticari, tazminat, alacak, tespit, iş davası (işveren), HES su/ecrimisil.
+Özel hukuk (HMK 6100) dava dilekçesi ÜRETİMİ — dava dilekçesi (m.119), cevap dilekçesi (m.129), replik/düplik, istinaf (m.341+, 2 hafta), temyiz (m.361+), ihtiyati tedbir (m.389). Görevli/yetkili mahkeme, TTK m.5/A zorunlu arabuluculuk dava şartı, zamanaşımı, deliller, emsal içtihat (Arthur MCP (`tr_`)). Örnek senaryolar: EPC/vendor ticari, tazminat, alacak, tespit, iş davası (işveren), HES su/ecrimisil.
 
 # Özel Hukuk Dilekçesi Üretimi (HMK)
 
@@ -54,7 +54,7 @@ Kalan < 5 gün → 🔴 ACİL (dış vekille derhal koordine). Süre hak düşü
 - Haksız fiil: fiilin işlendiği/zararın doğduğu yer (m.16)
 - Taşınmaz (HES/arazi/ecrimisil): taşınmazın bulunduğu yer (m.12) — **kesin yetki**
 
-`[ArthurLegal MCP (`tr_`)]` ile teyit. Yanlış görev/yetki → görevsizlik/yetkisizlik kararı + gönderme (m.20); süre korunsa da gecikme/masraf.
+`[Arthur MCP (`tr_`)]` ile teyit. Yanlış görev/yetki → görevsizlik/yetkisizlik kararı + gönderme (m.20); süre korunsa da gecikme/masraf.
 
 ## ADIM 3 — TTK m.5/A zorunlu arabuluculuk (DAVA ŞARTI)
 
@@ -79,16 +79,16 @@ Kullanıcı zamanaşımı tarihi verdiyse **önce doğrula** (no silent suppleme
 ## ADIM 5 — Vakıa + hukuki sebep + delil iskeleti
 
 - **Vakıalar:** kronolojik, somut, tarih/sayı/tutar ile. Her vakıaya bağlanacak delil.
-- **Hukuki sebepler:** ilgili TBK/TTK/HMK maddeleri — `[ArthurLegal MCP (`tr_`)]` ile metni çek.
+- **Hukuki sebepler:** ilgili TBK/TTK/HMK maddeleri — `[Arthur MCP (`tr_`)]` ile metni çek.
 - **Deliller (HMK m.119/1-f):** sözleşme, ihtarname, e-yazışma/KEP, fatura, ticari defterler (HMK m.222), tanık (m.240), bilirkişi (m.266), keşif (m.288), yemin. **Somutlaştırma yükü** (m.194) — her delili hangi vakıa için gösterdiğini belirt.
 
-## ADIM 6 — Emsal içtihat (ArthurLegal MCP (`tr_`))
+## ADIM 6 — Emsal içtihat (Arthur MCP (`tr_`))
 
 ```
 tr_ictihat_ara(query="<uyuşmazlık konusu anahtar kelimeler>",
   chamber="<ilgili Yargıtay HD, örn. 11. HD/15. HD/9. HD>", date_from="2022-01-01")
 ```
-Lehte/aleyhte eğilimi göster, dilekçeye **yalnızca çekilen** kararı işle: `[ArthurLegal TR — Yargıtay X.HD — Esas/Karar — GG.AA.YYYY]`. **Uydurma içtihat yazma.**
+Lehte/aleyhte eğilimi göster, dilekçeye **yalnızca çekilen** kararı işle: `[Arthur TR — Yargıtay X.HD — Esas/Karar — GG.AA.YYYY]`. **Uydurma içtihat yazma.**
 
 ## ADIM 7 — Dilekçe taslağı (HMK m.119 zorunlu unsurlar)
 
@@ -111,11 +111,11 @@ AÇIKLAMALAR
 [Karşı tarafın temerrüdü / ihlal / zarar — somut]
 
 HUKUKİ SEBEPLER   : TBK m. [...], TTK m. [...], HMK ve ilgili mevzuat.
-                    `[ArthurLegal TR — GG.AA.YYYY]`
+                    `[Arthur TR — GG.AA.YYYY]`
 DELİLLER          : Sözleşme (EK-...), ihtarname (EK-...), e-yazışma/KEP,
                     fatura, ticari defterler (HMK m.222), bilirkişi, tanık,
                     keşif, yemin ve her türlü yasal delil.
-EMSAL             : [ArthurLegal TR — Yargıtay X.HD — Esas/Karar — GG.AA.YYYY] (varsa)
+EMSAL             : [Arthur TR — Yargıtay X.HD — Esas/Karar — GG.AA.YYYY] (varsa)
 
 SONUÇ VE TALEP    : Yukarıda açıklanan nedenlerle;
   1. Fazlaya ilişkin haklarımız saklı kalmak kaydıyla [tutar] TL'nin
@@ -145,7 +145,7 @@ EKLER: 1. Vekaletname  2. Arabuluculuk anlaşmama tutanağı  3. Sözleşme  4. 
 # Özel Hukuk Dilekçesi — [tip] — [dosya/konu]
 
 ## ⚠️ İnceleyen notu
-- **Kaynaklar:** ArthurLegal MCP (`tr_`) [✓ N madde / ✗]; ArthurLegal MCP (`tr_`) [✓ N emsal / ✗]
+- **Kaynaklar:** Arthur MCP (`tr_`) [✓ N madde / ✗]; Arthur MCP (`tr_`) [✓ N emsal / ✗]
 - **Süre:** [dilekçe tipi] son tarih GG.AA.YYYY (kalan: N gün) 🔴/🟠/🟡
 - **Görev/yetki:** [mahkeme] — HMK m.[X] `[review]`
 - **Arabuluculuk dava şartı:** [N/A / tutanak EK-1 var / gerekli]
@@ -158,7 +158,7 @@ EKLER: 1. Vekaletname  2. Arabuluculuk anlaşmama tutanağı  3. Sözleşme  4. 
 ## Sonraki adımlar
 > 1. **Dış vekil revizesi** — ``litigation-legal-outside-counsel-brief` iş akışı (`arthurlegal-dava-ve-dilekce` becerisi, `../arthurlegal-dava-ve-dilekce/references/litigation-legal-outside-counsel-brief.md`)`
 > 2. **İhtiyati tedbir** ekle (HMK m.389) — gerekiyorsa
-> 3. **Emsal güçlendir** — ArthurLegal MCP (`tr_`)'den ek karar
+> 3. **Emsal güçlendir** — Arthur MCP (`tr_`)'den ek karar
 > 4. **Yazıhane** — süre/duruşma takvimine işle ``advocacy-legal-yazihane-asistani` iş akışı (`arthurlegal-dava-ve-dilekce` becerisi, `../arthurlegal-dava-ve-dilekce/references/advocacy-legal-yazihane-asistani.md`)`
 > 5. **Başka**
 

@@ -1,6 +1,6 @@
 # VERSION
 
-**Paket:** ArthurLegal Academician Assistant
+**Paket:** Arthur Academician Assistant
 **Sürüm:** 1.1.10
 **Tarih:** 2026-12-07
 **Hedef ortam:** Claude.ai Projects (web)
@@ -37,7 +37,7 @@ Tam iki dilli (TR + EN). Kurulum: `KURULUM.md` (TR) + `INSTALLATION.md` (EN).
 
 ## MCP bağlayıcıları
 
-ArthurLegal MCP (`tr_` Türkiye + 12 yargı çevresi + `scholar_` doktrin, auth yok) · CourtListener · Fedlex · OpenCaseLaw.ch · TR Legal MCP (isteğe bağlı)
+Arthur MCP (`tr_` Türkiye + 12 yargı çevresi + `scholar_` doktrin, auth yok) · CourtListener · Fedlex · OpenCaseLaw.ch · TR Legal MCP (isteğe bağlı)
 
 ## Anahtarsız REST
 

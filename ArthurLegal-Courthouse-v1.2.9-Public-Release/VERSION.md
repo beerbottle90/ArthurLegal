@@ -21,7 +21,7 @@
 
 **v1.2.6 — İçtihat araştırma disiplini; `tr_ictihat_ara` ilgiye göre sıralar.** Sistem talimatı (Üretim ilkeleri madde 3): soru mahkemenin kendi diliyle ve en az üç ifadeyle aranır, aksi yöndeki karar ayrıca aranır, "karar bulunamadı" denirken sorgu ve okunan aday sayısı yazılır, kıyasla varılan sonuç yerleşik içtihat gibi sunulmaz. `tr_ictihat_ara` sonuçları ilgiye göre sıralar (`sort="ilgi"`), güncel uygulama için `sort="yeni"`; `tr_ictihat_semantik_ara` keşif aracı değildir: `yargi-mcp-rehberi.md`, `mevzuat-mcp-rehberi.md`, `yargi-arastirma` kitapçığı (`emsal-tarama`).
 
-**v1.2.5 — Haftalık denetim düzeltmeleri; hesap kartlarında faiz ve işçilik alacağı.** Sistem talimatı: tapu araçları yerel kurulumda öneksizdir; ArthurMask Windows'ta ve Mac'te (Apple Silicon, macOS 14 ve sonrası) çalışır; ArthurLegal MCP 132 araç, `hesap_faiz` ve `hesap_iscilik_alacagi` eklendi. `tr_ictihat_ara` idari yargıda yalnız Danıştay kararlarını getirir; ÇED Yönetmeliği araması `types=["KKY"]` ile yapılır. Yürürlük tarihi geçen değişiklikler (CMK m. 231, HMK m. 362/1-a, 7589 sayılı Kanun) işlendi (CHANGELOG).
+**v1.2.5 — Haftalık denetim düzeltmeleri; hesap kartlarında faiz ve işçilik alacağı.** Sistem talimatı: tapu araçları yerel kurulumda öneksizdir; ArthurMask Windows'ta ve Mac'te (Apple Silicon, macOS 14 ve sonrası) çalışır; Arthur MCP 132 araç, `hesap_faiz` ve `hesap_iscilik_alacagi` eklendi. `tr_ictihat_ara` idari yargıda yalnız Danıştay kararlarını getirir; ÇED Yönetmeliği araması `types=["KKY"]` ile yapılır. Yürürlük tarihi geçen değişiklikler (CMK m. 231, HMK m. 362/1-a, 7589 sayılı Kanun) işlendi (CHANGELOG).
 
 **v1.2.4 — OpenSanctions satırı çıkarıldı.** `connector-saglik-fallback-rehberi.md`'deki OpenSanctions API satırı (anahtar ve kabuk çağrısı) kaldırıldı.
 
@@ -31,11 +31,11 @@
 
 **v1.2.1 — Madde atfı düzeltmeleri.** Laboratuvardaki madde atfı denetiminden 1.2.0'da eksik kalan düzeltmeler (damga vergisi nüsha kuralı, HMK m. 297 başlığı, kanun kısaltmaları, CMK m. 231/5-6, HMK m. 187 ve 190) ve OpenSanctions API anahtarının bağlantı rehberinden çıkarılması.
 
-**v1.2.0 — Adliye dalgası.** 12 plugin (istinaf daire ve kalemi, ortak araştırma, karar yayımı eklendi), 56 skill, 10 mahkeme türü profili, 7 izleyici, 36 referans. İçtihat künyesi doğrulaması ve karşı görüş taraması. ArthurLegal Windows kurulumunda (Setup 2.5.0) Courthouse modülü: tek dosya, masaüstünde Courthouse, Tapu ve ArthurMask simgeleri. Yazılan her kanun maddesi resmî metinden çekilip başlık ve içerikle eşleştirildi.
+**v1.2.0 — Adliye dalgası.** 12 plugin (istinaf daire ve kalemi, ortak araştırma, karar yayımı eklendi), 56 skill, 10 mahkeme türü profili, 7 izleyici, 36 referans. İçtihat künyesi doğrulaması ve karşı görüş taraması. Arthur Windows kurulumunda (Setup 2.5.0) Courthouse modülü: tek dosya, masaüstünde Courthouse, Tapu ve ArthurMask simgeleri. Yazılan her kanun maddesi resmî metinden çekilip başlık ve içerikle eşleştirildi.
 
 **v1.1.1 — Canlı veri uyarısı.** Çekilemeyen bilgi köşeli ayraçlı etiket yerine açıkça `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` ile yazılır; bağlantı resmî giriş sayfasıdır, uydurulmaz.
 
-**v1.1.0 — Tapu-kadastro.** ArthurLegal MCP'nin `tkgm_` araçları kaynak listesinde: parsel TKGM Parsel Sorgu'dan canlı gelir (bilgi amaçlı; bilirkişi raporu ve kadastro kaydı yerine geçmez). `tapu-kadastro-rehberi.md` eklendi. GİB özelge aramasındaki `phrase` süzgeci yoktu (arama metni gitmiyordu), `query` oldu. Türkiye 0.5.0.
+**v1.1.0 — Tapu-kadastro.** Arthur MCP'nin `tkgm_` araçları kaynak listesinde: parsel TKGM Parsel Sorgu'dan canlı gelir (bilgi amaçlı; bilirkişi raporu ve kadastro kaydı yerine geçmez). `tapu-kadastro-rehberi.md` eklendi. GİB özelge aramasındaki `phrase` süzgeci yoktu (arama metni gitmiyordu), `query` oldu. Türkiye 0.5.0.
 
 **v1.0.5 — Madde doğrulama kapısı.** Gerekçe, tensip zaptı ve usul belgelerinin gövdesindeki her madde numarası da atıftır: bu sohbette çekilmiş olmalı ve maddeye yüklenen içerik başlık ve metinle örtüşmeli. HMK m. 269 ile 278 bilirkişi haritası ve diğer yanlış madde atıfları resmî metne göre düzeltildi (CHANGELOG).
 
@@ -47,7 +47,7 @@
 
 > **12 plugin kurulu** (toplam 56 skill), 10 mahkeme profili, 7 izleyici, 36 referans. Tamamı yargısal/tarafsız çerçevededir.
 
-v1.0.0 — **ArthurLegal Courthouse** ilk sürüm. Türk **yargı mensubu** (mahkeme hâkimleri + mahkeme kalem memurlukları) için **yargısal / tarafsız** decision-support asistanı. Diğer ArthurLegal paketlerinden farkı: savunuculuk değil, **tarafsızlık + sıfır-halüsinasyon atıf** disiplini.
+v1.0.0 — **Arthur Courthouse** ilk sürüm. Türk **yargı mensubu** (mahkeme hâkimleri + mahkeme kalem memurlukları) için **yargısal / tarafsız** decision-support asistanı. Diğer Arthur paketlerinden farkı: savunuculuk değil, **tarafsızlık + sıfır-halüsinasyon atıf** disiplini.
 
 **Mimari:** 4 dal × 2 rol = **8 plugin** matrisi.
 

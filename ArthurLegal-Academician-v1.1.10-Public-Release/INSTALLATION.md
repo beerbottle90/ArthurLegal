@@ -1,4 +1,4 @@
-# Installation — ArthurLegal Academician Assistant v1.1.10
+# Installation — Arthur Academician Assistant v1.1.10
 
 > English installation guide. Türkçe → [KURULUM.md](KURULUM.md)
 >
@@ -17,7 +17,7 @@
 ## Step 1 — Create a Claude.ai Project
 
 1. [claude.ai](https://claude.ai) → sidebar → **Projects** → **Create Project**
-2. Name: `ArthurLegal Academician` (or your preference)
+2. Name: `Arthur Academician` (or your preference)
 3. Description: `Research & writing assistant for legal academics`
 
 ## Step 2 — Paste the system instructions
@@ -64,7 +64,7 @@ Add via Claude.ai → **Settings → Connectors**:
 
 | Server | Purpose | Required |
 |---|---|---|
-| **ArthurLegal MCP** (`arthurlegal-mcp.fly.dev/mcp`, no auth; Türkiye under the `tr_` prefix) | Turkish legislation with gerekçe, Court of Cassation / Council of State / Constitutional Court, Official Gazette, eight regulators, semantic archive; plus 12 jurisdictions and 10 scholarship indexes incl. DergiPark (`scholar_`) | Yes, for Turkish law work |
+| **Arthur MCP** (`arthurlegal-mcp.fly.dev/mcp`, no auth; Türkiye under the `tr_` prefix) | Turkish legislation with gerekçe, Court of Cassation / Council of State / Constitutional Court, Official Gazette, eight regulators, semantic archive; plus 12 jurisdictions and 10 scholarship indexes incl. DergiPark (`scholar_`) | Yes, for Turkish law work |
 | TR Legal MCP (yargi-mcp-pro, OAuth) | Only ECHR, KİK, Sayıştay, Reklam Kurulu, KDK, TBB, HSK | No |
 | **CourtListener** | US case law (comparative work) | No |
 | **Fedlex** | Swiss federal legislation | No |
@@ -86,7 +86,7 @@ instead of made up. The model can still make mistakes.
 
 > **No API key needed.** Crossref, OpenAlex, Semantic Scholar, DOAJ, ORCID and
 > HUDOC are reached over WebFetch without keys; EU law (EUR-Lex) comes through the
-> ArthurLegal MCP `eu_` tools, not WebFetch. This package embeds no API keys.
+> Arthur MCP `eu_` tools, not WebFetch. This package embeds no API keys.
 
 ## Step 6 — Try it
 

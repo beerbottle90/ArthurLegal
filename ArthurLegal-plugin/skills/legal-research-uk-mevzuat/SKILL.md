@@ -6,7 +6,7 @@ description: >
 user-invocable: true
 ---
 
-# UK Mevzuatı (ArthurLegal MCP `uk_`)
+# UK Mevzuatı (Arthur MCP `uk_`)
 
 ## Ne zaman kullanılır
 
@@ -35,7 +35,7 @@ kullanım için ayrı lisans ister). AB hukuku için → `ab-mevzuat`.
 UK'de bir hükmün kabul edilmiş ama yürürlüğe konmamış olması yaygındır.
 
 Ham API XML/Atom döndürür — JSON bekleyen bir istemciye doğrudan bağlanmaz.
-Yapılandırılmış erişim için ArthurLegal MCP `uk_` araçları kullanılır.
+Yapılandırılmış erişim için Arthur MCP `uk_` araçları kullanılır.
 
 Lisans: Open Government Licence v3.0 — atıf yükümlülüğü doğurur.
 

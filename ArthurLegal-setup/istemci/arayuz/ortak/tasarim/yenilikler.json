@@ -93,17 +93,17 @@
  "3.5.4": {
   "tr": [
    "Masa açıkken her mesaj önce masaya gelir: ister soru ister \"Proje için bir tablo hazırla\" gibi bir istek olsun, başka bir adımdan önce masada görünür.",
-   "Netleştirme soruları masada: Claude önce ArthurLegal talimatını ve hafızanızı okur, yalnız orada bulamadığını sorar. Sorular masada seçenekli kart olarak çıkar; Seçimleri gönder ya da Soruları geç ile devam edersiniz.",
+   "Netleştirme soruları masada: Claude önce Arthur talimatını ve hafızanızı okur, yalnız orada bulamadığını sorar. Sorular masada seçenekli kart olarak çıkar; Seçimleri gönder ya da Soruları geç ile devam edersiniz.",
    "Aynı kural uzak bağlantıda da geçerli: claude.ai (web ve telefon) ve ChatGPT."
   ],
   "az": [
    "Masa açıq olanda hər mesaj əvvəlcə masaya gəlir: istər sual, istər \"Proje için bir tablo hazırla\" kimi istək olsun, başqa addımdan əvvəl masada görünür.",
-   "Dəqiqləşdirmə sualları masada: Claude əvvəlcə ArthurLegal təlimatını və yaddaşınızı oxuyur, yalnız orada tapmadığını soruşur. Suallar masada seçimli kart kimi çıxır; Seçimləri göndər və ya Sualları keç ilə davam edirsiniz.",
+   "Dəqiqləşdirmə sualları masada: Claude əvvəlcə Arthur təlimatını və yaddaşınızı oxuyur, yalnız orada tapmadığını soruşur. Suallar masada seçimli kart kimi çıxır; Seçimləri göndər və ya Sualları keç ilə davam edirsiniz.",
    "Eyni qayda uzaq bağlantıda da qüvvədədir: claude.ai (veb və telefon) və ChatGPT."
   ],
   "en": [
    "With the desk open, every message reaches the desk first: a question or a request such as \"Proje için bir tablo hazırla\" appears on the desk before any other step.",
-   "Clarifying questions on the desk: Claude first reads the ArthurLegal instruction and your memory and asks only for what it could not find there. The questions appear on the desk as cards with options; continue with Send choices or Skip questions.",
+   "Clarifying questions on the desk: Claude first reads the Arthur instruction and your memory and asks only for what it could not find there. The questions appear on the desk as cards with options; continue with Send choices or Skip questions.",
    "The same rule applies on the remote connection: claude.ai (web and phone) and ChatGPT."
   ]
  },
@@ -143,20 +143,20 @@
  },
  "3.5.1": {
   "tr": [
-   "Claude Desktop yeni açıldığında ArthurLegal'in araçları Claude'a çok daha erken ulaşır: UYAP bağlantısı açılışı 25 saniye bekletiyordu, şimdi bir saniyenin altında hazır.",
-   "Masaüstü simgesi önce başlangıç sayfasını açar, masa mesajını ArthurLegal'in araçları Claude'a ulaşınca getirir; masa ilk mesajda da bu bilgisayardan açılır.",
+   "Claude Desktop yeni açıldığında Arthur'un araçları Claude'a çok daha erken ulaşır: UYAP bağlantısı açılışı 25 saniye bekletiyordu, şimdi bir saniyenin altında hazır.",
+   "Masaüstü simgesi önce başlangıç sayfasını açar, masa mesajını Arthur'un araçları Claude'a ulaşınca getirir; masa ilk mesajda da bu bilgisayardan açılır.",
    "Masa her zaman bu bilgisayardaki kurulumdan açılır: Claude Desktop yeni açıldığında masa birkaç saniyeliğine uzak bağlantıdan açılsa bile sonraki soru geçmişinizle birlikte bilgisayardaki masaya geçer.",
    "Uzak masanın Geçmiş ekranı Claude Desktop'ta \"Masayı bu bilgisayarda aç\" düğmesini her zaman gösterir; geçmişiniz tek tıkla gelir."
   ],
   "az": [
-   "Claude Desktop yenicə açılanda ArthurLegal alətləri Claude tətbiqinə xeyli tez çatır: UYAP bağlantısı açılışı 25 saniyə gözlədirdi, indi bir saniyədən az müddətdə hazırdır.",
-   "Masaüstü nişanı əvvəlcə başlanğıc səhifəsini açır, masa mesajını ArthurLegal alətləri Claude tətbiqinə çatanda gətirir; masa ilk mesajda da bu kompüterdən açılır.",
+   "Claude Desktop yenicə açılanda Arthur alətləri Claude tətbiqinə xeyli tez çatır: UYAP bağlantısı açılışı 25 saniyə gözlədirdi, indi bir saniyədən az müddətdə hazırdır.",
+   "Masaüstü nişanı əvvəlcə başlanğıc səhifəsini açır, masa mesajını Arthur alətləri Claude tətbiqinə çatanda gətirir; masa ilk mesajda da bu kompüterdən açılır.",
    "Masa həmişə bu kompüterdəki quraşdırmadan açılır: Claude Desktop yenicə açılanda masa bir neçə saniyəlik uzaq bağlantıdan açılsa belə, növbəti sual tarixçənizlə birlikdə kompüterdəki masaya keçir.",
    "Uzaq masanın Tarixçə ekranı Claude Desktop tətbiqində \"Masanı bu kompüterdə aç\" düyməsini həmişə göstərir; tarixçəniz bir kliklə gəlir."
   ],
   "en": [
-   "Right after Claude Desktop starts, ArthurLegal's tools reach Claude much sooner: the UYAP connection held startup for 25 seconds, it is now ready in under a second.",
-   "The desktop icon opens the start page first and brings the desk message once ArthurLegal's tools have reached Claude, so the desk opens from this computer from the very first message.",
+   "Right after Claude Desktop starts, Arthur's tools reach Claude much sooner: the UYAP connection held startup for 25 seconds, it is now ready in under a second.",
+   "The desktop icon opens the start page first and brings the desk message once Arthur's tools have reached Claude, so the desk opens from this computer from the very first message.",
    "The desk always opens from the installation on this computer: if it opens over the remote connection for a few seconds right after Claude Desktop starts, the next question moves to the desk on your computer, with your history.",
    "In Claude Desktop, the History screen of the remote desk always shows \"Open the desk on this computer\"; your history is one click away."
   ]
@@ -211,44 +211,44 @@
  },
  "3.4.6": {
   "tr": [
-   "ArthurLegal işe başlamadan önce sorunun alanını belirler, o alanın büro profilini okur ve işe uyan iş akışını sizin komut yazmanızı beklemeden kendisi uygular. Profil ya da iş akışı açılamazsa bunu cevabın inceleme notunda söyler.",
-   "Cevap artık kaybolmaz: ArthurLegal cevabın tamamını masaya teslim eder ve sohbete iki üç cümlelik özetini de yazar. Masa hangi pencerede açık kaldıysa cevap orada da görünür; Geçmiş ekranı bilgisayarınızdaki kaydı her pencerede gösterir."
+   "Arthur işe başlamadan önce sorunun alanını belirler, o alanın büro profilini okur ve işe uyan iş akışını sizin komut yazmanızı beklemeden kendisi uygular. Profil ya da iş akışı açılamazsa bunu cevabın inceleme notunda söyler.",
+   "Cevap artık kaybolmaz: Arthur cevabın tamamını masaya teslim eder ve sohbete iki üç cümlelik özetini de yazar. Masa hangi pencerede açık kaldıysa cevap orada da görünür; Geçmiş ekranı bilgisayarınızdaki kaydı her pencerede gösterir."
   ],
   "az": [
-   "ArthurLegal işə başlamazdan əvvəl sualın sahəsini müəyyən edir, həmin sahənin büro profilini oxuyur və işə uyğun iş axınını sizin əmr yazmağınızı gözləmədən özü tətbiq edir. Profil və ya iş axını açıla bilməsə, bunu cavabın yoxlama qeydində bildirir.",
-   "Cavab artıq itmir: ArthurLegal cavabın tamamını masaya təhvil verir və söhbətə iki üç cümləlik xülasəsini də yazır. Masa hansı pəncərədə açıq qalıbsa, cavab orada da görünür; Tarixçə ekranı kompüterinizdəki qeydi hər pəncərədə göstərir."
+   "Arthur işə başlamazdan əvvəl sualın sahəsini müəyyən edir, həmin sahənin büro profilini oxuyur və işə uyğun iş axınını sizin əmr yazmağınızı gözləmədən özü tətbiq edir. Profil və ya iş axını açıla bilməsə, bunu cavabın yoxlama qeydində bildirir.",
+   "Cavab artıq itmir: Arthur cavabın tamamını masaya təhvil verir və söhbətə iki üç cümləlik xülasəsini də yazır. Masa hansı pəncərədə açıq qalıbsa, cavab orada da görünür; Tarixçə ekranı kompüterinizdəki qeydi hər pəncərədə göstərir."
   ],
   "en": [
-   "Before it starts, ArthurLegal identifies the practice area of the question, reads that area's firm profile and applies the matching workflow without waiting for you to type a command. If a profile or workflow cannot be opened, it says so in the review note of the answer.",
-   "Answers are no longer lost: ArthurLegal delivers the full answer to the desk and also writes a two or three sentence summary in the chat. Whichever window the desk stayed open in, the answer appears there too; the History screen shows the record on your computer in every window."
+   "Before it starts, Arthur identifies the practice area of the question, reads that area's firm profile and applies the matching workflow without waiting for you to type a command. If a profile or workflow cannot be opened, it says so in the review note of the answer.",
+   "Answers are no longer lost: Arthur delivers the full answer to the desk and also writes a two or three sentence summary in the chat. Whichever window the desk stayed open in, the answer appears there too; the History screen shows the record on your computer in every window."
   ]
  },
  "3.4.5": {
   "tr": [
-   "İş akışlarında sözleşme türleri: mal alımı ve çerçeve, hizmet ve danışmanlık, eser ve inşaat, karayolu taşıma, sponsorluk, iş birliği ve mutabakat zaptı, aracılar arası iş birliği, satınalma şartnamesi, veri aktarım protokolü ve İngilizce genel koşullar. Başlat'a bastığınızda ArthurLegal o türün iskeletiyle taslak kurar, eksik bilgiyi seçenekli sorar.",
-   "Sözleşme yazım rehberi genişledi: her ticari sözleşmede kontrol edilen 19 maddelik kloz seti, iskeletler, ticari karar listesi, sık yapılan hatalar ve Word düzeni. Örnekler kalıp değildir; ArthurLegal onlardan yararlanır, birebir kopyalamaz."
+   "İş akışlarında sözleşme türleri: mal alımı ve çerçeve, hizmet ve danışmanlık, eser ve inşaat, karayolu taşıma, sponsorluk, iş birliği ve mutabakat zaptı, aracılar arası iş birliği, satınalma şartnamesi, veri aktarım protokolü ve İngilizce genel koşullar. Başlat'a bastığınızda Arthur o türün iskeletiyle taslak kurar, eksik bilgiyi seçenekli sorar.",
+   "Sözleşme yazım rehberi genişledi: her ticari sözleşmede kontrol edilen 19 maddelik kloz seti, iskeletler, ticari karar listesi, sık yapılan hatalar ve Word düzeni. Örnekler kalıp değildir; Arthur onlardan yararlanır, birebir kopyalamaz."
   ],
   "az": [
-   "İş axınlarında müqavilə növləri: mal alışı və çərçivə, xidmət və məsləhət, podrat və tikinti, avtomobil daşıması, sponsorluq, əməkdaşlıq və anlaşma memorandumu, vasitəçilər arasında əməkdaşlıq, satınalma şərtnaməsi, məlumat ötürmə protokolu və ingilis dilində ümumi şərtlər. Başlat düyməsini basdığınızda ArthurLegal həmin növün skeleti ilə layihə qurur, çatışmayan məlumatı seçimli suallarla soruşur.",
-   "Müqavilə yazma bələdçisi genişləndi: hər kommersiya müqaviləsində yoxlanan 19 maddəlik müddəa dəsti, skeletlər, kommersiya qərarları siyahısı, tez tez edilən səhvlər və Word tərtibatı. Nümunələr qəlib deyil; ArthurLegal onlardan faydalanır, olduğu kimi köçürmür."
+   "İş axınlarında müqavilə növləri: mal alışı və çərçivə, xidmət və məsləhət, podrat və tikinti, avtomobil daşıması, sponsorluq, əməkdaşlıq və anlaşma memorandumu, vasitəçilər arasında əməkdaşlıq, satınalma şərtnaməsi, məlumat ötürmə protokolu və ingilis dilində ümumi şərtlər. Başlat düyməsini basdığınızda Arthur həmin növün skeleti ilə layihə qurur, çatışmayan məlumatı seçimli suallarla soruşur.",
+   "Müqavilə yazma bələdçisi genişləndi: hər kommersiya müqaviləsində yoxlanan 19 maddəlik müddəa dəsti, skeletlər, kommersiya qərarları siyahısı, tez tez edilən səhvlər və Word tərtibatı. Nümunələr qəlib deyil; Arthur onlardan faydalanır, olduğu kimi köçürmür."
   ],
   "en": [
-   "Contract types in Workflows: goods purchase and framework, services and consultancy, works and construction, road haulage, sponsorship, cooperation agreement and MoU, broker cooperation, purchase terms, data transfer protocol and general terms in English. When you press Start, ArthurLegal drafts from that type's skeleton and asks multiple choice questions for anything missing.",
-   "A broader contract drafting guide: a 19 item clause set checked in every commercial contract, skeletons, a list of commercial decisions, common mistakes and Word layout. The examples are not templates; ArthurLegal learns from them and does not copy them."
+   "Contract types in Workflows: goods purchase and framework, services and consultancy, works and construction, road haulage, sponsorship, cooperation agreement and MoU, broker cooperation, purchase terms, data transfer protocol and general terms in English. When you press Start, Arthur drafts from that type's skeleton and asks multiple choice questions for anything missing.",
+   "A broader contract drafting guide: a 19 item clause set checked in every commercial contract, skeletons, a list of commercial decisions, common mistakes and Word layout. The examples are not templates; Arthur learns from them and does not copy them."
   ]
  },
  "3.4.4": {
   "tr": [
    "Masanın yazma kutusu Claude Desktop'ta da var: masa tam ekranken sorunuzu Sohbet ekranının altındaki kutuya yazarsınız.",
-   "Masa bilgisayarınızdaki kurulumdan açılır: simgenin Claude'a yazdığı mesaj yerel ArthurLegal sunucusunu adıyla söyler; geçmiş, Beyin, ArthurMask ve UYAP Dashboard bu masada çalışır."
+   "Masa bilgisayarınızdaki kurulumdan açılır: simgenin Claude'a yazdığı mesaj yerel Arthur sunucusunu adıyla söyler; geçmiş, Beyin, ArthurMask ve UYAP Dashboard bu masada çalışır."
   ],
   "az": [
    "Masanın yazı qutusu Claude Desktop-da da var: masa tam ekranda olarkən sualınızı Söhbət ekranının altındakı qutuya yazırsınız.",
-   "Masa kompüterinizdəki quraşdırmadan açılır: nişanın Claude-a yazdığı mesaj yerli ArthurLegal serverini adı ilə deyir; tarixçə, Beyin, ArthurMask və UYAP Dashboard bu masada işləyir."
+   "Masa kompüterinizdəki quraşdırmadan açılır: nişanın Claude-a yazdığı mesaj yerli Arthur serverini adı ilə deyir; tarixçə, Beyin, ArthurMask və UYAP Dashboard bu masada işləyir."
   ],
   "en": [
    "The desk's message box is in Claude Desktop too: while the desk is full screen you type your question in the box at the bottom of the Chat screen.",
-   "The desk opens from the installation on your computer: the icon's message to Claude names the local ArthurLegal server; history, Beyin, ArthurMask and the UYAP Dashboard work on this desk."
+   "The desk opens from the installation on your computer: the icon's message to Claude names the local Arthur server; history, Beyin, ArthurMask and the UYAP Dashboard work on this desk."
   ]
  },
  "3.4.3": {
@@ -256,19 +256,19 @@
    "Sohbet ekranı sadeleşti: yalnız sorunuz, araştırma adımları, cevap, atıf teyidi ve kaynaklar. Hızlı işler sol panelde, eski işleriniz Geçmiş'te.",
    "Aynı iş bir kez görünür: araştırma adımları cevap beklenirken ya da seçenekli sorularda alt alta tekrarlanmaz.",
    "ChatGPT'de Sohbet ekranının altında masanın kendi yazma kutusu var: sorunuzu doğrudan masadan gönderirsiniz.",
-   "ChatGPT'de masayı açan mesaj bilgisayarınızdaki ArthurLegal sunucusunu adıyla söyler; masa en yetenekli modellerde de açılır."
+   "ChatGPT'de masayı açan mesaj bilgisayarınızdaki Arthur sunucusunu adıyla söyler; masa en yetenekli modellerde de açılır."
   ],
   "az": [
    "Söhbət ekranı sadələşdi: yalnız sualınız, araşdırma addımları, cavab, istinad yoxlaması və mənbələr. Sürətli işlər sol paneldə, köhnə işləriniz Tarixçədədir.",
    "Eyni iş bir dəfə görünür: araşdırma addımları cavab gözlənilərkən və ya seçimli suallarda alt-alta təkrarlanmır.",
    "ChatGPT-də Söhbət ekranının altında masanın öz yazı qutusu var: sualınızı birbaşa masadan göndərirsiniz.",
-   "ChatGPT-də masanı açan mesaj kompüterinizdəki ArthurLegal serverini adı ilə deyir; masa ən bacarıqlı modellərdə də açılır."
+   "ChatGPT-də masanı açan mesaj kompüterinizdəki Arthur serverini adı ilə deyir; masa ən bacarıqlı modellərdə də açılır."
   ],
   "en": [
    "A simpler Chat screen: only your question, the research steps, the answer, the citation check and the sources. Quick tasks are in the left panel, your earlier work is in History.",
    "Each step appears once: research steps no longer repeat while an answer is coming or when you are asked multiple-choice questions.",
    "In ChatGPT the desk has its own message box at the bottom of the Chat screen: you send your question straight from the desk.",
-   "In ChatGPT the message that opens the desk names the ArthurLegal server on your computer, so the desk also opens with the most capable models."
+   "In ChatGPT the message that opens the desk names the Arthur server on your computer, so the desk also opens with the most capable models."
   ]
  },
  "3.4.2": {
@@ -286,7 +286,7 @@
   ],
   "en": [
    "If the package cannot be loaded, the desk shows a warning and a repair step at the top of every screen; the warning clears by itself once the package loads.",
-   "Faster first start in ChatGPT: if the remote tool list does not arrive, ArthurLegal waits at most 6 seconds and opens the desk and local tools right away; the list is saved and announced to the app when it arrives, so later starts do not wait.",
+   "Faster first start in ChatGPT: if the remote tool list does not arrive, Arthur waits at most 6 seconds and opens the desk and local tools right away; the list is saved and announced to the app when it arrives, so later starts do not wait.",
    "Research: case-law searches with apostrophes or dots (\"TBK'nin\", \"01.04.1974\") no longer fail; the Official Gazette index also lists laws.",
    "You can report a wrong or incomplete answer to ertug@datsproject.io."
   ]
@@ -297,40 +297,40 @@
    "Paket yine de yüklenemezse asistan temel kurallarla çalışır ve ilk cevabının başında onarım adımını söyler.",
    "İçtihat araması konuyla en ilgili kararı öne alır; en yeni kararlar için aynı arama tarihe göre yinelenir.",
    "Yeni araştırma kuralı: aksi yöndeki karar da aranır; \"karar bulunamadı\" denirken kaç sorgu yapıldığı yazılır; kıyasla varılan sonuç yerleşik içtihat gibi sunulmaz.",
-   "Model ve effort ekranı: künye testinin sayıları yeniden puanlamaya göre güncellendi; tavsiye değişmedi. Masa artık her yayında ArthurLegal'in sürüm numarasını taşır."
+   "Model ve effort ekranı: künye testinin sayıları yeniden puanlamaya göre güncellendi; tavsiye değişmedi. Masa artık her yayında Arthur'un sürüm numarasını taşır."
   ],
   "az": [
    "Yeniləmədən sonra görünən \"paket yok\" xətası aradan qaldırıldı: tətbiq açıq olarkən köhnə versiya qovluqları silinmir, açıq söhbətlər təlimatını itirmir.",
    "Paket yenə də yüklənməsə, köməkçi əsas qaydalarla işləyir və ilk cavabının əvvəlində düzəltmə addımını deyir.",
    "Məhkəmə təcrübəsi axtarışı mövzuya ən uyğun qərarı önə çıxarır; ən yeni qərarlar üçün eyni axtarış tarixə görə təkrarlanır.",
    "Yeni araşdırma qaydası: əks istiqamətli qərar da axtarılır; \"qərar tapılmadı\" deyiləndə neçə sorğu edildiyi yazılır; analogiya ilə gəlinən nəticə formalaşmış təcrübə kimi təqdim edilmir.",
-   "Model və effort ekranı: rekvizit testinin rəqəmləri yenidən qiymətləndirməyə görə yeniləndi; tövsiyə dəyişmədi. Masa artıq hər buraxılışda ArthurLegal-ın versiya nömrəsini daşıyır."
+   "Model və effort ekranı: rekvizit testinin rəqəmləri yenidən qiymətləndirməyə görə yeniləndi; tövsiyə dəyişmədi. Masa artıq hər buraxılışda Arthur-un versiya nömrəsini daşıyır."
   ],
   "en": [
    "Fixed the \"no package\" error seen after updates: old version folders are no longer removed while the app is open, so open chats keep their instructions.",
    "If the package still cannot be loaded, the assistant works with the core rules and tells you the repair step at the start of its first answer.",
    "Case-law search now puts the most relevant decision first; for the newest decisions the same search is repeated in date order.",
    "New research rule: the opposing decision is searched for too; \"no decision found\" states how many searches were run; a conclusion reached by analogy is not presented as settled case law.",
-   "Model and effort screen: the case citation test figures were updated after re-scoring; the recommendation is unchanged. The desk now carries ArthurLegal's version number in every release."
+   "Model and effort screen: the case citation test figures were updated after re-scoring; the recommendation is unchanged. The desk now carries Arthur's version number in every release."
   ]
  },
  "3.4.0": {
   "tr": [
-   "ArthurLegal artık ChatGPT masaüstü uygulamasında da çalışır: kurulumda Claude Desktop, ChatGPT ya da ikisini seçin.",
+   "Arthur artık ChatGPT masaüstü uygulamasında da çalışır: kurulumda Claude Desktop, ChatGPT ya da ikisini seçin.",
    "ChatGPT'de masa yan panelde açılır: soru, her araç adımı ve atıfları resmî metinden teyitli cevap aynı masada.",
    "Kural becerisi ve 11 iş alanı becerisi ChatGPT'ye kendiliğinden kurulur ve her güncellemede yenilenir.",
    "İkisini de seçtiyseniz başlangıç sayfasındaki düğmeyle masayı istediğiniz uygulamada açın.",
    "ChatGPT modelleriyle henüz ölçüm yapmadık; en yetenekli güncel modeli seçmenizi tavsiye ederiz, bağlayıcı değildir."
   ],
   "az": [
-   "ArthurLegal artıq ChatGPT masaüstü tətbiqində də işləyir: quraşdırmada Claude Desktop, ChatGPT və ya hər ikisini seçin.",
+   "Arthur artıq ChatGPT masaüstü tətbiqində də işləyir: quraşdırmada Claude Desktop, ChatGPT və ya hər ikisini seçin.",
    "ChatGPT-də masa yan paneldə açılır: sual, hər alət addımı və istinadları rəsmi mətnlə yoxlanmış cavab eyni masada.",
    "Qayda bacarığı və 11 iş sahəsi bacarığı ChatGPT-yə avtomatik quraşdırılır və hər yeniləmədə təzələnir.",
    "Hər ikisini seçmisinizsə, başlanğıc səhifəsindəki düymə ilə masanı istədiyiniz tətbiqdə açın.",
    "ChatGPT modelləri ilə hələ ölçmə aparmamışıq; ən bacarıqlı cari modeli seçməyinizi tövsiyə edirik, məcburi deyil."
   ],
   "en": [
-   "ArthurLegal now works in the ChatGPT desktop app too: choose Claude Desktop, ChatGPT or both during setup.",
+   "Arthur now works in the ChatGPT desktop app too: choose Claude Desktop, ChatGPT or both during setup.",
    "In ChatGPT the desk opens in the side panel: the question, every tool step and the answer with citations checked against the official text, on one desk.",
    "The rules skill and the 11 practice-area skills are installed in ChatGPT automatically and refreshed with every update.",
    "If you chose both, open the desk in the app you want with the buttons on the start page.",

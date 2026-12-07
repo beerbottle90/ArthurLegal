@@ -276,7 +276,7 @@ Süre aşımı veya kesin karar nedeniyle istinaf dilekçesinin reddi ilk derece
 - [ ] **Dizi listesi:** dilekçeler verildikten veya süreler geçtikten sonra dosya dizi listesine bağlı olarak gönderilir (m. 347/3); gerekçeli karar, tebliğ mazbataları, ekler, bilirkişi raporları, tedbir dosyası
 - [ ] **Adli tatil:** istinaf ve cevap dilekçelerinin alınması, her türlü tebligat ve dosyanın bölge adliye mahkemesine gönderilmesi adli tatilde de yapılır (m. 103/3)
 
-> Not: Anayasa Mahkemesi, istinaf dilekçesine cevap süresi dolmadan dosyanın gönderilmesini ve dairenin bu süre dolmadan kesin karar vermesini silahların eşitliği ve çelişmeli yargılama ilkelerinin ihlali saymıştır `[ArthurLegal TR — AYM — B. No: 2017/18458 — 10.02.2021]` (27.09.2026'da çekildi; çıktıya girecekse yeniden çekilir).
+> Not: Anayasa Mahkemesi, istinaf dilekçesine cevap süresi dolmadan dosyanın gönderilmesini ve dairenin bu süre dolmadan kesin karar vermesini silahların eşitliği ve çelişmeli yargılama ilkelerinin ihlali saymıştır `[Arthur TR — AYM — B. No: 2017/18458 — 10.02.2021]` (27.09.2026'da çekildi; çıktıya girecekse yeniden çekilir).
 
 ## Çıktı yapısı
 

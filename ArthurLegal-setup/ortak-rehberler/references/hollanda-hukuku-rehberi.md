@@ -1,10 +1,10 @@
 # Hollanda Hukuku — Kullanım Rehberi (açık API yöntemi)
 
 > ✅ **Bu yargı çevresi için artık custom MCP server VAR (v1.6.0):**
-> **ArthurLegal MCP'nin `nl_` araçları** (kurulumla gelir) → `references/nl-rechtspraak-mcp-rehberi.md`. **Önce onu kullan** —
+> **Arthur MCP'nin `nl_` araçları** (kurulumla gelir) → `references/nl-rechtspraak-mcp-rehberi.md`. **Önce onu kullan** —
 > arama, atıf sözleşmesi ve statü disiplini orada hazırdır.
 >
-> Bu dosya **WebFetch yedeğidir**: ArthurLegal MCP yanıt vermezse kullanılır.
+> Bu dosya **WebFetch yedeğidir**: Arthur MCP yanıt vermezse kullanılır.
 > Yedek yol daha dar ve kırılgandır — buradan üretilen atıfa
 > **`(MCP kullanılmadı)`** kaydını düş.
 
@@ -115,7 +115,7 @@ https://data.rechtspraak.nl/Waardelijst/Instanties       ✅ 200
 
 ### Anahtar kelimeyle NL kararı bulmak gerekiyorsa
 
-Resmî açık API veremez; kelime araması ArthurLegal MCP'nin yerel indeksinde yapılır. Sıralama:
+Resmî açık API veremez; kelime araması Arthur MCP'nin yerel indeksinde yapılır. Sıralama:
 1. **`nl_search_caselaw`**: yerel indekste kelime ve kavram araması. İndeks dardır (yalnız taranan
    dönem): yanıttaki `index_coverage` alanını oku; sonuç çıkmaması kararın olmadığını göstermez.
 2. Kapsam dışıysa **konu + tarih + merci** ile daralt (`subject` + `creator` + `date`), sonra

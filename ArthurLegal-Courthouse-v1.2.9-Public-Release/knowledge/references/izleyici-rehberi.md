@@ -1,7 +1,7 @@
 # İzleyici Rehberi — Yedi İzleyicinin Ortak Çalışma Kuralları
 
 > `knowledge/agents/` altındaki izleyiciler bu kurallara göre çalışır. Her izleyicinin eşikleri, girdi alanları ve adımları kendi dosyasındadır; bu rehber ortak çerçeveyi, önerilen çalışma ritmini ve yakın yürürlük tarihlerini verir.
-> Ortak ilke: izleyiciyi kullanıcı tetikler; zamanlanmış çalışma yoktur. İzleyici UYAP'a bağlanmaz, kayıt oluşturmaz veya değiştirmez, karar vermez. Madde içerikleri 27.09.2026'da ArthurLegal MCP ile çekilen metne dayanır.
+> Ortak ilke: izleyiciyi kullanıcı tetikler; zamanlanmış çalışma yoktur. İzleyici UYAP'a bağlanmaz, kayıt oluşturmaz veya değiştirmez, karar vermez. Madde içerikleri 27.09.2026'da Arthur MCP ile çekilen metne dayanır.
 
 ## 1. Bir bakışta
 
@@ -94,4 +94,4 @@ Bu tablo `ictihat-ve-aym-izleyici` ve `mevzuat-degisiklik-izleyici` her çalış
 - Çalışma saatleri ve sorumlu personel (unvan): `[DOLDUR]`.
 
 ---
-*Madde kontrolü (27.09.2026, ArthurLegal MCP): AY m. 141, 153; HMK m. 102, 104, 139, 147, 149, 266, 274, 281, 302, 320, 345, 361, 362, 448; CMK m. 66, 102, 108, 110, 153, 157, 176, 188, 226, 231, 273, 291, 331; İYUK m. 8, 20, 45, 46, 61; İİK m. 363, 364; TCK m. 7; TMK m. 440, 444; 2797 s.K. m. 45; 2575 s.K. m. 40; 6216 s.K. m. 50; 6384 s.K. m. 8. 7589 s.K. yürürlük maddesi RG 31.07.2026/33326 metninden okundu.*
+*Madde kontrolü (27.09.2026, Arthur MCP): AY m. 141, 153; HMK m. 102, 104, 139, 147, 149, 266, 274, 281, 302, 320, 345, 361, 362, 448; CMK m. 66, 102, 108, 110, 153, 157, 176, 188, 226, 231, 273, 291, 331; İYUK m. 8, 20, 45, 46, 61; İİK m. 363, 364; TCK m. 7; TMK m. 440, 444; 2797 s.K. m. 45; 2575 s.K. m. 40; 6216 s.K. m. 50; 6384 s.K. m. 8. 7589 s.K. yürürlük maddesi RG 31.07.2026/33326 metninden okundu.*

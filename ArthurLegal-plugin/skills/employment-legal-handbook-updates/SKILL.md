@@ -50,7 +50,7 @@ Her atıf değişiklikten sonra hâlâ doğru mu? Kırılanı işaretle.
 Eklenti ayarındaki her ülke/işyeri/TİS eki için:
 - Ek, değişen bölümü değiştiriyor mu?
 - Değişiklik eki eskitiyor, yanlış ya da eksik bırakıyor mu?
-- Daha önce ek gerektirmeyen bir yerde yeni ek gerekiyor mu? (Türkiye dışı ülke için kural ezberden yazılmaz; ilgili önekle ara: `eu_`, `uk_`, `de_`, `nl_`, `az_` …; listede olmayan ülke: "ArthurLegal'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al.")
+- Daha önce ek gerektirmeyen bir yerde yeni ek gerekiyor mu? (Türkiye dışı ülke için kural ezberden yazılmaz; ilgili önekle ara: `eu_`, `uk_`, `de_`, `nl_`, `az_` …; listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al.")
 - TİS'li işyerinde yeni metin TİS hükmüyle çatışıyor mu?
 
 ### 5. Söz kontrolü — İş K. m. 22
@@ -70,7 +70,7 @@ Engelleme; ama işaretle ve hangi çalışan grubunun yazılı kabulünün gerek
 - **KVKK:** değişiklik yeni bir kişisel veri işlemesi getiriyorsa aydınlatma metni güncellenir (6698 m. 10).
 - **İSG:** risk ya da çalışma yöntemi değişiyorsa çalışanlar bilgilendirilir, gerekiyorsa eğitim yenilenir (6331 m. 16, m. 17).
 
-### 7. ArthurLegal MCP (`tr_`)
+### 7. Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_madde_getir(number="4857", madde_no="22")
@@ -78,7 +78,7 @@ tr_mevzuat_madde_getir(number="6098", madde_no="399")
 tr_ictihat_ara(courts=["YARGITAYKARARI"], query="işyeri uygulaması çalışma koşulu esaslı değişiklik", date_from="2022-01-01")
 ```
 
-Atıf etiketleri: `[ArthurLegal TR — 4857 m. 22 — GG.AA.YYYY]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`.
+Atıf etiketleri: `[Arthur TR — 4857 m. 22 — GG.AA.YYYY]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`.
 
 ## Çıktı
 

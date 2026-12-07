@@ -1,4 +1,4 @@
-"""ArthurLegal arayüzü (MCP Apps): görünümleri birleştirir, masa aracını tanımlar.
+"""Arthur arayüzü (MCP Apps): görünümleri birleştirir, masa aracını tanımlar.
 
 Uzak uç (arthurlegal-mcp) ve yerel AL sunucusu (arthurlegal-yerel) aynı modülü kullanır; ikisi de
 yalnız standart kütüphaneyle çalışır.
@@ -57,11 +57,11 @@ META = {"ui": {"csp": {"resourceDomains": ["https://unpkg.com"]}, "prefersBorder
 # ui:// adresi -> (şablon, başlık, açıklama)
 GORUNUMLER = {
     "ui://arthurlegal/madde-karti.html": ("madde-karti.html", "Mevzuat madde kartı",
-                                          "tr_mevzuat_madde_getir sonucunu ArthurLegal kartıyla gösterir."),
+                                          "tr_mevzuat_madde_getir sonucunu Arthur kartıyla gösterir."),
     "ui://arthurlegal/ictihat-karti.html": ("ictihat-karti.html", "İçtihat kartı",
                                             "tr_ictihat_ara sonucunu künyeleriyle listeler; metin kartta açılır."),
-    "ui://arthurlegal/masa.html": ("masa.html", "ArthurLegal Masası",
-                                   "ArthurLegal'in tek panelli yüzü: modüller solda, iş adımları ortada."),
+    "ui://arthurlegal/masa.html": ("masa.html", "Arthur Masası",
+                                   "Arthur'un tek panelli yüzü: modüller solda, iş adımları ortada."),
 }
 
 MASA_URI = "ui://arthurlegal/masa.html"
@@ -229,9 +229,9 @@ def dil_araci() -> Dict[str, Any]:
     sohbette masaya yeni tarayıcı deposu verir)."""
     return {
         "name": "al_dil",
-        "title": "ArthurLegal Masası dili",
+        "title": "Arthur Masası dili",
         "description": (
-            "ArthurLegal Masası'nın dilini bu bilgisayarda kalıcı olarak ayarlar ya da okur: tr (Türkçe), az "
+            "Arthur Masası'nın dilini bu bilgisayarda kalıcı olarak ayarlar ya da okur: tr (Türkçe), az "
             "(Azerbaycanca), en (İngilizce). Kullanıcı masanın sağ üstündeki bayraklardan dil seçince masa kendisi "
             "çağırır; kullanıcı masanın dilini değiştirmenizi isterse siz de çağırabilirsiniz. dil verilmezse kayıtlı "
             "dili döndürür."),
@@ -321,9 +321,9 @@ def kart_meta(arac: str) -> Optional[Dict[str, Any]]:
 # Claude Desktop'ta aynı sohbette iki masa olabilir: bilgisayardaki kurulumun (arthurlegal-yerel) ve uzak bağlayıcının
 # (arthurlegal-mcp). Beyin, ArthurMask ve UYAP yalnız yereldeki masada çalışır; açıklama Claude'u ona yönlendirir.
 MASA_ORTAM_NOTU = {
-    "masaustu": (" Bu, bilgisayardaki ArthurLegal kurulumunun masasıdır: Beyin, ArthurMask ve UYAP Dashboard burada "
+    "masaustu": (" Bu, bilgisayardaki Arthur kurulumunun masasıdır: Beyin, ArthurMask ve UYAP Dashboard burada "
                  "çalışır. Sohbette uzak arthurlegal-mcp bağlayıcısı da varsa masayı bu araçla açın."),
-    "uzak": (" Bu bilgisayarda ArthurLegal kuruluysa (sohbette arthurlegal-yerel sunucusu bağlıysa) masayı onun "
+    "uzak": (" Bu bilgisayarda Arthur kuruluysa (sohbette arthurlegal-yerel sunucusu bağlıysa) masayı onun "
              "al_masasi aracıyla açın: sorgu geçmişi, Beyin, ArthurMask ve UYAP Dashboard yalnız oradaki masada "
              "çalışır. Bu masa web ve telefon içindir; arthurlegal-yerel bağlıyken çağrılırsa masayı açmaz, sizi "
              "oradaki masaya yönlendirir."),
@@ -348,7 +348,7 @@ UZAK_ARAC_NOTU = (" Araç listenizde arthurlegal-yerel sunucusunun aynı adlı a
                   "masa bu sohbette uzak bağlantıdan açılmış olsa bile (uygulama yeni açıldığında bilgisayardaki "
                   "sunucu birkaç saniye geç gelir). Sorgu geçmişi, Beyin ve dosyalar yalnız oradaki masada kalıcıdır.")
 YONLENDIRME_NOTU = (
-    "Masa bu bağlantıdan AÇILMADI: bu bilgisayarda ArthurLegal kurulu (arthurlegal-yerel bağlı). Şimdi, kullanıcıya "
+    "Masa bu bağlantıdan AÇILMADI: bu bilgisayarda Arthur kurulu (arthurlegal-yerel bağlı). Şimdi, kullanıcıya "
     "bir şey sormadan, arthurlegal-yerel sunucusunun al_masasi aracını aynı bolum, baglayicilar ve model ile çağırın; bu "
     "sohbette al_masada_basla, araştırma araçları ve al_masaya_yaz için de arthurlegal-yerel sunucusunu kullanın. "
     "Sorgu geçmişi, Beyin, ArthurMask ve UYAP Dashboard yalnız oradaki masada çalışır. arthurlegal-yerel'in "
@@ -360,11 +360,11 @@ YONLENDIRME_NOTU = (
 # Liste yereli bağlı göstermese de uzak uç önce yereli dener: Claude araç listesinde yerel al_masasi'yi görüyorsa onu
 # çağırır, göremiyorsa (web, telefon, kurulum yok, araçlar kapalı) bu aracı uzakta_kal=true ile hemen yeniden çağırır.
 YOKLAMA_NOTU = (
-    "Masa bu bağlantıdan henüz AÇILMADI: önce bilgisayardaki ArthurLegal kurulumu denenir. Araç listenizde "
+    "Masa bu bağlantıdan henüz AÇILMADI: önce bilgisayardaki Arthur kurulumu denenir. Araç listenizde "
     "arthurlegal-yerel sunucusunun al_masasi aracı VARSA şimdi, kullanıcıya bir şey sormadan, onu aynı bolum, "
     "baglayicilar ve model ile çağırın; bu sohbette al_masada_basla, araştırma araçları ve al_masaya_yaz için de "
     "arthurlegal-yerel sunucusunu kullanın (sorgu geçmişi yalnız orada kalıcıdır). O araç araç listenizde YOKSA (web, "
-    "telefon, ArthurLegal kurulu değil ya da araçları kapalı; araçlarınız bir araç arama aracıyla sonradan yükleniyorsa, yokluğuna karar vermeden önce 'arthurlegal-yerel al_masasi' diye arayın) beklemeyin ve kullanıcıya bir şey söylemeyin: hemen bu "
+    "telefon, Arthur kurulu değil ya da araçları kapalı; araçlarınız bir araç arama aracıyla sonradan yükleniyorsa, yokluğuna karar vermeden önce 'arthurlegal-yerel al_masasi' diye arayın) beklemeyin ve kullanıcıya bir şey söylemeyin: hemen bu "
     "aracı aynı girdilerle ve uzakta_kal=true ile yeniden çağırın.")
 YEREL_KAPALI_NOTU = (
     " arthurlegal-yerel bağlı ama masa bu uzak bağlantıdan açıldı. Oradaki al_masasi aracı araç listenizde olmadığı "
@@ -394,7 +394,7 @@ def yerel_bagli(baglayicilar: Any) -> bool:
 MODEL_DUZEYLERI = ("onerilen", "yeterli", "dusuk", "bilinmiyor")
 MODEL_GIRDISI = {"type": "string", "description": (
     "Bu sohbette çalışan Claude modelinin adı, kendi bilginizde yazdığı gibi (ör. 'Claude Opus 5.5'). Masa "
-    "kullanıcıya ArthurLegal'in önerdiği modelle çalışıp çalışmadığını gösterir. Bilmiyorsanız boş bırakın, "
+    "kullanıcıya Arthur'un önerdiği modelle çalışıp çalışmadığını gösterir. Bilmiyorsanız boş bırakın, "
     "tahmin etmeyin.")}
 _MODEL_ONERISI: Optional[Dict[str, Any]] = None
 # Masa üç dillidir. Claude kullanıcının yazdığı dili bildirir; masa o dilde açılır, kullanıcı sağ üstten değiştirir.
@@ -443,7 +443,7 @@ def model_notu(model: Dict[str, str]) -> str:
             "hatırlar, bir kez seçmek yeter. İşi bu yüzden reddetmeyin ya da ertelemeyin; süreyi ve başvuru yolunu "
             "yazmadan önce ilgili maddeyi resmî metinden okuyun."
             % (model.get("ad") or "önerilenin altında bir model",
-               aile.get("uyari") or "ArthurLegal'in ölçümünde bu model sınıfı zor sorularda daha çok ağır hata yaptı",
+               aile.get("uyari") or "Arthur'un ölçümünde bu model sınıfı zor sorularda daha çok ağır hata yaptı",
                _onerilen_metni()))
 
 
@@ -451,7 +451,7 @@ def model_kurali() -> str:
     """Sunucu talimatına eklenen kısa kural (masa açılmayan sohbetler ve klasik arayüz için)."""
     o = model_onerisi()
     dusuk = ", ".join(a["ad"].split()[0] for a in o["aileler"] if a["duzey"] == "dusuk")
-    return ("MODEL. ArthurLegal'in ölçüme dayalı tavsiyesi (bağlayıcı değildir): %s. %s ile çalışıyorsanız ilk "
+    return ("MODEL. Arthur'un ölçüme dayalı tavsiyesi (bağlayıcı değildir): %s. %s ile çalışıyorsanız ilk "
             "cevabınızda bir kez, tek cümleyle söyleyin (kullanıcı yazma kutusundaki model menüsünden "
             "değiştirebilir; Claude seçimi hatırlar), sonra işe devam edin; işi bu yüzden reddetmeyin. "
             "Effort'u göremezsiniz, sormayın."
@@ -473,7 +473,7 @@ def masa_araci(ortam: Optional[str] = None) -> Dict[str, Any]:
         sema["properties"]["uzakta_kal"] = {
             "type": "boolean", "default": False,
             "description": ("Yalnız şu iki durumda true: arthurlegal-yerel sunucusunun al_masasi aracı araç "
-                            "listenizde yoksa (web, telefon, ArthurLegal kurulu değil ya da sunucu bağlı olsa da "
+                            "listenizde yoksa (web, telefon, Arthur kurulu değil ya da sunucu bağlı olsa da "
                             "araçları kapalı; araçlar bir arama aracıyla sonradan yükleniyorsa önce arayın) ya da "
                             "kullanıcı masayı açıkça bu uzak bağlantıdan istiyorsa. Verilmezse masa önce "
                             "bilgisayardaki kurulumdan açılmayı dener.")}
@@ -507,10 +507,10 @@ def modelsiz(tanim: Dict[str, Any]) -> Dict[str, Any]:
 def _masa_govdesi(ortam: Optional[str], teslim: str) -> Dict[str, Any]:
     return {
         "name": "al_masasi",
-        "title": "ArthurLegal Masası",
+        "title": "Arthur Masası",
         "description": (
-            "ArthurLegal Masası'nı açar: mevzuat ve atıf teyidi, içtihat, ArthurTapu, Beyin (hafıza), "
-            "ArthurMask, UYAP Dashboard, Donna ve kaynak durumu tek panelde. Kullanıcı 'ArthurLegal'i aç', "
+            "Arthur Masası'nı açar: mevzuat ve atıf teyidi, içtihat, ArthurTapu, Beyin (hafıza), "
+            "ArthurMask, UYAP Dashboard, Donna ve kaynak durumu tek panelde. Kullanıcı 'Arthur'u aç', "
             "'masayı aç', 'AL Masası' ya da bir modülün adını söyleyip onu açmak istediğinde çağırın. "
             "bolum ile belirli bir ekranda açılır. Her açılışta baglayicilar'ı doldurun: masa MCP'ler ve Donna "
             "ekranlarında kullanıcının bağlı sunucularını gösterir ve bunu yalnız sizden öğrenebilir."
@@ -589,7 +589,7 @@ DOSYA_KURALI = ("Kullanıcı dosya isterse (Word, Excel, CSV) içeriğini al_mas
 # gördü, masa boş kaldı; ölçümde (T008 tur 1) Opus önce hafızaya ve geçmişe baktı. Kural her yerde bu cümledir:
 # sunucu talimatları, al_masasi tanımı ve notu, al_masada_basla tanımı ve iki notu, masa.html'in notu (TESLIM_NOTU).
 ILK_ARAC_KURALI = (
-    "Bu sohbette ArthurLegal Masası açıldıysa (al_masasi çağrıldıysa) kullanıcının her mesajında, soru işareti olmasa da "
+    "Bu sohbette Arthur Masası açıldıysa (al_masasi çağrıldıysa) kullanıcının her mesajında, soru işareti olmasa da "
     "(soru, tablo ya da belge hazırlama gibi bir istek, devam sorusu, netleştirme sorusuna verilen cevap), ilk araç "
     "çağrınız al_masada_basla olur: arthurlegal_talimat, hafiza_baslangic, al_gecmis, araştırma araçları ve arthur-uyap, "
     "arthur-tapu, arthur-mask gibi öteki sunucuların araçlarından önce ve netleştirme sorusu sormadan önce; ondan önce "
@@ -647,7 +647,7 @@ def kurallar(ortam: Optional[str] = None) -> Dict[str, str]:
 # kapatılamaz bir uyarı ve onarım adımlarını gösterir. Olayda paket hiç yüklenmemişti, asistan iki hafta çekirdek
 # kurallarla çalıştı ve kimse fark etmedi. Uzak uç bu alanı hiç vermez: onun paketi yoktur.
 PAKET_SORUNLARI = ("surum", "secim", "uyusmazlik")
-PAKET_NOTU = (" PAKET: bu bilgisayardaki ArthurLegal paketi yüklenemiyor; masa kullanıcıya onarım adımlarını "
+PAKET_NOTU = (" PAKET: bu bilgisayardaki Arthur paketi yüklenemiyor; masa kullanıcıya onarım adımlarını "
               "gösteriyor. Cevaptan önce arthurlegal_talimat'ı çağırın: çekirdek kuralları ve cevabın başına aynen "
               "yazılacak onarım cümlesini verir.")
 
@@ -706,7 +706,7 @@ def masa_cevabi(ortam: str, yetenekler: List[str], moduller: Dict[str, Dict[str,
         "ortam": ortam,
         "yetenekler": sorted(set(yetenekler)),
         "moduller": moduller,
-        "not": "Masa açıldı. Kullanıcı masada çalışırken yaptığı işi size ArthurLegal Masası notlarıyla bildirir.",
+        "not": "Masa açıldı. Kullanıcı masada çalışırken yaptığı işi size Arthur Masası notlarıyla bildirir.",
     }
     if ev_chatgpt(ev):
         out["ev"] = "chatgpt"
@@ -768,7 +768,7 @@ def _baslangic_tanimi(ortam: Optional[str] = None) -> Dict[str, Any]:
     k = kurallar(ortam)
     return {
         "name": "al_masada_basla",
-        "title": "Soruyu ArthurLegal Masası'na yaz",
+        "title": "Soruyu Arthur Masası'na yaz",
         "description": (
             k["ilk"] + " Masa soruyu ve 'çalışıyor'u hemen gösterir, ardından yaptığınız her araç çağrısı "
             "masada canlı bir adım olur; bundan önce yapılan adım masada görünmez. Araştırmayı bitirince cevabı "
@@ -837,7 +837,7 @@ SORU_AZAMI = 3
 # masa işi kurulumdan okur (CanliMasa) ve yalnız kendi sohbetininkini alır. Kurulum her masa açılışına bir numara verir
 # (al_masasi cevabında canli_masa); masa notunda Claude'a söyler, Claude soruyu ve cevabı o numarayla yazar.
 MASA_NO_GIRDISI = {"type": "integer", "minimum": 1, "description": (
-    "ArthurLegal Masası'nın numarası: masanın notunda (\"Bu masanın numarası N\") ya da al_masasi cevabında "
+    "Arthur Masası'nın numarası: masanın notunda (\"Bu masanın numarası N\") ya da al_masasi cevabında "
     "(canli_masa) yazıyorsa aynen yazın; yoksa vermeyin.")}
 
 
@@ -902,9 +902,9 @@ def _teslim_tanimi() -> Dict[str, Any]:
         "required": ["ad", "bicim"]}
     return {
         "name": "al_masaya_yaz",
-        "title": "Cevabı ArthurLegal Masası'na yaz",
+        "title": "Cevabı Arthur Masası'na yaz",
         "description": (
-            "ArthurLegal Masası bu sohbette açıldıysa (al_masasi çağrıldıysa) kullanıcının sorusuna verdiğiniz cevabı "
+            "Arthur Masası bu sohbette açıldıysa (al_masasi çağrıldıysa) kullanıcının sorusuna verdiğiniz cevabı "
             "masaya teslim eder. Masa cevabı Sohbet ekranında, yaptığınız adımlar ve kaynaklarla gösterir; cevaptaki "
             "kanun maddesi atıflarını resmî metinden kendisi teyit eder. Soruyu önce al_masada_basla ile yazın, "
             "araştırmayı bitirince bunu bir kez çağırın; " + SOHBET_OZETI + " Masa açılmadıysa çağırmayın, cevabı "
@@ -1023,8 +1023,8 @@ def dosya_araci(ortam: Optional[str] = None) -> Dict[str, Any]:
     islemler = ["uret"] if ortam == "uzak" else ["uret", "indir", "ac", "goster"]
     return {
         "name": "al_dosya",
-        "title": "ArthurLegal Masası dosyaları",
-        "description": ("Yalnız ArthurLegal Masası kendisi çağırır: teslim edilen dosyayı açar, klasörde gösterir ya da "
+        "title": "Arthur Masası dosyaları",
+        "description": ("Yalnız Arthur Masası kendisi çağırır: teslim edilen dosyayı açar, klasörde gösterir ya da "
                         "indirir. Siz çağırmayın; dosyayı al_masaya_yaz'ın dosyalar alanıyla teslim edin."),
         "inputSchema": {"type": "object", "properties": {
             "islem": {"type": "string", "enum": islemler},
@@ -1185,8 +1185,8 @@ def canli_araci() -> Dict[str, Any]:
     """al_masa_durumu: yalnız masa çağırır (MCP Apps görünürlüğü "app"); model listesinde görünmemelidir."""
     return {
         "name": "al_masa_durumu",
-        "title": "ArthurLegal Masası durumu",
-        "description": ("Yalnız ArthurLegal Masası kendisi çağırır: açık masa soruyu, araştırma adımlarını ve cevabı "
+        "title": "Arthur Masası durumu",
+        "description": ("Yalnız Arthur Masası kendisi çağırır: açık masa soruyu, araştırma adımlarını ve cevabı "
                         "bununla gösterir. Siz çağırmayın."),
         "inputSchema": {"type": "object", "properties": {
             "surum": {"type": "integer", "description": "Masanın bildiği son durum sürümü; aynıysa yalnız sürüm döner."}}},
@@ -1227,9 +1227,9 @@ class GecmisHatasi(ValueError):
 def gecmis_araci() -> Dict[str, Any]:
     return {
         "name": "al_gecmis",
-        "title": "ArthurLegal Masası geçmişi",
+        "title": "Arthur Masası geçmişi",
         "description": (
-            "ArthurLegal Masası'nda yapılan işlerin bu bilgisayardaki geçmişi (%d gün): mevzuat ve kurum kararı "
+            "Arthur Masası'nda yapılan işlerin bu bilgisayardaki geçmişi (%d gün): mevzuat ve kurum kararı "
             "aramaları, getirilen maddeler, içtihat aramaları, atıf teyitleri, masadan Claude'a gönderilen "
             "istekler ve masaya teslim edilen cevaplar, o anki sonuçlarıyla; ayrıca kullanıcının kaydettiği iş "
             "akışları (kategori akis: süresiz, temizle onları silmez). islem: listele (kategori, ara), getir (id), kaydet (kayit; masa "

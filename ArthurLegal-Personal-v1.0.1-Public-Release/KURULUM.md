@@ -1,4 +1,4 @@
-# ArthurLegal Personal v1.0.1 kurulumu
+# Arthur Personal v1.0.1 kurulumu
 
 > Türkçe kurulum rehberi; Azərbaycanca bölmə aşağıda. English → [INSTALLATION.md](INSTALLATION.md)
 >
@@ -6,7 +6,7 @@
 
 ## Adım 1 · Proje oluşturun
 
-[claude.ai](https://claude.ai) › **Projects** › **Create Project**. Proje adı: `ArthurLegal Bireysel`.
+[claude.ai](https://claude.ai) › **Projects** › **Create Project**. Proje adı: `Arthur Bireysel`.
 
 ## Adım 2 · Sistem talimatını yapıştırın
 
@@ -26,7 +26,7 @@ knowledge/
 
 [`knowledge/bireysel-profili.md`](knowledge/bireysel-profili.md) dosyasını yüklemeden önce `[DOLDURUN]` alanlarını kendi bilginizle doldurun.
 
-## Adım 5 · ArthurLegal MCP bağlayıcısını ekleyin
+## Adım 5 · Arthur MCP bağlayıcısını ekleyin
 
 Claude.ai › **Settings** › **Connectors** › **Add custom connector**, URL `https://arthurlegal-mcp.fly.dev/mcp` (auth yok).
 Bağlayıcı yoksa asistan madde ve karar çekemez; dayanakları `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` satırıyla işaretler.
@@ -39,7 +39,7 @@ Projede şunu yazın: *Ev sahibim kiraya yüzde 60 zam istiyor, kabul etmek zoru
 
 ## Azərbaycanca
 
-1. [claude.ai](https://claude.ai) › **Projects** › **Create Project**; ad: `ArthurLegal Fərdi`.
+1. [claude.ai](https://claude.ai) › **Projects** › **Create Project**; ad: `Arthur Fərdi`.
 2. **Set custom instructions** › [`SYSTEM_PROMPT.md`](SYSTEM_PROMPT.md) faylının hamısını yapışdırın.
 3. **Add content** › `knowledge/` qovluğundakı faylları yükləyin; əvvəlcə `bireysel-profili.md` faylında `[DOLDURUN]` sahələrini doldurun.
 4. **Settings** › **Connectors** › **Add custom connector**, URL `https://arthurlegal-mcp.fly.dev/mcp`.

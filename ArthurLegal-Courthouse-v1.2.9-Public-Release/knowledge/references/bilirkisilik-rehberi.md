@@ -1,6 +1,6 @@
 # Bilirkişi & Uzman Görüşü Rejimi — Mahkeme Pratiği Rehberi
 
-> Mevzuat (6754 / HMK / CMK) **ArthurLegal MCP (`tr_`)** ile, içtihat **ArthurLegal MCP (`tr_`)** ile çekilir.
+> Mevzuat (6754 / HMK / CMK) **Arthur MCP (`tr_`)** ile, içtihat **Arthur MCP (`tr_`)** ile çekilir.
 > ⚖️ Bu rehber **mahkeme bakışındandır:** bilirkişiye ne zaman başvurulacağı, görevlendirme/denetim ve **raporun değerlendirilmesi** (HMK m. 282 — rapor hâkimi bağlamaz). Hâkim plugin'lerinin `delil-degerlendirme` skill'ini destekler. Takdir hâkimdir.
 
 İki kurum net ayrılır:
@@ -122,10 +122,10 @@ tr_mevzuat_ara(number="6754")        # Bilirkişilik K.
 tr_mevzuat_ara(number="6100")        # HMK → m. 266-287, m. 293
 tr_mevzuat_ara(number="5271")        # CMK → m. 62-73
 # Emsal: hukuki nitelendirme yapan rapor → bozma; m. 281 itiraz; m. 293
-# ArthurLegal MCP (`tr_`) Bedesten/Emsal birleşik arama (HGK kararları yön gösterir)
+# Arthur MCP (`tr_`) Bedesten/Emsal birleşik arama (HGK kararları yön gösterir)
 ```
 
-Atıf: `[ArthurLegal TR — 6754/HMK/CMK m. XX — GG.AA.YYYY]`, `[ArthurLegal TR — kurum — Esas/Karar — GG.AA.YYYY]`.
+Atıf: `[Arthur TR — 6754/HMK/CMK m. XX — GG.AA.YYYY]`, `[Arthur TR — kurum — Esas/Karar — GG.AA.YYYY]`.
 
 ---
 
@@ -142,4 +142,4 @@ Atıf: `[ArthurLegal TR — 6754/HMK/CMK m. XX — GG.AA.YYYY]`, `[ArthurLegal T
 ## Bağlantılı referanslar
 
 - [HMK rehberi](hmk-rehberi.md) · [CMK rehberi](cmk-rehberi.md) · [İYUK rehberi](iyuk-rehberi.md) (idari yargıda bilirkişi — İYUK atfıyla HMK)
-- [Gerekçe yazım rehberi](gerekce-yazim-rehberi.md) · [ArthurLegal MCP (`tr_`)](mevzuat-mcp-rehberi.md) · [ArthurLegal MCP (`tr_`)](yargi-mcp-rehberi.md)
+- [Gerekçe yazım rehberi](gerekce-yazim-rehberi.md) · [Arthur MCP (`tr_`)](mevzuat-mcp-rehberi.md) · [Arthur MCP (`tr_`)](yargi-mcp-rehberi.md)

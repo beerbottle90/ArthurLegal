@@ -1,4 +1,4 @@
-# Atıf — ArthurLegal Claude Corporate Assistant v1.12.10
+# Atıf — Arthur Claude Corporate Assistant v1.12.10
 
 ## Yapı
 
@@ -9,7 +9,7 @@
 
 ## Türk Mevzuat & Yargı entegrasyonu
 
-Bu paketin Türk hukuku entegrasyonu **ArthurLegal MCP**'nin Türkiye backend'i
+Bu paketin Türk hukuku entegrasyonu **Arthur MCP**'nin Türkiye backend'i
 [`arthur-tr-hukuk-mcp`](https://github.com/beerbottle90/arthurlegal-mcp/tree/master/arthur-tr-hukuk-mcp) (MIT) üzerinden çalışır:
 `arthurlegal-mcp.fly.dev/mcp`, `tr_` öneki, auth yok. Yargıtay, Danıştay, BAM, yerel mahkeme,
 KYB (Bedesten), AYM, Uyuşmazlık Mahkemesi, 12 tür mevzuat, Resmî Gazete ve sekiz düzenleyici
@@ -24,15 +24,15 @@ yazılmıştır. Ayrıntı: arthur-tr-hukuk-mcp reposundaki `ATTRIBUTION.md`.
 
 **TR Legal MCP (yargi-mcp-pro)** — `yargi-mcp-pro-production.up.railway.app/mcp`, OAuth 2.0
 (WorkOS), saidsurucu'nun ücretli sunucusu — bu pakette **isteğe bağlı ikinci connector**dır ve
-yalnız ArthurLegal MCP'nin taşımadığı kaynaklar (AİHM, KİK, Sayıştay, Reklam Kurulu, KDK, TBB,
+yalnız Arthur MCP'nin taşımadığı kaynaklar (AİHM, KİK, Sayıştay, Reklam Kurulu, KDK, TBB,
 HSK) için kullanılır.
 
 - **OpenCaseLaw.ch MCP** — `mcp.opencaselaw.ch/sse`
   - İsviçre'de 1 milyonun üzerinde karar, Fedlex mevzuatı (CC0, auth yok)
 
-## Kaynak katmanı MCP sunucuları (v1.7.0–v1.5.0 — ArthurLegal MCP'nin arka uçları, auth yok)
+## Kaynak katmanı MCP sunucuları (v1.7.0–v1.5.0 — Arthur MCP'nin arka uçları, auth yok)
 
-Dördü de barındırılan ArthurLegal MCP'nin (`arthurlegal-mcp.fly.dev`) arka ucudur (`az_`, `scholar_`, `contracts_`, `de_` önekleri); public upstream
+Dördü de barındırılan Arthur MCP'nin (`arthurlegal-mcp.fly.dev`) arka ucudur (`az_`, `scholar_`, `contracts_`, `de_` önekleri); public upstream
 API'leri sarar. Kaynakları:
 [`eqanun-api`](https://github.com/beerbottle90/arthurlegal-mcp/tree/master/eqanun-api) ·
 [`lex-scholar-api`](https://github.com/beerbottle90/arthurlegal-mcp/tree/master/lex-scholar-api) ·
@@ -75,13 +75,13 @@ API'leri sarar. Kaynakları:
 - **Resmî yaptırım listeleri** (OFAC SDN, AB konsolide liste, UK OFSI, BM konsolide liste) — kamuya açık, anahtar gerekmez (WebFetch).
 - **KAP** (`kap.org.tr`) — public özel durum açıklamaları (WebFetch).
 - **e-ŞİRKET** (`e-sirket.mkk.com.tr`) — public sermaye yapısı bilgileri (WebFetch).
-- **TKGM Parsel Sorgu** (`parselsorgu.tkgm.gov.tr`) — herkese açık parsel verisi (bilgi amaçlı; malik, şerh, rehin içermez), ArthurLegal Tapu (`tkgm-mcp`, MIT) üzerinden canlı ve hız sınırlı; tasarım: `arthurlegal-mcp/tkgm-mcp/docs/MANIFESTO.md`.
+- **TKGM Parsel Sorgu** (`parselsorgu.tkgm.gov.tr`) — herkese açık parsel verisi (bilgi amaçlı; malik, şerh, rehin içermez), ArthurTapu (`tkgm-mcp`, MIT) üzerinden canlı ve hız sınırlı; tasarım: `arthurlegal-mcp/tkgm-mcp/docs/MANIFESTO.md`.
 - **OpenStreetMap Nominatim** — yer adı araması (`tkgm_yer_bul`); © OpenStreetMap katkıcıları, ODbL.
 - WebFetch kaynaklar (auth gerektirmez): legislation.gov.uk · GovInfo · CourtListener · EUR-Lex · HUDOC · gesetze-im-internet.de · Légifrance · Normattiva · e-Gov JP · Fedlex · pravo.gov.ru · constcourt.gov.az · minenergy.gov.az · CODICES (Venice Commission) · NATLEX (ILO) · HuggingFace/twang2218 · paragraf.rs
 
 ## ArthurMask kurulum dosyası (v1.8.0)
 
-ArthurMask, ArthurLegal GitHub'daki [`arthur-mask` sürümüne](https://github.com/beerbottle90/ArthurLegal/releases/tag/arthur-mask) eklenen `ArthurMask-Kurulum.exe` kurulum
+ArthurMask, Arthur'un GitHub'daki [`arthur-mask` sürümüne](https://github.com/beerbottle90/ArthurLegal/releases/tag/arthur-mask) eklenen `ArthurMask-Kurulum.exe` kurulum
 dosyasıyla dağıtılan yerel gizlilik kapısıdır. ArthurMask'in kendisi bu paketle aynı
 **ArthurLegal Proprietary Non-Commercial License** kapsamındadır: açık kaynak, ticari olmayan kullanım; bağlayıcı metin [LICENSE](LICENSE) dosyasıdır. Kaynak kodu
 [beerbottle90/arthur-mask](https://github.com/beerbottle90/arthur-mask) adresinde incelenebilir.
@@ -156,4 +156,4 @@ Paketi kendi kurumunuza uyarladığınızda doldurduğunuz gerçek veriler **siz
 - `knowledge/agents/ip-legal__ip-renewal-watcher.md`
 - `knowledge/agents/regulatory-legal__reg-change-monitor.md`
 
-Değişikliklerin niteliği: Türkçeye çeviri, Türk hukukuna uyarlama, ArthurLegal MCP araç yönlendirmesi, yeni skill'ler ve tek kitapçık biçimine dönüştürme; ajanlarda Türkçeye yeniden yazım ve Türk hukukuna uyarlama. Diğer bütün dosyalar ArthurLegal'e özgüdür.
+Değişikliklerin niteliği: Türkçeye çeviri, Türk hukukuna uyarlama, Arthur MCP araç yönlendirmesi, yeni skill'ler ve tek kitapçık biçimine dönüştürme; ajanlarda Türkçeye yeniden yazım ve Türk hukukuna uyarlama. Diğer bütün dosyalar Arthur'a özgüdür.

@@ -30,7 +30,7 @@ Elemeye başlamadan önce şu saatleri hesapla; biri 30 gün içinde doluyorsa n
 2. **Yükseköğretim kurumu** buluşlarında 115, 116, 118 ve 119/4 uygulanmaz; buluşu yapan kuruma yazılı ve gecikmeksizin bildirir, kurum hak talep ederse başvuru yapmakla yükümlüdür (m. 121/2-3, 5). **Kamu destekli projede** buluş destek veren kuruma bildirilir; destekten yararlanan kişi bildirimden itibaren **bir yıl** içinde hak sahipliği tercihini yazılı bildirmezse kurum hak sahipliğini alabilir ve süreç bitene kadar patentlenebilirliği etkileyecek açıklama yapılamaz (m. 122/1).
 3. **Açıklama saati** — yenilik dünya çapında mutlaktır: başvuru tarihinden önce herhangi bir yerde toplumca erişilebilir hâle gelen her şey tekniğin bilinen durumudur (m. 83/2). İstisna: başvuru (ya da rüçhan) tarihinden önceki **on iki ay** içinde buluşu yapanın kendisinin, bir patent merciinin (sayılan hâllerde) ya da buluşu yapandan bilgi edinen üçüncü kişinin açıklaması patent/faydalı model verilmesini etkilemez; şartları ileri süren ispat eder (m. 84/1, 4).
 4. **Rüçhan saati** — Türkiye'deki ya da Paris/DTÖ ülkesindeki ilk başvurudan itibaren **on iki ay** içinde aynı buluş için rüçhan hakkı (m. 93/1).
-5. **Yabancı haklar** — zararsız açıklama kuralı ülkeden ülkeye farklıdır. Örneğin Almanya'da yalnız açık kötüye kullanım ya da resmî sergide teşhir kaynaklı ve başvurudan en çok altı ay önceki açıklama dışarıda bırakılır (`de_norm_getir(kanun="PatG", norm="3")`, § 3/5). Japonya ve öneki olan öteki ülkelerde (`jp_`, `es_`, `nl_`, `pl_`, `at_`, `ie_`, `fi_`, `uk_`) kuralı ulusal patent kanunundan araçla çek. Avrupa Patent Sözleşmesi, ABD ve öneki olmayan ülkeler için ArthurLegal'da kaynak yok: yabancı başvuru planı varsa herhangi bir kamuya açıklamayı "**yabancı haklar risk altında**" diye işaretle ve ilgili ülkenin patent vekiline teyit ettir.
+5. **Yabancı haklar** — zararsız açıklama kuralı ülkeden ülkeye farklıdır. Örneğin Almanya'da yalnız açık kötüye kullanım ya da resmî sergide teşhir kaynaklı ve başvurudan en çok altı ay önceki açıklama dışarıda bırakılır (`de_norm_getir(kanun="PatG", norm="3")`, § 3/5). Japonya ve öneki olan öteki ülkelerde (`jp_`, `es_`, `nl_`, `pl_`, `at_`, `ie_`, `fi_`, `uk_`) kuralı ulusal patent kanunundan araçla çek. Avrupa Patent Sözleşmesi, ABD ve öneki olmayan ülkeler için Arthur'da kaynak yok: yabancı başvuru planı varsa herhangi bir kamuya açıklamayı "**yabancı haklar risk altında**" diye işaretle ve ilgili ülkenin patent vekiline teyit ettir.
 
 ## Destination check
 
@@ -85,7 +85,7 @@ Tekniğin bilinen durumu dikkate alındığında ilgili teknik alandaki uzmana g
 - **Patent verilmeyenler (m. 82/3):** kamu düzeni/genel ahlaka aykırı buluşlar; bitki çeşitleri, hayvan ırkları ve esas olarak biyolojik üretim işlemleri (mikrobiyolojik işlemler hariç); insan ya da hayvan vücuduna uygulanacak teşhis, cerrahi ve tedavi yöntemleri — bu yöntemlerde kullanılan ürünler, özellikle madde ve terkipler hariç (m. 82/6); insan bedeni öğelerinin, gen dizisi dahil, yalnız keşfi; klonlama ve sayılan genetik işlemler.
 - 🔴: "[bilinen işi] bilgisayarda yap" ve teknik iyileştirme yok; saf iş yöntemi; tek başına algoritma; teknik araç gösterilmeden yalnız işlev ("öner, sınıflandır, tahmin et") istenen yapay zekâ buluşu; doğal korelasyon ya da doğada bulunan maddenin keşfi.
 - ✓: bilgisayarın kendisinde teknik iyileştirme (mimari, eğitim tekniği, donanım/yazılım arayüzü, güvenlik mekanizması); sonuç değil belirli teknik araç; teknik alanda (görüntü işleme, sıkıştırma, kriptografi, robotik) teknik araçla iyileştirme.
-- Yazılım ve yapay zekâda sınır çizgisinin nerede olduğu TÜRKPATENT ve EPO uygulamasına bağlıdır; ArthurLegal'da bu uygulamanın kaynağı yok → sınırdaki her şey 🟡 "**m. 82 — uzmana yönlendir**", **tartışmalı**. Almanya'da aynı "as such" yapısı: `de_norm_getir(kanun="PatG", norm="1")` (§ 1/3-4).
+- Yazılım ve yapay zekâda sınır çizgisinin nerede olduğu TÜRKPATENT ve EPO uygulamasına bağlıdır; Arthur'da bu uygulamanın kaynağı yok → sınırdaki her şey 🟡 "**m. 82 — uzmana yönlendir**", **tartışmalı**. Almanya'da aynı "as such" yapısı: `de_norm_getir(kanun="PatG", norm="1")` (§ 1/3-4).
 - **Faydalı model alternatifi:** m. 142/1 yenilik ve sanayiye uygulanabilirlik arar, buluş basamağı şartına atıf yapmaz; ama kimyasal/biyolojik maddeler ve usuller, eczacılık, biyoteknoloji ve **usuller** faydalı modelle korunmaz (m. 142/3). Süre 10 yıl (m. 101/1). Buluş basamağı zayıf bir ürün buluşunda seçenek olarak işaretle.
 
 ### Eleme 4: Kamuya açıklama ve süreler
@@ -173,7 +173,7 @@ Rol **avukat değilse** notu şununla kapat:
 
 Matter aktifse matter klasörüne (`~/.claude/plugins/config/claude-for-legal/ip-legal/matters/<matter-slug>/`), değilse practice outputs klasörüne (`~/.claude/plugins/config/claude-for-legal/ip-legal/outputs/`) yaz; yolu göster. Başvuru yapılırsa `/arthurlegal:ip-legal-portfolio --add` öner.
 
-## ArthurLegal MCP (`tr_`)
+## Arthur MCP (`tr_`)
 
 ```
 tr_mevzuat_madde_getir(number="6769", madde_no=["82","83","84","93","97","101","109","142"])
