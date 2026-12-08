@@ -3760,6 +3760,26 @@ class ChatGPTKipiTesti(unittest.TestCase):
                       "'tr_ictihat_ara' in gor, 'al_masa_durumu' in [a['name'] for a in l], isaret]))")
             self.assertEqual(self.calistir(t, claude), [None, True, True, True, True, True])
 
+    def test_tek_masa_anahtari_claudeda_gorunumu_masaya_indirir(self):
+        """T096 (08.12.2026): ARTHURLEGAL_TEK_MASA açıkken Claude'da görünümü yalnız masa araçları taşır, köprülenen
+        aracın uzak uçtan gelen masa adresi de kalkar; anahtar kapalıyken ve ChatGPT'de liste bugünküyle aynıdır."""
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            sahte_kok(t / "kok")
+            kod = ("import os; os.environ['ARTHURLEGAL_TEK_MASA'] = 'DEGER'; import arthurlegal_sunucu as s; "
+                   "u = s.Sunucu(); u.isle('initialize', {'clientInfo': {'name': 'ISTEMCI'}}); " + self.UZAK + self.LISTE +
+                   "kopru = next(a for a in l if a['name'] == 'tr_ictihat_ara'); "
+                   "print(json.dumps([gor, 'ui/resourceUri' in (kopru.get('_meta') or {}), isaret]))")
+            calis = lambda deger, istemci="claude-ai": self.calistir(
+                t, kod.replace("'DEGER'", repr(deger)).replace("ISTEMCI", istemci))
+            self.assertEqual(calis("1"), [["al_masasi"], False, True])
+            self.assertEqual(calis("teslim"), [["al_masasi", "al_masaya_yaz"], False, True])
+            bugun = calis("")
+            self.assertIn("tr_ictihat_ara", bugun[0])
+            self.assertIn("al_masada_basla", bugun[0])
+            self.assertEqual(calis("bilinmeyen")[0], bugun[0])
+            self.assertEqual(calis("1", "codex-mcp-client")[0], ["al_masasi"])
+
     def test_kurulum_ayari_ev_sahibini_belirler(self):
         with tempfile.TemporaryDirectory() as t:
             t = Path(t)

@@ -678,9 +678,44 @@ def gorunum_ev(ev):
     return getattr(al_arayuz, "CHATGPT_MASAUSTU", None) if ev == "chatgpt" else None
 
 
+# T096 (08.12.2026, ölçüm anahtarı, varsayılan kapalı). Claude Desktop'ta görünüm taşıyan her araç çağrısı masanın yeni
+# bir kopyasını açar; tam ekran en yeni kopyaya geçer ve masa baştan yüklenir (ekran gidip gelir). Anahtar açıkken
+# Claude'da da ChatGPT masaüstündeki gibi görünümü yalnız masa araçları taşır, adımlar ve cevap ekrandaki masaya
+# kurulumdan (CanliMasa, al_masa_durumu) gelir. Bedeli: masa açık değilken sohbet içi madde ve içtihat kartları çıkmaz.
+#   ARTHURLEGAL_TEK_MASA=1       yalnız al_masasi
+#   ARTHURLEGAL_TEK_MASA=teslim  al_masasi ve al_masaya_yaz
+# Boş ya da tanınmayan değer bugünkü düzendir. ChatGPT yolu bu anahtardan etkilenmez.
+TEK_MASA_ARACLARI = {"1": ("al_masasi",), "teslim": ("al_masasi", "al_masaya_yaz")}
+
+
+def tek_masa():
+    """Anahtar açıksa görünümü koruyan araç adları, kapalıysa None."""
+    return TEK_MASA_ARACLARI.get(str(os.environ.get("ARTHURLEGAL_TEK_MASA") or "").strip().lower())
+
+
 def _arac_meta(ad, ev=None):
     gev = gorunum_ev(ev)
+    if not gev:
+        tek = tek_masa()
+        if tek is not None and ad not in tek:
+            return None
     return al_arayuz.arac_meta(ad, gev) if gev else al_arayuz.arac_meta(ad)
+
+
+def _gorunumsuz(arac):
+    """Köprülenen aracın uzak uçtan gelen görünüm adresini kaldırır; ui içindeki öteki alanlar (visibility) kalır."""
+    meta = dict(arac.get("_meta") or {})
+    meta.pop("ui/resourceUri", None)
+    if isinstance(meta.get("ui"), dict):
+        ui = {k: v for k, v in meta["ui"].items() if k != "resourceUri"}
+        if ui:
+            meta["ui"] = ui
+        else:
+            meta.pop("ui")
+    arac = {k: v for k, v in arac.items() if k != "_meta"}
+    if meta:
+        arac["_meta"] = meta
+    return arac
 
 
 def masa_araclari(ev=None):
@@ -899,7 +934,8 @@ def gorunum_meta(araclar, ev=None):
     """Araçlara _meta.ui.resourceUri (al_arayuz.arac_meta): Claude'da bütün araçlar masayı açar, çünkü tam ekran
     bölmesi en son açılan görünümü gösterir ve kendi kartı olan araç masanın yerine geçerdi. Masa açıksa çağrı
     masada canlı adım olur; açık değilse aynı görünüm madde ve içtihatta kartı, ötekilerde tek satırı çizer.
-    ChatGPT'de (ev="chatgpt") araştırma araçları görünüm açmaz: adım masaya bu süreçten gelir."""
+    ChatGPT'de (ev="chatgpt") araştırma araçları görünüm açmaz: adım masaya bu süreçten gelir. Claude'da
+    ARTHURLEGAL_TEK_MASA açıksa (T096 ölçümü) aynı kural Claude'da da uygulanır."""
     if al_arayuz is None:
         return araclar
     sonuc = []
@@ -910,6 +946,8 @@ def gorunum_meta(araclar, ev=None):
             arac = {k: v for k, v in arac.items() if k != "_meta"}
             if kalan:
                 arac["_meta"] = kalan
+        elif ev != "chatgpt" and not meta and tek_masa() is not None:   # T096 anahtarı: uzak ucun masa adresi de kalkar
+            arac = _gorunumsuz(arac)
         sonuc.append({**arac, "_meta": {**(arac.get("_meta") or {}), **meta}} if meta else arac)
     return sonuc
 
