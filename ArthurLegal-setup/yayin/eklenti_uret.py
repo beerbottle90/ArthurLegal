@@ -54,35 +54,30 @@ DIZIN_DISI = "`tkgm_`, `hesap_`, `tr_resmi_gazete_ek_sayfa`, `al_masada_basla`, 
 # bağlandığı için tam uca ait cümleler burada dizine göre değiştirilir. Her kalıp metinde birebir bulunmalıdır:
 # talimat değişip kalıp tutmazsa üretim durur (dizinde olmayan aracı öğreten metin sessizce eklentiye girmesin).
 DIZIN_UYARLAMALARI: List[Tuple[str, str]] = [
-    ("`https://arthurlegal-mcp.fly.dev/mcp`, auth yok, 139 araç, 18 önek.",
-     "`%s` (bu eklentinin bağlantısı, Claude dizin profili), auth yok, %d araç, 16 önek; tam uçtaki %s bu "
-     "profilde yoktur." % (MCP_URL, DIZIN_ARAC, DIZIN_DISI)),
-    ("`tr_` 24 (bölüm 7)", "`tr_` 23 (bölüm 7; `tr_resmi_gazete_ek_sayfa` dizinde yok)"),
-    (", `tkgm_` 17 (tapu-kadastro, madde 16), `hesap_` 5 (avukatlık asgari ücreti, yargı harcı, gider avansı, faiz "
-     "dökümü, kıdem ve ihbar tazminatı); artı `status` ve Arthur Masası'nın `al_masasi`, `al_masada_basla`, "
+    ("`https://arthurlegal-mcp.fly.dev/mcp`, auth yok.",
+     "`%s` (bu eklentinin bağlantısı, Claude dizin profili), auth yok, %d araç; tam uçtaki %s bu profilde yoktur."
+     % (MCP_URL, DIZIN_ARAC, DIZIN_DISI)),
+    (", `tkgm_` (tapu-kadastro), `hesap_`; ayrıca `status` ve Arthur Masası'nın `al_masasi`, `al_masada_basla`, "
      "`al_masaya_yaz` araçları (`al_dosya`'yı masa kendisi çağırır).",
-     "; artı `status` ve Arthur Masası'nın `al_masasi` aracı (dizinde masa cevabı sohbette kalır)."),
-    ("hesabında tutarı ve oranı kendin hesaplama: `hesap_kalemleri` (işlem menüsü), `hesap_vekalet_ucreti`, "
-     "`hesap_yargi_harci`, `hesap_faiz`, `hesap_iscilik_alacagi` araçlarını kullan ve aracın tazelik satırını "
-     "(kaynak Resmî Gazete tarih ve sayısı, son kontrol) cevapta aynen yaz; durum `guncel` değilse toplamı kesin "
-     "sonuç gibi sunma.",
-     "hesabında tutarı ve oranı kendin hesaplama. Hesap kartları (`hesap_` araçları) bu eklentinin bağlantısında "
-     "yoktur: Arthur masaüstü kurulumu varsa yerel `arthurlegal-yerel` sunucusundaki `hesap_kalemleri` "
-     "(işlem menüsü), `hesap_vekalet_ucreti`, `hesap_yargi_harci`, `hesap_faiz`, `hesap_iscilik_alacagi` "
-     "araçlarını kullan ve aracın tazelik satırını (kaynak Resmî Gazete tarih ve sayısı, son kontrol) cevapta aynen "
-     "yaz; durum `guncel` değilse toplamı kesin sonuç gibi sunma. Yerel sunucu yoksa toplam verme; "
-     "`UYARI: veri çekilemedi, teyidiniz gerekli: https://www.barobirlik.org.tr/` (avukatlık ücreti) ya da "
-     "`UYARI: veri çekilemedi, teyidiniz gerekli: https://www.resmigazete.gov.tr/` (harç, faiz, tavan) yaz."),
+     "; ayrıca `status` ve Arthur Masası'nın `al_masasi` aracı (dizinde masa cevabı sohbette kalır)."),
+    ("`hesap_kalemleri` (işlem menüsü), `hesap_vekalet_ucreti`, `hesap_yargi_harci`, `hesap_faiz`, "
+     "`hesap_iscilik_alacagi` kullanılır ve aracın tazelik satırı (kaynak Resmî Gazete tarih ve sayısı, son kontrol) "
+     "cevaba aynen yazılır; durum `guncel` değilse toplam kesin sonuç gibi sunulmaz.",
+     "hesap kartları (`hesap_` araçları) bu eklentinin bağlantısında yoktur: Arthur masaüstü kurulumu varsa yerel "
+     "`arthurlegal-yerel` sunucusundaki `hesap_kalemleri` (işlem menüsü), `hesap_vekalet_ucreti`, "
+     "`hesap_yargi_harci`, `hesap_faiz`, `hesap_iscilik_alacagi` kullanılır ve aracın tazelik satırı (kaynak Resmî "
+     "Gazete tarih ve sayısı, son kontrol) cevaba aynen yazılır; durum `guncel` değilse toplam kesin sonuç gibi "
+     "sunulmaz. Yerel sunucu yoksa toplam verilmez; `UYARI: veri çekilemedi, teyidiniz gerekli: "
+     "https://www.barobirlik.org.tr/` (avukatlık ücreti) ya da `UYARI: veri çekilemedi, teyidiniz gerekli: "
+     "https://www.resmigazete.gov.tr/` (harç, faiz, tavan) yazılır."),
     ("(hesap için önce `hesap_vekalet_ucreti`)",
      "(masaüstü kurulumunda hesap için önce yerel `hesap_vekalet_ucreti`)"),
-    ("`tr_resmi_gazete_ek_sayfa` (`url`, `sayfa`: ek PDF'inin tek sayfası, tarife ve cetveller için; taranmış sayfa "
-     "görüntü döner)",
-     "`tr_resmi_gazete_ek_sayfa` (`url`, `sayfa`: ek PDF'inin tek sayfası, tarife ve cetveller için; taranmış sayfa "
-     "görüntü döner; yalnız masaüstü kurulumunun yerel sunucusunda, bu eklentide yoktur: ekin bağlantısını ver, "
-     "içeriğini yazma)"),
-    ("16. `tkgm_`: ",
-     "16. `tkgm_` (bu eklentinin bağlantısında yoktur; yalnız masaüstü kurulumunda, en baştaki eklenti farklarının "
-     "4. maddesine göre): "),
+    ("taranmış sayfa görüntü olarak döner ve tutar o görüntüden okunur.",
+     "taranmış sayfa görüntü olarak döner ve tutar o görüntüden okunur. Bu araç yalnız masaüstü kurulumunun yerel "
+     "sunucusundadır, bu eklentide yoktur: ekin bağlantısını ver, içeriğini yazma."),
+    ("`tkgm_*` (Claude Desktop yerel kurulumunda aynı adlar öneksiz)",
+     "`tkgm_*` (bu eklentinin bağlantısında yoktur; yalnız masaüstü kurulumunda, en baştaki eklenti farklarının 4. "
+     "maddesine göre)"),
 ]
 
 
