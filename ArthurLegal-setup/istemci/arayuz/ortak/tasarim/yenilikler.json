@@ -1,4 +1,15 @@
 {
+ "3.7.1": {
+  "tr": [
+   "Düzeltildi: kaynak listesi sadeleşti; yalnız metni getiren kaynaklar kaldı, masa 27 kurumu okur. Kaldırılan bir kaynak sorulursa Arthur onu okumadığını söyler."
+  ],
+  "az": [
+   "Düzəldildi: mənbə siyahısı sadələşdi; yalnız mətni gətirən mənbələr qaldı, masa 27 qurumu oxuyur. Çıxarılan mənbə soruşulsa, Arthur onu oxumadığını deyir."
+  ],
+  "en": [
+   "Fixed: the source list is simpler; only sources that bring the text remain, and the desk reads 27 institutions. If you ask about a removed source, Arthur says it does not read it."
+  ]
+ },
  "3.7.0": {
   "tr": [
    "Ürünün adı artık her yerde Arthur. Spor hukuku: TFF Tahkim Kurulu, PFDK ve AFDK kararları kesinlik notuyla; CAS ve FIBA BAT'tan yalnız sorduğunuz karar, kurumun kendi sayfasından.",

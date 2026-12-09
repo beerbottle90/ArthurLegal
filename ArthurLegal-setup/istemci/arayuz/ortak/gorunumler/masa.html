@@ -2199,33 +2199,34 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     rtuk: cevN("son 10 RTÜK kararı"), reklam_kurulu: cevN("son 10 Reklam Kurulu kararı"), tihek: cevN("son 10 TİHEK kararı"),
     aihm_ceviri: cevN("son 10 AİHM Türkçe çeviri kararı"), tbb_disiplin: cevN("son 10 TBB Disiplin Kurulu kararı"),
     hsk: cevN("HSK disiplin kararları"), etik_kurulu: cevN("son 10 Etik Kurulu kararı"), tbmm: cevN("son 10 kanun teklifi"),
-    ysk: cevN("son 10 YSK kararı"), sayistay: cevN("son 10 Sayıştay temyiz kararı"), ibk: cevN("son 10 İBK kararı"),
-    // T094: 3. dalga kurumları, KİK ve spor kurulları.
-    epdk_sicil: cevN("EPDK elektrik tedarik lisansı sicili"), titck: cevN("TİTCK son 10 genelgesi"), kgk: cevN("son 10 KGK kurul kararı"),
-    bedk: cevN("son 10 BEDK kararı"), csgb_tsg: cevN("son 10 ÇSGB toplu sözleşme görüşü"), kik: cevN("KİK kurul kararları"),
+    ysk: cevN("son 10 YSK kararı"), sayistay: cevN("son 10 Sayıştay temyiz kararı"),
+    // T094: 3. dalga kurumları ve spor kurulları (T099: karar metni getirmeyen 13 kaynak kaldırıldı).
+    titck: cevN("TİTCK son 10 genelgesi"), kgk: cevN("son 10 KGK kurul kararı"),
+    bedk: cevN("son 10 BEDK kararı"), csgb_tsg: cevN("son 10 ÇSGB toplu sözleşme görüşü"),
     tff_tahkim: cevN("TFF Tahkim Kurulu son 10 kararı"), tff_pfdk: cevN("son 10 PFDK kararı"), tff_afdk: cevN("son 10 AFDK kararı"),
-    cas: cevN("CAS son 10 kararı"), fiba_bat: cevN("FIBA BAT son 10 kararı"), fifa: cevN("FIFA kararları"), uefa: cevN("UEFA kararları"),
-    isvicre_federal: cevN("İsviçre Federal Mahkemesi kararları"), tff_uck: cevN("TFF Uyuşmazlık Çözüm Kurulu kararları"),
-    tff_etik: cevN("TFF Etik Kurulu kararları"), tff_kulup_lisans: cevN("TFF Kulüp Lisans Kurulu kararları"),
-    tff_doping: cevN("TFF Dopingle Mücadele Kurulu"), gsb_tahkim: cevN("GSB Tahkim Kurulu kararları"), wada: cevN("WADA"), tdmk: cevN("TDMK"),
+    cas: cevN("CAS son 10 kararı"), fiba_bat: cevN("FIBA BAT son 10 kararı"),
   };
   const izlemeIstegi = (k) => IZLEME_ISTEGI[k.anahtar] || `son 10 ${k.ad} kararı`;   // çözücüye Türkçe gider
   // Ekranda görünen kurum adları ve öbekler (çeviri tablosu için işaretli; adlar istek.js'te Türkçe durur).
   const KURUM_ADLARI = [cevN("EPDK"), cevN("Rekabet Kurulu"), cevN("SPK"), cevN("BDDK"), cevN("BTK"), cevN("RTÜK"),
     cevN("Reklam Kurulu"), cevN("Sigorta Tahkim Komisyonu"), cevN("GİB özelgeleri"), cevN("KVKK"), cevN("TİHEK"),
     cevN("AİHM Türkçe çevirileri"), cevN("TBB Disiplin Kurulu"), cevN("HSK"), cevN("Kamu Görevlileri Etik Kurulu"), cevN("TBMM"),
-    cevN("YSK"), cevN("Sayıştay Temyiz Kurulu"), cevN("İçtihadı birleştirme kararları"),
-    cevN("EPDK lisans sicili"), cevN("TİTCK"), cevN("KGK"), cevN("BEDK"), cevN("ÇSGB toplu sözleşme görüşleri"), cevN("KİK (Kamu İhale Kurulu)"),
+    cevN("YSK"), cevN("Sayıştay Temyiz Kurulu"),
+    cevN("TİTCK"), cevN("KGK"), cevN("BEDK"), cevN("ÇSGB toplu sözleşme görüşleri"),
     cevN("TFF Tahkim Kurulu"), cevN("TFF PFDK"), cevN("TFF AFDK"), cevN("CAS (Spor Tahkim Mahkemesi)"),
-    cevN("FIBA BAT (Basketbol Tahkim Mahkemesi)"), cevN("FIFA kurulları"), cevN("UEFA kurulları"), cevN("İsviçre Federal Mahkemesi"),
-    cevN("TFF Uyuşmazlık Çözüm Kurulu"), cevN("TFF Etik Kurulu"), cevN("TFF Kulüp Lisans Kurulu"), cevN("TFF Dopingle Mücadele Kurulu"),
-    cevN("GSB Tahkim Kurulu"), cevN("WADA"), cevN("TDMK")];
+    cevN("FIBA BAT (Basketbol Tahkim Mahkemesi)")];
+  // T099: kaldırılan kaynakların adları yalnız "Arthur bu kaynağı okumuyor" cevabında görünür (istek.js KALDIRILAN).
+  const KALDIRILAN_ADLARI = [cevN("EPDK lisans sicili"), cevN("KİK (Kamu İhale Kurulu)"), cevN("İçtihadı birleştirme kararları"),
+    cevN("FIFA kurulları"), cevN("UEFA kurulları"), cevN("İsviçre Federal Mahkemesi"), cevN("TFF Uyuşmazlık Çözüm Kurulu"),
+    cevN("TFF Etik Kurulu"), cevN("TFF Kulüp Lisans Kurulu"), cevN("TFF Dopingle Mücadele Kurulu"), cevN("GSB Tahkim Kurulu"),
+    cevN("WADA"), cevN("TDMK")];
   const KURUM_GRUPLARI = [["piyasa", cevN("Piyasa ve düzenleyici kurumlar")], ["haklar", cevN("Haklar, meslek ve disiplin")],
-    ["devlet", cevN("Yasama, seçim, denetim ve içtihadı birleştirme")], ["spor", cevN("Spor hukuku")],
+    ["devlet", cevN("Yasama, seçim ve denetim")], ["spor", cevN("Spor hukuku")],
     ["diger", cevN("Sunucuya yeni eklenen kaynaklar")]];
   const KAYNAK_TURU = { "canlı": cevN("canlı"), "canlı + yerel indeks": cevN("canlı ve yerel indeks"), "yerel indeks": cevN("yerel indeks"),
-    "canlı sicil": cevN("canlı sicil"), "yalnız bağlantı": cevN("yalnız resmî sayfa bağlantısı") };
+    "yalnız bağlantı": cevN("yalnız resmî sayfa bağlantısı") };
   void KURUM_ADLARI;
+  void KALDIRILAN_ADLARI;
   const IZLEME_KONULARI = [["", cevN("Hepsi")], ["enerji", cevN("Enerji")], ["rekabet", cevN("Rekabet")], ["vergi", cevN("Vergi")], ["icra", cevN("İcra")]];
   const izleme = { konu: "", aralik: 1 };
   const yerelGun = (geri = 0) => { const d = new Date(Date.now() - geri * 864e5); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
@@ -4072,7 +4073,8 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
       const c = ISTEK.coz(q);
       ara.disabled = true;
       try {
-        await (c.hedef === "kurum" ? kurumKararlari : mevzuatListesi)(sonuc, c, q);
+        if (c.hedef === "kaldirildi") kaldirilanKaynak(sonuc, c, q);
+        else await (c.hedef === "kurum" ? kurumKararlari : mevzuatListesi)(sonuc, c, q);
       } finally {
         ara.disabled = false;
       }
@@ -4179,17 +4181,21 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     tbmm: cevN("Kanun teklifi ve komisyon raporu yürürlükte değildir; yürürlük yalnız Resmî Gazete'den okunur."),
     aihm_ceviri: cevN("Adalet Bakanlığının Türkçe çevirisidir; bağlayıcı metin HUDOC'taki İngilizce ya da Fransızca metindir."),
     reklam_kurulu: cevN("Kurulun arama sayfası yok: toplantı bültenleri Arthur yerel indeksinde aranır; en yeni bülten indekse sonradan girer."),
-    ibk: cevN("Yalnız Resmî Gazete'de yayımlanmış içtihadı birleştirme kararları; dizin Arthur yerel indeksindedir, dizinde olmaması kararın olmadığı demek değildir."),
     hsk: cevN("Kurulun yayımladığı anonimleştirilmiş seçkidir, tam arşiv değildir."),
     etik_kurulu: cevN("Kurulun yayımladığı seçkidir, tam arşiv değildir."),
   };
 
   // Örnek konu: yalnız yerel indeksle aranan kaynak konusuz liste vermez, istek bu örnekle tamamlanır.
-  const ORNEK_KONU = { ibk: "İBK faiz", reklam_kurulu: "Reklam Kurulu aldatıcı reklam", bedk: "BEDK ticari sır" };
+  const ORNEK_KONU = { reklam_kurulu: "Reklam Kurulu aldatıcı reklam", bedk: "BEDK ticari sır" };
 
-  // Kapsam notu karar veren kaynakları sayar; yalnız bağlantı veren kaynak ayrıca söylenir, kapsam şişirilmez (T094).
+  // Kapsam notu karar veren kaynakları sayar; yalnız bağlantı veren kaynak varsa ayrıca söylenir, kapsam şişirilmez
+  // (T094). T099'dan beri yerleşik listede yalnız bağlantı veren kaynak yok: not "0 kurum için" yazmaz.
   const mevzuatKapsami = () => {
     const baglanti = ISTEK.BILGI.filter((k) => ISTEK.baglantiMi(k.anahtar)).length;
+    if (!baglanti) {
+      return ogesi("p", "kapsam-notu mevzuat-kapsami", cev("Kapsam: Türk mevzuatının tamamı (kanun, KHK, Cumhurbaşkanlığı kararname, karar, yönetmelik ve genelgeleri, tüzük, yönetmelik, tebliğ, mülga) ile {0} kaynaktan kurum ve kurul kararları. Kaynaklar canlı; yalnız yerel indeksle aranan kaynak listede işaretli.",
+        ISTEK.BILGI.length));
+    }
     return ogesi("p", "kapsam-notu mevzuat-kapsami", cev("Kapsam: Türk mevzuatının tamamı (kanun, KHK, Cumhurbaşkanlığı kararname, karar, yönetmelik ve genelgeleri, tüzük, yönetmelik, tebliğ, mülga) ile {0} kaynaktan kurum ve kurul kararları; {1} kurum için yalnız resmî sayfa bağlantısı. Kaynaklar canlı; yalnız yerel indeksle aranan kaynak listede işaretli.",
       ISTEK.BILGI.length - baglanti, baglanti));
   };
@@ -4264,28 +4270,27 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
   // Alanlar kurumdan kuruma değişir (06.12.2026 canlı cevaplardan): TİHEK baslik ve karar_no, TBB konu, esas_no ve
   // karar_tarihi, RTÜK toplantı no ve tarihi, Sayıştay tutanak tarihi ve daire, TBMM esas no ve yürürlük notu, AİHM dava
   // adı, başvuru no ve HUDOC bağlantısı, HSK ceza türü, yerel indeks sonucu ref, url ve snippet.
-  // T094: TFF tarih ve toplantı no, FIBA BAT taraflar ve sayfadaki tarih, EPDK sicilinde unvan, lisans no, durum ve il,
-  // TİTCK listelerinde ürün, firma ve etkin madde. Sicil kaydı ve TİTCK liste kaydı metin değildir: "Metni aç" yok.
+  // T094: TFF tarih ve toplantı no, FIBA BAT taraflar ve sayfadaki tarih, TİTCK listelerinde ürün, firma ve etkin madde.
+  // TİTCK liste kaydı metin değildir: "Metni aç" yok.
   function kararVerisi(kurum, r) {
     const belge = r.documents && r.documents[0] && r.documents[0].url;
     const rg = r.rg_no ? `RG ${[r.rg_date, r.rg_no].filter(Boolean).join("/")}` : "";
     const baslik = kurum === "spk" && r.bulten ? cev("SPK Bülteni {0}", r.bulten)
-      : (r.subject || r.title || r.baslik || r.konu || r.dava_adi || r.summary || r.taraflar || r.lisansSahibiUnvani || r.unvan
-        || r.sarjIstasyonuAdi || r.urun_adi || r.urun || r.ilac_adi || r.citation || "");
+      : (r.subject || r.title || r.baslik || r.konu || r.dava_adi || r.summary || r.taraflar || r.unvan
+        || r.urun_adi || r.urun || r.ilac_adi || r.citation || "");
     const ozet = r.excerpt || r.ozet || r.snippet || "";
     const kimlik = belge || r.id || r.karar_id || r.ref || r.pdf_url;
-    const kayit = kurum === "epdk_sicil" || (kurum === "titck" && !/^genelge:/.test(String(r.id || "")));
+    const kayit = kurum === "titck" && !/^genelge:/.test(String(r.id || ""));
     return {
       kurum, baslik,
       tarih: r.date || r.decision_date || r.karar_tarihi || r.toplanti_tarihi || r.tutanak_tarihi || r.baskanliga_gelis || r.tarih
-        || r.tarih_sayfada || r.lisansBaslangicTarihi || r.makam_oluru_tarihi || "",
-      no: r.decision_no || r.decision_number || r.ozelge_no || (kurum === "tbmm" ? r.esas_no : r.karar_no) || r.lisansNo || r.bayiLisansNo
-        || r.sarjIstasyonuNo || r.ruhsat_no || r.sayi || "",
+        || r.tarih_sayfada || r.makam_oluru_tarihi || "",
+      no: r.decision_no || r.decision_number || r.ozelge_no || (kurum === "tbmm" ? r.esas_no : r.karar_no) || r.ruhsat_no || r.sayi || "",
       ek: [r.decision_type, r.category, rg, r.publication_date && cev("yayım {0}", r.publication_date),
         kurum === "spk" && r.bulten && cev("haftalık bülten; Kurul kararları içinde"),
         kurum !== "tbmm" && r.esas_no && cev("E. {0}", r.esas_no), r.toplanti_no && cev("toplantı {0}", r.toplanti_no),
         r.daire && cev("{0}. Daire ilamı üzerine", r.daire), r.basvuru_no && cev("Başvuru No. {0}", r.basvuru_no),
-        r.karar_turu, r.bolum, r.sonuc, r.ceza, r.son_durum, r.kanuni_dayanak, r.status, r.lisansDurumu, r.yetkiDurumu, r.il,
+        r.karar_turu, r.bolum, r.sonuc, r.ceza, r.son_durum, r.kanuni_dayanak, r.status, r.il,
         r.etkin_madde, r.ruhsat_sahibi, r.firma, r.firma_adi, r.gerekce_yaptirim].filter((x) => x && typeof x === "string" && x !== baslik),
       ozet: ozet && !String(ozet).startsWith(baslik) ? ozet : "",
       atif: r.citation || "",
@@ -4336,7 +4341,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     return { liste: liste.slice(0, n), toplam, uyarilar };
   }
 
-  // Yalnız bağlantı veren kaynak (T071 spor kurulları): sunucu istek göndermeden resmî sayfaları ve nedenini döner. Sonuç
+  // Yalnız bağlantı veren kaynak (T071; T099'dan beri yerleşik listede yok, sunucu eklerse): sunucu istek göndermeden resmî sayfaları ve nedenini döner. Sonuç
   // bağlantı listesidir; "0 karar" yazılmaz, canlı arandı denmez. Sunucu cevap vermezse yerleşik resmî sayfa gösterilir.
   async function kurumBaglantilari(sonuc, c, q, adimlar) {
     const a = adimlar.ekle(cev("{0} için resmî sayfalar getiriliyor…", cevVeri(c.kurum_adi)));
@@ -4367,13 +4372,9 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     bildir(`kurum isteği "${q}" (${ISTEK.ozet(c)}): kararları Arthur'da okunmayan kaynak, ${liste.length} resmî sayfa bağlantısı. ${liste.map((v) => v.url).join(" | ")}`);
   }
 
-  // Sunucuya gitmeden yol gösterilen istek (T094): EPDK sicilinde lisans türü yazılmamış, TİTCK'nin ürün listesinde
-  // aranacak ad yok, yalnız yerel indeksle aranan kaynakta konu yok. Dönüş: gösterilecek yazı ya da boş.
+  // Sunucuya gitmeden yol gösterilen istek (T094): TİTCK'nin ürün listesinde aranacak ad yok, yalnız yerel indeksle
+  // aranan kaynakta konu yok. Dönüş: gösterilecek yazı ya da boş.
   function eksikIstek(c) {
-    if (c.kurum === "epdk_sicil" && !c.tur) {
-      return cev("EPDK sicilinde hangi lisans türünün arandığını yazın, örneğin “{0}” ya da “{1}”.",
-        "EPDK elektrik tedarik lisansı sicili", "şarj istasyonu sicili Ankara");
-    }
     if (c.kurum === "titck" && c.tur && c.tur !== "genelge" && !c.konu) {
       return cev("TİTCK'nin bu listesinde ürün, firma ya da etkin madde adıyla aranır; isteğe ekleyin, örneğin “{0}”.",
         c.tur === "referans_fiyat" ? "TİTCK referans fiyat parasetamol" : c.tur === "kozmetik_guvensiz" ? "TİTCK güvensiz kozmetik krem" : "TİTCK ruhsat iptali parasetamol");
@@ -4408,8 +4409,8 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
         const r = await kurumCanli(c);
         liste = r.liste;
         uyarilar = r.uyarilar || [];
-        // Birim isteğin özetiyle aynı: bülten, kayıt (TBMM, EPDK sicili, TİTCK listesi), özelge, görüş, genelge, karar.
-        const kayit = c.kurum === "tbmm" || c.kurum === "epdk_sicil" || (c.kurum === "titck" && c.tur && c.tur !== "genelge");
+        // Birim isteğin özetiyle aynı: bülten, kayıt (TBMM, TİTCK listesi), özelge, görüş, genelge, karar.
+        const kayit = c.kurum === "tbmm" || (c.kurum === "titck" && c.tur && c.tur !== "genelge");
         if (liste.length) a.tamam(cev(c.kurum === "spk" ? cevN("{0} bülten geldi{1}") : kayit ? cevN("{0} kayıt geldi{1}")
           : c.kurum === "gib" ? cevN("{0} özelge geldi{1}") : c.kurum === "csgb_tsg" ? cevN("{0} görüş geldi{1}")
             : c.kurum === "titck" ? cevN("{0} genelge geldi{1}") : cevN("{0} karar geldi{1}"), liste.length, r.toplam ? cev(" (listede {0}).", r.toplam) : "."));
@@ -4429,9 +4430,11 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
         (liste.length ? b.tamam : b.uyar)(liste.length ? cev("{0} karar bulundu (arşiv, {1}).", liste.length, c.en_yeni ? cev("en yeni önce") : cev("ilgiye göre")) : cev("Arşivde de bulunamadı."));
       }
     } catch (e) {
+      // T099: sunucu bu kaynağı kaldırdıysa (SOURCE_REMOVED) şema hatası değil, sunucunun üç dilli cevabı görünür.
+      if (e instanceof KaynakYok && e.veri.error_code === "SOURCE_REMOVED") { kaldirilanKaynak(sonuc, c, q, e.veri); return; }
       const bos = e instanceof KaynakYok && e.veri.error_code === "INDEX_EMPTY";
       adimlar.ekle("").hata(bos ? cev("{0}: Arthur yerel dizini bu kaynak için henüz dolmadı.", c.kurum_adi)
-        : c.kurum === "ibk" ? cev("İçtihadı birleştirme kararları getirilemedi.") : cev("{0} kararları getirilemedi.", c.kurum_adi));
+        : cev("{0} kararları getirilemedi.", c.kurum_adi));
       sonuc.append(...kurumUyarisi(c));
       if (KURUM_NOTU[c.kurum]) sonuc.append(bilgi(cevVeri(KURUM_NOTU[c.kurum])));
       return;
@@ -4454,64 +4457,47 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     bildir(`kurum kararı isteği "${q}" (${ISTEK.ozet(c)}): ${liste.length} sonuç. ${liste.slice(0, 5).map((v) => v.atif || v.baslik).join(" | ")}`);
   }
 
-  // A83 (06.12.2026): İBK için Resmî Gazete'nin son 30 gününü canlı tarayan düğme v3.6.1'de gizli. Sunucunun
-  // tr_resmi_gazete_tara yolu kanca sınırlarını (istekler arası en az 2 sn, art arda hatada durma, günlük üst sınır)
-  // henüz taşımıyor, düğme her tıklamada 30 istek gönderir. Kod kalır; T063'ün RG sınırları (mcp #126) canlıya çıkınca
-  // sonraki sürümde true yapılır.
-  const RG_CANLI_TARAMA = false;
-
-  // Kurum sonuç vermedi ya da hata verdi: UYARI satırı ve kurumun resmî sayfası (İBK'da Resmî Gazete ana sayfası);
-  // tarama açıksa İBK'da canlı Resmî Gazete düğmesi.
+  // Kurum sonuç vermedi ya da hata verdi: UYARI satırı ve kurumun resmî sayfası. (T099: İBK'nın canlı Resmî Gazete
+  // düğmesi kaynakla birlikte kalktı; İBK sorusu sohbette Resmî Gazete taramasıyla cevaplanır.)
   function kurumUyarisi(c) {
-    const s = [ogesi("p", "uyari", AL.uyari(kurumAdresi(c.kurum)))];
-    if (c.kurum === "ibk" && RG_CANLI_TARAMA) s.push(ibkCanliYol(c));
-    return s;
+    return [ogesi("p", "uyari", AL.uyari(kurumAdresi(c.kurum)))];
   }
 
-  // İBK dizini boşsa ya da sonuç yoksa canlı yol: Resmî Gazete fihristi son 30 gün, yalnız İBK bölümü. Gün başına bir
-  // istek olduğu için kendiliğinden başlamaz; kullanıcı düğmeyle başlatır.
-  function ibkCanliYol(c) {
-    const kap = ogesi("div", "kesit");
-    const b = dugme(cev("Resmî Gazete'nin son 30 gününü canlı tara"), { sinif: "kucuk", simge: "arama" });
-    const yer = ogesi("div");
-    b.onclick = async () => {
-      b.disabled = true;
-      yer.replaceChildren();
-      const adim = AL.adimlar(yer).ekle(cev("Resmî Gazete fihristi son 30 gün taranıyor (gün başına bir istek)…"));
-      try {
-        const arg = { tur: "ibk", date_from: yerelGun(29), date_to: yerelGun() };
-        if (c.konu) arg.query = c.konu;
-        const { veri, hata } = await cagir(app, "tr_resmi_gazete_tara", arg);
-        if (!veri || veri.unavailable || veri.error) throw new Error(hata || (veri && veri.error) || "");
-        const kalemler = veri.results || veri.items || [];
-        // Okunamayan gün karar yok demek değildir: eksik gün varsa boş sonuç "yayımlanmamış" diye yazılmaz.
-        const eksik = (veri.okunamayan_gunler || []).length;
-        if (kalemler.length) adim.tamam(cev("{0} kalem bulundu ({1} gün okundu).", kalemler.length, veri.days_scanned));
-        else if (eksik) adim.uyar(cev("Okunan {0} günde içtihadı birleştirme kararı yok; {1} gün okunamadı, o günler için sonuç eksik.", veri.days_scanned, eksik));
-        else adim.tamam(cev("Resmî Gazete'nin {0} gününde içtihadı birleştirme kararı yayımlanmamış.", veri.days_scanned));
-        if (eksik) yer.append(ogesi("p", "uyari", AL.uyari("https://www.resmigazete.gov.tr/")));
-        for (const k of kalemler) {
-          const g = ogesi("section", "grup karar");
-          g.append(ogesi("div", "grup-bas", k.title || k.baslik || ""), ogesi("div", "kunye", [k.citation, k.date].filter(Boolean).join(" · ")));
-          if (k.url) { const ac = dugme(cev("Resmî Gazete'de aç"), { sinif: "kucuk", simge: "dis" }); ac.onclick = () => baglantiAc(app, k.url, ortam.duyuru); g.append(ac); }
-          yer.append(g);
-        }
-      } catch {
-        adim.hata(cev("Resmî Gazete taranamadı."));
-        yer.append(ogesi("p", "uyari", AL.uyari("https://www.resmigazete.gov.tr/")));
-      } finally {
-        b.disabled = false;
-      }
-    };
-    kap.append(b, yer);
-    return kap;
+  // Sunucunun üç dilli metni (tr, az, en) seçili dilde; yoksa boş.
+  const ucDil = (m) => (m && typeof m === "object" && typeof (m[DIL.secili] || m.tr) === "string" ? m[DIL.secili] || m.tr : "");
+
+  // T099 (A137): Arthur'un okumadığı kaynak. Çözücü kaldırılan kaynağın adını tanıdı (c.kaldirilan) ya da sunucu
+  // SOURCE_REMOVED döndü (veri). Kaynak çağrılmaz, veri uydurulmaz: üç dilde "Arthur bu kaynağı okumuyor", varsa canlı
+  // yol (İBK ve KİK: sohbette Resmî Gazete taraması), resmî sayfa ve soruyu Claude'a bırakma düğmesi.
+  function kaldirilanKaynak(sonuc, c, q, veri = null) {
+    const k = ISTEK.kaldirilan(c.kaldirilan || c.kurum) || {};
+    const ad = cevVeri(c.kurum_adi || k.ad || "");
+    const adimlar = AL.adimlar(sonuc);
+    adimlar.ekle("").uyar(ucDil(veri && (veri.uyari_diller || veri.error_diller))
+      || cev("Arthur bu kaynağı okumuyor: {0} listeden kaldırıldı, çünkü karar metni getirmiyordu. Bu, karar olmadığı anlamına gelmez.", ad));
+    const kap = ogesi("div", "sonuc-kabi");
+    const canli = ucDil(veri && veri.canli_yol_diller);
+    if (canli) kap.append(bilgi(canli));
+    else if (k.canli_yol === "rg") kap.append(bilgi(cev("Bu kararlar Resmî Gazete'de yayımlanır: sohbette sorun, Claude Resmî Gazete'yi canlı tarar.")));
+    const adres = veri && typeof veri.source_url === "string" && /^https:\/\//.test(veri.source_url) ? veri.source_url : k.homepage || kurumAdresi(c.kurum);
+    const alt = ogesi("div", "alt-satir");
+    const ey = ogesi("div", "eylemler");
+    if (adres) {
+      const ac = dugme(cev("Resmî sayfayı aç"), { sinif: "kucuk", simge: "dis" });
+      ac.onclick = () => baglantiAc(app, adres, ortam.duyuru);
+      ey.append(ac);
+    }
+    claudeaBirak(ey, q, cev("Claude'a sor"), true);
+    alt.append(ogesi("span", "zaman", `${ad} · ${cev("Arthur bu kaynağı okumuyor")}`), ey);
+    kap.append(alt);
+    sonuc.append(kap);
   }
 
   // Karar satırı: kurum, konu, künye; metni aç, (SPK'da) bültende ara, atfı kopyala, resmî kaynak.
   function kararSatiri(v) {
     const g = ogesi("section", "grup karar");
     const bas = ogesi("div", "grup-bas");
-    bas.append(ogesi("span", "hap-altin", ISTEK.AD[v.kurum] || v.kurum), ogesi("span", "baslik", v.baslik));
+    bas.append(ogesi("span", "hap-altin", ISTEK.AD[v.kurum] || (ISTEK.kaldirilan(v.kurum) || {}).ad || v.kurum), ogesi("span", "baslik", v.baslik));
     g.append(bas, ogesi("div", "kunye", [v.no && cev("No. {0}", v.no), v.tarih, ...v.ek].filter(Boolean).join(" · ")));
     if (v.ozet) g.append(ogesi("p", "kunye", String(v.ozet).replace(/\s+/g, " ").slice(0, 260) + "…"));
     if (v.not) g.append(ogesi("p", "kunye", String(v.not).slice(0, 400)));   // TBMM yürürlük notu, AİHM çeviri notu (kaynağın kendi metni)
