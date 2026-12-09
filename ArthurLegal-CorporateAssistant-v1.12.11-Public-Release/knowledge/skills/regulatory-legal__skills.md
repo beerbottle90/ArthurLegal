@@ -437,8 +437,8 @@ Arthur MCP ✗ ise: "Türk kaynakları için otomatik akış yok; yalnız yapı�
 **Arthur'da olmayanlar:** KİK, Sayıştay, TÜRKPATENT ve İSTAÇ için kaynak yok (resmî uçları cevap vermiyor). Kullanıcı bunları sayarsa açıkça söyle; RG'de yayımlanan yönetmelik ve tebliğleri `tr_resmi_gazete_tara` ile yakalayabileceğini, kurul kararları için kurumun sitesinden manuel izleme ya da RSS adresi gerektiğini ekle. Sonuç uydurma.
 
 **Yabancı rejimler** — varsayma; AB'ye ihracat, AB'de şube, AB'li müşteri, yabancı halka arz var mı, sor.
-- **AB:** `eu_search_eu_law(query="…")`, metin `eu_get_document_text(celex=…)`. **Birleşik Krallık:** `uk_search_legislation`, değişiklik etkileri `uk_get_effects`. **Almanya:** yeni yayımlar `de_recent_changes(since_iso=…)`. **Finlandiya** `fi_recent_changes`, **İspanya** günlük resmî gazete `es_get_daily_gazette`; **Hollanda, Polonya, Avusturya, İrlanda, Japonya, Azerbaycan:** ilgili önekli arama aracı (`nl_`, `pl_`, `at_`, `ie_`, `jp_`, `az_`).
-- **ABD ve listede olmayan ülkeler:** "Arthur'da bu ülkenin kaynağı yok; ABD kurumu izlenecekse Federal Register API (herkese açık uç) ya da kurumun RSS adresi `Free feeds` tablosuna yazılır; yorum için o ülkenin hukukçusu."
+- **AB:** `eu_search_eu_law(query="…")`, metin `eu_get_document_text(celex=…)`. **Birleşik Krallık:** `uk_search_legislation`, değişiklik etkileri `uk_get_effects`. **Almanya:** yeni yayımlar `de_recent_changes(since_iso=…)`. **Finlandiya** `fi_recent_changes`, **İspanya** günlük resmî gazete `es_get_daily_gazette`; **Avusturya, İrlanda, Japonya, Azerbaycan:** ilgili önekli arama aracı (`at_`, `ie_`, `jp_`, `az_`); **ABD** yeni federal kurallar `us_search_federal_register`. Hollanda ve Polonya mevzuatı için Arthur'da araç yok.
+- **ABD:** yeni kural ve duyurular `us_search_federal_register(query=…, date_from=…)`, tam metin `us_get_federal_register_document(document_number=…)`; içtihat yok. **Listede olmayan ülkeler:** "Arthur'da bu ülkenin kaynağı yok; kurum izlenecekse kurumun RSS adresi `Free feeds` tablosuna yazılır; yorum için o ülkenin hukukçusu."
 
 Sonda: "İzlemediğiniz ama belki izlemeniz gereken bir kurum var mı?" ve izleme listesi yüklenmediyse: "Bunu ekibe dağıtabileceğiniz ayrı bir izleme listesi notu olarak da yazayım mı?"
 
@@ -1738,7 +1738,7 @@ Genel kurallar:
    - Birleşik Krallık: `uk_search_legislation(title="Energy", year="2026")`; bir kanunun işlenmemiş değişiklikleri: `uk_get_effects(year="<yıl>", number="<no>", unapplied_only=true)`
    - Almanya: `de_recent_changes(since_iso="2026-10-19")`
    - Finlandiya: `fi_recent_changes()` (yalnız son değişen beş akt)
-   - Hollanda, Polonya, Avusturya, İrlanda, İspanya, Japonya, Azerbaycan: kendi arama araçlarıyla (`nl_`, `pl_`, `at_`, `ie_`, `es_`, `jp_`, `az_`).
+   - Avusturya, İrlanda, İspanya, Japonya, Azerbaycan: kendi arama araçlarıyla (`at_`, `ie_`, `es_`, `jp_`, `az_`); ABD `us_search_federal_register(query=..., date_from=...)`. Hollanda ve Polonya mevzuatı için Arthur'da araç yok.
    - Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 6. **Araç dışı kaynaklar.** KİK, Sayıştay, TÜRKPATENT ve İSTAÇ Arthur'da yoktur (resmî uçları cevap vermiyor); bunlar için araç önerme, sonuç uydurma. TBMM'deki kanun teklifleri, KAP bildirimleri, kurumların taslak duyuruları, MASAK, KGK ve bakanlık duyuruları da araçlarda yoktur. Profilde sayfa adresi tanımlıysa (ajanda WebFetch ile) oku ve `[kurum sitesi]` etiketi koy; tanımlı değilse kullanıcının manuel girişine bırak. Yaptırım listeleri (OFAC, AB, Birleşik Krallık) için `source-catalog.md`.
 

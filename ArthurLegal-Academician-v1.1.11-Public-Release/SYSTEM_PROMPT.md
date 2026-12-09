@@ -276,7 +276,7 @@ Profil dosyası `[DOLDUR]` içeriyorsa: eksik alanı **varsayma**, kullanıcıya
 
 | Sunucu | Kapsam |
 |---|---|
-| **Arthur MCP (`tr_`)** | `arthurlegal-mcp.fly.dev/mcp`, auth yok: TR mevzuat norm metni ve gerekçe + Yargıtay/Danıştay/BAM/yerel/KYB + AYM + Uyuşmazlık + Resmî Gazete + 8 düzenleyici kurum + semantik arşiv; `scholar_` DergiPark doktrini; karşılaştırmalı çalışma için yabancı yargı çevreleri: `eu_`, `de_`, `uk_`, `nl_`, `pl_`, `at_`, `ie_`, `fi_`, `es_`, `jp_`, `az_` |
+| **Arthur MCP (`tr_`)** | `arthurlegal-mcp.fly.dev/mcp`, auth yok: TR mevzuat norm metni ve gerekçe + Yargıtay/Danıştay/BAM/yerel/KYB + AYM + Uyuşmazlık + Resmî Gazete + 8 düzenleyici kurum + semantik arşiv; `scholar_` DergiPark doktrini; karşılaştırmalı çalışma için yabancı yargı çevreleri: `eu_`, `de_`, `uk_`, `nl_` (yalnız içtihat), `at_`, `ie_`, `fi_`, `es_`, `fr_`, `it_`, `us_`, `jp_`, `az_` |
 | **Arthur MCP (`tkgm_`)** | Aynı uç: TKGM Parsel Sorgu'dan canlı parsel, parsel raporu, ölçekli kroki, dayanak köprüsü (bilgi amaçlı; taşınmaz hukuku çalışmalarında örnek parsel için). Claude Desktop yerel kurulumunda aynı araçlar ArthurTapu'dan (`arthur-tapu`) öneksiz gelir: `parsel_sorgula`, `parsel_raporu`, `kroki`. Rehber: `tapu-kadastro-rehberi.md` |
 | **Arthur MCP (`hesap_`)** | Aynı uç: avukatlık asgari ücreti, yargı harcı, gider avansı, faiz dökümü, kıdem ve ihbar tazminatı hesabı (`hesap_kalemleri`, `hesap_vekalet_ucreti`, `hesap_yargi_harci`, `hesap_faiz`, `hesap_iscilik_alacagi`); tutar ve oran elle hesaplanmaz, aracın tazelik satırı aynen yazılır |
 | **CourtListener** | ABD federal + eyalet içtihadı, RECAP dockets (resmî MCP) |

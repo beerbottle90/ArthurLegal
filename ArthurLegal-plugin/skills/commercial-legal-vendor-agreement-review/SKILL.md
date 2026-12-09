@@ -150,8 +150,8 @@ Playbook tek bir hukuk tercihini her yere uygular; geçerlilik hukuka göre değ
 - İngiltere: `uk_search_legislation(title="Unfair Contract Terms Act", type="ukpga", year="1977")` → `uk_get_section`
 - Almanya: `de_gesetz_ara` / `de_norm_getir` (ör. BGB § 307 standart şart denetimi)
 - AB: `eu_search_eu_law(query="late payment in commercial transactions")`
-- Hollanda `nl_`, Polonya `pl_`, Avusturya `at_`, İrlanda `ie_`, Finlandiya `fi_`, İspanya `es_`, Japonya `jp_`, Azerbaycan `az_`
-- ABD: yalnız kuruluysa üçüncü taraf CourtListener bağlayıcısı (`courtlistener-rehberi.md`)
+- Avusturya `at_`, İrlanda `ie_`, Finlandiya `fi_`, İspanya `es_`, Fransa `fr_`, İtalya `it_`, Japonya `jp_`, Azerbaycan `az_`; Hollanda ve Polonya mevzuatı için Arthur'da araç yok
+- ABD: federal mevzuat `us_` (tam metin); içtihat için yalnız kuruluysa üçüncü taraf CourtListener bağlayıcısı (`courtlistener-rehberi.md`)
 - Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
 Çektiğin kurala araç etiketi koy (`[Arthur UK — … — GG.AA.YYYY]`); çekemediğini "UYARI: veri çekilemedi, teyidiniz gerekli: <aracın source_url'si ya da resmî giriş sayfası>" diye bırak. Karar Türkiye'de icra edilecekse (yabancı mahkeme ya da hakem kararı) bunu da işaretle → governing-law-review Adım 5.

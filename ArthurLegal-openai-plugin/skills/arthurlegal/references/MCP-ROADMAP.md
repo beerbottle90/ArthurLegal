@@ -24,6 +24,10 @@ kütüphanesi, harici paket yok), **auth yok**, MCP JSON-RPC hem **stdio** hem
 | `fi-finlex-mcp` | 🇫🇮 Finlandiya | [repo](https://github.com/beerbottle90/arthurlegal-mcp/tree/master/fi-finlex-mcp) | Tam metin araması yok + `.akn` ZIP paketi + `{lang@version}` tuzağı | 5 |
 | `es-boe-mcp` | 🇪🇸 İspanya | [repo](https://github.com/beerbottle90/arthurlegal-mcp/tree/master/es-boe-mcp) | Konsolide külliyat `Accept` başlığı istiyor; web erişimi gönderemiyor | 6 |
 
+> **09.12.2026 (T099):** `pl-sejm-mcp` araçları Arthur MCP'den kaldırıldı (metin getirmiyordu); `nl-rechtspraak-mcp`'den
+> anahtar sözcükle içtihat araması ve mevzuat aracı çıktı, göz atma ve ECLI ile tam metin kaldı (3 araç). Tablo
+> sunucuların yazıldığı günkü durumu gösterir; güncel liste `status`.
+
 ### Arama mimarisi — üçü de her sunucuda
 
 | Kanal | Ne yapar | Her zaman var mı |

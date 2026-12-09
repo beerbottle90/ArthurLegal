@@ -773,7 +773,7 @@ Karşı taraf tüzel kişiyi resmî yaptırım listelerinde tara (`yaptirim-tara
 Eşleşme varsa → Adım 3b'ye geçme, dur ve [Uyum Direktörü]'e eskalasyon öner.
 
 ### 3b. Ülke bazlı mevzuat kontrol
-Karşı tarafın hukuku governing law değilse bile taraf yükümlülükleri yerel mevzuata tabi olabilir. İlgili rehberi oku ve bağımlı kanunu önce Arthur MCP'nin ülke önekli aracıyla çek (`uk_`, `eu_`, `de_`, `jp_`, `nl_`, `pl_`, `at_`, `ie_`, `fi_`, `es_`, `az_`); öneki olmayan ülkede rehberdeki WebFetch yolu yedektir:
+Karşı tarafın hukuku governing law değilse bile taraf yükümlülükleri yerel mevzuata tabi olabilir. İlgili rehberi oku ve bağımlı kanunu önce Arthur MCP'nin ülke önekli aracıyla çek (`uk_`, `eu_`, `de_`, `jp_`, `at_`, `ie_`, `fi_`, `es_`, `fr_`, `it_`, `us_`, `az_`); öneki olmayan ülkede rehberdeki WebFetch yolu yedektir:
 
 | Karşı taraf ülkesi | Rehber | Kritik kontrol |
 |---|---|---|
@@ -802,15 +802,16 @@ Karşı tarafın hukuku governing law değilse bile taraf yükümlülükleri yer
 
 **Governing law**'u fiilen çek:
 - İngiliz hukuku → Arthur MCP `uk_search_legislation` / `uk_get_section` (`uk-legislation-mcp-rehberi.md`); yedek: `legislation.gov.uk` WebFetch (`uk-legislation-rehberi.md`)
-- ABD hukuku → `us-legislation-rehberi.md` + `courtlistener-rehberi.md` → citation verification zorunlu
+- ABD hukuku → federal mevzuat Arthur MCP `us_` (tam metin, `us-legislation-rehberi.md`); içtihat `courtlistener-rehberi.md` → citation verification zorunlu
 - Alman hukuku → Arthur MCP (`de_`): madde metni `de_gesetz_ara` → `de_norm_getir`, künye ve ELI `de_search` (`de-eli-mcp-rehberi.md`) ⚠️ `gesetze-im-internet.de` WebFetch ile bu ortamdan **erişilemez**; MCP kendi egress'inden çeker
-- Hollanda hukuku → Arthur MCP (`nl_`) (`nl-rechtspraak-mcp-rehberi.md`) ⚠️ içtihat resmî API'den kelimeyle **aranamaz**
-- Polonya hukuku → Arthur MCP (`pl_`) (`pl-sejm-mcp-rehberi.md`) — statü + değişiklik grafiği
+- Hollanda hukuku → içtihat Arthur MCP (`nl_`, göz atma ve ECLI ile metin; `nl-rechtspraak-mcp-rehberi.md`) ⚠️ kelimeyle **aranamaz**; mevzuat için Arthur'da araç yok (`hollanda-hukuku-rehberi.md`)
+- Polonya hukuku → Arthur'da araç yok (`pl-sejm-mcp-rehberi.md`); WebFetch yolu `polonya-hukuku-rehberi.md`, metin gelmezse UYARI satırı
 - Avusturya hukuku → Arthur MCP (`at_`) (`at-ris-mcp-rehberi.md`) ⚠️ Rechtssatz karar değildir
 - İrlanda hukuku → Arthur MCP (`ie_`) (`ie-statutebook-mcp-rehberi.md`) ⚠️ varsayılan metin *as enacted*
 - Finlandiya hukuku → Arthur MCP (`fi_`) (`fi-finlex-mcp-rehberi.md`) ⚠️ `statute` ≠ `statute-consolidated`
 - İspanya hukuku → Arthur MCP (`es_`) (`es-boe-mcp-rehberi.md`) ⚠️ konsolide ≠ yayımlandığı hâl
-- Fransız hukuku → Arthur'da öneki yok: `france-legislation-rehberi.md` → Légifrance (resmî kaynak, yalnız yedek yol); çekilemezse UYARI satırı ve yerel hukukçu görüşü
+- Fransız hukuku → Arthur MCP `fr_` (kanunname maddesi ve Anayasa Konseyi; `france-legislation-rehberi.md`); adli yargı kararı için araç yok, Judilibre bağlantısı ve UYARI satırı; çekilemezse yerel hukukçu görüşü
+- İtalyan hukuku → Arthur MCP `it_` (`it_search_articles` → `it_get_article`; `italy-legislation-rehberi.md`); içtihat yalnız bağlantı
 - İsviçre hukuku → `switzerland-caselaw-rehberi.md` → OpenCaseLaw.ch MCP + Fedlex
 - AB hukuku → Arthur MCP `eu_search_eu_law` → `eu_get_document_text` (CELEX; yürürlük `eu_get_metadata`; `eurlex-cellar-rehberi.md`)
 - Türk hukuku → Arthur MCP (`tr_`) (MÖHUK m.24 — hukuk seçimi)
@@ -2143,8 +2144,8 @@ Playbook tek bir hukuk tercihini her yere uygular; geçerlilik hukuka göre değ
 - İngiltere: `uk_search_legislation(title="Unfair Contract Terms Act", type="ukpga", year="1977")` → `uk_get_section`
 - Almanya: `de_gesetz_ara` / `de_norm_getir` (ör. BGB § 307 standart şart denetimi)
 - AB: `eu_search_eu_law(query="late payment in commercial transactions")`
-- Hollanda `nl_`, Polonya `pl_`, Avusturya `at_`, İrlanda `ie_`, Finlandiya `fi_`, İspanya `es_`, Japonya `jp_`, Azerbaycan `az_`
-- ABD: yalnız kuruluysa üçüncü taraf CourtListener bağlayıcısı (`courtlistener-rehberi.md`)
+- Avusturya `at_`, İrlanda `ie_`, Finlandiya `fi_`, İspanya `es_`, Fransa `fr_`, İtalya `it_`, Japonya `jp_`, Azerbaycan `az_`; Hollanda ve Polonya mevzuatı için Arthur'da araç yok
+- ABD: federal mevzuat `us_` (tam metin); içtihat için yalnız kuruluysa üçüncü taraf CourtListener bağlayıcısı (`courtlistener-rehberi.md`)
 - Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
 Çektiğin kurala araç etiketi koy (`[Arthur UK — … — GG.AA.YYYY]`); çekemediğini "UYARI: veri çekilemedi, teyidiniz gerekli: <aracın source_url'si ya da resmî giriş sayfası>" diye bırak. Karar Türkiye'de icra edilecekse (yabancı mahkeme ya da hakem kararı) bunu da işaretle → governing-law-review Adım 5.

@@ -39,7 +39,7 @@ Konunun çıpa maddelerini `tr_mevzuat_madde_getir` ile çek; aşağıdaki tablo
 
 Konunun mevzuatta özel karşılığı yoksa (ör. kıyafet kuralı) yalnız TBK m. 399 ölçülülük ve KVKK boyutunu kontrol et, bu adımı kısa geç.
 
-Ayak izinde Türkiye dışı ülke varsa her biri için ayrı ek gerekip gerekmediğine bak; kural ezberden yazılmaz: AB `eu_search_eu_law(query="work-life balance for parents and carers")`, İngiltere `uk_search_legislation`, Almanya `de_gesetz_ara`, Hollanda `nl_search_legislation`, Azerbaycan `az_search_acts(query="Əmək Məcəlləsi", types=[107])`. Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+Ayak izinde Türkiye dışı ülke varsa her biri için ayrı ek gerekip gerekmediğine bak; kural ezberden yazılmaz: AB `eu_search_eu_law(query="work-life balance for parents and carers")`, İngiltere `uk_search_legislation`, Almanya `de_gesetz_ara`, Hollanda `hollanda-hukuku-rehberi.md` (Arthur'da Hollanda mevzuat aracı yok), Azerbaycan `az_search_acts(query="Əmək Məcəlləsi", types=[107])`. Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
 ### 3. Çekirdek politikayı yaz
 

@@ -70,11 +70,11 @@ KATEGORI_ADI = {   # beceri adı, arthurlegal- önekli: ~/.codex/skills ortak kl
 KONUMSUZ = ("`tkgm_konumdan_parsel`, `tkgm_yer_bul`, `tkgm_koordinat_donustur`, `tkgm_koridor_kesisim`, "
             "`tkgm_parsel_oku`")
 OPENAI_UYARLAMALARI: List[Tuple[str, str]] = [
-    ("`https://arthurlegal-mcp.fly.dev/mcp`, auth yok, 139 araç, 18 önek.",
+    ("`https://arthurlegal-mcp.fly.dev/mcp`, auth yok, 148 araç, 22 önek.",
      "`%s` (bu paketin bağlantısı, OpenAI profili), auth yok; tam uçtaki %s ve `tr_resmi_gazete_ek_sayfa` bu "
      "profilde yoktur, `tkgm_parsel_sorgula`, `tkgm_parsel_raporu` ve `tkgm_baglanti` konum ya da serbest metin "
      "almaz (parsel il/ilçe/mahalle/ada/parsel ile bulunur)." % (MCP_URL, KONUMSUZ)),
-    ("`tr_` 24 (bölüm 7)", "`tr_` 23 (bölüm 7; `tr_resmi_gazete_ek_sayfa` bu profilde yok)"),
+    ("`tr_` 26 (bölüm 7)", "`tr_` 25 (bölüm 7; `tr_resmi_gazete_ek_sayfa` bu profilde yok)"),
     ("`tr_resmi_gazete_ek_sayfa` (`url`, `sayfa`: ek PDF'inin tek sayfası, tarife ve cetveller için; taranmış sayfa "
      "görüntü döner)",
      "`tr_resmi_gazete_ek_sayfa` (`url`, `sayfa`: ek PDF'inin tek sayfası, tarife ve cetveller için; taranmış sayfa "

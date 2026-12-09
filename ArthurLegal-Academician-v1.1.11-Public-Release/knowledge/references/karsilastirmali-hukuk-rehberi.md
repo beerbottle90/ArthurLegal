@@ -28,7 +28,7 @@ yabancı çözüm **ithal edilemez**. Aksi 🟠 yöntem hatasıdır ve hakem ora
 | **Almanya — şerh ve doktrin** | Beck-online / juris | **Abonelik, API yok** | `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` |
 | **Birleşik Krallık — mevzuat** | Arthur MCP (`uk_`): `uk_search_legislation` → `uk_get_section` | MCP | aracın döndürdüğü `citation` / `source_url` |
 | **Birleşik Krallık — içtihat** | BAILII | Açık, API yok | `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` |
-| **Hollanda, Polonya, Avusturya, İrlanda, Finlandiya, İspanya, Japonya, Azerbaycan** | Arthur MCP (`nl_`, `pl_`, `at_`, `ie_`, `fi_`, `es_`, `jp_`, `az_`) | MCP | aracın döndürdüğü `citation` / `source_url` |
+| **Avusturya, İrlanda, Finlandiya, İspanya, Fransa, İtalya, ABD (federal mevzuat), Japonya, Azerbaycan; Hollanda yalnız içtihat** | Arthur MCP (`at_`, `ie_`, `fi_`, `es_`, `fr_`, `it_`, `us_`, `jp_`, `az_`, `nl_`); Polonya için Arthur'da araç yok | MCP | aracın döndürdüğü `citation` / `source_url` |
 | **Kanada** | CanLII | Açık, ücretsiz API | `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` |
 
 ---

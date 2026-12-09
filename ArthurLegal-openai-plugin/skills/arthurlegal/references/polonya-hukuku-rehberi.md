@@ -1,12 +1,10 @@
 # Polonya Hukuku — Kullanım Rehberi (Sejm ELI API yöntemi)
 
-> ✅ **Bu yargı çevresi için artık custom MCP server VAR (v1.6.0):**
-> **Arthur MCP'nin `pl_` araçları** (kurulumla gelir) → `../arthurlegal/references/pl-sejm-mcp-rehberi.md`. **Önce onu kullan** —
-> arama, atıf sözleşmesi ve statü disiplini orada hazırdır.
->
-> Bu dosya **web erişimi yedeğidir**: Arthur MCP yanıt vermezse kullanılır.
-> Yedek yol daha dar ve kırılgandır — buradan üretilen atıfa
-> **`(MCP kullanılmadı)`** kaydını düş.
+> ⛔ **09.12.2026'dan beri Arthur MCP'de Polonya aracı yok** (`pl_` araçları kaldırıldı, T099):
+> `../arthurlegal/references/pl-sejm-mcp-rehberi.md`. Bu dosya artık tek yoldur (web erişimi); buradan üretilen atıfa
+> **`(MCP kullanılmadı)`** kaydını düş. 09.12.2026 canlı yoklamasında Sejm API'si bazı isteklere güvenlik duvarı
+> cevabı verdi: metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://isap.sejm.gov.pl/` satırını
+> aynen yaz, metni model bilgisinden yazma.
 
 > **Erişim tipi:** web erişimi (GET) — auth yok, API anahtarı yok
 > **Durum:** ✅ **Tam ELI uyumlu REST API** — arama + metadata + tam metin (HTML/PDF)

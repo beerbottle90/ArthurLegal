@@ -125,17 +125,19 @@ Satış, iş geliştirme, müşteri yönetimi ya da şirket adına sözleşme m�
 | AB üyesi (ortak çerçeve) | `eu_` | `eu_search_eu_law(query="transparent and predictable working conditions")` → `eu_get_document_text(celex="32019L1152")`; gönderme: `eu_search_eu_law(query="posting of workers")`; uygulanacak hukuk: `eu_search_eu_law(query="law applicable to contractual obligations")`; çalışan verisi: `eu_search_eu_law(query="protection of natural persons processing of personal data")` |
 | Almanya | `de_` | `de_norm_getir(kanun="KSchG", norm="1")` (fesih koruması); `de_gesetz_ara(sorgu="Nachweisgesetz")`; işyeri temsili: `de_norm_getir(kanun="BetrVG", norm="1")`; içtihat: `de_rii_case_search(query={"court": "BAG", "date_from": "2022-01-01"})` |
 | Birleşik Krallık | `uk_` | `uk_search_legislation(title="Employment Rights Act", type="ukpga")`; `uk_get_section(year="1996", number="18", section="94")`; alıntıdan önce `uk_get_effects` |
-| Hollanda | `nl_` | `nl_search_legislation(query="Burgerlijk Wetboek Boek 7")` |
-| Polonya | `pl_` | `pl_search_by_title(title="Kodeks pracy", in_force_only=true)` → `pl_get_act_text(publisher="DU", year=..., pos=...)` (güncel birleştirilmiş metni sonuçlardan seç) |
+| Hollanda | yok | Arthur'da Hollanda mevzuat aracı yok: Burgerlijk Wetboek Boek 7 için `hollanda-hukuku-rehberi.md` (WebFetch); metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://wetten.overheid.nl/` |
+| Polonya | yok | Arthur'da Polonya aracı yok: Kodeks pracy için `polonya-hukuku-rehberi.md` (WebFetch); metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://isap.sejm.gov.pl/` |
 | Avusturya | `at_` | `at_search_legislation(title="Arbeitsverfassungsgesetz")`; konu araması: `at_search_legislation(terms="Kündigung Arbeitnehmer")` |
 | İrlanda | `ie_` | `ie_search_acts(query="unfair dismissals")` → `ie_get_section(year=..., number=..., section=...)` |
 | Finlandiya | `fi_` | `fi_search_acts(query="työsopimuslaki")` → `fi_get_act(year=..., number=...)` |
 | İspanya | `es_` | `es_search_legislation(query="Estatuto de los Trabajadores", only_in_force=true)` → `es_get_act_text(boe_id=...)` |
 | Japonya | `jp_` | `jp_search_laws(keyword="労働基準法")` (law_id `322AC0000000049`) → `jp_get_article(law_id="322AC0000000049", article=...)`; ayrıca `jp_search_laws(keyword="労働契約法")` |
 | Azerbaycan | `az_` | `az_search_acts(query="Əmək Məcəlləsi", types=[107])` → `az_get_act_fulltext(act_id=...)` |
-| Diğer tüm ülkeler (ABD, BAE, İsviçre, Rusya …) | — | **Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al.** (ABD için yalnız kuruluysa üçüncü taraf CourtListener bağlayıcısı.) |
+| İtalya | `it_` | `it_search_articles(query="licenziamento illegittimo reintegrazione indennità")` → `it_get_article(urn=...)` (Statuto dei lavoratori L. 300/1970 ve D.lgs. 23/2015 dizindedir) |
+| ABD (federal) | `us_` | `us_search_uscode(query="Fair Labor Standards Act minimum wage")` → `us_get_uscode_section(title="29", section="206")`; yönetmelik `us_search_cfr(query=...)` → `us_get_cfr_section(title=..., section=...)`; eyalet hukuku ve içtihat yok |
+| Diğer tüm ülkeler (BAE, İsviçre, Rusya, ABD eyalet hukuku …) | — | **Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al.** (ABD içtihadı için yalnız kuruluysa üçüncü taraf CourtListener bağlayıcısı.) |
 
-Kurallar: sonuç ince görünürse önce `status` çağır (yüklenmemiş kaynak ≠ boş sonuç). Dizin kapsamı yıl aralığıyla sınırlı araçlarda (`ie_`, `fi_`, `pl_search_indexed`) kapsamı rapora yaz. Aracın döndürdüğü atıf ve bağlantıyı birebir kullan; veri gelmezse "UYARI: veri çekilemedi, teyidiniz gerekli: <aracın source_url'si>". Sağlayıcı ya da grup şirketi kimliği için `gleif_search_entities(name="[tam unvan]", jurisdiction="[ISO kodu]")`.
+Kurallar: sonuç ince görünürse önce `status` çağır (yüklenmemiş kaynak ≠ boş sonuç). Dizin kapsamı yıl aralığıyla sınırlı araçlarda (`ie_`, `fi_`) kapsamı rapora yaz. Aracın döndürdüğü atıf ve bağlantıyı birebir kullan; veri gelmezse "UYARI: veri çekilemedi, teyidiniz gerekli: <aracın source_url'si>". Sağlayıcı ya da grup şirketi kimliği için `gleif_search_entities(name="[tam unvan]", jurisdiction="[ISO kodu]")`.
 
 **Yerel avukat brif talebi — [Ülke]** (takip dosyasına tek açık kalem: sahibi Yerel avukat, sorular alanında brifin tamamı; ülke daha önce sorulduysa yine gönder — bu bir güncellik kontrolüdür):
 

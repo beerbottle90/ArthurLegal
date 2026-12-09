@@ -6,7 +6,7 @@
 Claude.ai Projects üzerinde çalışır.
 
 **İçerik:** 12 birleşik skill dosyası · 84 referans (28 yargı çevresi, tapu-kadastro dâhil) · 7 ajan · company-profile şablonu
-**MCP connector:** 5'e kadar — **Arthur** (tek uçta Türkiye + 12 yargı çevresi + tapu-kadastro, 139 araç) · OpenCaseLaw.ch · **CourtListener** · **Fedlex** · TR Legal (isteğe bağlı)
+**MCP connector:** 5'e kadar — **Arthur** (tek uçta Türkiye + 15 yargı çevresi + tapu-kadastro, 148 araç) · OpenCaseLaw.ch · **CourtListener** · **Fedlex** · TR Legal (isteğe bağlı)
 (Arthur dışındakiler isteğe bağlıdır)
 **Yerel gizlilik kapısı:** ArthurMask (isteğe bağlı, önerilir; Windows 10/11 64 bit + Claude Desktop, Adım 5)
 
@@ -63,7 +63,7 @@ Project → **+ Add content** → **Files** ekranını açık tutun.
 
 ---
 
-## Adım 4 — Arthur MCP Connector Ekle (Türkiye + 12 yargı çevresi, tek uç)
+## Adım 4 — Arthur MCP Connector Ekle (Türkiye + 15 yargı çevresi, tek uç)
 
 > **Kurulum dosyasıyla (Claude Desktop) kurduysanız bu adımı atlayın.** Yerel köprü (`arthurlegal-yerel`) araştırma araçlarını zaten getirir; aynı uç bir de connector olarak eklenirse araçlar iki kez görünür. Bu adım yalnız claude.ai web ve mobil içindir. Yerel kurulumda tapu araçları, seçildiyse ayrı ArthurTapu (`arthur-tapu`) sunucusundan öneksiz gelir.
 
@@ -75,14 +75,16 @@ Project → **+ Add content** → **Files** ekranını açık tutun.
 | **URL** | `https://arthurlegal-mcp.fly.dev/mcp` |
 | **Auth** | **None** — kimlik doğrulama yok |
 
-Tek uç, 139 araç. Türkiye `tr_`, tapu-kadastro `tkgm_` önekiyle bu connector'ın içindedir; ayrı bir Türk hukuku ya da tapu connector'ı gerekmez. Tapu araçlarının ilk canlı sorgusu sohbet başına bir kez onay kartı gösterir; ayrıntı `knowledge/references/tapu-kadastro-rehberi.md`.
+Tek uç, 148 araç. Türkiye `tr_`, tapu-kadastro `tkgm_` önekiyle bu connector'ın içindedir; ayrı bir Türk hukuku ya da tapu connector'ı gerekmez. Tapu araçlarının ilk canlı sorgusu sohbet başına bir kez onay kartı gösterir; ayrıntı `knowledge/references/tapu-kadastro-rehberi.md`.
 
 | Önek | Kapsam |
 |---|---|
 | `tr_` | 🇹🇷 Türkiye — Yargıtay, Danıştay, BAM, yerel, KYB (Bedesten) · AYM · Uyuşmazlık Mah. · 12 tür mevzuat, madde ağacı, gerekçe · Resmî Gazete · 8 düzenleyici kurum (Rekabet, EPDK, SPK, BDDK, KVKK, BTK, GİB, Sigorta Tahkim) · semantik kurum kararı arşivi (güncel sayı `status` → `local_index`) (24 araç) |
 | `es_` | 🇪🇸 İspanya — BOE konsolide mevzuat (12.376 akt, indeksli) |
-| `pl_` | 🇵🇱 Polonya — Dz.U. mevzuat (indeksli) |
-| `nl_` | 🇳🇱 Hollanda — içtihat + mevzuat (konsolide mevzuatta başlık araması; resmî yayınlarda tam metin) |
+| `fr_` | 🇫🇷 Fransa: Légifrance kanunname maddeleri ve Anayasa Konseyi kararları (adli yargı kararı yok) |
+| `it_` | 🇮🇹 İtalya: Normattiva mevzuat tam metni (içtihat yalnız bağlantı) |
+| `us_` | 🇺🇸 ABD: U.S. Code, CFR ve Federal Register tam metni (içtihat yok) |
+| `nl_` | 🇳🇱 Hollanda: yalnız içtihat (göz atma ve ECLI ile tam metin; mevzuat aracı yok) |
 | `fi_` | 🇫🇮 Finlandiya — konsolide kanunlar (indeksli) |
 | `ie_` | 🇮🇪 İrlanda — Acts of the Oireachtas (indeksli) |
 | `at_` | 🇦🇹 Avusturya — RIS mevzuat + içtihat |
@@ -129,7 +131,7 @@ indeksler image'a gömülü, semantik arama Voyage AI (`voyage-4-lite`) ile.
 >
 > Bağlandıktan sonra `status` aracını çağırın. Ayrıntı: [github.com/beerbottle90/arthurlegal-mcp](https://github.com/beerbottle90/arthurlegal-mcp#use-it-directly)
 
-> **Kurulmazsa ne olur?** Paket çalışmaya devam eder: Türkiye dâhil bu 13 yargı çevresi
+> **Kurulmazsa ne olur?** Paket çalışmaya devam eder: Türkiye dâhil bu 16 yargı çevresi
 > WebFetch yoluna düşer (Türkiye'de içtihat araması yapılamaz, AZ'de **statü doğrulanmaz**),
 > doktrin ve sözleşme emsali kapsam dışı kalır — asistan bunu çıktısında belirtir.
 
@@ -331,7 +333,7 @@ Her plugin için `knowledge/skills/<plugin>__skills.md` dosyasını açıp `## I
 | Özellik | Claude Code | Claude.ai Projects |
 |---|---|---|
 | `/<plugin>:<skill>` slash command | ✓ resmi | ⚠ simüle (system prompt anlar) |
-| **Arthur MCP** (Türkiye + 12 yargı çevresi + tapu-kadastro, 139 araç) | ✓ `claude mcp add` ile (pakette `.mcp.json` yoktur) | ✓ tek custom connector (auth yok) |
+| **Arthur MCP** (Türkiye + 15 yargı çevresi + tapu-kadastro, 148 araç) | ✓ `claude mcp add` ile (pakette `.mcp.json` yoktur) | ✓ tek custom connector (auth yok) |
 | **TR Legal MCP** (isteğe bağlı: AİHM, KİK, Sayıştay…) | ✓ `claude mcp add` ile (pakette `.mcp.json` yoktur) | ✓ custom connector (OAuth) |
 | **OpenCaseLaw.ch MCP** | ✓ `claude mcp add` ile (pakette `.mcp.json` yoktur) | ✓ custom connector |
 | Araç çağrısı zaman aşımı | uzun | **100 saniye — sabit** |
