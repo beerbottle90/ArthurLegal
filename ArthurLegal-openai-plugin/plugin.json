@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "arthurlegal",
-  "version": "1.12.36",
-  "description": "Turkish-law-first legal assistant for lawyers in Türkiye: 123 workflows in 11 practice areas, with citations checked against the official text through Arthur MCP (12 jurisdictions).",
+  "version": "1.12.37",
+  "description": "Turkish-law-first legal assistant for lawyers in Türkiye: 123 workflows in 11 practice areas, with citations checked against the official text through Arthur MCP (11 jurisdictions).",
   "author": {
     "name": "Arthur",
     "url": "https://github.com/beerbottle90/ArthurLegal"

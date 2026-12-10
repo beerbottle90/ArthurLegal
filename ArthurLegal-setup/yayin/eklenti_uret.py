@@ -39,25 +39,28 @@ DEPO = "https://github.com/beerbottle90/ArthurLegal"
 GIZLILIK = "https://github.com/beerbottle90/arthurlegal-mcp/blob/master/PRIVACY.md"
 DESTEK_EPOSTA = "ertug@datsproject.io"
 # Bağlayıcının dizin ilanının yazdığı yargı çevresi sayısı (LEI, doktrin ve sözleşme arşivi yargı çevresi değildir).
-# tests/dizin_kaydi.json ile aynı kalır; portaldaki ilan güncellenene kadar (B7) değişmez. Haftalık dizin denetimi
-# (tests/dizin_denetimi.py) canlı uçtaki öneklerle karşılaştırır.
-YARGI_CEVRESI = 12
+# tests/dizin_kaydi.json ile aynı kalır. Haftalık dizin denetimi (tests/dizin_denetimi.py) canlı uçtaki öneklerle
+# karşılaştırır. 09.12.2026 (T099): ilandaki `pl_` araçları ve `nl_search_caselaw`, `nl_search_legislation` uçtan
+# kalktı, kayıt 12'den 11'e indi; portaldaki ilan metni elle güncellenir (B7).
+YARGI_CEVRESI = 11
 # Eklentinin kendi metninin (README, plugin.json) yazdığı sayı: canlı /directory/mcp ucundaki önekler, Türkiye dahil
-# (03.12.2026 canlı: at, az, de, es, eu, fi, fr, ie, jp, nl, pl, tr, uk). İlan B7 ile güncellenince ikisi birleşir.
-EKLENTI_YARGI_CEVRESI = 13
+# (09.12.2026, T099 sonrası: at, az, cz, de, es, eu, fi, fr, ie, it, jp, kz, nl, tr, uk, us; echr bir mahkemedir, ayrı
+# sayılmaz). İlan B7 ile güncellenince ikisi birleşir.
+EKLENTI_YARGI_CEVRESI = 16
 # Dizin profilinin araç sayısı ve tam uçta olup dizinde olmayan araçlar (arthurlegal-mcp server.py
-# DIRECTORY_EXCLUDED_PREFIXES, DIRECTORY_EXCLUDED_TOOLS, build_directory). Tam uç 139 araç; dizin 113 (02.12.2026 canlı).
-DIZIN_ARAC = 113
+# DIRECTORY_EXCLUDED_PREFIXES, DIRECTORY_EXCLUDED_TOOLS, build_directory). 09.12.2026 canlı: tam uç 160, dizin 134; T099
+# 13 aracı kaldırır (147, 121), T101 `it_search_articles`'ı ekler: tam uç 148, dizin 122.
+DIZIN_ARAC = 122
 DIZIN_DISI = "`tkgm_`, `hesap_`, `tr_resmi_gazete_ek_sayfa`, `al_masada_basla`, `al_masaya_yaz` ve `al_dosya`"
 
 # Ana beceri Law Firm SYSTEM_PROMPT'undan üretilir; talimat tam uç (/mcp) için yazılmıştır. Eklenti dizin profiline
 # bağlandığı için tam uca ait cümleler burada dizine göre değiştirilir. Her kalıp metinde birebir bulunmalıdır:
 # talimat değişip kalıp tutmazsa üretim durur (dizinde olmayan aracı öğreten metin sessizce eklentiye girmesin).
 DIZIN_UYARLAMALARI: List[Tuple[str, str]] = [
-    ("`https://arthurlegal-mcp.fly.dev/mcp`, auth yok, 139 araç, 18 önek.",
-     "`%s` (bu eklentinin bağlantısı, Claude dizin profili), auth yok, %d araç, 16 önek; tam uçtaki %s bu "
+    ("`https://arthurlegal-mcp.fly.dev/mcp`, auth yok, 148 araç, 22 önek.",
+     "`%s` (bu eklentinin bağlantısı, Claude dizin profili), auth yok, %d araç, 20 önek; tam uçtaki %s bu "
      "profilde yoktur." % (MCP_URL, DIZIN_ARAC, DIZIN_DISI)),
-    ("`tr_` 24 (bölüm 7)", "`tr_` 23 (bölüm 7; `tr_resmi_gazete_ek_sayfa` dizinde yok)"),
+    ("`tr_` 26 (bölüm 7)", "`tr_` 25 (bölüm 7; `tr_resmi_gazete_ek_sayfa` dizinde yok)"),
     (", `tkgm_` 17 (tapu-kadastro, madde 16), `hesap_` 5 (avukatlık asgari ücreti, yargı harcı, gider avansı, faiz "
      "dökümü, kıdem ve ihbar tazminatı); artı `status` ve Arthur Masası'nın `al_masasi`, `al_masada_basla`, "
      "`al_masaya_yaz` araçları (`al_dosya`'yı masa kendisi çağırır).",
@@ -104,9 +107,9 @@ SIMGE = ".claude-plugin/icon.png"
 # anılır, adres ve kurulum adımı verilmez. Her kalıp (düzenli ifade, re.S) rehberde tam bir kez eşleşmelidir: rehber
 # değişip kalıp tutmazsa üretim durur (eski metin sessizce eklentiye girmesin).
 _BAGLIYSA = "yalnız kullanıcının Claude hesabında zaten bağlıysa kullanılır; eklenti bu bağlantıyı kurmaz ve adres vermez."
-# Kendi bağlayıcımızın sunduğu on kaynağın rehberi üç yolu sayar; claude.ai Projects yolu eklentide yoktur.
+# Kendi bağlayıcımızın sunduğu dokuz kaynağın rehberi üç yolu sayar; claude.ai Projects yolu eklentide yoktur.
 _KENDI_KAYNAK = ("at-ris-mcp", "de-eli-mcp", "eqanun-mcp", "es-boe-mcp", "fi-finlex-mcp", "ie-statutebook-mcp",
-                 "lex-scholar", "nl-rechtspraak-mcp", "pl-sejm-mcp", "resourcecontracts")
+                 "lex-scholar", "nl-rechtspraak-mcp", "resourcecontracts")
 _PROJECTS_YOLU = (re.escape(", claude.ai Projelerinde KURULUM Adım 4'teki Arthur MCP bağlayıcısından."), ".")
 REHBER_DIZIN_UYARLAMALARI: Dict[str, List[Tuple[str, str]]] = {
     "courtlistener-rehberi.md": [

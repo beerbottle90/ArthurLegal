@@ -148,7 +148,7 @@ Belge varsa önce iste (VERBİS kaydı ekran çıktısı, kişisel veri işleme 
 **Yabancı rejimler** — "GDPR uygulanır mı?" diye varsayma; AB'de ilgili kişiniz, AB'de kuruluşunuz ya da AB'li müşteriye veri işleyenliğiniz var mı, sor.
 - **AB (GDPR):** kaynak `eu_search_eu_law(query="General Data Protection Regulation")` → CELEX 32016R0679; hüküm gerekirse `eu_get_document_text(celex="32016R0679", offset=...)`. Madde numarasını ezberden verme.
 - **Birleşik Krallık:** `uk_search_legislation(title="Data Protection", year="2018", type="ukpga")` → Data Protection Act 2018; bölüm için `uk_get_section`.
-- **Almanya, Hollanda, Polonya, Avusturya, İrlanda, Finlandiya, İspanya, Japonya, Azerbaycan:** ilgili önekli araçla ara (`de_`, `nl_`, `pl_`, `at_`, `ie_`, `fi_`, `es_`, `jp_`, `az_`).
+- **Almanya, Avusturya, İrlanda, Finlandiya, İspanya, Fransa, İtalya, Japonya, Azerbaycan:** ilgili önekli araçla ara (`de_`, `at_`, `ie_`, `fi_`, `es_`, `fr_`, `it_`, `jp_`, `az_`). Hollanda ve Polonya mevzuatı için Arthur'da araç yok: `hollanda-hukuku-rehberi.md`, `polonya-hukuku-rehberi.md`.
 - **ABD ve listede olmayan ülkeler:** "Arthur'da bu ülkenin mevzuat kaynağı yok; yerel hukukçu görüşü alın." (ABD içtihadı yalnız kuruluysa CourtListener bağlayıcısıyla.)
 
 Satır kuramadığın yer için kural uydurma: `[Ülke/sektör: ilk konuda araştır]`.

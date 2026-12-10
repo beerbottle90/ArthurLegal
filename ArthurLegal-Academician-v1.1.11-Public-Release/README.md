@@ -66,7 +66,7 @@ Kullanım: `/<plugin>:<skill>` — örn. `/yayin-etigi:uyz-beyani`
 
 | Sunucu | Kapsam |
 |---|---|
-| Arthur MCP (`tr_`, auth yok) | TR mevzuat + gerekçe + Yargıtay / Danıştay / AYM + Resmî Gazete + 8 düzenleyici kurum + semantik arşiv; `scholar_` ile DergiPark doktrini; yabancı yargı çevreleri: `eu_`, `de_`, `uk_`, `nl_`, `pl_`, `at_`, `ie_`, `fi_`, `es_`, `jp_`, `az_` |
+| Arthur MCP (`tr_`, auth yok) | TR mevzuat + gerekçe + Yargıtay / Danıştay / AYM + Resmî Gazete + 8 düzenleyici kurum + semantik arşiv; `scholar_` ile DergiPark doktrini; yabancı yargı çevreleri: `eu_`, `de_`, `uk_`, `nl_` (yalnız içtihat), `at_`, `ie_`, `fi_`, `es_`, `fr_`, `it_`, `us_`, `jp_`, `az_` |
 | Arthur MCP (`tkgm_`, aynı uç) | Tapu-kadastro: TKGM Parsel Sorgu'dan canlı parsel, parsel raporu, ölçekli kroki (bilgi amaçlı) |
 | CourtListener | ABD içtihadı + RECAP (resmî MCP) |
 | Fedlex | İsviçre federal mevzuatı |
@@ -170,7 +170,7 @@ Usage: `/<plugin>:<skill>` — e.g. `/yayin-etigi:uyz-beyani`
 
 ## Data sources
 
-**Connected MCP servers:** Arthur MCP (`tr_`: Turkish legislation and case law, plus 12 jurisdictions and DergiPark scholarship) · CourtListener
+**Connected MCP servers:** Arthur MCP (`tr_`: Turkish legislation and case law, plus 15 jurisdictions and DergiPark scholarship) · CourtListener
 (US case law, official MCP) · Fedlex (Swiss federal law) · OpenCaseLaw.ch (Swiss case law +
 scholarship bridge)
 

@@ -33,10 +33,11 @@ Araç adları sabittir. Bugün sunucuda yapılandırılmamışlardır (`configur
 | `fr_get_article` | Légifrance API | Kanunname maddesi: `code="Code civil", num="1240"` ya da LEGIARTI kimliği; yürürlük tarihleri, sürümler, `as_of` ile o tarihteki metin |
 | `fr_search_codes` | Légifrance API | Yürürlükteki kanunnamelerde madde düzeyinde Fransızca arama; isteğe bağlı kanunname ve tarih |
 | `fr_search_constit`, `fr_get_constit_decision` | Légifrance API | Anayasa Konseyi (Conseil constitutionnel) kararları, CONSTEXT kimliğiyle tam metin |
-| `fr_search_case_law`, `fr_get_case_decision` | Judilibre API | Yargıtay (Cour de cassation), istinaf (cours d'appel), ilk derece (tribunaux judiciaires), ticaret ve iş mahkemeleri; ilgiye göre sıralı, takma adlı (pseudonymisé) metin |
+
+Adli yargı kararları (Cour de cassation, cours d'appel, tribunaux judiciaires, ticaret ve iş mahkemeleri) için Arthur'da araç yok (09.12.2026, T099): Judilibre araçları API anahtarı olmadan cevap vermediği için listeden çıktı. Bu kararlar için resmî Judilibre arama sayfası verilir, `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.courdecassation.fr/recherche-judilibre` satırı aynen yazılır ve kullanıcıdan karar metni istenir.
 
 Kurallar:
-* Her sonuçtaki `citation`, `url` ve `licence` satırı birebir kullanılır. Légifrance metni resmî yayın değildir; resmî metin Journal officiel'dedir. Judilibre kararında mahkeme, daire, yer ve tarih ile "Cour de cassation açık verisi, son güncelleme" satırı yazılır.
+* Her sonuçtaki `citation`, `url` ve `licence` satırı birebir kullanılır. Légifrance metni resmî yayın değildir; resmî metin Journal officiel'dedir.
 * Fransız hukuku hâkim ve zabıt kâtibi kimliğinin uygulamalarını değerlendirmek, karşılaştırmak ya da öngörmek için kullanılmasını suç sayar (COJ L111-13, CJA L10). Hâkim adına göre arama, gruplama ya da analiz yapılmaz; araçlar bu alanları döndürmez.
 * Danıştay (Conseil d'État) ve idare mahkemeleri bu araçlarda yoktur: ArianeWeb (`https://www.conseil-etat.fr/arianeweb/`) ve idari yargı açık verisi (`https://opendata.justice-administrative.fr/`) bağlantısı verilir (bkz. bölüm 4).
 * Araç `configured: false` ya da hata dönerse cevap ezberden yazılmaz; dönen `UYARI: veri çekilemedi, teyidiniz gerekli: ...` satırı aynen yazılır ve kullanıcıdan metin istenir. WebFetch denenmez.

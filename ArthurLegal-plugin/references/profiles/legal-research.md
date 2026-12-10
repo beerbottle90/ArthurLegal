@@ -15,8 +15,8 @@ alanları `/arthurlegal:firm-operations-cold-start-interview` ile doldurulabilir
 
 `firm-profile.md` oku. Bu eklentiye özel:
 
-**Arthur MCP:** `https://arthurlegal-mcp.fly.dev/mcp` — Türkiye dâhil 13 yargı çevresi ile LEI, doktrin, sözleşme arşivi, tapu-kadastro (`tkgm_`) ve hesap kartları, 139 araç
-tek connector'da (`az_` `at_` `de_` `nl_` `pl_` `es_` `fi_` `ie_` `uk_` `eu_` `jp_` `scholar_`
+**Arthur MCP:** `https://arthurlegal-mcp.fly.dev/mcp` — Türkiye dâhil 16 yargı çevresi ile LEI, doktrin, sözleşme arşivi, tapu-kadastro (`tkgm_`) ve hesap kartları, 148 araç
+tek connector'da (`az_` `at_` `de_` `nl_` `es_` `fi_` `ie_` `fr_` `it_` `us_` `uk_` `eu_` `jp_` `scholar_`
 `contracts_`). Kurulum dosyası bu araçları kendiliğinden bağlar; ayrı connector kurmak gerekmez.
 Bir araç görünmüyorsa önce `status` çağrılır; araç erişilemezse AZ mevzuatında **yürürlük statüsü doğrulanmaz**.
 **OpenAlex API key (opsiyonel, ücretsiz):** `[DOLDUR — yoksa bütçe ~100 arama/gün]`

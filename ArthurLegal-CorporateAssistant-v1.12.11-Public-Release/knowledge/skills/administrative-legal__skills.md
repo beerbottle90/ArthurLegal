@@ -596,7 +596,9 @@ tr_ictihat_ara(
 
 # İdari kurum birincil kararları
 tr_kurum_karari_ara(kurum="rekabet", query="<konu>")
-# KİK kararları Arthur MCP'de YOK (kurum="kik" geçersiz): kullanıcıya söyle, karar metnini iste
+# KİK kararlarını Arthur okumaz (EKAP sayfası, kullanıcının tarayıcısında): kullanıcıya söyle, karar metnini iste
+# RG'de yayımlanan düzenleyici Kurul kararları:
+tr_resmi_gazete_tara(query="Kamu İhale Kurulu", date_from="<başlangıç>", date_to="<bitiş>")
 tr_kurum_karari_ara(kurum="kvkk", query="<konu>")
 ```
 
@@ -1204,7 +1206,11 @@ Ekler:
 ### 4. Arthur MCP (`tr_`)
 
 ```
-# KİK Arthur MCP'de YOK (EKAP v2 API 500 döndürüyor); yalnız isteğe bağlı TR Legal MCP kuruluysa:
+# KİK kararlarını Arthur okumaz (EKAP sorguları insan doğrulaması arkasında; kullanıcı EKAP sayfasını kendi tarayıcısında açar).
+# RG'de yayımlanan düzenleyici Kurul kararları (en çok 60 gün):
+tr_resmi_gazete_tara(query="Kamu İhale Kurulu", date_from="<başlangıç>", date_to="<bitiş>")
+
+# KİK karar metni yalnız isteğe bağlı TR Legal MCP kuruluysa:
 kurum_karari_ara(
   kurum="kik",
   keywords="<konu>",

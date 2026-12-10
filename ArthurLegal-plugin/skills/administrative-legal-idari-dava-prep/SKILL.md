@@ -139,7 +139,9 @@ tr_ictihat_ara(
 
 # İdari kurum birincil kararları
 tr_kurum_karari_ara(kurum="rekabet", query="<konu>")
-# KİK kararları Arthur MCP'de YOK (kurum="kik" geçersiz): kullanıcıya söyle, karar metnini iste
+# KİK kararlarını Arthur okumaz (EKAP sayfası, kullanıcının tarayıcısında): kullanıcıya söyle, karar metnini iste
+# RG'de yayımlanan düzenleyici Kurul kararları:
+tr_resmi_gazete_tara(query="Kamu İhale Kurulu", date_from="<başlangıç>", date_to="<bitiş>")
 tr_kurum_karari_ara(kurum="kvkk", query="<konu>")
 ```
 

@@ -7,10 +7,12 @@
 // her zaman durur. Kurum adı geçse de istek mevzuat soruyorsa ("Rekabetin Korunması Hakkında Kanun", "KVKK m. 5")
 // mevzuata gider.
 //
-// Kurum listesi (T075, A79; T094): yerleşik 40 kaynak aşağıda (BILGI), 29'u karar ya da kayıt verir, 11'i yalnız resmî
-// sayfa bağlantısı verir; masa açılınca sunucunun tr_kurum_listesi cevabı listeyiGuncelle ile üstüne yazılır
-// (bağlantı, parametreler, kaynak türü). Sunucuda olup burada olmayan bir kurum kısa adıyla eklenir; ikisinde de
-// olmayan kurumu çözücü uydurmaz.
+// Kurum listesi (T075, A79; T094; T099): yerleşik 27 kaynak aşağıda (BILGI), hepsi karar ya da kayıt verir; masa
+// açılınca sunucunun tr_kurum_listesi cevabı listeyiGuncelle ile üstüne yazılır (bağlantı, parametreler, kaynak türü).
+// Sunucuda olup burada olmayan bir kurum kısa adıyla eklenir; ikisinde de olmayan kurumu çözücü uydurmaz.
+// T099 (A137, 09.12.2026): karar metni getirmeyen 13 kaynak listeden ve yönlendirmeden çıktı (KALDIRILAN). Çözücü
+// adlarını yine tanır, istek yanlış kuruma ya da mevzuata gitmesin: sonuç hedef "kaldirildi" olur, masa üç dilde
+// "Arthur bu kaynağı okumuyor" yazar ve soruyu Claude'a bırakır. Eski sunucunun listesinde gelseler de eklenmezler.
 
 const ISTEK = (() => {
   const HARF = { "ı": "i", "İ": "i", "ş": "s", "ğ": "g", "ü": "u", "ö": "o", "ç": "c", "â": "a", "î": "i", "û": "u" };
@@ -18,16 +20,13 @@ const ISTEK = (() => {
   const katla = (s) => [...kucuk(s)].map((h) => HARF[h] || h).join("");
 
   // Yerleşik kurum listesi: sunucunun tr_kurum_listesi cevabının kopyası (06.12.2026, 19 kaynak; 07.12.2026 T094 ile
-  // 3. dalga kurumları T070, spor kurulları T071 ve KİK T093, 40 kaynak). ad ekranda görünen kısa ad, grup İzleme ekranındaki öbek,
-  // params sunucunun search_params alanı (gönderilen parametre yalnız bunlardan biri), kaynak sunucunun tur alanı:
-  // "canlı", "yerel indeks", ikisi, "canlı sicil" (EPDK lisans sicili) ya da "yalnız bağlantı" (sunucu istek
-  // göndermez, resmî sayfaları ve nedenini döner; masada canlı aranan kurum gibi görünmez).
+  // 3. dalga kurumları T070, spor kurulları T071 ve KİK T093, 40 kaynak; 09.12.2026 T099 ile 27 kaynak). ad ekranda
+  // görünen kısa ad, grup İzleme ekranındaki öbek, params sunucunun search_params alanı (gönderilen parametre yalnız
+  // bunlardan biri), kaynak sunucunun tur alanı: "canlı", "yerel indeks" ya da ikisi. Sunucu sonradan "yalnız bağlantı"
+  // türünde bir kaynak eklerse (istek göndermez, resmî sayfaları ve nedenini döner) masada canlı aranan kurum gibi görünmez.
   const BILGI = [
     ["epdk", "EPDK", "piyasa", "https://www.epdk.gov.tr/Detay/Icerik/3-0-39-3/son-kurul-kararlari/elektrik", "canlı + yerel indeks",
       ["query", "market", "category", "decision_no", "year", "max_categories", "limit"]],
-    ["epdk_sicil", "EPDK lisans sicili", "piyasa", "https://www.epdk.gov.tr/Detay/Icerik/3-0-226/web-servisler", "canlı sicil",
-      ["tur", "query", "unvan", "lisans_no", "vergi_no", "durum", "baslangic_from", "baslangic_to", "bitis_from", "bitis_to",
-        "bayi_lisans_no", "dagitici_lisans_no", "istasyon_no", "istasyon_adi", "marka", "yesil", "hizmet_sekli", "il", "page", "limit"]],
     ["rekabet", "Rekabet Kurulu", "piyasa", "https://www.rekabet.gov.tr/tr/Kararlar", "canlı + yerel indeks",
       ["query", "decision_type", "decision_number", "decision_date", "publication_date", "page"]],
     ["spk", "SPK", "piyasa", "https://spk.gov.tr/spk-bultenleri", "canlı + yerel indeks", ["year", "number", "limit"]],
@@ -43,7 +42,6 @@ const ISTEK = (() => {
       ["query", "ozelge_no", "kanun_id", "date_from", "date_to", "page", "page_size"]],
     ["titck", "TİTCK", "piyasa", "https://www.titck.gov.tr/mevzuat/liste/genelge", "canlı + yerel indeks", ["tur", "query", "year", "page", "limit"]],
     ["kgk", "KGK", "piyasa", "https://www.kgk.gov.tr/DynamicContentDetail/5115/Kurul-Kararlar%C4%B1", "canlı", ["query", "year", "page", "limit"]],
-    ["kik", "KİK (Kamu İhale Kurulu)", "piyasa", "https://ekapv2.kik.gov.tr/sorgulamalar/kurul-kararlari", "yalnız bağlantı", []],
     ["kvkk", "KVKK", "haklar", "https://www.kvkk.gov.tr/Icerik/5406/kurul-karar-ozetleri", "canlı + yerel indeks", ["query", "scan_pages", "limit"]],
     ["tihek", "TİHEK", "haklar", "https://www.tihek.gov.tr/kategori/pages/kararlar", "canlı",
       ["query", "year", "year_from", "year_to", "sonuc", "page", "limit"]],
@@ -62,8 +60,7 @@ const ISTEK = (() => {
       ["query", "tur", "karar_no", "year", "date_from", "date_to", "page", "limit"]],
     ["sayistay", "Sayıştay Temyiz Kurulu", "devlet", "https://www.sayistay.gov.tr/KararlarTemyiz", "canlı",
       ["query", "daire", "year", "dosya_no", "tutanak_no", "page", "limit"]],
-    ["ibk", "İçtihadı birleştirme kararları", "devlet", "https://www.resmigazete.gov.tr/", "yerel indeks", []],
-    // Spor hukuku (T071): TFF kurulları, CAS ve FIBA BAT canlı; öteki on kurum yalnız bağlantı.
+    // Spor hukuku (T071): TFF kurulları, CAS ve FIBA BAT canlı.
     ["tff_tahkim", "TFF Tahkim Kurulu", "spor", "https://www.tff.org/default.aspx?pageID=445", "canlı",
       ["query", "toplanti_no", "date_from", "date_to"]],
     ["tff_pfdk", "TFF PFDK", "spor", "https://www.tff.org/default.aspx?pageID=238", "canlı", ["query", "toplanti_no", "date_from", "date_to"]],
@@ -71,16 +68,6 @@ const ISTEK = (() => {
     ["cas", "CAS (Spor Tahkim Mahkemesi)", "spor", "https://www.tas-cas.org/en/jurisprudence/recent-decisions", "canlı", ["query", "limit"]],
     ["fiba_bat", "FIBA BAT (Basketbol Tahkim Mahkemesi)", "spor",
       "https://about.fiba.basketball/en/services/basketball-arbitral-tribunal/bat-awards", "canlı", ["query", "limit"]],
-    ["fifa", "FIFA kurulları", "spor", "https://inside.fifa.com/legal", "yalnız bağlantı", []],
-    ["uefa", "UEFA kurulları", "spor", "https://www.uefa.com/running-competitions/disciplinary/", "yalnız bağlantı", []],
-    ["isvicre_federal", "İsviçre Federal Mahkemesi", "spor", "https://www.bger.ch", "yalnız bağlantı", []],
-    ["tff_uck", "TFF Uyuşmazlık Çözüm Kurulu", "spor", "https://www.tff.org/default.aspx?pageID=667", "yalnız bağlantı", []],
-    ["tff_etik", "TFF Etik Kurulu", "spor", "https://www.tff.org/default.aspx?pageID=912", "yalnız bağlantı", []],
-    ["tff_kulup_lisans", "TFF Kulüp Lisans Kurulu", "spor", "https://www.tff.org/default.aspx?pageID=913", "yalnız bağlantı", []],
-    ["tff_doping", "TFF Dopingle Mücadele Kurulu", "spor", "https://www.tff.org/default.aspx?pageID=348", "yalnız bağlantı", []],
-    ["gsb_tahkim", "GSB Tahkim Kurulu", "spor", "https://gsb.gov.tr/tr/sayfa/5039-tahkim-kurulu-baskanligi", "yalnız bağlantı", []],
-    ["wada", "WADA", "spor", "https://www.wada-ama.org", "yalnız bağlantı", []],
-    ["tdmk", "TDMK", "spor", "https://www.tdmk.org.tr", "yalnız bağlantı", []],
   ].map(([anahtar, ad, grup, homepage, kaynak, params]) => ({ anahtar, ad, grup, homepage, kaynak, params, yerlesik: true }));
 
   // Kurum: anahtar (tr_kurum_karari_ara), adın ifadeleri (katlanmış kelime dizileri). Sıra önemlidir: ilk eşleşen
@@ -92,11 +79,7 @@ const ISTEK = (() => {
   const KURUMLAR = [
     { anahtar: "tbmm", ifadeler: [["kanun", "teklif"], ["komisyon", "rapor"], ["sira", "sayisi"], ["kabul", "edilen", "kanun"]], zorla: true },
     { anahtar: "tbmm", ifadeler: [["tbmm"], ["buyuk", "millet", "meclis"]] },
-    // EPDK lisans sicili kurul kararlarından önce: "EPDK sicili" ve "şarj istasyonu" sicil sorgusudur.
-    { anahtar: "epdk_sicil", ifadeler: [["epdk", "sicil"], ["lisans", "sicil"], ["lisans", "sorgu"], ["lisans", "sahib"],
-      ["sarj", "istasyon"], ["sarj", "agi"], ["sarj", "isletmeci"], ["sarj", "hizmet"]] },
-    { anahtar: "epdk_sicil", ifadeler: [["sicil"]], baglam: ["epdk", "lisans"] },
-    { anahtar: "epdk",ifadeler: [["epdk"], ["enerji", "piyasasi", "duzenleme"]] },
+    { anahtar: "epdk", ifadeler: [["epdk"], ["enerji", "piyasasi", "duzenleme"]] },
     { anahtar: "spk", ifadeler: [["spk"], ["sermaye", "piyasasi", "kurul"]] },
     { anahtar: "rekabet", ifadeler: [["rekabet", "kurul"], ["rekabet", "kurum"], ["rk"]] },
     { anahtar: "rekabet", ifadeler: [["rekabet"]], yalniz_kararla: true },
@@ -110,25 +93,14 @@ const ISTEK = (() => {
     // Spor hukuku (T071, T094): adı geçen kurul önce; TFF'nin öteki kurulları genel "TFF"den (Tahkim Kurulu) önce.
     { anahtar: "tff_pfdk", ifadeler: [["pfdk"], ["profesyonel", "futbol", "disiplin"]] },
     { anahtar: "tff_afdk", ifadeler: [["afdk"], ["amator", "futbol", "disiplin"]] },
-    { anahtar: "tff_uck", ifadeler: [["uyusmazlik", "cozum", "kurul"], ["tff", "uyusmazlik"], ["tff", "uck"]] },
-    { anahtar: "tff_etik", ifadeler: [["tff", "etik"], ["futbol", "etik"]] },
-    { anahtar: "tff_kulup_lisans", ifadeler: [["kulup", "lisans"]] },
-    { anahtar: "tff_doping", ifadeler: [["tff", "doping"], ["futbol", "doping"]] },
-    { anahtar: "tdmk", ifadeler: [["tdmk"], ["dopingle", "mucadele", "komisyon"]] },
-    { anahtar: "wada", ifadeler: [["wada"], ["dunya", "doping"]] },
-    { anahtar: "gsb_tahkim", ifadeler: [["gsb"], ["genclik", "ve", "spor"]] },
     { anahtar: "cas", ifadeler: [["cas"], ["spor", "tahkim", "mahkeme"], ["court", "of", "arbitration"]] },
     { anahtar: "fiba_bat", ifadeler: [["fiba", "bat"], ["fiba"], ["basketbol", "tahkim", "mahkeme"]] },
     { anahtar: "fiba_bat", ifadeler: [["bat"]], yalniz_kararla: true },
-    { anahtar: "fifa", ifadeler: [["fifa"]] },
-    { anahtar: "uefa", ifadeler: [["uefa"]] },
-    { anahtar: "isvicre_federal", ifadeler: [["isvicre", "federal"], ["bundesgericht"], ["bger"]] },
     { anahtar: "tff_tahkim", ifadeler: [["tff", "tahkim"], ["tahkim", "kurul"], ["tff"], ["turkiye", "futbol", "federasyon"]] },
     // Kurul adı geçmeyen hakem ya da tahkim isteği spor sözüyle gelirse spor kuruluna gider: basketbol FIBA BAT,
-    // futbol ve kulüp TFF Tahkim Kurulu, öteki spor sözleri GSB Tahkim Kurulu (futbol dışı federasyonlar).
+    // futbol ve kulüp TFF Tahkim Kurulu.
     { anahtar: "fiba_bat", ifadeler: [["hakem"], ["tahkim"]], baglam: ["basketbol"] },
     { anahtar: "tff_tahkim", ifadeler: [["hakem"], ["tahkim"]], baglam: ["futbol", "kulup", "kulub", "tff"] },
-    { anahtar: "gsb_tahkim", ifadeler: [["hakem"], ["tahkim"]], baglam: ["spor", "federasyon"] },
     { anahtar: "sigorta_tahkim", ifadeler: [["hakem", "karar"]] },
     { anahtar: "tihek", ifadeler: [["tihek"], ["insan", "haklari", "ve", "esitlik"]] },
     { anahtar: "tbb_disiplin", ifadeler: [["tbb", "disiplin"], ["tbb"], ["barolar", "birligi"], ["baro", "disiplin"]] },
@@ -139,28 +111,62 @@ const ISTEK = (() => {
     { anahtar: "etik_kurulu", ifadeler: [["kamu", "gorevlileri", "etik", "kurul"], ["etik", "kurul"], ["kamu", "gorevlileri", "etik"]] },
     { anahtar: "hsk", ifadeler: [["hsk"], ["hsyk"], ["hakimler", "ve", "savcilar"]] },
     { anahtar: "aihm_ceviri", ifadeler: [["aihm"], ["avrupa", "insan", "haklari", "mahkeme"]] },
-    { anahtar: "ibk", ifadeler: [["ibk"], ["ictihad", "birlestir"]] },
     // 3. dalga kurumları (T070, T094).
     { anahtar: "titck", ifadeler: [["titck"], ["turkiye", "ilac"], ["ilac", "ve", "tibbi", "cihaz"]] },
     { anahtar: "kgk", ifadeler: [["kgk"], ["kamu", "gozetimi"], ["muhasebe", "ve", "denetim", "standart"]] },
-    // KİK (T093, A123): yalnız bağlantı. "Kamu İhale Kanunu" mevzuat isteğidir, kuruma gitmez (yalniz_kararla).
-    { anahtar: "kik", ifadeler: [["kik"], ["kamu", "ihale", "kurul"], ["kamu", "ihale", "kurum"], ["ihale", "kurul"], ["itirazen", "sikayet"],
-      ["ekap"], ["ihale", "yasak"]] },
-    { anahtar: "kik", ifadeler: [["kamu", "ihale"]], yalniz_kararla: true },
     { anahtar: "bedk", ifadeler: [["bedk"], ["bilgi", "edinme", "degerlendirme"]] },
     { anahtar: "bedk", ifadeler: [["bilgi", "edinme"]], yalniz_kararla: true },
     { anahtar: "csgb_tsg", ifadeler: [["toplu", "sozlesme", "gorus"], ["toplu", "is", "sozlesmesi", "gorus"], ["csgb"],
       ["calisma", "genel", "mudurlugu"], ["calisma", "ve", "sosyal", "guvenlik", "bakanligi"]] },
     // Yalnız ad: seçilen kurumun adı konuya kalmasın.
-    ...["tff_pfdk", "tff_afdk", "tff_uck", "tff_etik", "tff_kulup_lisans", "tff_doping", "tff_tahkim"].map((anahtar) =>
+    ...["tff_pfdk", "tff_afdk", "tff_tahkim"].map((anahtar) =>
       ({ anahtar, ifadeler: [["tff"], ["turkiye", "futbol", "federasyon"]], tuket: true })),
-    { anahtar: "gsb_tahkim", ifadeler: [["bakanlig"], ["tahkim"]], tuket: true },
-    ...["tff_doping", "tdmk", "wada"].map((anahtar) => ({ anahtar, ifadeler: [["mucadele"], ["ajans"]], tuket: true })),
-    ...["cas", "fiba_bat", "isvicre_federal"].map((anahtar) => ({ anahtar, ifadeler: [["mahkeme"]], tuket: true })),
-    { anahtar: "epdk_sicil", ifadeler: [["epdk"], ["lisans"], ["sicil"]], tuket: true },
+    ...["cas", "fiba_bat"].map((anahtar) => ({ anahtar, ifadeler: [["mahkeme"]], tuket: true })),
     { anahtar: "csgb_tsg", ifadeler: [["toplu", "is", "sozlesme"], ["toplu", "sozlesme"], ["csgb"]], tuket: true },
-    { anahtar: "kik", ifadeler: [["kamu", "ihale"], ["kamu"], ["kurum"], ["kurul"]], tuket: true },
   ];
+  // T099 (A137): kaldırılan kaynaklar. Arthur bunlardan karar metni okumuyordu (yalnız bağlantı, boş dizin ya da biçim
+  // hatası). Listede, İzleme'de ve arama girdisinde yoktur; çözücü adlarını tanır ki istek başka kuruma kaymasın ("TFF
+  // Etik Kurulu" Kamu Görevlileri Etik Kurulu değildir). ONCE ötekilerden önce, SONRA hiçbir kurum bulunamazsa denenir.
+  // canli_yol: Arthur'un bu kararları okuduğu canlı yol (sohbette, Claude Resmî Gazete'yi tarar).
+  const KALDIRILAN = Object.fromEntries([
+    ["epdk_sicil", "EPDK lisans sicili", "https://www.epdk.gov.tr/Detay/Icerik/3-0-226/web-servisler"],
+    ["kik", "KİK (Kamu İhale Kurulu)", "https://ekapv2.kik.gov.tr/sorgulamalar/kurul-kararlari", "rg"],
+    ["ibk", "İçtihadı birleştirme kararları", "https://www.resmigazete.gov.tr/", "rg"],
+    ["fifa", "FIFA kurulları", "https://inside.fifa.com/legal"],
+    ["uefa", "UEFA kurulları", "https://www.uefa.com/running-competitions/disciplinary/"],
+    ["isvicre_federal", "İsviçre Federal Mahkemesi", "https://www.bger.ch"],
+    ["tff_uck", "TFF Uyuşmazlık Çözüm Kurulu", "https://www.tff.org/default.aspx?pageID=667"],
+    ["tff_etik", "TFF Etik Kurulu", "https://www.tff.org/default.aspx?pageID=912"],
+    ["tff_kulup_lisans", "TFF Kulüp Lisans Kurulu", "https://www.tff.org/default.aspx?pageID=913"],
+    ["tff_doping", "TFF Dopingle Mücadele Kurulu", "https://www.tff.org/default.aspx?pageID=348"],
+    ["gsb_tahkim", "GSB Tahkim Kurulu", "https://gsb.gov.tr/tr/sayfa/5039-tahkim-kurulu-baskanligi"],
+    ["wada", "WADA", "https://www.wada-ama.org"],
+    ["tdmk", "TDMK", "https://www.tdmk.org.tr"],
+  ].map(([anahtar, ad, homepage, canli_yol]) => [anahtar, { anahtar, ad, homepage, canli_yol: canli_yol || null }]));
+  const KALDIRILAN_ONCE = [
+    { anahtar: "epdk_sicil", ifadeler: [["epdk", "sicil"], ["lisans", "sicil"], ["lisans", "sorgu"], ["lisans", "sahib"],
+      ["sarj", "istasyon"], ["sarj", "agi"], ["sarj", "isletmeci"], ["sarj", "hizmet"]] },
+    { anahtar: "epdk_sicil", ifadeler: [["sicil"]], baglam: ["epdk", "lisans"] },
+    { anahtar: "tff_uck", ifadeler: [["uyusmazlik", "cozum", "kurul"], ["tff", "uyusmazlik"], ["tff", "uck"]] },
+    { anahtar: "tff_etik", ifadeler: [["tff", "etik"], ["futbol", "etik"]] },
+    { anahtar: "tff_kulup_lisans", ifadeler: [["kulup", "lisans"]] },
+    { anahtar: "tff_doping", ifadeler: [["tff", "doping"], ["futbol", "doping"]] },
+    { anahtar: "tdmk", ifadeler: [["tdmk"], ["dopingle", "mucadele", "komisyon"]] },
+    { anahtar: "wada", ifadeler: [["wada"], ["dunya", "doping"]] },
+    { anahtar: "gsb_tahkim", ifadeler: [["gsb"], ["genclik", "ve", "spor"]] },
+    { anahtar: "fifa", ifadeler: [["fifa"]] },
+    { anahtar: "uefa", ifadeler: [["uefa"]] },
+    { anahtar: "isvicre_federal", ifadeler: [["isvicre", "federal"], ["bundesgericht"], ["bger"]] },
+    { anahtar: "ibk", ifadeler: [["ibk"], ["ictihad", "birlestir"]] },
+    // "Kamu İhale Kanunu" mevzuat isteğidir (yalniz_kararla).
+    { anahtar: "kik", ifadeler: [["kik"], ["kamu", "ihale", "kurul"], ["kamu", "ihale", "kurum"], ["ihale", "kurul"], ["itirazen", "sikayet"],
+      ["ekap"], ["ihale", "yasak"]] },
+    { anahtar: "kik", ifadeler: [["kamu", "ihale"]], yalniz_kararla: true },
+  ];
+  // Futbol dışı federasyonun hakem ya da tahkim isteği (eskiden GSB Tahkim Kurulu): futbol, kulüp ve basketbol önce gider.
+  const KALDIRILAN_SONRA = [{ anahtar: "gsb_tahkim", ifadeler: [["hakem"], ["tahkim"]], baglam: ["spor", "federasyon"] }];
+  const kaldirilan = (anahtar) => (Object.prototype.hasOwnProperty.call(KALDIRILAN, anahtar) ? KALDIRILAN[anahtar] : null);
+
   const AD = Object.fromEntries(BILGI.map((k) => [k.anahtar, k.ad]));
   const bilgi = (anahtar) => BILGI.find((k) => k.anahtar === anahtar) || null;
   // Yalnız resmî sayfa bağlantısı veren kaynak (sunucunun tur alanı): karar listesi yoktur, "0 karar" da yoktur.
@@ -178,28 +184,6 @@ const ISTEK = (() => {
   const KAYIT_ADI = { ilke: "ilke kararı", ihlal: "etik ihlal kararı", disiplin: "disiplin kararı", teklif: "kanun teklifi",
     rapor: "komisyon raporu", kanun: "kabul edilen kanun", genelge: "genelge", ruhsat_iptal: "ruhsatı iptal edilen ürünler",
     kozmetik_guvensiz: "güvensiz kozmetik ürünler", referans_fiyat: "referans fiyat listesi" };
-
-  // EPDK lisans sicilinin türü (tur, sunucuda zorunlu): şarj ya da piyasa ile faaliyet. Piyasa yazılmadıysa faaliyet
-  // tek piyasaya aitse o alınır ("rafineri" petroldür); bulunamazsa tür boş kalır, masa sunucuya gitmeden yol gösterir.
-  const SICIL_TURLERI = new Set(("elektrik_uretim elektrik_on_lisans elektrik_dagitim elektrik_eb_dagitim elektrik_osb_dagitim " +
-    "elektrik_tedarik elektrik_toplayicilik dogalgaz_dagitim dogalgaz_depolama dogalgaz_ihracat dogalgaz_iletim " +
-    "dogalgaz_ithalat dogalgaz_cng dogalgaz_toptan_satis dogalgaz_yapim_hizmet petrol_bayilik petrol_dagitici " +
-    "petrol_depolama petrol_ihrakiye petrol_iletim petrol_isleme petrol_madeni_yag petrol_rafinerici " +
-    "petrol_serbest_kullanici petrol_tasima petrol_akaryakit_harici_urun lpg_bayilik lpg_dagitici lpg_depolama lpg_tasima " +
-    "lpg_tupu_imalati lpg_tupu_muayene lpg_karayolu_araci sarj_agi_isletmeci sarj_istasyonu").split(" "));
-  const SICIL_FAALIYET = [["on|lisans", "on_lisans"], ["osb", "osb_dagitim"], ["dagitici", "dagitici"], ["dagitim", "dagitim"],
-    ["uretim", "uretim"], ["tedarik", "tedarik"], ["toplayici", "toplayicilik"], ["depolama", "depolama"], ["ihracat", "ihracat"],
-    ["ithalat", "ithalat"], ["iletim", "iletim"], ["cng", "cng"], ["toptan", "toptan_satis"], ["yapim", "yapim_hizmet"],
-    ["bayi", "bayilik"], ["istasyon", "bayilik"], ["ihrakiye", "ihrakiye"], ["isleme", "isleme"], ["madeni", "madeni_yag"],
-    ["rafineri", "rafinerici"], ["serbest", "serbest_kullanici"], ["tasima", "tasima"], ["imalat", "tupu_imalati"],
-    ["muayene", "tupu_muayene"], ["karayolu", "karayolu_araci"], ["harici", "akaryakit_harici_urun"]];
-  const FAALIYET_ADI = { uretim: "üretim", on_lisans: "ön lisans", dagitim: "dağıtım", eb_dagitim: "dağıtım (EB)",
-    osb_dagitim: "OSB dağıtım", tedarik: "tedarik", toplayicilik: "toplayıcılık", depolama: "depolama", ihracat: "ihracat",
-    iletim: "iletim", ithalat: "ithalat", cng: "CNG", toptan_satis: "toptan satış", yapim_hizmet: "yapım ve hizmet",
-    bayilik: "bayilik", dagitici: "dağıtıcı", ihrakiye: "ihrakiye", isleme: "işleme", madeni_yag: "madeni yağ",
-    rafinerici: "rafinerici", serbest_kullanici: "serbest kullanıcı", tasima: "taşıma", akaryakit_harici_urun: "akaryakıt harici ürün",
-    tupu_imalati: "tüpü imalatı", tupu_muayene: "tüpü muayene", karayolu_araci: "karayolu aracı",
-    sarj_agi_isletmeci: "şarj ağı işletmeci", sarj_istasyonu: "şarj istasyonu" };
 
   // EPDK piyasaları (market) ve Rekabet karar türleri (decision_type): kelimenin başı yeter.
   const PIYASALAR = [["elektrik", "elektrik"], ["dogalgaz", "dogalgaz"], ["dogal|gaz", "dogalgaz"],
@@ -251,7 +235,7 @@ const ISTEK = (() => {
     let kurum = null;
     let zorla = false;
     // Bulunan kurumun öteki girdileri de adını konudan çıkarır ("TBMM kanun teklifleri": teklif ve TBMM).
-    for (const t of [...KURUMLAR, ...EKLENEN]) {
+    for (const t of [...KALDIRILAN_ONCE, ...KURUMLAR, ...EKLENEN, ...KALDIRILAN_SONRA]) {
       if (kurum && t.anahtar !== kurum) continue;
       if (!kurum && t.tuket) continue;
       if (t.yalniz_kararla && !kararVar) continue;
@@ -270,8 +254,10 @@ const ISTEK = (() => {
     // Kurumun kendi kayıt türü olan söz ("TİTCK genelgeleri") mevzuat işareti sayılmaz.
     const turSozu = (w) => (KAYIT_TURLERI[kurum] || []).some(([on]) => w.k.startsWith(on));
     const mevzuatVar = liste.some((w) => MEVZUAT.test(w.k) && !turSozu(w)) || /\bm\.\s*\d/i.test(String(metin || ""));
-    // Kurum adı geçse de soru mevzuatsa ("KVKK m. 5", "Rekabetin Korunması Hakkında Kanun") mevzuata gider.
-    const hedef = kurum && (zorla || kararVar || !mevzuatVar) ? "kurum" : "mevzuat";
+    // Kurum adı geçse de soru mevzuatsa ("KVKK m. 5", "Rekabetin Korunması Hakkında Kanun") mevzuata gider. Kaldırılan
+    // kaynağın adı geçen istek kaynağa gitmez (T099): "kaldirildi".
+    const kurumMu = kurum && (zorla || kararVar || !mevzuatVar);
+    const hedef = !kurumMu ? "mevzuat" : kaldirilan(kurum) ? "kaldirildi" : "kurum";
 
     // Sayı: "son 5", "5 tane", "son beş", "10 karar". Yoksa 10; en çok 50.
     let sayi = null;
@@ -324,56 +310,22 @@ const ISTEK = (() => {
         if (t && (!tur || t[1] === tur)) { tur = tur || t[1]; al(i); }
       });
     }
-    if (hedef === "kurum" && kurum === "epdk_sicil") tur = sicilTuru(liste, al);
 
     // Mevzuat sorusunda metin olduğu gibi aranır; kurum isteğinde çözülen parçalar ve dolgu kelimeler çıkar.
-    const konu = hedef === "kurum"
+    const konu = hedef !== "mevzuat"
       ? liste.filter((w, i) => !alinan.has(i) && !DOLGU.has(w.k) && !/^\d{1,3}$/.test(w.k)).map((w) => w.asil).join(" ")
       : String(metin || "").replace(/\s+/g, " ").trim();
     return {
-      hedef, kurum: hedef === "kurum" ? kurum : null, kurum_adi: hedef === "kurum" ? AD[kurum] : null,
+      hedef, kurum: hedef === "kurum" ? kurum : null, kurum_adi: hedef === "kurum" ? AD[kurum] : hedef === "kaldirildi" ? KALDIRILAN[kurum].ad : null,
+      kaldirilan: hedef === "kaldirildi" ? kurum : null,
       sayi: sayi || (hedef === "kurum" ? 10 : null), sayi_yazildi: sayi !== null, en_yeni: enYeni,
       yil, piyasa, karar_turu, tur, konu,
     };
   }
 
-  // EPDK sicil türü: şarj sözü varsa şarj sicili (istasyon ya da işletmeci); yoksa piyasa ile faaliyet. Kelimeler kurum
-  // adı olarak alınmış olsa da bakılır ("şarj istasyonu" hem kurumu hem türü söyler); bulunan sözler konudan çıkar.
-  function sicilTuru(liste, al) {
-    const ara = (desen) => { const ifade = desen.split("|"); return ifadeBul(liste, ifade, new Set()); };
-    const sarj = liste.findIndex((w) => w.k.startsWith("sarj"));
-    if (sarj >= 0) {
-      al(sarj);
-      const isletmeci = liste.map((w, i) => (/^(isletmeci|hizmet)/.test(w.k) || w.k === "agi" ? i : -1)).filter((i) => i >= 0);
-      const istasyon = liste.findIndex((w) => w.k.startsWith("istasyon"));
-      if (isletmeci.length) { for (const i of isletmeci) al(i); return "sarj_agi_isletmeci"; }
-      if (istasyon >= 0) { al(istasyon); return "sarj_istasyonu"; }
-      return "sarj_agi_isletmeci";
-    }
-    let piyasa = null;
-    for (const [desen, deger] of PIYASALAR) {
-      const i = ara(desen);
-      if (i >= 0) { piyasa = deger; al(i, desen.split("|").length); break; }
-    }
-    for (const [desen, faaliyet] of SICIL_FAALIYET) {
-      const i = ara(desen);
-      if (i < 0) continue;
-      const adaylar = piyasa ? [piyasa] : ["elektrik", "dogalgaz", "petrol", "lpg"];
-      const uyan = adaylar.filter((p) => SICIL_TURLERI.has(`${p}_${faaliyet}`));
-      if (uyan.length === 1) { al(i, desen.split("|").length); return `${uyan[0]}_${faaliyet}`; }
-    }
-    return null;
-  }
-
-  // Sicil türünün adı: "elektrik tedarik sicili", "şarj istasyonu sicili".
-  function sicilAdi(tur) {
-    if (/^sarj_/.test(tur)) return `${FAALIYET_ADI[tur]} sicili`;
-    const [p, ...f] = tur.split("_");
-    return `${PIYASA_ADI[p] || p} ${FAALIYET_ADI[f.join("_")] || f.join(" ")} sicili`;
-  }
-
   // Çözülen isteğin insan dilinde özeti: masada adım satırı olur ("EPDK · elektrik piyasası · en yeni 5 karar").
   function ozet(c) {
+    if (c.hedef === "kaldirildi") return `${c.kurum_adi} · Arthur bu kaynağı okumuyor`;
     if (c.hedef !== "kurum") return c.konu ? `Mevzuatta “${c.konu}”` : "Mevzuat";
     const parca = [c.kurum_adi];
     // Yalnız bağlantı veren kaynakta sayı ve sıra yoktur: sonuç resmî sayfadır.
@@ -382,13 +334,12 @@ const ISTEK = (() => {
       parca.push("resmî sayfa bağlantısı");
       return parca.join(" · ");
     }
-    const birim = c.kurum === "spk" && !c.konu ? "bülten" : c.kurum === "tbmm" || c.kurum === "epdk_sicil" ? "kayıt"
+    const birim = c.kurum === "spk" && !c.konu ? "bülten" : c.kurum === "tbmm" ? "kayıt"
       : c.kurum === "gib" ? "özelge" : c.kurum === "csgb_tsg" ? "görüş"
         : c.kurum === "titck" ? (c.tur && c.tur !== "genelge" ? "kayıt" : "genelge") : "karar";
     if (c.piyasa) parca.push(`${PIYASA_ADI[c.piyasa]} piyasası`);
     if (c.karar_turu) parca.push(TUR_ADI[c.karar_turu]);
-    if (c.tur && c.kurum === "epdk_sicil") parca.push(sicilAdi(c.tur));
-    else if (c.tur && KAYIT_ADI[c.tur] !== birim) parca.push(KAYIT_ADI[c.tur]);
+    if (c.tur && KAYIT_ADI[c.tur] !== birim) parca.push(KAYIT_ADI[c.tur]);
     if (c.yil) parca.push(String(c.yil));
     if (c.konu) parca.push(`konu “${c.konu}”`);
     // Konu verilip "son" denmediyse sıra ilgiye göredir: "en yeni" yazılmaz.
@@ -404,7 +355,7 @@ const ISTEK = (() => {
   function argumanlar(c, n) {
     const b = bilgi(c.kurum) || { params: [] };
     const p = new Set(b.params || []);
-    const serbest = !p.size;   // parametre listesi boş kaynak (İBK dizini): yalnız konu
+    const serbest = !p.size;   // parametre listesi boş kaynak (BEDK dizini): yalnız konu
     const arg = { kurum: c.kurum };
     if (c.konu && (serbest || p.has("query"))) arg.query = c.konu;
     if (c.piyasa && p.has("market")) arg.market = c.piyasa;
@@ -431,6 +382,7 @@ const ISTEK = (() => {
     if (!Array.isArray(kurumlar)) return yeni;
     for (const k of kurumlar) {
       if (!k || typeof k.key !== "string" || !/^[a-z0-9_]{2,40}$/.test(k.key)) continue;
+      if (kaldirilan(k.key)) continue;   // T099: eski sunucunun listesindeki kaldırılan kaynak geri gelmez
       const var_ = bilgi(k.key);
       const params = Array.isArray(k.search_params) ? k.search_params.filter((x) => typeof x === "string") : null;
       const homepage = typeof k.homepage === "string" && /^https:\/\//.test(k.homepage) ? k.homepage : null;
@@ -453,7 +405,7 @@ const ISTEK = (() => {
     return yeni;
   }
 
-  return { coz, ozet, katla, argumanlar, listeyiGuncelle, bilgi, baglantiMi, sicilAdi, BILGI, KURUMLAR, AD, PIYASA_ADI, TUR_ADI,
+  return { coz, ozet, katla, argumanlar, listeyiGuncelle, bilgi, baglantiMi, kaldirilan, BILGI, KURUMLAR, AD, PIYASA_ADI, TUR_ADI,
     KAYIT_ADI };
 })();
 
