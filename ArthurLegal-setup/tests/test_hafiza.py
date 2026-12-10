@@ -196,6 +196,117 @@ class HafizaTesti(unittest.TestCase):
                 self.assertNotIn("\r", metin)
                 self.assertNotIn(chr(0x2014), metin.split("\n", 1)[0], "başlıkta uzun tire yok")
 
+    BOLUMLU_GIRIS = ["# Kural defteri", "", "Her madde kullanıcının açık bir kuralıdır; ayrıntı bağlı notta."]
+
+    def bolumlu_kurallar(self, satir_sonu="\n"):
+        """Bölümlü Kurallar (yapay): giriş, her işte geçerli kurallar, tek konuya ait bir bölüm, karışık kapsamlı bir
+        bölüm; toplam 18 bin karakter civarı. Bölüm adları bilerek sıradan: kesim adlara bakmamalı."""
+        satirlar = list(self.BOLUMLU_GIRIS) + ["", "## Birinci", ""]
+        satirlar += [f"- 0{i % 9 + 1}.12: genel kural {i:02d}, her işte uygulanır ve hiç düşmemeli" for i in range(30)]
+        satirlar += ["", "## İkinci", ""]
+        satirlar += [f"- [kapsam: Masa] ürün kuralı {i:02d}: " + "masa ekranında uyulacak ayrıntı " * 8 for i in range(30)]
+        satirlar += ["", "## Üçüncü", ""]
+        satirlar += [f"- [kapsam: proje-{i:02d}] proje kuralı {i:02d}: " + "yalnız o işte geçerli " * 6 for i in range(40)]
+        satirlar += ["- [kapsam: 2026-014] dosya kuralı: bilirkişi raporuna itiraz takvim günüyle sayılır",
+                     "  devam satırı: aynı kuralın ikinci satırı"]
+        (self.kasa / SUREKLILIK / "Kurallar.md").write_bytes(satir_sonu.join(satirlar).encode("utf-8"))
+
+    @staticmethod
+    def parca(metin, ad):
+        """baslangic çıktısından bir dosyanın bloğu."""
+        return metin.split(f"## {SUREKLILIK}/{ad}\n\n", 1)[1].split(f"\n\n## {SUREKLILIK}/", 1)[0]
+
+    def test_bolumlu_kurallarda_ilk_bolum_her_zaman_gelir(self):
+        """08.12.2026 (T098): Kurallar bölümlere ayrılınca "sondan koru" kesimi yalnız son bölümü bırakıyordu; her işte
+        geçerli kurallar Arthur'a hiç ulaşmıyordu. Bölümlü dosyada sıra yapıdan çıkar."""
+        for satir_sonu in ("\n", "\r\n"):
+            with self.subTest(satir_sonu=repr(satir_sonu)):
+                shutil.rmtree(self.kasa, ignore_errors=True)
+                self.buyuk_kasa(satir_sonu)
+                self.bolumlu_kurallar(satir_sonu)
+                ham = (self.kasa / SUREKLILIK / "Kurallar.md").read_bytes().decode("utf-8").replace("\r\n", "\n").strip()
+                self.assertGreater(len(ham), 17000, "gerçek boyutta bir dosya")
+                metin = hafiza.baslangic()
+                kurallar = self.parca(metin, "Kurallar.md")
+                self.assertNotIn("\r", metin)
+                for satir in self.BOLUMLU_GIRIS:
+                    self.assertIn(satir, kurallar, "giriş gelir")
+                for i in range(30):
+                    self.assertIn(f"genel kural {i:02d},", kurallar, "ilk bölümün bütün satırları gelir")
+                self.assertIn("ürün kuralı 00:", kurallar, "bütçe kalınca ikinci bölüm gelir")
+                self.assertNotIn("ürün kuralı 29:", kurallar, "ikinci bölüm sığmaz")
+                self.assertNotIn("proje kuralı 00", kurallar, "üçüncü bölüm yer kalmayınca gelmez")
+                self.assertNotIn("dosya kuralı", kurallar, "dosya verilmeyince kapsamlı satır öne geçmez")
+                yol = f'hafiza_getir yol="{SUREKLILIK}/Kurallar.md"'
+                for bolum in ("## İkinci", "## Üçüncü"):
+                    blok = kurallar.split(bolum, 1)[1].split("\n## ", 1)[0]
+                    self.assertIn("gösterilmedi", blok, f"{bolum}: sığmayan bölümde işaret")
+                    self.assertIn(yol, blok, f"{bolum}: tamamına giden yol")
+                self.assertNotIn("gösterilmedi", kurallar.split("## İkinci", 1)[0], "tam gelen bölümde işaret yok")
+                self.assertLess(kurallar.index("## Birinci"), kurallar.index("## İkinci"), "belgenin sırası korunur")
+                for satir in kurallar.splitlines():
+                    if "kural" in satir and satir.startswith("- "):
+                        self.assertRegex(satir, r"(her işte uygulanır ve hiç düşmemeli|ayrıntı )$", "satır yarıdan kesilmez")
+                self.assertLessEqual(len(kurallar), self.kurallar_payi(ham), "Kurallar kendi payını aşmaz")
+                # Öteki paylar değişmez: aynı uzunlukta bölümsüz bir dosyayla Core, Last-Session, Threads birebir aynı
+                duz = ham.replace("\n## ", "\n-- ")  # aynı uzunluk, bölüm yok
+                self.assertEqual(len(duz), len(ham))
+                (self.kasa / SUREKLILIK / "Kurallar.md").write_text(duz, encoding="utf-8")
+                eski = hafiza.baslangic()
+                for ad in ("Core.md", "Last-Session.md", "Threads.md"):
+                    self.assertEqual(self.parca(metin, ad), self.parca(eski, ad), f"{ad} payı değişmez")
+                self.assertLessEqual(len(metin), len(eski) + 200, "toplam çıktı eski kesimle aynı ölçüde")
+
+    def kurallar_payi(self, ham):
+        """Kurallar'ın baslangic'teki payı (öteki dosyaların gerçek boyutlarıyla)."""
+        s = self.kasa / SUREKLILIK
+        boylar = []
+        for ad in hafiza.BASLANGIC:
+            m = (s / ad).read_bytes().decode("utf-8").replace("\r\n", "\n")
+            if ad == "Threads.md":
+                m = hafiza._aktif_konular(m)
+            boylar.append(len(ham) if ad == "Kurallar.md" else len(m.strip()))
+        return hafiza._paylastir(boylar, [hafiza.AGIRLIK[a] for a in hafiza.BASLANGIC], hafiza.butce())[1]
+
+    def test_bolumlu_kurallarda_dosyanin_kapsami_one_gecer(self):
+        self.buyuk_kasa()
+        self.bolumlu_kurallar()
+        kurallar = self.parca(hafiza.baslangic(dosya="2026-014"), "Kurallar.md")
+        self.assertIn("dosya kuralı: bilirkişi raporuna itiraz", kurallar, "dosyanın kapsamlı satırı gelir")
+        self.assertIn("devam satırı: aynı kuralın ikinci satırı", kurallar, "çok satırlı madde bütün gelir")
+        self.assertNotIn("proje kuralı 00", kurallar, "öteki kapsamlı satırlar sonra gelir")
+        for i in range(30):
+            self.assertIn(f"genel kural {i:02d},", kurallar, "ilk bölüm yine tam")
+        ucuncu = kurallar.split("## Üçüncü", 1)[1]
+        self.assertIn("gösterilmedi", ucuncu)
+        self.assertLess(kurallar.index("## İkinci"), kurallar.index("dosya kuralı"), "çıktı belgenin sırasıyla yazılır")
+        # kapsam eşleşmesi büyük harf ve Türkçe karakter duyarsız
+        kucuk = hafiza._bolumlu_kisalt("# K\n\n## A\n\n- a\n\n## B\n\n- [kapsam: x] uzun " + "y" * 400
+                                       + "\n- [Kapsam: İŞ-1] dosya kuralı", 300, "Kurallar.md", dosya="is-1")
+        self.assertIn("dosya kuralı", kucuk)
+        self.assertNotIn("uzun", kucuk)
+
+    def test_bolumlu_kesim_paya_sigar(self):
+        satirlar = ["# K", "", "giriş", "", "## A", ""] + [f"- a{i} " + "x" * 40 for i in range(20)]
+        satirlar += ["", "## B", ""] + [f"- [kapsam: p{i}] " + "y" * 60 for i in range(20)]
+        metin = "\n".join(satirlar)
+        onceki = ""
+        for pay in range(40, len(metin) + 200, 37):
+            with self.subTest(pay=pay):
+                sonuc = hafiza._kisalt(metin, pay, "K.md", True)
+                if pay >= len(metin):
+                    self.assertEqual(sonuc, metin, "sığan dosya olduğu gibi gelir")
+                else:
+                    self.assertLessEqual(len(sonuc), max(pay, len('[kısaltıldı: tamamı için hafiza_getir yol="K.md"]')))
+                    self.assertIn('hafiza_getir yol="K.md"', sonuc)
+                gorulen = [s for s in sonuc.splitlines() if s.startswith("- ")]
+                self.assertEqual(gorulen, [s for s in satirlar if s.startswith("- ")][:len(gorulen)],
+                                 "maddeler öncelik sırasıyla, atlamadan")
+                self.assertGreaterEqual(len(gorulen), len([s for s in onceki.splitlines() if s.startswith("- ")]),
+                                        "pay büyüdükçe kayıp olmaz")
+                onceki = sonuc
+        self.assertIsNone(hafiza._bolumlu_kisalt("# Düz\n- bir\n- iki", 5, "K.md"), "bölüm yoksa eski kesim")
+
     def test_butce_ayardan_okunur_ve_sinirlanir(self):
         self.buyuk_kasa()
         eski = ortak.ayar
