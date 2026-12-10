@@ -1027,9 +1027,12 @@ class Sunucu:
                 if "id" in m:
                     self.havuz.submit(self._istek, m)
                 elif m["method"] == "notifications/initialized":
+                    ilk = not self.baslatildi
                     self.baslatildi = True
                     threading.Thread(target=self._uzak_baglan, daemon=True).start()
                     threading.Thread(target=self._guncelleme_dongusu, daemon=True).start()
+                    if ilk:
+                        threading.Thread(target=self._kullanim_sayimi, daemon=True).start()
         self.havuz.shutdown(wait=True)
 
     def _istek(self, m):
@@ -1363,6 +1366,15 @@ class Sunucu:
         ortak.json_yaz(self.onbellek, {"zaman": time.time(), "araclar": araclar})
         if bildir:
             self.yaz({"jsonrpc": "2.0", "method": "notifications/tools/list_changed"})
+
+    def _kullanim_sayimi(self):
+        """Asistan açıldı (T107): günde en çok bir kez yalnız {platform, surum, tur: "asistan"} gider; kapatma yolları ve
+        kurallar guncelle.gunluk_yoklama'da. Ayrı iş parçacığında: araç çağrılarını hiç bekletmez, hatası yutulur."""
+        try:
+            import guncelle
+            guncelle._gunluk_yoklama_guvenli("asistan", gunluk_adi="sunucu")
+        except Exception as e:  # noqa: BLE001 — sunucu düşmemeli
+            ortak.gunluk("sunucu", f"kullanım sayımı atlandı (asistan): {type(e).__name__}")
 
     def _guncelleme_dongusu(self):
         if os.environ.get("ARTHURLEGAL_GUNCELLEME") == "0":

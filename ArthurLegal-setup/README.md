@@ -216,7 +216,14 @@ eski sürümün üzerine kurar, sonraki güncellemeler yine sessiz gelir.
   Bu sorgulara müvekkil adı veya gizli bilgi yazılmaz; talimat bunu ayrıca hatırlatır.
 - Bulut tarafındaki `tkgm_` araçları kuruluma dahil edilmez: tapu kaydı metni yalnız yereldeki
   `arthur-tapu` ile işlenir.
-- Güncelleyicinin tek dış bağlantısı GitHub'dır; günlüklere sorgu veya belge içeriği yazılmaz.
+- Güncelleme için tek dış bağlantı GitHub'dır (manifest, imza, paket); günlüklere sorgu veya belge içeriği yazılmaz.
+- **Kullanım sayımı (T107).** Güncelleyici (`tur: guncelleme`) ve yerel sunucu (`tur: asistan`, Claude ya da ChatGPT
+  açılınca) günde en çok birer kez `https://arthurlegal.ai/api/kurulum`'a ayrı bir istekle yalnız
+  `{platform, surum, tur}` gönderir (`guncelle.gunluk_yoklama`). Güncelleme buna bağlı değildir: istek manifest, paket
+  ve ArthurMask adımlarından sonra atılır, 5 sn'de kesilir, hatası günlüğe tek satır yazılır; günün işareti
+  (`durum.json`: `sayim_gunu`, `sayim_gunu_asistan`) yalnız 2xx'ten sonra yazılır. Firma dağıtımında (`dagitim_deposu`)
+  ve GitHub Actions'ta gönderilmez. **Kapatmak:** kurulum klasöründeki `ayar.json`'a `"kullanim_sayimi": false`
+  ya da ortam değişkeni `ARTHURLEGAL_SAYIM=0`; yayıncı ayarı `sayim_url` boşsa da kapalı.
 
 ## Derleme
 

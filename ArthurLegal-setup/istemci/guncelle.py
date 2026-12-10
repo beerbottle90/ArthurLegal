@@ -27,9 +27,10 @@ import subprocess
 import sys
 import time
 import urllib.error
+import urllib.request
 import zipfile
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 
 import ed25519
 import ortak
@@ -756,6 +757,117 @@ def tani() -> dict:
             "son_sonuc": _ev_gizle(str(d.get("son_sonuc") or ""))[:300], "son_hatalar": son_hatalar()}
 
 
+# --- Kimliksiz günlük kullanım sayımı (T107) ---------------------------------------------------------------------
+# Kurulu uygulama günde en çok bir kez (her tür için) arthurlegal.ai'ye ayrı, küçük bir istek atar. Gövde tam olarak
+# {"platform", "surum", "tur"}: kimlik, kurulum numarası, dil, profil, büro adı ya da IP yazan bir alan yok. Güncelleme
+# bu istekten bağımsızdır (manifest, imza ve paket yalnız GitHub'dan); istek her şeyden sonra atılır, 5 sn'de kesilir,
+# hatası yutulur ve günlüğe tek satır yazılır. Günün işareti (durum.json) yalnız 2xx yanıttan sonra yazılır: site
+# düşükse o gün sonraki çalışmada yeniden denenir (eksik sayım olur, fazla değil).
+#   guncelleme: güncelleyicinin günün ilk tam çalışması (o gün açılan bilgisayar)
+#   asistan:    yerel sunucu açıldı (Claude Desktop ya da ChatGPT masaüstü uygulaması açıldı; arthurlegal_sunucu.py)
+SAYIM_ZAMAN_SN = 5
+SAYIM_ISARETLERI = {"guncelleme": "sayim_gunu", "asistan": "sayim_gunu_asistan"}
+_KAPALI_DEGERLER = {"0", "false", "hayir", "hayır", "no", "off"}
+
+
+class _YonlendirmeYok(urllib.request.HTTPRedirectHandler):
+    """Sayım isteği yönlendirme izlemez: 3xx hata sayılır, gövde başka bir adrese taşınmaz."""
+    def redirect_request(self, *a, **k):
+        return None
+
+
+def sayim_platformu() -> str:
+    if ortak.MAC:
+        return "mac"
+    return "windows" if sys.platform == "win32" else ""
+
+
+def _kapali_mi(deger) -> bool:
+    return deger is False or str(deger).strip().lower() in _KAPALI_DEGERLER
+
+
+def sayim_kapali_nedeni(ayar: dict) -> str:
+    """Sayım kapalıysa nedeni, açıksa boş metin. Kapatma yolları: ARTHURLEGAL_SAYIM=0, ayar.json'da
+    "kullanim_sayimi": false, boş sayim_url (yayıncı ayarı), firma dağıtımı (dagitim_deposu dolu). GitHub Actions'ta
+    (CI'ın kurulum denetimleri ve testler) de gönderilmez: bizim derlemelerimiz kullanıcı sayısına karışmasın."""
+    if _kapali_mi(os.environ.get("ARTHURLEGAL_SAYIM", "")):
+        return "ARTHURLEGAL_SAYIM"
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        return "CI"
+    if ayar.get("dagitim_deposu"):
+        return "dagitim_deposu"
+    url = str(ayar.get("sayim_url") or "").strip()
+    if not url:
+        return "sayim_url boş"
+    if not url.startswith(("https://", "http://127.0.0.1:", "http://localhost:")):
+        return "sayim_url geçersiz"
+    if _kapali_mi(ayar.get("kullanim_sayimi", True)):
+        return "kullanim_sayimi"
+    if not sayim_platformu():
+        return "platform"
+    return ""
+
+
+def gunluk_yoklama(tur: str, ayar: dict | None = None, gunluk_adi: str = "guncelle") -> str:
+    """Günün ilk sayımı (bkz. üstteki açıklama). Kısa sonuç döner: "sayıldı", "bugün sayıldı", "kapalı: <neden>",
+    "hata". Hiçbir hatayı yukarı taşımaz; çağıran güncellemeyi ya da sunucuyu bu yüzden bekletmez."""
+    isaret = SAYIM_ISARETLERI[tur]
+    ayar = ortak.ayar() if ayar is None else ayar
+    neden = sayim_kapali_nedeni(ayar)
+    if neden:
+        return f"kapalı: {neden}"
+    bugun = time.strftime("%Y-%m-%d")  # bilgisayarın yerel takvim günü
+    if ortak.durum().get(isaret) == bugun:
+        return "bugün sayıldı"
+    # Claude Desktop ve ChatGPT aynı anda açılınca iki yerel sunucu aynı anda sayardı: tür başına kısa kilit.
+    kilit = ortak.VERI / f"sayim-{tur}.kilit"
+    try:
+        kilit.parent.mkdir(parents=True, exist_ok=True)
+        if kilit.exists() and time.time() - kilit.stat().st_mtime > 120:
+            kilit.unlink(missing_ok=True)
+        os.close(os.open(kilit, os.O_CREAT | os.O_EXCL | os.O_WRONLY))
+    except OSError:
+        return "başka süreç sayıyor"
+    try:
+        if ortak.durum().get(isaret) == bugun:
+            return "bugün sayıldı"
+        return _yoklama_gonder(tur, ayar, isaret, bugun, gunluk_adi)
+    finally:
+        kilit.unlink(missing_ok=True)
+
+
+def _yoklama_gonder(tur: str, ayar: dict, isaret: str, bugun: str, gunluk_adi: str) -> str:
+    url = str(ayar["sayim_url"]).strip()
+    # Güncelleyici kurulu (etkin) sürümü bildirir; yerel sunucu kendi çalıştığı sürümü.
+    surum = ortak.surum() if tur == "asistan" else (ortak.aktif() or ortak.surum())
+    govde = json.dumps({"platform": sayim_platformu(), "surum": surum, "tur": tur}).encode("utf-8")
+    istek = urllib.request.Request(url, data=govde, method="POST", headers={
+        "User-Agent": f"ArthurLegal-Yerel/{ortak.surum()}", "Content-Type": "application/json"})
+    try:
+        with urllib.request.build_opener(_YonlendirmeYok).open(istek, timeout=SAYIM_ZAMAN_SN) as yanit:
+            kod = yanit.status
+    except urllib.error.HTTPError as e:
+        kod = e.code
+        e.close()
+    except (OSError, ValueError) as e:  # bağlantı yok, DNS, zaman aşımı, TLS
+        ortak.gunluk(gunluk_adi, f"kullanım sayımı gönderilemedi ({tur}, {urlparse(url).netloc}): {type(e).__name__}")
+        return "hata"
+    if not 200 <= kod < 300:
+        ortak.gunluk(gunluk_adi, f"kullanım sayımı gönderilemedi ({tur}, {urlparse(url).netloc}): HTTP {kod}")
+        return "hata"
+    ortak.durum_guncelle(**{isaret: bugun})
+    return "sayıldı"
+
+
+def _gunluk_yoklama_guvenli(tur: str, gunluk_adi: str = "guncelle") -> str:
+    """gunluk_yoklama'nın beklenmedik hatası da (bozuk durum.json, yazılamayan klasör) güncellemeyi düşürmez."""
+    try:
+        return gunluk_yoklama(tur, gunluk_adi=gunluk_adi)
+    except Exception as e:  # noqa: BLE001 — sayım hiçbir koşulda güncellemeyi etkilemez
+        ortak.gunluk(gunluk_adi, f"kullanım sayımı atlandı ({tur}): {type(e).__name__}")
+        return "hata"
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Arthur güncelleyici")
     ap.add_argument("--sessiz", action="store_true", help="arka plan çalıştırması")
@@ -823,6 +935,8 @@ def main(argv=None) -> int:
             eski_surumleri_sil()
         except OSError as e:
             ortak.gunluk("guncelle", f"eski sürüm klasörleri silinemedi: {e!r}")
+        # Manifest, paket ve ArthurMask adımlarından sonra, ayrı istek (T107); sonucu son_sonuc'a girmez.
+        _gunluk_yoklama_guvenli("guncelleme")
         ortak.durum_guncelle(son_sonuc="; ".join(sonuclar))
         if not args.sessiz:
             print("\n".join(sonuclar))
