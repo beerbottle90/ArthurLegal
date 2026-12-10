@@ -221,7 +221,7 @@ farklar şunlardır:
    etiketi yaz. Hafıza araçları yoksa (web, telefon ya da kurulumda Hafıza seçilmemiş) bilgiyi kullanıcıya sor, hiçbir
    yere yazma ve kaydedilmemiş bir şeyi kaydedilmiş sayma.
 4. **Araçlar.** Bu bilgisayarda Arthur kuruluysa (`arthurlegal-yerel` MCP sunucusu) araştırma araçları (`tr_`,
-   `az_`, `eu_`, `uk_` ... önekli), `status`, `hesap_` hesap kartları, tapu araçları ve Arthur Masası oradadır;
+   `de_`, `it_`, `us_` ... önekli), `status`, `hesap_` hesap kartları, tapu araçları ve Arthur Masası oradadır;
    önce onu kullan. Kurulum yoksa (web, telefon) aynı araçlar bu paketin Arthur bağlantısından gelir ({MCP_URL});
    bu bağlantıda konum, adres ya da geometri alan tapu araçları ve `tr_resmi_gazete_ek_sayfa` yoktur.
 5. **UYAP, ArthurMask, yerel tapu.** Yalnız Arthur masaüstü kurulumunda çalışır. Kurulu değilse UYAP verisi

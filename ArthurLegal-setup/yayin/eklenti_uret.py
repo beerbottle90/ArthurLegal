@@ -274,7 +274,7 @@ Talimat claude.ai Project için yazıldığından bu eklentideki farklar şunlar
    `${{CLAUDE_PLUGIN_ROOT}}/references/firm-profile.md` dosyasındadır. Okumadığın dosyanın içeriğini varsayma.
 2. Metinde geçen `~/.claude/plugins/config/...` yolları bu eklentide yoktur; büro bilgisi büro profilindedir. Profil
    doldurulmamışsa varsayım yapma, eksik bilgiyi kullanıcıya sor.
-3. Araştırma araçları (`tr_`, `az_`, `eu_`, `uk_` ... önekli) ve `status` eklentinin Arthur MCP bağlantısından
+3. Araştırma araçları (`tr_`, `de_`, `it_`, `us_` ... önekli) ve `status` eklentinin Arthur MCP bağlantısından
    gelir ({MCP_URL}). Bu bağlantı Claude dizin profilidir ({DIZIN_ARAC} araç); şu araçlar burada yoktur:
    {DIZIN_DISI}. Arthur masaüstü kurulumu varsa araştırma araçları da bunlar da yerel
    `arthurlegal-yerel` sunucusundan gelir; o durumda yerel sunucudakini kullan. Yerel sunucu yoksa aşağıdaki
