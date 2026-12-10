@@ -764,7 +764,7 @@ guides in `knowledge/references/`) and 6 added in v1.6.0 (🇳🇱 NL · 🇵�
 
 | Tier | Jurisdictions | How it is reached |
 |---|---|---|
-| **Primary-source MCP** — verbatim norm text and case law | 🇹🇷 Türkiye · 🇨🇭 Switzerland · 🇺🇸 United States *(federal legislation; case law via CourtListener)* · 🇦🇿 Azerbaijan · 🇦🇹 Austria · 🇩🇪 Germany · 🇳🇱 Netherlands *(case law)* · 🇪🇸 Spain · 🇫🇷 France · 🇮🇹 Italy *(legislation)* · 🇨🇿 Czechia · 🇰🇿 Kazakhstan · ECHR · 🇫🇮 Finland · 🇮🇪 Ireland · 🇬🇧 UK · 🇪🇺 EU / CJEU · 🇯🇵 Japan | **[Arthur MCP](https://github.com/beerbottle90/arthurlegal-mcp)** — Türkiye (`tr_`: courts, legislation with gerekçe, Official Gazette, eight regulators, semantic archive) plus fifteen jurisdictions behind one connector, 148 tools, jurisdiction-prefixed, no auth · **OpenCaseLaw.ch** (over 1 million decisions, 42 tools) · **CourtListener** (Free Law Project — US federal and state case law, PACER, citation verification) · **Fedlex** (Swiss federal legislation) · **TR Legal MCP** (optional; only ECHR, KİK, Sayıştay, Reklam Kurulu, KDK, TBB, HSK) |
+| **Primary-source MCP** — verbatim norm text and case law | 🇹🇷 Türkiye · 🇨🇭 Switzerland · 🇺🇸 United States *(federal legislation; case law via CourtListener)* · 🇦🇿 Azerbaijan · 🇦🇹 Austria · 🇩🇪 Germany · 🇳🇱 Netherlands *(case law)* · 🇪🇸 Spain · 🇫🇷 France · 🇮🇹 Italy *(legislation)* · 🇰🇿 Kazakhstan · ECHR · 🇫🇮 Finland · 🇮🇪 Ireland · 🇬🇧 UK · 🇪🇺 EU / CJEU · 🇯🇵 Japan | **[Arthur MCP](https://github.com/beerbottle90/arthurlegal-mcp)** — Türkiye (`tr_`: courts, legislation with gerekçe, Official Gazette, eight regulators, semantic archive) plus fourteen jurisdictions behind one connector, 144 tools, jurisdiction-prefixed, no auth · **OpenCaseLaw.ch** (over 1 million decisions, 42 tools) · **CourtListener** (Free Law Project — US federal and state case law, PACER, citation verification) · **Fedlex** (Swiss federal legislation) · **TR Legal MCP** (optional; only ECHR, KİK, Sayıştay, Reklam Kurulu, KDK, TBB, HSK) |
 | **Legislation via WebFetch** — no extra connector | 🇵🇱 Poland · 🇳🇱 Netherlands *(legislation)* · 🇷🇺 Russia · 🇨🇳 China · 🇷🇸 Serbia | Official gazette and legislation portals |
 | **Cross-cutting corpora** — precedent, doctrine, screening | 107 countries (signed contracts) · 10 open-access scholarship indexes · official sanctions lists (OFAC, EU, UK OFSI, UN) | **Arthur MCP** (`contracts_`, `scholar_`) · **official sanctions lists** (WebFetch, no key) |
 
@@ -842,7 +842,7 @@ pages for Board decisions, decision minutes, complaint and debarment queries and
 **Company questions.** LEI, MERSİS number, the Ankara Chamber of Commerce record and the official TTSG, MERSİS and İTO
 search links. A trade registry record is read from a page you open in your own session or from a PDF you save.
 
-**Foreign law.** Italy, Czechia and the original text of ECtHR judgments live from the official source, with the
+**Foreign law.** Italy and the original text of ECtHR judgments live from the official source, with the
 source's own citation and a permanent official link; US Federal Register documents and federal regulations (eCFR);
 Swiss (Fedlex) and Israeli law citations; Kazakh acts by registration number; French codes and Conseil constitutionnel
 decisions from DILA open data, without a PISTE account.
@@ -868,7 +868,7 @@ Bakanlığının kamu görevlileri toplu sözleşme görüşleri. Arthur 29 kuru
 kurum seçicisi 40 kurumu tanır, ötekiler için resmî sayfa bağlantısı verir. KİK sorularında Kurul kararları, karar
 tutanakları, itirazen şikâyet ve yasak sorgulama ile EKAP ihale aramasının resmî sayfaları verilir. Şirket sorusu: LEI,
 MERSİS numarası, Ankara Ticaret Odası kaydı ve TTSG, MERSİS, İTO resmî sorgu bağlantıları; ticaret sicili kaydı kendi
-oturumunuzda açtığınız sayfadan ya da kaydettiğiniz PDF'ten okunur. Yabancı hukuk: İtalya, Çekya ve AİHM kararlarının
+oturumunuzda açtığınız sayfadan ya da kaydettiğiniz PDF'ten okunur. Yabancı hukuk: İtalya ve AİHM kararlarının
 özgün metni resmî kaynaktan canlı, kaynağın kendi künyesi ve kalıcı resmî bağlantısıyla; ABD'de Federal Register
 belgeleri ve federal düzenlemeler (eCFR); İsviçre (Fedlex) ve İsrail'de yasa künyesi; Kazakistan'da tescil numarasıyla
 mevzuat metni; Fransız kanunnameleri ve Anayasa Konseyi kararları PISTE hesabı olmadan DILA açık verisinden. İlk
@@ -890,7 +890,7 @@ dair rəyləri. Arthur 29 qurum və şuranın qərarını və ya qeydini oxuyur;
 digərləri üçün rəsmi səhifə keçidi verir. KİK suallarında Şura qərarları, qərar protokolları, etiraz şikayəti və qadağa
 sorğuları ilə EKAP tender axtarışının rəsmi səhifələri verilir. Şirkət sualı: LEI, MERSİS nömrəsi, Ankara Ticarət
 Palatası qeydi və TTSG, MERSİS, İTO rəsmi sorğu keçidləri; ticarət reyestri qeydi öz sessiyanızda açdığınız səhifədən
-və ya saxladığınız PDF faylından oxunur. Xarici hüquq: İtaliya, Çexiya və AİHM qərarlarının orijinal mətni rəsmi
+və ya saxladığınız PDF faylından oxunur. Xarici hüquq: İtaliya və AİHM qərarlarının orijinal mətni rəsmi
 mənbədən canlı, mənbənin öz rekvizitləri və daimi rəsmi keçidi ilə; ABŞ üçün Federal Register sənədləri və federal
 tənzimləmələr (eCFR); İsveçrə (Fedlex) və İsraildə qanun rekvizitləri; Qazaxıstanda qeydiyyat nömrəsi ilə qanunvericilik
 mətni; Fransa məcəllələri və Konstitusiya Şurasının qərarları PISTE hesabı olmadan DILA açıq məlumatlarından. İlk
