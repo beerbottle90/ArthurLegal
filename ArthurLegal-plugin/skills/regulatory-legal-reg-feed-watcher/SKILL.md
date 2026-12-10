@@ -107,7 +107,7 @@ Genel kurallar:
    - Birleşik Krallık: `uk_search_legislation(title="Energy", year="2026")`; bir kanunun işlenmemiş değişiklikleri: `uk_get_effects(year="<yıl>", number="<no>", unapplied_only=true)`
    - Almanya: `de_recent_changes(since_iso="2026-10-19")`
    - Finlandiya: `fi_recent_changes()` (yalnız son değişen beş akt)
-   - Hollanda, Polonya, Avusturya, İrlanda, İspanya, Japonya, Azerbaycan: kendi arama araçlarıyla (`nl_`, `pl_`, `at_`, `ie_`, `es_`, `jp_`, `az_`).
+   - Avusturya, İrlanda, İspanya, Japonya, Azerbaycan: kendi arama araçlarıyla (`at_`, `ie_`, `es_`, `jp_`, `az_`); ABD `us_search_federal_register(query=..., date_from=...)`. Hollanda ve Polonya mevzuatı için Arthur'da araç yok.
    - Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 6. **Araç dışı kaynaklar.** KİK, TÜRKPATENT ve İSTAÇ Arthur'da yoktur (resmî uçları cevap vermiyor); bunlar için araç önerme, sonuç uydurma. KAP bildirimleri, kurumların taslak duyuruları, MASAK, KGK ve bakanlık duyuruları da araçlarda yoktur. Profilde sayfa adresi tanımlıysa (ajanda WebFetch ile) oku ve `[kurum sitesi]` etiketi koy; tanımlı değilse kullanıcının manuel girişine bırak. Yaptırım listeleri (OFAC, AB, Birleşik Krallık) için `source-catalog.md`.
 

@@ -125,7 +125,11 @@ Ekler:
 ### 4. Arthur MCP (`tr_`)
 
 ```
-# KİK Arthur MCP'de YOK (EKAP v2 API 500 döndürüyor); yalnız isteğe bağlı TR Legal MCP kuruluysa:
+# KİK kararlarını Arthur okumaz (EKAP sorguları insan doğrulaması arkasında; kullanıcı EKAP sayfasını kendi tarayıcısında açar).
+# RG'de yayımlanan düzenleyici Kurul kararları (en çok 60 gün):
+tr_resmi_gazete_tara(query="Kamu İhale Kurulu", date_from="<başlangıç>", date_to="<bitiş>")
+
+# KİK karar metni yalnız isteğe bağlı TR Legal MCP kuruluysa:
 kurum_karari_ara(
   kurum="kik",
   keywords="<konu>",

@@ -1,5 +1,34 @@
 # US Legislation (GovInfo MCP + WebFetch) — Kullanım Rehberi
 
+## Önce Arthur MCP `us_` araçları: tam metin (09.12.2026'dan beri, T100)
+
+ABD federal mevzuatının metni Arthur MCP'nin `us_` araçlarıyla, resmî kaynaktan sorgu anında gelir; aşağıdaki GovInfo
+MCP ve WebFetch yolları yalnız bu araçlar görünmüyor ya da cevap vermiyorsa kullanılır.
+
+| Araç | Ne yapar |
+|---|---|
+| `us_search_federal_register`, `us_get_federal_register_document` | Federal Register (kural, kural taslağı, duyuru, başkanlık belgesi): arama, sonra belgenin künyesi (ör. 91 FR 75462), tarihleri, kurumu, özeti ve tam metni |
+| `us_search_cfr`, `us_get_cfr_section`, `us_cfr_section_history` | Code of Federal Regulations: bölüm düzeyinde arama (önce güncel sürüm), eCFR'den bölüm metni ve `text_date`; geçmiş tarihteki metin için `date`, sürüm tarihleri için `us_cfr_section_history` |
+| `us_search_uscode`, `us_get_uscode_section` | United States Code: govinfo araması, atıfla bölüm metni (son yıllık baskı, `edition` ve `current_through`) |
+
+Akış:
+1. Kaynağın kendi sözcükleriyle (İngilizce, üç ile altı sözcük) ara: kanun ya da kuralın bölüm başlığındaki terimler, terim
+   olarak yerleşmiş ifadeler ("safe harbor", "late payment fee"), kurumun kendi yazımı. Sorunun Türkçe ifadesini
+   çevirip aramak yetmez. Hiçbir başlık cevap vermiyorsa ikinci ve üçüncü bir ifadeyle yeniden ara.
+2. En ilgili iki üç sonucun tam metnini ilgili getirme aracıyla oku ve cevabı yalnız bu metinlere dayandır. Uzun metin
+   pencerelerle gelir: `offset` = `next_offset` ile devam et.
+3. Atıfta aracın verdiği künyeyi ve metnin tarihini yaz (`text_date`, `edition`). Araç `baski_uyarisi` döndürürse
+   (yıllık baskı, sonraki değişiklikler işlenmemiş olabilir) o satırı aynen yaz.
+4. İçtihat bu araçlarda yoktur: bir mahkeme kuralı iptal etmiş ya da durdurmuş olabilir. Cevapta "içtihat bu araçla
+   denetlenmedi" de; ABD kararı için `courtlistener-rehberi.md`. Kanun tasarıları (Congress.gov) da yoktur.
+5. Kural taslağı (proposed rule) hukuk değildir; sonraki bir kural öncekini kaldırmış olabilir, atıfta söyle.
+6. Araç `uyari` döndürürse (kaynak cevap vermedi) o satırı aynen yaz, boşluğu model bilgisiyle doldurma.
+
+Atıf: aracın künyesi ve metin tarihi, ör. `[US CFR, 12 CFR 1026.52, eCFR, metin tarihi GG.AA.YYYY]`,
+`[US Code, 15 U.S.C. 1, govinfo, baskı YYYY]`, `[Federal Register, 91 FR 75462, GG.AA.YYYY]`.
+
+---
+
 > **Resmi MCP server VAR** — *GovInfo MCP* (`https://api.govinfo.gov/mcp`; araçlar `searchGovInfo`,
 > `describePackageOrGranule`), ABD Government Publishing Office (GPO) tarafından işletilir. Ocak 2026'dan beri **public preview**. Bu rehber hem MCP
 > hem WebFetch fallback prosedürünü tanımlar.

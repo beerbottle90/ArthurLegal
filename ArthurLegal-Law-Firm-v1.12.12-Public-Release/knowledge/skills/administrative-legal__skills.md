@@ -597,7 +597,9 @@ tr_ictihat_ara(
 
 # İdari kurum birincil kararları
 tr_kurum_karari_ara(kurum="rekabet", query="<konu>")
-# KİK kararları Arthur MCP'de YOK (kurum="kik" geçersiz): kullanıcıya söyle, karar metnini iste
+# KİK kararlarını Arthur okumaz (EKAP sayfası, kullanıcının tarayıcısında): kullanıcıya söyle, karar metnini iste
+# RG'de yayımlanan düzenleyici Kurul kararları:
+tr_resmi_gazete_tara(query="Kamu İhale Kurulu", date_from="<başlangıç>", date_to="<bitiş>")
 tr_kurum_karari_ara(kurum="kvkk", query="<konu>")
 ```
 
@@ -1205,7 +1207,11 @@ Ekler:
 ### 4. Arthur MCP (`tr_`)
 
 ```
-# KİK Arthur MCP'de YOK (EKAP v2 API 500 döndürüyor); yalnız isteğe bağlı TR Legal MCP kuruluysa:
+# KİK kararlarını Arthur okumaz (EKAP sorguları insan doğrulaması arkasında; kullanıcı EKAP sayfasını kendi tarayıcısında açar).
+# RG'de yayımlanan düzenleyici Kurul kararları (en çok 60 gün):
+tr_resmi_gazete_tara(query="Kamu İhale Kurulu", date_from="<başlangıç>", date_to="<bitiş>")
+
+# KİK karar metni yalnız isteğe bağlı TR Legal MCP kuruluysa:
 kurum_karari_ara(
   kurum="kik",
   keywords="<konu>",
@@ -1314,7 +1320,7 @@ Liste satırı karar değildir. Yorumdan ve alıntıdan önce `tr_kurum_karari_g
 - GİB özelgesi bağlayıcı değildir; idarenin görüşüdür.
 - TBMM: kanun teklifi ve komisyon raporu yürürlükte değildir. Kabul edilen kanun Resmî Gazete'de yayımlanınca, yayım tarihinde ya da metninde belirtilen tarihte yürürlüğe girer; yürürlük yalnız Resmî Gazete'den okunur (`tr_resmi_gazete_fihrist` ile künyeyi teyit et, yürürlük maddesini metinden oku). Teklif tarihi ya da kabul tarihi yürürlük tarihi değildir.
 - AİHM Türkçe çevirisi Adalet Bakanlığınındır; bağlayıcı metin HUDOC'taki İngilizce ya da Fransızca metindir. Belgenin kendi çeviri notunu aynen ver; HUDOC bağlantısını yalnız araç verdiyse yaz. Arama dava adında yapılır, konu metninde değil.
-- İçtihadı birleştirme kararları bağlayıcıdır (dayanak maddesini yazacaksan metni `tr_mevzuat_madde_getir` ile oku). İBK dizini Resmî Gazete'den geriye doğru dolar; dizinde yoksa `tr_resmi_gazete_tara(tur="ibk", date_from=..., date_to=...)` ile canlı bak (en çok 60 gün, gün başına bir istek). Okunamayan gün varsa sonuç o günler için eksiktir; "yayımlanmamış" deme.
+- İçtihadı birleştirme kararları bağlayıcıdır (dayanak maddesini yazacaksan metni `tr_mevzuat_madde_getir` ile oku). İBK bir kurum anahtarı değildir: Resmî Gazete'den `tr_resmi_gazete_tara(tur="ibk", date_from=..., date_to=...)` ile canlı bak (en çok 60 gün, gün başına bir istek); gün biliniyorsa `tr_resmi_gazete_fihrist(date=..., tur="ibk")`. Okunamayan gün varsa sonuç o günler için eksiktir; "yayımlanmamış" deme.
 - Reklam Kurulu: yalnız yerel indeks (toplantı bültenleri); en yeni bülten gecikmeli girer.
 - Sayıştay: yalnız Temyiz Kurulu kararları; daire ve Genel Kurul kararları bu araçta yok.
 - Etik Kurulu ve HSK: kurumun yayımladığı seçki, tam arşiv değil.

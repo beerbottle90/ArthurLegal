@@ -1,8 +1,8 @@
 {
   "name": "arthurlegal",
   "displayName": "Arthur",
-  "version": "1.12.47",
-  "description": "Turkish-law-first legal assistant for law firms: 156 practice skills with citations checked against the official text through Arthur MCP (13 jurisdictions).",
+  "version": "1.12.49",
+  "description": "Turkish-law-first legal assistant for law firms: 156 practice skills with citations checked against the official text through Arthur MCP (6 jurisdictions).",
   "author": {
     "name": "Arthur",
     "url": "https://github.com/beerbottle90/ArthurLegal"

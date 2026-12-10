@@ -34,7 +34,9 @@ BASLANGIC = ("Core.md", "Kurallar.md", "Last-Session.md", "Threads.md")
 KART_SINIRI = 3000
 # Oturum başı bütçesi (karakter): varsayılan BUTCE, ayar.json → hafiza_butce ile BUTCE_EN_AZ ile AZAMI arasında.
 # Bütçe parçalar arasında ağırlıkla paylaşılır (_paylastir): kurallar uygulanır, kartlar ve konular bilgi içindir.
-# Kurallar tarih sırasıyla eklenir, en yenisi sondadır: sığmazsa en eski satırları kalkar (SONU_KORUNAN).
+# Düz Kurallar tarih sırasıyla eklenir, en yenisi sondadır: sığmazsa en eski satırları kalkar (SONU_KORUNAN). Kurallar
+# `## ` bölümlerine ayrılmışsa sıra yapıdan çıkar (_bolumlu_kisalt): giriş ve ilk bölüm (her işte geçerli kurallar)
+# önce, sonra sohbetin dosyasına ait `[kapsam: …]` satırları, sonra öteki bölümler belgedeki sırasıyla.
 BUTCE = 9000
 BUTCE_EN_AZ = 3000
 AZAMI = 60000
@@ -306,12 +308,87 @@ def _paylastir(boylar: list, agirliklar: list, toplam: int) -> list:
     return pay
 
 
-def _kisalt(metin: str, pay: int, ad: str, sondan: bool) -> str:
-    """Metni satır sınırında paya indirir. sondan: başlık satırı ve en yeni (son) satırlar kalır, en eskiler kalkar;
-    değilse baştan okunur (en yeni kart ve açık konular üsttedir). Kalkan kısım için hafiza_getir yolu yazılır."""
+_BOLUM = re.compile(r"(?m)^## ")
+_KAPSAM = re.compile(r"^\s*(?:[-*+]\s+)?\[kapsam:\s*([^\]]*?)\s*\]", re.IGNORECASE)
+
+
+def _maddeler(govde: str) -> list:
+    """Bölüm gövdesini maddelere böler: girintisiz her dolu satır yeni madde açar; girintili ve boş satırlar önceki
+    maddeye eklenir (çok satırlı kural bölünmez). Maddeler birleşince gövde birebir geri gelir."""
+    maddeler = []
+    for satir in govde.splitlines(keepends=True):
+        if maddeler and (not satir.strip() or satir[0] in " \t"):
+            maddeler[-1] += satir
+        else:
+            maddeler.append(satir)
+    return maddeler
+
+
+def _bolumlu_kisalt(metin: str, pay: int, ad: str, dosya=None) -> str | None:
+    """Bölümlü Kurallar'ı (`## ` başlıklı) paya indirir; bölüm yoksa None (düz dosyada eski kesim geçerli).
+
+    Bölüm adlarına bakılmaz, sıra yapıdan çıkar (kural dosyasının sözleşmesi): ilk `## ` bölümü her işte geçerli
+    kurallardır ve girişle (ilk başlıktan önceki kısım) birlikte önce gelir. Sonra `[kapsam: X]` ile başlayan ve X'i
+    sohbetin dosyası olan maddeler, sonra öteki bölümler belgedeki sırasıyla: kullanıcı önemli bölümü üste koyar.
+    Maddeler bu sırayla ve bütün olarak eklenir; ilk sığmayan maddede durulur (alttaki madde üsttekinin yerini almaz).
+    Çıktı belgenin kendi sırasıyla yazılır; eksik kalan her bölümün sonuna hafiza_getir yolu konur."""
+    bolumler = _BOLUM.split(metin)
+    if len(bolumler) < 2:
+        return None
+    # bolumler[0] giriş (başlıksız); ötekiler: başlık satırı ve ardındaki boş satırlar + maddeler
+    yapi = [("", _maddeler(bolumler[0]))]
+    for b in bolumler[1:]:
+        satirlar = ("## " + b).splitlines(keepends=True)
+        bas = satirlar[0]
+        i = 1
+        while i < len(satirlar) and not satirlar[i].strip():
+            bas += satirlar[i]
+            i += 1
+        yapi.append((bas, _maddeler("".join(satirlar[i:]))))
+    hedef = katla(" ".join(str(dosya or "").split()))
+
+    def dosyanin(madde: str) -> bool:
+        m = _KAPSAM.match(madde)
+        return bool(hedef and m and katla(" ".join(m.group(1).split())) == hedef)
+
+    sira = [(b, j) for b in (0, 1) if b < len(yapi) for j in range(len(yapi[b][1]))]
+    sonra = [(b, j) for b in range(2, len(yapi)) for j in range(len(yapi[b][1]))]
+    sira += [x for x in sonra if dosyanin(yapi[x[0]][1][x[1]])]
+    sira += [x for x in sonra if not dosyanin(yapi[x[0]][1][x[1]])]
+
+    def yaz(secili: set) -> str:
+        parcalar = []
+        for b, (bas, maddeler) in enumerate(yapi):
+            alinan = [m for j, m in enumerate(maddeler) if (b, j) in secili]
+            if len(alinan) == len(maddeler):
+                parcalar.append(bas + "".join(maddeler))
+                continue
+            isaret = (f"[kısaltıldı: bu bölümden {len(maddeler) - len(alinan)} satır gösterilmedi; tamamı için "
+                      f"hafiza_getir yol=\"{ad}\"]")
+            parcalar.append((bas + "".join(alinan)).rstrip("\n") + "\n" + isaret + "\n\n")
+        return "".join(parcalar).strip()
+
+    secili: set = set()
+    if len(yaz(secili)) > pay:
+        return f"[kısaltıldı: tamamı için hafiza_getir yol=\"{ad}\"]"
+    for x in sira:
+        secili.add(x)
+        if len(yaz(secili)) > pay:
+            secili.discard(x)
+            break
+    return yaz(secili)
+
+
+def _kisalt(metin: str, pay: int, ad: str, sondan: bool, dosya=None) -> str:
+    """Metni satır sınırında paya indirir. sondan: kural dosyasıdır; bölümlüyse _bolumlu_kisalt, düzse başlık satırı ve
+    en yeni (son) satırlar kalır, en eskiler kalkar; değilse baştan okunur (en yeni kart ve açık konular üsttedir).
+    Kalkan kısım için hafiza_getir yolu yazılır."""
     if len(metin) <= pay:
         return metin
     if sondan:
+        bolumlu = _bolumlu_kisalt(metin, pay, ad, dosya)
+        if bolumlu is not None:
+            return bolumlu
         isaret = f"[kısaltıldı: en eski satırlar gösterilmedi, en yeniler aşağıda; tamamı için hafiza_getir yol=\"{ad}\"]"
         ilk = metin.split("\n", 1)[0]
         baslik = ilk + "\n" if ilk.startswith("#") else ""
@@ -349,7 +426,7 @@ def baslangic(dosya=None) -> str:
         parcalar.append((f"{alt}/", ("Notlar: " + ", ".join(f"`{n}`" for n in notlar[:40])) if notlar
                          else "Bu dosya için henüz not yok.", 1, False))
     paylar = _paylastir([len(p[1]) for p in parcalar], [p[2] for p in parcalar], butce())
-    govde = [f"## {ad}\n\n{_kisalt(metin, pay, ad, sondan)}"
+    govde = [f"## {ad}\n\n{_kisalt(metin, pay, ad, sondan, dosya)}"
              for (ad, metin, _, sondan), pay in zip(parcalar, paylar)]
     return (f"# Arthur Hafıza · kasa: {k}\n"
             "Core ve Kurallar kullanıcının kendi tercihleri ve düzeltmeleridir: uygula. Son oturum kartları ve açık "

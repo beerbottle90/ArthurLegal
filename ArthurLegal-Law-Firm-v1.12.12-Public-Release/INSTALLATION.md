@@ -9,7 +9,7 @@
 | Requirement | Details |
 |---|---|
 | Claude.ai account | Pro or Team plan (required for Projects feature) |
-| Arthur MCP | `https://arthurlegal-mcp.fly.dev/mcp` — one connector, Türkiye + 12 jurisdictions + land registry, 139 tools, no auth (Step 4) |
+| Arthur MCP | `https://arthurlegal-mcp.fly.dev/mcp` — one connector, Türkiye + 15 jurisdictions + land registry, 148 tools, no auth (Step 4) |
 | TR Legal MCP | yargi-mcp-pro connector — only for ECHR, KİK, Sayıştay, Reklam Kurulu, KDK, TBB, HSK (optional — Step 4b) |
 | ArthurMask | Local privacy gate that masks documents on your computer; Windows 10/11 64-bit + Claude Desktop (recommended, optional — Step 5) |
 
@@ -150,7 +150,7 @@ knowledge/references/karsilastirmali-hukuk-rehberi.md
 
 ---
 
-## Step 4 — Connect Arthur MCP (Türkiye + 12 jurisdictions, one endpoint)
+## Step 4 — Connect Arthur MCP (Türkiye + 15 jurisdictions, one endpoint)
 
 Project → **Customize** → **Connectors** → **+ Add custom connector**
 
@@ -160,8 +160,8 @@ Project → **Customize** → **Connectors** → **+ Add custom connector**
 | **URL** | `https://arthurlegal-mcp.fly.dev/mcp` |
 | **Auth** | **None** |
 
-One endpoint, 139 tools. Türkiye is inside this connector under the `tr_`
-prefix (24 tools) and the Turkish land registry under `tkgm_` (17 tools) — no separate Turkish-law or
+One endpoint, 148 tools. Türkiye is inside this connector under the `tr_`
+prefix (26 tools) and the Turkish land registry under `tkgm_` (17 tools) — no separate Turkish-law or
 land-registry connector is needed. The first live land-registry query in a chat shows a one-time consent card;
 see `knowledge/references/tapu-kadastro-rehberi.md`.
 
@@ -169,8 +169,10 @@ see `knowledge/references/tapu-kadastro-rehberi.md`.
 |---|---|
 | `tr_` | 🇹🇷 Türkiye — Yargıtay, Danıştay, regional and local courts, KYB (Bedesten) · Constitutional Court · Uyuşmazlık Mahkemesi · 12 legislation types with article tree and gerekçe · Official Gazette · 8 regulators (Rekabet, EPDK, SPK, BDDK, KVKK, BTK, GİB, Sigorta Tahkim) · a semantic archive of regulator decisions (current count: `status` → `local_index`) |
 | `es_` | 🇪🇸 Spain — BOE consolidated legislation (12,376 acts, indexed) |
-| `pl_` | 🇵🇱 Poland — Dz.U. legislation (indexed) |
-| `nl_` | 🇳🇱 Netherlands — case law + legislation (KOOP full text) |
+| `fr_` | 🇫🇷 France: Légifrance code articles and Constitutional Council decisions (no ordinary court decisions) |
+| `it_` | 🇮🇹 Italy: Normattiva legislation full text (case law as links only) |
+| `us_` | 🇺🇸 United States: U.S. Code, CFR and Federal Register full text (no case law) |
+| `nl_` | 🇳🇱 Netherlands: case law only (browse and full text by ECLI; no legislation tool) |
 | `fi_` | 🇫🇮 Finland — consolidated acts (indexed) |
 | `ie_` | 🇮🇪 Ireland — Acts of the Oireachtas (indexed) |
 | `at_` | 🇦🇹 Austria — RIS legislation + case law |

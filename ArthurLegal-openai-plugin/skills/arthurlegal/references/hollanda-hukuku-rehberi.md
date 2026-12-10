@@ -1,10 +1,11 @@
 # Hollanda Hukuku — Kullanım Rehberi (açık API yöntemi)
 
 > ✅ **Bu yargı çevresi için artık custom MCP server VAR (v1.6.0):**
-> **Arthur MCP'nin `nl_` araçları** (kurulumla gelir) → `../arthurlegal/references/nl-rechtspraak-mcp-rehberi.md`. **Önce onu kullan** —
-> arama, atıf sözleşmesi ve statü disiplini orada hazırdır.
+> **Arthur MCP'nin `nl_` araçları** (kurulumla gelir) → `../arthurlegal/references/nl-rechtspraak-mcp-rehberi.md`. İçtihatta **önce onu kullan**
+> (tarih, mahkeme ve alanla göz atma, ECLI ile tam metin).
 >
-> Bu dosya **web erişimi yedeğidir**: Arthur MCP yanıt vermezse kullanılır.
+> Bu dosya içtihatta **web erişimi yedeğidir**: Arthur MCP yanıt vermezse kullanılır. **Mevzuatta tek yoldur:**
+> 09.12.2026'dan beri Arthur'da Hollanda mevzuat aracı ve anahtar sözcükle içtihat araması yok (T099).
 > Yedek yol daha dar ve kırılgandır — buradan üretilen atıfa
 > **`(MCP kullanılmadı)`** kaydını düş.
 
@@ -115,15 +116,13 @@ https://data.rechtspraak.nl/Waardelijst/Instanties       ✅ 200
 
 ### Anahtar kelimeyle NL kararı bulmak gerekiyorsa
 
-Resmî açık API veremez; kelime araması Arthur MCP'nin yerel indeksinde yapılır. Sıralama:
-1. **`nl_search_caselaw`**: yerel indekste kelime ve kavram araması. İndeks dardır (yalnız taranan
-   dönem): yanıttaki `index_coverage` alanını oku; sonuç çıkmaması kararın olmadığını göstermez.
-2. Kapsam dışıysa **konu + tarih + merci** ile daralt (`subject` + `creator` + `date`), sonra
-   `content` ile tek tek oku — dar bir sorgu için uygulanabilir.
-3. **`scholar_search_legal_scholarship`** — NL doktrini kararlara atıf verir; ECLI'yi oradan yakala,
-   sonra `content` ile tam metni çek.
-4. **Kullanıcıdan ECLI iste.**
-5. ⚠️ `uitspraken.rechtspraak.nl/api/zoek` **kullanma** — POST isteği bir duyuru
+Resmî açık API veremez ve Arthur'da kelimeyle içtihat arayan araç yoktur. Sıralama:
+1. **Konu + tarih + merci** ile daralt (`nl_browse_caselaw`; web erişimi'te `subject` + `creator` + `date`), sonra
+   `nl_get_decision` (web erişimi'te `content`) ile tek tek oku; dar bir sorgu için uygulanabilir.
+2. **`scholar_search_legal_scholarship`**: NL doktrini kararlara atıf verir; ECLI'yi oradan yakala,
+   sonra `nl_get_decision` ile tam metni çek.
+3. **Kullanıcıdan ECLI iste.**
+4. ⚠️ `uitspraken.rechtspraak.nl/api/zoek` **kullanma** — POST isteği bir duyuru
    sayfasına yönlendiriyor (30.08.2026), kullanılabilir değil.
 
 ---
