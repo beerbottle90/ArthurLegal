@@ -491,7 +491,6 @@ def main(argv=None) -> int:
     derle.varlik_uret()
     simge_hazirla(kok / "bin" / "arthurlegal.icns")
     derle.rehber_yaz(kok, "", icerik)
-    shutil.copy2(BURASI / "varlik" / "rehber-masa.png", kok / "rehber" / "masa.png")
     derle.lisans_yaz(k, kok)
     # Paket ayar.json'u doğrudan yazmaz (yeniden kurulum kullanıcının anahtarlarını silerdi): postinstall'daki
     # kur --kurulum ayar.yeni.json'u ayar.json'a işler (ortak.ayar_birlestir).

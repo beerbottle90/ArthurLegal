@@ -44,7 +44,6 @@ h2::before{content:"";position:absolute;left:0;top:0;width:44px;height:3px;borde
 button,a.dugme{display:inline-block;margin:12px 8px 0 0;background:var(--altin);color:var(--lacivert);border:0;border-radius:999px;padding:10px 20px;font:600 15px Inter,"Segoe UI",sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 10px 24px -14px #8a6a1f}
 button:hover,a.dugme:hover{background:var(--altin-acik)}
 a.dugme.ikincil{background:transparent;color:var(--lacivert);border:1px solid var(--cizgi);box-shadow:none}
-button.tamam{background:var(--yesil);color:#fff}
 a.rehber-pdf{display:flex;align-items:center;gap:18px;margin:24px 0 0;padding:22px 26px;color:#fff;text-decoration:none;border-radius:16px;border:1px solid #f7be2d66;background:radial-gradient(30rem 12rem at 100% 0%,#f7be2d26,transparent 70%),linear-gradient(135deg,#0b1a42,#183064);box-shadow:0 30px 60px -40px #071230}
 a.rehber-pdf:hover{border-color:var(--altin)}a.rehber-pdf svg{width:46px;height:46px;flex:none}
 a.rehber-pdf b{display:block;font-size:22px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
@@ -52,11 +51,7 @@ a.rehber-pdf small{display:block;font-size:15px;line-height:1.45;color:#c9d3e0;m
 a.rehber-pdf .ok{margin-left:auto;font-size:28px;color:var(--altin)}
 figure.masa{margin:18px 0 0}figure.masa img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 30px 60px -36px #07123080,0 0 0 1px #07123014}
 figure.masa figcaption{font-size:14px;color:var(--soluk);margin-top:8px}
-.adim{display:flex;gap:14px;margin:16px 0}
-.no{flex:0 0 34px;height:34px;border-radius:50%;background:var(--lacivert);color:var(--altin);font-weight:700;display:grid;place-items:center}
-textarea{width:100%;min-height:150px;resize:vertical;border:1px solid var(--cizgi);border-radius:12px;background:#fff;color:var(--yazi);font:14px/1.5 Consolas,"SF Mono",monospace;padding:12px}
 code{background:var(--kod);padding:1px 6px;border-radius:6px;font-size:14px}
-#paketler .kart{margin:10px 0}.odak{box-shadow:var(--cam-golge),0 0 0 2px var(--altin),0 0 0 6px #f7be2d33!important}
 ul{padding-left:22px}li{margin:8px 0}
 footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--cizgi);color:var(--soluk);font-size:14px}
 @media (max-width:640px){.ust h1{font-size:34px}.ust-ic{padding-bottom:36px}.logo svg{height:48px}}
@@ -97,38 +92,9 @@ footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--cizgi);color:
 
 <p data-arayuz="klasik"><b>Klasik arayüz.</b> <span class="uyg-adi">Claude Desktop</span> uygulamasında yeni bir sohbet açıp hukuki sorunuzu doğrudan yazın: asistan Arthur talimatını ve bilgi dosyalarını kendisi yükler. Masayı kullanmak isterseniz kurulum dosyasını yeniden çalıştırıp <b>Arthur yeni arayüz</b>'ü seçin.</p>
 
-<h2>Kurulu paketler</h2>
-<div id="paketler">
-<div class="kart" data-modul="hukuk-burosu"><b>Hukuk Bürosu</b>: avukatlar için dilekçe, sözleşme, içtihat ve mevzuat araştırması, süre takibi. <span data-asistan="claude">Komutları görmek için sohbete <code>/litigation-legal:</code> gibi bir eklenti adı yazın; ya da işi doğrudan anlatın.</span><span data-asistan="chatgpt"> ChatGPT'de işi doğrudan anlatın ya da masanın <b>İş akışları</b> ekranından seçin.</span></div>
-<div class="kart" data-modul="kurumsal"><b>Kurumsal Asistan</b>: şirket hukuk birimleri için sözleşme incelemesi, uyum, KVKK ve şirketler hukuku. İşi doğrudan anlatın; asistan uygun adımları kendisi seçer.</div>
-<div class="kart" data-modul="adliye"><b>Courthouse</b>: hâkim ve kalem için tarafsız taslak. <span data-asistan="claude">Örnek: <code>/hukuk-hakim:on-inceleme</code>, <code>/hukuk-kalem:tensip-zapti</code>, <code>/ceza-hakim:hukum-taslagi</code>; izleyiciler için "yarının duruşmaları" ya da "kesinleşme kontrolü" yazın.</span><span data-asistan="chatgpt"> ChatGPT'de işi doğrudan anlatın (ör. "ön inceleme taslağı" ya da "yarının duruşmaları").</span> Dosya belgelerini sohbete doğrudan eklemeyin, önce ArthurMask'e bırakın. Her çıktı taslaktır, hâkim ya da heyet onayından geçer.</div>
-<div class="kart" data-modul="akademisyen"><b>Akademisyen</b>: hukuk akademisyenleri için literatür, atıf doğrulama, dergi seçimi, yayın etiği ve proje başvurusu. <span data-asistan="claude">Örnek: <code>/atif-kaynak:</code> ya da <code>/makale-yazim:</code> yazın.</span><span data-asistan="chatgpt"> ChatGPT'de işi doğrudan anlatın (ör. atıf doğrulama ya da dergi seçimi).</span> Değerlendirme altındaki gizli müsvedde ve hakem materyali sohbete verilmez.</div>
-<div class="kart" data-modul="profesyonel"><b>Profesyonel</b>: hukukçu olmayan çalışanlar için kendi işinde bilgi ve risk işareti (iş güvenliği, kamu ilişkileri, girişim, yazılım). İşi doğrudan anlatın. Cevap bilgilendirmedir, hukuki görüş değildir; avukata ne zaman gidileceğini söyler.</div>
-<div class="kart" data-modul="bireysel"><b>Bireysel</b>: kendi gündelik hukuki işi olan kişi için bilgi (kira, tüketici, iş, aile, miras, trafik kazası, icra, kurumlarla yazışma). Sorunuzu kendi sözlerinizle yazın. Cevap bilgilendirmedir, hukuki görüş değildir; avukata ne zaman gidileceğini ve adli yardımı söyler.</div>
-</div>
-
 <div data-asistan="claude">
-<h2>Yedek yol 1: hazır proje klasörü</h2>
-<p>Claude'da <b>Projects → New project</b> penceresinde <b>Use a folder</b> düğmesine basın ve aşağıdaki klasörlerden birini
-seçin. Klasörde talimat (<code>CLAUDE.md</code>), sistem talimatı ve bütün bilgi dosyaları hazırdır; her güncellemede
-kendiliğinden yenilenir. Kendi taslaklarınızı klasördeki <code>calismalar</code> alt klasörüne koyun.</p>
-<div id="klasorler" class="kart"><span style="color:var(--soluk)">Klasör yolları kurulumdan sonra burada görünür.</span></div>
-
-<h2>Yedek yol 2: proje ve talimat</h2>
-<div class="adim a1"><div class="no">1</div><div><b>Claude Desktop açık olmalı.</b> Kapalıysa bu sayfayı açan <i>{{URUN}}</i> simgesi onu da açar.
-  Yüklü değilse <a href="https://claude.ai/download">claude.ai/download</a>.</div></div>
-<div class="adim a2"><div class="no">2</div><div><b>Yeni proje:</b> sol menüde <b>Projects → New project</b>, ad olarak örneğin <code>{{URUN}} · Hukuk Bürosu</code> ya da <code>{{URUN}} · Courthouse</code>.
-  <a class="dugme ikincil" href="https://claude.ai/projects" target="_blank">Projeler sayfasını aç</a></div></div>
-<div class="adim a3"><div class="no">3</div><div><b>Talimatı yapıştırın:</b> projede <b>Instructions</b> (talimatlar) alanını açın, aşağıdaki metni kopyalayıp
-  yapıştırın ve kaydedin. <b>Knowledge dosyası yüklemeyin</b>; dosyalar araçlarla okunur ve güncel kalır.</div></div>
-
-{{ONYUKLEME_KARTLARI}}
-
-<div class="adim a4"><div class="no">4</div><div><b>Deneyin:</b> projede yeni bir sohbet açıp bir hukuk sorusu yazın. Asistan önce
-  <code>arthurlegal_talimat</code> aracını çağırır. Claude araç izni sorarsa <b>Always allow</b> deyin.</div></div>
-
 <h2>Asistan talimatı yüklemezse</h2>
-<p>Nadiren model ilk soruda talimat aracını çağırmadan cevaplamaya başlayabilir. O durumda yazma kutusunun yanındaki <b>+</b> düğmesine basın, <b>arthurlegal-yerel</b> altında paketinizin adını taşıyan istemi seçin (<b>hukuk-burosu</b>, <b>kurumsal</b>, <b>adliye</b>, <b>akademisyen</b>, <b>profesyonel</b> ya da <b>bireysel</b>); ya da yukarıdaki proje adımını bir kez yapın.</p>
+<p>Nadiren model ilk soruda talimat aracını çağırmadan cevaplamaya başlayabilir. O durumda yazma kutusunun yanındaki <b>+</b> düğmesine basın, <b>arthurlegal-yerel</b> altında paketinizin adını taşıyan istemi seçin (<b>hukuk-burosu</b>, <b>kurumsal</b>, <b>adliye</b>, <b>akademisyen</b>, <b>profesyonel</b> ya da <b>bireysel</b>).</p>
 
 </div>
 
@@ -208,7 +174,6 @@ gizlilik ve sır saklama sorumluluğu kullanıcıdadır.</footer>
   });
   // UYAP Dashboard yalnız kurulduğu bilgisayarda anlatılır (ortak.uyap_acik; eski durum.js'de alan yok, gösterilir).
   if (d.uyap === false) document.querySelectorAll("[data-uyap]").forEach(function (el) { el.style.display = "none"; });
-  if (d.odak) document.querySelectorAll('#paketler [data-modul="' + d.odak + '"]').forEach(function (el) { el.classList.add("odak"); });
   var paket = Object.keys(d.paketler || {}).map(function (k) { return (ad[k] || k) + " " + d.paketler[k]; }).join(" · ");
   if (d.surum) document.title = (d.urun || "{{URUN}}") + " " + d.surum + " · Başlangıç";
   // Claude Desktop'ın gerçekte çalıştırdığı sürüm; güncelleme kurulu ama Claude yeniden açılmadıysa eski numara.
@@ -254,24 +219,10 @@ gizlilik ve sır saklama sorumluluğu kullanıcıdadır.</footer>
       return '<a class="dugme" href="' + String(b[0]).replace(/&/g, "&amp;").replace(/"/g, "&quot;") + '">' + b[1] + "</a>";
     }).join("");
   }
-  var k = d.proje_klasorleri || {};
-  var liste = Object.keys(k).map(function (p) {
-    return "<div style=\"margin:4px 0\"><b>" + (ad[p] || p) + ":</b> <code>" + String(k[p]).replace(/</g, "&lt;") + "</code></div>";
-  }).join("");
-  if (liste) document.getElementById("klasorler").innerHTML = liste;
   document.getElementById("durum").innerHTML = satirlar.map(function (s) {
     return "<div><b>" + s[0] + "</b><span>" + String(s[1]).replace(/</g, "&lt;") + "</span></div>";
   }).join("");
 })();
-document.querySelectorAll("button[data-hedef]").forEach(function (b) {
-  b.addEventListener("click", function () {
-    var alan = document.getElementById(b.dataset.hedef);
-    var bitti = function () { b.textContent = "Kopyalandı ✓"; b.classList.add("tamam"); };
-    var yedek = function () { alan.select(); document.execCommand("copy"); bitti(); };
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(alan.value).then(bitti, yedek);
-    else yedek();
-  });
-});
 </script>
 </body>
 </html>

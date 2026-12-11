@@ -159,6 +159,13 @@ def durum_yaz(claude_durumu: str | None = None, odak: str = "", chatgpt: str | N
         "son_sonuc": d.get("son_sonuc", ""),
         "proje_klasorleri": proje.durum(),
     }
+    # Sayfa etkin sürümden tazelenir: güncelleme yalnız sürüm klasörünü yenilediği için simge eskiden kurulum
+    # günündeki sayfayı açıyordu (istemci/rehber.py). Hata durum dosyasını engellemez.
+    try:
+        import rehber
+        rehber.tazele()
+    except Exception as hata:  # noqa: BLE001
+        ortak.gunluk("kisayol", f"başlangıç sayfası tazelenemedi: {hata}")
     yol = ortak.KOK / "rehber" / "durum.js"
     yol.parent.mkdir(parents=True, exist_ok=True)
     yol.write_text("window.ARTHURLEGAL_DURUM = " + json.dumps(veri, ensure_ascii=False) + ";\n", encoding="utf-8")
