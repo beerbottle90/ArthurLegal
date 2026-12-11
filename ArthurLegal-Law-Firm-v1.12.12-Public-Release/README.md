@@ -3,7 +3,7 @@
 **Version:** v1.12.12 · **Date:** 2026-12-07 · **License:** Proprietary, Non-Commercial (see [LICENSE](LICENSE))
 **Target environment:** [Claude.ai Projects](https://claude.ai/projects) (web and Claude Desktop; ArthurMask requires Claude Desktop on Windows, or a Mac with Apple Silicon and macOS 14 or later)
 
-> **Multi-jurisdiction legal assistant package for small-to-mid law firms (0–30 staff)**, built on Claude and packaged as a Claude.ai Projects bundle — `SYSTEM_PROMPT.md` + 129 knowledge files + up to 5 MCP connectors + the optional local ArthurMask privacy gate, covering **28 jurisdictions**.
+> **Multi-jurisdiction legal assistant package for small-to-mid law firms (0–30 staff)**, built on Claude and packaged as a Claude.ai Projects bundle — `SYSTEM_PROMPT.md` + 129 knowledge files + up to 5 MCP connectors + the optional local ArthurMask privacy gate. By tool, Arthur covers **5 countries (Türkiye, Germany case law, France, Italy, US federal) and the ECHR**, with decisions of 22 Turkish institutions in full text.
 >
 > Derived from Anthropic's [claude-for-legal](https://github.com/anthropics/claude-for-legal) reference package.
 
@@ -103,36 +103,36 @@ troubleshooting questions.
 | `advocacy-legal` **(NEW)** | Pleading generation (private-law / public-law / criminal tracks) + clerical assistance |
 | `expert-opinion` **(NEW)** | Expert reports + specialist legal opinions; objections to opposing reports |
 | `contract-drafting` | Contract generation & redlining: review→apply to document, derive from precedent, version comparison, amendment |
-| `legal-research` **(NEW)** | Source layer — Azerbaijani legislation (e-qanun MCP, status-verified) · academic doctrine (LexScholar; **DergiPark, 19 Turkish law journals**) · signed PSA/JOA precedent (ResourceContracts) |
+| `legal-research` **(NEW)** | Source layer: Azerbaijani legislation (e-qanun.az WebFetch, in-force status not verified) · academic doctrine (DOAJ, Crossref and OpenAlex by WebFetch) · signed PSA/JOA precedent (ResourceContracts API by WebFetch); none of these has an Arthur tool |
 
 ---
 
-## MCP integrations & 28 jurisdictions
+## MCP integrations & jurisdictions
 
 | Source | Access | Auth | Coverage |
 |---|---|---|---|
 | **OpenCaseLaw.ch** | MCP — `mcp.opencaselaw.ch/sse` | None | Swiss case law — over 1 million federal and cantonal decisions + Fedlex legislation integration (CC0) — 42 tools |
 | **CourtListener** | MCP — official server, Anthropic connector directory | OAuth 2.0 (dynamic client registration) | **United States case law** — federal and state opinions, PACER dockets, citation network, oral arguments, and **citation verification** (fabricated-citation defence). Operated by Free Law Project. See `courtlistener-rehberi.md` |
-| **Arthur MCP** | MCP — `arthurlegal-mcp.fly.dev/mcp` | None | **Türkiye plus five jurisdictions, the ECHR and the Turkish land registry behind one connector.** 🇹🇷 Türkiye (`tr_`, 26 tools): Yargıtay, Danıştay, regional and local courts, KYB, Constitutional Court, Uyuşmazlık Mahkemesi, 12 legislation types with article tree and gerekçe, Official Gazette, eight regulators (Rekabet, EPDK, SPK, BDDK, KVKK, BTK, GİB, Sigorta Tahkim) and a semantic archive of regulator decisions (current count: `status` → `local_index`) · 🇩🇪 Germany (`de_`) · 🇫🇷 France, codes and Constitutional Council (`fr_`) · 🇮🇹 Italy, legislation full text (`it_`) · 🇺🇸 United States, federal legislation full text (`us_`) · ECHR (`echr_`) · 🇮🇪 Ireland (`ie_`) · GLEIF (`gleif_`) · 10 scholarship indexes incl. 19 Turkish law journals (`scholar_`) · 5,125 signed petroleum & mining contracts (`contracts_`) · 🇹🇷 land registry: live parcels from TKGM Parsel Sorgu with parcel report, scaled sketch and legal-basis bridge (`tkgm_`, 17 tools) |
+| **Arthur MCP** | MCP — `arthurlegal-mcp.fly.dev/mcp` | None | **Türkiye plus four countries, the ECHR and the Turkish land registry behind one connector.** 🇹🇷 Türkiye (`tr_`, 26 tools): Yargıtay, Danıştay, regional and local courts, KYB, Constitutional Court, Uyuşmazlık Mahkemesi, 12 legislation types with article tree and gerekçe, Official Gazette, eight regulators (Rekabet, EPDK, SPK, BDDK, KVKK, BTK, GİB, Sigorta Tahkim) and a semantic archive of regulator decisions (current count: `status` → `local_index`) · 🇩🇪 Germany, federal and state case law and Bundestag papers (`de_`) · 🇫🇷 France, codes and Constitutional Council (`fr_`) · 🇮🇹 Italy, legislation full text (`it_`) · 🇺🇸 United States, federal legislation full text (`us_`) · ECHR (`echr_`) · Ireland, GLEIF, legal scholarship and ResourceContracts have no Arthur tool since 11.12.2026 and come by WebFetch (`irlanda-hukuku-rehberi.md`, `gleif-rehberi.md`, `lex-scholar-rehberi.md`, `resourcecontracts-rehberi.md`) · 🇹🇷 land registry: live parcels from TKGM Parsel Sorgu with parcel report, scaled sketch and legal-basis bridge (`tkgm_`, 17 tools) |
 | **TR Legal MCP** (optional) | MCP — `yargi-mcp-pro-production.up.railway.app/mcp` | OAuth (WorkOS) | Only for what the Turkish backend deliberately omits: ECHR, KİK, Sayıştay, Reklam Kurulu, KDK, TBB, HSK. Paid server by [saidsurucu](https://github.com/saidsurucu) |
 | **Official sanctions lists** | WebFetch — OFAC SDN, EU consolidated list, UK OFSI, UN consolidated list | None | Client sanctions screening (`yaptirim-tarama-rehberi.md`) |
 | **Fedlex** | MCP — Anthropic connector directory *(fallback: OpenCaseLaw.ch `get_law`; `fedlex.admin.ch` returns no text to WebFetch)* | None | **Swiss federal legislation** — article text, full statute text, amendment history, title search |
 
 **Jurisdictions reached via WebFetch** (no additional connector required):
-🇺🇸 US *(federal legislation — GovInfo; case law is via the CourtListener MCP above)* · ECHR · 🇫🇷 FR · 🇮🇹 IT · 🇷🇺 RU *(sanctions / KYC only)* · 🇨🇳 CN · 🇷🇸 RS · 🇦🇿 AZ *(case law + English-language sources; legislation by e-qanun.az WebFetch, in-force status not verified)*. UK, EU/CJEU and Japanese legislation have no Arthur tool and come by WebFetch from legislation.gov.uk, CELLAR and e-Gov; German statutes come from gesetze-im-internet.de, with dejure.org as the fallback.
+🇺🇸 US *(federal legislation — GovInfo; case law is via the CourtListener MCP above)* · ECHR · 🇫🇷 FR · 🇮🇹 IT · 🇷🇺 RU *(sanctions / KYC only)* · 🇨🇳 CN · 🇷🇸 RS · 🇦🇿 AZ *(case law + English-language sources; legislation by e-qanun.az WebFetch, in-force status not verified)*. UK, EU/CJEU and Japanese legislation have no Arthur tool and come by WebFetch from legislation.gov.uk, CELLAR and e-Gov; German statutes come from gesetze-im-internet.de, with dejure.org as the fallback; Irish statutes from irishstatutebook.ie.
 
-**The 28 jurisdictions** = 26 national (🇹🇷 TR · 🇨🇭 CH · 🇺🇸 US · 🇦🇿 AZ · 🇬🇧 UK · 🇩🇪 DE · 🇫🇷 FR · 🇮🇹 IT · 🇯🇵 JP · 🇷🇺 RU · 🇨🇳 CN · 🇷🇸 RS · 🇦🇪 AE · 🇨🇿 CZ · 🇬🇪 GE · 🇮🇱 IL · Central Asia (🇰🇿 KZ and 🇺🇿 UZ, one guide) · 🇷🇴 RO · 🇺🇦 UA · 🇬🇷 GR · 🇳🇱 NL · 🇵🇱 PL · 🇦🇹 AT · 🇮🇪 IE · 🇫🇮 FI · 🇪🇸 ES) + 2 supranational legal orders (🇪🇺 EU/CJEU · ECHR).
+**Reference guides** cover 26 national jurisdictions (🇹🇷 TR · 🇨🇭 CH · 🇺🇸 US · 🇦🇿 AZ · 🇬🇧 UK · 🇩🇪 DE · 🇫🇷 FR · 🇮🇹 IT · 🇯🇵 JP · 🇷🇺 RU · 🇨🇳 CN · 🇷🇸 RS · 🇦🇪 AE · 🇨🇿 CZ · 🇬🇪 GE · 🇮🇱 IL · Central Asia (🇰🇿 KZ and 🇺🇿 UZ, one guide) · 🇷🇴 RO · 🇺🇦 UA · 🇬🇷 GR · 🇳🇱 NL · 🇵🇱 PL · 🇦🇹 AT · 🇮🇪 IE · 🇫🇮 FI · 🇪🇸 ES) and 2 supranational legal orders (🇪🇺 EU/CJEU · ECHR); only the tool coverage above is reached by Arthur tools, the rest by the path each guide describes.
 
 **Coverage depth is not uniform**, and the package says so rather than papering
 over it. Türkiye has the deepest coverage (inside Arthur MCP under `tr_`: courts, legislation, Official Gazette, eight regulators and a semantic archive, plus the largest share of the reference layer); Switzerland, the
-United States and Azerbaijan follow with primary-source MCP access; the WebFetch
+United States follow with primary-source MCP access; the WebFetch
 jurisdictions provide legislation and, where available, case law. When scope
 narrows, the assistant states it in the output.
 
 > **Arthur MCP is auth-free** — anyone with the URL can call every tool, so
 > no client name, matter number or confidential draft goes into a query. Every
-> tool carries its jurisdiction as a prefix, because `get_act` means six
-> different things across the underlying servers. The `status` tool reports each
+> tool carries its jurisdiction as a prefix, so a question about one country is
+> never answered from another country's source. The `status` tool reports each
 > jurisdiction's index size and `index_coverage`: a statute outside that range is
 > not found, and the search returns its nearest neighbour rather than saying so.
 > Installing it is **optional** — without it the package still works and the
@@ -154,7 +154,7 @@ Turkish guide → [KURULUM.md](KURULUM.md)
 1. Claude.ai → Projects → New Project
 2. `SYSTEM_PROMPT.md` → Custom Instructions
 3. `knowledge/` folder → Upload Files
-4. Add the Arthur MCP connector (Türkiye under `tr_` plus five jurisdictions, no auth — Step 4); then, per client portfolio, CourtListener · Fedlex · OpenCaseLaw.ch (Step 4a) and, only if ECHR/KİK/Sayıştay work is needed, TR Legal MCP (Step 4b)
+4. Add the Arthur MCP connector (Türkiye under `tr_` plus four countries and the ECHR, no auth — Step 4); then, per client portfolio, CourtListener · Fedlex · OpenCaseLaw.ch (Step 4a) and, only if ECHR/KİK/Sayıştay work is needed, TR Legal MCP (Step 4b)
 5. ArthurMask on Windows with Claude Desktop (recommended, optional — Step 5)
 6. Sanctions screening: no key or connector needed, official lists (Step 6)
 7. Run `/firm-operations:cold-start-interview`
@@ -238,8 +238,8 @@ ArthurLegal-Law-Firm-v1.12.12-Public-Release/
 - **Legislation and case law change** — verify manually against the official sources before any critical decision.
 - **Conflict check is automated** but the nuances of the bar act's conflict rules require **human judgment**.
 - **Tool calls are cancelled at 100 seconds** and a cancelled call returns nothing. If scope narrowed, the assistant says so; partial research is never presented as complete.
-- **Doctrine and contract precedent are secondary / comparative** — they cannot carry a pleading on their own. Peer-review status is three-valued (`true` / `false` / `null`); US law reviews are student-edited.
-- **In-force status of Azerbaijani legislation** is verified only via `get_act`; a repealed act (`Ləğv olunmuş`) can never be relied on.
+- **Doctrine and contract precedent are secondary / comparative** — they cannot carry a pleading on their own. Only DOAJ lists peer-reviewed journals; Crossref and OpenAlex records are not presented as peer-reviewed, and US law reviews are student-edited.
+- **In-force status of Azerbaijani legislation** is not verified (e-qanun.az by WebFetch, no Arthur tool); a repealed act (`Ləğv olunmuş`) can never be relied on.
 - **ArthurMask pseudonymises; it does not anonymise.** Detection is probabilistic; dates and amounts are deliberately left unmasked; images, handwriting, signatures, stamps and QR codes in scans are not masked. It works only with Claude Desktop (Windows, or a Mac with Apple Silicon and macOS 14 or later).
 - **Family / inheritance and specialist maritime law are out of scope** — referral to another specialist is recommended.
 

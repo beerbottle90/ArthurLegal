@@ -73,8 +73,8 @@ Dallanma ve kayıt (`## Who we are` altında `**Practice setting:**` satırı):
 
 Yapılandırılmış ile **çalışan** bağlantıyı karıştırma.
 - **Arthur MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="6098", madde_no="115")`. Cevap geldiyse ✓.
-- **Sözleşme emsali (`contracts_`)** — yalnız petrol, gaz ve maden sözleşmeleri (ResourceContracts): `contracts_search_contracts`. Ticari NDA/SaaS/tedarik kloz kıyası için uygun değildir.
-- **Yabancı ülke araçları** (`de_`, `fr_`, `it_`, `ie_`, `us_` …) ve ülke rehberlerindeki web erişimi yolları — yalnız yabancı hukuka tabi sözleşme varsa; önce `status`.
+- **Sözleşme emsali** (yalnız petrol, gaz ve maden sözleşmeleri, ResourceContracts): Arthur'da araç yok; api.resourcecontracts.org web erişimi (`resourcecontracts-rehberi.md`), atıfa `(MCP kullanılmadı)`; kayıt gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://resourcecontracts.org/`. Ticari NDA/SaaS/tedarik kloz kıyası için uygun değildir.
+- **Yabancı ülke araçları** (`de_`, `fr_`, `it_`, `us_` …) ve ülke rehberlerindeki web erişimi yolları (İrlanda ve Alman kanun maddesi dahil) — yalnız yabancı hukuka tabi sözleşme varsa; önce `status`.
 - **CLM (Ironclad vb.), e-imza (DocuSign vb.), belge deposu (Drive, SharePoint, Box), Slack** — deneyebiliyorsan dene; deneyemiyorsan ⚪. KEP için MCP yoktur; KEP adresi varsa `## House style`'a not et.
 
 Raporla: ✓ bağlı (denendi) · ⚪ yapılandırılmış, doğrulanmadı — MCP ayarlarından teyit edin · ✗ yok — [özellik] [manuel yönteme] düşer, nasıl bağlanır, sonra `--check-integrations`. "Hepsine gerek yok; çekirdek özellikler dosya erişimiyle çalışır." Arthur MCP ✗ ise: "Her madde ve karar atfı 'doğrulanmadı' işaretlenir ve UYARI satırı taşır."
@@ -279,7 +279,7 @@ Sıcak, meraklı, ödevini yapmış yeni bir meslektaş gibi; form gibi değil. 
 > dondurmez. Dar sorgu; iptal olursa ayni sorguyu tekrarlama, bol ve hangi kismin
 > kapsanmadigini soyle.
 >
-> **Gizlilik:** scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
+> **Gizlilik:** doktrin ve emsal sozlesme aramalari (Arthur'da araci yok; web erişimi: DOAJ, Crossref, OpenAlex, api.resourcecontracts.org) kamuya acik kaynaklara gider; gizli taslak, muzakere
 > pozisyonu veya kisisel veri **gonderilmez**.
 
 | Ihtiyac | Kaynak skill |

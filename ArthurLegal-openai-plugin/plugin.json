@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "arthurlegal",
-  "version": "1.12.39",
-  "description": "Turkish-law-first legal assistant for lawyers in Türkiye: 123 workflows in 11 practice areas, with citations checked against the official text through Arthur MCP (11 jurisdictions).",
+  "version": "1.12.40",
+  "description": "Turkish-law-first legal assistant for lawyers in Türkiye: 123 workflows in 11 practice areas, with citations checked against the official text through Arthur MCP (5 countries and the ECtHR).",
   "author": {
     "name": "Arthur",
     "url": "https://github.com/beerbottle90/ArthurLegal"
@@ -23,7 +23,7 @@
       "interface": {
         "displayName": "Arthur",
         "shortDescription": "Turkish legal research with citations checked against the official text",
-        "longDescription": "Legislation, case law and regulator decisions from official sources in thirteen jurisdictions, Turkish first; 123 law-firm workflows in 11 practice areas; the Arthur desk shows the question, every research step and the answer with its citations checked. Free for lawyers and legal professionals in Türkiye, and for people seeking information about their own matters; non-commercial, open source.",
+        "longDescription": "Legislation, case law and regulator decisions from official sources in five countries and the ECtHR, Turkish first; 123 law-firm workflows in 11 practice areas; the Arthur desk shows the question, every research step and the answer with its citations checked. Free for lawyers and legal professionals in Türkiye, and for people seeking information about their own matters; non-commercial, open source.",
         "developerName": "Arthur",
         "websiteURL": "https://github.com/beerbottle90/ArthurLegal",
         "privacyPolicyURL": "https://github.com/beerbottle90/arthurlegal-mcp/blob/master/PRIVACY.md",

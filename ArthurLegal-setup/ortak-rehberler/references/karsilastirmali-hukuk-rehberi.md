@@ -38,19 +38,18 @@ API/WebFetch jurisdiction connector'larının test sonuçları ve birincil eriş
 |---|---|---|---|---|
 | **Arthur MCP (`tr_`)** | `arthurlegal-mcp.fly.dev/mcp` | Yok | TR mevzuat + yargı — **BİRİNCİL** | `mevzuat-mcp-rehberi.md`, `yargi-mcp-rehberi.md` |
 | **OpenCaseLaw.ch** | `mcp.opencaselaw.ch/sse` | Yok | CH içtihat + Fedlex — **BİRİNCİL (CH)** | `switzerland-caselaw-rehberi.md` |
-| **Arthur MCP** | `arthurlegal-mcp.fly.dev/mcp` | Yok | Türkiye dışındaki yargı çevreleri aynı uçta (güncel liste `status`): DE/IE/FR/IT/US mevzuatı (DE'de içtihat da), AİHM, hukuk doktrini, imzalı sözleşme emsali, LEI. AZ, AT, ES, FI, UK, AB, JP, NL, PL, CZ, KZ, IL araçları 09-10.12.2026'da kaldırıldı (A137, A150, A151): o ülkelerde ilgili WebFetch rehberi | `de-eli-mcp-rehberi.md`, `france-legislation-rehberi.md`, `italy-legislation-rehberi.md`, `us-legislation-rehberi.md`, `ie-statutebook-mcp-rehberi.md`, `gleif-rehberi.md`, `lex-scholar-rehberi.md`, `resourcecontracts-rehberi.md` |
+| **Arthur MCP** | `arthurlegal-mcp.fly.dev/mcp` | Yok | Türkiye dışındaki yargı çevreleri aynı uçta (güncel liste `status`): Almanya içtihadı ve Bundestag belgeleri, Fransa, İtalya ve ABD federal mevzuatı, AİHM. AZ, AT, ES, FI, UK, AB, JP, NL, PL, CZ, KZ, IL araçları 09 ve 10.12.2026'da (A137, A150, A151); İrlanda, Alman mevzuatı, hukuk doktrini, imzalı sözleşme emsali ve LEI araçları 11.12.2026'da (A171) kaldırıldı: o konularda ilgili WebFetch rehberi | `de-eli-mcp-rehberi.md`, `france-legislation-rehberi.md`, `italy-legislation-rehberi.md`, `us-legislation-rehberi.md`; WebFetch: `germany-legislation-rehberi.md`, `irlanda-hukuku-rehberi.md`, `gleif-rehberi.md`, `lex-scholar-rehberi.md`, `resourcecontracts-rehberi.md` |
 
 > **Arthur MCP auth'suzdur** — adresi bilen herkes tüm araçları çağırabilir;
 > müvekkil adı veya gizli taslak gönderme. Araç adları yargı çevresi önekli
-> (`tr_` `de_` `ie_` `fr_` `it_` `us_` `echr_` `gleif_` `scholar_`
-> `contracts_` `tkgm_` `hesap_`);
+> (`tr_` `de_` `fr_` `it_` `us_` `echr_` `tkgm_` `hesap_`);
 > `status` aracı her yargı çevresinin indeks kapsamını verir. Bağlantı koparsa
 > ilgili rehberin yedek yoluna düş.
 >
 > ⚠️ **Aynı ortamda iki connector aynı araç adını taşımamalı.** Bir literatür
 > sunucusuyla yaşanan `search_articles` çakışması istemcinin şemaları
 > karıştırıp `search_articles_2` üretmesine ve çağrıların 400 ile düşmesine yol
-> açtı. LexScholar araçları bu yüzden `search_legal_scholarship` gibi
+> açtı. Arthur'un araçları bu yüzden önekli ve
 > ayrıştırılmış adlar taşır. Yeni bir connector eklerken araç adlarını mevcut
 > connector'larla karşılaştır.
 
@@ -68,19 +67,17 @@ Platform her araç çağrısını **100 saniyede iptal eder** ve iptal edilen ç
 - İptal olursa **aynı sorguyu tekrarlama** — böl, ve **hangi kısmın
   {{AL_KARS_KISMI}}
 
-**Özel araç > genel web arama.** Akademik/karşılaştırmalı hukuk literatürü için
-LexScholar gibi özel araçlar hukuk indekslerini doğrudan sorgular ve saniyeler
-içinde döner; genel web-arama sohbeti gezinmek zorundadır ve bu limite rutin
-olarak takılır. Ölçüm (25.07.2026): Güney Afrika, Almanya ve Birleşik Krallık'ı
-kapsayan bir karşılaştırmalı soru özel araçtan **1 saniyenin altında** üç yargı
-çevresinden de isabetli makale döndürdü; **aynı soru** genel web-arama
-sohbetine gönderildiğinde **iki kez 100 saniyede iptal edildi**. Genel web
-aramasına yalnız hiçbir özel araç o kaynağı kapsamıyorsa git.
+**Açık API > genel web arama.** Akademik ve karşılaştırmalı hukuk literatürü için Arthur'da
+11.12.2026'dan beri araç yok (A171); DOAJ ve Crossref gibi açık API'ler WebFetch ile doğrudan
+sorgulanır (`lex-scholar-rehberi.md`) ve genel web arama sohbetinden çok daha hızlı döner. Genel web
+arama sayfaları gezer ve bu limite rutin olarak takılır (25.07.2026 ölçümünde aynı karşılaştırmalı
+soru web aramasında iki kez 100 saniyede iptal edildi). Genel web aramasına yalnız hiçbir açık API o
+kaynağı kapsamıyorsa git.
 
-**Araçların NE TUTMADIĞINI bil.** LexScholar hukuk *hakkında* literatür
+**Kaynakların NE TUTMADIĞINI bil.** Literatür uçları hukuk *hakkında* literatür
 döndürür — kanunun veya kararın **resmî metnini değil**. Güney Afrika
-ve pek çok yabancı birincil kaynak için connector **yoktur** (Almanya'da kanun maddesi için de araç
-yok, 10.12.2026; yol `germany-legislation-rehberi.md`); bu durumda
+ve pek çok yabancı birincil kaynak için connector **yoktur** (Almanya'da mevzuat için de araç
+yok, 11.12.2026; yol `germany-legislation-rehberi.md`); bu durumda
 "resmî metin çekilmedi" de ve literatürü **şerh/yorum** olarak atıfla — resmî
 kaynağa bakılmış gibi **ima etme**.
 
@@ -114,9 +111,9 @@ yardımcı kaynaktır.
 | ABD mahkeme kararı / içtihat | CourtListener MCP (`search`, `analyze_citations`) | `courtlistener-rehberi.md` |
 | Yaptırım taraması | Resmî listeler (OFAC SDN, AB, UK OFSI, BM) WebFetch | `yaptirim-tarama-rehberi.md` |
 | Azerbaycan mevzuatı (statü doğrulanmaz) | Arthur'da araç yok: e-qanun.az WebFetch | `azerbaycan-hukuk-rehberi.md` |
-| **Yabancı / karşılaştırmalı akademik doktrin** 🆕 | **Arthur MCP `scholar_`** | `lex-scholar-rehberi.md` |
-| **Türk akademik doktrini (DergiPark)** 🆕 | **Arthur MCP `scholar_`** (19 TR hukuk dergisi) | `lex-scholar-rehberi.md` |
-| **İmzalı PSA/JOA emsali, kloz benchmark** 🆕 | **Arthur MCP `contracts_`** | `resourcecontracts-rehberi.md` |
+| Yabancı ve karşılaştırmalı akademik doktrin | Arthur'da araç yok: DOAJ, Crossref WebFetch | `lex-scholar-rehberi.md` |
+| Türk akademik doktrini (DergiPark) | Arthur'da araç yok: kullanıcının verdiği makale sayfası WebFetch, DOAJ | `lex-scholar-rehberi.md` |
+| İmzalı PSA ve JOA emsali, kloz karşılaştırması | Arthur'da araç yok: api.resourcecontracts.org WebFetch | `resourcecontracts-rehberi.md` |
 | ABD eyalet hukuku (Delaware, California vb.) | Web search + `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` | — (connector yok) |
 | AB mevzuatı ve içtihadı (CJEU, Genel Mahkeme) | Arthur'da araç yok: CELLAR üç adımı (WebFetch) | `eurlex-cellar-rehberi.md`, `eu-legislation-rehberi.md` |
 | İngiliz içtihadı | Web search / BAILII + `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` | — (connector yok) |
@@ -201,9 +198,9 @@ araştırılabilir — ama:
 | ABD mevzuatı | `[US Legislation — GovInfo — <atıf> — GG.AA.YYYY]` |
 | ABD içtihatı | `[CourtListener — <mahkeme> — <citation> — GG.AA.YYYY]` |
 | Yaptırım taraması | `[Yaptırım listesi — <OFAC SDN / AB / UK OFSI / BM> — <eşleşme yok / kayıt no> — GG.AA.YYYY]` |
-| **AZ mevzuatı** 🆕 | `[AZ Mevzuat — e-qanun MCP — <belge> — id:<id> — <statü> — GG.AA.YYYY]` |
-| **Akademik doktrin** 🆕 | `[LexScholar — <indeks> — <yazar, başlık, dergi, yıl>] doi:<...>` — **ikincil** olarak işaretle |
-| **Sözleşme emsali** 🆕 | `[ResourceContracts.org — <sözleşme adı> — id <id>]` + `source_url` (CC BY-SA 4.0) |
+| AZ mevzuatı | `[AZ Mevzuat — e-qanun.az — <belge> — id:<id> — statü doğrulanmadı — GG.AA.YYYY] (MCP kullanılmadı)` |
+| Akademik doktrin | `[<indeks>, <yazar, başlık, dergi, yıl>] doi:<...> (MCP kullanılmadı)`; **ikincil** olarak işaretle |
+| Sözleşme emsali | `[ResourceContracts.org — <sözleşme adı> — id <id>] (MCP kullanılmadı)` + `source_url` (CC BY-SA 4.0) |
 | Çekilmeyen / model bilgisi | `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` |
 
 **Asla** çekmediğin bir kaynağa atıf yapmış gibi davranma. Connector erişilemezse

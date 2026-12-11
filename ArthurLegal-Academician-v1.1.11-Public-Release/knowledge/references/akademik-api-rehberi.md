@@ -36,7 +36,7 @@ programatiktir. Bu, sıfır-halüsinasyon kuralını **fiilen uygulanabilir** k�
 | Sunucu | Kapsam |
 |---|---|
 | **Arthur MCP (`tr_`)** (Mevzuat + Yargı) | TR mevzuat + Yargıtay / Danıştay / AYM / Emsal |
-| **Arthur MCP (`scholar_`)** (Hukuk doktrini) | `scholar_search_legal_scholarship` (DergiPark, DOAJ, HAL, SciELO, Dialnet, OpenAIRE, Law Review Commons, OpenAlex), `scholar_resolve_doi` (Crossref + Unpaywall), `scholar_get_scholarship_article` / `scholar_get_scholarship_fulltext`, `scholar_compare_jurisdictions`; güncel dizin listesi `scholar_list_sources` |
+| **Hukuk doktrini** (Arthur'da araç yok, 11.12.2026'dan beri) | Arthur'da doktrin aracı yok: DOAJ, Crossref ve OpenAlex WebFetch ile okunur (yukarıdaki Kaynaklar tablosu; OpenAlex son çare, az istekle), atıfa `(MCP kullanılmadı)` düşülür; kayıt gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://doaj.org/` |
 | **CourtListener** | ABD federal + eyalet içtihadı, RECAP dockets (resmî MCP) |
 | **Fedlex** | İsviçre federal mevzuatı |
 | **OpenCaseLaw.ch** | İsviçre içtihadı + doktrin ↔ karar köprüsü, citation graph |
@@ -48,8 +48,8 @@ programatiktir. Bu, sıfır-halüsinasyon kuralını **fiilen uygulanabilir** k�
 ```
 1. Kaynak türünü belirle (makale / kitap / karar / mevzuat)
 2. Uygun kaynağa git:
-   - DOI varsa      → `scholar_resolve_doi` (Crossref + Unpaywall); yedek Crossref REST
-   - DOI yoksa      → `scholar_search_legal_scholarship`; yedek OpenAlex / Semantic Scholar (başlık + yazar araması)
+   - DOI varsa      → Crossref REST WebFetch (`https://api.crossref.org/works/{doi}`; Arthur'da doktrin aracı yok)
+   - DOI yoksa      → DOAJ, Crossref, OpenAlex WebFetch; yedek Semantic Scholar (başlık + yazar araması)
    - TR karar/mevzuat → Yargı / Arthur MCP (`tr_`)
    - AB / AİHM      → CELLAR WebFetch (CELEX, `eu-legislation-rehberi.md`) / HUDOC
    - Kitap          → genellikle API yok → UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>

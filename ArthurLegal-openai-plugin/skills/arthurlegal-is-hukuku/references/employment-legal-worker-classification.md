@@ -72,7 +72,7 @@ Cevapları bekle. Cevaplanamayan sorular analizi etkiler; boşluk olarak not et.
 | SGK statüsü | 5510 m. 4/1-a, 4/1-b | Hizmet akdiyle çalışan (4/a) – kendi adına ve hesabına bağımsız çalışan (4/b) |
 | İş K. kapsamı | 4857 m. 4 | İstisna işlerde TBK hizmet sözleşmesi hükümleri |
 
-Bağımlılığın ölçütleri (talimat altında çalışma, işverenin iş organizasyonuna katılma, süreklilik, ücretin zamana göre ödenmesi, araç-gereç ve işyerinin işverence sağlanması, tek işverene çalışma, kişisel ifa, risk taşımama) kanunda sayılmaz; **yerleşik uygulama ve doktrindir** — `tr_ictihat_ara` ve `scholar_search_legal_scholarship` ile teyit et, karar numarası ezberden yazma.
+Bağımlılığın ölçütleri (talimat altında çalışma, işverenin iş organizasyonuna katılma, süreklilik, ücretin zamana göre ödenmesi, araç-gereç ve işyerinin işverence sağlanması, tek işverene çalışma, kişisel ifa, risk taşımama) kanunda sayılmaz; **yerleşik uygulama ve doktrindir**: içtihadı `tr_ictihat_ara` ile, doktrini web erişimi ile (`lex-scholar-rehberi.md`; Arthur'da doktrin aracı yok, gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://doaj.org/`) teyit et, karar numarası ve yazar ezberden yazma.
 
 Vergi boyutu (ücret – serbest meslek kazancı) → `/tax-legal` skill'lerine yönlendir; madde numarası ezberden verilmez.
 
@@ -205,7 +205,7 @@ Profilin `## Outputs` bölümündeki sonraki adımlar karar ağacıyla bitir; se
 > dondurmez. Dar sorgu; iptal olursa ayni sorguyu tekrarlama, bol ve hangi kismin
 > kapsanmadigini soyle.
 >
-> **Gizlilik:** scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
+> **Gizlilik:** doktrin ve emsal sozlesme aramalari (Arthur'da araci yok; web erişimi: DOAJ, Crossref, OpenAlex, api.resourcecontracts.org) kamuya acik kaynaklara gider; gizli taslak, muzakere
 > pozisyonu veya kisisel veri **gonderilmez**.
 
 | Ihtiyac | Kaynak skill |

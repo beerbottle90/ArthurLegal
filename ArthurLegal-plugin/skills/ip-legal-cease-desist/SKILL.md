@@ -97,7 +97,7 @@ Taslaktan önce aşağıdakini tek blokta göster ve kullanıcının onayını a
 
 ```
 ## Karşı taraf incelemesi — [Unvan]
-- **Kimlik:** [tam unvan, MERSİS no, merkez; Ticaret Sicili Gazetesi kaydı; yabancıysa LEI — `gleif_search_entities` ile; kaynak, teyitsizse `[doğrula]`]
+- **Kimlik:** [tam unvan, MERSİS no, merkez; Ticaret Sicili Gazetesi kaydı; yabancıysa LEI, api.gleif.org WebFetch ile (`gleif-rehberi.md`); kaynak, teyitsizse `[doğrula]`]
 - **Büyüklük:** [çalışan bandı, ciro bandı biliniyorsa, grup şirketi mi — kaynak]
 - **Kendi fikri mülkiyet portföyü:** [TÜRKPATENT/EUIPO aramasında komşu sınıflarda marka, patent — elle; bulunamadıysa "bulunamadı"]
 - **Dava geçmişi:** [Türkiye'de taraf adıyla açık dosya araması yok; yayımlanan kararlar anonimdir — "kamuya açık kaynaktan belirlenemedi" de, uydurma]

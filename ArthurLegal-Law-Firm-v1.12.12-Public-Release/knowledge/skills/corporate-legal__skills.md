@@ -38,7 +38,7 @@
 > dondurmez. Dar sorgu; iptal olursa ayni sorguyu tekrarlama, bol ve hangi kismin
 > kapsanmadigini soyle.
 >
-> **Gizlilik:** scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
+> **Gizlilik:** doktrin ve emsal sozlesme aramalari (Arthur'da araci yok; WebFetch: DOAJ, Crossref, OpenAlex, api.resourcecontracts.org) kamuya acik kaynaklara gider; gizli taslak, muzakere
 > pozisyonu veya kisisel veri **gonderilmez**.
 
 | Ihtiyac | Kaynak skill |
@@ -450,7 +450,7 @@ Tescil edilen hususlar TTSG'de ilanı izleyen iş gününden itibaren üçüncü
 - **Rekabet:** kontrolde kalıcı değişiklik yaratan işlem birleşme/devralma sayılır (Tebliğ 2010/4 m. 5); izne tabiyet ciro eşiklerine bağlıdır (m. 7 — **güncel eşikleri Tebliğ'den teyit et**; teknoloji teşebbüsü istisnası m. 7/2). İzne tabi işlem karar verilmeden hukuken geçerlilik kazanamaz (Tebliğ m. 10/4); Kurul ön incelemeyi bildirimden itibaren 15 günde yapar, nihai incelemeye alırsa işlem askıdadır; süresinde cevap yoksa bildirimden 30 gün sonra geçerlilik kazanır (4054 m. 10). Bildirim, eksiksiz bilgiler Kurul kayıtlarına girdiğinde yapılmış sayılır (Tebliğ m. 11) — süre hesabını buna göre yap. İzinsiz kapanış: idari para cezası (4054 m. 16/1-b; alt sınır yıllık güncellenir — teyit et) ve m. 11 tedbirleri. Emsal için `tr_kurum_karari_ara(kurum="rekabet", decision_type="birlesme_devralma", query="[pazar / taraf]")` — dönen künyeyi birebir kullan.
 - **Sektör:** EPDK, BDDK, SPK, BTK, sigortacılık onayları → `tr_mevzuat_ara` + `tr_kurum_karari_ara`; çekemediğinde "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/".
 - **Halka açık hedef:** önemli nitelikte işlem usulü ve ayrılma hakkı (6362 m. 23-24), yönetim kontrolü edinilirse pay alım teklifi (m. 26); KAP açıklama takvimi.
-- **Yabancı unsur:** AB birleşme kontrolü Council Regulation 139/2004, CELEX numarasını EUR-Lex'te doğrula, metin CELLAR üç adımı (`eurlex-cellar-rehberi.md`); diğer ülkeler için `de_`, `ie_`, `fr_`, `it_`, `us_` araçları, Birleşik Krallık legislation.gov.uk WebFetch (`uk-legislation-rehberi.md`); Avusturya, Finlandiya, İspanya, Japonya, Azerbaycan, Hollanda ve Polonya için Arthur'da araç yok, WebFetch: `avusturya-hukuku-rehberi.md`, `finlandiya-hukuku-rehberi.md`, `ispanya-hukuku-rehberi.md`, `japan-legislation-rehberi.md`, `azerbaycan-hukuk-rehberi.md`, `hollanda-hukuku-rehberi.md`, `polonya-hukuku-rehberi.md`; listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+- **Yabancı unsur:** AB birleşme kontrolü Council Regulation 139/2004, CELEX numarasını EUR-Lex'te doğrula, metin CELLAR üç adımı (`eurlex-cellar-rehberi.md`); diğer ülkeler için `fr_`, `it_`, `us_` araçları, Birleşik Krallık legislation.gov.uk WebFetch (`uk-legislation-rehberi.md`); Alman mevzuatı, İrlanda, Avusturya, Finlandiya, İspanya, Japonya, Azerbaycan, Hollanda ve Polonya için Arthur'da araç yok, WebFetch: `germany-legislation-rehberi.md`, `irlanda-hukuku-rehberi.md`, `avusturya-hukuku-rehberi.md`, `finlandiya-hukuku-rehberi.md`, `ispanya-hukuku-rehberi.md`, `japan-legislation-rehberi.md`, `azerbaycan-hukuk-rehberi.md`, `hollanda-hukuku-rehberi.md`, `polonya-hukuku-rehberi.md`; listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
 **MAC / esaslı olumsuz değişiklik koşulu.** Tanımı sözleşmeden al — müzakere edilmiş bir metindir, standart değildir. Türk hukukunda kanuni MAC tanımı yoktur; aşırı ifa güçlüğü (TBK m. 138: öngörülemeyen olağanüstü durumda uyarlama, olmazsa dönme/fesih) ayrı bir kurumdur ve sözleşmedeki MAC klozuyla ilişkisi **tartışmalı — içtihadı kontrol et**. Sözleşme yabancı hukuka tabiyse o hukukun yorumunu araçla çek; bir olayı MAC tetikleyicisi diye işaretlemeden önce yap.
 
@@ -645,8 +645,8 @@ Seçimi bekle. **Hızlı yol:** yalnız Bölüm 0 ve modül seçimi; diğer her 
 
 Yapılandırılmış ile **çalışan** bağlantıyı karıştırma.
 - **Arthur MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="6102", madde_no="390")`. Cevap geldiyse ✓.
-- **Tüzel kişi/LEI (`gleif_`)** — yabancı ana şirket ya da bağlı şirket varsa: `gleif_autocomplete` ile dene.
-- **Yabancı ülke kaynakları** (`de_`, `ie_`, `fr_`, `it_`, `us_` araçları; Birleşik Krallık, AB, Hollanda ve öteki ülkeler için WebFetch rehberleri) — yalnız yabancı bağlı şirket varsa; araç sonucu ince gelirse önce `status`.
+- **Tüzel kişi/LEI:** Arthur'da GLEIF aracı yok; yabancı ana şirket ya da bağlı şirket varsa api.gleif.org WebFetch ile dene (`gleif-rehberi.md`); kayıt gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://search.gleif.org/`.
+- **Yabancı ülke kaynakları** (`de_`, `fr_`, `it_`, `us_` araçları; Birleşik Krallık, AB, Hollanda, İrlanda ve öteki ülkeler için WebFetch rehberleri) — yalnız yabancı bağlı şirket varsa; araç sonucu ince gelirse önce `status`.
 - **Veri odası (Intralinks, Datasite, Box), YK portalı, belge deposu, takvim, Slack** — deneyebiliyorsan dene; deneyemiyorsan ⚪.
 
 Raporla: ✓ bağlı (denendi) · ⚪ yapılandırılmış, doğrulanmadı — MCP ayarlarından teyit edin · ✗ yok — [özellik] [manuel yönteme] düşer, nasıl bağlanır (ör. "Box bağlı değil. Cowork: Ayarlar → Bağlayıcılar → Box. Claude Code: `/mcp`. Belgeleri yapıştırarak da çalışır."), sonra `--check-integrations`. "Hepsine gerek yok; çekirdek özellikler dosya erişimiyle çalışır." Arthur MCP ✗ ise: "Her madde ve karar atfı 'doğrulanmadı' işaretlenir ve UYARI satırı taşır."
@@ -686,7 +686,7 @@ Etkin modülleri profilin başındaki `*Active modules:*` satırına yaz; yalnı
 Yoksa:
 - **Ne iş yapıyor?** Web sitesi, faaliyet raporu ya da KAP sayfası bağlantısı yeter; ya da tek cümle: ne satıyor, kime, nasıl.
 - **Kim?** Ticaret unvanı ([Müvekkil]), şirket türü (AŞ / Ltd. / halka açık AŞ / yabancı şirket şubesi), sicil müdürlüğü, sektör ve düzenleyici (BDDK, EPDK, SPK, BTK, Rekabet), hesap dönemi.
-- **Grup:** ana şirket ve bağlı şirketler; yabancı ana şirket varsa LEI'yi `gleif_search_entities` / `gleif_get_group_structure` ile teyit et; aile şirketi mi, kurumsal yatırımcı var mı, pay sahipleri sözleşmesi var mı.
+- **Grup:** ana şirket ve bağlı şirketler; yabancı ana şirket varsa LEI'yi api.gleif.org WebFetch ile teyit et (`gleif-rehberi.md`; Arthur'da araç yok); aile şirketi mi, kurumsal yatırımcı var mı, pay sahipleri sözleşmesi var mı.
 - **Hukuk ekibi:** yalnız siz mi, ekip mi?
 - **Eskalasyon:** "Bir inceleme yetkinizi aşan bir şey bulduğunda — yeni bir bulgu, önemlilik kararı, menfaat çatışmalı YK kararı, açıklama listesinde takdir gerektiren kalem — kime gider? İsim ya da rol (hukuk müşaviri, yönetici ortak, işlem lideri) ya da 'kendim karar veririm'." (Bunu `/corporate-legal:diligence-issue-extraction`, `/corporate-legal:material-contract-schedule`, `/corporate-legal:written-consent` ve diğerleri kullanır.)
 
@@ -809,7 +809,7 @@ argument-hint: "[bölüm adı ya da değiştirmek istediğiniz şey]"
    - **Public Company** — KAP açıklama süreci, SPK finansal raporlama takvimi, kurumsal yönetim komiteleri
    - **Entity Management** — şirket tablosu, mali müşavir / yerel ajan, ülkeler, `compliance-tracker.yaml` rapor sıklığı
    - **İş akışı** — matter klasörleri, `closing-checklist.yaml` yeri, dataroom-watcher sıklığı
-   - **Entegrasyonlar** — Arthur MCP, `gleif_`, Box / Intralinks / Datasite, takvim, Slack ve geri dönüş yolları
+   - **Entegrasyonlar:** Arthur MCP, GLEIF WebFetch (`gleif-rehberi.md`; Arthur'da araç yok), Box / Intralinks / Datasite, takvim, Slack ve geri dönüş yolları
 
 3. **Sor:** "Neyi ayarlamak istersiniz? Bir bölüm seçin ya da değişikliği kendi sözlerinizle anlatın."
 
@@ -1032,7 +1032,7 @@ Eşik CLAUDE.md'den, işleme özgü fark deal-context.md'den gelir. Eşik "yıll
 - **Olağandışı yükler:** sınırsız sorumluluk, tazmin, cezai şart, şirket kefaleti/garantisi.
 - **Kira:** kiracı kira ilişkisini kiraya verenin yazılı rızası olmadan devredemez; işyeri kirasında kiraya veren haklı sebep olmadıkça rızadan kaçınamaz; devreden işyeri kiracısı sözleşme bitimine kadar, en fazla 2 yıl müteselsil sorumlu kalır (TBK m. 323; maddenin dipnotundaki 8 yıllık uygulanmama dönemi 1/7/2020'de doldu). Pay devrinde kiracı değişmez — CoC klozuna bak.
 - **Kamu ihale sözleşmeleri:** zorunlu hâllerde ihale yetkilisinin yazılı izniyle devredilir; izinsiz devirde fesih ve yaptırım (4735 m. 16) → malvarlığı devrinde 🔴 adayı.
-- **Uygulanacak hukuk / uyuşmazlık çözümü:** yabancı hukuk, yabancı mahkeme ya da yabancı tahkim yeri → tanıma-tenfiz (MÖHUK, New York Sözleşmesi) etkisi; analiz `/commercial-legal:governing-law-review`'da. Yabancı kural ezberden yazılmaz: Birleşik Krallık legislation.gov.uk WebFetch (`uk-legislation-rehberi.md`), Almanya gesetze-im-internet.de, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`), AB CELLAR üç adımı (`eurlex-cellar-rehberi.md`), `ie_`, `fr_`, `it_`; Avusturya, Finlandiya, İspanya, Japonya, Azerbaycan, Hollanda ve Polonya için Arthur'da araç yok, WebFetch: `avusturya-hukuku-rehberi.md`, `finlandiya-hukuku-rehberi.md`, `ispanya-hukuku-rehberi.md`, `japan-legislation-rehberi.md`, `azerbaycan-hukuk-rehberi.md`, `hollanda-hukuku-rehberi.md`, `polonya-hukuku-rehberi.md`; ABD federal mevzuatı `us_` (tam metin), ABD içtihadı için yalnız kuruluysa CourtListener (`references/courtlistener-rehberi.md`); listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+- **Uygulanacak hukuk / uyuşmazlık çözümü:** yabancı hukuk, yabancı mahkeme ya da yabancı tahkim yeri → tanıma-tenfiz (MÖHUK, New York Sözleşmesi) etkisi; analiz `/commercial-legal:governing-law-review`'da. Yabancı kural ezberden yazılmaz: Birleşik Krallık legislation.gov.uk WebFetch (`uk-legislation-rehberi.md`), Almanya gesetze-im-internet.de, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`), AB CELLAR üç adımı (`eurlex-cellar-rehberi.md`), İrlanda irishstatutebook.ie WebFetch (`irlanda-hukuku-rehberi.md`), `fr_`, `it_`; Avusturya, Finlandiya, İspanya, Japonya, Azerbaycan, Hollanda ve Polonya için Arthur'da araç yok, WebFetch: `avusturya-hukuku-rehberi.md`, `finlandiya-hukuku-rehberi.md`, `ispanya-hukuku-rehberi.md`, `japan-legislation-rehberi.md`, `azerbaycan-hukuk-rehberi.md`, `hollanda-hukuku-rehberi.md`, `polonya-hukuku-rehberi.md`; ABD federal mevzuatı `us_` (tam metin), ABD içtihadı için yalnız kuruluysa CourtListener (`references/courtlistener-rehberi.md`); listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
 **Şirket ve ortaklık yapısı:**
 - **Pay sahipliği zinciri:** esas sözleşme ve değişiklikleri, ticaret sicili kayıtları ve TTSG ilanları (sicil herkese açıktır, onaylı suret alınabilir — TTK m. 35), pay defteri. Şirketle ilişkide yalnız pay defterinde kayıtlı kişi pay sahibi sayılır (AŞ, TTK m. 499/4; Ltd. pay defteri m. 594). Defter, sicil ve TTSG arasındaki tutarsızlık 🔴 adayıdır.
@@ -1042,7 +1042,7 @@ Eşik CLAUDE.md'den, işleme özgü fark deal-context.md'den gelir. Eşik "yıll
 - **İşlemin gerektirdiği şirket onayları:** önemli miktarda şirket varlığının toptan satışı AŞ genel kurulunun devredilemez yetkisidir (m. 408/2-f); birleşme sözleşmesinin onay nisapları m. 151'de.
 - **İlişkili taraf işlemleri:** YK üyesi genel kurul izni olmadan şirketle işlem yapamaz, şirket işlemin batıl olduğunu ileri sürebilir (m. 395/1); pay sahibi olmayan üyelere ve yakınlarına nakit borç ve teminat yasağı (m. 395/2).
 - **Sermaye kaybı / borca batıklık:** son yıllık bilançoda sermaye ile kanuni yedek akçeler toplamının yarısı zarar sebebiyle karşılıksızsa YK genel kurulu hemen çağırır; üçte ikisi karşılıksızsa ve genel kurul sermayenin üçte biriyle yetinme ya da tamamlama kararı vermezse şirket kendiliğinden sona erer; borca batıklık şüphesinde ara bilanço ve mahkemeye bildirim (m. 376). Finansal tablolarla birlikte oku.
-- **Grup yapısı:** iştirakler ve grup içi sözleşmeler; yabancı iştirak için `gleif_search_entities` / `gleif_get_group_structure` (LEI ve grup ilişkisi) — sonuç sicil kaydının yerine geçmez.
+- **Grup yapısı:** iştirakler ve grup içi sözleşmeler; yabancı iştirak için LEI ve grup ilişkisi api.gleif.org WebFetch ile (`gleif-rehberi.md`; Arthur'da araç yok); sonuç sicil kaydının yerine geçmez.
 
 **Fikrî ve sınai haklar:**
 - Sahiplik zinciri (kurucu, çalışan, yüklenici devirleri). Sınai mülkiyet hakkının devri yazılı ve noter onaylı olmalı; sicile kaydedilmeyen işlemden doğan haklar iyiniyetli üçüncü kişilere karşı ileri sürülemez (SMK m. 148/4-5). Telif (yazılım dahil) için FSEK'teki devir şekil şartlarını `tr_mevzuat_madde_getir(number="5846", ...)` ile çek; ayrıntı `/ip-legal:ip-clause-review`.
@@ -1202,11 +1202,11 @@ Takvim yalnız ülkeye değil **şirket türüne** bağlıdır; bir türün son 
 Takip, her şirket için kayıtlı kuruluş ülkesine göre hesaplar. Gerçek ayak izi farklıysa (bildirilmemiş şube, tasfiye hâlindeki şirket, merkez nakli, yerel ajanın yönettiği yurt dışı şirket) çıktı aynen uygulanmayabilir.
 
 **Yabancı bağlı şirket ve ana şirket:** kural ezberden yazılmaz; yerel ajan/hukukçu teyidi esastır. Araçla neyi arayacağın:
-- Grup yapısı ve LEI: `gleif_search_entities(name="[tam unvan]", jurisdiction="DE")` → `gleif_get_group_structure(lei="[LEI]")` (konsolidasyon esaslı; sözleşmeyle kontrol görünmez).
+- Grup yapısı ve LEI: Arthur'da GLEIF aracı yok; api.gleif.org WebFetch ile unvan araması, sonra `direct-parent` ve `ultimate-parent` ilişkileri (`gleif-rehberi.md`; konsolidasyon esaslı, sözleşmeyle kontrol görünmez); kayıt gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://search.gleif.org/`.
 - Birleşik Krallık: Companies Act 2006, legislation.gov.uk WebFetch (`uk-legislation-rehberi.md`) `ukpga/2006/46`; confirmation statement bölümünü içindekilerden bul.
 - Almanya: HGB § 325 (yıllık hesapların açıklanması — teyit et) `gesetze-im-internet.de/hgb/__325.html`, GmbH için `gesetze-im-internet.de/gmbhg/__[madde].html`; gesetze-im-internet.de, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`).
 - Hollanda: Arthur'da Hollanda mevzuat aracı yok; Burgerlijk Wetboek Boek 2 için `hollanda-hukuku-rehberi.md` (WebFetch), metin gelmezse UYARI satırı. AB düzeyi: Directive (EU) 2017/1132, CELEX numarasını EUR-Lex'te doğrula, metin CELLAR üç adımı (`eurlex-cellar-rehberi.md`).
-- İrlanda, Fransa, İtalya: `ie_`, `fr_`, `it_` araçları. Azerbaycan, Avusturya, İspanya, Finlandiya, Japonya ve Polonya için Arthur'da araç yok, WebFetch: `azerbaycan-hukuk-rehberi.md`, `avusturya-hukuku-rehberi.md`, `ispanya-hukuku-rehberi.md`, `finlandiya-hukuku-rehberi.md`, `japan-legislation-rehberi.md`, `polonya-hukuku-rehberi.md`.
+- Fransa, İtalya: `fr_`, `it_` araçları. İrlanda, Azerbaycan, Avusturya, İspanya, Finlandiya, Japonya ve Polonya için Arthur'da araç yok, WebFetch: `irlanda-hukuku-rehberi.md`, `azerbaycan-hukuk-rehberi.md`, `avusturya-hukuku-rehberi.md`, `ispanya-hukuku-rehberi.md`, `finlandiya-hukuku-rehberi.md`, `japan-legislation-rehberi.md`, `polonya-hukuku-rehberi.md`.
 - Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu ya da yerel sicil ajanı görüşü alın."
 - **ABD bağlı ortaklığı (karşılaştırmalı not):** eyalet ve tür (corporation / LLC / LP) ayrımı takvimi ve vergiyi değiştirir; registered agent takvimi esastır. Arthur'da ABD eyalet şirket sicili kaynağı yok.
 
@@ -1349,7 +1349,7 @@ Açık "evet" olmadan yeni `last_filed` kaydetme. Okuma ve rapor kapı gerektirm
 - **Yönetim organı:** görev süresi dolmuş ya da 90 gün içinde dolacak YK üyeleri/müdürler (m. 362/1); tescilli temsil yetkisi güncel mi (m. 373).
 - **Denetim:** denetime tabi şirkette dönem için denetçi seçilmiş ve tescil edilmiş mi (m. 399/1, 399/6); denetçi olamayacak kişi kuralları (m. 400) için denetçinin şirkete başka hizmet verip vermediği.
 - **Sicil teyidi:** tasdikname/faaliyet belgesi hiç yok ya da 12 aydan eski — işlem veya finansman öncesi yenile.
-- **Grup:** pay edinim bildirimleri (m. 198) ve bağlılık raporu (m. 199) eksik mi; şirketler arası sözleşmeler (hizmet, lisans, borç) var mı; yabancı ana şirketin LEI ve grup yapısı `gleif_get_group_structure` ile tabloyla tutarlı mı.
+- **Grup:** pay edinim bildirimleri (m. 198) ve bağlılık raporu (m. 199) eksik mi; şirketler arası sözleşmeler (hizmet, lisans, borç) var mı; yabancı ana şirketin LEI ve grup yapısı GLEIF kaydıyla (api.gleif.org WebFetch, `gleif-rehberi.md`) tabloyla tutarlı mı.
 - **Şube:** yabancı şirket şubesinde ticari mümessil tescilli mi (m. 40/4).
 
 ```
@@ -1880,7 +1880,7 @@ Slug küçük harf ve tireli, Türkçe karakter yok: `abc-pay-alimi-2026`, `xyz-
 2. **Çıkar çatışması kapısı** (büroda): Avukat; aynı işte menfaati zıt bir tarafa avukatlık etmiş ya da mütalaa vermişse ve kendi düzenlediği bir senet ya da sözleşmenin hükümsüzlüğünü ileri sürmek durumu ortaya çıkmışsa işi reddetmek zorundadır; bu zorunluluk ortakları ve yanında çalışan avukatları da kapsar (Av. K. m. 38). Kurumsal işte sık görülen hâller: aynı şirketin pay sahipleri arasında uyuşmazlık (büro daha önce şirkete ya da bir pay sahibine danışmanlık verdiyse), büronun hazırladığı esas sözleşme, pay devri ya da pay sahipleri sözleşmesine karşı geçersizlik ileri sürülecekse, aynı satış sürecinde birden fazla alıcı adayı (m. 38 kapsamına girip girmediği olaya göre değerlendirilir — avukata işaretle). Sor: "Bu matter için çatışma kontrolü yapıldı mı?" (Hukuk Bürosu paketinde `/firm-operations:conflict-check`.) Bu skill çatışma kontrolünü kendisi yapmaz ve bu amaçla başka matter'ların dosyalarını okumaz; cevap "hayır" ise `matter.md`'ye `Çatışma kontrolü: YAPILMADI` yaz ve avukata hatırlat.
 3. Ön görüşme:
    - **Müvekkil** — temsil ettiğimiz şirket ya da pay sahibi (şirket içinde: iş birimi veya grup şirketi); şirket türü (AŞ / Ltd. / halka açık AŞ / yabancı)
-   - **Karşı taraf** — birden fazla olabilir (alıcı/satıcı, yatırımcı, diğer pay sahipleri); yabancıysa LEI ve grup yapısı için `gleif_search_entities` / `gleif_get_group_structure`
+   - **Karşı taraf** — birden fazla olabilir (alıcı/satıcı, yatırımcı, diğer pay sahipleri); yabancıysa LEI ve grup yapısı için api.gleif.org WebFetch (`gleif-rehberi.md`; Arthur'da araç yok)
    - **Matter türü** — M&A alıcı | M&A satıcı | yatırım/finansman | YK/GK işi | esas sözleşme değişikliği | pay devri | birleşme/bölünme/tür değişikliği | grup yeniden yapılanması | entegrasyon | şirket uyumu | diğer
    - **Gizlilik düzeyi** — standart | yüksek | kapalı ekip (clean team; ör. rakipler arası işlemde rekabet açısından hassas bilgi)
    - **Kritik tarihler** — GK tarihi ve çağrı son günü, imza ve kapanış hedefi, düzenleyici onay (Rekabet Kurulu, sektör kurumu) beklentisi, tescil son günü

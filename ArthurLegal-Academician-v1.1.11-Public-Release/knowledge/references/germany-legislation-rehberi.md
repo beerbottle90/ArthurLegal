@@ -5,8 +5,8 @@
 > parlamento belgeleri (DIP) aynı uçtan gelir.
 >
 > ⛔ **Kanun adıyla arama ve kanun maddesi getiren iki araç ile federal mahkeme RII'sinin iki aracı 10.12.2026'da
-> kaldırıldı** (T105, A150; dönüş şartı A137). NeuRIS'te çekirdek kanun (BGB, HGB, StGB, ZPO gibi) yoksa
-> `de_search` gesetze-im-internet.de bağlantısını verir. **Kanun maddesi için yol, sırayla:**
+> kaldırıldı** (T105, A150; dönüş şartı A137); NeuRIS'in altı mevzuat aracı da 11.12.2026'da kalktı (A171).
+> Arthur'da Alman mevzuatı aracı yok. **Kanun maddesi için yol, sırayla:**
 > 1. Önce resmî site WebFetch: `https://www.gesetze-im-internet.de/{kısaltma}/__{paragraf}.html`
 >    (kısaltma küçük harf, ör. `bgb/__622.html`; bölüm 1c).
 > 2. Site bağlanmazsa **zorunlu yedek** `https://dejure.org/gesetze/{KISALTMA}/{paragraf}.html` (bölüm 1);
@@ -130,9 +130,8 @@ GET https://www.gesetze-im-internet.de/{kısaltma}/__{paragraf}.html
 Kısaltmalar küçük harf: `bgb`, `hgb`, `aktg`, `gmbhg`, `enwg_2005`, `gwb`, `uwg_2004`,
 `bdsg_2018`, `inso`, `zpo`.
 
-> **Site bağlanmazsa:** **dejure.org** (bölüm 1), atıfta dejure yazılır. Kısaltma bilinmiyorsa `de_search`
-> (NeuRIS) ya da dejure.org kanun listesi. `de_get_text` NeuRIS'teki kanunun tam metnini verir; BGB, HGB, StGB,
-> ZPO gibi temel kanunlar NeuRIS'te yoktur.
+> **Site bağlanmazsa:** **dejure.org** (bölüm 1), atıfta dejure yazılır. Kısaltma bilinmiyorsa dejure.org kanun listesi
+> (https://dejure.org/gesetze/) ya da gesetze-im-internet.de alfabetik dizini.
 
 ---
 

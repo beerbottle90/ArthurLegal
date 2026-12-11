@@ -150,7 +150,7 @@ Playbook tek bir hukuk tercihini her yere uygular; geçerlilik hukuka göre değ
 - İngiltere: legislation.gov.uk WebFetch (`https://www.legislation.gov.uk/ukpga/1977/50`, Unfair Contract Terms Act 1977)
 - Almanya: gesetze-im-internet.de, bağlanmazsa dejure.org WebFetch (ör. BGB § 307 standart şart denetimi)
 - AB: CELLAR üç adımı (geç ödeme direktifi; CELEX SPARQL ile bulunur, uydurulmaz)
-- İrlanda `ie_`, Fransa `fr_`, İtalya `it_`; Avusturya, Finlandiya, İspanya, Japonya, Azerbaycan, Hollanda ve Polonya için Arthur'da araç yok, ülke rehberindeki WebFetch yolu
+- Fransa `fr_`, İtalya `it_`; İrlanda, Avusturya, Finlandiya, İspanya, Japonya, Azerbaycan, Hollanda ve Polonya için Arthur'da araç yok, ülke rehberindeki WebFetch yolu (İrlanda: `irlanda-hukuku-rehberi.md`)
 - ABD: federal mevzuat `us_` (tam metin); içtihat için yalnız kuruluysa üçüncü taraf CourtListener bağlayıcısı (`courtlistener-rehberi.md`)
 - Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
@@ -283,7 +283,7 @@ Profilin `## Outputs` bölümündeki sonraki adımlar karar ağacıyla bitir; da
 > dondurmez. Dar sorgu; iptal olursa ayni sorguyu tekrarlama, bol ve hangi kismin
 > kapsanmadigini soyle.
 >
-> **Gizlilik:** scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
+> **Gizlilik:** doktrin ve emsal sozlesme aramalari (Arthur'da araci yok; WebFetch: DOAJ, Crossref, OpenAlex, api.resourcecontracts.org) kamuya acik kaynaklara gider; gizli taslak, muzakere
 > pozisyonu veya kisisel veri **gonderilmez**.
 
 | Ihtiyac | Kaynak skill |

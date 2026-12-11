@@ -86,12 +86,12 @@ Bu skill **eksiksiz tarama vaat etmez**. Erişilebilen kaynaklar sınırlıdır:
 
 | Erişilebilir | Erişilemez (manuel) |
 |---|---|
-| Arthur MCP `scholar_` (DergiPark, DOAJ, OpenAlex, HAL, SciELO, Dialnet, OpenAIRE, Law Review Commons; DOI için Crossref ve Unpaywall), Semantic Scholar | Lexpera, Kazancı, Jurix, Legalbank |
+| DOAJ, Crossref, OpenAlex WebFetch (Arthur'da doktrin aracı yok; `akademik-api-rehberi.md`), Semantic Scholar, kullanıcının verdiği DergiPark makale sayfası | Lexpera, Kazancı, Jurix, Legalbank |
 | AB hukuku (CELLAR WebFetch, `eu-legislation-rehberi.md`), HUDOC | HeinOnline, Westlaw, LexisNexis, Beck-online |
 | Arthur MCP (`tr_`), CourtListener, Fedlex, OpenCaseLaw.ch | Basılı monografiler, kütüphane katalogları |
 
 **Türk hukuk doktrininin büyük kısmı basılı monografilerde ve abonelik veritabanlarındadır
-ve buradan taranamaz;** DergiPark'ta yalnız `scholar_list_sources`'un saydığı doğrulanmış
+ve buradan taranamaz;** DergiPark'ın arama yolu kapalıdır ve kazınmaz; yalnız DOAJ'da listelenen
 hukuk dergileri taranır. Çıktıda bunu her seferinde söyle. "Kapsamlı literatür taraması"
 ifadesini **kullanma**.
 
@@ -99,9 +99,9 @@ ifadesini **kullanma**.
 
 1. Anahtar kelimeleri TR ve EN (ve gerekiyorsa DE/FR) olarak kur. Hukuk terimlerinin
    çevirisi fonksiyonel olmalı (örn. *Treu und Glauben* ↔ dürüstlük kuralı).
-2. Önce Arthur MCP `scholar_search_legal_scholarship` ile ara (Türk hukuku için `jurisdiction="TR"`,
-   sorgu Türkçe); araç uygun dizinleri (DergiPark, DOAJ, OpenAlex, HAL, SciELO ...) seçer ve
-   hangilerini sorguladığını `sources_queried` ile söyler. Boşluk kalırsa OpenAlex / Semantic Scholar / Crossref.
+2. Arthur'da doktrin aracı yok: önce DOAJ, sonra Crossref WebFetch ile ara (Türk hukuku için
+   sorgu Türkçe; `akademik-api-rehberi.md`); OpenAlex'i son çare olarak ve az istekle kullan, Semantic Scholar ek kaynaktır.
+   Sorgulanan uçları kapsam beyanına yaz; kayıt gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://doaj.org/`.
 3. Atıf grafiğini kullan: en çok atıf alan eserler = muhtemel temel eserler.
    (OpenCaseLaw.ch, İsviçre için doktrin↔karar köprüsü sunar.)
 4. Her kalemi **doğrula** (bkz. `/atif-kaynak:atif-dogrulama` mantığı). Doğrulanamayanı
@@ -114,7 +114,7 @@ ifadesini **kullanma**.
 LİTERATÜR HARİTASI — [konu]
 
 ⚠️ KAPSAM BEYANI
-Taranan: `scholar_` aracının sorguladığı dizinler (`sources_queried`) + OpenAlex, Crossref, Semantic Scholar [+ öteki MCP'ler]
+Taranan: WebFetch ile sorgulanan uçlar (DOAJ, Crossref, OpenAlex; MCP kullanılmadı) + Semantic Scholar [+ öteki MCP'ler]
 Taranmayan: basılı monografiler, Lexpera/Kazancı/Jurix, HeinOnline, Westlaw
 Diller: [TR, EN, ...]
 Tarih aralığı: [...]

@@ -26,7 +26,7 @@ argument-hint: "[bölüm adı ya da değiştirmek istediğiniz şey]"
    - **Public Company** — KAP açıklama süreci, SPK finansal raporlama takvimi, kurumsal yönetim komiteleri
    - **Entity Management** — şirket tablosu, mali müşavir / yerel ajan, ülkeler, `compliance-tracker.yaml` rapor sıklığı
    - **İş akışı** — matter klasörleri, `closing-checklist.yaml` yeri, dataroom-watcher sıklığı
-   - **Entegrasyonlar** — Arthur MCP, `gleif_`, Box / Intralinks / Datasite, takvim, Slack ve geri dönüş yolları
+   - **Entegrasyonlar:** Arthur MCP, GLEIF WebFetch (`gleif-rehberi.md`; Arthur'da araç yok), Box / Intralinks / Datasite, takvim, Slack ve geri dönüş yolları
 
 3. **Sor:** "Neyi ayarlamak istersiniz? Bir bölüm seçin ya da değişikliği kendi sözlerinizle anlatın."
 
@@ -66,7 +66,7 @@ argument-hint: "[bölüm adı ya da değiştirmek istediğiniz şey]"
 > dondurmez. Dar sorgu; iptal olursa ayni sorguyu tekrarlama, bol ve hangi kismin
 > kapsanmadigini soyle.
 >
-> **Gizlilik:** scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
+> **Gizlilik:** doktrin ve emsal sozlesme aramalari (Arthur'da araci yok; WebFetch: DOAJ, Crossref, OpenAlex, api.resourcecontracts.org) kamuya acik kaynaklara gider; gizli taslak, muzakere
 > pozisyonu veya kisisel veri **gonderilmez**.
 
 | Ihtiyac | Kaynak skill |

@@ -76,7 +76,7 @@ Eksik ya da zayıfsa notun en üstüne:
 **Eskalasyon:** profil gereği devir kapsamı boşlukları [onaylayan]'a gider.
 ```
 
-**YZ ile üretilen içerik:** eser, sahibinin hususiyetini taşıyan ürün; sahibi onu meydana getiren kişidir (FSEK m. 1/B-a, b; m. 8). İnsan katkısı olmayan YZ çıktısının eser sayılıp sayılmadığı **tartışmalı** — devir yalnız var olan hakkı devredebilir. Danışman/geliştirici YZ kullanacaksa: YZ kullanım beyanı, bildirim yükümlülüğü ve YZ destekli kısımları ayırt edecek mekanizma var mı? Yoksa 🟠: "Devir klozu iyi ama YZ kullanım beyanı yok; YZ içeriğinin hak durumu belirsiz ve hangi kısmın etkilendiğini bilemezsiniz." `[review — YZ çıktısının eser niteliği gelişen bir alan; güncel içtihat ve doktrini kontrol et: tr_ictihat_ara(query="yapay zeka eser sahibi"), scholar_search_legal_scholarship]`. YZ'nin buluşa katkısı → `/arthurlegal:ip-legal-invention-intake`.
+**YZ ile üretilen içerik:** eser, sahibinin hususiyetini taşıyan ürün; sahibi onu meydana getiren kişidir (FSEK m. 1/B-a, b; m. 8). İnsan katkısı olmayan YZ çıktısının eser sayılıp sayılmadığı **tartışmalı** — devir yalnız var olan hakkı devredebilir. Danışman/geliştirici YZ kullanacaksa: YZ kullanım beyanı, bildirim yükümlülüğü ve YZ destekli kısımları ayırt edecek mekanizma var mı? Yoksa 🟠: "Devir klozu iyi ama YZ kullanım beyanı yok; YZ içeriğinin hak durumu belirsiz ve hangi kısmın etkilendiğini bilemezsiniz." `[review — YZ çıktısının eser niteliği gelişen bir alan; güncel içtihat ve doktrini kontrol et: tr_ictihat_ara(query="yapay zeka eser sahibi"); doktrin WebFetch ile, lex-scholar-rehberi.md]`. YZ'nin buluşa katkısı → `/arthurlegal:ip-legal-invention-intake`.
 
 ### Adım 3: Kloz kloz inceleme
 

@@ -1,12 +1,10 @@
 # İrlanda Hukuku — Kullanım Rehberi (Irish Statute Book ELI yöntemi)
 
-> ✅ **Bu yargı çevresi için artık custom MCP server VAR (v1.6.0):**
-> **Arthur MCP'nin `ie_` araçları** (kurulumla gelir) → `../arthurlegal/references/ie-statutebook-mcp-rehberi.md`. **Önce onu kullan** —
-> arama, atıf sözleşmesi ve statü disiplini orada hazırdır.
->
-> Bu dosya **web erişimi yedeğidir**: Arthur MCP yanıt vermezse kullanılır.
-> Yedek yol daha dar ve kırılgandır — buradan üretilen atıfa
-> **`(MCP kullanılmadı)`** kaydını düş.
+> ⛔ **11.12.2026'dan beri Arthur MCP'de İrlanda aracı yok** (araçlar kaldırıldı, A171; dönüş şartı:
+> `../arthurlegal/references/ie-statutebook-mcp-rehberi.md`). Bu dosya artık tek yoldur (web erişimi); buradan üretilen atıfa
+> **`(MCP kullanılmadı)`** kaydını düş. Metin gelmezse
+> `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.irishstatutebook.ie/` satırını aynen yaz, metni model
+> bilgisinden yazma.
 
 > **Erişim tipi:** web erişimi (GET) — auth yok
 > **Durum:** ✅ ELI URL'leri **madde düzeyinde** çalışıyor · ⚠️ arama API'si yok
@@ -60,7 +58,7 @@ Arama endpoint'i **yok** (`/search` ve `/searchresults.html` → 404). Sıralama
 1. `https://www.irishstatutebook.ie/eli/acts.html` ✅ — yıl bazlı dizin; kanun
    numarasını buradan bul, sonra ELI deseniyle in.
 2. **EUR-Lex CELLAR** (`lang:ENG`) — AB-türevli IE mevzuatı için.
-3. **Arthur MCP `scholar_` araçları** — IE/common law doktrini.
+3. IE ve common law doktrini için web erişimi: `lex-scholar-rehberi.md` (Arthur'da doktrin aracı yok).
 4. **CourtListener'a güvenme** — o ABD içtihadıdır, İrlanda değil. IE içtihadı için
    `courts.ie` (manuel) veya BAILII.
 
@@ -85,6 +83,8 @@ Arama endpoint'i **yok** (`/search` ve `/searchresults.html` → 404). Sıralama
 ```
 
 ---
+
+*11.12.2026: `/eli/2014/act/38/section/1/enacted/en/html` ve `/eli/acts.html` canlı 200; İrlanda araçları kaldırıldı (A171).*
 
 *Test: 30.08.2026 — `/eli/2014/act/38/enacted/en/html` ✅ · `section/1/...` ✅ ·
 `/eli/acts.html` ✅ · `/search` ve `/searchresults.html` 404 ❌. Sürüm: v1.6.0 (yeni).*

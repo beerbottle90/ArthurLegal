@@ -24,6 +24,9 @@ kütüphanesi, harici paket yok), **auth yok**, MCP JSON-RPC hem **stdio** hem
 | `fi-finlex-mcp` | 🇫🇮 Finlandiya | [repo](https://github.com/beerbottle90/arthurlegal-mcp/tree/master/fi-finlex-mcp) | Tam metin araması yok + `.akn` ZIP paketi + `{lang@version}` tuzağı | 5 |
 | `es-boe-mcp` | 🇪🇸 İspanya | [repo](https://github.com/beerbottle90/arthurlegal-mcp/tree/master/es-boe-mcp) | Konsolide külliyat `Accept` başlığı istiyor; web erişimi gönderemiyor | 6 |
 
+> **11.12.2026 (A171):** `ie-statutebook-mcp`, Alman mevzuatı (NeuRIS), LexScholar, ResourceContracts ve GLEIF araçları
+> Arthur MCP'den kaldırıldı: Arthur yalnız iddiasındaki kaynakları araçla sunar. Yollar ilgili web erişimi rehberlerinde.
+>
 > **09.12.2026 (T099):** `pl-sejm-mcp` araçları Arthur MCP'den kaldırıldı (metin getirmiyordu); `nl-rechtspraak-mcp`'den
 > anahtar sözcükle içtihat araması ve mevzuat aracı çıktı, göz atma ve ECLI ile tam metin kaldı (3 araç). Tablo
 > sunucuların yazıldığı günkü durumu gösterir; güncel liste `status`.
@@ -147,10 +150,10 @@ Railway'e ayrı dağıtım yapılmadı.
 | e-qanun (AZ) | araç 10.12.2026'da kaldırıldı (T105, A150) | — |
 | OpenCaseLaw.ch | `Konkurrenzverbot…` court=bger | ✅ 57+ karar, pinpoint E. |
 | Fedlex (CH) | `search_by_title("Obligationenrecht")` | ✅ RS 220 |
-| de-eli (DE) | `de_search("Lieferkettensorgfaltspflichtengesetz")` | ✅ LkSG + ELI |
+| de-eli (DE) | mevzuat araçları 11.12.2026'da kaldırıldı (A171); içtihat `de_case_search` | — |
 | CourtListener (US) | NY Convention araması | ✅ 242 opinion |
-| LexScholar | TR rekabet yasağı | ✅ dergipark+doaj+openalex |
-| ResourceContracts | `country=az`, Hydrocarbons | ✅ 16 PSA |
+| LexScholar | araç 11.12.2026'da kaldırıldı (A171) | — |
+| ResourceContracts | araç 11.12.2026'da kaldırıldı (A171); API web erişimi | — |
 
 ⚠️ **sbirka-mcp (CZ)** — endpoint canlı ama **401**; connector yetkilendirilmeden
 Çekya rehberi çalışmaz.

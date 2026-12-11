@@ -28,7 +28,8 @@ yabancı çözüm **ithal edilemez**. Aksi 🟠 yöntem hatasıdır ve hakem ora
 | **Almanya — şerh ve doktrin** | Beck-online / juris | **Abonelik, API yok** | `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` |
 | **Birleşik Krallık — mevzuat** | Arthur'da araç yok: legislation.gov.uk WebFetch (`uk-legislation-rehberi.md`) | WebFetch | `[UK Legislation, tür/yıl s. madde, GG.AA.YYYY]`; metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.legislation.gov.uk/` |
 | **Birleşik Krallık — içtihat** | BAILII | Açık, API yok | `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` |
-| **İrlanda, Fransa, İtalya, ABD (federal mevzuat)** | Arthur MCP (`ie_`, `fr_`, `it_`, `us_`) | MCP | aracın döndürdüğü `citation` / `source_url` |
+| **Fransa, İtalya, ABD (federal mevzuat)** | Arthur MCP (`fr_`, `it_`, `us_`) | MCP | aracın döndürdüğü `citation` / `source_url` |
+| **İrlanda** | Arthur'da araç yok (11.12.2026): Irish Statute Book ELI WebFetch, madde düzeyinde | WebFetch | metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.irishstatutebook.ie/` |
 | **Avusturya, Finlandiya, İspanya, Japonya, Azerbaycan, Hollanda, Polonya** | Arthur'da araç yok: resmî portal WebFetch (RIS, Finlex, BOE, e-Gov, e-qanun.az, wetten.overheid.nl, ISAP); Azerbaycan'da yürürlük statüsü doğrulanmaz | WebFetch | metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: <portal adresi>` (https://www.ris.bka.gv.at/, https://www.finlex.fi/, https://www.boe.es/, https://laws.e-gov.go.jp/, https://e-qanun.az/, https://wetten.overheid.nl/, https://isap.sejm.gov.pl/) |
 | **Kanada** | CanLII | Açık, ücretsiz API | `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` |
 

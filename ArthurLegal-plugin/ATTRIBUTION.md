@@ -30,20 +30,20 @@ yalnız Arthur MCP'nin taşımadığı kaynaklar (AİHM, KİK, Sayıştay, Rekla
 HSK) için kullanılır.
 
 
-## Kaynak katmanı MCP sunucuları (v1.7.0–v1.5.0 — Arthur MCP'nin arka uçları, auth yok)
+## Kaynak katmanı sunucuları (Arthur MCP'nin eski ve güncel arka uçları, auth yok)
 
-Barındırılan Arthur MCP'nin (`arthurlegal-mcp.fly.dev`) arka uçlarıdır (`scholar_`, `contracts_`, `de_` önekleri; e-qanun arka ucu T105'te bağlantıdan çıktı, kodu depoda duruyor); public upstream
+Barındırılan Arthur MCP'nin (`arthurlegal-mcp.fly.dev`) arka uçlarıdır. 11.12.2026'dan beri bunlardan Arthur'da yalnız `de_` öneki açık; doktrin ve sözleşme emsali araçları kalktı, bu kaynaklar WebFetch ile okunur (`lex-scholar-rehberi.md`, `resourcecontracts-rehberi.md`); e-qanun arka ucu T105'te bağlantıdan çıktı. Kodları depoda duruyor; public upstream
 API'leri sarar. Kaynakları:
 [`eqanun-api`](https://github.com/beerbottle90/arthurlegal-mcp/tree/master/eqanun-api) ·
 [`lex-scholar-api`](https://github.com/beerbottle90/arthurlegal-mcp/tree/master/lex-scholar-api) ·
 [`resourcecontracts-api`](https://github.com/beerbottle90/arthurlegal-mcp/tree/master/resourcecontracts-api)
 · [`de-eli-mcp`](https://github.com/matematicsolutions/de-eli-mcp).
 
-- **e-qanun MCP** — upstream `api.e-qanun.az`, Azerbaycan Cumhuriyeti **Adalet
+- **e-qanun** (Arthur'da aracı yok; e-qanun.az WebFetch): upstream `api.e-qanun.az`, Azerbaycan Cumhuriyeti **Adalet
   Bakanlığı** (Ədliyyə Nazirliyi) resmî mevzuat veritabanı. Hükümet portalı,
   kamu erişimine açık.
 
-- **LexScholar MCP** — on açık erişim indeksini federe eder. Her upstream kendi
+- **LexScholar** (11.12.2026'dan beri Arthur'da aracı yok; doktrin WebFetch ile, `lex-scholar-rehberi.md`): on açık erişim indeksini federe eder. Her upstream kendi
   lisansına tabidir ve **yükümlülükler veriyle birlikte taşınır**:
 
   | İndeks | İşletmeci | Lisans / kısıt |
@@ -59,7 +59,7 @@ API'leri sarar. Kaynakları:
   | **Crossref** | Crossref | Metadata açık |
   | **Unpaywall** | OurResearch | Açık erişim çözücü |
 
-- **ResourceContracts MCP** — upstream `api.resourcecontracts.org`.
+- **ResourceContracts** (11.12.2026'dan beri Arthur'da aracı yok; WebFetch, `resourcecontracts-rehberi.md`): upstream `api.resourcecontracts.org`.
   İçerik **CC BY-SA 4.0**, **Natural Resource Governance Institute (NRGI)** ve
   **Columbia Center on Sustainable Investment (CCSI)** tarafından; Dünya Bankası,
   OpenOil ve ALSF katkısıyla. **Atıf + share-alike zorunludur.** Kardeş
@@ -69,7 +69,7 @@ API'leri sarar. Kaynakları:
 > yayımlamaz veya model eğitiminde kullanmaz. Bu arka uçlar
 > `arthurlegal-mcp.fly.dev` üzerinde barındırılır; paket yalnız kullanım prosedürünü tanımlar.
 >
-> ⚠️ **Av. K. m. 36:** dördü de public arama aracıdır — müvekkil bilgisi
+> ⚠️ **Av. K. m. 36:** bu kaynaklara giden her sorgu (WebFetch dahil) public aramadır; müvekkil bilgisi
 > gönderilmez.
 
 ## Üçüncü-taraf veri kaynakları

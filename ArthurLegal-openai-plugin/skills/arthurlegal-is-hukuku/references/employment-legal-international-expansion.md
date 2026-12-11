@@ -119,7 +119,7 @@ Satış, iş geliştirme, müşteri yönetimi ya da şirket adına sözleşme m�
 | Hollanda | yok | Arthur'da Hollanda mevzuat aracı yok: Burgerlijk Wetboek Boek 7 için `hollanda-hukuku-rehberi.md` (web erişimi); metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://wetten.overheid.nl/` |
 | Polonya | yok | Arthur'da Polonya aracı yok: Kodeks pracy için `polonya-hukuku-rehberi.md` (web erişimi); metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://isap.sejm.gov.pl/` |
 | Avusturya | yok | Arthur'da araç yok: Arbeitsverfassungsgesetz için `avusturya-hukuku-rehberi.md` (RIS, web erişimi); metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.ris.bka.gv.at/` |
-| İrlanda | `ie_` | `ie_search_acts(query="unfair dismissals")` → `ie_get_section(year=..., number=..., section=...)` |
+| İrlanda | yok | Arthur'da araç yok: işten çıkarma (unfair dismissals) mevzuatı için irishstatutebook.ie web erişimi (`irlanda-hukuku-rehberi.md`, ELI adresiyle madde düzeyinde), atıfa `(MCP kullanılmadı)`; metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.irishstatutebook.ie/` |
 | Finlandiya | yok | Arthur'da araç yok: työsopimuslaki için `finlandiya-hukuku-rehberi.md` (Finlex, web erişimi); metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.finlex.fi/` |
 | İspanya | yok | Arthur'da araç yok: Estatuto de los Trabajadores için `ispanya-hukuku-rehberi.md` (BOE, web erişimi); metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.boe.es/` |
 | Japonya | yok | Arthur'da araç yok: e-Gov web erişimi (`japan-legislation-rehberi.md`); 労働基準法 law_id `322AC0000000049`: `laws.e-gov.go.jp/law/322AC0000000049`; 労働契約法 için aynı rehberle arama; metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://laws.e-gov.go.jp/` |
@@ -128,7 +128,7 @@ Satış, iş geliştirme, müşteri yönetimi ya da şirket adına sözleşme m�
 | ABD (federal) | `us_` | `us_search_uscode(query="Fair Labor Standards Act minimum wage")` → `us_get_uscode_section(title="29", section="206")`; yönetmelik (CFR) için Arthur'da araç yok: anahtarsız GovInfo bağlantı servisi (`us-legislation-rehberi.md (bu eklentide yok: kullanıcı API anahtarı ister)`), cevapta baskı yılını yaz; eyalet hukuku ve içtihat yok |
 | Diğer tüm ülkeler (BAE, İsviçre, Rusya, ABD eyalet hukuku …) | — | **Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al.** (ABD içtihadı için yalnız kuruluysa üçüncü taraf CourtListener bağlayıcısı.) |
 
-Kurallar: sonuç ince görünürse önce `status` çağır (yüklenmemiş kaynak ≠ boş sonuç). Dizin kapsamı yıl aralığıyla sınırlı araçta (`ie_`) kapsamı rapora yaz. Aracın döndürdüğü atıf ve bağlantıyı birebir kullan; veri gelmezse "UYARI: veri çekilemedi, teyidiniz gerekli: <aracın source_url'si>". Sağlayıcı ya da grup şirketi kimliği için `gleif_search_entities(name="[tam unvan]", jurisdiction="[ISO kodu]")`.
+Kurallar: sonuç ince görünürse önce `status` çağır (yüklenmemiş kaynak ≠ boş sonuç). Dizin kapsamı yıl aralığıyla sınırlı araçta kapsamı rapora yaz. Aracın döndürdüğü atıf ve bağlantıyı birebir kullan; veri gelmezse "UYARI: veri çekilemedi, teyidiniz gerekli: <aracın source_url'si>". Sağlayıcı ya da grup şirketi kimliği için GLEIF: Arthur'da araç yok, api.gleif.org web erişimi (`gleif-rehberi.md`); kayıt gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://search.gleif.org/`.
 
 **Yerel avukat brif talebi — [Ülke]** (takip dosyasına tek açık kalem: sahibi Yerel avukat, sorular alanında brifin tamamı; ülke daha önce sorulduysa yine gönder — bu bir güncellik kontrolüdür):
 
@@ -176,7 +176,7 @@ Yol: matter workspace kapalıysa `Hafıza › Pratik/employment-legal/expansion-
 ulke: [ad]
 ulke_slug: [kucuk-harf-tireli]
 yon: [TR-yurtdisi | yurtdisi-TR]
-arthurlegal_kaynak: [de_ / ie_ / it_ / us_ / web erişimi rehberi / ... | yok — yerel hukukçu]
+arthurlegal_kaynak: [de_ / it_ / us_ / web erişimi rehberi / ... | yok — yerel hukukçu]
 baslangic: [ISO tarih]
 ilk_ise_alim_hedefi: [ISO tarih | belirsiz]
 kisi_12_ay: [N]
@@ -247,7 +247,7 @@ Kalemler kapandıkça ``employment-legal-expansion-update` iş akışı (`arthur
 > dondurmez. Dar sorgu; iptal olursa ayni sorguyu tekrarlama, bol ve hangi kismin
 > kapsanmadigini soyle.
 >
-> **Gizlilik:** scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
+> **Gizlilik:** doktrin ve emsal sozlesme aramalari (Arthur'da araci yok; web erişimi: DOAJ, Crossref, OpenAlex, api.resourcecontracts.org) kamuya acik kaynaklara gider; gizli taslak, muzakere
 > pozisyonu veya kisisel veri **gonderilmez**.
 
 | Ihtiyac | Kaynak skill |

@@ -110,7 +110,7 @@ SELECT ?work ?celex ?title WHERE {
 
 ```
 # (b) CELEX'i başka yoldan öğren, sonra bölüm 1'deki zinciri kullan:
-#     - Arthur MCP scholar_ araçları (doktrin, AB mevzuatına atıf verir)
+#     - Doktrin (AB mevzuatına atıf verir; Arthur'da doktrin aracı yok, DOAJ ve Crossref WebFetch)
 #     - Bu rehberin CELEX tablosu (aşağıda)
 #     - Kullanıcıdan CELEX/başlık iste
 ```

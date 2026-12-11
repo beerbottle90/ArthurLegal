@@ -51,11 +51,11 @@ Takvim yalnız ülkeye değil **şirket türüne** bağlıdır; bir türün son 
 Takip, her şirket için kayıtlı kuruluş ülkesine göre hesaplar. Gerçek ayak izi farklıysa (bildirilmemiş şube, tasfiye hâlindeki şirket, merkez nakli, yerel ajanın yönettiği yurt dışı şirket) çıktı aynen uygulanmayabilir.
 
 **Yabancı bağlı şirket ve ana şirket:** kural ezberden yazılmaz; yerel ajan/hukukçu teyidi esastır. Araçla neyi arayacağın:
-- Grup yapısı ve LEI: `gleif_search_entities(name="[tam unvan]", jurisdiction="DE")` → `gleif_get_group_structure(lei="[LEI]")` (konsolidasyon esaslı; sözleşmeyle kontrol görünmez).
+- Grup yapısı ve LEI: Arthur'da GLEIF aracı yok; api.gleif.org WebFetch ile unvan araması, sonra `direct-parent` ve `ultimate-parent` ilişkileri (`gleif-rehberi.md`; konsolidasyon esaslı, sözleşmeyle kontrol görünmez); kayıt gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://search.gleif.org/`.
 - Birleşik Krallık: Companies Act 2006, legislation.gov.uk WebFetch (`uk-legislation-rehberi.md`) `ukpga/2006/46`; confirmation statement bölümünü içindekilerden bul.
 - Almanya: HGB § 325 (yıllık hesapların açıklanması — teyit et) `gesetze-im-internet.de/hgb/__325.html`, GmbH için `gesetze-im-internet.de/gmbhg/__[madde].html`; gesetze-im-internet.de, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`).
 - Hollanda: Arthur'da Hollanda mevzuat aracı yok; Burgerlijk Wetboek Boek 2 için `hollanda-hukuku-rehberi.md` (WebFetch), metin gelmezse UYARI satırı. AB düzeyi: Directive (EU) 2017/1132, CELEX numarasını EUR-Lex'te doğrula, metin CELLAR üç adımı (`eurlex-cellar-rehberi.md`).
-- İrlanda, Fransa, İtalya: `ie_`, `fr_`, `it_` araçları. Azerbaycan, Avusturya, İspanya, Finlandiya, Japonya ve Polonya için Arthur'da araç yok, WebFetch: `azerbaycan-hukuk-rehberi.md`, `avusturya-hukuku-rehberi.md`, `ispanya-hukuku-rehberi.md`, `finlandiya-hukuku-rehberi.md`, `japan-legislation-rehberi.md`, `polonya-hukuku-rehberi.md`.
+- Fransa, İtalya: `fr_`, `it_` araçları. İrlanda, Azerbaycan, Avusturya, İspanya, Finlandiya, Japonya ve Polonya için Arthur'da araç yok, WebFetch: `irlanda-hukuku-rehberi.md`, `azerbaycan-hukuk-rehberi.md`, `avusturya-hukuku-rehberi.md`, `ispanya-hukuku-rehberi.md`, `finlandiya-hukuku-rehberi.md`, `japan-legislation-rehberi.md`, `polonya-hukuku-rehberi.md`.
 - Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu ya da yerel sicil ajanı görüşü alın."
 - **ABD bağlı ortaklığı (karşılaştırmalı not):** eyalet ve tür (corporation / LLC / LP) ayrımı takvimi ve vergiyi değiştirir; registered agent takvimi esastır. Arthur'da ABD eyalet şirket sicili kaynağı yok.
 
@@ -198,7 +198,7 @@ Açık "evet" olmadan yeni `last_filed` kaydetme. Okuma ve rapor kapı gerektirm
 - **Yönetim organı:** görev süresi dolmuş ya da 90 gün içinde dolacak YK üyeleri/müdürler (m. 362/1); tescilli temsil yetkisi güncel mi (m. 373).
 - **Denetim:** denetime tabi şirkette dönem için denetçi seçilmiş ve tescil edilmiş mi (m. 399/1, 399/6); denetçi olamayacak kişi kuralları (m. 400) için denetçinin şirkete başka hizmet verip vermediği.
 - **Sicil teyidi:** tasdikname/faaliyet belgesi hiç yok ya da 12 aydan eski — işlem veya finansman öncesi yenile.
-- **Grup:** pay edinim bildirimleri (m. 198) ve bağlılık raporu (m. 199) eksik mi; şirketler arası sözleşmeler (hizmet, lisans, borç) var mı; yabancı ana şirketin LEI ve grup yapısı `gleif_get_group_structure` ile tabloyla tutarlı mı.
+- **Grup:** pay edinim bildirimleri (m. 198) ve bağlılık raporu (m. 199) eksik mi; şirketler arası sözleşmeler (hizmet, lisans, borç) var mı; yabancı ana şirketin LEI ve grup yapısı GLEIF kaydıyla (api.gleif.org WebFetch, `gleif-rehberi.md`) tabloyla tutarlı mı.
 - **Şube:** yabancı şirket şubesinde ticari mümessil tescilli mi (m. 40/4).
 
 ```
@@ -245,7 +245,7 @@ Her ülke × kalem bir satır. `--format table`: yalnız sonraki 90 günü göst
 > dondurmez. Dar sorgu; iptal olursa ayni sorguyu tekrarlama, bol ve hangi kismin
 > kapsanmadigini soyle.
 >
-> **Gizlilik:** scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
+> **Gizlilik:** doktrin ve emsal sozlesme aramalari (Arthur'da araci yok; WebFetch: DOAJ, Crossref, OpenAlex, api.resourcecontracts.org) kamuya acik kaynaklara gider; gizli taslak, muzakere
 > pozisyonu veya kisisel veri **gonderilmez**.
 
 | Ihtiyac | Kaynak skill |
