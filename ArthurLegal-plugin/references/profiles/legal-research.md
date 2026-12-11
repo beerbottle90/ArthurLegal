@@ -15,17 +15,17 @@ alanları `/arthurlegal:firm-operations-cold-start-interview` ile doldurulabilir
 
 `firm-profile.md` oku. Bu eklentiye özel:
 
-**Arthur MCP:** `https://arthurlegal-mcp.fly.dev/mcp` — Türkiye dâhil 16 yargı çevresi ile LEI, doktrin, sözleşme arşivi, tapu-kadastro (`tkgm_`) ve hesap kartları, 148 araç
-tek connector'da (`az_` `at_` `de_` `nl_` `es_` `fi_` `ie_` `fr_` `it_` `us_` `uk_` `eu_` `jp_` `scholar_`
+**Arthur MCP:** `https://arthurlegal-mcp.fly.dev/mcp` — Türkiye dâhil altı yargı çevresi, AİHM, LEI, doktrin, sözleşme arşivi, tapu-kadastro (`tkgm_`) ve hesap kartları
+tek connector'da (`tr_` `de_` `ie_` `fr_` `it_` `us_` `echr_` `gleif_` `scholar_`
 `contracts_`). Kurulum dosyası bu araçları kendiliğinden bağlar; ayrı connector kurmak gerekmez.
-Bir araç görünmüyorsa önce `status` çağrılır; araç erişilemezse AZ mevzuatında **yürürlük statüsü doğrulanmaz**.
+Bir araç görünmüyorsa önce `status` çağrılır. Azerbaycan mevzuatı için Arthur'da araç yok: e-qanun.az WebFetch, **yürürlük statüsü doğrulanmaz**.
 **OpenAlex API key (opsiyonel, ücretsiz):** `[DOLDUR — yoksa bütçe ~100 arama/gün]`
 
 **Araştırma sorumlusu:** `[DOLDUR — örn. kıdemli avukat / stajyer koordinatörü]`
 **Araştırma notu saklama yeri:** `[DOLDUR — örn. dosya klasörü / DMS]`
 
-> `az_`, `scholar_` ve `contracts_` araçları Arthur MCP'nin parçasıdır. Biri erişilemezse
-> AZ mevzuatında **statü doğrulanmaz**, doktrin ve sözleşme
+> `scholar_` ve `contracts_` araçları Arthur MCP'nin parçasıdır; AZ mevzuatı e-qanun.az WebFetch ile gelir
+> ve **statü doğrulanmaz**. Arthur aracı erişilemezse doktrin ve sözleşme
 > emsali kapsam dışı kalır. Bu durumda çıktıda **kapsam notu** zorunludur.
 
 ---
@@ -50,9 +50,9 @@ kullanılır; tek başına gerekçe olmaz.
 
 ## Üç kaynak — kapsam ve rol
 
-| Kaynak (Arthur MCP öneki) | Rol | Kapsam | Kritik disiplin |
+| Kaynak (Arthur MCP öneki ya da yol) | Rol | Kapsam | Kritik disiplin |
 |---|---|---|---|
-| **e-qanun (`az_`)** | **BİRİNCİL** | AZ mevzuatı (resmî `api.e-qanun.az`) | **`az_get_act` ile yürürlük statüsü doğrulaması zorunlu** |
+| **e-qanun.az (WebFetch; Arthur'da araç yok)** | **BİRİNCİL** | AZ mevzuatı (resmî e-qanun.az) | **Yürürlük statüsü doğrulanmaz; atıfta "statü doğrulanmadı" yazılır** (`azerbaycan-hukuk-rehberi.md`) |
 | **LexScholar (`scholar_`)** | **İKİNCİL** | 10 indeks; **DergiPark 19 TR hukuk dergisi** dâhil | Hakemlilik **üç durumlu**; sorgu dili tuzağı |
 | **ResourceContracts (`contracts_`)** | **EMSAL** | 5.125 imzalı PSA/JOA, 107 ülke | `page` boş = tüm anotasyonlar; CC BY-SA 4.0 atıf |
 
@@ -84,7 +84,7 @@ Router konuya göre seçer; hangi derginin geldiğini **kapsam notunda belirt**:
 
 ## 🔒 Meslek sırrı — Av. K. m. 36 bu araçlara da uygulanır
 
-Bu üç araç ailesi (`az_`, `scholar_`, `contracts_`) **kamuya açık** kaynaklarda arama yapar. Bir arama sorgusu, karşı tarafa veya
+Bu üç kaynak (e-qanun.az WebFetch, `scholar_`, `contracts_`) **kamuya açık** kaynaklarda arama yapar. Bir arama sorgusu, karşı tarafa veya
 üçüncü kişiye vekâlet ilişkisini ele verebilecek kadar belirginse **yapma**.
 
 **Gönderilmez:** müvekkil adı · dosya numarası · dosya özeti · gizli sözleşme
@@ -130,7 +130,7 @@ Bir dosyaya konan araştırma notu şunları taşımalı:
 
 | Hata | Neden yanlış |
 |---|---|
-| `Ləğv olunmuş` bir AZ aktını güncel gibi göstermek | `az_search_acts` statüyü söylemez; **`az_get_act` zorunlu** |
+| `Ləğv olunmuş` bir AZ aktını güncel gibi göstermek | e-qanun.az WebFetch statüyü doğrulamaz; **atıfta "statü doğrulanmadı" yazılır** |
 | ABD law review'unu "hakemli" saymak | Öğrenci editörlüdür; `peer_reviewed=false` |
 | `null` hakemliliği "hakemli" diye yükseltmek | Bilinmiyor demektir — öyle yaz |
 | Emsal klozu "hukuk böyle" diye sunmak | Bir tarafın müzakere sonucudur |

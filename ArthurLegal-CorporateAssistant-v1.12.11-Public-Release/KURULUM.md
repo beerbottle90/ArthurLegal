@@ -6,7 +6,7 @@
 Claude.ai Projects üzerinde çalışır.
 
 **İçerik:** 12 birleşik skill dosyası · 84 referans (28 yargı çevresi, tapu-kadastro dâhil) · 7 ajan · company-profile şablonu
-**MCP connector:** 5'e kadar — **Arthur** (tek uçta Türkiye + 15 yargı çevresi + tapu-kadastro, 148 araç) · OpenCaseLaw.ch · **CourtListener** · **Fedlex** · TR Legal (isteğe bağlı)
+**MCP connector:** 5'e kadar — **Arthur** (tek uçta Türkiye dâhil altı yargı çevresi + tapu-kadastro) · OpenCaseLaw.ch · **CourtListener** · **Fedlex** · TR Legal (isteğe bağlı)
 (Arthur dışındakiler isteğe bağlıdır)
 **Yerel gizlilik kapısı:** ArthurMask (isteğe bağlı, önerilir; Windows 10/11 64 bit + Claude Desktop, Adım 5)
 
@@ -63,7 +63,7 @@ Project → **+ Add content** → **Files** ekranını açık tutun.
 
 ---
 
-## Adım 4 — Arthur MCP Connector Ekle (Türkiye + 15 yargı çevresi, tek uç)
+## Adım 4 — Arthur MCP Connector Ekle (Türkiye dâhil altı yargı çevresi, tek uç)
 
 > **Kurulum dosyasıyla (Claude Desktop) kurduysanız bu adımı atlayın.** Yerel köprü (`arthurlegal-yerel`) araştırma araçlarını zaten getirir; aynı uç bir de connector olarak eklenirse araçlar iki kez görünür. Bu adım yalnız claude.ai web ve mobil içindir. Yerel kurulumda tapu araçları, seçildiyse ayrı ArthurTapu (`arthur-tapu`) sunucusundan öneksiz gelir.
 
@@ -75,32 +75,26 @@ Project → **+ Add content** → **Files** ekranını açık tutun.
 | **URL** | `https://arthurlegal-mcp.fly.dev/mcp` |
 | **Auth** | **None** — kimlik doğrulama yok |
 
-Tek uç, 148 araç. Türkiye `tr_`, tapu-kadastro `tkgm_` önekiyle bu connector'ın içindedir; ayrı bir Türk hukuku ya da tapu connector'ı gerekmez. Tapu araçlarının ilk canlı sorgusu sohbet başına bir kez onay kartı gösterir; ayrıntı `knowledge/references/tapu-kadastro-rehberi.md`.
+Tek uç. Türkiye `tr_`, tapu-kadastro `tkgm_` önekiyle bu connector'ın içindedir; ayrı bir Türk hukuku ya da tapu connector'ı gerekmez. Tapu araçlarının ilk canlı sorgusu sohbet başına bir kez onay kartı gösterir; ayrıntı `knowledge/references/tapu-kadastro-rehberi.md`.
 
 | Önek | Kapsam |
 |---|---|
 | `tr_` | 🇹🇷 Türkiye — Yargıtay, Danıştay, BAM, yerel, KYB (Bedesten) · AYM · Uyuşmazlık Mah. · 12 tür mevzuat, madde ağacı, gerekçe · Resmî Gazete · 8 düzenleyici kurum (Rekabet, EPDK, SPK, BDDK, KVKK, BTK, GİB, Sigorta Tahkim) · semantik kurum kararı arşivi (güncel sayı `status` → `local_index`) (24 araç) |
-| `es_` | 🇪🇸 İspanya — BOE konsolide mevzuat (12.376 akt, indeksli) |
 | `fr_` | 🇫🇷 Fransa: Légifrance kanunname maddeleri ve Anayasa Konseyi kararları (adli yargı kararı yok) |
 | `it_` | 🇮🇹 İtalya: Normattiva mevzuat tam metni (içtihat yalnız bağlantı) |
-| `us_` | 🇺🇸 ABD: U.S. Code, CFR ve Federal Register tam metni (içtihat yok) |
-| `nl_` | 🇳🇱 Hollanda: yalnız içtihat (göz atma ve ECLI ile tam metin; mevzuat aracı yok) |
-| `fi_` | 🇫🇮 Finlandiya — konsolide kanunlar (indeksli) |
+| `us_` | 🇺🇸 ABD: U.S. Code ve Federal Register tam metni (CFR için araç yok: GovInfo bağlantı servisi, WebFetch; içtihat yok) |
 | `ie_` | 🇮🇪 İrlanda — Acts of the Oireachtas (indeksli) |
-| `at_` | 🇦🇹 Avusturya — RIS mevzuat + içtihat |
 | `de_` | 🇩🇪 Almanya — federal mevzuat + BVerfG/BGH/BAG/BFH/BVerwG |
-| `az_` | 🇦🇿 Azerbaycan — e-qanun, **yürürlük statüsü doğrulamalı** |
 | `scholar_` | 🌍 Hukuk doktrini — 10 indeks, DergiPark dahil 19 Türk hukuk dergisi |
 | `contracts_` | 🌍 5.125 imzalı PSA/JOA sözleşmesi |
-| `uk_` | 🇬🇧 Birleşik Krallık — mevzuat + **işlenmemiş tadiller** |
-| `eu_` | 🇪🇺 AB — mevzuat + CJEU içtihadı (CELLAR) |
-| `jp_` | 🇯🇵 Japonya — mevzuat, yürürlük statüsü hesaplanmış |
 | `gleif_` | 🌍 Tüzel kişi kimliği + grup yapısı (LEI) |
 | `tkgm_` | 🇹🇷 Tapu-kadastro — TKGM Parsel Sorgu'dan canlı parsel (ada/parsel, koordinat, yer adı), parsel raporu, ölçekli kroki, dayanak köprüsü; dakikada en çok 30 istek, sohbet başına onay kartı |
 
-> ⚠️ **Önek zorunlu.** Alttaki sunucularda `get_act` **altı ayrı şey** demek. Önek,
-> İspanyol hukuku sorusunun Fin mevzuatıyla cevaplanmasını engelleyen tek şeydir.
-> Araçları önekli adlarıyla çağır: `tr_ictihat_ara`, `az_get_act`, `es_search_legislation`.
+Avusturya, Finlandiya, İspanya, Japonya, Azerbaycan, Hollanda, Polonya, Birleşik Krallık ve AB/CJEU için Arthur'da araç yok: resmî kaynaktan WebFetch, yolu `knowledge/references/` altındaki ülke rehberinde.
+
+> ⚠️ **Önek zorunlu.** Alttaki sunucularda `get_act` gibi aynı ad birden çok ülkede var. Önek,
+> İrlanda hukuku sorusunun Alman mevzuatıyla cevaplanmasını engelleyen tek şeydir.
+> Araçları önekli adlarıyla çağır: `tr_ictihat_ara`, `de_get_act`, `ie_get_act`.
 
 > ⚠️ **Kimlik doğrulama yok.** Adresi bilen herkes tüm araçları çağırabilir.
 > Kamuya açık kaynaklarda arama yaparlar; şirket sırrı, müvekkil adı, müzakere
@@ -116,7 +110,6 @@ Türkiye satırında sekiz kurumun kaçar belgesinin indekslendiği görünür.
 "Yargıtay 9. HD iş kazası kararı"             → tr_ictihat_ara(chamber="H9")
 "EPDK lisanssız üretim kararları"             → tr_kurum_karari_ara(kurum="epdk")
 "bir bankanın faaliyet izninin kaldırılması"  → tr_semantik_ara(kurum="bddk", mode="semantic")
-"kişisel verilerin korunması" (İspanya)       → es_search_legislation, LO 3/2018 ve LO 7/2021 dönmeli (LO 15/1999 de dönerse mülgadır: metni "Norma derogada" ile başlar)
 ```
 
 **Kaynak:** `github.com/beerbottle90/arthurlegal-mcp` (Türkiye backend'i: `github.com/beerbottle90/arthurlegal-mcp/tree/master/arthur-tr-hukuk-mcp`) — Fly.io'da barındırılıyor,
@@ -200,11 +193,11 @@ Aşağıdakiler WebFetch veya doğrudan API ile otomatik çalışır:
 | 🇮🇹 İtalya | Yok | `italy-legislation-rehberi.md` |
 | 🇯🇵 Japonya | Yok | `japan-legislation-rehberi.md` |
 | 🇷🇺 Rusya ⚠️ (yalnız yaptırım/KYC) | Yok | `russia-legislation-rehberi.md` |
-| 🇦🇿 Azerbaycan (içtihat/EN — mevzuat için Adım 4) | Yok | `azerbaycan-hukuk-rehberi.md` |
+| 🇦🇿 Azerbaycan (içtihat/EN; mevzuat e-qanun.az WebFetch, statü doğrulanmaz) | Yok | `azerbaycan-hukuk-rehberi.md` |
 | 🇨🇳 Çin (HuggingFace/twang2218) | Yok | `cin-hukuku-rehberi.md` |
 | 🇷🇸 Sırbistan (paragraf.rs) | Yok | `sirbistan-hukuku-rehberi.md` |
 
-> 🇬🇧 UK, 🇪🇺 AB/CJEU, 🇩🇪 Almanya ve 🇯🇵 Japonya mevzuatı Arthur MCP'dedir (`uk_`, `eu_`, `de_`, `jp_`; Adım 4); WebFetch yolu bunlar için yalnız yedektir.
+> 🇬🇧 UK, 🇪🇺 AB/CJEU ve 🇯🇵 Japonya mevzuatı için Arthur'da araç yok: legislation.gov.uk, CELLAR ve e-Gov'dan WebFetch. 🇩🇪 Almanya'da `de_` araçları (Adım 4) var; kanun maddesi gesetze-im-internet.de'den, bağlanmazsa dejure.org'dan gelir.
 >
 > 🇺🇸 **ABD içtihadı bu tabloda değildir** — CourtListener MCP connector'ı ile
 > gelir (Adım 4b-2). 🇨🇭 **İsviçre** de öyle: içtihat 4b-1, mevzuat 4b-3.
@@ -333,7 +326,7 @@ Her plugin için `knowledge/skills/<plugin>__skills.md` dosyasını açıp `## I
 | Özellik | Claude Code | Claude.ai Projects |
 |---|---|---|
 | `/<plugin>:<skill>` slash command | ✓ resmi | ⚠ simüle (system prompt anlar) |
-| **Arthur MCP** (Türkiye + 15 yargı çevresi + tapu-kadastro, 148 araç) | ✓ `claude mcp add` ile (pakette `.mcp.json` yoktur) | ✓ tek custom connector (auth yok) |
+| **Arthur MCP** (Türkiye dâhil altı yargı çevresi + tapu-kadastro) | ✓ `claude mcp add` ile (pakette `.mcp.json` yoktur) | ✓ tek custom connector (auth yok) |
 | **TR Legal MCP** (isteğe bağlı: AİHM, KİK, Sayıştay…) | ✓ `claude mcp add` ile (pakette `.mcp.json` yoktur) | ✓ custom connector (OAuth) |
 | **OpenCaseLaw.ch MCP** | ✓ `claude mcp add` ile (pakette `.mcp.json` yoktur) | ✓ custom connector |
 | Araç çağrısı zaman aşımı | uzun | **100 saniye — sabit** |

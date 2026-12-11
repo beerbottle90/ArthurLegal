@@ -97,7 +97,7 @@ Her seçim için alt odağı yaz ("patent — başvuru ve lisans, dava yok"). Bu
 Yapılandırılmış ile **çalışan** bağlantıyı karıştırma.
 - **Arthur MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="6769", madde_no="7")`. Cevap geldiyse ✓. SMK, FSEK, 5651 maddeleri ve Yargıtay içtihadı buradan doğrulanır.
 - **TÜRKPATENT** — Arthur MCP'de **yoktur** (resmî uç çalışmıyor); marka/patent arama, bülten ve sicil **elle** yapılır. Bunun için araç önerme; profile "TÜRKPATENT: manuel — turkpatent.gov.tr" yaz.
-- **Yabancı kaynaklar** — AB (`eu_`), Birleşik Krallık (`uk_`), Almanya (`de_`) vb.; yalnız yurt dışı portföy ya da uyuşmazlık varsa; önce `status`.
+- **Yabancı kaynaklar** — AB (CELLAR WebFetch), Birleşik Krallık (legislation.gov.uk WebFetch), Almanya (`de_`) vb.; yalnız yurt dışı portföy ya da uyuşmazlık varsa; önce `status`.
 - **Fikri mülkiyet yönetim sistemi** (Anaqua, CPA Global, Clarivate vb.), **belge deposu** (Drive, SharePoint, Box), **Slack** — deneyebiliyorsan dene, deneyemiyorsan ⚪. KEP için MCP yoktur; KEP adresi varsa `## Company profile`'a not et.
 
 Raporla: ✓ bağlı (denendi) · ⚪ yapılandırılmış, doğrulanmadı — MCP ayarlarından teyit edin · ✗ yok — [özellik] [manuel yönteme] düşer; nasıl bağlanır (Cowork: Ayarlar → Bağlayıcılar; Claude Code: `/mcp`); sonra `--check-integrations`. Örnek: "Yönetim sistemi bağlı değil; portföy `portfolio.yaml`'da tutulur ve elle güncellenir; bağlarsanız renewal-watcher kaydı kendisi çeker." "Hepsine gerek yok; çekirdek özellikler dosya erişimiyle çalışır." Arthur MCP ✗ ise: "Her madde ve karar atfı 'doğrulanmadı' işaretlenir ve UYARI satırı taşır."

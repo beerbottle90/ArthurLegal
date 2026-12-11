@@ -2,7 +2,7 @@
 
 > ✅ **Custom MCP server VAR (v1.5.0).** Alman mevzuatı, içtihadı ve yasama
 > belgeleri artık web erişimi kazımasıyla değil, dört resmî/kamusal üst kaynağı tek
-> uçta birleştiren bir MCP sunucusu üzerinden okunuyor. **15 araç.**
+> uçta birleştiren bir MCP sunucusu üzerinden okunuyor. **13 araç** (10.12.2026'dan beri).
 >
 > **BİRİNCİL kaynaktır** — mevzuat ve içtihat için. Buradan dönen bir kanun ya da
 > karar hukukun kendisidir ve bir sonucun dayanağı olabilir.
@@ -23,16 +23,16 @@
 | **Transport** | Streamable HTTP (`/mcp`, SSE-or-JSON) |
 | **Auth** | **Yok** (upstream'lerin hepsi public) |
 | **Sunucu kaynağı** | `github.com/matematicsolutions/de-eli-mcp` |
-| **Doğrulanmış sürüm** | `de-eli-mcp` 0.5.4 — 15 araç. Arthur MCP'deki `de_` önekinin 17 aracı bu 15 araç ile `de-gii-mcp`'nin (`gesetze-im-internet.de`) `de_norm_getir` ve `de_gesetz_ara` araçlarıdır. |
+| **Doğrulanmış sürüm** | `de-eli-mcp` 0.5.4. Arthur MCP'deki `de_` önekinde 10.12.2026'dan beri 13 araç var: de-eli'nin federal mahkeme RII'sine giden iki aracı ve gesetze-im-internet.de'den kanun maddesi getiren ayrı sunucunun iki aracı kaldırıldı (T105, A150; dönüş şartı A137). |
 
-> 🔴 **Kanun maddesi için önce `de_norm_getir`.** NeuRIS'in mevzuat kümesi henüz
-> eksiktir ve temel kanunları (BGB, HGB, StGB, ZPO, StPO, AO …) taşımaz; `de_search`
-> bunlar için boş dönebilir. Federal bir kanunun maddesini (`§ 823 BGB`, `Art. 1 GG`)
-> `de_norm_getir(kanun, norm)` ile `gesetze-im-internet.de`'den yürürlükteki hâliyle
-> çek; kısaltmasını bilmediğin kanunu önce `de_gesetz_ara(sorgu)` ile bul. Atıfta
-> yanıttaki `citation` ve `source_url` alanlarını birebir kullan:
-> `[DE, citation, source_url, GG.AA.YYYY]`. Metin konsolidedir, resmî (otantik) metin
-> yalnız Bundesgesetzblatt'tır. NeuRIS araçları (`de_search`, `de_get_act`,
+> 🔴 **Kanun maddesi için Arthur aracı yok (10.12.2026, T105, A150).** NeuRIS'in mevzuat kümesi henüz
+> eksiktir ve temel kanunları (BGB, HGB, StGB, ZPO, StPO, AO …) taşımaz; `de_search` bunlar için boş dönebilir
+> ya da gesetze-im-internet.de bağlantısını verir. Federal bir kanunun maddesi (`§ 823 BGB`, `Art. 1 GG`) için
+> yol `germany-legislation-rehberi.md`'dedir: önce `https://www.gesetze-im-internet.de/{kısaltma}/__{paragraf}.html`,
+> site bağlanmazsa zorunlu yedek `https://dejure.org/gesetze/{KISALTMA}/{paragraf}.html`, ikisi de gelmezse
+> `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.gesetze-im-internet.de/`. Atıfta metnin geldiği site
+> yazılır: `[DE Mevzuat, kanun, paragraf, gesetze-im-internet.de ya da dejure.org, GG.AA.YYYY]`. Metin
+> konsolidedir, resmî (otantik) metin yalnız Bundesgesetzblatt'tır. NeuRIS araçları (`de_search`, `de_get_act`,
 > `de_get_text`) ELI ile künye, sürüm ve LegalDocML metni gerektiğinde kullanılır;
 > onların atıf etiketi `[DE, human_readable_citation, eli_uri, GG.AA.YYYY]`'dir.
 
@@ -52,13 +52,13 @@ model eklentisinde eklentinin kendi Arthur bağlantısından, sohbet uygulaması
 | Kaynak | Kapsam | Statü |
 |---|---|---|
 | **NeuRIS** (`rechtsinformationen.bund.de`, BMJV) | Federal mevzuat | **RESMÎ ama BETA** — mevzuat kümesi **eksik** (~2.413 akt). Her yanıt bir `dataset_note` taşır. |
-| **rechtsprechung-im-internet.de** (BMJ/juris) | BVerfG, BGH, BAG, BFH, BVerwG, BSG, BPatG | **RESMÎ ve bu yedi mahkeme için TAM** (~83.300 karar) |
+| **rechtsprechung-im-internet.de** (BMJ/juris) | BVerfG, BGH, BAG, BFH, BVerwG, BSG, BPatG | **RESMÎ ve bu yedi mahkeme için TAM** (~83.300 karar). Arthur'da bu kaynağın aracı yok (10.12.2026); site robots.txt ile otomatik istemciye kapalı, kullanıcı tarayıcıda açar |
 | **Open Legal Data** | ~424.000 karar, ~1.119 mahkeme, 16 eyalet dahil | **TOPLULUK agregatörü** (ODbL v1.0), resmî servis **değil**. Eyalet mahkemeleri için tek tam metin araması; federal yüksek mahkemelerde NeuRIS'in `de_case_search`'ü de tam metin arar ve resmîdir, onu öne al. |
 | **Bundestag DIP** | ~287.000 Drucksache (Gesetzesbegründungen dahil), genel kurul tutanakları, yasama süreçleri | Resmî parlamento kaydı |
 
 ---
 
-## 2. Araçlar (15) — bağlanınca otomatik keşfedilir
+## 2. Araçlar (13) — bağlanınca otomatik keşfedilir
 
 **Mevzuat (NeuRIS)**
 
@@ -71,14 +71,7 @@ model eklentisinde eklentinin kendi Arthur bağlantısından, sohbet uygulaması
 | `de_recent_changes` | Belirli tarihten sonra yayımlanan aktlar, yeniden eskiye |
 | `de_coverage` | NeuRIS mevzuat kümesinin kapsamı ve bilinen boşlukları; bir aktın bulunmaması yokluğunun kanıtı değildir |
 
-**İçtihat — yedi federal yüksek mahkeme (RII)**
-
-| Araç | Ne yapar |
-|---|---|
-| `de_rii_case_search` | Yedi federal mahkemede karar araması |
-| `de_rii_get_case_text` | Kararın tam metni |
-
-**İçtihat — NeuRIS beta dilimi**
+**İçtihat — NeuRIS (federal mahkemeler; beta dilimi)**
 
 | Araç | Ne yapar |
 |---|---|
@@ -105,9 +98,10 @@ model eklentisinde eklentinin kendi Arthur bağlantısından, sohbet uygulaması
 **birebir** kullan. Uydurulmuş bir ELI veya ECLI son derece makul görünür — bu
 sunucunun var oluş sebebi tam olarak o hatayı önlemektir.
 
-**2) Yedi federal mahkeme için `de_rii_*` tercih edilir.** RII o mahkemeler için
-resmî ve tamdır; NeuRIS'in içtihat dilimi beta bir örneklemdir. Aynı kararı iki
-kaynaktan aramak zaman kaybı değil, yanlış kapsam iddiasıdır.
+**2) Federal mahkeme kararı için `de_case_search` (NeuRIS) kullanılır.** RII'ye giden
+iki araç 10.12.2026'da kaldırıldı. NeuRIS'in içtihat dilimi betadır: bir kararın burada
+bulunmaması yokluğunun kanıtı değildir; kapsam sınırını cevaba taşı, gerekirse kullanıcıdan
+kararın metnini ya da ECLI'sini iste.
 
 **3) Open Legal Data nihai otorite değildir.** Topluluk agregatörüdür (ODbL v1.0).
 Eyalet içtihadı ve tam metin taraması için kullan; sonuç yük taşıyacaksa resmî

@@ -40,7 +40,7 @@ Kullanıcı profilindeki bir şeyi — bir işyeri, risk duruşu, eskalasyon ki�
    - *Taraf modeli işveren → işveren + işçi:* "Her yeni matter'da çıkar çatışması kontrolü sorulacak (Av. K. m. 38); `Cross-matter context` `off` kalmalı."
    - *Savunma süresi yönetmelikte 3 iş günü → TİS'te 5 iş günü:* "`/investigation-open` ve `/termination-review` savunma istem yazısında TİS süresini kullanacak."
    - *Risk duruşu orta → temkinli:* "Daha çok fesih eskalasyona gider, ikale/ibraname dili daha korumacı olur, rekabet yasağına daha sıkı bakılır."
-   - *Yeni ülke (Almanya):* "Eşik tablosuna yurt dışı satırı eklenir; kaynak `de_` araçları (ör. `de_norm_getir(kanun=\"KSchG\", norm=\"1\")`). `/expansion-kickoff Almanya` önerilir."
+   - *Yeni ülke (Almanya):* "Eşik tablosuna yurt dışı satırı eklenir; kaynak `de_` araçları; kanun maddesi gesetze-im-internet.de, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`) (ör. KSchG § 1: `gesetze-im-internet.de/kschg/__1.html`). `/expansion-kickoff Almanya` önerilir."
 
    Kullanıcı bir madde, eşik ya da süre söylüyorsa yazmadan önce `tr_mevzuat_madde_getir` ile doğrula; değişen tutarları (kıdem tazminatı tavanı, asgari ücret) sabit yazma.
 
@@ -73,7 +73,7 @@ Kullanıcı profilindeki bir şeyi — bir işyeri, risk duruşu, eskalasyon ki�
 > dondurmez. Dar sorgu; iptal olursa ayni sorguyu tekrarlama, bol ve hangi kismin
 > kapsanmadigini soyle.
 >
-> **Gizlilik:** az_, scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
+> **Gizlilik:** scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
 > pozisyonu veya kisisel veri **gonderilmez**.
 
 | Ihtiyac | Kaynak skill |

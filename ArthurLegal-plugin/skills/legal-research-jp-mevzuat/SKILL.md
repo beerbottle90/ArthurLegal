@@ -15,11 +15,14 @@ karşı taraf veya Japon hukuku uygulanacak bir enstrüman kapsamdaysa.
 
 ## Yöntem
 
-1. `jp_search_laws(keyword="...")` ile mevzuatı bul (anahtar kelime Japonca) → `law_id` al.
-2. Tek madde için `jp_get_article(law_id, article)`, tam metin için `jp_get_law_text(law_id)`.
-3. `jp_get_law(law_id)` ile yürürlük ve tadil durumunu doğrula.
-4. İmza veya uyuşmazlık tarihindeki metin gerekiyorsa `as_of="YYYY-MM-DD"` kullan
+Arthur MCP'deki Japonya araçları 10.12.2026'da kaldırıldı (T105, A150; dönüş şartı A137). Yol `japan-egov-api-rehberi.md`:
+
+1. Mevzuatı bul: `https://laws.e-gov.go.jp/api/2/keyword?keywords={Japonca terim}` → `law_id` al.
+2. Metni çek: `https://laws.e-gov.go.jp/api/2/law_data/{law_id}`.
+3. Yürürlük ve tadil durumunu yanıttaki `current_revision_status` ve `repeal_status` alanlarından oku.
+4. İmza veya uyuşmazlık tarihindeki metin gerekiyorsa `?asof=YYYY-MM-DD` kullan
    **ve bunu atıfta belirt**.
+5. Metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://laws.e-gov.go.jp/`
 
 ## Sert kurallar
 

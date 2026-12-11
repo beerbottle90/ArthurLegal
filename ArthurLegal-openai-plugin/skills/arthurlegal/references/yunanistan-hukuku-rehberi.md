@@ -1,7 +1,7 @@
 # Yunanistan Hukuku: Kullanım Rehberi (yalnız bağlantı)
 
-> **Erişim:** yalnız bağlantı (07.12.2026). AB kaynaklı mevzuat için `eu_` araçları
-> (`eu-legislation-rehberi.md`). **Dil:** Yunanca (EL) birincil; RAAEY ve EUR-Lex İngilizce sunar.
+> **Erişim:** yalnız bağlantı (07.12.2026). AB kaynaklı mevzuat için CELLAR üç adımı
+> (web erişimi, `eu-legislation-rehberi.md`). **Dil:** Yunanca (EL) birincil; RAAEY ve EUR-Lex İngilizce sunar.
 >
 > **[Müvekkil] neden gerekli?** Yunanistan **TAP (Trans Adriyatik Boru Hattı)** iniş/transit
 > noktasıdır — TANAP'tan gelen Azerbaycan gazı TAP üzerinden Yunanistan-Arnavutluk-İtalya
@@ -38,7 +38,7 @@ Aşağıdaki notlar bağlam içindir, kaynak değildir.
 |--------|-----|--------|-----|---------|
 | raaey.gr/energeia/en | Bağlantı (sayfa açılır, metin değil) | Enerji düzenleme çerçevesi | EN | bağlantı |
 | search.et.gr/en | Yalnız bağlantı (form, 07.12.2026) | Tüm Yunan mevzuatı (ΦΕΚ) | EL + EN arayüz | bağlantı |
-| EUR-Lex | `eu_` araçları | AB kaynaklı Yunan uyum mevzuatı | EL + EN | araç |
+| EUR-Lex CELLAR | web erişimi, üç adım | AB kaynaklı Yunan uyum mevzuatı | EL + EN | web erişimi |
 | greeklawdigest.gr | Bağlantı | İngilizce konu rehberi (tam metin değil) | EN | bağlantı |
 
 ---
@@ -84,7 +84,7 @@ Yunan kanun metni Yunancadır; et.gr çeviri sunmaz.
 ## 4. Tipik kullanım pattern'ı — TAP kapasite/erişim
 
 ```
-ADIM 1: AB Gaz Direktifi ve ilgili AB metinleri → eu_ araçları (eu-legislation-rehberi.md)
+ADIM 1: AB Gaz Direktifi ve ilgili AB metinleri → CELLAR üç adımı, web erişimi (eu-legislation-rehberi.md)
 ADIM 2: RAAEY kararı ve Law 4001/2011 → bağlantı + UYARI satırı, metni kullanıcıdan iste
 ADIM 3: Atıf → [GR Düzenleme — kullanıcı sağladı (RAAEY) — {karar} — GG.AA.YYYY]
 ```

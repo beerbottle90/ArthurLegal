@@ -72,7 +72,7 @@ Eşik CLAUDE.md'den, işleme özgü fark deal-context.md'den gelir. Eşik "yıll
 - **Olağandışı yükler:** sınırsız sorumluluk, tazmin, cezai şart, şirket kefaleti/garantisi.
 - **Kira:** kiracı kira ilişkisini kiraya verenin yazılı rızası olmadan devredemez; işyeri kirasında kiraya veren haklı sebep olmadıkça rızadan kaçınamaz; devreden işyeri kiracısı sözleşme bitimine kadar, en fazla 2 yıl müteselsil sorumlu kalır (TBK m. 323; maddenin dipnotundaki 8 yıllık uygulanmama dönemi 1/7/2020'de doldu). Pay devrinde kiracı değişmez — CoC klozuna bak.
 - **Kamu ihale sözleşmeleri:** zorunlu hâllerde ihale yetkilisinin yazılı izniyle devredilir; izinsiz devirde fesih ve yaptırım (4735 m. 16) → malvarlığı devrinde 🔴 adayı.
-- **Uygulanacak hukuk / uyuşmazlık çözümü:** yabancı hukuk, yabancı mahkeme ya da yabancı tahkim yeri → tanıma-tenfiz (MÖHUK, New York Sözleşmesi) etkisi; analiz `/arthurlegal:commercial-legal-governing-law-review`'da. Yabancı kural ezberden yazılmaz: `uk_search_legislation`, `de_gesetz_ara` / `de_norm_getir`, `eu_search_eu_law`, `at_`, `ie_`, `fi_`, `es_`, `fr_`, `it_`, `jp_`, `az_`; ABD federal mevzuatı `us_` (tam metin), ABD içtihadı için yalnız kuruluysa CourtListener (`${CLAUDE_PLUGIN_ROOT}/references/courtlistener-rehberi.md`); listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+- **Uygulanacak hukuk / uyuşmazlık çözümü:** yabancı hukuk, yabancı mahkeme ya da yabancı tahkim yeri → tanıma-tenfiz (MÖHUK, New York Sözleşmesi) etkisi; analiz `/arthurlegal:commercial-legal-governing-law-review`'da. Yabancı kural ezberden yazılmaz: Birleşik Krallık legislation.gov.uk WebFetch (`uk-legislation-rehberi.md`), Almanya gesetze-im-internet.de, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`), AB CELLAR üç adımı (`eurlex-cellar-rehberi.md`), `ie_`, `fr_`, `it_`; Avusturya, Finlandiya, İspanya, Japonya, Azerbaycan, Hollanda ve Polonya için Arthur'da araç yok, WebFetch: `avusturya-hukuku-rehberi.md`, `finlandiya-hukuku-rehberi.md`, `ispanya-hukuku-rehberi.md`, `japan-legislation-rehberi.md`, `azerbaycan-hukuk-rehberi.md`, `hollanda-hukuku-rehberi.md`, `polonya-hukuku-rehberi.md`; ABD federal mevzuatı `us_` (tam metin), ABD içtihadı için yalnız kuruluysa CourtListener (`${CLAUDE_PLUGIN_ROOT}/references/courtlistener-rehberi.md`); listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
 **Şirket ve ortaklık yapısı:**
 - **Pay sahipliği zinciri:** esas sözleşme ve değişiklikleri, ticaret sicili kayıtları ve TTSG ilanları (sicil herkese açıktır, onaylı suret alınabilir — TTK m. 35), pay defteri. Şirketle ilişkide yalnız pay defterinde kayıtlı kişi pay sahibi sayılır (AŞ, TTK m. 499/4; Ltd. pay defteri m. 594). Defter, sicil ve TTSG arasındaki tutarsızlık 🔴 adayıdır.
@@ -201,7 +201,7 @@ CLAUDE.md `## Outputs`'taki sonraki adımlar karar ağacıyla bitir; dalları bu
 > dondurmez. Dar sorgu; iptal olursa ayni sorguyu tekrarlama, bol ve hangi kismin
 > kapsanmadigini soyle.
 >
-> **Gizlilik:** az_, scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
+> **Gizlilik:** scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
 > pozisyonu veya kisisel veri **gonderilmez**.
 
 | Ihtiyac | Kaynak skill |

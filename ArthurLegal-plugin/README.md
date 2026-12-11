@@ -7,7 +7,7 @@ finance, expert opinions, contract drafting and law firm operations. Statutes an
 text through Arthur MCP, which covers 16 jurisdictions from Türkiye and the EU to the UK, Germany and
 Japan, plus legal-entity identity, open-access legal scholarship and published resource contracts.
 
-Plugin version 1.12.46, built from the Arthur Law Firm package 1.12.12. Source: [https://github.com/beerbottle90/ArthurLegal](https://github.com/beerbottle90/ArthurLegal).
+Plugin version 1.12.47, built from the Arthur Law Firm package 1.12.12. Source: [https://github.com/beerbottle90/ArthurLegal](https://github.com/beerbottle90/ArthurLegal).
 
 ## What it contains
 

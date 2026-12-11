@@ -1,12 +1,12 @@
 ---
 name: legal-research-uk-mevzuat
 description: >
-  UK mevzuatini The National Archives'in resmi MCP sunucusu uzerinden okur;
+  UK mevzuatini legislation.gov.uk WebFetch ile okur (Arthur'da UK araci yok);
   madde duzeyinde, yururluk tarihi ve degisiklik zinciriyle.
 user-invocable: true
 ---
 
-# UK Mevzuatı (Arthur MCP `uk_`)
+# UK Mevzuatı (legislation.gov.uk WebFetch)
 
 ## Ne zaman kullanılır
 
@@ -20,22 +20,22 @@ kullanım için ayrı lisans ister). AB hukuku için → `ab-mevzuat`.
 
 ## Yöntem
 
-1. `uk_search_legislation(title="...", type="ukpga", year="2006")` ile enstrümanı bul ve
-   tür/yıl/numara ile kimlikle (ör. `ukpga/2006/46`). Araç `query` almaz: başlık için
-   `title`, metin için `text`.
-2. `uk_get_section(type, year, number, section)` ile madde düzeyine in; **yürürlük
+Arthur MCP'deki UK araçları 10.12.2026'da kaldırıldı (T105, A150; dönüş şartı A137). Yol `uk-legislation-rehberi.md`:
+
+1. Enstrümanı tür/yıl/numara ile kimlikle (ör. `ukpga/2006/46`): `https://www.legislation.gov.uk/{tür}/{yıl}/{numara}`.
+2. Madde düzeyine in: `https://www.legislation.gov.uk/{tür}/{yıl}/{numara}/section/{madde}/data.xml`; **yürürlük
    tarihini** kontrol et — UK mevzuatında yürürlüğe girmemiş veya yürürlükten kalkmış
    hükümler aynı sayfada durur.
-3. `uk_get_effects(type, year, number, unapplied_only=true)` ile metne henüz işlenmemiş
-   değişiklikleri (amendments) oku; konsolide metin ile yürürlükteki metin aynı olmayabilir.
+3. Metne henüz işlenmemiş değişiklikleri (unapplied effects) rehberdeki yolla oku; konsolide metin ile yürürlükteki
+   metin aynı olmayabilir.
+4. Metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.legislation.gov.uk/`
 
 ## Sert kurallar
 
 **Yürürlük durumu atfın içindedir.** "Yürürlükte" demeden önce tarihi doğrula;
 UK'de bir hükmün kabul edilmiş ama yürürlüğe konmamış olması yaygındır.
 
-Ham API XML/Atom döndürür — JSON bekleyen bir istemciye doğrudan bağlanmaz.
-Yapılandırılmış erişim için Arthur MCP `uk_` araçları kullanılır.
+Ham API XML/Atom döndürür — JSON bekleyen bir istemciye doğrudan bağlanmaz; XML'i oku.
 
 Lisans: Open Government Licence v3.0 — atıf yükümlülüğü doğurur.
 
@@ -45,4 +45,4 @@ Lisans: Open Government Licence v3.0 — atıf yükümlülüğü doğurur.
 
 ## Bilgi tabanı
 
-`uk-legislation-mcp-rehberi.md` · `uk-legislation-rehberi.md`
+`uk-legislation-rehberi.md`

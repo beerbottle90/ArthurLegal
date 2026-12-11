@@ -9,7 +9,7 @@
 | Requirement | Details |
 |---|---|
 | Claude.ai account | Pro or Team plan (required for Projects feature) |
-| Arthur MCP | `https://arthurlegal-mcp.fly.dev/mcp` — one connector, Türkiye + 15 jurisdictions + land registry, 148 tools, no auth (Step 4) |
+| Arthur MCP | `https://arthurlegal-mcp.fly.dev/mcp` — one connector, Türkiye plus five jurisdictions + land registry, no auth (Step 4) |
 | TR Legal MCP | yargi-mcp-pro connector — only for ECHR, KİK, Sayıştay, Reklam Kurulu, KDK, TBB, HSK (optional — Step 4b) |
 | ArthurMask | Local privacy gate that masks documents on your computer; Windows 10/11 64-bit + Claude Desktop (recommended, optional — Step 5) |
 
@@ -150,7 +150,7 @@ knowledge/references/karsilastirmali-hukuk-rehberi.md
 
 ---
 
-## Step 4 — Connect Arthur MCP (Türkiye + 15 jurisdictions, one endpoint)
+## Step 4 — Connect Arthur MCP (Türkiye plus five jurisdictions, one endpoint)
 
 Project → **Customize** → **Connectors** → **+ Add custom connector**
 
@@ -160,7 +160,7 @@ Project → **Customize** → **Connectors** → **+ Add custom connector**
 | **URL** | `https://arthurlegal-mcp.fly.dev/mcp` |
 | **Auth** | **None** |
 
-One endpoint, 148 tools. Türkiye is inside this connector under the `tr_`
+One endpoint. Türkiye is inside this connector under the `tr_`
 prefix (26 tools) and the Turkish land registry under `tkgm_` (17 tools) — no separate Turkish-law or
 land-registry connector is needed. The first live land-registry query in a chat shows a one-time consent card;
 see `knowledge/references/tapu-kadastro-rehberi.md`.
@@ -168,26 +168,20 @@ see `knowledge/references/tapu-kadastro-rehberi.md`.
 | Prefix | Coverage |
 |---|---|
 | `tr_` | 🇹🇷 Türkiye — Yargıtay, Danıştay, regional and local courts, KYB (Bedesten) · Constitutional Court · Uyuşmazlık Mahkemesi · 12 legislation types with article tree and gerekçe · Official Gazette · 8 regulators (Rekabet, EPDK, SPK, BDDK, KVKK, BTK, GİB, Sigorta Tahkim) · a semantic archive of regulator decisions (current count: `status` → `local_index`) |
-| `es_` | 🇪🇸 Spain — BOE consolidated legislation (12,376 acts, indexed) |
 | `fr_` | 🇫🇷 France: Légifrance code articles and Constitutional Council decisions (no ordinary court decisions) |
 | `it_` | 🇮🇹 Italy: Normattiva legislation full text (case law as links only) |
-| `us_` | 🇺🇸 United States: U.S. Code, CFR and Federal Register full text (no case law) |
-| `nl_` | 🇳🇱 Netherlands: case law only (browse and full text by ECLI; no legislation tool) |
-| `fi_` | 🇫🇮 Finland — consolidated acts (indexed) |
+| `us_` | 🇺🇸 United States: U.S. Code and Federal Register full text (no CFR tool: GovInfo link service by WebFetch; no case law) |
 | `ie_` | 🇮🇪 Ireland — Acts of the Oireachtas (indexed) |
-| `at_` | 🇦🇹 Austria — RIS legislation + case law |
 | `de_` | 🇩🇪 Germany — federal legislation + BVerfG/BGH/BAG/BFH/BVerwG |
-| `az_` | 🇦🇿 Azerbaijan — e-qanun, **in-force status verified** |
 | `scholar_` | 🌍 Legal scholarship — 10 indexes incl. 19 Turkish law journals (DergiPark) |
 | `contracts_` | 🌍 5,125 signed PSA/JOA contracts |
-| `uk_` | 🇬🇧 United Kingdom — legislation + **unapplied amendments** |
-| `eu_` | 🇪🇺 EU — legislation + CJEU case law (CELLAR) |
-| `jp_` | 🇯🇵 Japan — legislation with computed in-force status |
 | `gleif_` | 🌍 Legal-entity identity + group structure (LEI) |
 | `tkgm_` | 🇹🇷 Land registry and cadastre — live parcels from TKGM Parsel Sorgu (block/parcel, coordinates, place names), parcel report, scaled sketch, legal-basis bridge; at most 30 requests a minute, one consent card per chat |
 
-> ⚠️ **Prefixes are mandatory.** `get_act` means six different things across the
-> underlying servers; call tools by their prefixed names: `tr_ictihat_ara`, `az_get_act`.
+Austria, Finland, Spain, Japan, Azerbaijan, the Netherlands, Poland, the UK and the EU/CJEU have no Arthur tool: their official sources are reached by WebFetch, as each country guide describes.
+
+> ⚠️ **Prefixes are mandatory.** A name such as `get_act` exists for more than one country
+> across the underlying servers; call tools by their prefixed names: `tr_ictihat_ara`, `de_get_act`.
 
 > ⚠️ **No authentication.** Anyone with the URL can call every tool. They search public
 > sources only; never send a client name, matter number or confidential draft
@@ -202,7 +196,6 @@ documents each regulator has indexed.
 "TBK m. 6"                                   → tr_mevzuat_ara + tr_mevzuat_madde_getir
 "Yargıtay 9. HD iş kazası"                   → tr_ictihat_ara(chamber="H9")
 "EPDK lisanssız üretim kararları"            → tr_kurum_karari_ara(kurum="epdk")
-"kişisel verilerin korunması" (Spain)        → es_search_legislation → LO 3/2018, LO 7/2021 (LO 15/1999 is repealed)
 ```
 
 **Source:** `github.com/beerbottle90/arthurlegal-mcp` (Turkish backend: `github.com/beerbottle90/arthurlegal-mcp/tree/master/arthur-tr-hukuk-mcp`) — hosted on Fly.io,
@@ -253,9 +246,9 @@ Add these where your client portfolio touches the jurisdiction.
 **Jurisdictions needing no connector** (automatic via WebFetch / direct API):
 🇬🇧 UK · 🇺🇸 US legislation (GovInfo — free API key) · 🇪🇺 EU/CJEU/ECHR · 🇩🇪 DE ·
 🇫🇷 FR · 🇮🇹 IT · 🇯🇵 JP · 🇷🇺 RU *(sanctions / KYC only)* · 🇨🇳 CN · 🇷🇸 RS ·
-🇦🇿 AZ *(case law / English sources — legislation via Step 4)*
+🇦🇿 AZ *(case law / English sources; legislation by e-qanun.az WebFetch, in-force status not verified)*
 
-UK, EU/CJEU, German and Japanese legislation come from Arthur MCP (`uk_`, `eu_`, `de_`, `jp_`; Step 4); WebFetch is only the fallback there.
+UK, EU/CJEU and Japanese legislation have no Arthur tool: they come by WebFetch from legislation.gov.uk, CELLAR and e-Gov. Germany has `de_` tools (Step 4); statute text comes from gesetze-im-internet.de, with dejure.org as the fallback.
 
 ---
 

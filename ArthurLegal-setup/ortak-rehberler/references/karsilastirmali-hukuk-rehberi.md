@@ -13,17 +13,17 @@ API/WebFetch jurisdiction connector'larının test sonuçları ve birincil eriş
 
 | Jurisdiction | Birincil | Durum | Çalışan alternatif / yöntem |
 |---|---|---|---|
-| 🇬🇧 UK | **Arthur MCP `uk_`** (`uk_search_legislation`, `uk_get_section`) | ✅ | legislation.gov.uk (WebFetch yedeği) |
-| 🇺🇸 US mevzuat | **Arthur MCP `us_`** (Federal Register, CFR, United States Code tam metni; 09.12.2026) | ✅ | api.govinfo.gov (API anahtarı); **Cornell LII** `law.cornell.edu/uscode` |
+| 🇬🇧 UK | Arthur'da araç yok (10.12.2026): **legislation.gov.uk WebFetch** (`uk-legislation-rehberi.md`) | ✅ | metin gelmezse UYARI: https://www.legislation.gov.uk/ |
+| 🇺🇸 US mevzuat | **Arthur MCP `us_`** (Federal Register, United States Code tam metni; 09.12.2026); CFR anahtarsız GovInfo bağlantı servisi WebFetch (yıllık baskı) | ✅ | api.govinfo.gov (FR ve USC için API anahtarı); **Cornell LII** `law.cornell.edu/uscode` |
 | 🇺🇸 US içtihat | courtlistener.com/api | ✅ | — |
-| 🇪🇺 AB | **Arthur MCP `eu_`** (`eu_search_eu_law`, `eu_get_document_text`) | ✅ | CELLAR (`eurlex-cellar-rehberi.md`); eur-lex `legal-content` yolları WebFetch'te metin döndürmez |
+| 🇪🇺 AB | Arthur'da araç yok (10.12.2026): **CELLAR üç adımı** WebFetch (`eurlex-cellar-rehberi.md`) | ✅ | eur-lex `legal-content` yolları WebFetch'te metin döndürmez; metin gelmezse UYARI: https://eur-lex.europa.eu/ |
 | 🇪🇺 ECHR | hudoc.echr.coe.int | ⚠️ JS SPA | Query API `hudoc.echr.coe.int/app/query/results` (özel sözdizimi); düz WebFetch çalışmaz |
-| 🇩🇪 DE | **Arthur MCP `de_`** (`de_norm_getir` madde metni, `de_gesetz_ara`) | ✅ | gesetze-im-internet.de WebFetch ❌ ECONNREFUSED; yedek **NeuRIS** `testphase.rechtsinformationen.bund.de/v1/legislation` (JSON) |
+| 🇩🇪 DE | **Arthur MCP `de_`** (NeuRIS mevzuat ve içtihat, DIP, Open Legal Data); kanun maddesi için önce **gesetze-im-internet.de** WebFetch | ✅ (aralıklı) | gesetze-im-internet.de bağlanmazsa **dejure.org** zorunlu yedek, atıfta dejure; ikisi de gelmezse UYARI (`germany-legislation-rehberi.md`) |
 | 🇫🇷 FR | **Arthur MCP `fr_`** (`fr_get_article`, `fr_search_codes`, Anayasa Konseyi; adli yargı içtihadı için araç yok, 09.12.2026) | ✅ | legifrance.gouv.fr (WebFetch yedeği); Cour de cassation için Judilibre arama sayfası, Danıştay için ArianeWeb bağlantısı |
 | 🇮🇹 IT | **Arthur MCP `it_`** (`it_search_articles` madde araması, `it_get_article` tam metin; Normattiva açık verisi, 09.12.2026) | ✅ | normattiva.it bağlantısı; içtihat yalnız bağlantı (`italy-legislation-rehberi.md`) |
-| 🇯🇵 JP | **Arthur MCP `jp_`** (`jp_search_laws`, `jp_get_article`) | ✅ | laws.e-gov.go.jp/api (WebFetch yedeği) |
+| 🇯🇵 JP | Arthur'da araç yok (10.12.2026): **laws.e-gov.go.jp/api** WebFetch (`japan-legislation-rehberi.md`) | ✅ | metin gelmezse UYARI: https://laws.e-gov.go.jp/ |
 | 🇷🇺 RU | pravo.gov.ru | ❌ ECONNREFUSED | **consultant.ru** `consultant.ru/document/...` (✅) |
-| 🇦🇿 AZ | ~~e-qanun.az WebFetch~~ | ⬆️ **MCP'ye taşındı** | **e-qanun MCP** (resmî `api.e-qanun.az`, statülü) → `eqanun-mcp-rehberi.md`. WebFetch yedeği hâlâ anti-bot ⚠️ → cis-legislation.com |
+| 🇦🇿 AZ | Arthur'da araç yok (10.12.2026): **e-qanun.az WebFetch** (`azerbaycan-hukuk-rehberi.md`) | ✅ (statü doğrulanmaz) | metin gelmezse UYARI: https://e-qanun.az/ |
 | 🇨🇳 CN | HuggingFace dataset | ⚠️ gated/401 | **flk.npc.gov.cn** (resmî DB) / **gov.cn** (✅) |
 | 🇷🇸 SR | paragraf.rs | ✅ | — |
 | 🇹🇷 KAP | kap.org.tr | ✅ | — |
@@ -38,11 +38,11 @@ API/WebFetch jurisdiction connector'larının test sonuçları ve birincil eriş
 |---|---|---|---|---|
 | **Arthur MCP (`tr_`)** | `arthurlegal-mcp.fly.dev/mcp` | Yok | TR mevzuat + yargı — **BİRİNCİL** | `mevzuat-mcp-rehberi.md`, `yargi-mcp-rehberi.md` |
 | **OpenCaseLaw.ch** | `mcp.opencaselaw.ch/sse` | Yok | CH içtihat + Fedlex — **BİRİNCİL (CH)** | `switzerland-caselaw-rehberi.md` |
-| **Arthur MCP** | `arthurlegal-mcp.fly.dev/mcp` | Yok | Türkiye dışındaki yargı çevreleri aynı uçta (güncel liste `status`): AZ mevzuatı + yürürlük statüsü, AT/DE/ES/FI/IE/UK/JP/FR/IT/US mevzuatı (AT/DE'de içtihat da; NL'de yalnız içtihat), AB mevzuatı + CJEU içtihadı, hukuk doktrini, imzalı sözleşme emsali, LEI | `uk-legislation-mcp-rehberi.md`, `eurlex-cellar-rehberi.md`, `japan-egov-api-rehberi.md`, `gleif-rehberi.md`, `eqanun-mcp-rehberi.md`, `at-ris-mcp-rehberi.md`, `de-eli-mcp-rehberi.md`, `nl-rechtspraak-mcp-rehberi.md`, `es-boe-mcp-rehberi.md`, `france-legislation-rehberi.md`, `italy-legislation-rehberi.md`, `us-legislation-rehberi.md`, `fi-finlex-mcp-rehberi.md`, `ie-statutebook-mcp-rehberi.md`, `lex-scholar-rehberi.md`, `resourcecontracts-rehberi.md` |
+| **Arthur MCP** | `arthurlegal-mcp.fly.dev/mcp` | Yok | Türkiye dışındaki yargı çevreleri aynı uçta (güncel liste `status`): DE/IE/FR/IT/US mevzuatı (DE'de içtihat da), AİHM, hukuk doktrini, imzalı sözleşme emsali, LEI. AZ, AT, ES, FI, UK, AB, JP, NL, PL, CZ, KZ, IL araçları 09-10.12.2026'da kaldırıldı (A137, A150, A151): o ülkelerde ilgili WebFetch rehberi | `de-eli-mcp-rehberi.md`, `france-legislation-rehberi.md`, `italy-legislation-rehberi.md`, `us-legislation-rehberi.md`, `ie-statutebook-mcp-rehberi.md`, `gleif-rehberi.md`, `lex-scholar-rehberi.md`, `resourcecontracts-rehberi.md` |
 
 > **Arthur MCP auth'suzdur** — adresi bilen herkes tüm araçları çağırabilir;
 > müvekkil adı veya gizli taslak gönderme. Araç adları yargı çevresi önekli
-> (`tr_` `az_` `at_` `de_` `nl_` `es_` `fi_` `ie_` `uk_` `eu_` `jp_` `fr_` `it_` `us_` `gleif_` `scholar_`
+> (`tr_` `de_` `ie_` `fr_` `it_` `us_` `echr_` `gleif_` `scholar_`
 > `contracts_` `tkgm_` `hesap_`);
 > `status` aracı her yargı çevresinin indeks kapsamını verir. Bağlantı koparsa
 > ilgili rehberin yedek yoluna düş.
@@ -79,8 +79,8 @@ aramasına yalnız hiçbir özel araç o kaynağı kapsamıyorsa git.
 
 **Araçların NE TUTMADIĞINI bil.** LexScholar hukuk *hakkında* literatür
 döndürür — kanunun veya kararın **resmî metnini değil**. Güney Afrika
-ve pek çok yabancı birincil kaynak için connector **yoktur** (Almanya için vardır:
-`de_norm_getir`, `de_gesetz_ara`); bu durumda
+ve pek çok yabancı birincil kaynak için connector **yoktur** (Almanya'da kanun maddesi için de araç
+yok, 10.12.2026; yol `germany-legislation-rehberi.md`); bu durumda
 "resmî metin çekilmedi" de ve literatürü **şerh/yorum** olarak atıfla — resmî
 kaynağa bakılmış gibi **ima etme**.
 
@@ -109,17 +109,17 @@ yardımcı kaynaktır.
 |---|---|---|
 | Türk kanunu, yönetmeliği, CB kararnamesi | Arthur MCP (`tr_`) (mevzuat) | `mevzuat-mcp-rehberi.md` |
 | Türk/idari yargı kararı, Kurul kararı | Arthur MCP (`tr_`) (yargı) | `yargi-mcp-rehberi.md` |
-| İngiliz hukuku statüsü (governing law = English law) | Arthur MCP `uk_` (`uk_search_legislation` → `uk_get_section`, sonra `uk_get_effects`); yedek legislation.gov.uk WebFetch | `uk-legislation-mcp-rehberi.md` (yedek: `uk-legislation-rehberi.md`) |
-| ABD federal statüsü/yönetmeliği (US/NY hukuku) | Arthur MCP `us_` (tam metin); yedek GovInfo WebFetch | `us-legislation-rehberi.md` |
+| İngiliz hukuku statüsü (governing law = English law) | Arthur'da araç yok: legislation.gov.uk WebFetch | `uk-legislation-rehberi.md` |
+| ABD federal statüsü/yönetmeliği (US/NY hukuku) | Arthur MCP `us_` (Federal Register, USC tam metni); CFR anahtarsız GovInfo bağlantı servisi WebFetch | `us-legislation-rehberi.md` |
 | ABD mahkeme kararı / içtihat | CourtListener MCP (`search`, `analyze_citations`) | `courtlistener-rehberi.md` |
 | Yaptırım taraması | Resmî listeler (OFAC SDN, AB, UK OFSI, BM) WebFetch | `yaptirim-tarama-rehberi.md` |
-| **Azerbaycan mevzuatı + yürürlük statüsü** 🆕 | **Arthur MCP `az_`** (e-qanun) | `eqanun-mcp-rehberi.md` |
+| Azerbaycan mevzuatı (statü doğrulanmaz) | Arthur'da araç yok: e-qanun.az WebFetch | `azerbaycan-hukuk-rehberi.md` |
 | **Yabancı / karşılaştırmalı akademik doktrin** 🆕 | **Arthur MCP `scholar_`** | `lex-scholar-rehberi.md` |
 | **Türk akademik doktrini (DergiPark)** 🆕 | **Arthur MCP `scholar_`** (19 TR hukuk dergisi) | `lex-scholar-rehberi.md` |
 | **İmzalı PSA/JOA emsali, kloz benchmark** 🆕 | **Arthur MCP `contracts_`** | `resourcecontracts-rehberi.md` |
 | ABD eyalet hukuku (Delaware, California vb.) | Web search + `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` | — (connector yok) |
-| AB içtihadı (CJEU, Genel Mahkeme) | Arthur MCP `eu_` (`eu_search_eu_law` → `eu_get_document_text`) | `eurlex-cellar-rehberi.md` |
-| İngiliz içtihadı | Web search / BAILII + `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` | — (connector yok; `uk_` yalnız mevzuattır) |
+| AB mevzuatı ve içtihadı (CJEU, Genel Mahkeme) | Arthur'da araç yok: CELLAR üç adımı (WebFetch) | `eurlex-cellar-rehberi.md`, `eu-legislation-rehberi.md` |
+| İngiliz içtihadı | Web search / BAILII + `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` | — (connector yok) |
 
 **Önce TR.** Bir sorunun Türk hukuku ayağı varsa önce Arthur MCP (`tr_`)'ye git;
 yabancı kaynak ek katmandır.
@@ -230,7 +230,7 @@ ilgili rehberin "Yedek kaynaklar" bölümüne düş ve kesintiyi kullanıcıya b
   taşındı.
 - İlişkili rehberler: `uk-legislation-rehberi.md`, `us-legislation-rehberi.md`,
   `courtlistener-rehberi.md`, `istac-rehberi.md`, `yaptirim-tarama-rehberi.md`,
-  `eqanun-mcp-rehberi.md`, `lex-scholar-rehberi.md`, `resourcecontracts-rehberi.md`.
+  `azerbaycan-hukuk-rehberi.md`, `lex-scholar-rehberi.md`, `resourcecontracts-rehberi.md`.
 
 ---
 

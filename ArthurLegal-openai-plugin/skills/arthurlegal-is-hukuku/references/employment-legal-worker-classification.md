@@ -128,7 +128,7 @@ Türkiye'de sık görülen 🔴 kalıplar: eski işçinin "danışman" ya da alt
 
 ### 5. Yurt dışında yapılacak iş
 
-Uygulanacak hukuk MÖHUK 5718 m. 27. Yabancı ülkenin ölçütü ezberden yazılmaz: AB `eu_search_eu_law(query="improving working conditions in platform work")`; Hollanda `hollanda-hukuku-rehberi.md` (Arthur'da Hollanda mevzuat aracı yok); İngiltere `uk_search_legislation`; Almanya `de_gesetz_ara`; Azerbaycan `az_search_acts(query="Əmək Məcəlləsi", types=[107])`. Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+Uygulanacak hukuk MÖHUK 5718 m. 27. Yabancı ülkenin ölçütü ezberden yazılmaz: AB platform çalışması düzenlemesi: CELEX numarasını EUR-Lex'te doğrula, metin CELLAR üç adımı (`eurlex-cellar-rehberi.md`); Hollanda `hollanda-hukuku-rehberi.md` (Arthur'da Hollanda mevzuat aracı yok); İngiltere legislation.gov.uk web erişimi (`uk-legislation-rehberi.md`); Almanya gesetze-im-internet.de, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`); Azerbaycan Əmək Məcəlləsi, e-qanun.az web erişimi (`azerbaycan-hukuk-rehberi.md`; statü doğrulanmaz). Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
 ### 6. Arthur MCP (`tr_`)
 
@@ -205,7 +205,7 @@ Profilin `## Outputs` bölümündeki sonraki adımlar karar ağacıyla bitir; se
 > dondurmez. Dar sorgu; iptal olursa ayni sorguyu tekrarlama, bol ve hangi kismin
 > kapsanmadigini soyle.
 >
-> **Gizlilik:** az_, scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
+> **Gizlilik:** scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
 > pozisyonu veya kisisel veri **gonderilmez**.
 
 | Ihtiyac | Kaynak skill |

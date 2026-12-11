@@ -20,7 +20,7 @@ Soru Fransa hukukuna dokunduğunda model:
 4. Kullanıcıdan ilgili maddeyi ya da karar metnini sohbete yapıştırmasını ister; analizi yalnız yapıştırılan metne dayandırır.
 5. Model bilgisinden madde metni ya da karar alıntısı yazmaz; Légifrance ve Judilibre sayfalarını web erişimi ile denemez; LEGIARTI numarasını ezberden yazmaz.
 
-AB kaynaklı Fransız yükümlülükleri için `eu_` araçları çalışır (`eu-legislation-rehberi.md`).
+AB kaynaklı Fransız yükümlülükleri için Arthur'da AB aracı yok: CELLAR üç adımı (web erişimi, `eu-legislation-rehberi.md`).
 
 ---
 

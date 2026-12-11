@@ -43,7 +43,7 @@ Kullanıcı profilindeki bir şeyi — bir sözleşme duruşu, bir aktarım yolu
    - *Rol: yalnız veri sorumlusu → veri sorumlusu + veri işleyen:* "Playbook'un veri işleyen yarısı devreye girer; `/dpa-review` her sözleşmede tarafı yeniden tespit eder."
    - *VERBİS: kayıtlı → istisna:* "Dayanak Kurul kararının künyesini araçtan getirelim (`tr_semantik_ara(kurum="kvkk", query="Sicile kayıt yükümlülüğünden istisna")` ya da `tr_resmi_gazete_tara`); künye bulunamazsa satıra UYARI satırı eklenir. İstisna, Kanundaki diğer yükümlülükleri kaldırmaz (Veri Sorumluları Sicili Hakkında Yönetmelik m. 5/1-f)."
    - *Risk duruşu orta → temkinli:* "Daha çok faaliyet PIA'ya yönlenir, aktarımda arızi istisnaya daha az dayanılır, saklama süreleri daha kısa önerilir."
-   - *Yeni ülke (Almanya):* "Yabancı rejim satırı eklenir; kaynak `de_` araçları. GDPR satırı yoksa `eu_` kontrolü önerilir."
+   - *Yeni ülke (Almanya):* "Yabancı rejim satırı eklenir; kaynak `de_` araçları ve gesetze-im-internet.de (bağlanmazsa dejure.org). GDPR satırı yoksa CELLAR ile GDPR kontrolü önerilir."
 
    Kullanıcı bir madde, süre ya da eşik söylüyorsa yazmadan önce `tr_mevzuat_madde_getir` ile doğrula; idari para cezası tutarlarını sabit yazma (güncel tutarı teyit et — dönemsel güncellenir).
 

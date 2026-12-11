@@ -178,7 +178,7 @@ Bu tablo yalnız bir örnektir — aynı desen kapsamdaki ülkelerin herhangi bi
 |---|---|
 | İmzalı sözleşme emsali / kloz benchmark | **bu MCP** |
 | Uygulanacak hukuk & tahkim klozu analizi | `karsilastirmali-hukuk-rehberi.md`, `istac-rehberi.md` |
-| AZ mevzuat lafzı + statü | `eqanun-mcp-rehberi.md` (BİRİNCİL) |
+| AZ mevzuat lafzı (statü doğrulanmaz) | `azerbaycan-hukuk-rehberi.md` (e-qanun.az WebFetch) |
 | Enerji hukuku doktrini | `lex-scholar-rehberi.md` (İKİNCİL) |
 | Karşı taraf yaptırım taraması | `yaptirim-tarama-rehberi.md` — **emsale dayanmadan önce tara** |
 
