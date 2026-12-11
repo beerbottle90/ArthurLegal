@@ -317,7 +317,18 @@ def mask(surum: str) -> None:
     app = next((k / ad for ad in ("ArthurMask.app", "Arthur Mask.app") for k in (Path("/Applications"), UYG)
                 if (k / ad).exists()), None)
     denetle(app and (app / "Contents" / "Resources" / "runtime" / "bin" / "python3").exists(), f"uygulama: {app}")
-    sunucular = json.loads(CLAUDE.read_text(encoding="utf-8")).get("mcpServers", {})
+    # "mask: kurulu" dönerse ArthurMask'i oturum açılışındaki güncelleyici arka planda kurmuştur: uygulama
+    # kopyalanır kopyalanmaz kurulu sayılır, Claude Desktop kaydı birkaç saniye sonra gelir. Kayıt beklenir
+    # (en çok 5 dk); yarım yazılmış ayar dosyası bir sonraki okumada tamamlanır.
+    son = time.time() + 300
+    while True:
+        try:
+            sunucular = json.loads(CLAUDE.read_text(encoding="utf-8")).get("mcpServers", {})
+        except (OSError, ValueError):
+            sunucular = {}
+        if "arthur-mask" in sunucular or time.time() > son:
+            break
+        time.sleep(2)
     denetle("arthur-mask" in sunucular, "ArthurMask kendini Claude Desktop'a kaydetti: "
             + json.dumps(sunucular.get("arthur-mask", {}), ensure_ascii=False)[:200])
     r = calistir([PY, "-B", AL, "kur", "--kaydet", "--kisayol"])

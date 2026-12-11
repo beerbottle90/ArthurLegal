@@ -1,13 +1,19 @@
 {
  "3.7.1": {
   "tr": [
-   "Düzeltildi: kaynak listesi sadeleşti; yalnız metni getiren kaynaklar kaldı. Arthur 5 ülkede mevzuat ve/veya içtihada (Türkiye, Almanya, Fransa, İtalya, ABD) ve AİHM kararlarına erişir, 22 Türk kurumunun kararını tam metin okur. Kaldırılan bir kaynak sorulursa Arthur onu okumadığını söyler."
+   "Düzeltildi: kaynak listesi sadeleşti; yalnız metni getiren kaynaklar kaldı. Arthur 5 ülkede mevzuat ve/veya içtihada (Türkiye, Almanya, Fransa, İtalya, ABD) ve AİHM kararlarına erişir, 22 Türk kurumunun kararını tam metin okur. Kaldırılan bir kaynak sorulursa Arthur onu okumadığını söyler.",
+   "Yeni: kimliksiz kullanım sayısı. Arthur sunucusu günlük oturum ve araç çağrısı toplamlarını sayar; bilgisayarınızdaki Arthur günde en çok iki kez yalnız işletim sistemini ve sürümünü bildirir. Arama metni, IP adresi ya da kimlik yazılmaz; kapatma yolu Verileriniz sayfasında.",
+   "Düzeltildi: Hafıza'da bölümlere ayrılmış Kurallar dosyasının ilk bölümü (her işte geçerli kurallar) sohbet başında önce yüklenir."
   ],
   "az": [
-   "Düzəldildi: mənbə siyahısı sadələşdi; yalnız mətni gətirən mənbələr qaldı. Arthur 5 ölkədə qanunvericilik və/və ya məhkəmə təcrübəsinə (Türkiyə, Almaniya, Fransa, İtaliya, ABŞ) və AİHM qərarlarına çıxış verir, 22 Türk qurumunun qərarlarını tam mətnlə oxuyur. Çıxarılan mənbə soruşulsa, Arthur onu oxumadığını deyir."
+   "Düzəldildi: mənbə siyahısı sadələşdi; yalnız mətni gətirən mənbələr qaldı. Arthur 5 ölkədə qanunvericilik və/və ya məhkəmə təcrübəsinə (Türkiyə, Almaniya, Fransa, İtaliya, ABŞ) və AİHM qərarlarına çıxış verir, 22 Türk qurumunun qərarlarını tam mətnlə oxuyur. Çıxarılan mənbə soruşulsa, Arthur onu oxumadığını deyir.",
+   "Yeni: kimliksiz istifadə sayı. Arthur serveri gündəlik sessiya və alət çağırışı ümumi saylarını sayır; kompüterinizdəki Arthur gündə ən çox iki dəfə yalnız əməliyyat sistemini və versiyasını bildirir. Axtarış mətni, IP ünvanı və ya kimlik qeydə alınmır; söndürmə yolu Məlumatlarınız səhifəsindədir.",
+   "Düzəldildi: Yaddaşda bölmələrə ayrılmış Kurallar faylının ilk bölməsi (hər işdə keçərli qaydalar) söhbətin əvvəlində birinci yüklənir."
   ],
   "en": [
-   "Fixed: the source list is simpler; only sources that bring the text remain. Arthur gives access to legislation and/or case law in 5 countries (Türkiye, Germany, France, Italy, US federal) and to ECtHR judgments, and reads the full text of decisions of 22 Turkish public bodies. If you ask about a removed source, Arthur says it does not read it."
+   "Fixed: the source list is simpler; only sources that bring the text remain. Arthur gives access to legislation and/or case law in 5 countries (Türkiye, Germany, France, Italy, US federal) and to ECtHR judgments, and reads the full text of decisions of 22 Turkish public bodies. If you ask about a removed source, Arthur says it does not read it.",
+   "New: usage counts with no identity. The Arthur server counts daily totals of sessions and tool calls; Arthur on your computer reports at most twice a day only its operating system and version. No search text, IP address or identity is recorded; how to turn it off is on the Your data page.",
+   "Fixed: in Memory, the first section of a Kurallar file split into sections (rules for every task) now loads first at the start of a chat."
   ]
  },
  "3.7.0": {
