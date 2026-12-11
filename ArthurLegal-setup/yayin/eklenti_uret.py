@@ -50,43 +50,40 @@ EKLENTI_KAPSAM_UZUN_EN = ("Türkiye, Germany (case law), France, Italy and Unite
                           "of Human Rights")
 # Dizin profilinin araç sayısı ve tam uçta olup dizinde olmayan araçlar (arthurlegal-mcp server.py
 # DIRECTORY_EXCLUDED_PREFIXES, DIRECTORY_EXCLUDED_TOOLS, build_directory). 09.12.2026 canlı: tam uç 160, dizin 134; T099
-# 13 aracı kaldırır (147, 121), T101 `it_search_articles`'ı ekler: tam uç 148, dizin 122.
-DIZIN_ARAC = 122
+# 13 aracı kaldırır (147, 121), T101 `it_search_articles`'ı ekler: tam uç 148, dizin 122. Toplu dağıtım
+# sonrası (T103, T105; arthurlegal-mcp#164): tam uç 102, dizin 76. A171 kapanışı ve v3.7.1 sonrası 12.12.2026
+# canlı (arthurlegal-mcp gh-27a0f14): tam uç 73, dizin 47.
+DIZIN_ARAC = 47
 DIZIN_DISI = "`tkgm_`, `hesap_`, `tr_resmi_gazete_ek_sayfa`, `al_masada_basla`, `al_masaya_yaz` ve `al_dosya`"
 
 # Ana beceri Law Firm SYSTEM_PROMPT'undan üretilir; talimat tam uç (/mcp) için yazılmıştır. Eklenti dizin profiline
 # bağlandığı için tam uca ait cümleler burada dizine göre değiştirilir. Her kalıp metinde birebir bulunmalıdır:
 # talimat değişip kalıp tutmazsa üretim durur (dizinde olmayan aracı öğreten metin sessizce eklentiye girmesin).
 DIZIN_UYARLAMALARI: List[Tuple[str, str]] = [
-    ("`https://arthurlegal-mcp.fly.dev/mcp`, auth yok, 148 araç, 22 önek.",
-     "`%s` (bu eklentinin bağlantısı, Claude dizin profili), auth yok, %d araç, 20 önek; tam uçtaki %s bu "
-     "profilde yoktur." % (MCP_URL, DIZIN_ARAC, DIZIN_DISI)),
-    ("`tr_` 26 (bölüm 7)", "`tr_` 25 (bölüm 7; `tr_resmi_gazete_ek_sayfa` dizinde yok)"),
-    (", `tkgm_` 17 (tapu-kadastro, madde 16), `hesap_` 5 (avukatlık asgari ücreti, yargı harcı, gider avansı, faiz "
-     "dökümü, kıdem ve ihbar tazminatı); artı `status` ve Arthur Masası'nın `al_masasi`, `al_masada_basla`, "
+    ("`https://arthurlegal-mcp.fly.dev/mcp`, auth yok.",
+     "`%s` (bu eklentinin bağlantısı, Claude dizin profili), auth yok, %d araç; tam uçtaki %s bu profilde yoktur."
+     % (MCP_URL, DIZIN_ARAC, DIZIN_DISI)),
+    (", `tkgm_` (tapu-kadastro), `hesap_`; ayrıca `status` ve Arthur Masası'nın `al_masasi`, `al_masada_basla`, "
      "`al_masaya_yaz` araçları (`al_dosya`'yı masa kendisi çağırır).",
-     "; artı `status` ve Arthur Masası'nın `al_masasi` aracı (dizinde masa cevabı sohbette kalır)."),
-    ("hesabında tutarı ve oranı kendin hesaplama: `hesap_kalemleri` (işlem menüsü), `hesap_vekalet_ucreti`, "
-     "`hesap_yargi_harci`, `hesap_faiz`, `hesap_iscilik_alacagi` araçlarını kullan ve aracın tazelik satırını "
-     "(kaynak Resmî Gazete tarih ve sayısı, son kontrol) cevapta aynen yaz; durum `guncel` değilse toplamı kesin "
-     "sonuç gibi sunma.",
-     "hesabında tutarı ve oranı kendin hesaplama. Hesap kartları (`hesap_` araçları) bu eklentinin bağlantısında "
-     "yoktur: Arthur masaüstü kurulumu varsa yerel `arthurlegal-yerel` sunucusundaki `hesap_kalemleri` "
-     "(işlem menüsü), `hesap_vekalet_ucreti`, `hesap_yargi_harci`, `hesap_faiz`, `hesap_iscilik_alacagi` "
-     "araçlarını kullan ve aracın tazelik satırını (kaynak Resmî Gazete tarih ve sayısı, son kontrol) cevapta aynen "
-     "yaz; durum `guncel` değilse toplamı kesin sonuç gibi sunma. Yerel sunucu yoksa toplam verme; "
-     "`UYARI: veri çekilemedi, teyidiniz gerekli: https://www.barobirlik.org.tr/` (avukatlık ücreti) ya da "
-     "`UYARI: veri çekilemedi, teyidiniz gerekli: https://www.resmigazete.gov.tr/` (harç, faiz, tavan) yaz."),
+     "; ayrıca `status` ve Arthur Masası'nın `al_masasi` aracı (dizinde masa cevabı sohbette kalır)."),
+    ("`hesap_kalemleri` (işlem menüsü), `hesap_vekalet_ucreti`, `hesap_yargi_harci`, `hesap_faiz`, "
+     "`hesap_iscilik_alacagi` kullanılır ve aracın tazelik satırı (kaynak Resmî Gazete tarih ve sayısı, son kontrol) "
+     "cevaba aynen yazılır; durum `guncel` değilse toplam kesin sonuç gibi sunulmaz.",
+     "hesap kartları (`hesap_` araçları) bu eklentinin bağlantısında yoktur: Arthur masaüstü kurulumu varsa yerel "
+     "`arthurlegal-yerel` sunucusundaki `hesap_kalemleri` (işlem menüsü), `hesap_vekalet_ucreti`, "
+     "`hesap_yargi_harci`, `hesap_faiz`, `hesap_iscilik_alacagi` kullanılır ve aracın tazelik satırı (kaynak Resmî "
+     "Gazete tarih ve sayısı, son kontrol) cevaba aynen yazılır; durum `guncel` değilse toplam kesin sonuç gibi "
+     "sunulmaz. Yerel sunucu yoksa toplam verilmez; `UYARI: veri çekilemedi, teyidiniz gerekli: "
+     "https://www.barobirlik.org.tr/` (avukatlık ücreti) ya da `UYARI: veri çekilemedi, teyidiniz gerekli: "
+     "https://www.resmigazete.gov.tr/` (harç, faiz, tavan) yazılır."),
     ("(hesap için önce `hesap_vekalet_ucreti`)",
      "(masaüstü kurulumunda hesap için önce yerel `hesap_vekalet_ucreti`)"),
-    ("`tr_resmi_gazete_ek_sayfa` (`url`, `sayfa`: ek PDF'inin tek sayfası, tarife ve cetveller için; taranmış sayfa "
-     "görüntü döner)",
-     "`tr_resmi_gazete_ek_sayfa` (`url`, `sayfa`: ek PDF'inin tek sayfası, tarife ve cetveller için; taranmış sayfa "
-     "görüntü döner; yalnız masaüstü kurulumunun yerel sunucusunda, bu eklentide yoktur: ekin bağlantısını ver, "
-     "içeriğini yazma)"),
-    ("16. `tkgm_`: ",
-     "16. `tkgm_` (bu eklentinin bağlantısında yoktur; yalnız masaüstü kurulumunda, en baştaki eklenti farklarının "
-     "4. maddesine göre): "),
+    ("taranmış sayfa görüntü olarak döner ve tutar o görüntüden okunur.",
+     "taranmış sayfa görüntü olarak döner ve tutar o görüntüden okunur. Bu araç yalnız masaüstü kurulumunun yerel "
+     "sunucusundadır, bu eklentide yoktur: ekin bağlantısını ver, içeriğini yazma."),
+    ("`tkgm_*` (Claude Desktop yerel kurulumunda aynı adlar öneksiz)",
+     "`tkgm_*` (bu eklentinin bağlantısında yoktur; yalnız masaüstü kurulumunda, en baştaki eklenti farklarının 4. "
+     "maddesine göre)"),
 ]
 
 
@@ -278,7 +275,7 @@ Talimat claude.ai Project için yazıldığından bu eklentideki farklar şunlar
    `${{CLAUDE_PLUGIN_ROOT}}/references/firm-profile.md` dosyasındadır. Okumadığın dosyanın içeriğini varsayma.
 2. Metinde geçen `~/.claude/plugins/config/...` yolları bu eklentide yoktur; büro bilgisi büro profilindedir. Profil
    doldurulmamışsa varsayım yapma, eksik bilgiyi kullanıcıya sor.
-3. Araştırma araçları (`tr_`, `az_`, `eu_`, `uk_` ... önekli) ve `status` eklentinin Arthur MCP bağlantısından
+3. Araştırma araçları (`tr_`, `de_`, `it_`, `us_` ... önekli) ve `status` eklentinin Arthur MCP bağlantısından
    gelir ({MCP_URL}). Bu bağlantı Claude dizin profilidir ({DIZIN_ARAC} araç); şu araçlar burada yoktur:
    {DIZIN_DISI}. Arthur masaüstü kurulumu varsa araştırma araçları da bunlar da yerel
    `arthurlegal-yerel` sunucusundan gelir; o durumda yerel sunucudakini kullan. Yerel sunucu yoksa aşağıdaki
