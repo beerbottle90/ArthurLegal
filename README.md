@@ -102,7 +102,7 @@ yaradığı yazar ve ilk kurulumda hiçbir kutu işaretli gelmez. En az bir pake
 |---|---|
 | **Hukuk Bürosu** | Avukatlar ve hukuk büroları |
 | **Kurumsal Asistan** | Şirket hukuk birimleri |
-| **Courthouse** | Hâkim ve kalem ([Courthouse sayfası](ArthurLegal-Courthouse-v1.2.10-Public-Release/)) |
+| **Courthouse** | Hâkim ve kalem ([Courthouse sayfası](ArthurLegal-Courthouse-v1.2.11-Public-Release/)) |
 | **Akademisyen** | Hukuk akademisyenleri |
 | **ArthurTapu** | Ada/parsel ya da yer adıyla canlı parsel bilgisi, kroki ve harç |
 | **ArthurMask** | Belgeleri yapay zekâya (Claude ya da ChatGPT) vermeden önce bu bilgisayarda maskeler (yaklaşık 1 GB indirilir). Hukuk Bürosu ya da Kurumsal ile birlikte seçilirse Windows'ta [UYAP Dashboard](#uyap) da gelir |
@@ -343,7 +343,7 @@ description under it, and nothing is ticked on a first installation. At least on
 |---|---|
 | **Law Firm** | Lawyers and law firms |
 | **Corporate Assistant** | In-house legal teams |
-| **Courthouse** | Judges and court clerks (Turkish procedure; [Courthouse page](ArthurLegal-Courthouse-v1.2.10-Public-Release/), in Turkish) |
+| **Courthouse** | Judges and court clerks (Turkish procedure; [Courthouse page](ArthurLegal-Courthouse-v1.2.11-Public-Release/), in Turkish) |
 | **Academician** | Legal academics |
 | **ArthurTapu** | Live Turkish land-registry parcels by block/parcel or place name, with sketch and fees |
 | **ArthurMask** | Masks documents on this computer before the AI (Claude or ChatGPT) sees them (about 1 GB download). Ticked together with Law Firm or Corporate, it also brings the [UYAP Dashboard](#uyap-en) on Windows |
@@ -630,14 +630,14 @@ full text, with the official sources of Germany, France, Italy, the United State
 
 | Profile | Current version | For | Scope |
 |---|---|---|---|
-| **Corporate Assistant** | **[v1.12.11](ArthurLegal-CorporateAssistant-v1.12.11-Public-Release/)** | In-house legal teams | 12 practice areas · 5 countries and the ECHR · 22 Turkish bodies · one MCP connector (with the land registry) · 104 knowledge files · ArthurMask local privacy gate |
-| **Law Firm Assistant** | **[v1.12.12](ArthurLegal-Law-Firm-v1.12.12-Public-Release/)** | Law firms, 0 to 30 staff | 16 practice areas · 5 countries and the ECHR · 22 Turkish bodies · one MCP connector (with the land registry) · 129 knowledge files · ArthurMask local privacy gate |
-| Academician | [v1.1.11](ArthurLegal-Academician-v1.1.11-Public-Release/) | Legal academics | Publication strategy, journal selection, associate-professorship track, ethics board · installer module (Windows, macOS) |
-| **Courthouse** | **[v1.2.10](ArthurLegal-Courthouse-v1.2.10-Public-Release/)** | Judges and court clerks | 12 plugins, 56 skills · 10 court-type profiles · 7 reminder watchers · neutral drafts for the judge or panel to approve · installer module (Windows, macOS) · ArthurMask local privacy gate |
+| **Corporate Assistant** | **[v1.12.12](ArthurLegal-CorporateAssistant-v1.12.12-Public-Release/)** | In-house legal teams | 12 practice areas · 5 countries and the ECHR · 22 Turkish bodies · one MCP connector (with the land registry) · 104 knowledge files · ArthurMask local privacy gate |
+| **Law Firm Assistant** | **[v1.12.13](ArthurLegal-Law-Firm-v1.12.13-Public-Release/)** | Law firms, 0 to 30 staff | 16 practice areas · 5 countries and the ECHR · 22 Turkish bodies · one MCP connector (with the land registry) · 129 knowledge files · ArthurMask local privacy gate |
+| Academician | [v1.1.12](ArthurLegal-Academician-v1.1.12-Public-Release/) | Legal academics | Publication strategy, journal selection, associate-professorship track, ethics board · installer module (Windows, macOS) |
+| **Courthouse** | **[v1.2.11](ArthurLegal-Courthouse-v1.2.11-Public-Release/)** | Judges and court clerks | 12 plugins, 56 skills · 10 court-type profiles · 7 reminder watchers · neutral drafts for the judge or panel to approve · installer module (Windows, macOS) · ArthurMask local privacy gate |
 
 <h3 id="courthouse">Courthouse</h3>
 
-Hâkim ve kalem için paket; güncel sürüm **[Courthouse v1.2.10](ArthurLegal-Courthouse-v1.2.10-Public-Release/)** (Türkçe sayfa). · Package for judges and court clerks; current version **[Courthouse v1.2.10](ArthurLegal-Courthouse-v1.2.10-Public-Release/)** (page in Turkish). Bu bölümün bağlantısı sürüm değişse de aynı kalır: https://github.com/beerbottle90/ArthurLegal#courthouse
+Hâkim ve kalem için paket; güncel sürüm **[Courthouse v1.2.11](ArthurLegal-Courthouse-v1.2.11-Public-Release/)** (Türkçe sayfa). · Package for judges and court clerks; current version **[Courthouse v1.2.11](ArthurLegal-Courthouse-v1.2.11-Public-Release/)** (page in Turkish). Bu bölümün bağlantısı sürüm değişse de aynı kalır: https://github.com/beerbottle90/ArthurLegal#courthouse
 
 The two flagship packages (Corporate, Law Firm) are multi-jurisdictional. The
 Academician and Courthouse packages are built around Turkish academic-promotion
@@ -820,6 +820,64 @@ same as a working source.
 
 Plus `references/MCP-ROADMAP.md` — an evidence-based ranking of which jurisdictions
 justify building an MCP server, and which already have a good enough public API.
+
+<a id="setup-371"></a>
+
+## Setup 3.7.1: only sources that bring the text, usage counts with no identity (2026-12-12)
+
+**Sources.** The source list is simpler: tools that did not bring the full text were removed. Arthur gives access to
+legislation and/or case law in 5 countries (Türkiye, Germany, France, Italy, US federal) and to ECtHR judgments, and
+reads the full text of decisions of 22 Turkish public bodies. If you ask about a removed source, Arthur says it does
+not read it and gives the official page with the `UYARI` line; a German statute article comes from
+gesetze-im-internet.de, or from dejure.org if the official site does not connect.
+
+**Usage counts.** The Arthur server counts daily totals of sessions and tool calls; Arthur on your computer reports at
+most twice a day only its operating system and version. No search text, tool input, IP address, install number or
+identity is recorded. To turn it off, add `"kullanim_sayimi": false` to `ayar.json` in the install folder
+([Your data](docs/your-data.md)).
+
+**Memory.** Fixed: the first section of a Kurallar file split into sections (rules for every task) now loads first
+at the start of a chat.
+
+**Packages.** Law Firm 1.12.13, Corporate Assistant 1.12.12, Courthouse 1.2.11, Academician 1.1.12, Professional and
+Personal 1.0.3. The Law Firm, Corporate Assistant and Academician system instructions changed (removed tools and their
+official routes), so paste them again in a manual Claude.ai Projects install; in Courthouse, Professional and Personal
+only the version lines changed. Earlier versions are in `arsiv/`. Plugins: Claude 1.12.49, ChatGPT 1.12.41.
+
+Desk 3.7.1. How it arrives: the updater installs 3.7.1 on Windows and on a Mac by itself; installed packages stay the
+same and the update asks nothing; the change applies after Claude Desktop is restarted.
+
+**Türkçe:** Kaynak listesi sadeleşti: tam metni getirmeyen araçlar kaldırıldı. Arthur 5 ülkede mevzuat ve/veya
+içtihada (Türkiye, Almanya, Fransa, İtalya, ABD federal) ve AİHM kararlarına erişir, 22 Türk kurumunun kararını tam
+metin okur. Kaldırılan bir kaynak sorulursa Arthur onu okumadığını söyler ve `UYARI` satırıyla resmî sayfayı verir;
+Alman kanun maddesi gesetze-im-internet.de'den, resmî site bağlanmazsa dejure.org'dan gelir. Kimliksiz kullanım
+sayısı: Arthur sunucusu günlük oturum ve araç çağrısı toplamlarını sayar; bilgisayarınızdaki Arthur günde en çok iki
+kez yalnız işletim sistemini ve sürümünü bildirir. Arama metni, araç girdisi, IP adresi, kurulum numarası ya da kimlik
+yazılmaz; kapatmak için kurulum klasöründeki `ayar.json` dosyasına `"kullanim_sayimi": false` ekleyin
+([Verileriniz](docs/verileriniz.md)). Düzeltildi: Hafıza'da bölümlere ayrılmış Kurallar dosyasının ilk bölümü (her
+işte geçerli kurallar) sohbet başında önce yüklenir. Paketler: Hukuk Bürosu 1.12.13, Kurumsal 1.12.12, Courthouse
+1.2.11, Akademisyen 1.1.12, Profesyonel ve Bireysel 1.0.3; Hukuk Bürosu, Kurumsal ve Akademisyen sistem talimatları
+değişti (kaldırılan araçlar ve resmî yolları), elle Claude.ai Projects kurulumunda yeniden yapıştırın; Courthouse,
+Profesyonel ve Bireysel'de yalnız sürüm satırları değişti. Önceki sürümler `arsiv/` klasöründe. Eklentiler: Claude
+1.12.49, ChatGPT 1.12.41. Masa 3.7.1. Güncelleyici 3.7.1 sürümünü Windows'ta ve Mac'te kendisi kurar; paketleriniz
+aynı kalır, güncelleme soru sormaz; değişiklik Claude Desktop yeniden açılınca geçerli olur.
+
+**Azərbaycanca:** Mənbə siyahısı sadələşdi: tam mətni gətirməyən alətlər çıxarıldı. Arthur 5 ölkədə qanunvericilik
+və/və ya məhkəmə təcrübəsinə (Türkiyə, Almaniya, Fransa, İtaliya, ABŞ federal) və AİHM qərarlarına çıxış verir, 22
+Türk qurumunun qərarlarını tam mətnlə oxuyur. Çıxarılan mənbə soruşulsa, Arthur onu oxumadığını deyir və `UYARI`
+sətri ilə rəsmi səhifəni verir; Almaniya qanununun maddəsi gesetze-im-internet.de saytından, rəsmi sayt
+qoşulmasa dejure.org saytından gəlir. Kimliksiz istifadə sayı: Arthur serveri gündəlik sessiya və alət çağırışı
+ümumi saylarını sayır; kompüterinizdəki Arthur gündə ən çox iki dəfə yalnız əməliyyat sistemini və versiyasını
+bildirir. Axtarış mətni, alət girişi, IP ünvanı, quraşdırma nömrəsi və ya kimlik qeydə alınmır; söndürmək üçün
+quraşdırma qovluğundakı `ayar.json` faylına `"kullanim_sayimi": false` əlavə edin
+([Məlumatlarınız](docs/melumatlariniz.md)). Düzəldildi: Yaddaşda bölmələrə ayrılmış Kurallar faylının ilk bölməsi
+(hər işdə keçərli qaydalar) söhbətin əvvəlində birinci yüklənir. Paketlər: Hüquq Bürosu 1.12.13, Korporativ 1.12.12,
+Courthouse 1.2.11, Akademik 1.1.12, Peşəkar və Fərdi 1.0.3; Hüquq Bürosu, Korporativ və Akademik sistem təlimatları
+dəyişdi (çıxarılan alətlər və rəsmi yolları), əl ilə Claude.ai Projects quraşdırmasında yenidən yapışdırın;
+Courthouse, Peşəkar və Fərdi paketlərində yalnız versiya sətirləri dəyişdi. Əvvəlki versiyalar `arsiv/`
+qovluğundadır. Plaginlər: Claude 1.12.49, ChatGPT 1.12.41. Masa 3.7.1. Yeniləyici 3.7.1 versiyasını Windows və Mac
+üzərində özü quraşdırır; paketləriniz eyni qalır, yeniləmə sual vermir; dəyişiklik Claude Desktop yenidən açılanda
+qüvvəyə minir.
 
 <a id="setup-370"></a>
 

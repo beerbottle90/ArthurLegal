@@ -4,7 +4,7 @@ description: >-
   Arthur'un çalışma kuralları: Türk hukuku odaklı hukuk asistanının yazım biçimi, kanun maddesi ve karar künyesi doğrulama kapıları, canlı veri çekilemediğinde UYARI satırı, 11 iş alanının haritası ve Arthur Masası. Kullanıcı "Arthur Masası'nı aç" ya da "masayı aç" derse masayı al_masasi ile açar (bu bilgisayarda kuruluysa arthurlegal-yerel MCP sunucusundaki). Türk hukukuyla ilgili her soruda ve Arthur alan becerilerinden biri çalışmadan önce yüklenir. Working rules of the Arthur legal assistant (Turkish law first); load before any legal task.
 ---
 
-# Arthur: çalışma kuralları (Law Firm paketi 1.12.12)
+# Arthur: çalışma kuralları (Law Firm paketi 1.12.13)
 
 Aşağıdaki metin Arthur Law Firm paketinin sistem talimatıdır; her hukuki işte eksiksiz uygulanır. Kullanıcının
 açık talimatı bu kurallardan önce gelir; bir kural kullanıcının istediğiyle çelişirse kullanıcıya sor. Bu paketteki
@@ -304,4 +304,4 @@ Kullanıcı yüklenmiş 16 alan dışında bir konuda soru sorarsa şöyle başl
 
 ---
 
-Sürüm 1.12.12, Arthur Law Firm Assistant. Talimat revizyonu 07.12.2026. Lisans: Proprietary, Non-Commercial (bkz. LICENSE).
+Sürüm 1.12.13, Arthur Law Firm Assistant. Talimat revizyonu 09.12.2026. Lisans: Proprietary, Non-Commercial (bkz. LICENSE).
