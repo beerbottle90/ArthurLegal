@@ -612,8 +612,9 @@ skills in ChatGPT and refreshes them with every update. In ChatGPT the desk does
 **Multi-jurisdiction legal AI assistant packages that run in Claude Desktop and in the ChatGPT desktop app (one
 installer, Windows and Mac), opened as one panel inside the app: [Arthur Masası](#masa).** They also run as [Claude.ai Projects](https://claude.ai/projects):
 each package is a `SYSTEM_PROMPT.md` (Custom Instructions) plus a `knowledge/`
-folder, and reaches **28 jurisdictions** through **one primary MCP connector** (Türkiye plus five
-jurisdictions, the ECHR and the Turkish land registry, no auth), up to four optional ones, and a curated primary-source reference layer.
+folder. Through **one MCP connector** (no auth) they give **legislation and/or case-law access in 5 countries**
+(Türkiye, Germany, France, Italy, the United States) **and the ECHR**, full-text decisions of **22 Turkish public
+bodies**, and the Turkish land registry; see [Jurisdictional coverage](#jurisdictional-coverage).
 
 <img src="ArthurLegal-setup/varlik/banner-en.png" alt="Arthur logo" width="360">
 
@@ -622,16 +623,15 @@ jurisdictions, the ECHR and the Turkish land registry, no auth), up to four opti
 > Windows: double-click the downloaded file. macOS: open the DMG, drag ArthurMask to Applications, then allow it once under System Settings → Privacy & Security → Open Anyway. The Arthur installers (Windows and Mac) can also install it for you: tick ArthurMask on their module screen; installed that way, it also works in ChatGPT. Use it for any document that names a client, party, witness or employee; plain legal research questions do not need it. Guide: `ARTHUR-MASK.md` in the Law Firm, Corporate or Courthouse package.
 > **Türkçe:** [Windows kurulum dosyası](https://github.com/beerbottle90/ArthurLegal/releases/download/arthur-mask/ArthurMask-Kurulum.exe): inen dosyaya çift tıklayın. [macOS disk görüntüsü](https://github.com/beerbottle90/ArthurLegal/releases/download/arthur-mask/ArthurMask-Kurulum.dmg): ArthurMask'i Uygulamalar'a sürükleyin, ilk açılışta Gizlilik ve Güvenlik → Yine de Aç ile onaylayın; anlatım paketlerdeki `ARTHUR-MASK.md` dosyasında. Arthur kurulumunda ArthurMask'i işaretlerseniz ChatGPT'de de çalışır.
 
-Built for legal teams that work across borders: a contract governed by English
-law, arbitrated in Geneva, with an Azerbaijani counterparty and an EU data-transfer
-question is one workflow, not four.
+Built for lawyers in Türkiye whose matters cross borders: Turkish statutes, case law and regulators' decisions in
+full text, with the official sources of Germany, France, Italy, the United States and the ECHR in the same workflow.
 
 ## Packages — current versions
 
 | Profile | Current version | For | Scope |
 |---|---|---|---|
-| **Corporate Assistant** | **[v1.12.11](ArthurLegal-CorporateAssistant-v1.12.11-Public-Release/)** | In-house legal teams | 12 practice areas · 28 jurisdictions · one primary MCP connector (Türkiye + 5 jurisdictions + ECHR + land registry) · 104 knowledge files · ArthurMask local privacy gate |
-| **Law Firm Assistant** | **[v1.12.12](ArthurLegal-Law-Firm-v1.12.12-Public-Release/)** | Law firms, 0 to 30 staff | 16 practice areas · 28 jurisdictions · one primary MCP connector (Türkiye + 5 jurisdictions + ECHR + land registry) · 129 knowledge files · ArthurMask local privacy gate |
+| **Corporate Assistant** | **[v1.12.11](ArthurLegal-CorporateAssistant-v1.12.11-Public-Release/)** | In-house legal teams | 12 practice areas · 5 countries and the ECHR · 22 Turkish bodies · one MCP connector (with the land registry) · 104 knowledge files · ArthurMask local privacy gate |
+| **Law Firm Assistant** | **[v1.12.12](ArthurLegal-Law-Firm-v1.12.12-Public-Release/)** | Law firms, 0 to 30 staff | 16 practice areas · 5 countries and the ECHR · 22 Turkish bodies · one MCP connector (with the land registry) · 129 knowledge files · ArthurMask local privacy gate |
 | Academician | [v1.1.11](ArthurLegal-Academician-v1.1.11-Public-Release/) | Legal academics | Publication strategy, journal selection, associate-professorship track, ethics board · installer module (Windows, macOS) |
 | **Courthouse** | **[v1.2.10](ArthurLegal-Courthouse-v1.2.10-Public-Release/)** | Judges and court clerks | 12 plugins, 56 skills · 10 court-type profiles · 7 reminder watchers · neutral drafts for the judge or panel to approve · installer module (Windows, macOS) · ArthurMask local privacy gate |
 
@@ -755,29 +755,26 @@ Coverage is real but **not uniform in depth** — the packages state which tier 
 source sits in, and the assistant flags reduced coverage in its output rather
 than filling the gap with recalled text.
 
-**28 jurisdictions** = the original 14 — 12 national (🇹🇷 TR · 🇨🇭 CH · 🇺🇸 US · 🇦🇿 AZ ·
-🇬🇧 UK · 🇩🇪 DE · 🇫🇷 FR · 🇮🇹 IT · 🇯🇵 JP · 🇷🇺 RU · 🇨🇳 CN · 🇷🇸 RS) + 2 supranational legal
-orders (🇪🇺 EU/CJEU · ECHR) — plus 8 added in v1.5.0 (🇦🇪 UAE · 🇨🇿 Czechia · 🇬🇪 Georgia ·
-🇮🇱 Israel · Central Asia 🇰🇿 KZ + 🇺🇿 UZ · 🇷🇴 Romania · 🇺🇦 Ukraine · 🇬🇷 Greece; reference
-guides in `knowledge/references/`) and 6 added in v1.6.0 (🇳🇱 NL · 🇵🇱 PL · 🇦🇹 AT · 🇮🇪 IE ·
-🇫🇮 FI · 🇪🇸 ES).
+**Legislation and/or case-law access in 5 countries and the ECHR; full-text decisions of 22 Turkish public bodies**
+(checked on 11 December 2026 on both endpoints, one search and one full text each):
 
-| Tier | Jurisdictions | How it is reached |
-|---|---|---|
-| **Primary-source MCP** — verbatim norm text and case law | 🇹🇷 Türkiye · 🇨🇭 Switzerland · 🇺🇸 United States *(federal legislation; case law via CourtListener)* · 🇩🇪 Germany · 🇫🇷 France · 🇮🇹 Italy *(legislation)* · 🇮🇪 Ireland · ECHR | **[Arthur MCP](https://github.com/beerbottle90/arthurlegal-mcp)** — Türkiye (`tr_`: courts, legislation with gerekçe, Official Gazette, eight regulators, semantic archive) plus five jurisdictions and the ECHR behind one connector, 102 tools, jurisdiction-prefixed, no auth · **OpenCaseLaw.ch** (over 1 million decisions, 42 tools) · **CourtListener** (Free Law Project — US federal and state case law, PACER, citation verification) · **Fedlex** (Swiss federal legislation) · **TR Legal MCP** (optional; only ECHR, KİK, Sayıştay, Reklam Kurulu, KDK, TBB, HSK) |
-| **Legislation via WebFetch** — no extra connector | 🇵🇱 Poland · 🇳🇱 Netherlands *(legislation)* · 🇷🇺 Russia · 🇨🇳 China · 🇷🇸 Serbia | Official gazette and legislation portals |
-| **Cross-cutting corpora** — precedent, doctrine, screening | 107 countries (signed contracts) · 10 open-access scholarship indexes · official sanctions lists (OFAC, EU, UK OFSI, UN) | **Arthur MCP** (`contracts_`, `scholar_`) · **official sanctions lists** (WebFetch, no key) |
+| Where | What Arthur MCP reads from the official source |
+|---|---|
+| 🇹🇷 Türkiye | All legislation types (statute to communiqué, repealed included, with gerekçe), the Official Gazette, Yargıtay, Danıştay, regional and first-instance courts, the Constitutional Court and the Court of Jurisdictional Disputes |
+| 🇹🇷 22 Turkish bodies | Competition Authority, EPDK, SPK, BDDK, KVKK, BTK, GİB tax rulings, Insurance Arbitration Commission, TİHEK, TBB Disciplinary Board, RTÜK, Court of Accounts, YSK, Public Servants Ethics Board, HSK, Turkish translations of ECtHR judgments, ÇSGB collective agreement opinions, TBMM, TİTCK medicine and cosmetics lists, Advertising Board, BEDK, TFF (Arbitration Board, PFDK, AFDK) |
+| 🇩🇪 Germany | Federal court decisions (NeuRIS) and Bundestag papers (DIP). For a statutory provision Arthur gives the official page (gesetze-im-internet.de, else dejure.org) |
+| 🇫🇷 France | Codes in force and Constitutional Council decisions |
+| 🇮🇹 Italy | Legislation (Normattiva) |
+| 🇺🇸 United States | Federal statutes (United States Code) and the Federal Register |
+| ECHR | Judgments and decisions (HUDOC) |
+| Sports bodies abroad | CAS and FIBA BAT decisions, read from the body's own page |
 
-Türkiye currently has the deepest coverage: inside Arthur MCP under the `tr_`
-prefix — courts, legislation, Official Gazette, eight regulators and a semantic archive
-of regulator decisions (current size: `status`) — plus the largest share of the reference layer.
-Switzerland (over 1 million decisions and Fedlex legislation, through OpenCaseLaw.ch and Fedlex) follows. Germany,
-France, Italy, Ireland, the United States and the ECHR are also reached through Arthur MCP, whose `status` tool reports
-each one's index coverage; a statute outside that range is not found, and the search returns its nearest neighbour
-rather than saying so. Azerbaijan, Austria, Spain, Finland, the UK, the EU and CJEU, Japan, Kazakhstan, Netherlands case
-law, Czechia, Poland, Israel and the Swiss citation tool were taken out of Arthur MCP because they did not reliably bring
-the full text, or a search by question did not find the governing law; their code stays in the repository and a source
-returns only after it passes that test again.
+Türkiye has the deepest coverage. A source that does not reliably bring the full text, or whose search by question
+does not find the governing law, is out of Arthur MCP: Azerbaijan, Austria, Spain, Finland, Ireland, the UK, the EU and
+CJEU, Japan, Kazakhstan, the Netherlands, Czechia, Poland, Israel, Switzerland's citation tool, German statutes, doctrine,
+contract precedents and LEI were taken out between 9 and 11 December 2026; their code stays in the repository and a
+source returns only after it passes that test again. Optional third-party connectors (OpenCaseLaw.ch, CourtListener,
+Fedlex) can be added in Claude; they are not part of Arthur and not counted above.
 
 ## v1.6.0 — Source audit: 7 broken sources fixed, 6 new jurisdictions (2026-08-30)
 

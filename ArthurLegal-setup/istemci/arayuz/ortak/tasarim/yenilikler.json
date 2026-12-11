@@ -1,13 +1,13 @@
 {
  "3.7.1": {
   "tr": [
-   "Düzeltildi: kaynak listesi sadeleşti; yalnız metni getiren kaynaklar kaldı, masa 27 kurumu okur. Kaldırılan bir kaynak sorulursa Arthur onu okumadığını söyler."
+   "Düzeltildi: kaynak listesi sadeleşti; yalnız metni getiren kaynaklar kaldı. Arthur 5 ülkede mevzuat ve/veya içtihada (Türkiye, Almanya, Fransa, İtalya, ABD) ve AİHM kararlarına erişir, 22 Türk kurumunun kararını tam metin okur. Kaldırılan bir kaynak sorulursa Arthur onu okumadığını söyler."
   ],
   "az": [
-   "Düzəldildi: mənbə siyahısı sadələşdi; yalnız mətni gətirən mənbələr qaldı, masa 27 qurumu oxuyur. Çıxarılan mənbə soruşulsa, Arthur onu oxumadığını deyir."
+   "Düzəldildi: mənbə siyahısı sadələşdi; yalnız mətni gətirən mənbələr qaldı. Arthur 5 ölkədə qanunvericilik və/və ya məhkəmə təcrübəsinə (Türkiyə, Almaniya, Fransa, İtaliya, ABŞ) və AİHM qərarlarına çıxış verir, 22 Türk qurumunun qərarlarını tam mətnlə oxuyur. Çıxarılan mənbə soruşulsa, Arthur onu oxumadığını deyir."
   ],
   "en": [
-   "Fixed: the source list is simpler; only sources that bring the text remain, and the desk reads 27 institutions. If you ask about a removed source, Arthur says it does not read it."
+   "Fixed: the source list is simpler; only sources that bring the text remain. Arthur gives access to legislation and/or case law in 5 countries (Türkiye, Germany, France, Italy, US federal) and to ECtHR judgments, and reads the full text of decisions of 22 Turkish public bodies. If you ask about a removed source, Arthur says it does not read it."
   ]
  },
  "3.7.0": {
