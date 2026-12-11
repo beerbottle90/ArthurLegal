@@ -51,8 +51,9 @@ EKLENTI_KAPSAM_UZUN_EN = ("Türkiye, Germany (case law), France, Italy and Unite
 # Dizin profilinin araç sayısı ve tam uçta olup dizinde olmayan araçlar (arthurlegal-mcp server.py
 # DIRECTORY_EXCLUDED_PREFIXES, DIRECTORY_EXCLUDED_TOOLS, build_directory). 09.12.2026 canlı: tam uç 160, dizin 134; T099
 # 13 aracı kaldırır (147, 121), T101 `it_search_articles`'ı ekler: tam uç 148, dizin 122. Toplu dağıtım
-# sonrası (T103, T105; arthurlegal-mcp#164): tam uç 102, dizin 76.
-DIZIN_ARAC = 76
+# sonrası (T103, T105; arthurlegal-mcp#164): tam uç 102, dizin 76. A171 kapanışı ve v3.7.1 sonrası 12.12.2026
+# canlı (arthurlegal-mcp gh-27a0f14): tam uç 73, dizin 47.
+DIZIN_ARAC = 47
 DIZIN_DISI = "`tkgm_`, `hesap_`, `tr_resmi_gazete_ek_sayfa`, `al_masada_basla`, `al_masaya_yaz` ve `al_dosya`"
 
 # Ana beceri Law Firm SYSTEM_PROMPT'undan üretilir; talimat tam uç (/mcp) için yazılmıştır. Eklenti dizin profiline

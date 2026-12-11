@@ -1,0 +1,24 @@
+# VERSION
+
+**Paket:** Arthur Personal (Bireysel)
+**Sürüm:** 1.0.3
+**Tarih:** 2026-12-12
+**Hedef ortam:** Claude.ai Projects (web) ve Claude Desktop
+**Lisans:** bkz. `LICENSE`
+
+---
+
+## İçerik sayımı
+
+| Bileşen | Adet |
+|---|---|
+| Referans | 15 |
+| Profil dosyası | 1 (`bireysel-profili.md`) |
+
+## Dil
+
+Kullanıcıya dönük metinler üç dilli (TR, AZ, EN); cevap kullanıcının yazdığı dilde. Kurulum: `KURULUM.md` (TR, AZ) ve `INSTALLATION.md` (EN).
+
+## MCP bağlayıcıları
+
+Arthur MCP (`tr_` Türkiye mevzuatı, içtihadı, Resmî Gazete, kurum kararları; auth yok) · ArthurTapu (isteğe bağlı)
