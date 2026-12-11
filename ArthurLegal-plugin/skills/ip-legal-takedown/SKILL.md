@@ -225,8 +225,8 @@ Kullanıcı avukat değilse: "Bu adım lisanslı mesleki muhakeme ister (Av.K. m
 
 ## Yabancı platform ve AB
 
-- **AB:** çevrim içi platformlarda bildirim ve işlem usulü — `eu_get_document_text(celex="32022R2065")` (Dijital Hizmetler Tüzüğü; bildirim ve işlem, şikâyet sistemi hükümlerini metinden oku); içerik paylaşım platformlarının telif sorumluluğu — `eu_get_document_text(celex="32019L0790")` (Dijital Tek Pazarda Telif Direktifi; ilgili madde ve üye devlet iç hukuku). Kuralı ezberden yazma; metinden alıntıla.
-- **Diğer ülkeler:** Arthur'da kaynak varsa ilgili önekle ara (`uk_`, `de_`, `nl_`…); yoksa "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+- **AB:** çevrim içi platformlarda bildirim ve işlem usulü — CELEX `32022R2065`, CELLAR üç adımı (Dijital Hizmetler Tüzüğü; bildirim ve işlem, şikâyet sistemi hükümlerini metinden oku); içerik paylaşım platformlarının telif sorumluluğu — CELEX `32019L0790`, CELLAR üç adımı (Dijital Tek Pazarda Telif Direktifi; ilgili madde ve üye devlet iç hukuku). Kuralı ezberden yazma; metinden alıntıla.
+- **Diğer ülkeler:** Arthur'da araç varsa ilgili önekle ara (`de_`, `fr_`, `it_`…), yoksa ülke rehberindeki WebFetch yolu (Birleşik Krallık, Hollanda); o da yoksa "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
 ## Karar duruşu
 

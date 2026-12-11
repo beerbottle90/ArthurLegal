@@ -1,12 +1,9 @@
 # Finlandiya Hukuku — Kullanım Rehberi (Finlex açık veri API'si)
 
-> ✅ **Bu yargı çevresi için artık custom MCP server VAR (v1.6.0):**
-> **Arthur MCP'nin `fi_` araçları** (kurulumla gelir) → `../arthurlegal/references/fi-finlex-mcp-rehberi.md`. **Önce onu kullan** —
-> arama, atıf sözleşmesi ve statü disiplini orada hazırdır.
->
-> Bu dosya **web erişimi yedeğidir**: Arthur MCP yanıt vermezse kullanılır.
-> Yedek yol daha dar ve kırılgandır — buradan üretilen atıfa
-> **`(MCP kullanılmadı)`** kaydını düş.
+> ⛔ **10.12.2026'dan beri Arthur MCP'de Finlandiya aracı yok** (araçlar kaldırıldı, T105, A150; dönüş şartı A137):
+> `../arthurlegal/references/fi-finlex-mcp-rehberi.md`. Bu dosya artık tek yoldur (web erişimi); buradan üretilen atıfa
+> **`(MCP kullanılmadı)`** kaydını düş. Metin yolu Finlex açık veri API'sidir (aşağıda); UYARI satırındaki adres avukatın tarayıcıda açacağı giriş sayfasıdır. Metin gelmezse
+> `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.finlex.fi/` satırını aynen yaz, metni model bilgisinden yazma.
 
 > **Erişim tipi:** web erişimi (GET) — auth yok, API anahtarı yok
 > **Durum:** ✅ **Akoma Ntoso XML REST API** — mevzuat + içtihat + otorite düzenlemeleri
@@ -23,7 +20,7 @@
 | **opendata.finlex.fi** | Akoma Ntoso REST API — kanun, içtihat, TES | ✅ 200 |
 | Swagger | `https://opendata.finlex.fi/swagger-ui/index.html` | ✅ 200 |
 | OpenAPI şeması | `https://opendata.finlex.fi/v3/api-docs` | ✅ (⚠️ **gzip** — `--compressed` gerekir) |
-| finlex.fi / data.finlex.fi | Web arayüzü | ✅ 200 |
+| `https://www.finlex.fi/` (data.finlex.fi) | Web arayüzü; UYARI satırındaki giriş sayfası | ✅ 200 |
 | EUR-Lex CELLAR | AB-türevli FI mevzuatı (FIN) | ✅ |
 
 > ⚠️ `opendata.finlex.fi/` **kök adresi 403** verir — bu normaldir, alt yollar çalışır.

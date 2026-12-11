@@ -112,7 +112,7 @@ Profildeki `## Outputs` üst başlığını ekle (role göre değişir).
 
 Her atfı kaynağıyla etiketle; etiketleri silme ya da birleştirme:
 - `[Arthur TR — <citation> — GG.AA.YYYY]` — `tr_` aracından birebir.
-- `[eu_ — CELEX <no>]`, `[uk_ — <citation>]` — yabancı rejim araçlarından.
+- `[EUR-Lex Cellar — CELEX:<no> — çekim: GG.AA.YYYY]`, `[UK Legislation — <citation> — GG.AA.YYYY]` — yabancı rejim kaynaklarından (web erişimi).
 - `[kullanıcı verdi]` — kullanıcının sağladığı metin.
 - `[model bilgisi — doğrula]` — araçla doğrulanamayan; tarih, eşik, yürürlük, Kurul kararı.
 - `[model bilgisi — doğrula-pinpoint]` — fıkra/bent numarası; en yüksek uydurma riski, her zaman birincil kaynakla kontrol.
@@ -123,8 +123,8 @@ Her atfı kaynağıyla etiketle; etiketleri silme ya da birleştirme:
 ## Yabancı rejimle karşılaştırma
 
 Yalnız haritada varsa ve araçla:
-- **GDPR:** `eu_search_eu_law(query="General Data Protection Regulation")` → CELEX 32016R0679; metin `eu_get_document_text(celex="32016R0679", offset=..., max_chars=...)` (~350.000 karakter; `next_offset` ile ilerle). Madde numarasını dönen metinden al.
-- **Birleşik Krallık:** `uk_search_legislation(title="Data Protection", year="2018", type="ukpga")`, `uk_get_section(year="2018", number="12", section="...")`; alıntıdan önce `uk_get_effects` ile güncelliği kontrol et.
+- **GDPR:** CELEX 32016R0679; metin CELLAR üç adımı (`eurlex-cellar-rehberi.md`), Arthur'da AB aracı yok. Madde numarasını dönen metinden al.
+- **Birleşik Krallık:** Data Protection Act 2018, legislation.gov.uk web erişimi `ukpga/2018/12/section/{no}` (`uk-legislation-rehberi.md`); alıntıdan önce aynı maddenin `/data.xml` yürürlük bilgisiyle güncelliği kontrol et.
 - **ABD (karşılaştırmalı not):** eyalet gizlilik yasaları için Arthur'da mevzuat kaynağı yok; yerel hukukçu görüşü al. Yalnız yapı benzetmesi yapılabilir (ör. "çoğu yeni eyalet yasası tek bir temel modelin varyantıdır; farkı çıkar") — kural olarak atıf yapma.
 
 ## Tartışmalı — içtihadı ve Kurul kararlarını kontrol et

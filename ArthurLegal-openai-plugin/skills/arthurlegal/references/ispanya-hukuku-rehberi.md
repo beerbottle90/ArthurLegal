@@ -1,12 +1,9 @@
 # İspanya Hukuku — Kullanım Rehberi (BOE açık veri yöntemi)
 
-> ✅ **Bu yargı çevresi için artık custom MCP server VAR (v1.6.0):**
-> **Arthur MCP'nin `es_` araçları** (kurulumla gelir) → `../arthurlegal/references/es-boe-mcp-rehberi.md`. **Önce onu kullan** —
-> arama, atıf sözleşmesi ve statü disiplini orada hazırdır.
->
-> Bu dosya **web erişimi yedeğidir**: Arthur MCP yanıt vermezse kullanılır.
-> Yedek yol daha dar ve kırılgandır — buradan üretilen atıfa
-> **`(MCP kullanılmadı)`** kaydını düş.
+> ⛔ **10.12.2026'dan beri Arthur MCP'de İspanya aracı yok** (araçlar kaldırıldı, T105, A150; dönüş şartı A137):
+> `../arthurlegal/references/es-boe-mcp-rehberi.md`. Bu dosya artık tek yoldur (web erişimi); buradan üretilen atıfa
+> **`(MCP kullanılmadı)`** kaydını düş. Metin gelmezse
+> `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.boe.es/` satırını aynen yaz, metni model bilgisinden yazma.
 
 > **Erişim tipi:** web erişimi (GET) — auth yok
 > **Durum:** ✅ Belge XML'i ve günlük fihrist web erişimi ile çalışıyor ·
@@ -77,8 +74,8 @@ Accept: application/xml          ← ZORUNLU
 > 2. AB-türevli konuysa **EUR-Lex CELLAR** `lang:SPA` ile al (konsolide AB metni); ya da
 > 3. Kullanıcıdan metni iste.
 >
-> 🔧 Konsolide ES metni Arthur MCP'de `es_get_act_text` ile alınır (değişiklikler işlenmiş,
-> yürürlükteki hâli); bu dosyadaki yollar yalnız MCP yanıt vermediğinde yedektir.
+> Konsolide metni getiren Arthur aracı yok (10.12.2026'da kaldırıldı); yukarıdaki üç yoldan biri kullanılır,
+> hiçbiri metni vermezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.boe.es/` yazılır.
 
 **Bilinen konsolide ID'ler (doğrulandı):**
 
@@ -125,4 +122,4 @@ Doğrulandı: `/20260828` → `<status><code>200</code></status>` + `<sumario>` 
 
 *Test: 30.08.2026 — `xml.php?id=BOE-A-2010-1792` ✅ · `sumario/20260828` ✅ ·
 `legislacion-consolidada` `Accept: application/xml` ile 200 ✅ ama başlıksız/json 400 ❌
-(web erişimi ile erişilemez; MCP'de `es_get_act_text`). Sürüm: v1.6.0 (yeni).*
+(web erişimi ile erişilemez). Sürüm: v1.6.0 (yeni).*

@@ -74,4 +74,4 @@ Onay: [ad soyad değil, unvan] — [tarih]
 - Maskelenmemiş belge kurum kuralları izin vermedikçe dış bir sisteme yüklenmez (`yargida-yapay-zeka-rehberi.md`).
 
 ---
-*Madde kontrolü (27.09.2026, Arthur MCP): AY m. 20, 141; KVKK m. 3, 4, 6, 28; 5395 s.K. m. 4; CMK m. 58, 80, 157, 182, 185, 232, 236; HMK m. 28, 297; TMK m. 184; 6284 s.K. m. 8; TCK m. 102, 103 (CMK m. 236/5-6'nın yollama yaptığı suçların başlıkları). AB: Regulation (EU) 2024/1689 recital 61, `eu_get_document_text` ile okundu.*
+*Madde kontrolü (27.09.2026, Arthur MCP): AY m. 20, 141; KVKK m. 3, 4, 6, 28; 5395 s.K. m. 4; CMK m. 58, 80, 157, 182, 185, 232, 236; HMK m. 28, 297; TMK m. 184; 6284 s.K. m. 8; TCK m. 102, 103 (CMK m. 236/5-6'nın yollama yaptığı suçların başlıkları). AB: Regulation (EU) 2024/1689 recital 61, o tarihteki Arthur AB aracıyla okundu; araç 10.12.2026'da kaldırıldı, yeniden kontrol CELLAR WebFetch ile yapılır, metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://eur-lex.europa.eu/`.*

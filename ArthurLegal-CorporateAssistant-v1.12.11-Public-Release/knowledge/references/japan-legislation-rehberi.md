@@ -1,10 +1,11 @@
 ﻿# Japonya Mevzuatı — Kullanım Rehberi (v1.7.0)
 
-> **Birincil yol Arthur MCP `jp_` araçlarıdır** (`jp_search_laws`, `jp_list_laws`, `jp_get_law`,
-> `jp_get_law_text`, `jp_get_article`; ayrıntı `japan-egov-api-rehberi.md`). Bu rehber İngilizce çeviri
-> (JLT), mahkeme kararı ve WebFetch yedeği içindir.
+> ⛔ **10.12.2026'dan beri Arthur MCP'de Japonya aracı yok** (araçlar kaldırıldı, T105, A150; dönüş şartı A137).
+> Tek yol e-Gov ve JLT WebFetch'tir (API şeması `japan-egov-api-rehberi.md`); bu rehber İngilizce çeviri (JLT),
+> mahkeme kararı ve WebFetch yolu içindir. Metin gelmezse
+> `UYARI: veri çekilemedi, teyidiniz gerekli: https://laws.e-gov.go.jp/` satırını aynen yaz.
 >
-> **Erişim tipi:** MCP (`jp_`) birincil; WebFetch (GET, e-Gov API v2, auth yok) yedek
+> **Erişim tipi:** WebFetch (GET, e-Gov API v2, auth yok)
 > **Auth:** Yok (e-Gov Digital Agency API — tamamen açık)
 > **Kapsam:** Tüm Japon ulusal mevzuatı; ~1.000 kanun İngilizce çeviri mevcut
 > **[ŞİRKET ADI] bağlamı:** Japon trading house karşı tarafları (Mitsui, Mitsubishi, JERA), LNG sözleşmeleri

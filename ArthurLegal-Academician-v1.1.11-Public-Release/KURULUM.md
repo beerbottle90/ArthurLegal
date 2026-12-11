@@ -82,8 +82,8 @@ Bağlayıcı yoksa asistan çalışır ama **atıf yapamaz** — her dayanağı
 Bu, kuralın gereğidir: çekilemeyen bilgi uydurulmak yerine işaretlenir; model yine de hata yapabilir.
 
 > **API anahtarı gerekmez.** Crossref, OpenAlex, Semantic Scholar, DOAJ, ORCID ve
-> HUDOC, WebFetch üzerinden anahtarsız kullanılır; AB hukuku (EUR-Lex) WebFetch ile değil,
-> Arthur MCP `eu_` araçlarıyla gelir. Bu paket hiçbir anahtar gömmez.
+> HUDOC, WebFetch üzerinden anahtarsız kullanılır; AB hukuku (EUR-Lex) WebFetch ile,
+> `eu-legislation-rehberi.md`'deki CELLAR adımlarıyla gelir; Arthur MCP'de AB aracı yok. Bu paket hiçbir anahtar gömmez.
 
 ## Adım 6 — Dene
 

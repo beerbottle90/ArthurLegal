@@ -17,7 +17,7 @@
 
 Akış:
 1. Soruyu bir kanunun kullanacağı İtalyanca terimlere çevir (ör. "risarcimento per fatto illecito", "diritto di recesso", "disdetta") ve `it_search_articles` ile ara; ilk sonuçların başlık ve kesitlerini oku. İlk ifade isabet etmezse ikinci ve üçüncü bir ifadeyle yeniden ara.
-2. `match_quality: "weak"` sonucu cevap diye sunma: başlık ve metni soruyla karşılaştır; cevap vermiyorsa "dizinde bu soruya madde bulunamadı" de ve başka sözcüklerle ara. Önce yanıttaki `notes` alanını oku: kuralı bir AB tüzüğünde olan soru (ör. GDPR m. 33 ve 34) için not `eu_` araçlarını gösterir.
+2. `match_quality: "weak"` sonucu cevap diye sunma: başlık ve metni soruyla karşılaştır; cevap vermiyorsa "dizinde bu soruya madde bulunamadı" de ve başka sözcüklerle ara. Önce yanıttaki `notes` alanını oku: kuralı bir AB tüzüğünde olan soru (ör. GDPR m. 33 ve 34) için not AB kaynağını gösterir; AB metni CELLAR üç adımıyla gelir (`eu-legislation-rehberi.md`).
 3. Seçilen maddeyi `it_get_article(urn)` ile aç ve cevabı yalnız bu metne dayandır. URN'yi kendin kurma; aramadan al. Kanunname maddelerinin URN'si onaylayan kararnamenin ek numarasını taşır (Codice civile m. 2043: `urn:nir:stato:regio.decreto:1942-03-16;262:2~art2043`).
 4. Atıfta aracın `citation` ve `source_url` alanlarını aynen kullan; `mode: "index"` ise derleme tarihini ve UYARI satırını yaz.
 5. Araç hata ya da `found: false` dönerse metni model bilgisinden yazma; aracın UYARI satırını ve bağlantısını aynen ver.
@@ -33,7 +33,7 @@ Akış:
 
 Arthur MCP bağlı değilse (araçlar görünmüyorsa) mevzuat için de aynı dört adım uygulanır, bağlantı https://www.normattiva.it/ olur.
 
-AB kaynaklı İtalyan yükümlülükleri (yönetmelik, direktif) için `eu_` araçları çalışır (`eu-legislation-rehberi.md`).
+AB kaynaklı İtalyan yükümlülükleri (yönetmelik, direktif) için Arthur'da AB aracı yok: CELLAR üç adımı (web erişimi, `eu-legislation-rehberi.md`).
 
 Aşağıdaki notlar bağlam içindir, kaynak değildir.
 

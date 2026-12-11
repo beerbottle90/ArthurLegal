@@ -295,7 +295,7 @@ class Bilgi:
             "`/eklenti:komut` biçimindeki bir komut istendiğinde `knowledge/skills/<eklenti>__skills.md` dosyasını "
             "`bolum=\"/<eklenti>:<komut>\"` ile getir ve oradaki adımları uygula.",
             "Metinde geçen `~/.claude/plugins/config/...` yolları bu kurulumda yoktur; " + self._profil_dosyasi(profil, h),
-            "Araştırma araçları (`tr_`, `az_`, `eu_`, `uk_` ... önekli) ve `status` bu `arthurlegal-yerel` sunucusundan "
+            "Araştırma araçları (`tr_`, `de_`, `it_`, `us_` ... önekli) ve `status` bu `arthurlegal-yerel` sunucusundan "
             "gelir. Aynı araçlar ayrıca claude.ai connector'ı olarak görünüyorsa bu sunucudakini kullan.",
             ("Tapu, parsel ve harç işlerinde `arthur-tapu` yerel araçlarını kullan; `tkgm_` önekli uzak araçları kullanma. "
              "Parseli `parsel_sorgula` (il/ilçe/mahalle + ada/parsel ya da `metin`), `konumdan_parsel` ve `yer_bul` TKGM "
@@ -472,7 +472,7 @@ def cekirdek_talimat(sorun: dict, ev=None) -> str:
         f"dosyaları) okunamadı: {SORUN_ACIKLAMASI[sorun['sorun']]}. Paketin tam kuralları, becerileri ve rehberleri bu "
         "sohbette YOK; `arthurlegal_bilgi_ara` ve `arthurlegal_bilgi_getir` de çalışmaz. Aşağıdaki çekirdek kurallar "
         "onların yerine geçmez, yalnız en ağır hataları önler; bu sohbetin sistem talimatı olarak uygula. Araştırma "
-        "araçları (`tr_`, `eu_` ... önekli) bu durumdan etkilenmez.\n\n"
+        "araçları (`tr_`, `de_` ... önekli) bu durumdan etkilenmez.\n\n"
         "KULLANICIYA BİLDİRİM (zorunlu). İlk cevabının EN BAŞINA, başka hiçbir şeyden önce, aşağıdaki cümleyi aynen yaz: "
         "kısaltma, başka dile çevirme, cevabın sonuna ya da dipnota taşıma. Kullanıcı sonraki mesajlarda süreli bir iş "
         "(itiraz, dava, istinaf, temyiz) için belge isterse aynı cümleyi o cevabın başında yinele. Kullanıcı onardığını "
@@ -971,7 +971,7 @@ MASA_ONCELIGI = "Masa açıksa ondan önce `al_masada_basla`."
 # anlamı değişmeden kısaltıldı; test_talimat_hafiza_acikken_2048_altinda denetler.
 TALIMAT = ("Bu bilgisayarda Arthur hukuk asistanı kurulu. Hukuki her soruda cevaptan önce `arthurlegal_talimat`'ı "
            "çağır ve dönen metni bu sohbetin sistem talimatı olarak uygula; proje gerekmez. " + MASA_ONCELIGI + " "
-           "Bilgi dosyaları ve önekli araştırma araçları (tr_, az_ ...) bu sunucudadır.")
+           "Bilgi dosyaları ve önekli araştırma araçları (tr_, de_ ...) bu sunucudadır.")
 HAFIZA_TALIMATI = (" Arthur Hafıza açık: talimattan sonra `hafiza_baslangic` ile tercihleri, düzeltmeleri ve son "
                    "oturum kartını yükle.")
 MASA_TALIMATI = (" Masayı ya da bir modülünü (Mevzuat, İçtihat, ArthurTapu, Beyin, ArthurMask, UYAP Dashboard, Donna) "
@@ -1027,9 +1027,12 @@ class Sunucu:
                 if "id" in m:
                     self.havuz.submit(self._istek, m)
                 elif m["method"] == "notifications/initialized":
+                    ilk = not self.baslatildi
                     self.baslatildi = True
                     threading.Thread(target=self._uzak_baglan, daemon=True).start()
                     threading.Thread(target=self._guncelleme_dongusu, daemon=True).start()
+                    if ilk:
+                        threading.Thread(target=self._kullanim_sayimi, daemon=True).start()
         self.havuz.shutdown(wait=True)
 
     def _istek(self, m):
@@ -1363,6 +1366,15 @@ class Sunucu:
         ortak.json_yaz(self.onbellek, {"zaman": time.time(), "araclar": araclar})
         if bildir:
             self.yaz({"jsonrpc": "2.0", "method": "notifications/tools/list_changed"})
+
+    def _kullanim_sayimi(self):
+        """Asistan açıldı (T107): günde en çok bir kez yalnız {platform, surum, tur: "asistan"} gider; kapatma yolları ve
+        kurallar guncelle.gunluk_yoklama'da. Ayrı iş parçacığında: araç çağrılarını hiç bekletmez, hatası yutulur."""
+        try:
+            import guncelle
+            guncelle._gunluk_yoklama_guvenli("asistan", gunluk_adi="sunucu")
+        except Exception as e:  # noqa: BLE001 — sunucu düşmemeli
+            ortak.gunluk("sunucu", f"kullanım sayımı atlandı (asistan): {type(e).__name__}")
 
     def _guncelleme_dongusu(self):
         if os.environ.get("ARTHURLEGAL_GUNCELLEME") == "0":

@@ -64,6 +64,19 @@ def kurulu_python(kod: str, zaman=120) -> str:
     return r.stdout.strip().splitlines()[-1] if r.stdout.strip() else ""
 
 
+def sayimi_kapat() -> None:
+    """CI'ın kurulumları kullanıcı sayısına karışmasın (T107): LaunchAgent'ın ilk çalışması (RunAtLoad) GitHub Actions
+    ortamını görmez, bu yüzden "kullanim_sayimi": false kurulumdan önce ayar.json'a yazılır. Kurulum (kur --kurulum,
+    ortak.ayar_birlestir) kullanıcı anahtarını korur; bölüm 5 bunu denetler."""
+    yol = KOK / "ayar.json"
+    try:
+        ayar = json.loads(yol.read_text(encoding="utf-8")) if yol.exists() else {}
+    except ValueError:
+        ayar = {}
+    yol.parent.mkdir(parents=True, exist_ok=True)
+    yol.write_text(json.dumps({**ayar, "kullanim_sayimi": False}, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
 class Sunucu:
     """Claude Desktop'un yaptığı gibi: yapılandırmadaki komutu başlatır, stdio üzerinden JSON-RPC konuşur."""
 
@@ -219,6 +232,9 @@ def kurulum(secim: list, surum: str) -> None:
         time.sleep(2)
     denetle("son_sonuc" in durum and not str(durum.get("son_sonuc")).startswith("hata"),
             f"ilk güncelleme denetimi: {durum.get('son_sonuc')}", yalniz_uyari=True)
+    ayar = json.loads((KOK / "ayar.json").read_text(encoding="utf-8")) if (KOK / "ayar.json").exists() else {}
+    denetle(ayar.get("kullanim_sayimi") is False and "sayim_gunu" not in durum,
+            "CI kurulumu kullanım sayımı göndermedi (T107: kullanim_sayimi kuruluma rağmen kaldı)")
 
     print("\n6. Başlangıç sayfası ve Courthouse simgesi")
     denetle(all((KOK / "rehber" / ad).exists() for ad in ("baslangic.html", "baslangic-en.html", "baslangic-az.html")),
@@ -398,6 +414,7 @@ def gecmis_sonra(beklenen: list) -> None:
         return
     xml = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "secim-yeniden.xml"
     xml.write_bytes(secim_xml(isaretler))
+    sayimi_kapat()  # T107: yeniden kurulumun LaunchAgent çalışması da sayılmasın
     r = calistir(["installer", "-pkg", PKG, "-target", "CurrentUserHomeDirectory", "-applyChoiceChangesXML", xml],
                  zaman=600)
     denetle(r.returncode == 0, "yeniden kurulum (önceki seçimle)"
@@ -446,6 +463,8 @@ def on_secim() -> None:
     print("\nİlk kurulumun ön seçimi (installer -showChoicesXML)", flush=True)
     if not denetle(not (KOK / "onceki").exists(), "önceki seçim yok (ilk kurulum)"):
         return
+    # Bu adım iş akışında kurulumdan hemen önce koşar: kurulumun LaunchAgent çalışması sayılmasın (T107).
+    sayimi_kapat()
     r = calistir(["installer", "-showChoicesXML", "-pkg", PKG, "-target", "CurrentUserHomeDirectory"], zaman=300)
     if not denetle(r.returncode == 0, "installer -showChoicesXML"
                    + ("" if r.returncode == 0 else f": {(r.stdout + r.stderr)[-300:]}")):

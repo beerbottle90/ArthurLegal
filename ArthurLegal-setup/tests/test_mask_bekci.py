@@ -283,7 +283,8 @@ class BekleyenKurulumTesti(unittest.TestCase):
         """Oturum açılışında ağ yoksa da (manifest gelmez) bekleyen dosya kurulur."""
         self.bekleyen()
         with mock.patch.object(guncelle, "manifest_getir", side_effect=OSError("ağ yok")), \
-                mock.patch.object(guncelle, "_claude_kaydet"), mock.patch.object(guncelle, "eski_surumleri_sil"):
+                mock.patch.object(guncelle, "_claude_kaydet"), mock.patch.object(guncelle, "eski_surumleri_sil"), \
+                mock.patch.dict("os.environ", {"ARTHURLEGAL_SAYIM": "0"}):  # T107: gerçek siteye sayım gitmesin
             guncelle.main(["--sessiz"])
         self.assertEqual(len(self.kurulum.cagri), 1)
         self.assertIn("mask: 1.4.2 kuruldu", json.loads((self.veri / "durum.json").read_text(encoding="utf-8"))["son_sonuc"])

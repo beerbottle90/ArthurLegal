@@ -94,7 +94,7 @@ ABD'deki dava için tescil ön şartını ve "fair use" testini Türk davasına 
 - **Başvuru dönemi:** yayımdan itibaren dava açılabilir; haberdar edilen ya da kötüniyetli tecavüzcü için yayımdan önce de (m. 141/3); mahkeme m. 99/3 ya da /7 yayımından önce karar veremez (m. 141/4).
 - **Savunmalar (bayrak):** m. 85/3 istisnaları; önceki kullanım (m. 87); tüketilme (m. 152); hükümsüzlük nedenleri (m. 138) — karşı dava ya da tecavüzün mevcut olmadığının tespiti davasıyla birlikte (m. 154/3); faydalı modelin verilmesi geçerlilik garantisi değildir (m. 143/13).
 - **Talepler:** tespit, önleme, durdurma, tazminat, elkoyma, imha, ilan (m. 149/1). Yoksun kalınan kazanç hak sahibinin seçimine göre muhtemel gelir, tecavüzcünün net kazancı ya da makul lisans bedeli üzerinden (m. 151/2); patent sahibi kullanma yükümlülüğünü yerine getirmemişse lisans bedeli yöntemi (m. 151/5). Hesap yapma — bilirkişi işidir.
-- **Yabancı ülke:** Almanya `de_norm_getir(kanun="PatG", norm="9")`, Birleşik Krallık `uk_get_section(year="1977", number="37", section="60")`; diğerleri için önce Arthur önekine bak (`jp_`, `es_`, `at_`, `ie_`, `fi_`, `fr_`, `it_`, `us_`, `az_`, `eu_`) ve ulusal patent kanununu araçla çek; öneki olmayan ülke için "Arthur'da kaynak yok".
+- **Yabancı ülke:** Almanya PatG § 9: gesetze-im-internet.de, bağlanmazsa dejure.org web erişimi (`germany-legislation-rehberi.md`), Birleşik Krallık legislation.gov.uk web erişimi, `ukpga/1977/37` s. 60 (`uk-legislation-rehberi.md`); diğerleri için önce Arthur önekine bak (`ie_`, `fr_`, `it_`, `us_`) ve ulusal patent kanununu araçla çek; Avusturya, Finlandiya, İspanya, Japonya, Birleşik Krallık, AB ve Azerbaycan için Arthur'da araç yok, ülke rehberindeki web erişimi yolu; öneki olmayan ülke için "Arthur'da kaynak yok".
 
 Çıktı biçimi `fto-triage` ile aynıdır. Dava için tam istem tablosu (dayanak atıfları, bağımlı istemler, yorum bayrakları) uzmanla hazırlanır; Arthur'da ayrı bir istem tablosu skill'i yok.
 
@@ -112,7 +112,7 @@ ABD'deki dava için tescil ön şartını ve "fair use" testini Türk davasına 
 
 ## Ticari sır modu
 
-Dayanaklar dağınıktır; kanunda genel bir ticari sır tanımı ve "makul önlem" ölçütü aranıyorsa `tr_mevzuat_icinde_ara` ile kontrol et — tanım ve önlem eşiği **tartışmalı — içtihadı kontrol et**. Karşılaştırma için AB: `eu_get_document_text(celex="32016L0943")` (Ticari Sırlar Direktifi).
+Dayanaklar dağınıktır; kanunda genel bir ticari sır tanımı ve "makul önlem" ölçütü aranıyorsa `tr_mevzuat_icinde_ara` ile kontrol et — tanım ve önlem eşiği **tartışmalı — içtihadı kontrol et**. Karşılaştırma için AB: CELEX `32016L0943`, CELLAR üç adımı (`eurlex-cellar-rehberi.md`) (Ticari Sırlar Direktifi).
 
 **Sır mı?** Genel olarak bilinmiyor mu; sır olmasından ekonomik değer doğuyor mu; açık unsurların derlemesi mi? Her birini olguya bağla.
 

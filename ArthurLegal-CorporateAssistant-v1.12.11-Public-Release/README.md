@@ -101,14 +101,14 @@ For detailed content → [CHANGELOG.md](CHANGELOG.md).
 |---|---|---|---|
 | **OpenCaseLaw.ch** | MCP — `mcp.opencaselaw.ch/sse` | None | Switzerland — over 1 million federal and cantonal decisions + Fedlex legislation integration (CC0) — 42 tools |
 | **CourtListener** | MCP — official server, Anthropic connector directory | OAuth 2.0 (dynamic client registration) | **United States case law** — federal and state opinions, PACER dockets, citation network, oral arguments, and **citation verification** (fabricated-citation defence). Operated by Free Law Project. See `courtlistener-rehberi.md` |
-| **Arthur MCP** | MCP — `arthurlegal-mcp.fly.dev/mcp` | None | **Türkiye + 15 jurisdictions and the Turkish land registry behind one connector, 148 tools.** 🇹🇷 Türkiye (`tr_`, 26 tools): Yargıtay, Danıştay, regional and local courts, KYB, Constitutional Court, Uyuşmazlık Mahkemesi, 12 legislation types with article tree and gerekçe, Official Gazette, eight regulators (Rekabet, EPDK, SPK, BDDK, KVKK, BTK, GİB, Sigorta Tahkim) and a semantic archive of regulator decisions (current count: `status` → `local_index`) · 🇦🇿 Azerbaijan, in-force status verified (`az_`) · 🇦🇹 Austria (`at_`) · 🇩🇪 Germany (`de_`) · 🇳🇱 Netherlands, case law only (`nl_`) · 🇪🇸 Spain (`es_`) · 🇫🇷 France, codes and Constitutional Council (`fr_`) · 🇮🇹 Italy, legislation full text (`it_`) · 🇺🇸 United States, federal legislation full text (`us_`) · 🇨🇿 Czechia (`cz_`) · 🇰🇿 Kazakhstan (`kz_`) · ECHR (`echr_`) · 🇫🇮 Finland (`fi_`) · 🇮🇪 Ireland (`ie_`) · 🇬🇧 UK (`uk_`) · 🇪🇺 EU/CJEU (`eu_`) · 🇯🇵 Japan (`jp_`) · GLEIF (`gleif_`) · 10 scholarship indexes incl. 19 Turkish law journals (`scholar_`) · 5,125 signed petroleum & mining contracts (`contracts_`) · 🇹🇷 land registry: live parcels from TKGM Parsel Sorgu with parcel report, scaled sketch and legal-basis bridge (`tkgm_`, 17 tools) |
+| **Arthur MCP** | MCP — `arthurlegal-mcp.fly.dev/mcp` | None | **Türkiye plus five jurisdictions, the ECHR and the Turkish land registry behind one connector.** 🇹🇷 Türkiye (`tr_`, 26 tools): Yargıtay, Danıştay, regional and local courts, KYB, Constitutional Court, Uyuşmazlık Mahkemesi, 12 legislation types with article tree and gerekçe, Official Gazette, eight regulators (Rekabet, EPDK, SPK, BDDK, KVKK, BTK, GİB, Sigorta Tahkim) and a semantic archive of regulator decisions (current count: `status` → `local_index`) · 🇩🇪 Germany (`de_`) · 🇫🇷 France, codes and Constitutional Council (`fr_`) · 🇮🇹 Italy, legislation full text (`it_`) · 🇺🇸 United States, federal legislation full text (`us_`) · ECHR (`echr_`) · 🇮🇪 Ireland (`ie_`) · GLEIF (`gleif_`) · 10 scholarship indexes incl. 19 Turkish law journals (`scholar_`) · 5,125 signed petroleum & mining contracts (`contracts_`) · 🇹🇷 land registry: live parcels from TKGM Parsel Sorgu with parcel report, scaled sketch and legal-basis bridge (`tkgm_`, 17 tools) |
 | **TR Legal MCP** (optional) | MCP — `yargi-mcp-pro-production.up.railway.app/mcp` | OAuth (WorkOS) | Only for what the Turkish backend deliberately omits: ECHR, KİK, Sayıştay, Reklam Kurulu, KDK, TBB, HSK. Paid server by [saidsurucu](https://github.com/saidsurucu) |
 | **Official sanctions lists** | WebFetch — OFAC SDN, EU consolidated list, UK OFSI, UN consolidated list | None | Sanctions screening (`yaptirim-tarama-rehberi.md`) |
 | **Fedlex** | MCP — Anthropic connector directory *(fallback: OpenCaseLaw.ch `get_law`; `fedlex.admin.ch` returns no text to WebFetch)* | None | **Swiss federal legislation** — article text, full statute text, amendment history, title search |
 | **KAP + e-ŞİRKET** | WebFetch — `kap.org.tr`, `e-sirket.mkk.com.tr` | None | Turkish public-company disclosures |
 
 **Jurisdictions reached via WebFetch** (no additional connector required):
-🇺🇸 US *(federal legislation — GovInfo; case law is via the CourtListener MCP above)* · ECHR · 🇫🇷 FR · 🇮🇹 IT · 🇷🇺 RU *(sanctions / KYC only)* · 🇨🇳 CN · 🇷🇸 RS · 🇦🇿 AZ *(case law + English-language sources; legislation via Arthur MCP (`az_`))*. UK, EU/CJEU, German and Japanese legislation come from Arthur MCP (`uk_`, `eu_`, `de_`, `jp_`); WebFetch is only the fallback there.
+🇺🇸 US *(federal legislation — GovInfo; case law is via the CourtListener MCP above)* · ECHR · 🇫🇷 FR · 🇮🇹 IT · 🇷🇺 RU *(sanctions / KYC only)* · 🇨🇳 CN · 🇷🇸 RS · 🇦🇿 AZ *(case law + English-language sources; legislation by e-qanun.az WebFetch, in-force status not verified)*. UK, EU/CJEU and Japanese legislation have no Arthur tool and come by WebFetch from legislation.gov.uk, CELLAR and e-Gov; German statutes come from gesetze-im-internet.de, with dejure.org as the fallback.
 
 **The 28 jurisdictions** = 26 national (🇹🇷 TR · 🇨🇭 CH · 🇺🇸 US · 🇦🇿 AZ · 🇬🇧 UK · 🇩🇪 DE · 🇫🇷 FR · 🇮🇹 IT · 🇯🇵 JP · 🇷🇺 RU · 🇨🇳 CN · 🇷🇸 RS · 🇦🇪 AE · 🇨🇿 CZ · 🇬🇪 GE · 🇮🇱 IL · Central Asia (🇰🇿 KZ and 🇺🇿 UZ, one guide) · 🇷🇴 RO · 🇺🇦 UA · 🇬🇷 GR · 🇳🇱 NL · 🇵🇱 PL · 🇦🇹 AT · 🇮🇪 IE · 🇫🇮 FI · 🇪🇸 ES) + 2 supranational legal orders (🇪🇺 EU/CJEU · ECHR).
 
@@ -137,7 +137,7 @@ Full guide → [KURULUM.md](KURULUM.md) (Turkish).
 1. **Create a new Claude.ai Project** — [claude.ai/projects](https://claude.ai/projects) → "+ New Project".
 2. **Paste `SYSTEM_PROMPT.md`** into the Custom Instructions field.
 3. **Upload the 104 files** in `knowledge/` to Project Knowledge (bulk drag-and-drop per folder).
-4. **Add the Arthur MCP connector** — URL: `https://arthurlegal-mcp.fly.dev/mcp` (no auth; Türkiye under `tr_` plus 15 jurisdictions — KURULUM.md Step 4). Optional: OpenCaseLaw.ch · CourtListener · Fedlex (Step 4b) · TR Legal MCP for ECHR/KİK/Sayıştay (Step 4d).
+4. **Add the Arthur MCP connector** — URL: `https://arthurlegal-mcp.fly.dev/mcp` (no auth; Türkiye under `tr_` plus five jurisdictions — KURULUM.md Step 4). Optional: OpenCaseLaw.ch · CourtListener · Fedlex (Step 4b) · TR Legal MCP for ECHR/KİK/Sayıştay (Step 4d).
 5. **Install ArthurMask** (recommended, optional; Windows + Claude Desktop) — download `ArthurMask-Kurulum.exe` from [this direct download link](https://github.com/beerbottle90/ArthurLegal/releases/download/arthur-mask/ArthurMask-Kurulum.exe), fully restart Claude Desktop, check `arthur-mask` under Settings → Developer (KURULUM.md Step 5).
 6. **Fill the `[DOLDUR]` placeholders** in `knowledge/company-profile.md` for your own organization — or have the assistant do it with `/<plugin>:cold-start-interview`.
 
@@ -179,7 +179,7 @@ Full guide → [KURULUM.md](KURULUM.md) (Turkish).
 /legal-research:az-mevzuat
 What is the notice period under the Azerbaijani Labour Code?
 ```
-→ `az_search_acts` → **status verification via `az_get_act`** (`Qüvvədədir` / `Ləğv olunmuş`) → article text, with the in-force status inside the citation.
+→ e-qanun.az WebFetch (Arthur has no Azerbaijan tool) → article text; the in-force status is not verified, and the citation says so.
 
 ```text
 /legal-research:sozlesme-emsali

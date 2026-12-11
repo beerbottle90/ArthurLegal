@@ -27,6 +27,10 @@ kütüphanesi, harici paket yok), **auth yok**, MCP JSON-RPC hem **stdio** hem
 > **09.12.2026 (T099):** `pl-sejm-mcp` araçları Arthur MCP'den kaldırıldı (metin getirmiyordu); `nl-rechtspraak-mcp`'den
 > anahtar sözcükle içtihat araması ve mevzuat aracı çıktı, göz atma ve ECLI ile tam metin kaldı (3 araç). Tablo
 > sunucuların yazıldığı günkü durumu gösterir; güncel liste `status`.
+>
+> **10.12.2026 (T105, A150, A151):** `nl-rechtspraak-mcp`, `at-ris-mcp`, `fi-finlex-mcp` ve `es-boe-mcp` araçları da
+> Arthur MCP'den kaldırıldı (soruyla aranınca sorunun kanununu bulamıyordu ya da soruyla arama yapmıyordu); kod
+> depoda kalır, dönüş şartı A137. Bu yargı çevrelerinde ilgili web erişimi rehberi uygulanır.
 
 ### Arama mimarisi — üçü de her sunucuda
 
@@ -140,7 +144,7 @@ Railway'e ayrı dağıtım yapılmadı.
 |---|---|---|
 | Arthur MCP `tr_` (TR, 06.09.2026) | `tr_mevzuat_ara(number="6698")` · `tr_ictihat_ara(query="+\"rekabet yasağı\" +\"cezai şart\"")` · `tr_semantik_ara(kurum="bddk", mode="semantic")` | ✅ KVKK · içtihat · 8 kurum, 19.404 belge vektörlü |
 | YargiMCP / yargi-mcp-pro (TR, isteğe bağlı) | `mevzuat_no=6698` · `+"rekabet yasağı" +"cezai şart"` | ✅ KVKK + 801 karar (30.08.2026) |
-| e-qanun (AZ) | `az_search_acts("Mülki Məcəllə")` | ✅ 623 akt |
+| e-qanun (AZ) | araç 10.12.2026'da kaldırıldı (T105, A150) | — |
 | OpenCaseLaw.ch | `Konkurrenzverbot…` court=bger | ✅ 57+ karar, pinpoint E. |
 | Fedlex (CH) | `search_by_title("Obligationenrecht")` | ✅ RS 220 |
 | de-eli (DE) | `de_search("Lieferkettensorgfaltspflichtengesetz")` | ✅ LkSG + ELI |

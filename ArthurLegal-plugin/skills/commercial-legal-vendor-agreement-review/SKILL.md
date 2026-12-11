@@ -147,10 +147,10 @@ Ciddiyet her zaman eklenti ayarına göre verilir. Bir şart hiçbir pozisyona o
 #### Yargı çevresi farkı
 
 Playbook tek bir hukuk tercihini her yere uygular; geçerlilik hukuka göre değişir. Sözleşme Türk hukuku dışında bir hukuka tabiyse yukarıdaki tablo o hukuka aktarılamaz. Kural ezberden yazılmaz; araçla çekilir ve `/arthurlegal:commercial-legal-governing-law-review` ile derinleştirilir:
-- İngiltere: `uk_search_legislation(title="Unfair Contract Terms Act", type="ukpga", year="1977")` → `uk_get_section`
-- Almanya: `de_gesetz_ara` / `de_norm_getir` (ör. BGB § 307 standart şart denetimi)
-- AB: `eu_search_eu_law(query="late payment in commercial transactions")`
-- Avusturya `at_`, İrlanda `ie_`, Finlandiya `fi_`, İspanya `es_`, Fransa `fr_`, İtalya `it_`, Japonya `jp_`, Azerbaycan `az_`; Hollanda ve Polonya mevzuatı için Arthur'da araç yok
+- İngiltere: legislation.gov.uk WebFetch (`https://www.legislation.gov.uk/ukpga/1977/50`, Unfair Contract Terms Act 1977)
+- Almanya: gesetze-im-internet.de, bağlanmazsa dejure.org WebFetch (ör. BGB § 307 standart şart denetimi)
+- AB: CELLAR üç adımı (geç ödeme direktifi; CELEX SPARQL ile bulunur, uydurulmaz)
+- İrlanda `ie_`, Fransa `fr_`, İtalya `it_`; Avusturya, Finlandiya, İspanya, Japonya, Azerbaycan, Hollanda ve Polonya için Arthur'da araç yok, ülke rehberindeki WebFetch yolu
 - ABD: federal mevzuat `us_` (tam metin); içtihat için yalnız kuruluysa üçüncü taraf CourtListener bağlayıcısı (`courtlistener-rehberi.md`)
 - Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
@@ -283,7 +283,7 @@ Profilin `## Outputs` bölümündeki sonraki adımlar karar ağacıyla bitir; da
 > dondurmez. Dar sorgu; iptal olursa ayni sorguyu tekrarlama, bol ve hangi kismin
 > kapsanmadigini soyle.
 >
-> **Gizlilik:** az_, scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
+> **Gizlilik:** scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
 > pozisyonu veya kisisel veri **gonderilmez**.
 
 | Ihtiyac | Kaynak skill |

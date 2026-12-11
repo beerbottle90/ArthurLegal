@@ -2,13 +2,14 @@
 
 ## Önce Arthur MCP `us_` araçları: tam metin (09.12.2026'dan beri, T100)
 
-ABD federal mevzuatının metni Arthur MCP'nin `us_` araçlarıyla, resmî kaynaktan sorgu anında gelir; aşağıdaki GovInfo
-MCP ve WebFetch yolları yalnız bu araçlar görünmüyor ya da cevap vermiyorsa kullanılır.
+Federal Register ve United States Code metni Arthur MCP'nin `us_` araçlarıyla, resmî kaynaktan sorgu anında gelir;
+aşağıdaki GovInfo MCP ve WebFetch yolları yalnız bu araçlar görünmüyor ya da cevap vermiyorsa kullanılır. Code of
+Federal Regulations (CFR) için Arthur aracı yok (10.12.2026'da kaldırıldı, T105, A150; dönüş şartı A137): CFR
+anahtarsız GovInfo bağlantı servisinden WebFetch ile gelir (aşağıda "CFR: anahtarsız GovInfo bağlantı servisi").
 
 | Araç | Ne yapar |
 |---|---|
 | `us_search_federal_register`, `us_get_federal_register_document` | Federal Register (kural, kural taslağı, duyuru, başkanlık belgesi): arama, sonra belgenin künyesi (ör. 91 FR 75462), tarihleri, kurumu, özeti ve tam metni |
-| `us_search_cfr`, `us_get_cfr_section`, `us_cfr_section_history` | Code of Federal Regulations: bölüm düzeyinde arama (önce güncel sürüm), eCFR'den bölüm metni ve `text_date`; geçmiş tarihteki metin için `date`, sürüm tarihleri için `us_cfr_section_history` |
 | `us_search_uscode`, `us_get_uscode_section` | United States Code: govinfo araması, atıfla bölüm metni (son yıllık baskı, `edition` ve `current_through`) |
 
 Akış:
@@ -24,8 +25,27 @@ Akış:
 5. Kural taslağı (proposed rule) hukuk değildir; sonraki bir kural öncekini kaldırmış olabilir, atıfta söyle.
 6. Araç `uyari` döndürürse (kaynak cevap vermedi) o satırı aynen yaz, boşluğu model bilgisiyle doldurma.
 
-Atıf: aracın künyesi ve metin tarihi, ör. `[US CFR, 12 CFR 1026.52, eCFR, metin tarihi GG.AA.YYYY]`,
-`[US Code, 15 U.S.C. 1, govinfo, baskı YYYY]`, `[Federal Register, 91 FR 75462, GG.AA.YYYY]`.
+Atıf: aracın künyesi ve metin tarihi, ör. `[US Code, 15 U.S.C. 1, govinfo, baskı YYYY]`,
+`[Federal Register, 91 FR 75462, GG.AA.YYYY]`.
+
+## CFR: anahtarsız GovInfo bağlantı servisi (WebFetch)
+
+CFR bölümünün metni GovInfo'nun bağlantı servisinden gelir; API anahtarı gerekmez:
+
+```
+GET https://www.govinfo.gov/link/cfr/{başlık}/{kısım}?sectionnum={bölüm}&year=mostrecent&link-type=xml
+örnek (42 CFR 482.12): https://www.govinfo.gov/link/cfr/42/482?sectionnum=12&year=mostrecent&link-type=xml
+```
+
+1. Servis en son yıllık baskının bölüm XML'ine yönlendirir (`CFR-{yıl}-title{başlık}-vol{cilt}-sec{kısım}-{bölüm}.xml`).
+   11.12.2026 denemesinde 42 CFR 482.12 tam XML geldi; baskı tarihi `2025-10-01`.
+2. Baskı tarihi XML'deki `DATE` alanındadır. CFR yıllık baskıdır: baskıdan sonraki değişiklikler işlenmemiş olabilir.
+   Cevapta baskı yılını yaz (ör. "CFR 2025 baskısı, 01.10.2025").
+3. Bölüm numarası bilinmiyorsa Federal Register araması (`us_search_federal_register`) ilgili kuralın CFR atıfını
+   verir; atıf kurmak için tahmin yürütme.
+4. Atıf: `[US CFR, 42 CFR 482.12, GovInfo yıllık baskı GG.AA.YYYY, erişim GG.AA.YYYY]`.
+5. Metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.govinfo.gov/` satırını aynen yaz; eCFR
+   (`ecfr.gov`) otomatik istemciyi engeller, WebFetch yolu olarak kullanılmaz.
 
 ---
 
@@ -89,7 +109,8 @@ Anahtar **yapılandırma dosyasına açık metin olarak, `CLAUDE.md`'ye veya `SY
 
 claude.ai Projects custom connector'da header-bazlı API anahtarı yönetimi
 sınırlı olabileceğinden, Projects ortamında GovInfo **WebFetch** ile kullanılır.
-GovInfo REST API'si `api_key` sorgu parametresini destekler:
+CFR için anahtar gerekmez (yukarıdaki bağlantı servisi). Öteki koleksiyonlarda GovInfo REST API'si `api_key`
+sorgu parametresini destekler:
 
 ```
 GET https://api.govinfo.gov/collections?api_key={GOVINFO_API_KEY}
@@ -113,7 +134,7 @@ GET https://api.govinfo.gov/packages/{packageId}/summary?api_key={GOVINFO_API_KE
 
 ## Kullanım kalıbı (Claude)
 
-1. Hangi koleksiyon? (statü → `USCODE`, yönetmelik → `CFR`, güncel kural → `FR`).
+1. Hangi koleksiyon? (statü → `USCODE`, yönetmelik → `CFR` (anahtarsız bağlantı servisi), güncel kural → `FR`).
 2. GovInfo MCP (kuruluysa) ya da WebFetch ile `api.govinfo.gov`.
 3. Sonucu **otantik GPO metni** olarak işle; package/granule ID'sini not al.
 4. Çıktıda atıf etiketi koy.
@@ -159,7 +180,7 @@ kararları için `courtlistener-rehberi.md`.
 | Kaynak | URL | Not |
 |---|---|---|
 | GovInfo (web) | https://www.govinfo.gov | Manuel arama |
-| eCFR | https://www.ecfr.gov | Yürürlükteki CFR |
+| eCFR | https://www.ecfr.gov | Yürürlükteki CFR; kullanıcı tarayıcıda açar (otomatik istemciyi engeller) |
 | Cornell LII | https://www.law.cornell.edu/uscode | US Code (resmi olmayan ama güvenilir) |
 | Congress.gov | https://www.congress.gov | Tasarı / yasama süreci |
 | Federal Register | https://www.federalregister.gov | Günlük resmi gazete |
@@ -175,3 +196,5 @@ kararları için `courtlistener-rehberi.md`.
 ---
 
 *Son güncelleme: 22.05.2026 — v1.6.0. GovInfo WebFetch + WebFetch entegrasyon prosedürü; api.data.gov anahtarı env değişkeninde.*
+
+*11.12.2026 (T106): CFR araçları Arthur MCP'den kaldırıldı (T105, A150); CFR anahtarsız GovInfo bağlantı servisinden, yıllık baskı.*

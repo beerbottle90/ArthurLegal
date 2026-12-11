@@ -187,9 +187,9 @@ Profilin `## Escalation` bölümüne göre, en az şu hâllerde:
 
 ## Yabancı rejimler
 
-- **AB (GDPR):** `eu_get_document_text(celex="32016R0679")` ile süre ve uzatma (Art. 12), haklar (Art. 15–22) ve sınırlamalar (Art. 23) metnini çek; ezberden yazma. KVKK ile birlikte uygulanıyorsa her hak ve süre için iki rejimi yan yana koy, farkı iç notta yaz.
-- **İngiltere:** `uk_search_legislation(title="Data Protection Act", type="ukpga", year="2018")`, ardından `uk_get_section`.
-- **Almanya ek kuralları:** `de_gesetz_ara(sorgu="Bundesdatenschutzgesetz")`.
+- **AB (GDPR):** GDPR metnini (CELEX 32016R0679) CELLAR üç adımı (`eurlex-cellar-rehberi.md`) ile çekip süre ve uzatma (Art. 12), haklar (Art. 15–22) ve sınırlamalar (Art. 23) metnini al; ezberden yazma. KVKK ile birlikte uygulanıyorsa her hak ve süre için iki rejimi yan yana koy, farkı iç notta yaz.
+- **İngiltere:** Data Protection Act 2018, legislation.gov.uk WebFetch, `ukpga/2018/12` (`uk-legislation-rehberi.md`); ardından ilgili `/section/{no}` sayfası.
+- **Almanya ek kuralları:** Bundesdatenschutzgesetz (BDSG), gesetze-im-internet.de `bdsg_2018`, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`).
 - Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 - *Karşılaştırmalı not:* ABD eyalet gizlilik yasalarının kendi cevap süreleri ve uzatma mekanizmaları vardır; yalnız CourtListener bağlayıcısı kuruluysa `courtlistener-rehberi.md` üzerinden araştırılır, ezberden yazılmaz.
 

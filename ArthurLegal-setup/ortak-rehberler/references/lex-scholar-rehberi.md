@@ -5,7 +5,7 @@
 > aranabiliyor.
 >
 > **İKİNCİL / KARŞILAŞTIRMALI kaynaktır.** Mevzuat (`mevzuat-mcp-rehberi.md`,
-> `eqanun-mcp-rehberi.md`) ve içtihat (`yargi-mcp-rehberi.md`) yerine **geçmez**.
+> `azerbaycan-hukuk-rehberi.md`) ve içtihat (`yargi-mcp-rehberi.md`) yerine **geçmez**.
 >
 > **DergiPark bu MCP'nin İÇİNDEDİR.** Türk hukuk dergilerine DergiPark'ın
 > **resmî OAI-PMH** ucundan erişiliyor — anahtar yok, CAPTCHA yok, 0,2–0,5 s.
@@ -223,7 +223,7 @@ Her kayıt hazır bir **`citation`** alanı taşır → **BİREBİR kullan**:
 | **Türk** doktrini / akademik makale | **bu MCP** (DergiPark 19 dergi + DOAJ TR 20) |
 | **Türkiye dışı + karşılaştırmalı** doktrin | **bu MCP** + `/legal-research:karsilastirmali-doktrin` |
 | TR mevzuat / içtihat | `mevzuat-mcp-rehberi.md`, `yargi-mcp-rehberi.md` (BİRİNCİL) |
-| AZ mevzuatı | `eqanun-mcp-rehberi.md` (BİRİNCİL) |
+| AZ mevzuatı | `azerbaycan-hukuk-rehberi.md` (e-qanun.az WebFetch, statü doğrulanmaz) |
 | İmzalı sözleşme emsali (PSA/JOA) | `resourcecontracts-rehberi.md` |
 | İsviçre içtihadı/doktrini | `switzerland-caselaw-rehberi.md` (OpenCaseLaw.ch) — **zaten var, tekrar kurma** |
 | ABD içtihadı | `courtlistener-rehberi.md` |

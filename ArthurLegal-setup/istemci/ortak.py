@@ -61,6 +61,9 @@ VARSAYILAN_AYAR = {
     "uzak_mcp": "https://arthurlegal-mcp.fly.dev/mcp",
     "yayin_anahtari": "",
     "denetim_araligi_saat": 6,
+    # Kimliksiz günlük kullanım sayımı (T107): günde en çok bir kez yalnız {platform, surum, tur} gider. Boşsa kapalı;
+    # firma dağıtımında (dagitim_deposu dolu) hiç gönderilmez. Kullanıcı "kullanim_sayimi": false ile kapatır.
+    "sayim_url": "https://arthurlegal.ai/api/kurulum",
 }
 
 # Genel kurulumun indirme sayfası (README'deki kalıcı çapalar). Arayüzlerin "Güncellemeleri denetle" düğmesi
@@ -172,7 +175,7 @@ def ayar() -> dict:
 # ayar.yeni.json olarak bırakır; kur.py onu ayar_birlestir ile işler. Böylece yeniden kurulum kullanıcının eklediği
 # anahtarları (hafiza_dizini, hafiza_butce, bildirim ...) silmez.
 YAYINCI_AYARLARI = ("manifest_url", "yedek_depo", "kanal", "uzak_mcp", "yayin_anahtari", "dagitim_deposu", "jeton",
-                    "api_tabani", "simge")
+                    "api_tabani", "simge", "sayim_url")
 YENI_AYAR = "ayar.yeni.json"
 
 

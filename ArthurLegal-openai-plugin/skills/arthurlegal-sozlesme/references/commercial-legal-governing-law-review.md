@@ -68,25 +68,25 @@ Karşı taraf tüzel kişiyi resmî yaptırım listelerinde tara (`yaptirim-tara
 Eşleşme varsa → Adım 3b'ye geçme, dur ve [Uyum Direktörü]'e eskalasyon öner.
 
 ### 3b. Ülke bazlı mevzuat kontrol
-Karşı tarafın hukuku governing law değilse bile taraf yükümlülükleri yerel mevzuata tabi olabilir. İlgili rehberi oku ve bağımlı kanunu önce Arthur MCP'nin ülke önekli aracıyla çek (`uk_`, `eu_`, `de_`, `jp_`, `at_`, `ie_`, `fi_`, `es_`, `fr_`, `it_`, `us_`, `az_`); öneki olmayan ülkede rehberdeki web erişimi yolu yedektir:
+Karşı tarafın hukuku governing law değilse bile taraf yükümlülükleri yerel mevzuata tabi olabilir. İlgili rehberi oku ve bağımlı kanunu önce Arthur MCP'nin ülke önekli aracıyla çek (`de_`, `ie_`, `fr_`, `it_`, `us_`); aracı olmayan ülkede rehberdeki web erişimi yolu kullanılır, metin gelmezse UYARI satırı:
 
 | Karşı taraf ülkesi | Rehber | Kritik kontrol |
 |---|---|---|
-| 🇬🇧 İngiltere | Arthur MCP (`uk_`) · `uk-legislation-mcp-rehberi.md` | Arbitration Act 1996, UCTA 1977 s.3 |
+| 🇬🇧 İngiltere | legislation.gov.uk web erişimi · `uk-legislation-rehberi.md` | Arbitration Act 1996, UCTA 1977 s.3 |
 | 🇺🇸 ABD | `us-legislation-rehberi.md (bu eklentide yok: kullanıcı API anahtarı ister)` + `courtlistener-rehberi.md` | CISG opt-out, UCC Art.2, FAA §2 |
-| 🇩🇪 Almanya | Arthur MCP (`de_`) · `de-eli-mcp-rehberi.md` | BGB §307 standart şart denetimi, HGB |
+| 🇩🇪 Almanya | Arthur MCP (`de_`) · `de-eli-mcp-rehberi.md`; kanun maddesi `germany-legislation-rehberi.md` | BGB §307 standart şart denetimi, HGB |
 | 🇫🇷 Fransa | `france-legislation-rehberi.md` | Code civil m.1171 (haksız şart), m.1442 |
 | 🇨🇭 İsviçre | `switzerland-caselaw-rehberi.md` | IPRG m.178 tahkim sözleşmesi, OR m.19 |
 | 🇮🇹 İtalya | `italy-legislation-rehberi.md` | Codice Civile, D.Lgs. 231/2001 |
-| 🇯🇵 Japonya | Arthur MCP (`jp_`) · `japan-egov-api-rehberi.md` | Companies Act, FEFTA (yabancı taraf ise) |
-| 🇳🇱 Hollanda | **`nl-rechtspraak-mcp-rehberi.md`** | BW Boek 6 (borçlar), Boek 2 (şirketler) — holding yapılarının varsayılan yargı çevresi |
-| 🇵🇱 Polonya | **`pl-sejm-mcp-rehberi.md`** | Kodeks cywilny, KSH; **akt statüsü** (`obowiązujący`) atıfın parçası |
-| 🇦🇹 Avusturya | **`at-ris-mcp-rehberi.md`** | ABGB, AktG/GmbHG; Konkurrenzklausel için OGH içtihadı |
+| 🇯🇵 Japonya | e-Gov web erişimi · `japan-egov-api-rehberi.md` | Companies Act, FEFTA (yabancı taraf ise) |
+| 🇳🇱 Hollanda | **`hollanda-hukuku-rehberi.md`** (web erişimi) | BW Boek 6 (borçlar), Boek 2 (şirketler) — holding yapılarının varsayılan yargı çevresi |
+| 🇵🇱 Polonya | **`polonya-hukuku-rehberi.md`** (web erişimi) | Kodeks cywilny, KSH; **akt statüsü** (`obowiązujący`) atıfın parçası |
+| 🇦🇹 Avusturya | **`avusturya-hukuku-rehberi.md`** (web erişimi) | ABGB, AktG/GmbHG; Konkurrenzklausel için OGH içtihadı |
 | 🇮🇪 İrlanda | **`ie-statutebook-mcp-rehberi.md`** | Companies Act 2014; AB içi common law forumu |
-| 🇫🇮 Finlandiya | **`fi-finlex-mcp-rehberi.md`** | Osakeyhtiölaki; iki resmî dil eşit yetkili |
-| 🇪🇸 İspanya | **`es-boe-mcp-rehberi.md`** | Código Civil, LSC; LNG terminal erişimi (Ley 34/1998) |
-| 🇪🇺 AB şirketi | Arthur MCP (`eu_`) · `eurlex-cellar-rehberi.md` | GDPR, AI Act, NIS2 uyum yükümlülüğü |
-| 🇦🇿 Azerbaycan | Arthur MCP (`az_`) + model | Azerbaycan hukuku — özel dikkat |
+| 🇫🇮 Finlandiya | **`finlandiya-hukuku-rehberi.md`** (web erişimi) | Osakeyhtiölaki; iki resmî dil eşit yetkili |
+| 🇪🇸 İspanya | **`ispanya-hukuku-rehberi.md`** (web erişimi) | Código Civil, LSC; LNG terminal erişimi (Ley 34/1998) |
+| 🇪🇺 AB şirketi | CELLAR üç adımı web erişimi · `eurlex-cellar-rehberi.md` | GDPR, AI Act, NIS2 uyum yükümlülüğü |
+| 🇦🇿 Azerbaycan | e-qanun.az web erişimi · `azerbaycan-hukuk-rehberi.md` (statü doğrulanmaz) | Azerbaycan hukuku — özel dikkat |
 
 Çekilen kanunlara `[DE Mevzuat — ...]` / `[UK Legislation — ...]` vb. atıf koy.
 Çekemediğin hukuku `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` etiketle.
@@ -96,19 +96,19 @@ Karşı tarafın hukuku governing law değilse bile taraf yükümlülükleri yer
 ## Adım 4 — İcra-edilebilirlik: governing law connector teyidi
 
 **Governing law**'u fiilen çek:
-- İngiliz hukuku → Arthur MCP `uk_search_legislation` / `uk_get_section` (`uk-legislation-mcp-rehberi.md`); yedek: `legislation.gov.uk` web erişimi (`uk-legislation-rehberi.md`)
+- İngiliz hukuku → Arthur'da araç yok: `legislation.gov.uk` web erişimi (`uk-legislation-rehberi.md`)
 - ABD hukuku → federal mevzuat Arthur MCP `us_` (tam metin, `us-legislation-rehberi.md (bu eklentide yok: kullanıcı API anahtarı ister)`); içtihat `courtlistener-rehberi.md` → citation verification zorunlu
-- Alman hukuku → Arthur MCP (`de_`): madde metni `de_gesetz_ara` → `de_norm_getir`, künye ve ELI `de_search` (`de-eli-mcp-rehberi.md`) ⚠️ `gesetze-im-internet.de` web erişimi ile bu ortamdan **erişilemez**; MCP kendi egress'inden çeker
-- Hollanda hukuku → içtihat Arthur MCP (`nl_`, göz atma ve ECLI ile metin; `nl-rechtspraak-mcp-rehberi.md`) ⚠️ kelimeyle **aranamaz**; mevzuat için Arthur'da araç yok (`hollanda-hukuku-rehberi.md`)
+- Alman hukuku → madde metni gesetze-im-internet.de web erişimi, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`), atıfta metnin geldiği site; künye ve ELI Arthur MCP `de_search` (`de-eli-mcp-rehberi.md`)
+- Hollanda hukuku → Arthur'da araç yok: mevzuat ve içtihat `hollanda-hukuku-rehberi.md` web erişimi ⚠️ içtihat kelimeyle **aranamaz**
 - Polonya hukuku → Arthur'da araç yok (`pl-sejm-mcp-rehberi.md`); web erişimi yolu `polonya-hukuku-rehberi.md`, metin gelmezse UYARI satırı
-- Avusturya hukuku → Arthur MCP (`at_`) (`at-ris-mcp-rehberi.md`) ⚠️ Rechtssatz karar değildir
+- Avusturya hukuku → Arthur'da araç yok: `avusturya-hukuku-rehberi.md` web erişimi ⚠️ Rechtssatz karar değildir
 - İrlanda hukuku → Arthur MCP (`ie_`) (`ie-statutebook-mcp-rehberi.md`) ⚠️ varsayılan metin *as enacted*
-- Finlandiya hukuku → Arthur MCP (`fi_`) (`fi-finlex-mcp-rehberi.md`) ⚠️ `statute` ≠ `statute-consolidated`
-- İspanya hukuku → Arthur MCP (`es_`) (`es-boe-mcp-rehberi.md`) ⚠️ konsolide ≠ yayımlandığı hâl
+- Finlandiya hukuku → Arthur'da araç yok: `finlandiya-hukuku-rehberi.md` web erişimi ⚠️ `statute` ≠ `statute-consolidated`
+- İspanya hukuku → Arthur'da araç yok: `ispanya-hukuku-rehberi.md` web erişimi ⚠️ konsolide ≠ yayımlandığı hâl
 - Fransız hukuku → Arthur MCP `fr_` (kanunname maddesi ve Anayasa Konseyi; `france-legislation-rehberi.md`); adli yargı kararı için araç yok, Judilibre bağlantısı ve UYARI satırı; çekilemezse yerel hukukçu görüşü
 - İtalyan hukuku → Arthur MCP `it_` (`it_search_articles` → `it_get_article`; `italy-legislation-rehberi.md`); içtihat yalnız bağlantı
 - İsviçre hukuku → `switzerland-caselaw-rehberi.md` → OpenCaseLaw.ch MCP + Fedlex
-- AB hukuku → Arthur MCP `eu_search_eu_law` → `eu_get_document_text` (CELEX; yürürlük `eu_get_metadata`; `eurlex-cellar-rehberi.md`)
+- AB hukuku → Arthur'da araç yok: CELLAR üç adımı web erişimi (CELEX; `eurlex-cellar-rehberi.md`)
 - Türk hukuku → Arthur MCP (`tr_`) (MÖHUK m.24 — hukuk seçimi)
 - Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
@@ -155,7 +155,7 @@ Governing law ≠ seat ≠ counterparty ülkesi ise her katman için:
 ```
 Katman 1 — Governing law [örn. İngiliz hukuku]:
   → Maddi hukuk: sözleşme yorumu, sorumluluk, fesih [Adım 4]
-  → Connector: Arthur MCP (`uk_`)
+  → Kaynak: legislation.gov.uk web erişimi (`uk-legislation-rehberi.md`)
 
 Katman 2 — Arbitration seat [örn. Cenevre/İsviçre]:
   → Usul hukuku: tahkim yürütmesi, delil, hakem reddi
@@ -163,7 +163,7 @@ Katman 2 — Arbitration seat [örn. Cenevre/İsviçre]:
 
 Katman 3 — Karşı taraf ülkesi [örn. Almanya]:
   → Taraf yükümlülükleri: iş hukuku, veri, rekabet uyumu
-  → Connector: Arthur MCP (`de_`: `de_gesetz_ara`, `de_norm_getir`, `de_search`)
+  → Kaynak: gesetze-im-internet.de web erişimi, bağlanmazsa dejure.org; künye Arthur MCP `de_search`
 
 Katman 4 — Türkiye ([Müvekkil] taraf):
   → İcra ayağı: MÖHUK 5718 / NY Konvansiyonu [Adım 5]
@@ -234,7 +234,7 @@ PROFIL.md `## Outputs` decision tree ile kapat. Yüksek riskli değişiklik coun
 > dondurmez. Dar sorgu; iptal olursa ayni sorguyu tekrarlama, bol ve hangi kismin
 > kapsanmadigini soyle.
 >
-> **Gizlilik:** az_, scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
+> **Gizlilik:** scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
 > pozisyonu veya kisisel veri **gonderilmez**.
 
 | Ihtiyac | Kaynak skill |

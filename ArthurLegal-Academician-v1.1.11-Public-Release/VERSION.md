@@ -14,7 +14,7 @@
 |---|---|
 | Plugin | 8 |
 | Skill | 28 |
-| Referans | 24 |
+| Referans | 27 |
 | Agent | 4 |
 | Profil dosyası | 1 (`akademisyen-profili.md`) |
 

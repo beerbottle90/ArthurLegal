@@ -36,7 +36,7 @@ Yalnız kanuni süresi olan izin ve raporlar (işverenin işçi sayısı ve ayak
 
 Mazeret izinleri (ek m. 2) kaydedilir ama uyarı üretmez. Kanuni süresi olmayan anlaşmalı izinler yalnız 6 ay eşiği için izlenir.
 
-> **Rejimleri kullanmadan önce kuralı çek.** Ayak izindeki her ülke ve işyeri için yürürlükteki maddeleri `tr_mevzuat_madde_getir` ile çek; madde metnindeki değişiklik notlarını oku (ör. 4857 m. 74 ve ek m. 2, 2026'da değişti: doğum sonrası süre, toplam süre ve babalık izni). Türkiye dışı ülke için kural ezberden yazılmaz: Azerbaycan `az_search_acts(query="Əmək Məcəlləsi", types=[107])`, AB `eu_search_eu_law(query="work-life balance for parents and carers")`, İngiltere `uk_search_legislation`; listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al." Çekilemeyen madde için: "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/".
+> **Rejimleri kullanmadan önce kuralı çek.** Ayak izindeki her ülke ve işyeri için yürürlükteki maddeleri `tr_mevzuat_madde_getir` ile çek; madde metnindeki değişiklik notlarını oku (ör. 4857 m. 74 ve ek m. 2, 2026'da değişti: doğum sonrası süre, toplam süre ve babalık izni). Türkiye dışı ülke için kural ezberden yazılmaz: Azerbaycan Əmək Məcəlləsi, e-qanun.az WebFetch (`azerbaycan-hukuk-rehberi.md`; statü doğrulanmaz); AB iş-yaşam dengesi düzenlemesi, CELEX numarasını EUR-Lex'te doğrula, metin CELLAR üç adımıyla (`eurlex-cellar-rehberi.md`); İngiltere legislation.gov.uk WebFetch (`uk-legislation-rehberi.md`); listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al." Çekilemeyen madde için: "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/".
 
 ## Zamanlama
 

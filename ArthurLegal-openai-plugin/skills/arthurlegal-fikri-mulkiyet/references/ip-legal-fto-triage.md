@@ -91,9 +91,9 @@ Elemenin özü. Ürüne en yakın okunan 2–5 patenti seç; her bağımsız ist
 - **Bölünmüş tecavüz** (fiillerin farklı kişilerce yapılması): Türk hukukunda açık düzenleme yok — **tartışmalı**, yalnız bayrak.
 
 **Yabancı ülke kapsamdaysa** Türk tablosunu oraya taşıma; kuralı araçla çek:
-- Almanya: `de_norm_getir(kanun="PatG", norm="9")`; kapsam ve dolaylı kullanım normlarını `de_gesetz_ara` ile bul.
-- Birleşik Krallık: `uk_get_section(year="1977", number="37", section="60")` (Patents Act 1977 — tecavüz ve istisnalar).
-- AB üniter patent: `eu_get_document_text(celex="32012R1257")`. Japonya: `jp_search_laws(keyword="特許法")` → `jp_get_article(law_id, article)`. İspanya, Avusturya, İrlanda, Finlandiya, Fransa, İtalya: `es_`, `at_`, `ie_`, `fi_`, `fr_`, `it_` mevzuat araçlarıyla ulusal patent kanununu ara; ABD patent kanunu (35 U.S.C.) `us_search_uscode` ve `us_get_uscode_section` ile. Hollanda ve Polonya için Arthur'da mevzuat aracı yok. Avrupa Patent Sözleşmesi (EPC), Birleşik Patent Mahkemesi Anlaşması, ABD içtihadı, Çin patent hukuku: "Arthur'da doğrulanmış kaynak yok; ilgili ülkenin patent vekilinden görüş alın."
+- Almanya: PatG § 9: gesetze-im-internet.de, bağlanmazsa dejure.org web erişimi (`germany-legislation-rehberi.md`); kapsam ve dolaylı kullanım normlarını aynı yolla oku.
+- Birleşik Krallık: legislation.gov.uk web erişimi, `ukpga/1977/37` s. 60 (`uk-legislation-rehberi.md`) (Patents Act 1977 — tecavüz ve istisnalar).
+- AB üniter patent: CELEX `32012R1257`, CELLAR üç adımı (`eurlex-cellar-rehberi.md`). Japonya: e-Gov web erişimi (`特許法`, `japan-egov-api-rehberi.md`). İrlanda, Fransa, İtalya: `ie_`, `fr_`, `it_` mevzuat araçlarıyla ulusal patent kanununu ara; İspanya, Avusturya, Finlandiya için Arthur'da araç yok, ülke rehberindeki web erişimi yolu; ABD patent kanunu (35 U.S.C.) `us_search_uscode` ve `us_get_uscode_section` ile. Hollanda ve Polonya için Arthur'da mevzuat aracı yok. Avrupa Patent Sözleşmesi (EPC), Birleşik Patent Mahkemesi Anlaşması, ABD içtihadı, Çin patent hukuku: "Arthur'da doğrulanmış kaynak yok; ilgili ülkenin patent vekilinden görüş alın."
 
 **Karar duruşu:** bu skill "tecavüz yok" demez. Şunlardan biri:
 - "Ürün İstem X'in her unsurunu lafzen uyguluyor; ilerlemeden önce uzman incelemesi gerekli."

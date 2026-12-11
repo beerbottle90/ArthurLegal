@@ -50,7 +50,7 @@ Her atıf değişiklikten sonra hâlâ doğru mu? Kırılanı işaretle.
 Eklenti ayarındaki her ülke/işyeri/TİS eki için:
 - Ek, değişen bölümü değiştiriyor mu?
 - Değişiklik eki eskitiyor, yanlış ya da eksik bırakıyor mu?
-- Daha önce ek gerektirmeyen bir yerde yeni ek gerekiyor mu? (Türkiye dışı ülke için kural ezberden yazılmaz; ilgili önekle ara: `eu_`, `uk_`, `de_`, `nl_`, `az_` …; listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al.")
+- Daha önce ek gerektirmeyen bir yerde yeni ek gerekiyor mu? (Türkiye dışı ülke için kural ezberden yazılmaz; ilgili kaynakla ara: AB CELLAR, Birleşik Krallık legislation.gov.uk, Almanya gesetze-im-internet.de ya da dejure.org, Hollanda `hollanda-hukuku-rehberi.md`, Azerbaycan e-qanun.az (WebFetch) …; listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al.")
 - TİS'li işyerinde yeni metin TİS hükmüyle çatışıyor mu?
 
 ### 5. Söz kontrolü — İş K. m. 22
@@ -133,7 +133,7 @@ Atıf etiketleri: `[Arthur TR — 4857 m. 22 — GG.AA.YYYY]`, `[model bilgisi �
 > dondurmez. Dar sorgu; iptal olursa ayni sorguyu tekrarlama, bol ve hangi kismin
 > kapsanmadigini soyle.
 >
-> **Gizlilik:** az_, scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
+> **Gizlilik:** scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
 > pozisyonu veya kisisel veri **gonderilmez**.
 
 | Ihtiyac | Kaynak skill |

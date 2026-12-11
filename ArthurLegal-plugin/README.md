@@ -4,10 +4,10 @@ Arthur is a Turkish-law-first legal assistant for law firms. This plugin brings 
 156 practice skills to Claude: contracts and NDAs, corporate and M&A, employment, KVKK and privacy,
 regulatory, intellectual property, litigation and petitions, tax, administrative law, criminal defense, energy and
 finance, expert opinions, contract drafting and law firm operations. Statutes and decisions are quoted from the official
-text through Arthur MCP, which covers 6 jurisdictions (Türkiye, Germany, France, Italy, Ireland and the
-United States) and the European Court of Human Rights, plus legal-entity identity, open-access legal scholarship and published resource contracts.
+text through Arthur MCP, which covers 16 jurisdictions from Türkiye and the EU to the UK, Germany and
+Japan, plus legal-entity identity, open-access legal scholarship and published resource contracts.
 
-Plugin version 1.12.51, built from the Arthur Law Firm package 1.12.12. Source: [https://github.com/beerbottle90/ArthurLegal](https://github.com/beerbottle90/ArthurLegal).
+Plugin version 1.12.47, built from the Arthur Law Firm package 1.12.12. Source: [https://github.com/beerbottle90/ArthurLegal](https://github.com/beerbottle90/ArthurLegal).
 
 ## What it contains
 

@@ -1,13 +1,13 @@
 # EUR-Lex Cellar — Kullanım Rehberi (SPARQL + REST / web erişimi yöntemi)
 
-> **MCP durumu:** Birincil yol Arthur MCP `eu_` araçlarıdır (aşağıdaki "Arthur MCP"
-> bölümü); CELLAR'ı sunucu tarafında sorgular. Aşağıdaki SPARQL ve web erişimi prosedürü yedek
-> rotadır ve kimlik şemasını belgeler.
+> **MCP durumu:** 10.12.2026'dan beri Arthur MCP'de AB aracı yok (araçlar kaldırıldı, T105, A150; dönüş
+> şartı A137). Aşağıdaki SPARQL ve web erişimi prosedürü tek yoldur ve kimlik şemasını belgeler; metin gelmezse
+> `UYARI: veri çekilemedi, teyidiniz gerekli: https://eur-lex.europa.eu/` yazılır.
 >
 > **Durum:** ✅ Açık erişim — **API anahtarı gerekmez**, kayıt gerekmez. Birincil yargı
 > çevresi Türkiye'dir; bu kaynak yalnızca AB hukuku (AB tüzük/direktifleri, CJEU içtihadı,
 > hazırlık belgeleri) temas eden işlerde kullanılır (bkz. `karsilastirmali-hukuk-rehberi.md`).
-> Genel EUR-Lex web erişimi prosedürü için `eu-legislation-rehberi.md` yedek yoldur.
+> Genel EUR-Lex web erişimi prosedürü ve CELEX tablosu `eu-legislation-rehberi.md` içindedir.
 
 ---
 
@@ -169,24 +169,11 @@ erişilemeyen yargı çevrelerinde **AB-türevli mevzuatı ana dilinde** almanı
 
 ---
 
-## Arthur MCP — `eu_` araçları
-
-| Alan | Değer |
-|------|-------|
-| **MCP endpoint** | `https://arthurlegal-mcp.fly.dev/mcp` — Arthur MCP (Türkiye ve diğer yargı çevreleri tek uçta; güncel liste için `status`) |
-| **Araç öneki** | `eu_` |
-| **Auth** | **Yok** |
-
-| Araç | Ne yapar |
-|---|---|
-| `eu_search_eu_law` | Başlıkta arama — mevzuat **ve** CJEU içtihadı; CELEX döndürür |
-| `eu_get_metadata` | Tek CELEX için başlık, tarih, ELI, yürürlük bayrağı |
-| `eu_get_document_text` | Otantik tam metin, karakterle sayfalanır (GDPR ≈ 350.000) |
-| `eu_sparql` | CELLAR grafiğine doğrudan SELECT — diğer araçların kapsamadığı sorular |
+## CELLAR kuralları (Arthur MCP'de AB aracı yok, 10.12.2026)
 
 > ⚠️ **`eur-lex.europa.eu` belge yollarını kullanma.** JS kabuğu döndürürler:
 > her istek için Resmî Gazete tarih dizini gelir, sorunsuz parse olur ve
-> istediğin belge **değildir**. Bu araçlar CELLAR üzerinden gider.
+> istediğin belge **değildir**. Metin CELLAR üç adımıyla alınır.
 
 > ⚠️ **CELEX uydurma.** Sektör + yıl + tür + sıra kodlar (32016R0679 = GDPR).
 > Yanlış CELEX hataya değil, **başka bir mevzuata** çözülür.
@@ -197,7 +184,7 @@ erişilemeyen yargı çevrelerinde **AB-türevli mevzuatı ana dilinde** almanı
 > true` bunu işaretler; hangisini kullandığını söyle.
 
 > ⚠️ **Dil bir görüntüleme seçeneği değildir.** Her dil ayrı bir expression'dır;
-> ya vardır ya yoktur. Yoksa araç bunu söyler, sessizce başka dile düşmez.
+> ya vardır ya yoktur. Yoksa CELLAR o dilde manifestation döndürmez; sessizce başka dile düşme, söyle.
 
 > **CELEX öneki:** `3` mevzuat · `6` içtihat · `0` + tarih eki konsolide metin.
 
@@ -261,14 +248,14 @@ Court Reports'ta yayımlanan sürümdür.
   seçilir. EUR-Lex HTML sayfaları web erişimi'e belge metni vermez.
 - CDM ontolojisi geniştir; buradaki alan adları dışındakiler kullanılmadan önce
   canlı doğrulanır (alan adı uydurulmaz).
-- Yedek sırası: `eu_` araçları → bu rehberdeki CELLAR üç adımı (web erişimi) → kullanıcıdan metin.
+- Sıra: bu rehberdeki CELLAR üç adımı (web erişimi) → kullanıcıdan metin ve UYARI satırı.
   EUR-Lex HTML web erişimi yedek değildir (belge metni vermez).
 
 ---
 
 ## Karar kaydı (mini-ADR)
 
-> **Güncel karar:** birincil yol Arthur MCP `eu_` araçlarıdır. Aşağıdaki kayıt
+> **Güncel karar:** Arthur MCP'deki AB araçları 10.12.2026'da kaldırıldı (T105); tek yol CELLAR web erişimi'tir. Aşağıdaki kayıt
 > tarihseldir: EUR-Lex HTML kazıması 30.08.2026 testinde belge metni vermedi,
 > cyanheads notu da bugünkü kurulumu anlatmaz.
 
@@ -285,8 +272,8 @@ kullanılır. Yazarın hosted örneği hiçbir koşulda kullanılmaz.
 
 **Sonuçlar.** Kaynak + tarih artık yapılandırılmış alandan gelir ("kaynaksız
 hukuk yok" için bedava kazanım); konsolide/OJ ayrımı CELEX sektörüyle makine
-düzeyinde görünür. Başlıkta arama `eu_search_eu_law` ile yapılır; `eu-legislation-rehberi.md`
-MCP'siz yedek zinciri ve CELEX tablosunu tutar. Entegrasyon anında yeniden doğrulanacaklar:
+düzeyinde görünür. Başlıkta arama SPARQL ile yapılır; `eu-legislation-rehberi.md`
+web erişimi zincirini ve CELEX tablosunu tutar. Entegrasyon anında yeniden doğrulanacaklar:
 SPARQL endpoint'in erişilebilirliği, MCP sürümü (pre-1.0 kırılma riski) ve EP
 Open Data lisans rejimi.
 
@@ -294,7 +281,7 @@ Open Data lisans rejimi.
 
 ## İlgili rehberler
 
-- `eu-legislation-rehberi.md` — CELEX tablosu, CJEU/ECHR ve MCP'siz web erişimi CELLAR zinciri (yedek)
+- `eu-legislation-rehberi.md` — CELEX tablosu, CJEU/ECHR ve web erişimi CELLAR zinciri
 - `karsilastirmali-hukuk-rehberi.md` — yabancı hukuk ne zaman devreye girer, atıf çerçevesi
 
 ---
@@ -305,9 +292,6 @@ Open Data lisans rejimi.
 
 ## MCP connector olarak eklemek
 
-Ayrı bir connector ya da sarmalayıcı gerekmez: CELLAR, Arthur MCP'de `eu_` önekiyle hazırdır
-(`eu_search_eu_law`, `eu_get_metadata`, `eu_get_document_text`, `eu_sparql`; yukarıdaki "Arthur MCP"
-bölümü). Önek araç adının parçasıdır ve sunucuda sabittir; araçlar bu adlarla çağrılır.
-
-Arthur MCP yanıt vermezse bu rehberdeki SPARQL ve üç adımlı CELLAR prosedürü `web erişimi` ile çalışır;
+Ayrı bir connector ya da sarmalayıcı gerekmez ve Arthur MCP'de AB aracı yok (10.12.2026'da kaldırıldı, T105;
+dönüş şartı A137). Bu rehberdeki SPARQL ve üç adımlı CELLAR prosedürü `web erişimi` ile çalışır;
 bağlayıcı kurulumu gerektirmez.
