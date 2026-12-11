@@ -7,12 +7,15 @@
 // her zaman durur. Kurum adı geçse de istek mevzuat soruyorsa ("Rekabetin Korunması Hakkında Kanun", "KVKK m. 5")
 // mevzuata gider.
 //
-// Kurum listesi (T075, A79; T094; T099): yerleşik 27 kaynak aşağıda (BILGI), hepsi karar ya da kayıt verir; masa
+// Kurum listesi (T075, A79; T094; T099; T109): yerleşik 26 kaynak aşağıda (BILGI), hepsi karar ya da kayıt verir; masa
 // açılınca sunucunun tr_kurum_listesi cevabı listeyiGuncelle ile üstüne yazılır (bağlantı, parametreler, kaynak türü).
 // Sunucuda olup burada olmayan bir kurum kısa adıyla eklenir; ikisinde de olmayan kurumu çözücü uydurmaz.
 // T099 (A137, 09.12.2026): karar metni getirmeyen 13 kaynak listeden ve yönlendirmeden çıktı (KALDIRILAN). Çözücü
 // adlarını yine tanır, istek yanlış kuruma ya da mevzuata gitmesin: sonuç hedef "kaldirildi" olur, masa üç dilde
 // "Arthur bu kaynağı okumuyor" yazar ve soruyu Claude'a bırakır. Eski sunucunun listesinde gelseler de eklenmezler.
+// T109 (A179, 11.12.2026): sunucu A171 ile KGK'yı ve TİTCK genelgelerini kaldırdı (SOURCE_REMOVED); ikisi de KALDIRILAN.
+// TİTCK'de yalnız üç liste kalır (ruhsat iptal, güvensiz kozmetik, referans fiyat); liste adı söylenmeyen istek sunucuya
+// gitmeden tamamlatılır, çünkü sunucu türsüz isteği genelge sayar.
 
 const ISTEK = (() => {
   const HARF = { "ı": "i", "İ": "i", "ş": "s", "ğ": "g", "ü": "u", "ö": "o", "ç": "c", "â": "a", "î": "i", "û": "u" };
@@ -20,7 +23,8 @@ const ISTEK = (() => {
   const katla = (s) => [...kucuk(s)].map((h) => HARF[h] || h).join("");
 
   // Yerleşik kurum listesi: sunucunun tr_kurum_listesi cevabının kopyası (06.12.2026, 19 kaynak; 07.12.2026 T094 ile
-  // 3. dalga kurumları T070, spor kurulları T071 ve KİK T093, 40 kaynak; 09.12.2026 T099 ile 27 kaynak). ad ekranda
+  // 3. dalga kurumları T070, spor kurulları T071 ve KİK T093, 40 kaynak; 09.12.2026 T099 ile 27 kaynak; 11.12.2026 T109
+  // ile 26 kaynak). ad ekranda
   // görünen kısa ad, grup İzleme ekranındaki öbek, params sunucunun search_params alanı (gönderilen parametre yalnız
   // bunlardan biri), kaynak sunucunun tur alanı: "canlı", "yerel indeks" ya da ikisi. Sunucu sonradan "yalnız bağlantı"
   // türünde bir kaynak eklerse (istek göndermez, resmî sayfaları ve nedenini döner) masada canlı aranan kurum gibi görünmez.
@@ -40,8 +44,7 @@ const ISTEK = (() => {
     ["sigorta_tahkim", "Sigorta Tahkim Komisyonu", "piyasa", "https://www.sigortatahkim.org", "canlı + yerel indeks", ["query", "issue", "limit"]],
     ["gib", "GİB özelgeleri", "piyasa", "https://gib.gov.tr/gibmevzuat", "canlı",
       ["query", "ozelge_no", "kanun_id", "date_from", "date_to", "page", "page_size"]],
-    ["titck", "TİTCK", "piyasa", "https://www.titck.gov.tr/mevzuat/liste/genelge", "canlı + yerel indeks", ["tur", "query", "year", "page", "limit"]],
-    ["kgk", "KGK", "piyasa", "https://www.kgk.gov.tr/DynamicContentDetail/5115/Kurul-Kararlar%C4%B1", "canlı", ["query", "year", "page", "limit"]],
+    ["titck", "TİTCK", "piyasa", "https://www.titck.gov.tr/", "canlı sicil", ["tur", "query", "year", "page", "limit"]],
     ["kvkk", "KVKK", "haklar", "https://www.kvkk.gov.tr/Icerik/5406/kurul-karar-ozetleri", "canlı + yerel indeks", ["query", "scan_pages", "limit"]],
     ["tihek", "TİHEK", "haklar", "https://www.tihek.gov.tr/kategori/pages/kararlar", "canlı",
       ["query", "year", "year_from", "year_to", "sonuc", "page", "limit"]],
@@ -112,8 +115,8 @@ const ISTEK = (() => {
     { anahtar: "hsk", ifadeler: [["hsk"], ["hsyk"], ["hakimler", "ve", "savcilar"]] },
     { anahtar: "aihm_ceviri", ifadeler: [["aihm"], ["avrupa", "insan", "haklari", "mahkeme"]] },
     // 3. dalga kurumları (T070, T094).
-    { anahtar: "titck", ifadeler: [["titck"], ["turkiye", "ilac"], ["ilac", "ve", "tibbi", "cihaz"]] },
-    { anahtar: "kgk", ifadeler: [["kgk"], ["kamu", "gozetimi"], ["muhasebe", "ve", "denetim", "standart"]] },
+    { anahtar: "titck", ifadeler: [["titck"], ["turkiye", "ilac", "ve", "tibbi", "cihaz"], ["ilac", "ve", "tibbi", "cihaz"],
+      ["turkiye", "ilac"]] },
     { anahtar: "bedk", ifadeler: [["bedk"], ["bilgi", "edinme", "degerlendirme"]] },
     { anahtar: "bedk", ifadeler: [["bilgi", "edinme"]], yalniz_kararla: true },
     { anahtar: "csgb_tsg", ifadeler: [["toplu", "sozlesme", "gorus"], ["toplu", "is", "sozlesmesi", "gorus"], ["csgb"],
@@ -142,6 +145,8 @@ const ISTEK = (() => {
     ["gsb_tahkim", "GSB Tahkim Kurulu", "https://gsb.gov.tr/tr/sayfa/5039-tahkim-kurulu-baskanligi"],
     ["wada", "WADA", "https://www.wada-ama.org"],
     ["tdmk", "TDMK", "https://www.tdmk.org.tr"],
+    ["kgk", "KGK (Kamu Gözetimi Kurumu)", "https://www.kgk.gov.tr/DynamicContentDetail/5115/Kurul-Kararlar%C4%B1"],
+    ["titck_genelge", "TİTCK genelgeleri", "https://www.titck.gov.tr/mevzuat/liste/genelge"],
   ].map(([anahtar, ad, homepage, canli_yol]) => [anahtar, { anahtar, ad, homepage, canli_yol: canli_yol || null }]));
   const KALDIRILAN_ONCE = [
     { anahtar: "epdk_sicil", ifadeler: [["epdk", "sicil"], ["lisans", "sicil"], ["lisans", "sorgu"], ["lisans", "sahib"],
@@ -162,6 +167,9 @@ const ISTEK = (() => {
     { anahtar: "kik", ifadeler: [["kik"], ["kamu", "ihale", "kurul"], ["kamu", "ihale", "kurum"], ["ihale", "kurul"], ["itirazen", "sikayet"],
       ["ekap"], ["ihale", "yasak"]] },
     { anahtar: "kik", ifadeler: [["kamu", "ihale"]], yalniz_kararla: true },
+    // T109: KGK ve TİTCK genelgeleri. "TİTCK genelgesi" kurum isteğidir (zorla); kurum adı geçmeyen genelge mevzuattır.
+    { anahtar: "kgk", ifadeler: [["kgk"], ["kamu", "gozetimi"], ["muhasebe", "ve", "denetim", "standart"]] },
+    { anahtar: "titck_genelge", ifadeler: [["genelge"]], baglam: ["titck"], zorla: true },
   ];
   // Futbol dışı federasyonun hakem ya da tahkim isteği (eskiden GSB Tahkim Kurulu): futbol, kulüp ve basketbol önce gider.
   const KALDIRILAN_SONRA = [{ anahtar: "gsb_tahkim", ifadeler: [["hakem"], ["tahkim"]], baglam: ["spor", "federasyon"] }];
@@ -173,16 +181,16 @@ const ISTEK = (() => {
   const baglantiMi = (anahtar) => ((bilgi(anahtar) || {}).kaynak || "") === "yalnız bağlantı";
 
   // Kuruma özel kayıt türü (tur parametresi): istekte geçen kelimenin başı. Kurumun kendi kayıt türü olan söz mevzuat
-  // işareti sayılmaz ("TİTCK genelgeleri" kurumdur, mevzuat araması değil).
+  // işareti sayılmaz ("TBMM kanun teklifleri" kurum isteğidir). "TİTCK genelgeleri" T109'dan beri kaldırılan kaynaktır.
   const KAYIT_TURLERI = {
     ysk: [["ilke", "ilke"]], etik_kurulu: [["ilke", "ilke"], ["ihlal", "ihlal"]],
     hsk: [["ilke", "ilke"], ["disiplin", "disiplin"]],
     tbmm: [["teklif", "teklif"], ["rapor", "rapor"], ["sira", "rapor"], ["kabul", "kanun"]],
-    titck: [["genelge", "genelge"], ["ruhsat", "ruhsat_iptal"], ["iptal", "ruhsat_iptal"], ["kozmetik", "kozmetik_guvensiz"],
+    titck: [["ruhsat", "ruhsat_iptal"], ["iptal", "ruhsat_iptal"], ["kozmetik", "kozmetik_guvensiz"],
       ["guvensiz", "kozmetik_guvensiz"], ["referans", "referans_fiyat"], ["fiyat", "referans_fiyat"]],
   };
   const KAYIT_ADI = { ilke: "ilke kararı", ihlal: "etik ihlal kararı", disiplin: "disiplin kararı", teklif: "kanun teklifi",
-    rapor: "komisyon raporu", kanun: "kabul edilen kanun", genelge: "genelge", ruhsat_iptal: "ruhsatı iptal edilen ürünler",
+    rapor: "komisyon raporu", kanun: "kabul edilen kanun", ruhsat_iptal: "ruhsatı iptal edilen ürünler",
     kozmetik_guvensiz: "güvensiz kozmetik ürünler", referans_fiyat: "referans fiyat listesi" };
 
   // EPDK piyasaları (market) ve Rekabet karar türleri (decision_type): kelimenin başı yeter.
@@ -251,7 +259,7 @@ const ISTEK = (() => {
         }
       }
     }
-    // Kurumun kendi kayıt türü olan söz ("TİTCK genelgeleri") mevzuat işareti sayılmaz.
+    // Kurumun kendi kayıt türü olan söz ("TBMM kanun teklifleri") mevzuat işareti sayılmaz.
     const turSozu = (w) => (KAYIT_TURLERI[kurum] || []).some(([on]) => w.k.startsWith(on));
     const mevzuatVar = liste.some((w) => MEVZUAT.test(w.k) && !turSozu(w)) || /\bm\.\s*\d/i.test(String(metin || ""));
     // Kurum adı geçse de soru mevzuatsa ("KVKK m. 5", "Rekabetin Korunması Hakkında Kanun") mevzuata gider. Kaldırılan
@@ -336,7 +344,7 @@ const ISTEK = (() => {
     }
     const birim = c.kurum === "spk" && !c.konu ? "bülten" : c.kurum === "tbmm" ? "kayıt"
       : c.kurum === "gib" ? "özelge" : c.kurum === "csgb_tsg" ? "görüş"
-        : c.kurum === "titck" ? (c.tur && c.tur !== "genelge" ? "kayıt" : "genelge") : "karar";
+        : c.kurum === "titck" ? "kayıt" : "karar";
     if (c.piyasa) parca.push(`${PIYASA_ADI[c.piyasa]} piyasası`);
     if (c.karar_turu) parca.push(TUR_ADI[c.karar_turu]);
     if (c.tur && KAYIT_ADI[c.tur] !== birim) parca.push(KAYIT_ADI[c.tur]);

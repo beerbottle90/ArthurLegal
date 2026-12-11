@@ -2200,8 +2200,9 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     aihm_ceviri: cevN("son 10 AİHM Türkçe çeviri kararı"), tbb_disiplin: cevN("son 10 TBB Disiplin Kurulu kararı"),
     hsk: cevN("HSK disiplin kararları"), etik_kurulu: cevN("son 10 Etik Kurulu kararı"), tbmm: cevN("son 10 kanun teklifi"),
     ysk: cevN("son 10 YSK kararı"), sayistay: cevN("son 10 Sayıştay temyiz kararı"),
-    // T094: 3. dalga kurumları ve spor kurulları (T099: karar metni getirmeyen 13 kaynak kaldırıldı).
-    titck: cevN("TİTCK son 10 genelgesi"), kgk: cevN("son 10 KGK kurul kararı"),
+    // T094: 3. dalga kurumları ve spor kurulları (T099: karar metni getirmeyen 13 kaynak kaldırıldı; T109: KGK ve TİTCK
+    // genelgeleri kaldırıldı, TİTCK kısayolu ruhsat iptal listesini açar ve aranacak adı sorar).
+    titck: cevN("TİTCK ruhsat iptal listesi"),
     bedk: cevN("son 10 BEDK kararı"), csgb_tsg: cevN("son 10 ÇSGB toplu sözleşme görüşü"),
     tff_tahkim: cevN("TFF Tahkim Kurulu son 10 kararı"), tff_pfdk: cevN("son 10 PFDK kararı"), tff_afdk: cevN("son 10 AFDK kararı"),
     cas: cevN("CAS son 10 kararı"), fiba_bat: cevN("FIBA BAT son 10 kararı"),
@@ -2212,18 +2213,18 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     cevN("Reklam Kurulu"), cevN("Sigorta Tahkim Komisyonu"), cevN("GİB özelgeleri"), cevN("KVKK"), cevN("TİHEK"),
     cevN("AİHM Türkçe çevirileri"), cevN("TBB Disiplin Kurulu"), cevN("HSK"), cevN("Kamu Görevlileri Etik Kurulu"), cevN("TBMM"),
     cevN("YSK"), cevN("Sayıştay Temyiz Kurulu"),
-    cevN("TİTCK"), cevN("KGK"), cevN("BEDK"), cevN("ÇSGB toplu sözleşme görüşleri"),
+    cevN("TİTCK"), cevN("BEDK"), cevN("ÇSGB toplu sözleşme görüşleri"),
     cevN("TFF Tahkim Kurulu"), cevN("TFF PFDK"), cevN("TFF AFDK"), cevN("CAS (Spor Tahkim Mahkemesi)"),
     cevN("FIBA BAT (Basketbol Tahkim Mahkemesi)")];
   // T099: kaldırılan kaynakların adları yalnız "Arthur bu kaynağı okumuyor" cevabında görünür (istek.js KALDIRILAN).
   const KALDIRILAN_ADLARI = [cevN("EPDK lisans sicili"), cevN("KİK (Kamu İhale Kurulu)"), cevN("İçtihadı birleştirme kararları"),
     cevN("FIFA kurulları"), cevN("UEFA kurulları"), cevN("İsviçre Federal Mahkemesi"), cevN("TFF Uyuşmazlık Çözüm Kurulu"),
     cevN("TFF Etik Kurulu"), cevN("TFF Kulüp Lisans Kurulu"), cevN("TFF Dopingle Mücadele Kurulu"), cevN("GSB Tahkim Kurulu"),
-    cevN("WADA"), cevN("TDMK")];
+    cevN("WADA"), cevN("TDMK"), cevN("KGK (Kamu Gözetimi Kurumu)"), cevN("TİTCK genelgeleri")];
   const KURUM_GRUPLARI = [["piyasa", cevN("Piyasa ve düzenleyici kurumlar")], ["haklar", cevN("Haklar, meslek ve disiplin")],
     ["devlet", cevN("Yasama, seçim ve denetim")], ["spor", cevN("Spor hukuku")],
     ["diger", cevN("Sunucuya yeni eklenen kaynaklar")]];
-  const KAYNAK_TURU = { "canlı": cevN("canlı"), "canlı + yerel indeks": cevN("canlı ve yerel indeks"), "yerel indeks": cevN("yerel indeks"),
+  const KAYNAK_TURU = { "canlı": cevN("canlı"), "canlı + yerel indeks": cevN("canlı ve yerel indeks"), "yerel indeks": cevN("yerel indeks"), "canlı sicil": cevN("canlı liste"),
     "yalnız bağlantı": cevN("yalnız resmî sayfa bağlantısı") };
   void KURUM_ADLARI;
   void KALDIRILAN_ADLARI;
@@ -4372,9 +4373,14 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
   }
 
   // Sunucuya gitmeden yol gösterilen istek (T094): TİTCK'nin ürün listesinde aranacak ad yok, yalnız yerel indeksle
-  // aranan kaynakta konu yok. Dönüş: gösterilecek yazı ya da boş.
+  // aranan kaynakta konu yok. T109: TİTCK'de liste adı yoksa sunucu genelge arar (kaldırıldı); hangi liste sorulur.
+  // Dönüş: gösterilecek yazı ya da boş.
   function eksikIstek(c) {
-    if (c.kurum === "titck" && c.tur && c.tur !== "genelge" && !c.konu) {
+    if (c.kurum === "titck" && !c.tur) {
+      return cev("TİTCK'de üç liste okunur: ruhsatı iptal edilen ürünler, güvensiz kozmetik ürünler ve referans fiyat listesi. İsteğe listeyi ve ürün, firma ya da etkin madde adını ekleyin, örneğin “{0}”.",
+        "TİTCK ruhsat iptali parasetamol");
+    }
+    if (c.kurum === "titck" && !c.konu) {
       return cev("TİTCK'nin bu listesinde ürün, firma ya da etkin madde adıyla aranır; isteğe ekleyin, örneğin “{0}”.",
         c.tur === "referans_fiyat" ? "TİTCK referans fiyat parasetamol" : c.tur === "kozmetik_guvensiz" ? "TİTCK güvensiz kozmetik krem" : "TİTCK ruhsat iptali parasetamol");
     }
@@ -4408,11 +4414,11 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
         const r = await kurumCanli(c);
         liste = r.liste;
         uyarilar = r.uyarilar || [];
-        // Birim isteğin özetiyle aynı: bülten, kayıt (TBMM, TİTCK listesi), özelge, görüş, genelge, karar.
-        const kayit = c.kurum === "tbmm" || (c.kurum === "titck" && c.tur && c.tur !== "genelge");
+        // Birim isteğin özetiyle aynı: bülten, kayıt (TBMM, TİTCK listesi), özelge, görüş, karar.
+        const kayit = c.kurum === "tbmm" || c.kurum === "titck";
         if (liste.length) a.tamam(cev(c.kurum === "spk" ? cevN("{0} bülten geldi{1}") : kayit ? cevN("{0} kayıt geldi{1}")
           : c.kurum === "gib" ? cevN("{0} özelge geldi{1}") : c.kurum === "csgb_tsg" ? cevN("{0} görüş geldi{1}")
-            : c.kurum === "titck" ? cevN("{0} genelge geldi{1}") : cevN("{0} karar geldi{1}"), liste.length, r.toplam ? cev(" (listede {0}).", r.toplam) : "."));
+            : cevN("{0} karar geldi{1}"), liste.length, r.toplam ? cev(" (listede {0}).", r.toplam) : "."));
         else a.uyar(c.konu ? cev("Resmî listede “{0}” geçen karar yok.", c.konu) : cev("Resmî listeden karar gelmedi."));
       }
       // Konu canlı listede yoksa yerel indeksi olan kaynakta (yalnız canlı kaynakta arşiv yok) anlamca aranır.
