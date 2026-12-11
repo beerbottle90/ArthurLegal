@@ -37,7 +37,7 @@ Tam iki dilli (TR + EN). Kurulum: `KURULUM.md` (TR) + `INSTALLATION.md` (EN).
 
 ## MCP bağlayıcıları
 
-Arthur MCP (`tr_` Türkiye + 12 yargı çevresi + `scholar_` doktrin, auth yok) · CourtListener · Fedlex · OpenCaseLaw.ch · TR Legal MCP (isteğe bağlı)
+Arthur MCP (`tr_` Türkiye; Almanya içtihadı, Fransa, İtalya, ABD federal ve AİHM; auth yok) · CourtListener · Fedlex · OpenCaseLaw.ch · TR Legal MCP (isteğe bağlı)
 
 ## Anahtarsız REST
 

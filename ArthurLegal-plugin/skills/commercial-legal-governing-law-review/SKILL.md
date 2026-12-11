@@ -75,7 +75,7 @@ Karşı taraf tüzel kişiyi resmî yaptırım listelerinde tara (`yaptirim-tara
 Eşleşme varsa → Adım 3b'ye geçme, dur ve [Uyum Direktörü]'e eskalasyon öner.
 
 ### 3b. Ülke bazlı mevzuat kontrol
-Karşı tarafın hukuku governing law değilse bile taraf yükümlülükleri yerel mevzuata tabi olabilir. İlgili rehberi oku ve bağımlı kanunu önce Arthur MCP'nin ülke önekli aracıyla çek (`de_`, `ie_`, `fr_`, `it_`, `us_`); aracı olmayan ülkede rehberdeki WebFetch yolu kullanılır, metin gelmezse UYARI satırı:
+Karşı tarafın hukuku governing law değilse bile taraf yükümlülükleri yerel mevzuata tabi olabilir. İlgili rehberi oku ve bağımlı kanunu önce Arthur MCP'nin ülke önekli aracıyla çek (`fr_`, `it_`, `us_`); aracı olmayan ülkede (Alman mevzuatı ve İrlanda dahil) rehberdeki WebFetch yolu kullanılır, metin gelmezse UYARI satırı:
 
 | Karşı taraf ülkesi | Rehber | Kritik kontrol |
 |---|---|---|
@@ -105,11 +105,11 @@ Karşı tarafın hukuku governing law değilse bile taraf yükümlülükleri yer
 **Governing law**'u fiilen çek:
 - İngiliz hukuku → Arthur'da araç yok: `legislation.gov.uk` WebFetch (`uk-legislation-rehberi.md`)
 - ABD hukuku → federal mevzuat Arthur MCP `us_` (tam metin, `us-legislation-rehberi.md (bu eklentide yok: kullanıcı API anahtarı ister)`); içtihat `courtlistener-rehberi.md` → citation verification zorunlu
-- Alman hukuku → madde metni gesetze-im-internet.de WebFetch, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`), atıfta metnin geldiği site; künye ve ELI Arthur MCP `de_search` (`de-eli-mcp-rehberi.md`)
+- Alman hukuku → madde metni gesetze-im-internet.de WebFetch, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`), atıfta metnin geldiği site; Arthur'da Alman mevzuatı aracı yok, iki site de gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.gesetze-im-internet.de/`
 - Hollanda hukuku → Arthur'da araç yok: mevzuat ve içtihat `hollanda-hukuku-rehberi.md` WebFetch ⚠️ içtihat kelimeyle **aranamaz**
 - Polonya hukuku → Arthur'da araç yok (`pl-sejm-mcp-rehberi.md`); WebFetch yolu `polonya-hukuku-rehberi.md`, metin gelmezse UYARI satırı
 - Avusturya hukuku → Arthur'da araç yok: `avusturya-hukuku-rehberi.md` WebFetch ⚠️ Rechtssatz karar değildir
-- İrlanda hukuku → Arthur MCP (`ie_`) (`ie-statutebook-mcp-rehberi.md`) ⚠️ varsayılan metin *as enacted*
+- İrlanda hukuku → Arthur'da araç yok: irishstatutebook.ie WebFetch (`irlanda-hukuku-rehberi.md`), metin gelmezse UYARI satırı ⚠️ varsayılan metin *as enacted*
 - Finlandiya hukuku → Arthur'da araç yok: `finlandiya-hukuku-rehberi.md` WebFetch ⚠️ `statute` ≠ `statute-consolidated`
 - İspanya hukuku → Arthur'da araç yok: `ispanya-hukuku-rehberi.md` WebFetch ⚠️ konsolide ≠ yayımlandığı hâl
 - Fransız hukuku → Arthur MCP `fr_` (kanunname maddesi ve Anayasa Konseyi; `france-legislation-rehberi.md`); adli yargı kararı için araç yok, Judilibre bağlantısı ve UYARI satırı; çekilemezse yerel hukukçu görüşü
@@ -170,7 +170,7 @@ Katman 2 — Arbitration seat [örn. Cenevre/İsviçre]:
 
 Katman 3 — Karşı taraf ülkesi [örn. Almanya]:
   → Taraf yükümlülükleri: iş hukuku, veri, rekabet uyumu
-  → Kaynak: gesetze-im-internet.de WebFetch, bağlanmazsa dejure.org; künye Arthur MCP `de_search`
+  → Kaynak: gesetze-im-internet.de WebFetch, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`)
 
 Katman 4 — Türkiye ([Müvekkil] taraf):
   → İcra ayağı: MÖHUK 5718 / NY Konvansiyonu [Adım 5]
@@ -241,7 +241,7 @@ CLAUDE.md `## Outputs` decision tree ile kapat. Yüksek riskli değişiklik coun
 > dondurmez. Dar sorgu; iptal olursa ayni sorguyu tekrarlama, bol ve hangi kismin
 > kapsanmadigini soyle.
 >
-> **Gizlilik:** scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
+> **Gizlilik:** doktrin ve emsal sozlesme aramalari (Arthur'da araci yok; WebFetch: DOAJ, Crossref, OpenAlex, api.resourcecontracts.org) kamuya acik kaynaklara gider; gizli taslak, muzakere
 > pozisyonu veya kisisel veri **gonderilmez**.
 
 | Ihtiyac | Kaynak skill |

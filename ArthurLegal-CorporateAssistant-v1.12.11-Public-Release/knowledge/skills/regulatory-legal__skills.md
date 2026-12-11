@@ -36,7 +36,7 @@
 > dondurmez. Dar sorgu; iptal olursa ayni sorguyu tekrarlama, bol ve hangi kismin
 > kapsanmadigini soyle.
 >
-> **Gizlilik:** scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
+> **Gizlilik:** doktrin ve emsal sozlesme aramalari (Arthur'da araci yok; WebFetch: DOAJ, Crossref, OpenAlex, api.resourcecontracts.org) kamuya acik kaynaklara gider; gizli taslak, muzakere
 > pozisyonu veya kisisel veri **gonderilmez**.
 
 | Ihtiyac | Kaynak skill |
@@ -398,7 +398,7 @@ Sonra eskalasyonu sade sor: "Bir inceleme üst onay gerektiren bir şey bulduğu
 
 Yapılandırılmış ile **çalışan** bağlantı farklıdır.
 - **Arthur MCP (`tr_`)** — dene: `tr_resmi_gazete_fihrist()` (bugünün fihristi) ve izlenecek kurumlardan biri için `tr_kurum_karari_ara(kurum="rekabet", query="birleşme", limit=3)`. Cevap geldiyse ✓. Sonuç ince gelirse önce `status`: yüklenememiş kaynak "karar yok" demek değildir.
-- **Yabancı ülke kaynakları** (`de_`, `ie_`, `it_`, `us_` araçları; AB, Birleşik Krallık ve öteki ülkeler için WebFetch rehberleri) — yalnız yabancı rejim izlenecekse dene.
+- **Yabancı ülke kaynakları** (`de_`, `it_`, `us_` araçları; AB, Birleşik Krallık, İrlanda ve öteki ülkeler için WebFetch rehberleri) — yalnız yabancı rejim izlenecekse dene.
 - **Thomson Reuters Regulatory Intelligence** (ücretli, isteğe bağlı), **belge deposu** (Google Drive, SharePoint, Box), **Slack** — deneyebiliyorsan dene; deneyemiyorsan ⚪.
 
 Rapor:
@@ -437,7 +437,7 @@ Arthur MCP ✗ ise: "Türk kaynakları için otomatik akış yok; yalnız yapı�
 **Arthur'da olmayanlar:** KİK, Sayıştay, TÜRKPATENT ve İSTAÇ için kaynak yok (resmî uçları cevap vermiyor). Kullanıcı bunları sayarsa açıkça söyle; RG'de yayımlanan yönetmelik ve tebliğleri `tr_resmi_gazete_tara` ile yakalayabileceğini, kurul kararları için kurumun sitesinden manuel izleme ya da RSS adresi gerektiğini ekle. Sonuç uydurma.
 
 **Yabancı rejimler** — varsayma; AB'ye ihracat, AB'de şube, AB'li müşteri, yabancı halka arz var mı, sor.
-- **AB:** Arthur'da araç yok; metin CELLAR üç adımı (`eurlex-cellar-rehberi.md`). **Birleşik Krallık:** Arthur'da araç yok; legislation.gov.uk WebFetch (`uk-legislation-rehberi.md`), değişiklik bilgisi maddenin `/data.xml` sayfasında. **Almanya:** yeni yayımlar `de_recent_changes(since_iso=…)`. **İrlanda:** `ie_` arama aracı; **ABD** yeni federal kurallar `us_search_federal_register`. Avusturya, Finlandiya, İspanya, Japonya, Azerbaycan, Hollanda ve Polonya için Arthur'da araç yok, WebFetch: `avusturya-hukuku-rehberi.md`, `finlandiya-hukuku-rehberi.md`, `ispanya-hukuku-rehberi.md`, `japan-legislation-rehberi.md`, `azerbaycan-hukuk-rehberi.md`, `hollanda-hukuku-rehberi.md`, `polonya-hukuku-rehberi.md`.
+- **AB:** Arthur'da araç yok; metin CELLAR üç adımı (`eurlex-cellar-rehberi.md`). **Birleşik Krallık:** Arthur'da araç yok; legislation.gov.uk WebFetch (`uk-legislation-rehberi.md`), değişiklik bilgisi maddenin `/data.xml` sayfasında. **Almanya:** Arthur'da mevzuat aracı yok; değişen maddeyi gesetze-im-internet.de, bağlanmazsa dejure.org WebFetch ile çek (`germany-legislation-rehberi.md`). **İrlanda:** Arthur'da araç yok; irishstatutebook.ie WebFetch (`irlanda-hukuku-rehberi.md`); **ABD** yeni federal kurallar `us_search_federal_register`. Avusturya, Finlandiya, İspanya, Japonya, Azerbaycan, Hollanda ve Polonya için Arthur'da araç yok, WebFetch: `avusturya-hukuku-rehberi.md`, `finlandiya-hukuku-rehberi.md`, `ispanya-hukuku-rehberi.md`, `japan-legislation-rehberi.md`, `azerbaycan-hukuk-rehberi.md`, `hollanda-hukuku-rehberi.md`, `polonya-hukuku-rehberi.md`.
 - **ABD:** yeni kural ve duyurular `us_search_federal_register(query=…, date_from=…)`, tam metin `us_get_federal_register_document(document_number=…)`; içtihat yok. **Listede olmayan ülkeler:** "Arthur'da bu ülkenin kaynağı yok; kurum izlenecekse kurumun RSS adresi `Free feeds` tablosuna yazılır; yorum için o ülkenin hukukçusu."
 
 Sonda: "İzlemediğiniz ama belki izlemeniz gereken bir kurum var mı?" ve izleme listesi yüklenmediyse: "Bunu ekibe dağıtabileceğiniz ayrı bir izleme listesi notu olarak da yazayım mı?"
@@ -1736,8 +1736,8 @@ Genel kurallar:
 5. **Yabancı yargı çevreleri** (yalnız watchlist'te varsa):
    - AB: Arthur'da araç yok; tarihten sonraki elektrik piyasası düzenlemelerini EUR-Lex'te bul, metni CELLAR üç adımıyla çek (`eurlex-cellar-rehberi.md`)
    - Birleşik Krallık: Arthur'da araç yok; legislation.gov.uk'te yıla göre yeni mevzuat, bir kanunun işlenmemiş değişiklikleri için maddenin `/data.xml` sayfası, WebFetch (`uk-legislation-rehberi.md`)
-   - Almanya: `de_recent_changes(since_iso="2026-10-19")`
-   - İrlanda: `ie_` arama aracıyla; ABD `us_search_federal_register(query=..., date_from=...)`. Finlandiya, Avusturya, Finlandiya, İspanya, Japonya, Azerbaycan, Hollanda ve Polonya için Arthur'da araç yok, WebFetch: `avusturya-hukuku-rehberi.md`, `finlandiya-hukuku-rehberi.md`, `ispanya-hukuku-rehberi.md`, `japan-legislation-rehberi.md`, `azerbaycan-hukuk-rehberi.md`, `hollanda-hukuku-rehberi.md`, `polonya-hukuku-rehberi.md`; tarama yapılamazsa UYARI satırı yaz.
+   - Almanya: Arthur'da mevzuat aracı yok; izlenen kanunun maddesini gesetze-im-internet.de, bağlanmazsa dejure.org WebFetch ile çek (`germany-legislation-rehberi.md`); gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.gesetze-im-internet.de/`
+   - İrlanda: Arthur'da araç yok, irishstatutebook.ie WebFetch (`irlanda-hukuku-rehberi.md`); ABD `us_search_federal_register(query=..., date_from=...)`. Avusturya, Finlandiya, İspanya, Japonya, Azerbaycan, Hollanda ve Polonya için Arthur'da araç yok, WebFetch: `avusturya-hukuku-rehberi.md`, `finlandiya-hukuku-rehberi.md`, `ispanya-hukuku-rehberi.md`, `japan-legislation-rehberi.md`, `azerbaycan-hukuk-rehberi.md`, `hollanda-hukuku-rehberi.md`, `polonya-hukuku-rehberi.md`; tarama yapılamazsa UYARI satırı yaz.
    - Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 6. **Araç dışı kaynaklar.** KİK, Sayıştay, TÜRKPATENT ve İSTAÇ Arthur'da yoktur (resmî uçları cevap vermiyor); bunlar için araç önerme, sonuç uydurma. TBMM'deki kanun teklifleri, KAP bildirimleri, kurumların taslak duyuruları, MASAK, KGK ve bakanlık duyuruları da araçlarda yoktur. Profilde sayfa adresi tanımlıysa (ajanda WebFetch ile) oku ve `[kurum sitesi]` etiketi koy; tanımlı değilse kullanıcının manuel girişine bırak. Yaptırım listeleri (OFAC, AB, Birleşik Krallık) için `source-catalog.md`.
 
@@ -1750,7 +1750,7 @@ Bağlıysa Thomson Reuters Regulatory Intelligence (son kontrolden bu yana, watc
 
 Daha düşük güvenilirlikteki kaynağı kabul etme kararı avukatındır.
 
-**Kaynak etiketi.** Her kaleme nereden geldiğini yaz. Araçtan gelen kalem: `[Arthur TR — <araç> — GG.AA.YYYY]` (ör. `[Arthur TR — tr_resmi_gazete_tara — 26.10.2026]`, `[Arthur TR — tr_kurum_karari_ara:epdk — 26.10.2026]`); yabancı araçta önek değişir (`[Arthur DE — de_recent_changes — …]`); WebFetch ile gelen kalemde rehberin atıf kalıbı (ör. `[EUR-Lex Cellar — CELEX:… — çekim: GG.AA.YYYY]`). Diğerleri: `[TR Regulatory Intelligence]`, `[kurum sitesi]`, `[web araması — doğrula]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`. `doğrula` etiketli kalemlerin uydurma riski daha yüksektir; önce onlar kontrol edilir. Etiketleri silme ya da birleştirme.
+**Kaynak etiketi.** Her kaleme nereden geldiğini yaz. Araçtan gelen kalem: `[Arthur TR — <araç> — GG.AA.YYYY]` (ör. `[Arthur TR — tr_resmi_gazete_tara — 26.10.2026]`, `[Arthur TR — tr_kurum_karari_ara:epdk — 26.10.2026]`); yabancı araçta önek değişir (`[Arthur IT — it_search_acts — …]`); WebFetch ile gelen kalemde rehberin atıf kalıbı (ör. `[EUR-Lex Cellar — CELEX:… — çekim: GG.AA.YYYY]`). Diğerleri: `[TR Regulatory Intelligence]`, `[kurum sitesi]`, `[web araması — doğrula]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`. `doğrula` etiketli kalemlerin uydurma riski daha yüksektir; önce onlar kontrol edilir. Etiketleri silme ya da birleştirme.
 
 **İkincil kaynak.** Büro bültenleri, meslek kuruluşu ve dernek duyuruları, haber siteleri, Lexology ve benzeri yorumcular birincil kaynak değildir. Bunlardan gelen kaleme ayrıca `[ikincil kaynak]` etiketi koy ve şu notu ekle: "→ Birincil kaynağa git: RG fihristi ya da ilgili kurumun kararı; bulunmadan güvenme." İkincil kaynağa dayanan kalemi tek başına Always material yapma; birincil kaynak bulunana kadar bir kademe aşağıda tut.
 

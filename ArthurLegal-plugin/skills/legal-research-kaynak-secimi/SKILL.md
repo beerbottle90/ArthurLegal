@@ -33,30 +33,31 @@ BİRİNCİL (mevzuat, içtihat)  >  EMSAL (imzalı sözleşme)  >  DOKTRİN (aka
 |---|---|---|---|
 | TR kanun / yönetmelik / CBK metni | Arthur MCP (`tr_`) (mevzuat) | BİRİNCİL | `mevzuat-mcp-rehberi.md` |
 | TR yargı / Kurul kararı | Arthur MCP (`tr_`) (yargı) | BİRİNCİL | `yargi-mcp-rehberi.md` |
-| **AZ mevzuatı + yürürlük statüsü** | **e-qanun MCP** | **BİRİNCİL** | `eqanun-mcp-rehberi.md` |
+| AZ mevzuatı (statü doğrulanmaz) | e-qanun.az WebFetch (Arthur'da araç yok) | BİRİNCİL | `azerbaycan-hukuk-rehberi.md` |
 | AZ Anayasa Mahkemesi kararı | WebFetch (constcourt / CODICES) | BİRİNCİL | `azerbaycan-hukuk-rehberi.md` |
 | CH içtihat / Fedlex | OpenCaseLaw.ch MCP | BİRİNCİL | `switzerland-caselaw-rehberi.md` |
-| US / IT mevzuatı | WebFetch | BİRİNCİL | ilgili `*-legislation-rehberi.md` |
-| **İmzalı PSA/JOA emsali, kloz benchmark** | **ResourceContracts MCP** | **EMSAL** | `resourcecontracts-rehberi.md` |
-| **Türk akademik doktrini** | **LexScholar MCP** (DergiPark, 19 dergi) | **İKİNCİL** | `lex-scholar-rehberi.md` |
-| **Yabancı / karşılaştırmalı doktrin** | **LexScholar MCP** (10 indeks) | **İKİNCİL** | `lex-scholar-rehberi.md` |
+| US federal ve IT mevzuatı | Arthur MCP (`us_`, `it_`) | BİRİNCİL | `us-legislation-rehberi.md (bu eklentide yok: kullanıcı API anahtarı ister)`, `italy-legislation-rehberi.md` |
+| İmzalı PSA ve JOA emsali, kloz karşılaştırması | api.resourcecontracts.org WebFetch (Arthur'da araç yok) | EMSAL | `resourcecontracts-rehberi.md` |
+| Türk akademik doktrini | DOAJ WebFetch, kullanıcının verdiği DergiPark makalesi (Arthur'da araç yok) | İKİNCİL | `lex-scholar-rehberi.md` |
+| Yabancı ve karşılaştırmalı doktrin | DOAJ, Crossref, OpenAlex WebFetch (Arthur'da araç yok) | İKİNCİL | `lex-scholar-rehberi.md` |
 | Yaptırım / PEP / UBO taraması | Resmî yaptırım listeleri (PEP için tarama hizmeti) | STOP-RULE | `yaptirim-tarama-rehberi.md` |
 | Halka açık şirket açıklaması | KAP / e-ŞİRKET WebFetch | BİRİNCİL | `kap-esirket-webfetch-rehberi.md` |
-| **DE mevzuatı + içtihat + yasama gerekçesi** | **de-eli MCP** | **BİRİNCİL** | `de-eli-mcp-rehberi.md` |
-| **NL içtihadı (3,75 M ECLI) + mevzuatı** | **nl-rechtspraak MCP** | **BİRİNCİL** | `nl-rechtspraak-mcp-rehberi.md` |
-| **PL mevzuatı + yürürlük statüsü** | **pl-sejm MCP** | **BİRİNCİL** | `pl-sejm-mcp-rehberi.md` |
-| **AT mevzuatı + OGH/VwGH/VfGH içtihadı** | **at-ris MCP** | **BİRİNCİL** | `at-ris-mcp-rehberi.md` |
-| **IE Act'leri (madde düzeyi)** | **ie-statutebook MCP** | **BİRİNCİL** | `ie-statutebook-mcp-rehberi.md` |
-| **FI mevzuatı (fin + swe)** | **fi-finlex MCP** | **BİRİNCİL** | `fi-finlex-mcp-rehberi.md` |
-| **ES konsolide mevzuatı** | **es-boe MCP** | **BİRİNCİL** | `es-boe-mcp-rehberi.md` |
+| **DE içtihadı ve yasama gerekçesi** | **de-eli MCP** (`de_`) | **BİRİNCİL** | `de-eli-mcp-rehberi.md` |
+| DE kanun maddesi | gesetze-im-internet.de, yedek dejure.org WebFetch (Arthur'da araç yok) | BİRİNCİL | `germany-legislation-rehberi.md` |
+| NL içtihadı ve mevzuatı | WebFetch (Arthur'da araç yok) | BİRİNCİL | `hollanda-hukuku-rehberi.md` |
+| PL mevzuatı | WebFetch (Arthur'da araç yok) | BİRİNCİL | `polonya-hukuku-rehberi.md` |
+| AT mevzuatı ve OGH, VwGH, VfGH içtihadı | RIS WebFetch (Arthur'da araç yok) | BİRİNCİL | `avusturya-hukuku-rehberi.md` |
+| IE Act'leri (madde düzeyi) | Irish Statute Book ELI WebFetch (Arthur'da araç yok) | BİRİNCİL | `irlanda-hukuku-rehberi.md` |
+| FI mevzuatı | Finlex WebFetch (Arthur'da araç yok) | BİRİNCİL | `finlandiya-hukuku-rehberi.md` |
+| ES konsolide mevzuatı | BOE WebFetch (Arthur'da araç yok) | BİRİNCİL | `ispanya-hukuku-rehberi.md` |
 | **ABD atıfı doğrulama (uydurma savunması)** | **CourtListener** | **ZORUNLU GEÇİŞ** | `abd-atif-dogrulama-rehberi.md` |
 | **TR kanun maddesi doğrulama (teslim öncesi, belge gövdesi dâhil)** | **Arthur MCP `tr_mevzuat_madde_getir`** | **ZORUNLU GEÇİŞ** | `mevzuat-mcp-rehberi.md` bölüm 9 |
-| **Karşı taraf kimliği (LEI, ana ortak)** | **GLEIF** | **TARAMA ÖN ADIMI** | `gleif-rehberi.md` |
+| **Karşı taraf kimliği (LEI, ana ortak)** | **GLEIF API WebFetch** (Arthur'da araç yok) | **TARAMA ÖN ADIMI** | `gleif-rehberi.md` |
 | UK mevzuatı | legislation.gov.uk WebFetch (Arthur'da araç yok) | BİRİNCİL | `uk-legislation-rehberi.md` |
 | AB tüzük/direktif/ABAD kimlikleme | CELLAR üç adımı WebFetch (Arthur'da araç yok) | BİRİNCİL | `eurlex-cellar-rehberi.md` |
 | JP mevzuatı (as-of-date) | e-Gov API v2 WebFetch (Arthur'da araç yok) | BİRİNCİL | `japan-egov-api-rehberi.md` |
-| FR mevzuatı | DILA açık veri | BİRİNCİL | `france-dila-rehberi.md` |
-| AİHM kararı | HUDOC | BİRİNCİL | `echr-hudoc-rehberi.md` |
+| FR mevzuatı ve Anayasa Konseyi kararları | Arthur MCP (`fr_`) | BİRİNCİL | `france-legislation-rehberi.md` |
+| AİHM kararı | Arthur MCP (`echr_`) | BİRİNCİL | `echr-hudoc-rehberi.md` |
 | ABD şirket beyanı / imzalı sözleşme eki | SEC EDGAR | EMSAL | `edgar-rehberi.md` |
 | Dış aktarım öncesi PII maskeleme | Presidio deseni | ZORUNLU GEÇİŞ | `pii-redaksiyon-rehberi.md` |
 
@@ -72,12 +73,11 @@ döndürmez.**
 - Tam metni her zaman `offset` / sayfa penceresiyle sayfala.
 - İptal olursa **aynı sorguyu tekrarlama** — böl, sonra **hangi kısmın
   kapsanmadığını söyle.** Kısmi cevabı tam gibi sunma.
-- **Özel araç > genel web arama.** Özel araçlar hukuk indekslerini doğrudan
-  sorgular ve saniyeler içinde döner; genel web-arama sohbeti gezinmek zorundadır
-  ve bu limite rutin olarak takılır. Ölçüm (25.07.2026): üç yargı çevresini
-  kapsayan bir karşılaştırmalı soru özel araçtan **1 saniyenin altında** isabetli
-  sonuç verdi; aynı soru genel web-arama sohbetinde **iki kez 100 saniyede iptal
-  edildi**. Genel web aramasına yalnız hiçbir özel araç o kaynağı kapsamıyorsa git;
+- **Özel araç ve açık API > genel web arama.** Arthur araçları ve açık API'ler (WebFetch)
+  kaynağı doğrudan sorgular ve saniyeler içinde döner; genel web arama sohbeti sayfa
+  gezer ve bu limite rutin olarak takılır (25.07.2026 ölçümünde aynı karşılaştırmalı
+  soru web aramasında iki kez 100 saniyede iptal edildi). Genel web aramasına yalnız
+  hiçbir araç ya da açık API o kaynağı kapsamıyorsa git;
   o durumda da genel web araması yalnız avukat bunu istediğinde ya da Arthur
   Masası'ndaki “Genel web” anahtarı açıkken yapılır (anahtar varsayılan kapalıdır).
   Web kaynakları cevapta resmî kaynaklardan ayrı, “Web kaynakları” başlığı altında listelenir.
@@ -86,20 +86,21 @@ döndürmez.**
 
 | Araç | Tutmaz |
 |---|---|
-| e-qanun MCP | **AZ içtihadı** (yalnız mevzuat) |
-| LexScholar MCP | Kanun/karar **resmî metni** (yalnız hukuk *hakkında* literatür) |
-| ResourceContracts MCP | Mevzuat, içtihat, **gizli sözleşmeler** |
+| e-qanun.az (WebFetch) | **AZ içtihadı** (yalnız mevzuat) |
+| Literatür uçları (DOAJ, Crossref, WebFetch) | Kanun ve karar **resmî metni** (yalnız hukuk *hakkında* literatür) |
+| ResourceContracts API (WebFetch) | Mevzuat, içtihat, **gizli sözleşmeler** |
 | Arthur MCP (`tr_`) | Yabancı hukuk |
 
 Güney Afrika ve pek çok yabancı **birincil** kaynak için connector
-**yoktur** (Almanya'da kanun maddesi için de araç yok; yol `germany-legislation-rehberi.md`). Bu durumda: "resmî metin çekilmedi" de, literatürü **şerh/yorum**
+**yoktur** (Almanya'da mevzuat için de araç yok; yol `germany-legislation-rehberi.md`). Bu durumda: "resmî metin çekilmedi" de, literatürü **şerh/yorum**
 olarak atıfla — resmî kaynağa bakılmış gibi **ima etme**.
 
-## 5. 🔒 Meslek sırrı sınırı: `scholar_` ve `contracts_` araçları PUBLIC
+## 5. 🔒 Meslek sırrı sınırı: açık kaynak uçları PUBLIC
 
-Arthur MCP'nin `scholar_` (LexScholar) ve `contracts_` (ResourceContracts)
-araçları **kamuya açık kaynak arama araçlarıdır.** **Avukatlık Kanunu m. 36** (sır saklama yükümlülüğü) ve
-`${CLAUDE_PLUGIN_ROOT}/references/mesleki-sir-rehberi.md` bu araçlar bakımından da geçerlidir.
+Doktrin (DOAJ, Crossref, OpenAlex), sözleşme emsali (ResourceContracts) ve LEI (GLEIF)
+uçları **kamuya açık kaynak aramalarıdır** ve WebFetch ile üçüncü kişinin sunucusuna gider.
+**Avukatlık Kanunu m. 36** (sır saklama yükümlülüğü) ve
+`${CLAUDE_PLUGIN_ROOT}/references/mesleki-sir-rehberi.md` bu aramalar bakımından da geçerlidir.
 Bunlara **gönderilmez**:
 
 - Müvekkil adı, dosya numarası, dosya özeti

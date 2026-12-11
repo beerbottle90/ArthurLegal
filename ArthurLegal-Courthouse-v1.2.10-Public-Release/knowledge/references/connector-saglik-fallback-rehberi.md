@@ -1,6 +1,6 @@
 # Connector Sağlık Durumu & Fallback Rehberi
 
-> Mahkeme **birincil olarak Arthur MCP (`tr_`)** (Mevzuat + Yargı) kullanır. Karşılaştırmalı/yabancı hukuk gerektiğinde Arthur MCP'nin ülke önekli araçları (`de_`, `fr_`, `it_`, `ie_`, `us_`) kullanılır; Birleşik Krallık, AB, Japonya ve Azerbaycan için Arthur'da araç yoktur (10.12.2026), bu ülkelerde ve öneki olmayan ülkede aşağıdaki API/WebFetch yollarına başvurulur. Metin gelmezse cevaba UYARI satırı yazılır, metin model bilgisinden yazılmaz. Bu rehber, bir kaynak erişilemediğinde **çalışan alternatifi** verir.
+> Mahkeme **birincil olarak Arthur MCP (`tr_`)** (Mevzuat + Yargı) kullanır. Karşılaştırmalı/yabancı hukuk gerektiğinde Arthur MCP'nin ülke önekli araçları (`de_` içtihat, `fr_`, `it_`, `us_`) kullanılır; Birleşik Krallık, AB, Japonya ve Azerbaycan için Arthur'da araç yoktur (10.12.2026), İrlanda ve Alman kanun maddesi için de yoktur (11.12.2026; İrlanda'da metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.irishstatutebook.ie/`), bu ülkelerde ve öneki olmayan ülkede aşağıdaki API/WebFetch yollarına başvurulur. Metin gelmezse cevaba UYARI satırı yazılır, metin model bilgisinden yazılmaz. Bu rehber, bir kaynak erişilemediğinde **çalışan alternatifi** verir.
 > WebFetch satırlarının son canlı testi: **2026-06-28**; MCP satırlarında güncel durum için `status` çağrılır.
 
 ## ⚙️ API / WebFetch connector sağlık tablosu

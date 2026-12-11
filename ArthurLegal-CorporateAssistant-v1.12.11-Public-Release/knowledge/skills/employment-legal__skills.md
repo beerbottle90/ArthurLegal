@@ -45,7 +45,7 @@
 > dondurmez. Dar sorgu; iptal olursa ayni sorguyu tekrarlama, bol ve hangi kismin
 > kapsanmadigini soyle.
 >
-> **Gizlilik:** scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
+> **Gizlilik:** doktrin ve emsal sozlesme aramalari (Arthur'da araci yok; WebFetch: DOAJ, Crossref, OpenAlex, api.resourcecontracts.org) kamuya acik kaynaklara gider; gizli taslak, muzakere
 > pozisyonu veya kisisel veri **gonderilmez**.
 
 | Ihtiyac | Kaynak skill |
@@ -164,7 +164,7 @@ Dallanma:
 
 Yapılandırılmış ile **çalışan** bağlantı farklıdır; karıştırma.
 - **Arthur MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="4857", madde_no="18")` ve `tr_ictihat_ara(courts=["YARGITAYKARARI"], chamber="H9", query="işe iade geçerli neden")`. Cevap geldiyse ✓.
-- **Yabancı ülke kaynakları** (`de_`, `ie_`, `it_`, `us_` araçları; AB, Birleşik Krallık ve öteki ülkeler için WebFetch rehberleri) — yalnız yurt dışı çalışan/genişleme varsa; araç sonucu ince gelirse önce `status`.
+- **Yabancı ülke kaynakları** (`de_`, `it_`, `us_` araçları; AB, Birleşik Krallık, İrlanda ve öteki ülkeler için WebFetch rehberleri) — yalnız yurt dışı çalışan/genişleme varsa; araç sonucu ince gelirse önce `status`.
 - **İK/bordro sistemi, belge deposu (Google Drive, SharePoint, Box), Slack** — deneyebiliyorsan dene; deneyemiyorsan ⚪.
 
 Rapor:
@@ -608,7 +608,7 @@ Teklif mektupları çoğunlukla kalıptır; ta ki olmayana kadar. Değer üreten
 
 ### 1. Yer ve uygulanacak hukuk
 
-İş nerede yapılacak — merkezin değil, kişinin bulunduğu yer. Türkiye dışında ise: tarafların seçtiği hukuk, işçinin mutad işyeri hukukunun emredici asgari koruması saklı kalmak üzere uygulanır (MÖHUK 5718 m. 27). Yabancı ülke kuralı ezberden yazılmaz: İngiltere Employment Rights Act 1996, legislation.gov.uk WebFetch (`uk-legislation-rehberi.md`) `ukpga/1996/18`; Almanya gesetze-im-internet.de, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`); Hollanda `hollanda-hukuku-rehberi.md` (Arthur'da Hollanda mevzuat aracı yok); İrlanda `ie_search_acts`; İtalya `it_search_articles`; AB CELEX 32019L1152, CELLAR üç adımı (`eurlex-cellar-rehberi.md`); Azerbaycan Əmək Məcəlləsi, e-qanun.az WebFetch (`azerbaycan-hukuk-rehberi.md`; statü doğrulanmaz). Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al." Ayak izinde olmayan yeni bir ülke ise işaretle: "Bu ülkede ilk işe alım; teklif gitmeden önce araştırma gerekli."
+İş nerede yapılacak — merkezin değil, kişinin bulunduğu yer. Türkiye dışında ise: tarafların seçtiği hukuk, işçinin mutad işyeri hukukunun emredici asgari koruması saklı kalmak üzere uygulanır (MÖHUK 5718 m. 27). Yabancı ülke kuralı ezberden yazılmaz: İngiltere Employment Rights Act 1996, legislation.gov.uk WebFetch (`uk-legislation-rehberi.md`) `ukpga/1996/18`; Almanya gesetze-im-internet.de, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`); Hollanda `hollanda-hukuku-rehberi.md` (Arthur'da Hollanda mevzuat aracı yok); İrlanda irishstatutebook.ie WebFetch (`irlanda-hukuku-rehberi.md`; Arthur'da araç yok); İtalya `it_search_articles`; AB CELEX 32019L1152, CELLAR üç adımı (`eurlex-cellar-rehberi.md`); Azerbaycan Əmək Məcəlləsi, e-qanun.az WebFetch (`azerbaycan-hukuk-rehberi.md`; statü doğrulanmaz). Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al." Ayak izinde olmayan yeni bir ülke ise işaretle: "Bu ülkede ilk işe alım; teklif gitmeden önce araştırma gerekli."
 
 ### 2. Sözleşme türü ve şekli (4857 s.K.)
 
@@ -1209,7 +1209,7 @@ Satış, iş geliştirme, müşteri yönetimi ya da şirket adına sözleşme m�
 | Hollanda | yok | Arthur'da Hollanda mevzuat aracı yok: Burgerlijk Wetboek Boek 7 için `hollanda-hukuku-rehberi.md` (WebFetch); metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://wetten.overheid.nl/` |
 | Polonya | yok | Arthur'da Polonya aracı yok: Kodeks pracy için `polonya-hukuku-rehberi.md` (WebFetch); metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://isap.sejm.gov.pl/` |
 | Avusturya | yok | Arthur'da araç yok: Arbeitsverfassungsgesetz için `avusturya-hukuku-rehberi.md` (RIS, WebFetch); metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.ris.bka.gv.at/` |
-| İrlanda | `ie_` | `ie_search_acts(query="unfair dismissals")` → `ie_get_section(year=..., number=..., section=...)` |
+| İrlanda | yok | Arthur'da araç yok: işten çıkarma (unfair dismissals) mevzuatı için irishstatutebook.ie WebFetch (`irlanda-hukuku-rehberi.md`, ELI adresiyle madde düzeyinde), atıfa `(MCP kullanılmadı)`; metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.irishstatutebook.ie/` |
 | Finlandiya | yok | Arthur'da araç yok: työsopimuslaki için `finlandiya-hukuku-rehberi.md` (Finlex, WebFetch); metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.finlex.fi/` |
 | İspanya | yok | Arthur'da araç yok: Estatuto de los Trabajadores için `ispanya-hukuku-rehberi.md` (BOE, WebFetch); metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.boe.es/` |
 | Japonya | yok | Arthur'da araç yok: e-Gov WebFetch (`japan-legislation-rehberi.md`); 労働基準法 law_id `322AC0000000049`: `laws.e-gov.go.jp/law/322AC0000000049`; 労働契約法 için aynı rehberle arama; metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://laws.e-gov.go.jp/` |
@@ -1218,7 +1218,7 @@ Satış, iş geliştirme, müşteri yönetimi ya da şirket adına sözleşme m�
 | ABD (federal) | `us_` | `us_search_uscode(query="Fair Labor Standards Act minimum wage")` → `us_get_uscode_section(title="29", section="206")`; yönetmelik (CFR) için Arthur'da araç yok: anahtarsız GovInfo bağlantı servisi (`us-legislation-rehberi.md`), cevapta baskı yılını yaz; eyalet hukuku ve içtihat yok |
 | Diğer tüm ülkeler (BAE, İsviçre, Rusya, ABD eyalet hukuku …) | — | **Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al.** (ABD içtihadı için yalnız kuruluysa üçüncü taraf CourtListener bağlayıcısı.) |
 
-Kurallar: sonuç ince görünürse önce `status` çağır (yüklenmemiş kaynak ≠ boş sonuç). Dizin kapsamı yıl aralığıyla sınırlı araçta (`ie_`) kapsamı rapora yaz. Aracın döndürdüğü atıf ve bağlantıyı birebir kullan; veri gelmezse "UYARI: veri çekilemedi, teyidiniz gerekli: <aracın source_url'si>". Sağlayıcı ya da grup şirketi kimliği için `gleif_search_entities(name="[tam unvan]", jurisdiction="[ISO kodu]")`.
+Kurallar: sonuç ince görünürse önce `status` çağır (yüklenmemiş kaynak ≠ boş sonuç). Dizin kapsamı yıl aralığıyla sınırlı araçta kapsamı rapora yaz. Aracın döndürdüğü atıf ve bağlantıyı birebir kullan; veri gelmezse "UYARI: veri çekilemedi, teyidiniz gerekli: <aracın source_url'si>". Sağlayıcı ya da grup şirketi kimliği için GLEIF: Arthur'da araç yok, api.gleif.org WebFetch (`gleif-rehberi.md`); kayıt gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://search.gleif.org/`.
 
 **Yerel avukat brif talebi — [Ülke]** (takip dosyasına tek açık kalem: sahibi Yerel avukat, sorular alanında brifin tamamı; ülke daha önce sorulduysa yine gönder — bu bir güncellik kontrolüdür):
 
@@ -1266,7 +1266,7 @@ Yol: matter workspace kapalıysa `~/.claude/plugins/config/claude-for-legal/empl
 ulke: [ad]
 ulke_slug: [kucuk-harf-tireli]
 yon: [TR-yurtdisi | yurtdisi-TR]
-arthurlegal_kaynak: [de_ / ie_ / it_ / us_ / WebFetch rehberi / ... | yok — yerel hukukçu]
+arthurlegal_kaynak: [de_ / it_ / us_ / WebFetch rehberi / ... | yok — yerel hukukçu]
 baslangic: [ISO tarih]
 ilk_ise_alim_hedefi: [ISO tarih | belirsiz]
 kisi_12_ay: [N]
@@ -2379,7 +2379,7 @@ Cevapları bekle. Cevaplanamayan sorular analizi etkiler; boşluk olarak not et.
 | SGK statüsü | 5510 m. 4/1-a, 4/1-b | Hizmet akdiyle çalışan (4/a) – kendi adına ve hesabına bağımsız çalışan (4/b) |
 | İş K. kapsamı | 4857 m. 4 | İstisna işlerde TBK hizmet sözleşmesi hükümleri |
 
-Bağımlılığın ölçütleri (talimat altında çalışma, işverenin iş organizasyonuna katılma, süreklilik, ücretin zamana göre ödenmesi, araç-gereç ve işyerinin işverence sağlanması, tek işverene çalışma, kişisel ifa, risk taşımama) kanunda sayılmaz; **yerleşik uygulama ve doktrindir** — `tr_ictihat_ara` ve `scholar_search_legal_scholarship` ile teyit et, karar numarası ezberden yazma.
+Bağımlılığın ölçütleri (talimat altında çalışma, işverenin iş organizasyonuna katılma, süreklilik, ücretin zamana göre ödenmesi, araç-gereç ve işyerinin işverence sağlanması, tek işverene çalışma, kişisel ifa, risk taşımama) kanunda sayılmaz; **yerleşik uygulama ve doktrindir**: içtihadı `tr_ictihat_ara` ile, doktrini WebFetch ile (`lex-scholar-rehberi.md`; Arthur'da doktrin aracı yok, gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://doaj.org/`) teyit et, karar numarası ve yazar ezberden yazma.
 
 Vergi boyutu (ücret – serbest meslek kazancı) → `/tax-legal` skill'lerine yönlendir; madde numarası ezberden verilmez.
 

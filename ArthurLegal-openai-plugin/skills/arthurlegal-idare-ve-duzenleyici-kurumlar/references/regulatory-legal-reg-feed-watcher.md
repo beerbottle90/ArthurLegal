@@ -97,8 +97,8 @@ Genel kurallar:
 5. **Yabancı yargı çevreleri** (yalnız watchlist'te varsa):
    - AB: Arthur'da araç yok; tarihten sonraki elektrik piyasası düzenlemelerini EUR-Lex'te bul, metni CELLAR üç adımıyla çek (`eurlex-cellar-rehberi.md`)
    - Birleşik Krallık: Arthur'da araç yok; legislation.gov.uk'te yıla göre yeni mevzuat, bir kanunun işlenmemiş değişiklikleri için maddenin `/data.xml` sayfası, web erişimi (`uk-legislation-rehberi.md`)
-   - Almanya: `de_recent_changes(since_iso="2026-10-19")`
-   - İrlanda: `ie_` arama aracıyla; ABD `us_search_federal_register(query=..., date_from=...)`. Finlandiya, Avusturya, Finlandiya, İspanya, Japonya, Azerbaycan, Hollanda ve Polonya için Arthur'da araç yok, web erişimi: `avusturya-hukuku-rehberi.md`, `finlandiya-hukuku-rehberi.md`, `ispanya-hukuku-rehberi.md`, `japan-legislation-rehberi.md`, `azerbaycan-hukuk-rehberi.md`, `hollanda-hukuku-rehberi.md`, `polonya-hukuku-rehberi.md`; tarama yapılamazsa UYARI satırı yaz.
+   - Almanya: Arthur'da mevzuat aracı yok; izlenen kanunun maddesini gesetze-im-internet.de, bağlanmazsa dejure.org web erişimi ile çek (`germany-legislation-rehberi.md`); gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.gesetze-im-internet.de/`
+   - İrlanda: Arthur'da araç yok, irishstatutebook.ie web erişimi (`irlanda-hukuku-rehberi.md`); ABD `us_search_federal_register(query=..., date_from=...)`. Avusturya, Finlandiya, İspanya, Japonya, Azerbaycan, Hollanda ve Polonya için Arthur'da araç yok, web erişimi: `avusturya-hukuku-rehberi.md`, `finlandiya-hukuku-rehberi.md`, `ispanya-hukuku-rehberi.md`, `japan-legislation-rehberi.md`, `azerbaycan-hukuk-rehberi.md`, `hollanda-hukuku-rehberi.md`, `polonya-hukuku-rehberi.md`; tarama yapılamazsa UYARI satırı yaz.
    - Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 6. **Araç dışı kaynaklar.** KİK, TÜRKPATENT ve İSTAÇ Arthur'da yoktur (resmî uçları cevap vermiyor); bunlar için araç önerme, sonuç uydurma. KAP bildirimleri, kurumların taslak duyuruları, MASAK, KGK ve bakanlık duyuruları da araçlarda yoktur. Profilde sayfa adresi tanımlıysa (ajanda web erişimi ile) oku ve `[kurum sitesi]` etiketi koy; tanımlı değilse kullanıcının manuel girişine bırak. Yaptırım listeleri (OFAC, AB, Birleşik Krallık) için `source-catalog.md`.
 
@@ -111,7 +111,7 @@ Bağlıysa Thomson Reuters Regulatory Intelligence (son kontrolden bu yana, watc
 
 Daha düşük güvenilirlikteki kaynağı kabul etme kararı avukatındır.
 
-**Kaynak etiketi.** Her kaleme nereden geldiğini yaz. Araçtan gelen kalem: `[Arthur TR — <araç> — GG.AA.YYYY]` (ör. `[Arthur TR — tr_resmi_gazete_tara — 26.10.2026]`, `[Arthur TR — tr_kurum_karari_ara:epdk — 26.10.2026]`); yabancı araçta önek değişir (`[Arthur DE — de_recent_changes — …]`); web erişimi ile gelen kalemde rehberin atıf kalıbı (ör. `[EUR-Lex Cellar — CELEX:… — çekim: GG.AA.YYYY]`). Diğerleri: `[TR Regulatory Intelligence]`, `[kurum sitesi]`, `[web araması — doğrula]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`. `doğrula` etiketli kalemlerin uydurma riski daha yüksektir; önce onlar kontrol edilir. Etiketleri silme ya da birleştirme.
+**Kaynak etiketi.** Her kaleme nereden geldiğini yaz. Araçtan gelen kalem: `[Arthur TR — <araç> — GG.AA.YYYY]` (ör. `[Arthur TR — tr_resmi_gazete_tara — 26.10.2026]`, `[Arthur TR — tr_kurum_karari_ara:epdk — 26.10.2026]`); yabancı araçta önek değişir (`[Arthur IT — it_search_acts — …]`); web erişimi ile gelen kalemde rehberin atıf kalıbı (ör. `[EUR-Lex Cellar — CELEX:… — çekim: GG.AA.YYYY]`). Diğerleri: `[TR Regulatory Intelligence]`, `[kurum sitesi]`, `[web araması — doğrula]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`. `doğrula` etiketli kalemlerin uydurma riski daha yüksektir; önce onlar kontrol edilir. Etiketleri silme ya da birleştirme.
 
 **İkincil kaynak.** Büro bültenleri, meslek kuruluşu ve dernek duyuruları, haber siteleri, Lexology ve benzeri yorumcular birincil kaynak değildir. Bunlardan gelen kaleme ayrıca `[ikincil kaynak]` etiketi koy ve şu notu ekle: "→ Birincil kaynağa git: RG fihristi ya da ilgili kurumun kararı; bulunmadan güvenme." İkincil kaynağa dayanan kalemi tek başına Always material yapma; birincil kaynak bulunana kadar bir kademe aşağıda tut.
 
@@ -259,7 +259,7 @@ Profildeki `## Outputs` karar ağacıyla bitir. Seçenekleri bu çıktıya uyarl
 > dondurmez. Dar sorgu; iptal olursa ayni sorguyu tekrarlama, bol ve hangi kismin
 > kapsanmadigini soyle.
 >
-> **Gizlilik:** scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
+> **Gizlilik:** doktrin ve emsal sozlesme aramalari (Arthur'da araci yok; web erişimi: DOAJ, Crossref, OpenAlex, api.resourcecontracts.org) kamuya acik kaynaklara gider; gizli taslak, muzakere
 > pozisyonu veya kisisel veri **gonderilmez**.
 
 | Ihtiyac | Kaynak skill |

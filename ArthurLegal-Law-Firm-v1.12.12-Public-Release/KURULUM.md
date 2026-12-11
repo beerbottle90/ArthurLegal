@@ -9,9 +9,9 @@
 | Gereksinim | Açıklama |
 |---|---|
 | Claude.ai hesabı | Pro veya Team plan (Projects özelliği için) |
-| Arthur MCP | `https://arthurlegal-mcp.fly.dev/mcp` — tek connector, Türkiye dâhil altı yargı çevresi, auth yok (Adım 4) |
+| Arthur MCP | `https://arthurlegal-mcp.fly.dev/mcp` — tek connector, Türkiye dâhil beş ülke ve AİHM, auth yok (Adım 4) |
 | TR Legal MCP | yargi-mcp-pro connector — yalnız AİHM, KİK, Sayıştay, Reklam Kurulu, KDK, TBB, HSK için (isteğe bağlı, Adım 4d) |
-| LexScholar / ResourceContracts | Arthur MCP'nin `scholar_`, `contracts_` önekleri; ayrı kurulum gerekmez (Adım 4). Azerbaycan mevzuatı e-qanun.az WebFetch ile gelir, Arthur'da aracı yok |
+| Doktrin / sözleşme emsali | Arthur'da araç yok (11.12.2026'dan beri): WebFetch, `lex-scholar-rehberi.md` ve `resourcecontracts-rehberi.md`; ayrı kurulum gerekmez. Azerbaycan mevzuatı e-qanun.az WebFetch ile gelir, Arthur'da aracı yok |
 | ArthurMask | Belgeleri bilgisayarınızda maskeleyen yerel gizlilik kapısı; Windows 10/11 64 bit + Claude Desktop (önerilir, isteğe bağlı, Adım 5) |
 
 ---
@@ -151,7 +151,7 @@ knowledge/references/karsilastirmali-hukuk-rehberi.md
 
 ---
 
-## Adım 4 — Arthur MCP Connector Ekle (Türkiye dâhil altı yargı çevresi, tek uç)
+## Adım 4 — Arthur MCP Connector Ekle (Türkiye dâhil beş ülke ve AİHM, tek uç)
 
 > **Kurulum dosyasıyla (Claude Desktop) kurduysanız bu adımı atlayın.** Yerel köprü (`arthurlegal-yerel`) araştırma araçlarını zaten getirir; aynı uç bir de connector olarak eklenirse araçlar iki kez görünür. Bu adım yalnız claude.ai web ve mobil içindir. Yerel kurulumda tapu araçları, seçildiyse ayrı ArthurTapu (`arthur-tapu`) sunucusundan öneksiz gelir.
 
@@ -171,18 +171,18 @@ Tek uç. Türkiye `tr_`, tapu-kadastro `tkgm_` önekiyle bu connector'ın içind
 | `fr_` | 🇫🇷 Fransa: Légifrance kanunname maddeleri ve Anayasa Konseyi kararları (adli yargı kararı yok) |
 | `it_` | 🇮🇹 İtalya: Normattiva mevzuat tam metni (içtihat yalnız bağlantı) |
 | `us_` | 🇺🇸 ABD: U.S. Code ve Federal Register tam metni (CFR için araç yok: GovInfo bağlantı servisi, WebFetch; içtihat yok) |
-| `ie_` | 🇮🇪 İrlanda — Acts of the Oireachtas (indeksli) |
-| `de_` | 🇩🇪 Almanya — federal mevzuat + BVerfG/BGH/BAG/BFH/BVerwG |
-| `scholar_` | 🌍 Hukuk doktrini — 10 indeks, DergiPark dahil 19 Türk hukuk dergisi |
-| `contracts_` | 🌍 5.125 imzalı PSA/JOA sözleşmesi |
-| `gleif_` | 🌍 Tüzel kişi kimliği + grup yapısı (LEI) |
+| yok | 🇮🇪 İrlanda: Arthur'da araç yok; irishstatutebook.ie WebFetch (`irlanda-hukuku-rehberi.md`) |
+| `de_` | 🇩🇪 Almanya: federal mahkeme içtihadı (BVerfG/BGH/BAG/BFH/BVerwG; NeuRIS, `de_case_search`), eyalet mahkemeleri (`de_oldp_*`), Bundestag belgeleri (`de_dip_*`); kanun maddesi için Arthur'da araç yok: gesetze-im-internet.de, bağlanmazsa dejure.org WebFetch (`germany-legislation-rehberi.md`) |
+| yok | 🌍 Hukuk doktrini: Arthur'da araç yok; DOAJ, Crossref, OpenAlex WebFetch (`lex-scholar-rehberi.md`) |
+| yok | 🌍 İmzalı PSA/JOA sözleşme emsali: Arthur'da araç yok; api.resourcecontracts.org WebFetch (`resourcecontracts-rehberi.md`) |
+| yok | 🌍 Tüzel kişi kimliği ve grup yapısı (LEI): Arthur'da araç yok; api.gleif.org WebFetch (`gleif-rehberi.md`) |
 | `tkgm_` | 🇹🇷 Tapu-kadastro — TKGM Parsel Sorgu'dan canlı parsel (ada/parsel, koordinat, yer adı), parsel raporu, ölçekli kroki, dayanak köprüsü; dakikada en çok 30 istek, sohbet başına onay kartı |
 
 Avusturya, Finlandiya, İspanya, Japonya, Azerbaycan, Hollanda, Polonya, Birleşik Krallık ve AB/CJEU için Arthur'da araç yok: resmî kaynaktan WebFetch, yolu `knowledge/references/` altındaki ülke rehberinde.
 
-> ⚠️ **Önek zorunlu.** Alttaki sunucularda `get_act` gibi aynı ad birden çok ülkede var. Önek,
-> İrlanda hukuku sorusunun Alman mevzuatıyla cevaplanmasını engelleyen tek şeydir.
-> Araçları önekli adlarıyla çağır: `tr_ictihat_ara`, `de_get_act`, `ie_get_act`.
+> ⚠️ **Önek zorunlu.** Alttaki sunucularda aynı araç adı birden çok ülkede olabilir. Önek,
+> bir ülkenin sorusunun başka ülkenin kaynağıyla cevaplanmasını engeller.
+> Araçları önekli adlarıyla çağır: `tr_ictihat_ara`, `de_case_search`, `fr_get_article`.
 
 > ⚠️ **Kimlik doğrulama yok.** Adresi bilen herkes tüm araçları çağırabilir.
 > Kamuya açık kaynaklarda arama yaparlar; şirket sırrı, müvekkil adı, müzakere
@@ -214,7 +214,7 @@ indeksler image'a gömülü, semantik arama Voyage AI (`voyage-4-lite`) ile.
 
 > **Kurulmazsa ne olur?** Paket çalışmaya devam eder: Türkiye dâhil bu 16 yargı çevresi
 > WebFetch yoluna düşer (Türkiye'de içtihat araması yapılamaz, AZ'de **statü doğrulanmaz**),
-> doktrin ve sözleşme emsali kapsam dışı kalır — asistan bunu çıktısında belirtir.
+> doktrin ve sözleşme emsali zaten Arthur aracıyla değil WebFetch ile gelir (`lex-scholar-rehberi.md`, `resourcecontracts-rehberi.md`); asistan bunu çıktısında belirtir.
 
 ---
 

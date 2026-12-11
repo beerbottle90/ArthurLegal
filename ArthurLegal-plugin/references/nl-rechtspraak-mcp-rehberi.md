@@ -16,7 +16,7 @@
 4. Kullanıcıdan ilgili maddeyi sohbete yapıştırmasını iste; analizi yalnız yapıştırılan metne dayandır.
 5. Model bilgisinden madde metni, resmî numara ya da yürürlük durumu yazma.
 
-ECLI kurulmaz: kullanıcıdan, doktrinden (`scholar_search_legal_scholarship`) ya da resmî API yanıtından birebir alınır.
+ECLI kurulmaz: kullanıcıdan, doktrinden (WebFetch, `lex-scholar-rehberi.md`) ya da resmî API yanıtından birebir alınır.
 
 ## Resmî kaynaklar (kullanıcı tarayıcıda açar)
 

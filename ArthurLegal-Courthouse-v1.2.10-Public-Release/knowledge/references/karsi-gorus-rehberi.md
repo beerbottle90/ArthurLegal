@@ -18,7 +18,7 @@
 4. **Daire içtihadı.** Aynı dairenin veya diğer dairelerin farklı yönde kararları. Hukuk ve Ceza Genel Kurullarının daireler arasındaki içtihat uyuşmazlıklarına ilişkin görevi 2797 s.K. m. 15'te, Büyük Genel Kurulunki m. 16'dadır; farklılık bulunursa not edilir.
 5. **Bölge adliye mahkemeleri.** Kesin nitelikteki BAM kararları arasında uyuşmazlık varsa başkanlar kurulunun Yargıtaydan karar isteme yolu (5235 s.K. m. 35) not edilir.
 6. **Anlamsal tarama.** `tr_ictihat_semantik_ara(query="<karşı önerme tek cümle>", initial_keyword="<2-3 terim>", courts=[...], max_docs=5)`. Sıralama yalnız anahtar kelimeyle çekilen adaylar üzerindedir; keşif aracı değildir (`yargi-mcp-rehberi.md`).
-7. **Doktrin (ikincil).** `scholar_search_legal_scholarship` ile; Türk doktrini kapsamı sınırlı olabilir. Sonuç yoksa "doktrin taraması sonuç vermedi" yazılır; yazar, eser veya sayfa numarası asla hafızadan yazılmaz.
+7. **Doktrin (ikincil).** Arthur'da doktrin aracı yok: açık uçlar (DOAJ, Crossref, OpenAlex) WebFetch ile okunur ve atıfa `(MCP kullanılmadı)` düşülür; kayıt gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://doaj.org/`. Türk doktrini kapsamı sınırlı olabilir. Sonuç yoksa "doktrin taraması sonuç vermedi" yazılır; yazar, eser veya sayfa numarası asla hafızadan yazılmaz.
 8. **Doğrulama.** Bulunan her karar `ictihat-dogrulama-rehberi.md` adımlarıyla açılır ve künye ile içerik eşleştirilir. Doğrulanamayan karar yalnız İnceleyen notunda `UYARI` satırıyla yer alır.
 
 ## 3. Ağırlıklandırma

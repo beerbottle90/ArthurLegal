@@ -1,8 +1,10 @@
 # GLEIF LEI Verisi — Kullanım Rehberi (WebFetch yöntemi)
 
-> **Birincil yol Arthur MCP `gleif_` araçlarıdır** (bu rehberin sonundaki bölüm);
-> aşağıdaki WebFetch prosedürü yedek rotadır. Bu rehber karşı taraf kimlik çözümleme
-> (counterparty identity resolution) prosedürünü tanımlar.
+> ⛔ **11.12.2026'dan beri Arthur'da GLEIF aracı yok (A171).** Arthur MCP'deki dört GLEIF aracı listeden çıktı: Arthur yalnız
+> iddiasında yer alan ve canlı denenen kaynakları araçla sunar. Bu rehberdeki WebFetch prosedürü tek yoldur;
+> buradan üretilen atıfa **`(MCP kullanılmadı)`** kaydını düş. Kayıt gelmezse şu satırı aynen yaz, unvanı ya da
+> LEI'yi model bilgisinden yazma: `UYARI: veri çekilemedi, teyidiniz gerekli: https://search.gleif.org/`
+> Bu rehber karşı taraf kimlik çözümleme (counterparty identity resolution) prosedürünü tanımlar.
 >
 > **Durum:** ✅ Açık erişim — API anahtarı gerekmez, kayıt gerekmez.
 >
@@ -196,35 +198,22 @@ Ticari kullanım, kopyalama ve yeniden dağıtım serbesttir.
 
 ---
 
-*Son güncelleme: 13.08.2026 — api.gleif.org v1 endpoint'leri, Golden Copy yayın saatleri ve CC0 lisans metni canlı doğrulandı.*
+*Son güncelleme: 11.12.2026: GLEIF araçları Arthur'dan kaldırıldı (A171); api.gleif.org v1 filtreli arama aynı gün canlı denendi. 13.08.2026: endpoint'ler, Golden Copy yayın saatleri ve CC0 lisans metni canlı doğrulandı.*
 
 ---
 
-## Arthur MCP — `gleif_` araçları
+## Sık yapılan okuma hataları
 
-| Alan | Değer |
-|------|-------|
-| **MCP endpoint** | `https://arthurlegal-mcp.fly.dev/mcp` — Arthur MCP (Türkiye ve diğer yargı çevreleri tek uçta; güncel liste için `status`) |
-| **Araç öneki** | `gleif_` |
-| **Auth** | **Yok** |
-
-| Araç | Ne yapar |
-|---|---|
-| `gleif_autocomplete` | Yaklaşık unvanı aday LEI'lere çözer — **buradan başla** |
-| `gleif_search_entities` | Unvan / yargı çevresi / şehir / statü ile filtreli arama |
-| `gleif_get_entity` | Tam kayıt: kimlik, adresler, hukuki biçim, **iki statü** |
-| `gleif_get_group_structure` | Doğrudan ve nihai ana şirket + doğrudan iştirakler |
-
-> ⚠️ **İki ayrı statü, sık karıştırılır.** `entity_status` şirketi anlatır
-> (ACTIVE / INACTIVE); `registration_status` LEI kaydını anlatır (ISSUED /
+> ⚠️ **İki ayrı statü, sık karıştırılır.** `attributes.entity.status` şirketi anlatır
+> (ACTIVE / INACTIVE); `attributes.registration.status` LEI kaydını anlatır (ISSUED /
 > LAPSED / RETIRED). ACTIVE bir şirket LAPSED bir LEI taşıyabilir: şirket
 > vardır, referans verisi yeniden doğrulanmamıştır. **LAPSED "tasfiye" demek
-> değildir.** Adrese veya sahipliğe dayanmadan önce `last_update`'i oku.
+> değildir.** Adrese veya sahipliğe dayanmadan önce `attributes.registration.lastUpdateDate`'i oku.
 
 > ⚠️ **"Ana şirket yok" tek bir bulgu değildir.** GLEIF üç ayrı sebebi aynı
 > şekilde yanıtlar: hukuki ana şirket yoktur · ana şirketin LEI'si yoktur ·
-> açıklama hukuken engellidir. Araç bu belirsizliği `*_parent_note` ile
-> döndürür — "ana şirketi yoktur" diye yazma.
+> açıklama hukuken engellidir. API bu belirsizliği `reporting-exceptions` kaydıyla
+> döndürür; "ana şirketi yoktur" diye yazma.
 
 > ⚠️ **Sahiplik muhasebe konsolidasyonudur, kontrol değil.** Sözleşme, altın
 > hisse veya nominee ile kontrol edilen bir şirket burada iştirak görünmez.

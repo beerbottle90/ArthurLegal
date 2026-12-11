@@ -5,13 +5,13 @@
 Çok yargı çevreli (multi-jurisdiction) 12-eklenti kurumsal hukuk asistanı.
 Claude.ai Projects üzerinde çalışır.
 
-**İçerik:** 12 birleşik skill dosyası · 84 referans (28 yargı çevresi, tapu-kadastro dâhil) · 7 ajan · company-profile şablonu
-**MCP connector:** 5'e kadar — **Arthur** (tek uçta Türkiye dâhil altı yargı çevresi + tapu-kadastro) · OpenCaseLaw.ch · **CourtListener** · **Fedlex** · TR Legal (isteğe bağlı)
+**İçerik:** 12 birleşik skill dosyası · 84 referans (yargı çevresi rehberleri, tapu-kadastro dâhil) · 7 ajan · company-profile şablonu
+**MCP connector:** 5'e kadar — **Arthur** (tek uçta Türkiye dâhil beş ülke ve AİHM + tapu-kadastro) · OpenCaseLaw.ch · **CourtListener** · **Fedlex** · TR Legal (isteğe bağlı)
 (Arthur dışındakiler isteğe bağlıdır)
 **Yerel gizlilik kapısı:** ArthurMask (isteğe bağlı, önerilir; Windows 10/11 64 bit + Claude Desktop, Adım 5)
 
-> **28 yargı çevresinin** tam listesi ve her birinin kaynak yolu sistem talimatının bölüm 6'daki kaynak
-> tablosundadır; Türkiye dâhil 12'si Arthur MCP'den tek uçta gelir.
+> Rehberi olan **yargı çevrelerinin** tam listesi ve her birinin kaynak yolu sistem talimatının bölüm 6'daki kaynak
+> tablosundadır; Arthur MCP tek uçta araçla beş ülkeyi (Türkiye, Almanya içtihadı, Fransa, İtalya, ABD federal) ve AİHM'i verir.
 
 ---
 
@@ -19,7 +19,7 @@ Claude.ai Projects üzerinde çalışır.
 
 1. https://claude.ai/projects → **+ New Project**
 2. **İsim:** `TR Legal Assistant` (veya şirketinize özel bir isim)
-3. **Açıklama (opsiyonel):** "Multi-jurisdiction in-house hukuk asistanı — 12 pratik alan, 28 yargı çevresi, 5 MCP connector'a kadar"
+3. **Açıklama (opsiyonel):** "Multi-jurisdiction in-house hukuk asistanı: 12 pratik alan, araçla 5 ülke ve AİHM, 5 MCP connector'a kadar"
 
 ---
 
@@ -63,7 +63,7 @@ Project → **+ Add content** → **Files** ekranını açık tutun.
 
 ---
 
-## Adım 4 — Arthur MCP Connector Ekle (Türkiye dâhil altı yargı çevresi, tek uç)
+## Adım 4 — Arthur MCP Connector Ekle (Türkiye dâhil beş ülke ve AİHM, tek uç)
 
 > **Kurulum dosyasıyla (Claude Desktop) kurduysanız bu adımı atlayın.** Yerel köprü (`arthurlegal-yerel`) araştırma araçlarını zaten getirir; aynı uç bir de connector olarak eklenirse araçlar iki kez görünür. Bu adım yalnız claude.ai web ve mobil içindir. Yerel kurulumda tapu araçları, seçildiyse ayrı ArthurTapu (`arthur-tapu`) sunucusundan öneksiz gelir.
 
@@ -83,18 +83,18 @@ Tek uç. Türkiye `tr_`, tapu-kadastro `tkgm_` önekiyle bu connector'ın içind
 | `fr_` | 🇫🇷 Fransa: Légifrance kanunname maddeleri ve Anayasa Konseyi kararları (adli yargı kararı yok) |
 | `it_` | 🇮🇹 İtalya: Normattiva mevzuat tam metni (içtihat yalnız bağlantı) |
 | `us_` | 🇺🇸 ABD: U.S. Code ve Federal Register tam metni (CFR için araç yok: GovInfo bağlantı servisi, WebFetch; içtihat yok) |
-| `ie_` | 🇮🇪 İrlanda — Acts of the Oireachtas (indeksli) |
-| `de_` | 🇩🇪 Almanya — federal mevzuat + BVerfG/BGH/BAG/BFH/BVerwG |
-| `scholar_` | 🌍 Hukuk doktrini — 10 indeks, DergiPark dahil 19 Türk hukuk dergisi |
-| `contracts_` | 🌍 5.125 imzalı PSA/JOA sözleşmesi |
-| `gleif_` | 🌍 Tüzel kişi kimliği + grup yapısı (LEI) |
+| yok | 🇮🇪 İrlanda: Arthur'da araç yok; irishstatutebook.ie WebFetch (`irlanda-hukuku-rehberi.md`) |
+| `de_` | 🇩🇪 Almanya: federal mahkeme içtihadı (BVerfG/BGH/BAG/BFH/BVerwG; NeuRIS, `de_case_search`), eyalet mahkemeleri (`de_oldp_*`), Bundestag belgeleri (`de_dip_*`); kanun maddesi için Arthur'da araç yok: gesetze-im-internet.de, bağlanmazsa dejure.org WebFetch (`germany-legislation-rehberi.md`) |
+| yok | 🌍 Hukuk doktrini: Arthur'da araç yok; DOAJ, Crossref, OpenAlex WebFetch (`lex-scholar-rehberi.md`) |
+| yok | 🌍 İmzalı PSA/JOA sözleşme emsali: Arthur'da araç yok; api.resourcecontracts.org WebFetch (`resourcecontracts-rehberi.md`) |
+| yok | 🌍 Tüzel kişi kimliği ve grup yapısı (LEI): Arthur'da araç yok; api.gleif.org WebFetch (`gleif-rehberi.md`) |
 | `tkgm_` | 🇹🇷 Tapu-kadastro — TKGM Parsel Sorgu'dan canlı parsel (ada/parsel, koordinat, yer adı), parsel raporu, ölçekli kroki, dayanak köprüsü; dakikada en çok 30 istek, sohbet başına onay kartı |
 
 Avusturya, Finlandiya, İspanya, Japonya, Azerbaycan, Hollanda, Polonya, Birleşik Krallık ve AB/CJEU için Arthur'da araç yok: resmî kaynaktan WebFetch, yolu `knowledge/references/` altındaki ülke rehberinde.
 
-> ⚠️ **Önek zorunlu.** Alttaki sunucularda `get_act` gibi aynı ad birden çok ülkede var. Önek,
-> İrlanda hukuku sorusunun Alman mevzuatıyla cevaplanmasını engelleyen tek şeydir.
-> Araçları önekli adlarıyla çağır: `tr_ictihat_ara`, `de_get_act`, `ie_get_act`.
+> ⚠️ **Önek zorunlu.** Alttaki sunucularda aynı araç adı birden çok ülkede olabilir. Önek,
+> bir ülkenin sorusunun başka ülkenin kaynağıyla cevaplanmasını engeller.
+> Araçları önekli adlarıyla çağır: `tr_ictihat_ara`, `de_case_search`, `fr_get_article`.
 
 > ⚠️ **Kimlik doğrulama yok.** Adresi bilen herkes tüm araçları çağırabilir.
 > Kamuya açık kaynaklarda arama yaparlar; şirket sırrı, müvekkil adı, müzakere
@@ -126,7 +126,7 @@ indeksler image'a gömülü, semantik arama Voyage AI (`voyage-4-lite`) ile.
 
 > **Kurulmazsa ne olur?** Paket çalışmaya devam eder: Türkiye dâhil bu 16 yargı çevresi
 > WebFetch yoluna düşer (Türkiye'de içtihat araması yapılamaz, AZ'de **statü doğrulanmaz**),
-> doktrin ve sözleşme emsali kapsam dışı kalır — asistan bunu çıktısında belirtir.
+> doktrin ve sözleşme emsali zaten Arthur aracıyla değil WebFetch ile gelir (`lex-scholar-rehberi.md`, `resourcecontracts-rehberi.md`); asistan bunu çıktısında belirtir.
 
 ---
 
@@ -326,7 +326,7 @@ Her plugin için `knowledge/skills/<plugin>__skills.md` dosyasını açıp `## I
 | Özellik | Claude Code | Claude.ai Projects |
 |---|---|---|
 | `/<plugin>:<skill>` slash command | ✓ resmi | ⚠ simüle (system prompt anlar) |
-| **Arthur MCP** (Türkiye dâhil altı yargı çevresi + tapu-kadastro) | ✓ `claude mcp add` ile (pakette `.mcp.json` yoktur) | ✓ tek custom connector (auth yok) |
+| **Arthur MCP** (Türkiye dâhil beş ülke ve AİHM + tapu-kadastro) | ✓ `claude mcp add` ile (pakette `.mcp.json` yoktur) | ✓ tek custom connector (auth yok) |
 | **TR Legal MCP** (isteğe bağlı: AİHM, KİK, Sayıştay…) | ✓ `claude mcp add` ile (pakette `.mcp.json` yoktur) | ✓ custom connector (OAuth) |
 | **OpenCaseLaw.ch MCP** | ✓ `claude mcp add` ile (pakette `.mcp.json` yoktur) | ✓ custom connector |
 | Araç çağrısı zaman aşımı | uzun | **100 saniye — sabit** |

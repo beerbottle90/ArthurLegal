@@ -126,7 +126,7 @@ Taslaktan önce aşağıdakini tek blokta göster ve kullanıcının onayını a
 
 ```
 ## Karşı taraf incelemesi — [Unvan]
-- **Kimlik:** [tam unvan, MERSİS no, merkez; Ticaret Sicili Gazetesi kaydı; yabancıysa LEI — `gleif_search_entities` ile; kaynak, teyitsizse `[doğrula]`]
+- **Kimlik:** [tam unvan, MERSİS no, merkez; Ticaret Sicili Gazetesi kaydı; yabancıysa LEI, api.gleif.org WebFetch ile (`gleif-rehberi.md`); kaynak, teyitsizse `[doğrula]`]
 - **Büyüklük:** [çalışan bandı, ciro bandı biliniyorsa, grup şirketi mi — kaynak]
 - **Kendi fikri mülkiyet portföyü:** [TÜRKPATENT/EUIPO aramasında komşu sınıflarda marka, patent — elle; bulunamadıysa "bulunamadı"]
 - **Dava geçmişi:** [Türkiye'de taraf adıyla açık dosya araması yok; yayımlanan kararlar anonimdir — "kamuya açık kaynaktan belirlenemedi" de, uydurma]
@@ -433,7 +433,7 @@ Etkenlerin ağırlığı ve "esas unsur" tespiti **tartışmalı — içtihadı 
 - AB: CELEX `32017R1001`, CELLAR üç adımı (`eurlex-cellar-rehberi.md`) (AB Marka Tüzüğü 2017/1001; nispi ret ve hak kapsamı maddelerini metinden bul).
 - Birleşik Krallık: legislation.gov.uk WebFetch, `ukpga/1994/26` s. 5 (`uk-legislation-rehberi.md`) (Trade Marks Act 1994 — nispi ret).
 - Almanya: MarkenG § 14: gesetze-im-internet.de, bağlanmazsa dejure.org WebFetch (`germany-legislation-rehberi.md`).
-- Listede olmayan ülke: önce Arthur önekine bak (`de_`, `ie_`, `fr_`, `it_`, `us_`) ve o ülkenin marka kanununu araçla ara; Avusturya, Finlandiya, İspanya, Japonya, Birleşik Krallık, AB ve Azerbaycan için Arthur'da araç yok, ülke rehberindeki WebFetch yolu. Madrid/WIPO ve öneki olmayan ülkeler: "Arthur'da bu kaynak yok; yerel marka vekilinin görüşünü alın." Türk ölçütünü sessizce başka ülkeye uygulama.
+- Listede olmayan ülke: önce Arthur önekine bak (`fr_`, `it_`, `us_`) ve o ülkenin marka kanununu araçla ara; Almanya, İrlanda, Avusturya, Finlandiya, İspanya, Japonya, Birleşik Krallık, AB ve Azerbaycan için Arthur'da araç yok, ülke rehberindeki WebFetch yolu. Madrid/WIPO ve öneki olmayan ülkeler: "Arthur'da bu kaynak yok; yerel marka vekilinin görüşünü alın." Türk ölçütünü sessizce başka ülkeye uygulama.
 
 ## Önerilen sonraki adımlar
 
@@ -955,7 +955,7 @@ Elemenin özü. Ürüne en yakın okunan 2–5 patenti seç; her bağımsız ist
 **Yabancı ülke kapsamdaysa** Türk tablosunu oraya taşıma; kuralı araçla çek:
 - Almanya: PatG § 9: gesetze-im-internet.de, bağlanmazsa dejure.org WebFetch (`germany-legislation-rehberi.md`); kapsam ve dolaylı kullanım normlarını aynı yolla oku.
 - Birleşik Krallık: legislation.gov.uk WebFetch, `ukpga/1977/37` s. 60 (`uk-legislation-rehberi.md`) (Patents Act 1977 — tecavüz ve istisnalar).
-- AB üniter patent: CELEX `32012R1257`, CELLAR üç adımı (`eurlex-cellar-rehberi.md`). Japonya: e-Gov WebFetch (`特許法`, `japan-egov-api-rehberi.md`). İrlanda, Fransa, İtalya: `ie_`, `fr_`, `it_` mevzuat araçlarıyla ulusal patent kanununu ara; İspanya, Avusturya, Finlandiya için Arthur'da araç yok, ülke rehberindeki WebFetch yolu; ABD patent kanunu (35 U.S.C.) `us_search_uscode` ve `us_get_uscode_section` ile. Hollanda ve Polonya için Arthur'da mevzuat aracı yok. Avrupa Patent Sözleşmesi (EPC), Birleşik Patent Mahkemesi Anlaşması, ABD içtihadı, Çin patent hukuku: "Arthur'da doğrulanmış kaynak yok; ilgili ülkenin patent vekilinden görüş alın."
+- AB üniter patent: CELEX `32012R1257`, CELLAR üç adımı (`eurlex-cellar-rehberi.md`). Japonya: e-Gov WebFetch (`特許法`, `japan-egov-api-rehberi.md`). Fransa, İtalya: `fr_`, `it_` mevzuat araçlarıyla ulusal patent kanununu ara; İrlanda, İspanya, Avusturya, Finlandiya için Arthur'da araç yok, ülke rehberindeki WebFetch yolu; ABD patent kanunu (35 U.S.C.) `us_search_uscode` ve `us_get_uscode_section` ile. Hollanda ve Polonya için Arthur'da mevzuat aracı yok. Avrupa Patent Sözleşmesi (EPC), Birleşik Patent Mahkemesi Anlaşması, ABD içtihadı, Çin patent hukuku: "Arthur'da doğrulanmış kaynak yok; ilgili ülkenin patent vekilinden görüş alın."
 
 **Karar duruşu:** bu skill "tecavüz yok" demez. Şunlardan biri:
 - "Ürün İstem X'in her unsurunu lafzen uyguluyor; ilerlemeden önce uzman incelemesi gerekli."
@@ -1178,7 +1178,7 @@ ABD'deki dava için tescil ön şartını ve "fair use" testini Türk davasına 
 - **Başvuru dönemi:** yayımdan itibaren dava açılabilir; haberdar edilen ya da kötüniyetli tecavüzcü için yayımdan önce de (m. 141/3); mahkeme m. 99/3 ya da /7 yayımından önce karar veremez (m. 141/4).
 - **Savunmalar (bayrak):** m. 85/3 istisnaları; önceki kullanım (m. 87); tüketilme (m. 152); hükümsüzlük nedenleri (m. 138) — karşı dava ya da tecavüzün mevcut olmadığının tespiti davasıyla birlikte (m. 154/3); faydalı modelin verilmesi geçerlilik garantisi değildir (m. 143/13).
 - **Talepler:** tespit, önleme, durdurma, tazminat, elkoyma, imha, ilan (m. 149/1). Yoksun kalınan kazanç hak sahibinin seçimine göre muhtemel gelir, tecavüzcünün net kazancı ya da makul lisans bedeli üzerinden (m. 151/2); patent sahibi kullanma yükümlülüğünü yerine getirmemişse lisans bedeli yöntemi (m. 151/5). Hesap yapma — bilirkişi işidir.
-- **Yabancı ülke:** Almanya PatG § 9: gesetze-im-internet.de, bağlanmazsa dejure.org WebFetch (`germany-legislation-rehberi.md`), Birleşik Krallık legislation.gov.uk WebFetch, `ukpga/1977/37` s. 60 (`uk-legislation-rehberi.md`); diğerleri için önce Arthur önekine bak (`ie_`, `fr_`, `it_`, `us_`) ve ulusal patent kanununu araçla çek; Avusturya, Finlandiya, İspanya, Japonya, Birleşik Krallık, AB ve Azerbaycan için Arthur'da araç yok, ülke rehberindeki WebFetch yolu; öneki olmayan ülke için "Arthur'da kaynak yok".
+- **Yabancı ülke:** Almanya PatG § 9: gesetze-im-internet.de, bağlanmazsa dejure.org WebFetch (`germany-legislation-rehberi.md`), Birleşik Krallık legislation.gov.uk WebFetch, `ukpga/1977/37` s. 60 (`uk-legislation-rehberi.md`); diğerleri için önce Arthur önekine bak (`fr_`, `it_`, `us_`) ve ulusal patent kanununu araçla çek; İrlanda, Avusturya, Finlandiya, İspanya, Japonya, Birleşik Krallık, AB ve Azerbaycan için Arthur'da araç yok, ülke rehberindeki WebFetch yolu; öneki olmayan ülke için "Arthur'da kaynak yok".
 
 Çıktı biçimi `fto-triage` ile aynıdır. Dava için tam istem tablosu (dayanak atıfları, bağımlı istemler, yorum bayrakları) uzmanla hazırlanır; Arthur'da ayrı bir istem tablosu skill'i yok.
 
@@ -1339,7 +1339,7 @@ Elemeye başlamadan önce şu saatleri hesapla; biri 30 gün içinde doluyorsa n
 2. **Yükseköğretim kurumu** buluşlarında 115, 116, 118 ve 119/4 uygulanmaz; buluşu yapan kuruma yazılı ve gecikmeksizin bildirir, kurum hak talep ederse başvuru yapmakla yükümlüdür (m. 121/2-3, 5). **Kamu destekli projede** buluş destek veren kuruma bildirilir; destekten yararlanan kişi bildirimden itibaren **bir yıl** içinde hak sahipliği tercihini yazılı bildirmezse kurum hak sahipliğini alabilir ve süreç bitene kadar patentlenebilirliği etkileyecek açıklama yapılamaz (m. 122/1).
 3. **Açıklama saati** — yenilik dünya çapında mutlaktır: başvuru tarihinden önce herhangi bir yerde toplumca erişilebilir hâle gelen her şey tekniğin bilinen durumudur (m. 83/2). İstisna: başvuru (ya da rüçhan) tarihinden önceki **on iki ay** içinde buluşu yapanın kendisinin, bir patent merciinin (sayılan hâllerde) ya da buluşu yapandan bilgi edinen üçüncü kişinin açıklaması patent/faydalı model verilmesini etkilemez; şartları ileri süren ispat eder (m. 84/1, 4).
 4. **Rüçhan saati** — Türkiye'deki ya da Paris/DTÖ ülkesindeki ilk başvurudan itibaren **on iki ay** içinde aynı buluş için rüçhan hakkı (m. 93/1).
-5. **Yabancı haklar** — zararsız açıklama kuralı ülkeden ülkeye farklıdır. Örneğin Almanya'da yalnız açık kötüye kullanım ya da resmî sergide teşhir kaynaklı ve başvurudan en çok altı ay önceki açıklama dışarıda bırakılır (PatG § 3: gesetze-im-internet.de, bağlanmazsa dejure.org WebFetch (`germany-legislation-rehberi.md`), § 3/5). Öneki olan ülkelerde (`ie_`, `fr_`, `it_`, `us_`) kuralı ulusal patent kanunundan araçla çek; Japonya, İspanya, Avusturya, Finlandiya ve Birleşik Krallık'ta ülke rehberindeki WebFetch yoluyla. Avrupa Patent Sözleşmesi, ABD ve öneki olmayan ülkeler için Arthur'da kaynak yok: yabancı başvuru planı varsa herhangi bir kamuya açıklamayı "**yabancı haklar risk altında**" diye işaretle ve ilgili ülkenin patent vekiline teyit ettir.
+5. **Yabancı haklar** — zararsız açıklama kuralı ülkeden ülkeye farklıdır. Örneğin Almanya'da yalnız açık kötüye kullanım ya da resmî sergide teşhir kaynaklı ve başvurudan en çok altı ay önceki açıklama dışarıda bırakılır (PatG § 3: gesetze-im-internet.de, bağlanmazsa dejure.org WebFetch (`germany-legislation-rehberi.md`), § 3/5). Öneki olan ülkelerde (`fr_`, `it_`, `us_`) kuralı ulusal patent kanunundan araçla çek; İrlanda, Japonya, İspanya, Avusturya, Finlandiya ve Birleşik Krallık'ta ülke rehberindeki WebFetch yoluyla. Avrupa Patent Sözleşmesi, ABD ve öneki olmayan ülkeler için Arthur'da kaynak yok: yabancı başvuru planı varsa herhangi bir kamuya açıklamayı "**yabancı haklar risk altında**" diye işaretle ve ilgili ülkenin patent vekiline teyit ettir.
 
 ## Destination check
 
@@ -1574,7 +1574,7 @@ Eksik ya da zayıfsa notun en üstüne:
 **Eskalasyon:** profil gereği devir kapsamı boşlukları [onaylayan]'a gider.
 ```
 
-**YZ ile üretilen içerik:** eser, sahibinin hususiyetini taşıyan ürün; sahibi onu meydana getiren kişidir (FSEK m. 1/B-a, b; m. 8). İnsan katkısı olmayan YZ çıktısının eser sayılıp sayılmadığı **tartışmalı** — devir yalnız var olan hakkı devredebilir. Danışman/geliştirici YZ kullanacaksa: YZ kullanım beyanı, bildirim yükümlülüğü ve YZ destekli kısımları ayırt edecek mekanizma var mı? Yoksa 🟠: "Devir klozu iyi ama YZ kullanım beyanı yok; YZ içeriğinin hak durumu belirsiz ve hangi kısmın etkilendiğini bilemezsiniz." `[review — YZ çıktısının eser niteliği gelişen bir alan; güncel içtihat ve doktrini kontrol et: tr_ictihat_ara(query="yapay zeka eser sahibi"), scholar_search_legal_scholarship]`. YZ'nin buluşa katkısı → `/ip-legal:invention-intake`.
+**YZ ile üretilen içerik:** eser, sahibinin hususiyetini taşıyan ürün; sahibi onu meydana getiren kişidir (FSEK m. 1/B-a, b; m. 8). İnsan katkısı olmayan YZ çıktısının eser sayılıp sayılmadığı **tartışmalı** — devir yalnız var olan hakkı devredebilir. Danışman/geliştirici YZ kullanacaksa: YZ kullanım beyanı, bildirim yükümlülüğü ve YZ destekli kısımları ayırt edecek mekanizma var mı? Yoksa 🟠: "Devir klozu iyi ama YZ kullanım beyanı yok; YZ içeriğinin hak durumu belirsiz ve hangi kısmın etkilendiğini bilemezsiniz." `[review — YZ çıktısının eser niteliği gelişen bir alan; güncel içtihat ve doktrini kontrol et: tr_ictihat_ara(query="yapay zeka eser sahibi"); doktrin WebFetch ile, lex-scholar-rehberi.md]`. YZ'nin buluşa katkısı → `/ip-legal:invention-intake`.
 
 ### Adım 3: Kloz kloz inceleme
 
@@ -2062,7 +2062,7 @@ Süresinde yenilenmeyen marka ve tasarımın hakkı sona erer (SMK m. 28/1-a, m.
 - AB markası ve topluluk tasarımı: CELEX `32017R1001` (AB Marka Tüzüğü), CELEX `32002R0006` + değişiklik `32024R2822` (topluluk tasarımları); CELLAR üç adımı (`eurlex-cellar-rehberi.md`).
 - Birleşik Krallık marka yenilemesi: legislation.gov.uk WebFetch, `ukpga/1994/26` s. 43 (`uk-legislation-rehberi.md`).
 - Almanya marka süresi ve yenileme: MarkenG § 47: gesetze-im-internet.de, bağlanmazsa dejure.org WebFetch (`germany-legislation-rehberi.md`).
-- Öneki olan öteki ülkeler (`ie_`, `fr_`, `it_`, `us_`): süre ve yenileme kuralını ulusal kanundan araçla çek; Japonya, İspanya, Avusturya, Finlandiya ve Azerbaycan'da ülke rehberindeki WebFetch yoluyla; ücret tutarı için yine yerel vekile teyit.
+- Öneki olan öteki ülkeler (`fr_`, `it_`, `us_`): süre ve yenileme kuralını ulusal kanundan araçla çek; İrlanda, Japonya, İspanya, Avusturya, Finlandiya ve Azerbaycan'da ülke rehberindeki WebFetch yoluyla; ücret tutarı için yine yerel vekile teyit.
 - Öneki olmayan ülkeler (ABD dahil), EPO yıllık ücretleri, WIPO: "Arthur'da kaynak yok" → `agent_managed: true`, yerel vekile teyit.
 
 **Alan adları:** kayıt kuruluşunun bitiş tarihini kaydet; ek süre ve geri alma kuralları kayıt kuruluşuna göre değişir — kayıt kuruluşundan teyit et (Arthur'da araç yok).

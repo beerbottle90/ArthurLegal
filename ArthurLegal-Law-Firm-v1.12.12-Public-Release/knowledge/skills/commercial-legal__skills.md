@@ -38,7 +38,7 @@
 > dondurmez. Dar sorgu; iptal olursa ayni sorguyu tekrarlama, bol ve hangi kismin
 > kapsanmadigini soyle.
 >
-> **Gizlilik:** scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
+> **Gizlilik:** doktrin ve emsal sozlesme aramalari (Arthur'da araci yok; WebFetch: DOAJ, Crossref, OpenAlex, api.resourcecontracts.org) kamuya acik kaynaklara gider; gizli taslak, muzakere
 > pozisyonu veya kisisel veri **gonderilmez**.
 
 | Ihtiyac | Kaynak skill |
@@ -305,8 +305,8 @@ Dallanma ve kayıt (`## Who we are` altında `**Practice setting:**` satırı):
 
 Yapılandırılmış ile **çalışan** bağlantıyı karıştırma.
 - **Arthur MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="6098", madde_no="115")`. Cevap geldiyse ✓.
-- **Sözleşme emsali (`contracts_`)** — yalnız petrol, gaz ve maden sözleşmeleri (ResourceContracts): `contracts_search_contracts`. Ticari NDA/SaaS/tedarik kloz kıyası için uygun değildir.
-- **Yabancı ülke araçları** (`de_`, `fr_`, `it_`, `ie_`, `us_` …) ve ülke rehberlerindeki WebFetch yolları — yalnız yabancı hukuka tabi sözleşme varsa; önce `status`.
+- **Sözleşme emsali** (yalnız petrol, gaz ve maden sözleşmeleri, ResourceContracts): Arthur'da araç yok; api.resourcecontracts.org WebFetch (`resourcecontracts-rehberi.md`), atıfa `(MCP kullanılmadı)`; kayıt gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://resourcecontracts.org/`. Ticari NDA/SaaS/tedarik kloz kıyası için uygun değildir.
+- **Yabancı ülke araçları** (`de_`, `fr_`, `it_`, `us_` …) ve ülke rehberlerindeki WebFetch yolları (İrlanda ve Alman kanun maddesi dahil) — yalnız yabancı hukuka tabi sözleşme varsa; önce `status`.
 - **CLM (Ironclad vb.), e-imza (DocuSign vb.), belge deposu (Drive, SharePoint, Box), Slack** — deneyebiliyorsan dene; deneyemiyorsan ⚪. KEP için MCP yoktur; KEP adresi varsa `## House style`'a not et.
 
 Raporla: ✓ bağlı (denendi) · ⚪ yapılandırılmış, doğrulanmadı — MCP ayarlarından teyit edin · ✗ yok — [özellik] [manuel yönteme] düşer, nasıl bağlanır, sonra `--check-integrations`. "Hepsine gerek yok; çekirdek özellikler dosya erişimiyle çalışır." Arthur MCP ✗ ise: "Her madde ve karar atfı 'doğrulanmadı' işaretlenir ve UYARI satırı taşır."
@@ -632,7 +632,7 @@ Profildeki kişiyi ya da rolü yaz. Matris bu durumu kapsamıyorsa söyle: "Eska
 - Temsile yetkililer ve temsil şekilleri ticaret siciline tescil ve ilan edilir (m. 373/1). İç sınırlamalar iyiniyetli üçüncü kişiye karşı hüküm ifade etmez; yalnız tescil ve ilan edilen merkez/şube ya da birlikte kullanma sınırlamaları geçerlidir (m. 371/3).
 - Sınırlı yetkili ticari vekil ve diğer tacir yardımcıları iç yönergeyle görev ve yetkileri belirlenerek atanabilir; iç yönergenin ve bu kişilerin tescil ve ilanı zorunludur (m. 371/7). Ltd.'de anonim şirket hükümleri kıyasen uygulanır (m. 629).
 
-Talebe ekle: imzalayacak kişi, imza sirküleri / sicil kaydındaki yetki şekli (tek/çift, sınır), karşı tarafın imzacısının yetkisi teyit edildi mi (güncel imza sirküleri ya da Türkiye Ticaret Sicili Gazetesi ilanı). Yetki belirsizse bu da ayrı bir eskalasyon kalemidir. Yabancı karşı tarafta: tüzel kişi kimliği için `gleif_search_entities`, temsil kuralı için o ülkenin hukuku — `/commercial-legal:governing-law-review`.
+Talebe ekle: imzalayacak kişi, imza sirküleri / sicil kaydındaki yetki şekli (tek/çift, sınır), karşı tarafın imzacısının yetkisi teyit edildi mi (güncel imza sirküleri ya da Türkiye Ticaret Sicili Gazetesi ilanı). Yetki belirsizse bu da ayrı bir eskalasyon kalemidir. Yabancı karşı tarafta: tüzel kişi kimliği için GLEIF (Arthur'da araç yok; api.gleif.org WebFetch, `gleif-rehberi.md`), temsil kuralı için o ülkenin hukuku: `/commercial-legal:governing-law-review`.
 
 ### Adım 5 — Talebi yaz
 
@@ -773,7 +773,7 @@ Karşı taraf tüzel kişiyi resmî yaptırım listelerinde tara (`yaptirim-tara
 Eşleşme varsa → Adım 3b'ye geçme, dur ve [Uyum Direktörü]'e eskalasyon öner.
 
 ### 3b. Ülke bazlı mevzuat kontrol
-Karşı tarafın hukuku governing law değilse bile taraf yükümlülükleri yerel mevzuata tabi olabilir. İlgili rehberi oku ve bağımlı kanunu önce Arthur MCP'nin ülke önekli aracıyla çek (`de_`, `ie_`, `fr_`, `it_`, `us_`); aracı olmayan ülkede rehberdeki WebFetch yolu kullanılır, metin gelmezse UYARI satırı:
+Karşı tarafın hukuku governing law değilse bile taraf yükümlülükleri yerel mevzuata tabi olabilir. İlgili rehberi oku ve bağımlı kanunu önce Arthur MCP'nin ülke önekli aracıyla çek (`fr_`, `it_`, `us_`); aracı olmayan ülkede (Alman mevzuatı ve İrlanda dahil) rehberdeki WebFetch yolu kullanılır, metin gelmezse UYARI satırı:
 
 | Karşı taraf ülkesi | Rehber | Kritik kontrol |
 |---|---|---|
@@ -803,11 +803,11 @@ Karşı tarafın hukuku governing law değilse bile taraf yükümlülükleri yer
 **Governing law**'u fiilen çek:
 - İngiliz hukuku → Arthur'da araç yok: `legislation.gov.uk` WebFetch (`uk-legislation-rehberi.md`)
 - ABD hukuku → federal mevzuat Arthur MCP `us_` (tam metin, `us-legislation-rehberi.md`); içtihat `courtlistener-rehberi.md` → citation verification zorunlu
-- Alman hukuku → madde metni gesetze-im-internet.de WebFetch, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`), atıfta metnin geldiği site; künye ve ELI Arthur MCP `de_search` (`de-eli-mcp-rehberi.md`)
+- Alman hukuku → madde metni gesetze-im-internet.de WebFetch, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`), atıfta metnin geldiği site; Arthur'da Alman mevzuatı aracı yok, iki site de gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.gesetze-im-internet.de/`
 - Hollanda hukuku → Arthur'da araç yok: mevzuat ve içtihat `hollanda-hukuku-rehberi.md` WebFetch ⚠️ içtihat kelimeyle **aranamaz**
 - Polonya hukuku → Arthur'da araç yok (`pl-sejm-mcp-rehberi.md`); WebFetch yolu `polonya-hukuku-rehberi.md`, metin gelmezse UYARI satırı
 - Avusturya hukuku → Arthur'da araç yok: `avusturya-hukuku-rehberi.md` WebFetch ⚠️ Rechtssatz karar değildir
-- İrlanda hukuku → Arthur MCP (`ie_`) (`ie-statutebook-mcp-rehberi.md`) ⚠️ varsayılan metin *as enacted*
+- İrlanda hukuku → Arthur'da araç yok: irishstatutebook.ie WebFetch (`irlanda-hukuku-rehberi.md`), metin gelmezse UYARI satırı ⚠️ varsayılan metin *as enacted*
 - Finlandiya hukuku → Arthur'da araç yok: `finlandiya-hukuku-rehberi.md` WebFetch ⚠️ `statute` ≠ `statute-consolidated`
 - İspanya hukuku → Arthur'da araç yok: `ispanya-hukuku-rehberi.md` WebFetch ⚠️ konsolide ≠ yayımlandığı hâl
 - Fransız hukuku → Arthur MCP `fr_` (kanunname maddesi ve Anayasa Konseyi; `france-legislation-rehberi.md`); adli yargı kararı için araç yok, Judilibre bağlantısı ve UYARI satırı; çekilemezse yerel hukukçu görüşü
@@ -868,7 +868,7 @@ Katman 2 — Arbitration seat [örn. Cenevre/İsviçre]:
 
 Katman 3 — Karşı taraf ülkesi [örn. Almanya]:
   → Taraf yükümlülükleri: iş hukuku, veri, rekabet uyumu
-  → Kaynak: gesetze-im-internet.de WebFetch, bağlanmazsa dejure.org; künye Arthur MCP `de_search`
+  → Kaynak: gesetze-im-internet.de WebFetch, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`)
 
 Katman 4 — Türkiye ([Müvekkil] taraf):
   → İcra ayağı: MÖHUK 5718 / NY Konvansiyonu [Adım 5]
@@ -2144,7 +2144,7 @@ Playbook tek bir hukuk tercihini her yere uygular; geçerlilik hukuka göre değ
 - İngiltere: legislation.gov.uk WebFetch (`https://www.legislation.gov.uk/ukpga/1977/50`, Unfair Contract Terms Act 1977)
 - Almanya: gesetze-im-internet.de, bağlanmazsa dejure.org WebFetch (ör. BGB § 307 standart şart denetimi)
 - AB: CELLAR üç adımı (geç ödeme direktifi; CELEX SPARQL ile bulunur, uydurulmaz)
-- İrlanda `ie_`, Fransa `fr_`, İtalya `it_`; Avusturya, Finlandiya, İspanya, Japonya, Azerbaycan, Hollanda ve Polonya için Arthur'da araç yok, ülke rehberindeki WebFetch yolu
+- Fransa `fr_`, İtalya `it_`; İrlanda, Avusturya, Finlandiya, İspanya, Japonya, Azerbaycan, Hollanda ve Polonya için Arthur'da araç yok, ülke rehberindeki WebFetch yolu (İrlanda: `irlanda-hukuku-rehberi.md`)
 - ABD: federal mevzuat `us_` (tam metin); içtihat için yalnız kuruluysa üçüncü taraf CourtListener bağlayıcısı (`courtlistener-rehberi.md`)
 - Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 

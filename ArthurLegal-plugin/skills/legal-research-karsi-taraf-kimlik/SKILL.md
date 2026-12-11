@@ -21,20 +21,21 @@ belirgin) üretir. Taraf önce tescilli kimliğine indirgenir, sonra taranır.
 
 ## Araçlar
 
-Arthur MCP `gleif_` araçları (`gleif_autocomplete`, `gleif_search_entities`, `gleif_get_entity`,
-`gleif_get_group_structure`; yedek: GLEIF REST API `api.gleif.org`, WebFetch) + resmî yaptırım listeleri
-(WebFetch; `yaptirim-tarama-rehberi.md`).
+Arthur'da GLEIF aracı yok (11.12.2026, A171): GLEIF REST API `api.gleif.org` WebFetch ile
+(`gleif-rehberi.md`) + resmî yaptırım listeleri (WebFetch; `yaptirim-tarama-rehberi.md`). Kayıt
+gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://search.gleif.org/`.
 
 ## Yöntem
 
-1. **Kimlik çözümle:** `gleif_autocomplete(query="{unvan}")` →
-   yargı çevresi/adres eşleşen adayı seç → `gleif_get_entity(lei="{lei}")` ile
+1. **Kimlik çözümle:** `GET https://api.gleif.org/api/v1/autocompletions?field=fulltext&q={unvan}` →
+   yargı çevresi ve adresi eşleşen adayı seç → `GET .../lei-records/{lei}` ile
    kayıt statüsünü kontrol et (LAPSED kayıtta veri bayat olabilir).
-2. **Grubu haritala:** `gleif_get_group_structure(lei="{lei}")` (doğrudan ve nihai ana ortak). Hem sözleşme
+2. **Grubu haritala:** `GET .../lei-records/{lei}/direct-parent` ve `.../ultimate-parent`
+   (doğrudan ve nihai ana ortak). Hem sözleşme
    tarafını hem nihai ana ortağı **ayrı ayrı** tara.
 3. **Tara:** doğrulanmış unvan + yargı çevresi + sicil no ile resmî yaptırım listeleri
    (OFAC SDN, AB, UK OFSI, BM).
-4. **Raporla:** `[GLEIF — LEI {lei} — çekim: GG.AA.YYYY]` +
+4. **Raporla:** `[GLEIF — LEI {lei} — çekim: GG.AA.YYYY] (MCP kullanılmadı)` +
    `[Yaptırım listesi — {liste} — {taraf} — çekim: GG.AA.YYYY]`
 
 ## Sert sınırlar (her raporda beyan edilir)

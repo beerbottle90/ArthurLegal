@@ -15,18 +15,18 @@ alanları ``firm-operations-cold-start-interview` iş akışı (`arthurlegal-bur
 
 `firm-profile.md` oku. Bu eklentiye özel:
 
-**Arthur MCP:** `https://arthurlegal-mcp.fly.dev/mcp` — Türkiye dâhil altı yargı çevresi, AİHM, LEI, doktrin, sözleşme arşivi, tapu-kadastro (`tkgm_`) ve hesap kartları
-tek connector'da (`tr_` `de_` `ie_` `fr_` `it_` `us_` `echr_` `gleif_` `scholar_`
-`contracts_`). Kurulum dosyası bu araçları kendiliğinden bağlar; ayrı connector kurmak gerekmez.
+**Arthur MCP:** `https://arthurlegal-mcp.fly.dev/mcp`: Türkiye dâhil beş ülke (Almanya yalnız içtihat ve parlamento belgeleri), AİHM, tapu-kadastro (`tkgm_`) ve hesap kartları
+tek connector'da (`tr_` `de_` `fr_` `it_` `us_` `echr_` `tkgm_` `hesap_`). LEI, doktrin ve sözleşme emsali için Arthur'da araç yok:
+web erişimi (`gleif-rehberi.md`, `lex-scholar-rehberi.md`, `resourcecontracts-rehberi.md`). Kurulum dosyası bu araçları kendiliğinden bağlar; ayrı connector kurmak gerekmez.
 Bir araç görünmüyorsa önce `status` çağrılır. Azerbaycan mevzuatı için Arthur'da araç yok: e-qanun.az web erişimi, **yürürlük statüsü doğrulanmaz**.
 **OpenAlex API key (opsiyonel, ücretsiz):** `[DOLDUR — yoksa bütçe ~100 arama/gün]`
 
 **Araştırma sorumlusu:** `[DOLDUR — örn. kıdemli avukat / stajyer koordinatörü]`
 **Araştırma notu saklama yeri:** `[DOLDUR — örn. dosya klasörü / DMS]`
 
-> `scholar_` ve `contracts_` araçları Arthur MCP'nin parçasıdır; AZ mevzuatı e-qanun.az web erişimi ile gelir
-> ve **statü doğrulanmaz**. Arthur aracı erişilemezse doktrin ve sözleşme
-> emsali kapsam dışı kalır. Bu durumda çıktıda **kapsam notu** zorunludur.
+> Doktrin ve sözleşme emsali için 11.12.2026'dan beri Arthur'da araç yok: web erişimi ile gelir ve atıfa `(MCP kullanılmadı)` düşülür; AZ mevzuatı e-qanun.az web erişimi ile gelir
+> ve **statü doğrulanmaz**. web erişimi kayıt getirmezse doktrin ve sözleşme
+> emsali kapsam dışı kalır. Bu durumda çıktıda **kapsam notu** ve UYARI satırı zorunludur.
 
 ---
 
@@ -53,8 +53,8 @@ kullanılır; tek başına gerekçe olmaz.
 | Kaynak (Arthur MCP öneki ya da yol) | Rol | Kapsam | Kritik disiplin |
 |---|---|---|---|
 | **e-qanun.az (web erişimi; Arthur'da araç yok)** | **BİRİNCİL** | AZ mevzuatı (resmî e-qanun.az) | **Yürürlük statüsü doğrulanmaz; atıfta "statü doğrulanmadı" yazılır** (`azerbaycan-hukuk-rehberi.md`) |
-| **LexScholar (`scholar_`)** | **İKİNCİL** | 10 indeks; **DergiPark 19 TR hukuk dergisi** dâhil | Hakemlilik **üç durumlu**; sorgu dili tuzağı |
-| **ResourceContracts (`contracts_`)** | **EMSAL** | 5.125 imzalı PSA/JOA, 107 ülke | `page` boş = tüm anotasyonlar; CC BY-SA 4.0 atıf |
+| **Doktrin (Arthur'da araç yok: DOAJ, Crossref, OpenAlex web erişimi, `lex-scholar-rehberi.md`)** | **İKİNCİL** | Hakemli açık erişim dergiler (DOAJ), künye (Crossref, OpenAlex) | Hakemli sayılan yalnız DOAJ kaydıdır; gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://doaj.org/` |
+| **ResourceContracts (Arthur'da araç yok: api.resourcecontracts.org web erişimi, `resourcecontracts-rehberi.md`)** | **EMSAL** | İmzalı PSA/JOA sözleşmeleri, ülkeye göre liste | CC BY-SA 4.0 atıf; gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://resourcecontracts.org/` |
 
 **Rehberler:** `../arthurlegal/references/eqanun-mcp-rehberi.md` ·
 `../arthurlegal/references/lex-scholar-rehberi.md` · `../arthurlegal/references/resourcecontracts-rehberi.md` ·
@@ -64,7 +64,7 @@ kullanılır; tek başına gerekçe olmaz.
 
 ## Türk doktrini — DergiPark üzerinden hangi dergi
 
-Router konuya göre seçer; hangi derginin geldiğini **kapsam notunda belirt**:
+Arthur'da doktrin aracı yok; DergiPark `/search` yolu kapalıdır ve kazınmaz. Kullanıcının verdiği makale sayfası web erişimi ile okunur; DOAJ'dan gelen Türk hukuk dergisi kaydının dergisini **kapsam notunda belirt**. Konuya göre beklenen dergi:
 
 | Konu | Beklenen dergi |
 |---|---|
@@ -84,7 +84,7 @@ Router konuya göre seçer; hangi derginin geldiğini **kapsam notunda belirt**:
 
 ## 🔒 Meslek sırrı — Av. K. m. 36 bu araçlara da uygulanır
 
-Bu üç kaynak (e-qanun.az web erişimi, `scholar_`, `contracts_`) **kamuya açık** kaynaklarda arama yapar. Bir arama sorgusu, karşı tarafa veya
+Bu üç kaynak (e-qanun.az, DOAJ, Crossref ve OpenAlex, api.resourcecontracts.org; hepsi web erişimi) **kamuya açık** kaynaklarda arama yapar. Bir arama sorgusu, karşı tarafa veya
 üçüncü kişiye vekâlet ilişkisini ele verebilecek kadar belirginse **yapma**.
 
 **Gönderilmez:** müvekkil adı · dosya numarası · dosya özeti · gizli sözleşme
@@ -131,8 +131,8 @@ Bir dosyaya konan araştırma notu şunları taşımalı:
 | Hata | Neden yanlış |
 |---|---|
 | `Ləğv olunmuş` bir AZ aktını güncel gibi göstermek | e-qanun.az web erişimi statüyü doğrulamaz; **atıfta "statü doğrulanmadı" yazılır** |
-| ABD law review'unu "hakemli" saymak | Öğrenci editörlüdür; `peer_reviewed=false` |
-| `null` hakemliliği "hakemli" diye yükseltmek | Bilinmiyor demektir — öyle yaz |
+| ABD law review'unu "hakemli" saymak | Öğrenci editörlüdür, hakemli değildir |
+| Crossref ya da OpenAlex kaydını "hakemli" diye sunmak | Bu kaynaklar hakem bilgisi vermez; bilinmiyor diye yaz |
 | Emsal klozu "hukuk böyle" diye sunmak | Bir tarafın müzakere sonucudur |
 | Boş dönen aramayı "literatür yok" diye raporlamak | "Bu terimle/dilde bulunamadı" demektir |
 | Çekilmemiş kaynağa atıf etiketi koymak | `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` kullan |

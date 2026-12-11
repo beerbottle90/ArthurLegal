@@ -116,7 +116,7 @@ https://data.rechtspraak.nl/Waardelijst/Instanties       ✅ 200
 Resmî açık API veremez ve Arthur'da kelimeyle içtihat arayan araç yoktur. Sıralama:
 1. **Konu + tarih + merci** ile daralt (WebFetch'te `subject` + `creator` + `date`), sonra
    `content` ile tek tek oku; dar bir sorgu için uygulanabilir.
-2. **`scholar_search_legal_scholarship`**: NL doktrini kararlara atıf verir; ECLI'yi oradan yakala,
+2. **Doktrin** (WebFetch, `lex-scholar-rehberi.md`; Arthur'da doktrin aracı yok): NL doktrini kararlara atıf verir; ECLI'yi oradan yakala,
    sonra `content?id=<ECLI>` ile tam metni WebFetch'le çek.
 3. **Kullanıcıdan ECLI iste.**
 4. ⚠️ `uitspraken.rechtspraak.nl/api/zoek` **kullanma** — POST isteği bir duyuru
