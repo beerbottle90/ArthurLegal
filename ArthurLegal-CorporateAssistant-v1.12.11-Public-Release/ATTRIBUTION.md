@@ -32,7 +32,7 @@ HSK) için kullanılır.
 
 ## Kaynak katmanı MCP sunucuları (v1.7.0–v1.5.0 — Arthur MCP'nin arka uçları, auth yok)
 
-Dördü de barındırılan Arthur MCP'nin (`arthurlegal-mcp.fly.dev`) arka ucudur (`az_`, `scholar_`, `contracts_`, `de_` önekleri); public upstream
+Barındırılan Arthur MCP'nin (`arthurlegal-mcp.fly.dev`) arka uçlarıdır (`scholar_`, `contracts_`, `de_` önekleri; e-qanun arka ucu T105'te bağlantıdan çıktı, kodu depoda duruyor); public upstream
 API'leri sarar. Kaynakları:
 [`eqanun-api`](https://github.com/beerbottle90/arthurlegal-mcp/tree/master/eqanun-api) ·
 [`lex-scholar-api`](https://github.com/beerbottle90/arthurlegal-mcp/tree/master/lex-scholar-api) ·

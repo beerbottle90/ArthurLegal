@@ -45,7 +45,7 @@ numarası üretmeye **yapısal olarak eğilimlidir**. Bu skill o eğilime karş�
 | ABD içtihadı | CourtListener MCP | `[CourtListener — mahkeme — citation — GG.AA.YYYY]` |
 | İsviçre içtihadı / doktrin | OpenCaseLaw.ch MCP | `[OpenCaseLaw.ch — mahkeme — ref — GG.AA.YYYY]` |
 | İsviçre federal mevzuat | Fedlex MCP | `[Fedlex — SR no — GG.AA.YYYY]` |
-| AB hukuku | Arthur MCP (`eu_`), `eu_get_metadata` / `eu_get_document_text` (CELEX) | `[EUR-Lex — CELEX no — GG.AA.YYYY]` |
+| AB hukuku | CELLAR WebFetch, CELEX ile (`eu-legislation-rehberi.md`; Arthur'da AB aracı yok) | `[EUR-Lex — CELEX no — GG.AA.YYYY]` |
 | AİHM | HUDOC (App. no) | `[HUDOC — App. no — GG.AA.YYYY]` |
 | Akademik makale (DOI) | Arthur MCP `scholar_resolve_doi` (Crossref + Unpaywall); yedek Crossref REST | `[Crossref — DOI — GG.AA.YYYY]` |
 | Akademik metadata | `scholar_search_legal_scholarship`; yedek OpenAlex / Semantic Scholar | `[OpenAlex — ID — GG.AA.YYYY]` |

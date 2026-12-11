@@ -38,7 +38,7 @@
 > dondurmez. Dar sorgu; iptal olursa ayni sorguyu tekrarlama, bol ve hangi kismin
 > kapsanmadigini soyle.
 >
-> **Gizlilik:** az_, scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
+> **Gizlilik:** scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
 > pozisyonu veya kisisel veri **gonderilmez**.
 
 | Ihtiyac | Kaynak skill |
@@ -130,7 +130,7 @@ Araç klozları buldu; şimdi her CoC/devir hükmü için sor: **bu işlem onu g
 - **İşlem yapısı:** pay devrinde sözleşmenin tarafı değişmez — yalnız CoC klozu tetiklenir, devir yasağı tetiklenmez. Malvarlığı/işletme devrinde sözleşmenin devri karşı tarafın katılımını ya da izni/onayını gerektirir (TBK m. 205) — devir hükmü sessiz olsa bile. Birleşmede tescille aktif ve pasif kendiliğinden geçer (TTK m. 153/1); sözleşmedeki devir yasağının birleşmeye uygulanması **tartışmalı — içtihadı kontrol et**, metin birleşmeyi açıkça anıyorsa ona göre.
 - **"Kontrol" tanımı:** pay çoğunluğu mu, YK çoğunluğunu seçme hakkı mı, dolaylı kontrol mü, başka bir şey mi? Üst şirket düzeyindeki işlem dolaylı kontrolü değiştiriyor mu?
 - **İstisna:** grup içi yeniden yapılanma, halka arz ya da bu tür işlem için bir istisna var mı?
-- **Uygulanacak hukuk:** sözleşme yabancı hukuka tabiyse yorumu o hukuka göre çek (`uk_`, `de_`, `eu_`, `nl_` …) ya da `/commercial-legal:governing-law-review`.
+- **Uygulanacak hukuk:** sözleşme yabancı hukuka tabiyse yorumu o hukuka göre çek (Birleşik Krallık legislation.gov.uk, Almanya `de_` ve gesetze-im-internet.de, AB CELLAR, Hollanda `hollanda-hukuku-rehberi.md` …) ya da `/commercial-legal:governing-law-review`.
 
 Bu, aracın yapamadığı kısımdır. Sonuç büro formatında due diligence bulgularına gider.
 
@@ -450,7 +450,7 @@ Tescil edilen hususlar TTSG'de ilanı izleyen iş gününden itibaren üçüncü
 - **Rekabet:** kontrolde kalıcı değişiklik yaratan işlem birleşme/devralma sayılır (Tebliğ 2010/4 m. 5); izne tabiyet ciro eşiklerine bağlıdır (m. 7 — **güncel eşikleri Tebliğ'den teyit et**; teknoloji teşebbüsü istisnası m. 7/2). İzne tabi işlem karar verilmeden hukuken geçerlilik kazanamaz (Tebliğ m. 10/4); Kurul ön incelemeyi bildirimden itibaren 15 günde yapar, nihai incelemeye alırsa işlem askıdadır; süresinde cevap yoksa bildirimden 30 gün sonra geçerlilik kazanır (4054 m. 10). Bildirim, eksiksiz bilgiler Kurul kayıtlarına girdiğinde yapılmış sayılır (Tebliğ m. 11) — süre hesabını buna göre yap. İzinsiz kapanış: idari para cezası (4054 m. 16/1-b; alt sınır yıllık güncellenir — teyit et) ve m. 11 tedbirleri. Emsal için `tr_kurum_karari_ara(kurum="rekabet", decision_type="birlesme_devralma", query="[pazar / taraf]")` — dönen künyeyi birebir kullan.
 - **Sektör:** EPDK, BDDK, SPK, BTK, sigortacılık onayları → `tr_mevzuat_ara` + `tr_kurum_karari_ara`; çekemediğinde "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/".
 - **Halka açık hedef:** önemli nitelikte işlem usulü ve ayrılma hakkı (6362 m. 23-24), yönetim kontrolü edinilirse pay alım teklifi (m. 26); KAP açıklama takvimi.
-- **Yabancı unsur:** AB birleşme kontrolü `eu_search_eu_law(query="Council Regulation 139/2004 control of concentrations")`; diğer ülkeler için `uk_`, `de_`, `at_`, `ie_`, `fi_`, `es_`, `fr_`, `it_`, `us_`, `jp_`, `az_` (Hollanda ve Polonya mevzuatı için Arthur'da araç yok: `hollanda-hukuku-rehberi.md`, `polonya-hukuku-rehberi.md`); listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+- **Yabancı unsur:** AB birleşme kontrolü Council Regulation 139/2004, CELEX numarasını EUR-Lex'te doğrula, metin CELLAR üç adımı (`eurlex-cellar-rehberi.md`); diğer ülkeler için `de_`, `ie_`, `fr_`, `it_`, `us_` araçları, Birleşik Krallık legislation.gov.uk WebFetch (`uk-legislation-rehberi.md`); Avusturya, Finlandiya, İspanya, Japonya, Azerbaycan, Hollanda ve Polonya için Arthur'da araç yok, WebFetch: `avusturya-hukuku-rehberi.md`, `finlandiya-hukuku-rehberi.md`, `ispanya-hukuku-rehberi.md`, `japan-legislation-rehberi.md`, `azerbaycan-hukuk-rehberi.md`, `hollanda-hukuku-rehberi.md`, `polonya-hukuku-rehberi.md`; listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
 **MAC / esaslı olumsuz değişiklik koşulu.** Tanımı sözleşmeden al — müzakere edilmiş bir metindir, standart değildir. Türk hukukunda kanuni MAC tanımı yoktur; aşırı ifa güçlüğü (TBK m. 138: öngörülemeyen olağanüstü durumda uyarlama, olmazsa dönme/fesih) ayrı bir kurumdur ve sözleşmedeki MAC klozuyla ilişkisi **tartışmalı — içtihadı kontrol et**. Sözleşme yabancı hukuka tabiyse o hukukun yorumunu araçla çek; bir olayı MAC tetikleyicisi diye işaretlemeden önce yap.
 
@@ -646,7 +646,7 @@ Seçimi bekle. **Hızlı yol:** yalnız Bölüm 0 ve modül seçimi; diğer her 
 Yapılandırılmış ile **çalışan** bağlantıyı karıştırma.
 - **Arthur MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="6102", madde_no="390")`. Cevap geldiyse ✓.
 - **Tüzel kişi/LEI (`gleif_`)** — yabancı ana şirket ya da bağlı şirket varsa: `gleif_autocomplete` ile dene.
-- **Yabancı ülke araçları** (`uk_`, `de_`, `nl_`, `eu_` …) — yalnız yabancı bağlı şirket varsa; önce `status`.
+- **Yabancı ülke kaynakları** (`de_`, `ie_`, `fr_`, `it_`, `us_` araçları; Birleşik Krallık, AB, Hollanda ve öteki ülkeler için WebFetch rehberleri) — yalnız yabancı bağlı şirket varsa; araç sonucu ince gelirse önce `status`.
 - **Veri odası (Intralinks, Datasite, Box), YK portalı, belge deposu, takvim, Slack** — deneyebiliyorsan dene; deneyemiyorsan ⚪.
 
 Raporla: ✓ bağlı (denendi) · ⚪ yapılandırılmış, doğrulanmadı — MCP ayarlarından teyit edin · ✗ yok — [özellik] [manuel yönteme] düşer, nasıl bağlanır (ör. "Box bağlı değil. Cowork: Ayarlar → Bağlayıcılar → Box. Claude Code: `/mcp`. Belgeleri yapıştırarak da çalışır."), sonra `--check-integrations`. "Hepsine gerek yok; çekirdek özellikler dosya erişimiyle çalışır." Arthur MCP ✗ ise: "Her madde ve karar atfı 'doğrulanmadı' işaretlenir ve UYARI satırı taşır."
@@ -1032,7 +1032,7 @@ Eşik CLAUDE.md'den, işleme özgü fark deal-context.md'den gelir. Eşik "yıll
 - **Olağandışı yükler:** sınırsız sorumluluk, tazmin, cezai şart, şirket kefaleti/garantisi.
 - **Kira:** kiracı kira ilişkisini kiraya verenin yazılı rızası olmadan devredemez; işyeri kirasında kiraya veren haklı sebep olmadıkça rızadan kaçınamaz; devreden işyeri kiracısı sözleşme bitimine kadar, en fazla 2 yıl müteselsil sorumlu kalır (TBK m. 323; maddenin dipnotundaki 8 yıllık uygulanmama dönemi 1/7/2020'de doldu). Pay devrinde kiracı değişmez — CoC klozuna bak.
 - **Kamu ihale sözleşmeleri:** zorunlu hâllerde ihale yetkilisinin yazılı izniyle devredilir; izinsiz devirde fesih ve yaptırım (4735 m. 16) → malvarlığı devrinde 🔴 adayı.
-- **Uygulanacak hukuk / uyuşmazlık çözümü:** yabancı hukuk, yabancı mahkeme ya da yabancı tahkim yeri → tanıma-tenfiz (MÖHUK, New York Sözleşmesi) etkisi; analiz `/commercial-legal:governing-law-review`'da. Yabancı kural ezberden yazılmaz: `uk_search_legislation`, `de_gesetz_ara` / `de_norm_getir`, `eu_search_eu_law`, `at_`, `ie_`, `fi_`, `es_`, `fr_`, `it_`, `jp_`, `az_`; ABD federal mevzuatı `us_` (tam metin), ABD içtihadı için yalnız kuruluysa CourtListener (`references/courtlistener-rehberi.md`); listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+- **Uygulanacak hukuk / uyuşmazlık çözümü:** yabancı hukuk, yabancı mahkeme ya da yabancı tahkim yeri → tanıma-tenfiz (MÖHUK, New York Sözleşmesi) etkisi; analiz `/commercial-legal:governing-law-review`'da. Yabancı kural ezberden yazılmaz: Birleşik Krallık legislation.gov.uk WebFetch (`uk-legislation-rehberi.md`), Almanya gesetze-im-internet.de, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`), AB CELLAR üç adımı (`eurlex-cellar-rehberi.md`), `ie_`, `fr_`, `it_`; Avusturya, Finlandiya, İspanya, Japonya, Azerbaycan, Hollanda ve Polonya için Arthur'da araç yok, WebFetch: `avusturya-hukuku-rehberi.md`, `finlandiya-hukuku-rehberi.md`, `ispanya-hukuku-rehberi.md`, `japan-legislation-rehberi.md`, `azerbaycan-hukuk-rehberi.md`, `hollanda-hukuku-rehberi.md`, `polonya-hukuku-rehberi.md`; ABD federal mevzuatı `us_` (tam metin), ABD içtihadı için yalnız kuruluysa CourtListener (`references/courtlistener-rehberi.md`); listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
 **Şirket ve ortaklık yapısı:**
 - **Pay sahipliği zinciri:** esas sözleşme ve değişiklikleri, ticaret sicili kayıtları ve TTSG ilanları (sicil herkese açıktır, onaylı suret alınabilir — TTK m. 35), pay defteri. Şirketle ilişkide yalnız pay defterinde kayıtlı kişi pay sahibi sayılır (AŞ, TTK m. 499/4; Ltd. pay defteri m. 594). Defter, sicil ve TTSG arasındaki tutarsızlık 🔴 adayıdır.
@@ -1203,10 +1203,10 @@ Takip, her şirket için kayıtlı kuruluş ülkesine göre hesaplar. Gerçek ay
 
 **Yabancı bağlı şirket ve ana şirket:** kural ezberden yazılmaz; yerel ajan/hukukçu teyidi esastır. Araçla neyi arayacağın:
 - Grup yapısı ve LEI: `gleif_search_entities(name="[tam unvan]", jurisdiction="DE")` → `gleif_get_group_structure(lei="[LEI]")` (konsolidasyon esaslı; sözleşmeyle kontrol görünmez).
-- Birleşik Krallık: `uk_search_legislation(title="Companies Act 2006", text="confirmation statement")`.
-- Almanya: `de_norm_getir(kanun="HGB", norm="325")` (yıllık hesapların açıklanması — teyit et), GmbH için `de_norm_getir(kanun="GmbHG", norm="[madde]")`.
-- Hollanda: Arthur'da Hollanda mevzuat aracı yok; Burgerlijk Wetboek Boek 2 için `hollanda-hukuku-rehberi.md` (WebFetch), metin gelmezse UYARI satırı. AB düzeyi: `eu_search_eu_law(query="Directive (EU) 2017/1132 company law")`.
-- Azerbaycan, İrlanda, Avusturya, İspanya, Finlandiya, Fransa, İtalya, Japonya: `az_`, `ie_`, `at_`, `es_`, `fi_`, `fr_`, `it_`, `jp_` araçları. Polonya için Arthur'da araç yok (`polonya-hukuku-rehberi.md`).
+- Birleşik Krallık: Companies Act 2006, legislation.gov.uk WebFetch (`uk-legislation-rehberi.md`) `ukpga/2006/46`; confirmation statement bölümünü içindekilerden bul.
+- Almanya: HGB § 325 (yıllık hesapların açıklanması — teyit et) `gesetze-im-internet.de/hgb/__325.html`, GmbH için `gesetze-im-internet.de/gmbhg/__[madde].html`; gesetze-im-internet.de, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`).
+- Hollanda: Arthur'da Hollanda mevzuat aracı yok; Burgerlijk Wetboek Boek 2 için `hollanda-hukuku-rehberi.md` (WebFetch), metin gelmezse UYARI satırı. AB düzeyi: Directive (EU) 2017/1132, CELEX numarasını EUR-Lex'te doğrula, metin CELLAR üç adımı (`eurlex-cellar-rehberi.md`).
+- İrlanda, Fransa, İtalya: `ie_`, `fr_`, `it_` araçları. Azerbaycan, Avusturya, İspanya, Finlandiya, Japonya ve Polonya için Arthur'da araç yok, WebFetch: `azerbaycan-hukuk-rehberi.md`, `avusturya-hukuku-rehberi.md`, `ispanya-hukuku-rehberi.md`, `finlandiya-hukuku-rehberi.md`, `japan-legislation-rehberi.md`, `polonya-hukuku-rehberi.md`.
 - Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu ya da yerel sicil ajanı görüşü alın."
 - **ABD bağlı ortaklığı (karşılaştırmalı not):** eyalet ve tür (corporation / LLC / LP) ayrımı takvimi ve vergiyi değiştirir; registered agent takvimi esastır. Arthur'da ABD eyalet şirket sicili kaynağı yok.
 
@@ -1569,7 +1569,7 @@ Ana başlatmadan ayrı çalışır; sözleşme listesi değiştikçe yeniden ça
 | `silent` | Devir hükmü yok — sonuç yapıya bağlı (aşağıya bak); avukat incelemesine işaretle | 2 |
 | `not_reviewed` | Devir klozu okunamadı/bulunamadı | Elle inceleme |
 
-**`silent` sözleşmede Türk hukuku varsayılanı (sözleşme Türk hukukuna tabiyse):** alacak, kanun, sözleşme ya da işin niteliği engel olmadıkça borçlunun rızası aranmadan devredilebilir (TBK m. 183) — ama sözleşmenin, yani taraf sıfatının devri karşı tarafın katılımını ya da önceden izni/sonradan onayını gerektirir (TBK m. 205). Bu yüzden malvarlığı devrinde sessiz sözleşme de onay ister. Pay devrinde taraf değişmez, devir gerekmez. Birleşmede tescille külli halefiyet doğar (TTK m. 153/1); sözleşmedeki devir yasağının buna uygulanması **tartışmalı**. Yabancı hukuka tabi sözleşmede varsayılanı araçla çek (`uk_`, `de_`, `eu_` …) ya da yerel avukata işaretle. Özel rejimler: kira (TBK m. 323), kamu ihale sözleşmesi (4735 m. 16 — izinsiz devirde fesih).
+**`silent` sözleşmede Türk hukuku varsayılanı (sözleşme Türk hukukuna tabiyse):** alacak, kanun, sözleşme ya da işin niteliği engel olmadıkça borçlunun rızası aranmadan devredilebilir (TBK m. 183) — ama sözleşmenin, yani taraf sıfatının devri karşı tarafın katılımını ya da önceden izni/sonradan onayını gerektirir (TBK m. 205). Bu yüzden malvarlığı devrinde sessiz sözleşme de onay ister. Pay devrinde taraf değişmez, devir gerekmez. Birleşmede tescille külli halefiyet doğar (TTK m. 153/1); sözleşmedeki devir yasağının buna uygulanması **tartışmalı**. Yabancı hukuka tabi sözleşmede varsayılanı kaynaktan çek (Birleşik Krallık legislation.gov.uk, Almanya gesetze-im-internet.de, AB CELLAR …) ya da yerel avukata işaretle. Özel rejimler: kira (TBK m. 323), kamu ihale sözleşmesi (4735 m. 16 — izinsiz devirde fesih).
 
 Sözleşmenin Gerekli Onaylar ekindeki sözleşmeler mekanizmadan bağımsız katman 1'dir.
 

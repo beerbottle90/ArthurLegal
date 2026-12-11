@@ -85,8 +85,8 @@ verify manually. This is the rule working as intended: what cannot be retrieved 
 instead of made up. The model can still make mistakes.
 
 > **No API key needed.** Crossref, OpenAlex, Semantic Scholar, DOAJ, ORCID and
-> HUDOC are reached over WebFetch without keys; EU law (EUR-Lex) comes through the
-> Arthur MCP `eu_` tools, not WebFetch. This package embeds no API keys.
+> HUDOC are reached over WebFetch without keys; EU law (EUR-Lex) comes by WebFetch
+> through the CELLAR steps in `eu-legislation-rehberi.md`; Arthur MCP has no EU tool. This package embeds no API keys.
 
 ## Step 6 — Try it
 
