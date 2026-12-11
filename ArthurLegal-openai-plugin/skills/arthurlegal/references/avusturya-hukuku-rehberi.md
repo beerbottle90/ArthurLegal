@@ -1,12 +1,9 @@
 # Avusturya Hukuku — Kullanım Rehberi (RIS OGD API yöntemi)
 
-> ✅ **Bu yargı çevresi için artık custom MCP server VAR (v1.6.0):**
-> **Arthur MCP'nin `at_` araçları** (kurulumla gelir) → `../arthurlegal/references/at-ris-mcp-rehberi.md`. **Önce onu kullan** —
-> arama, atıf sözleşmesi ve statü disiplini orada hazırdır.
->
-> Bu dosya **web erişimi yedeğidir**: Arthur MCP yanıt vermezse kullanılır.
-> Yedek yol daha dar ve kırılgandır — buradan üretilen atıfa
-> **`(MCP kullanılmadı)`** kaydını düş.
+> ⛔ **10.12.2026'dan beri Arthur MCP'de Avusturya aracı yok** (araçlar kaldırıldı, T105, A150; dönüş şartı A137):
+> `../arthurlegal/references/at-ris-mcp-rehberi.md`. Bu dosya artık tek yoldur (web erişimi); buradan üretilen atıfa
+> **`(MCP kullanılmadı)`** kaydını düş. Metin yolu RIS OGD API'sidir (aşağıda); UYARI satırındaki adres avukatın tarayıcıda açacağı giriş sayfasıdır. Metin gelmezse
+> `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.ris.bka.gv.at/` satırını aynen yaz, metni model bilgisinden yazma.
 
 > **Erişim tipi:** web erişimi (GET) — auth yok, API anahtarı yok
 > **Durum:** ✅ **Mevzuat VE içtihat tek API'de**, tam metin araması çalışıyor
@@ -22,7 +19,7 @@
 | Kaynak | İçerik | Durum (30.08.2026) |
 |---|---|---|
 | **RIS OGD API v2.6** | Federal mevzuat + **OGH/VwGH/VfGH içtihadı** | ✅ 200 |
-| ris.bka.gv.at | Web arayüzü (aynı külliyat) | manuel |
+| `https://www.ris.bka.gv.at/` | Web arayüzü (aynı külliyat); UYARI satırındaki giriş sayfası | manuel |
 | EUR-Lex CELLAR | AB-türevli AT mevzuatı, DEU dilinde | ✅ |
 
 > ⚠️ **Sürüm tuzağı:** `v2.5` yolu **404** veriyor. **`v2.6` kullan.**

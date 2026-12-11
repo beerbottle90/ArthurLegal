@@ -47,9 +47,9 @@ BİRİNCİL (mevzuat, içtihat)  >  EMSAL (imzalı sözleşme)  >  DOKTRİN (aka
 | **ABD atıfı doğrulama (uydurma savunması)** | **CourtListener** | **ZORUNLU GEÇİŞ** | `abd-atif-dogrulama-rehberi.md` |
 | **TR kanun maddesi doğrulama (teslim öncesi, belge gövdesi dâhil)** | **Arthur MCP `tr_mevzuat_madde_getir`** | **ZORUNLU GEÇİŞ** | `mevzuat-mcp-rehberi.md` bölüm 9 |
 | **Karşı taraf kimliği (LEI, ana ortak)** | **GLEIF** | **TARAMA ÖN ADIMI** | `gleif-rehberi.md` |
-| UK mevzuatı (yapılandırılmış) | Arthur MCP (`uk_`) | BİRİNCİL | `uk-legislation-mcp-rehberi.md` |
-| AB tüzük/direktif/ABAD kimlikleme | Arthur MCP (`eu_`) | BİRİNCİL | `eurlex-cellar-rehberi.md` |
-| JP mevzuatı (as-of-date) | Arthur MCP (`jp_`) | BİRİNCİL | `japan-egov-api-rehberi.md` |
+| UK mevzuatı | legislation.gov.uk web erişimi (Arthur'da araç yok) | BİRİNCİL | `uk-legislation-rehberi.md` |
+| AB tüzük/direktif/ABAD kimlikleme | CELLAR üç adımı web erişimi (Arthur'da araç yok) | BİRİNCİL | `eurlex-cellar-rehberi.md` |
+| JP mevzuatı (as-of-date) | e-Gov API v2 web erişimi (Arthur'da araç yok) | BİRİNCİL | `japan-egov-api-rehberi.md` |
 | FR mevzuatı | DILA açık veri | BİRİNCİL | `france-dila-rehberi.md` |
 | AİHM kararı | HUDOC | BİRİNCİL | `echr-hudoc-rehberi.md` |
 | ABD şirket beyanı / imzalı sözleşme eki | SEC EDGAR | EMSAL | `edgar-rehberi.md` |
@@ -87,12 +87,12 @@ döndürmez.**
 | Arthur MCP (`tr_`) | Yabancı hukuk |
 
 Güney Afrika ve pek çok yabancı **birincil** kaynak için connector
-**yoktur** (Almanya için vardır: `de_norm_getir`, `de_gesetz_ara`). Bu durumda: "resmî metin çekilmedi" de, literatürü **şerh/yorum**
+**yoktur** (Almanya'da kanun maddesi için de araç yok; yol `germany-legislation-rehberi.md`). Bu durumda: "resmî metin çekilmedi" de, literatürü **şerh/yorum**
 olarak atıfla — resmî kaynağa bakılmış gibi **ima etme**.
 
-## 5. 🔒 Meslek sırrı sınırı: `az_`, `scholar_` ve `contracts_` araçları PUBLIC
+## 5. 🔒 Meslek sırrı sınırı: `scholar_` ve `contracts_` araçları PUBLIC
 
-Arthur MCP'nin `az_` (e-qanun), `scholar_` (LexScholar) ve `contracts_` (ResourceContracts)
+Arthur MCP'nin `scholar_` (LexScholar) ve `contracts_` (ResourceContracts)
 araçları **kamuya açık kaynak arama araçlarıdır.** **Avukatlık Kanunu m. 36** (sır saklama yükümlülüğü) ve
 `../arthurlegal/references/mesleki-sir-rehberi.md` bu araçlar bakımından da geçerlidir.
 Bunlara **gönderilmez**:

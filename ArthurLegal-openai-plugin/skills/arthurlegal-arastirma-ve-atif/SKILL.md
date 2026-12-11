@@ -18,7 +18,7 @@ Kullanıcının açık talimatı iş akışından önce gelir.
 | Karşı taraf kimliği | Unvan, LEI ve ortaklık zinciri, yaptırım taramasından önce. | `references/legal-research-karsi-taraf-kimlik.md` |
 | AB mevzuatı ve ABAD | AB belgeleri ve kararları EUR-Lex'ten, kimliğiyle. | `references/legal-research-ab-mevzuat.md` |
 | AİHM içtihadı | HUDOC'ta Avrupa İnsan Hakları Mahkemesi kararları. | `references/legal-research-echr-ictihat.md` |
-| Azerbaycan mevzuatı | e-qanun'dan resmî metin ve yürürlük durumu. | `references/legal-research-az-mevzuat.md` |
+| Azerbaycan mevzuatı | e-qanun.az'dan resmî metin; yürürlük durumunu doğrulamaz. | `references/legal-research-az-mevzuat.md` |
 | Alman hukuku | Federal mevzuat, yüksek mahkeme kararları ve yasama belgeleri. | `references/legal-research-alman-hukuku.md` |
 | Birleşik Krallık mevzuatı | Madde düzeyinde, yürürlük ve değişiklik zinciriyle. | `references/legal-research-uk-mevzuat.md` |
 | Fransız mevzuatı | Légifrance ve DILA açık verisinden. | `references/legal-research-fr-mevzuat.md` |

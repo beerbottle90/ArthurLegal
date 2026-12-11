@@ -131,7 +131,7 @@ Uyarılar, savunma tutanakları, performans kayıtları tutarlı bir hikâye anl
 
 ### 8. Yurt dışında çalışan işçi
 
-Uygulanacak hukuk: tarafların seçtiği hukuk, işçinin mutad işyeri hukukunun emredici asgari koruması saklı kalmak üzere (MÖHUK 5718 m. 27). Yabancı kural ezberden yazılmaz: AB `eu_search_eu_law(query="collective redundancies")`; İngiltere `uk_search_legislation`; Almanya `de_gesetz_ara`; Azerbaycan `az_search_acts(query="Əmək Məcəlləsi", types=[107])`. Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+Uygulanacak hukuk: tarafların seçtiği hukuk, işçinin mutad işyeri hukukunun emredici asgari koruması saklı kalmak üzere (MÖHUK 5718 m. 27). Yabancı kural ezberden yazılmaz: AB toplu işten çıkarma düzenlemesi, CELEX numarasını EUR-Lex'te doğrula, metin CELLAR üç adımı (`eurlex-cellar-rehberi.md`); İngiltere legislation.gov.uk WebFetch (`uk-legislation-rehberi.md`); Almanya gesetze-im-internet.de, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`); Azerbaycan Əmək Məcəlləsi, e-qanun.az WebFetch (`azerbaycan-hukuk-rehberi.md`; statü doğrulanmaz). Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
 ### 9. Arthur MCP (`tr_`)
 
@@ -234,7 +234,7 @@ Profilin `## Outputs` bölümündeki sonraki adımlar karar ağacıyla bitir; da
 > dondurmez. Dar sorgu; iptal olursa ayni sorguyu tekrarlama, bol ve hangi kismin
 > kapsanmadigini soyle.
 >
-> **Gizlilik:** az_, scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
+> **Gizlilik:** scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
 > pozisyonu veya kisisel veri **gonderilmez**.
 
 | Ihtiyac | Kaynak skill |

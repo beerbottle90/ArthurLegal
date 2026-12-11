@@ -1,6 +1,6 @@
 # Polonya Hukuku — Kullanım Rehberi (Sejm ELI API yöntemi)
 
-> ⛔ **09.12.2026'dan beri Arthur MCP'de Polonya aracı yok** (`pl_` araçları kaldırıldı, T099):
+> ⛔ **09.12.2026'dan beri Arthur MCP'de Polonya aracı yok** (Polonya araçları kaldırıldı, T099):
 > `../arthurlegal/references/pl-sejm-mcp-rehberi.md`. Bu dosya artık tek yoldur (web erişimi); buradan üretilen atıfa
 > **`(MCP kullanılmadı)`** kaydını düş. 09.12.2026 canlı yoklamasında Sejm API'si bazı isteklere güvenlik duvarı
 > cevabı verdi: metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://isap.sejm.gov.pl/` satırını

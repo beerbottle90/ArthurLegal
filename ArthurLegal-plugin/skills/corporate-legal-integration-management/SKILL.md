@@ -183,7 +183,7 @@ Ana başlatmadan ayrı çalışır; sözleşme listesi değiştikçe yeniden ça
 | `silent` | Devir hükmü yok — sonuç yapıya bağlı (aşağıya bak); avukat incelemesine işaretle | 2 |
 | `not_reviewed` | Devir klozu okunamadı/bulunamadı | Elle inceleme |
 
-**`silent` sözleşmede Türk hukuku varsayılanı (sözleşme Türk hukukuna tabiyse):** alacak, kanun, sözleşme ya da işin niteliği engel olmadıkça borçlunun rızası aranmadan devredilebilir (TBK m. 183) — ama sözleşmenin, yani taraf sıfatının devri karşı tarafın katılımını ya da önceden izni/sonradan onayını gerektirir (TBK m. 205). Bu yüzden malvarlığı devrinde sessiz sözleşme de onay ister. Pay devrinde taraf değişmez, devir gerekmez. Birleşmede tescille külli halefiyet doğar (TTK m. 153/1); sözleşmedeki devir yasağının buna uygulanması **tartışmalı**. Yabancı hukuka tabi sözleşmede varsayılanı araçla çek (`uk_`, `de_`, `eu_` …) ya da yerel avukata işaretle. Özel rejimler: kira (TBK m. 323), kamu ihale sözleşmesi (4735 m. 16 — izinsiz devirde fesih).
+**`silent` sözleşmede Türk hukuku varsayılanı (sözleşme Türk hukukuna tabiyse):** alacak, kanun, sözleşme ya da işin niteliği engel olmadıkça borçlunun rızası aranmadan devredilebilir (TBK m. 183) — ama sözleşmenin, yani taraf sıfatının devri karşı tarafın katılımını ya da önceden izni/sonradan onayını gerektirir (TBK m. 205). Bu yüzden malvarlığı devrinde sessiz sözleşme de onay ister. Pay devrinde taraf değişmez, devir gerekmez. Birleşmede tescille külli halefiyet doğar (TTK m. 153/1); sözleşmedeki devir yasağının buna uygulanması **tartışmalı**. Yabancı hukuka tabi sözleşmede varsayılanı kaynaktan çek (Birleşik Krallık legislation.gov.uk, Almanya gesetze-im-internet.de, AB CELLAR …) ya da yerel avukata işaretle. Özel rejimler: kira (TBK m. 323), kamu ihale sözleşmesi (4735 m. 16 — izinsiz devirde fesih).
 
 Sözleşmenin Gerekli Onaylar ekindeki sözleşmeler mekanizmadan bağımsız katman 1'dir.
 
@@ -309,7 +309,7 @@ CLAUDE.md `## Outputs`'taki sonraki adımlar karar ağacıyla bitir; dalları bu
 > dondurmez. Dar sorgu; iptal olursa ayni sorguyu tekrarlama, bol ve hangi kismin
 > kapsanmadigini soyle.
 >
-> **Gizlilik:** az_, scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
+> **Gizlilik:** scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
 > pozisyonu veya kisisel veri **gonderilmez**.
 
 | Ihtiyac | Kaynak skill |

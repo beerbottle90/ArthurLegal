@@ -21,7 +21,7 @@ Eklenti ayarında `## Matter workspaces` → `Enabled` `✗` ise bu paragrafı a
 
 ## Yargı çevresi varsayımı ve kaynak disiplini
 
-Otomatik yenileme, fiyat, veri taşınabilirliği ve alt işleyen kuralları yargı çevresine duyarlıdır. Bu inceleme eklenti ayarındaki pozisyonları ve Türk hukukunu esas alır. Sözleşme başka bir hukuku seçmişse ya da kullanıcılar AB'deyse işaretle; analiz olduğu gibi aktarılamaz → `/arthurlegal:commercial-legal-governing-law-review` (AB: `eu_search_eu_law`; İngiltere: `uk_search_legislation`; Almanya: `de_gesetz_ara`).
+Otomatik yenileme, fiyat, veri taşınabilirliği ve alt işleyen kuralları yargı çevresine duyarlıdır. Bu inceleme eklenti ayarındaki pozisyonları ve Türk hukukunu esas alır. Sözleşme başka bir hukuku seçmişse ya da kullanıcılar AB'deyse işaretle; analiz olduğu gibi aktarılamaz → `/arthurlegal:commercial-legal-governing-law-review` (AB: CELLAR üç adımı; İngiltere: legislation.gov.uk WebFetch; Almanya: gesetze-im-internet.de ya da dejure.org).
 
 - **Sessiz tamamlama yok.** Araç bir emredici kural için az sonuç dönerse dur: "[araç] [N] sonuç döndü; kapsam ince. Seçenekler: (1) sorguyu genişlet, (2) başka araç, (3) web — `[web — doğrula]` etiketiyle, (4) burada dur ve avukat teyidine işaretle." Düşük güvenli kaynağı kabul kararını avukat verir.
 - **Kaynak etiketi:** `[Arthur TR — 6098 m. X — GG.AA.YYYY]`, yabancı araç için `[Arthur UK/DE/EU — … — GG.AA.YYYY]`, `[web — doğrula]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`. Etiketleri silme ya da birleştirme.
@@ -100,11 +100,11 @@ SaaS müzakeresinin en hızlı değişen başlığı; tek satırlık "var mı" k
 
 1. **Açık izin.** Müşteri verisi / içeriği / kullanım verisi YZ eğitimi, model geliştirme için kullanılabiliyor mu? Alım tarafında genelde HAYIR (müşteri sağlayıcının ürününü sübvanse eder, rekabete duyarlı bilgi sızabilir). Satış tarafında gelir, kötüye kullanımda itibar riski.
 2. **Politika yoluyla örtülü izin.** Sözleşme sağlayıcının gizlilik politikasını ya da kullanım koşullarını "güncellendiği şekliyle" mi içeriyor? Tek yanlı güncelleme yoluyla eğitim hakkı eklenebiliyor mu? Matbu koşulda bu yetki yazılmamış sayılır (TBK m. 24), ama kayda güvenme; açık yasak iste. "Hizmet geliştirme", "analitik" gibi torba ifadelere ve log/telemetriyi müşteri verisi tanımından çıkaran "kullanım verisi" tanımlarına bak.
-3. **Anonimleştirme standardı.** "Anonim" tanımsızsa zayıftır; KVKK m. 3/1-b ölçütüne bağla. AB bağlantısı varsa GDPR ölçütünü araçla çek (`eu_get_document_text(celex="32016R0679")`, gerekçe 26). Geri döndürülebilir mi?
+3. **Anonimleştirme standardı.** "Anonim" tanımsızsa zayıftır; KVKK m. 3/1-b ölçütüne bağla. AB bağlantısı varsa GDPR ölçütünü çek (CELEX `32016R0679`, gerekçe 26; CELLAR üç adımı, `eurlex-cellar-rehberi.md`). Geri döndürülebilir mi?
 4. **Rekabet açısından bulaşma.** Sağlayıcı rakiplerinize de hizmet veriyor mu? Verinizle eğitilen model rakibin çıktısına sızabilir; emanet iş ürününden yetkisiz yararlanma ve sır ifşası TTK m. 55/1-c,d tabanıdır ama sözleşmesel izolasyon taahhüdü iste.
 5. **Vazgeçme (opt-out) kapsamı ve kalıcılığı.** Tüm YZ kullanımlarını mı kapsıyor, yenilemelerden ve koşul güncellemelerinden sonra sürüyor mu, kullanıcı mı kurum mu düzeyinde? Varsayılan açık mı kapalı mı — sözleşmede yazılı mı?
 6. **Çıktı sahipliği.** Ürün YZ çıktısı üretiyorsa çıktı kimin, sağlayıcı çıktıyı eğitim örneği olarak kullanabilir mi? YZ çıktısının FSEK anlamında eser sayılıp sayılmadığı **tartışmalı**; hakları sözleşmeyle açıkça düzenle. Üçüncü taraf YZ alt işleyenleri (büyük dil modeli sağlayıcıları) alt işleyen listesinde görünür.
-7. **Düzenleyici zincir.** Sağlayıcının veriyi YZ için kullanması sizin için düzenleyici risk doğuruyor mu? Türkiye'de amaç dışı işleme ve aktarım → `/arthurlegal:privacy-legal-use-case-triage`; AB bağlantısı varsa YZ Tüzüğü yükümlülükleri araçla çekilir (`eu_search_eu_law(query="Regulation (EU) 2024/1689 artificial intelligence")`); sektörel kurum kararları için `tr_kurum_karari_ara`.
+7. **Düzenleyici zincir.** Sağlayıcının veriyi YZ için kullanması sizin için düzenleyici risk doğuruyor mu? Türkiye'de amaç dışı işleme ve aktarım → `/arthurlegal:privacy-legal-use-case-triage`; AB bağlantısı varsa YZ Tüzüğü yükümlülükleri çekilir (CELEX `32024R1689`, CELLAR üç adımı); sektörel kurum kararları için `tr_kurum_karari_ara`.
 
 Sözleşme yedisinde de sessizse bu da bulgudur: "Sözleşme YZ/ML eğitim hakları konusunda sessiz — açık yasak ya da yedi boyuta bağlı tanımlı istisna isteyin."
 
@@ -231,7 +231,7 @@ Profilin `## Outputs` bölümündeki sonraki adımlar karar ağacıyla bitir; da
 > dondurmez. Dar sorgu; iptal olursa ayni sorguyu tekrarlama, bol ve hangi kismin
 > kapsanmadigini soyle.
 >
-> **Gizlilik:** az_, scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
+> **Gizlilik:** scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
 > pozisyonu veya kisisel veri **gonderilmez**.
 
 | Ihtiyac | Kaynak skill |

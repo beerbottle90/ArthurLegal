@@ -1,14 +1,14 @@
 ---
 name: legal-research-az-mevzuat
 description: >
-  Azerbaycan mevzuati arastirmasi - e-qanun MCP (resmi api.e-qanun.az, Adalet
-  Bakanligi). BIRINCIL kaynak. Akt arar, yururluk statusunu (Quvvededir /
-  Legv olunmus) dogrular, madde metnini okur. Yalniz mevzuat; AZ ictihadi
-  bu araclarda yok.
+  Azerbaycan mevzuati arastirmasi - e-qanun.az WebFetch (Adalet Bakanligi
+  resmi portali). Arthur'da Azerbaycan araci yok (10.12.2026). Akt arar, madde
+  metnini okur; yururluk statusu bu yolda dogrulanmaz. Yalniz mevzuat; AZ
+  ictihadi e-qanun.az'da yok.
 user-invocable: true
 ---
 
-# Azerbaycan Mevzuatı Araştırması (e-qanun MCP)
+# Azerbaycan Mevzuatı Araştırması (e-qanun.az WebFetch)
 
 ## Ne zaman kullanılır
 
@@ -19,13 +19,13 @@ user-invocable: true
   fiyatlandırması, JV), Azerbaycan'da istihdam edilen personel için iş hukuku,
   ortak girişim yapısı, Türk müvekkil ile Azerbaycanlı taraf arasındaki
   sözleşmelerde uygulanacak hukuk seçimi.
-- Kullanıcının (veya bir belgenin) dayandığı bir aktın **hâlâ yürürlükte
-  olduğunu doğrulamak.**
+- Kullanıcının (veya bir belgenin) dayandığı aktın metnini bulmak. Yürürlük durumu bu yolda
+  **doğrulanmaz**; statü kullanıcıdan teyit istenir.
 - Taslak veya görüş öncesi bir maddenin **gerçek lafzını okumak.**
 
 ## Ne zaman kullanılmaz
 
-- **AZ içtihadı** → Anayasa Mahkemesi kararları bu API'de **YOK**.
+- **AZ içtihadı** → Anayasa Mahkemesi kararları e-qanun.az'da **YOK**.
   `azerbaycan-hukuk-rehberi.md` (constcourt.gov.az, CODICES).
 - TR mevzuat / içtihat → Arthur MCP (`tr_`).
 - AZ hukuku üzerine akademik şerh → `/arthurlegal:legal-research-karsilastirmali-doktrin`
@@ -33,34 +33,20 @@ user-invocable: true
 - İmzalı sözleşme emsali (PSA/JOA şartları) → `/arthurlegal:legal-research-sozlesme-emsali`.
 - Yaptırım / taraf taraması → resmî yaptırım listeleri (`yaptirim-tarama-rehberi.md`).
 
-## Araçlar (6)
+## Yol: e-qanun.az WebFetch (Arthur'da Azerbaycan aracı yok)
 
-| Araç | Ne yapar |
-|---|---|
-| `az_search_acts(query, scope, status, exact, start, length)` | `scope=title` başlıkta, `scope=text` tam metinde (geniş, yavaş); `status` = `in_force` / `cancelled` / `all` |
-| `az_count_acts(...)` | Yalnız sayı — konuyu ucuza boyutla |
-| `az_get_act(act_id)` | Künye, kabul/yürürlük tarihleri, tür, **STATÜ**, `htmlUrl` |
-| `az_get_act_fulltext(act_id, offset, max_chars)` | Temiz metin, karakterle sayfalanır |
-| `az_list_types()` / `az_list_sections()` | Akt türü taksonomisi, üst düzey bölümler |
+Arthur MCP'deki Azerbaycan araçları 10.12.2026'da kaldırıldı (T105, A150; dönüş şartı A137). Yol
+`${CLAUDE_PLUGIN_ROOT}/references/azerbaycan-hukuk-rehberi.md` bölüm 1'dedir:
 
-## Yöntem — statü doğrulaması opsiyonel DEĞİL
+1. Belge kimliği biliniyorsa `https://e-qanun.az/framework/{id}` WebFetch ile okunur.
+2. Kimlik bilinmiyorsa arama sayfası WebFetch ile çekilir (`https://e-qanun.az/framework?tip=0&number={kanun_numarasi}`)
+   ve dönen listeden kimlik alınır; kimlik tahminle kurulmaz.
+3. **Fiilen okuduğun maddeyi alıntıla.** Başlıktan parafraz yapma.
+4. Metin gelmezse şu satırı aynen yaz: `UYARI: veri çekilemedi, teyidiniz gerekli: https://e-qanun.az/`
 
-1. `az_search_acts(query, scope="title", status="in_force")` ile ara. Başlık araması
-   zayıf dönerse `scope="text"`e genişlet. Kanun ya da mecelle ararken `types=[107]` (Məcəllələr)
-   ya da `types=[30]` (Qanunlar) ver; süzgeçsiz aramada değişiklik aktları öne çıkar.
-2. Dönen `id` ile **`az_get_act(id)`** çağır ve `statusName` oku:
-   - **`Qüvvədədir`** → yürürlükte.
-   - **`Ləğv olunmuş`** → **yürürlükten kalkmış — DAYANAK YAPMA.** Ardıl aktı ara.
-   - Yürürlük tarihini de kontrol et: bir akt yürürlükte olup **henüz
-     uygulanabilir olmayabilir**.
-3. Ancak bundan sonra `az_get_act_fulltext(id)`. Mecelleler büyüktür (Mülki Məcəllə
-   ~1,96M karakter) → `offset` ile sayfala, hepsini birden çekme.
-4. **Fiilen okuduğun maddeyi alıntıla.** Başlıktan parafraz yapma.
-
-> **Bu skill'in var olma sebebi tek bir hatadır: yürürlükten kalkmış bir aktı
-> yürürlükteymiş gibi göstermek.** `az_search_acts` sonuçları `statusName` taşır ve varsayılan
-> `status="in_force"` mülga aktları dışarıda bırakır (tarihsel araştırmada `status="all"`); statüyü ve
-> tarihleri yine de `az_get_act` ile teyit et.
+> **Statü doğrulanmaz.** Bu yol yürürlük durumunu (`Qüvvədədir` / `Ləğv olunmuş`) yapılandırılmış olarak
+> vermez. Atıfta `statü doğrulanmadı` yazılır ve sonuç yürürlükteymiş gibi sunulmaz; yürürlükten kalkmış
+> bir aktı yürürlükteymiş gibi göstermek bu skill'in önlemek istediği hatadır.
 
 ## Dil
 
@@ -72,32 +58,30 @@ klavye girişi genellikle eşleşir (`emek` → `Əmək`) ama gerçek terimi ter
 
 ## Grounding ve sınırlar
 
-- Aracın döndürmediği bir AZ kuralını **söyleme** → `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>`.
-- **`Ləğv olunmuş` bir aktı asla güncel hukuk gibi sunma**; statüyü **asla
+- Bu sohbette çekilmeyen bir AZ kuralını **söyleme** → `UYARI: veri çekilemedi, teyidiniz gerekli: https://e-qanun.az/`.
+- Statü doğrulanmadıysa aktı **güncel hukuk gibi sunma**; `statü doğrulanmadı` kaydını **asla
   atlama**.
 - Azerbaycanca metni Türkçe çevirisiyle birlikte ver; çevirinin **sana ait,
   resmî olmadığını** işaretle. Kritik metinde `[review]`.
 - **Kapsam dürüstlüğü:** cevap gerçekte mahkemelerin uygulamasına dayanıyorsa
   "içtihat kontrol edilmedi" de ve Anayasa Mahkemesi yollarına işaret et.
-- MCP erişilemezse `azerbaycan-hukuk-rehberi.md` WebFetch yedeğine düş — ama o
-  yolda **statü doğrulanmamıştır**, bunu yaz.
-- Bu araca müvekkil bilgisi, dosya özeti veya gizli taslak **gönderme**
+- Arama adresine müvekkil bilgisi, dosya özeti veya gizli taslak **yazma**
   (Av. K. m. 36).
 - Çıktı avukat incelemesi öncesi **taslaktır**.
 
 ## Atıf
 
 ```
-[AZ Mevzuat — e-qanun MCP — {belge adı} — id:{id} — {statü} — GG.AA.YYYY]
+[AZ Mevzuat, e-qanun.az WebFetch, statü doğrulanmadı, {belge adı}, GG.AA.YYYY]
 ```
 
-Statü **atıfın içindedir** — okuyucu yeniden kontrol etmeden görebilmeli.
+`statü doğrulanmadı` **atıfın içindedir**: okuyucu yeniden kontrol etmeden görebilmeli.
 
 ## Çıktı
 
 - **Konu**
 - **Kısa Cevap**
-- **Dayanak** — akt adı, id, **statü**, yürürlük tarihi, ilgili madde
+- **Dayanak** — akt adı, id, `statü doğrulanmadı`, ilgili madde
 - **Analiz**
 - **Riskler** (🔴🟠🟡🟢)
 - **Kapsam Notu** — mevzuat kontrol edildi; içtihat kontrol edilmediyse belirt
@@ -107,8 +91,7 @@ Statü **atıfın içindedir** — okuyucu yeniden kontrol etmeden görebilmeli.
 
 ## Entegrasyon
 
-- Rehber: `${CLAUDE_PLUGIN_ROOT}/references/eqanun-mcp-rehberi.md`; içtihat/EN kaynaklar için
-  `${CLAUDE_PLUGIN_ROOT}/references/azerbaycan-hukuk-rehberi.md`.
+- Rehber: `${CLAUDE_PLUGIN_ROOT}/references/azerbaycan-hukuk-rehberi.md` (mevzuat WebFetch yolu, içtihat, EN kaynaklar).
 - Besleyen skill'ler: `commercial-legal:governing-law-review`,
   `corporate-legal` (JV yapısı), `energy-finance:jv-agreement-review`,
   `tax-legal:transfer-pricing-review`, `employment-legal` (AZ personel),

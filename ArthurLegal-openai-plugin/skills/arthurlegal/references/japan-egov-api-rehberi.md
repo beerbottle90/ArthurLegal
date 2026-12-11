@@ -1,7 +1,8 @@
 # Japonya e-Gov 法令API v2 — Kullanım Rehberi (web erişimi yöntemi)
 
-> **Birincil yol Arthur MCP `jp_` araçlarıdır** (bu rehberin sonundaki bölüm);
-> aşağıdaki web erişimi prosedürü yedek rotadır ve API'nin şemasını belgeler.
+> ⛔ **10.12.2026'dan beri Arthur MCP'de Japonya aracı yok** (araçlar kaldırıldı, T105, A150; dönüş şartı A137).
+> Aşağıdaki web erişimi prosedürü tek yoldur ve API'nin şemasını belgeler; metin gelmezse
+> `UYARI: veri çekilemedi, teyidiniz gerekli: https://laws.e-gov.go.jp/` satırını aynen yaz.
 >
 > **Durum:** ✅ Açık erişim — **API anahtarı gerekmez**, kayıt gerekmez
 > (13.08.2026'da canlı teyit edildi; auth modeli entegrasyon öncesi yeniden
@@ -197,35 +198,17 @@ gayriresmîlik beyanı kaynağından doğrulandı.*
 
 ---
 
-## Arthur MCP — `jp_` araçları
-
-| Alan | Değer |
-|------|-------|
-| **MCP endpoint** | `https://arthurlegal-mcp.fly.dev/mcp` — Arthur MCP (Türkiye ve diğer yargı çevreleri tek uçta; güncel liste için `status`) |
-| **Araç öneki** | `jp_` |
-| **Auth** | **Yok** |
-
-| Araç | Ne yapar |
-|---|---|
-| `jp_search_laws` | Tam metin anahtar kelime araması, kanuna göre gruplanmış |
-| `jp_list_laws` | Mevzuat listesi + künye ve yürürlük statüsü |
-| `jp_get_law` | `law_id` ile künye + yürürlük statüsü |
-| `jp_get_law_text` | Konsolide tam metin, karakterle sayfalanır |
-| `jp_get_article` | Tek madde — `"331"` = 第三百三十一条, `"331_2"` = 第三百三十一条の二 |
+## API yanıtını okurken (Arthur MCP'de Japonya aracı yok, 10.12.2026)
 
 > ⚠️ **Bir alan adının tersini söyler.** `remain_in_force` **yürürlükte** demek
 > değildir; 残存効力'dir — *ilga edilmiş* bir kanunun geçiş hükümleriyle
 > artakalan etkisi. Yürürlükteki kanunlar `False` taşır. Adına güvenmek tüm
 > canlı külliyatı ilga edilmiş gösterir. Yürürlük `current_revision_status`
-> (CurrentEnforced) + `repeal_status` ("None") üzerinden **hesaplanır** ve iki
-> girdi de yanıtta verilir; muhakemeyi kontrol edebilirsin.
+> (CurrentEnforced) + `repeal_status` ("None") üzerinden **hesaplanır**; iki
+> girdiyi de yanıttan oku ve atıfta yaz.
 
-> ⚠️ **Sayfa boyutu cümle sayar, kanun değil.** `max_sentences=3` tek bir
-> kanunun içinde üç cümle getirebilir. Kanun çeşitliliği için değeri yükselt;
-> yanıt `statutes_on_this_page` ve `sentence_count`'u ayrı ayrı raporlar.
-
-> ⚠️ **`as_of` tabanı 2017-04-01.** Daha erken bir tarih reddedilir; araç bunu
-> söyler, sessizce güncel metne düşmez.
+> ⚠️ **`asof` tabanı 2017-04-01.** Daha erken bir tarih için güncel metne sessizce
+> düşme; tarihli metnin alınamadığını söyle.
 
 > ⚠️ **İçtihat yoktur.** Japon mahkeme kararları e-Gov'da bulunmaz. Cevap
 > mahkeme uygulamasına dayanıyorsa "içtihat kontrol edilmedi" de.

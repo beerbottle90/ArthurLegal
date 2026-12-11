@@ -92,7 +92,7 @@ kısıtlarının aşılabileceğini ayrıca sayar.
 
 ### 3. Hukuki tarama
 
-Aşağıdaki madde haritası 07.10.2026'da `tr_mevzuat_madde_getir` ve `eu_get_document_text` ile çekildi;
+Aşağıdaki madde haritası 07.10.2026'da `tr_mevzuat_madde_getir` ve o tarihteki Arthur AB aracıyla çekildi (AB aracı T105'te kaldırıldı; AB maddelerini artık CELLAR üç adımıyla çek, `eurlex-cellar-rehberi.md`);
 yalnız hangi maddenin çekileceğini gösterir. Nota yazmadan önce her maddeyi o sohbette yeniden çek ve
 sistem talimatındaki madde doğrulama kapısından geçir.
 
@@ -248,7 +248,7 @@ Kullanıcı isterse aynı içerik xlsx kontrol listesi olarak verilir:
 > dondurmez. Dar sorgu; iptal olursa ayni sorguyu tekrarlama, bol ve hangi kismin
 > kapsanmadigini soyle.
 >
-> **Gizlilik:** az_, scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
+> **Gizlilik:** scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
 > pozisyonu veya kisisel veri **gonderilmez**.
 
 | Ihtiyac | Kaynak skill |

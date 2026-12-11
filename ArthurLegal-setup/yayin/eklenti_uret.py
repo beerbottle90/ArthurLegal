@@ -108,8 +108,8 @@ SIMGE = ".claude-plugin/icon.png"
 # değişip kalıp tutmazsa üretim durur (eski metin sessizce eklentiye girmesin).
 _BAGLIYSA = "yalnız kullanıcının Claude hesabında zaten bağlıysa kullanılır; eklenti bu bağlantıyı kurmaz ve adres vermez."
 # Kendi bağlayıcımızın sunduğu dokuz kaynağın rehberi üç yolu sayar; claude.ai Projects yolu eklentide yoktur.
-_KENDI_KAYNAK = ("at-ris-mcp", "de-eli-mcp", "eqanun-mcp", "es-boe-mcp", "fi-finlex-mcp", "ie-statutebook-mcp",
-                 "lex-scholar", "nl-rechtspraak-mcp", "resourcecontracts")
+_KENDI_KAYNAK = ("de-eli-mcp", "ie-statutebook-mcp",
+                 "lex-scholar", "resourcecontracts")
 _PROJECTS_YOLU = (re.escape(", claude.ai Projelerinde KURULUM Adım 4'teki Arthur MCP bağlayıcısından."), ".")
 REHBER_DIZIN_UYARLAMALARI: Dict[str, List[Tuple[str, str]]] = {
     "courtlistener-rehberi.md": [

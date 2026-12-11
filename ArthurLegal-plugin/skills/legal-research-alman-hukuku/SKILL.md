@@ -1,9 +1,9 @@
 ---
 name: legal-research-alman-hukuku
 description: >
-  Alman mevzuati, ictihadi ve yasama gerekcelerini de-eli MCP uzerinden okur.
-  Dort ust kaynak tek uc: NeuRIS (federal mevzuat), rechtsprechung-im-internet
-  (yedi federal mahkeme, tam), Open Legal Data (16 eyalet), Bundestag DIP.
+  Alman mevzuati, ictihadi ve yasama gerekcelerini de-eli MCP uzerinden okur:
+  NeuRIS (federal mevzuat ve federal mahkeme ictihadi), Open Legal Data (16 eyalet),
+  Bundestag DIP. Kanun maddesi gesetze-im-internet.de WebFetch, baglanmazsa dejure.org.
 user-invocable: true
 ---
 
@@ -26,24 +26,23 @@ user-invocable: true
   Bu araç birincil kaynak verir, şerh vermez.
 - Başka bir yargı çevresinin hukuku için.
 
-## Araçlar (17)
+## Araçlar (13)
 
-**Kanun maddesi (gesetze-im-internet.de):** `de_gesetz_ara` · `de_norm_getir`
+**Kanun maddesi:** Arthur aracı yok (10.12.2026); yol aşağıda, Yöntem 2.
 **Mevzuat (NeuRIS):** `de_search` · `de_get_act` · `de_get_text` · `de_list_publishers` ·
 `de_recent_changes`
-**İçtihat (yedi federal mahkeme, TAM):** `de_rii_case_search` · `de_rii_get_case_text`
-**İçtihat (NeuRIS beta dilimi):** `de_case_search` · `de_get_decision` · `de_get_decision_text`
+**İçtihat (federal mahkemeler, NeuRIS beta dilimi):** `de_case_search` · `de_get_decision` · `de_get_decision_text`
 **İçtihat (eyaletler + tam metin):** `de_oldp_case_search` · `de_oldp_get_case`
 **Parlamento:** `de_dip_search` · `de_dip_get_document`
 **Kapsam:** `de_coverage`
 
 ## Yöntem
 
-1. **İçtihatta önce `de_rii_*`.** Yedi federal mahkeme için RII resmî ve tamdır;
-   NeuRIS içtihadı beta bir örneklemdir. Eyalet mahkemesi veya tam metin taraması
-   gerekiyorsa `de_oldp_*`.
-2. **Mevzuatta** madde metni için `de_gesetz_ara` (kısaltma bilinmiyorsa) → `de_norm_getir(kanun="BGB", norm="823")`;
-   künye ve ELI için `de_search` → `de_get_act` → `de_get_text` (NeuRIS beta; BGB, HGB, ZPO gibi temel
+1. **İçtihatta** federal mahkemeler için `de_case_search` (NeuRIS; beta dilimdir, bulunmaması yokluk
+   kanıtı değildir). Eyalet mahkemesi veya tam metin taraması gerekiyorsa `de_oldp_*`.
+2. **Mevzuatta** madde metni için önce `https://www.gesetze-im-internet.de/{kısaltma}/__{paragraf}.html` WebFetch; site bağlanmazsa zorunlu
+   yedek `https://dejure.org/gesetze/{KISALTMA}/{paragraf}.html` (atıfta dejure); ikisi de gelmezse
+   `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.gesetze-im-internet.de/`. Atıfta metnin geldiği site yazılır. Künye ve ELI için `de_search` → `de_get_act` → `de_get_text` (NeuRIS beta; BGB, HGB, ZPO gibi temel
    kanunlar orada yoktur). Boş sonuçta `de_coverage`.
 3. Yürürlük tarihi tartışmalıysa `de_recent_changes` ile değişiklik zincirini gör.
 4. Gerekçe gerekiyorsa `de_dip_search` ile Drucksache'yi bul.
@@ -65,9 +64,10 @@ teyit et. Yeniden yayımlanan alıntıda atıf + aynı lisansla paylaşım yük�
 
 ```
 [Alman Mevzuatı — de-eli MCP — {human_readable_citation} — {eli_uri} — GG.AA.YYYY]
+[DE Mevzuat, {kanun}, {paragraf}, gesetze-im-internet.de ya da dejure.org, GG.AA.YYYY]
 [Alman İçtihadı — de-eli MCP — {mahkeme} — {ECLI} — GG.AA.YYYY]
 ```
 
 ## Bilgi tabanı
 
-`de-eli-mcp-rehberi.md` · `germany-legislation-rehberi.md` (WebFetch yedeği)
+`de-eli-mcp-rehberi.md` · `germany-legislation-rehberi.md` (kanun maddesi WebFetch yolu)
