@@ -28,7 +28,10 @@ import ed25519  # noqa: E402
 TEST_TOHUM = bytes(range(32))
 KASA_TOHUM = bytes(range(32, 64))
 YABANCI_TOHUM = bytes(range(64, 96))
-ENV = {**os.environ, "PYTHONIOENCODING": "utf-8", "ARTHURLEGAL_GUNCELLEME": "0", "AL_BILDIRIM": "0"}
+# ARTHURLEGAL_SAYIM=0: alt süreçteki güncelleyici ve sunucu arthurlegal.ai'ye kullanım sayımı göndermez (T107;
+# sayımın kendisi test_kullanim_sayimi.py'de sahte uçla sınanır).
+ENV = {**os.environ, "PYTHONIOENCODING": "utf-8", "ARTHURLEGAL_GUNCELLEME": "0", "AL_BILDIRIM": "0",
+       "ARTHURLEGAL_SAYIM": "0"}
 ENV.pop("ARTHURLEGAL_KOK", None)
 MACOS = sys.platform == "darwin"
 # Windows kısayolları (.lnk), Başlat menüsü ve %APPDATA% yapılandırmaları; macOS karşılıkları MacKurulumTesti'nde.
@@ -1565,7 +1568,9 @@ class YayimlamaTesti(unittest.TestCase):
 
 
 class GuncelleyiciTesti(unittest.TestCase):
-    def hazirla(self, t: Path, kurcala=None, tohum=TEST_TOHUM, anahtarlar=None, eski_uyap=False, yeni_uyap=False):
+    def hazirla(self, t: Path, kurcala=None, tohum=TEST_TOHUM, anahtarlar=None, eski_uyap=False, yeni_uyap=False,
+                ayar_ek=None, env=None):
+        """ayar_ek ayar.json'a eklenir, env alt sürecin ortamıdır (T107 sayım testleri: test_kullanim_sayimi)."""
         yayin = t / "yayin"
         yayin.mkdir()
         paket_yaz(t / "yeni", "0.0.2")
@@ -1602,8 +1607,11 @@ class GuncelleyiciTesti(unittest.TestCase):
             (uyap / "araclar").mkdir(parents=True)
             (uyap / "server.py").write_text("# eski", encoding="utf-8")
             (uyap / "araclar" / "tarayici_uyap.ps1").write_text("", encoding="utf-8")
+        if ayar_ek:
+            ayar = json.loads((t / "kok" / "ayar.json").read_text(encoding="utf-8"))
+            (t / "kok" / "ayar.json").write_text(json.dumps({**ayar, **ayar_ek}), encoding="utf-8")
         r = subprocess.run([sys.executable, "-B", str(t / "kok" / "bin" / "al.py"), "guncelle", "--mask-yok"],
-                           env=ENV, capture_output=True, text=True, encoding="utf-8", timeout=120)
+                           env=env or ENV, capture_output=True, text=True, encoding="utf-8", timeout=120)
         aktif = (t / "kok" / "aktif.txt").read_text(encoding="utf-8") if (t / "kok" / "aktif.txt").exists() else ""
         return r, aktif
 
