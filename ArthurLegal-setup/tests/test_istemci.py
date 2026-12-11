@@ -215,14 +215,11 @@ class BuroSimgesiTesti(unittest.TestCase):
         self.assertIn('<html lang="az">', az)
         self.assertIn('<a href="baslangic-az.html" lang="az" aria-current="page"><svg', az)
         self.assertIn("<i data-os=\"windows\">Örnek Büro Asistanı · Tapu</i>", az)
-        self.assertIn("Təlimatı kopyala", az)
         self.assertIn("<b>Always allow</b>", az, "Claude Desktop'un menüleri çevrilmez")
         self.assertNotIn("{{", az)
-        self.assertIn("You are the Arthur Law Firm assistant.", en, "İngilizce ön yükleme talimatı")
         self.assertNotIn("{{", en)
-        # Azerbaycanca sayfa: kaldırma uygulamasının adı Azerbaycanca; Claude'a verilen talimat Türkçe kalır.
+        # Azerbaycanca sayfa: kaldırma uygulamasının adı Azerbaycanca.
         self.assertIn("<i>Örnek Büro Asistanı - Sil</i>", az)
-        self.assertIn("Sen Arthur Hukuk Bürosu (Law Firm) asistanısın.", az)
         self.derle.rehber_yaz(self.kok, "", icerik)
         sayfa = (self.kok / "rehber" / "baslangic.html").read_text(encoding="utf-8")
         self.assertIn("<title>Arthur Başlangıç</title>", sayfa)
@@ -2229,23 +2226,22 @@ class ModulTesti(unittest.TestCase):
             ortak.MAC, ortak.subprocess.run = eski
         self.assertIn(ortak.sistem_dili(), ortak.DILLER)
 
-    def test_baslangic_sayfasi_dort_paket_karti(self):
+    def test_baslangic_sayfasinda_eski_proje_yolu_yok(self):
+        # 12.12.2026: "Kurulu paketler", "Yedek yol 1" (hazır proje klasörü) ve "Yedek yol 2" (proje ve talimat)
+        # bölümleri eskidi ve yanıltıcıydı; üç dilde de sayfadan kalktı, geri gelmez.
         sys.path.insert(0, str(BURASI / "yayin"))
         import derle
         with tempfile.TemporaryDirectory() as t:
             t = Path(t)
             icerik = {"surum": "0.0.1", "paketler": {"hukuk-burosu": "1", "kurumsal": "1", "adliye": "1", "akademisyen": "1"}}
             derle.rehber_yaz(t, "", icerik)
-            for sayfa, metin in (("baslangic.html", "Sen Arthur Courthouse (Adliye) asistanısın"),
-                                 ("baslangic-en.html", "You are the Arthur Courthouse assistant"),
-                                 # Azerbaycanca sayfada Claude'a verilen talimat Türkçedir (paketler Türk hukuku için)
-                                 ("baslangic-az.html", "Sen Arthur Courthouse (Adliye) asistanısın")):
+            for sayfa in ("baslangic.html", "baslangic-en.html", "baslangic-az.html"):
                 html = (t / "rehber" / sayfa).read_text(encoding="utf-8")
                 self.assertNotIn("{{", html)
-                self.assertIn(metin, html)
-                for profil in ("hukuk-burosu", "kurumsal", "adliye", "akademisyen"):
-                    self.assertEqual(html.count(f'<div class="kart" data-modul="{profil}">'), 2,
-                                     "paket kartı ve talimat kartı; sayfa seçilmeyeni gizler")
+                for eski in ('id="paketler"', 'id="klasorler"', "<textarea", "data-hedef", "Use a folder</b> düğmesine",
+                             "Yedek yol", "Fallback 1", "Fallback 2", "Ehtiyat yol", "Kurulu paketler",
+                             "Installed packages", "Quraşdırılmış paketlər", "asistanısın", "You are the Arthur"):
+                    self.assertNotIn(eski, html, f"{sayfa}: {eski}")
                 self.assertIn('data-modul="tapu"', html)
                 self.assertIn("d.moduller", html)
             self.assertIn("3,7", derle.ZIP_BENIOKU)

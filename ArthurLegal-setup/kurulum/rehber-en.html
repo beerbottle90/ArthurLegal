@@ -44,7 +44,6 @@ h2::before{content:"";position:absolute;left:0;top:0;width:44px;height:3px;borde
 button,a.dugme{display:inline-block;margin:12px 8px 0 0;background:var(--altin);color:var(--lacivert);border:0;border-radius:999px;padding:10px 20px;font:600 15px Inter,"Segoe UI",sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 10px 24px -14px #8a6a1f}
 button:hover,a.dugme:hover{background:var(--altin-acik)}
 a.dugme.ikincil{background:transparent;color:var(--lacivert);border:1px solid var(--cizgi);box-shadow:none}
-button.tamam{background:var(--yesil);color:#fff}
 a.rehber-pdf{display:flex;align-items:center;gap:18px;margin:24px 0 0;padding:22px 26px;color:#fff;text-decoration:none;border-radius:16px;border:1px solid #f7be2d66;background:radial-gradient(30rem 12rem at 100% 0%,#f7be2d26,transparent 70%),linear-gradient(135deg,#0b1a42,#183064);box-shadow:0 30px 60px -40px #071230}
 a.rehber-pdf:hover{border-color:var(--altin)}a.rehber-pdf svg{width:46px;height:46px;flex:none}
 a.rehber-pdf b{display:block;font-size:22px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
@@ -52,11 +51,7 @@ a.rehber-pdf small{display:block;font-size:15px;line-height:1.45;color:#c9d3e0;m
 a.rehber-pdf .ok{margin-left:auto;font-size:28px;color:var(--altin)}
 figure.masa{margin:18px 0 0}figure.masa img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 30px 60px -36px #07123080,0 0 0 1px #07123014}
 figure.masa figcaption{font-size:14px;color:var(--soluk);margin-top:8px}
-.adim{display:flex;gap:14px;margin:16px 0}
-.no{flex:0 0 34px;height:34px;border-radius:50%;background:var(--lacivert);color:var(--altin);font-weight:700;display:grid;place-items:center}
-textarea{width:100%;min-height:150px;resize:vertical;border:1px solid var(--cizgi);border-radius:12px;background:#fff;color:var(--yazi);font:14px/1.5 Consolas,"SF Mono",monospace;padding:12px}
 code{background:var(--kod);padding:1px 6px;border-radius:6px;font-size:14px}
-#paketler .kart{margin:10px 0}.odak{box-shadow:var(--cam-golge),0 0 0 2px var(--altin),0 0 0 6px #f7be2d33!important}
 ul{padding-left:22px}li{margin:8px 0}
 footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--cizgi);color:var(--soluk);font-size:14px}
 @media (max-width:640px){.ust h1{font-size:34px}.ust-ic{padding-bottom:36px}.logo svg{height:48px}}
@@ -97,38 +92,9 @@ footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--cizgi);color:
 
 <p data-arayuz="klasik"><b>Classic interface.</b> Open a new chat in <span class="uyg-adi">Claude Desktop</span> and type your legal question: the assistant loads the Arthur instructions and knowledge files itself. To use the desk, run the installer again and choose <b>Arthur new interface</b>.</p>
 
-<h2>Installed packages</h2>
-<div id="paketler">
-<div class="kart" data-modul="hukuk-burosu"><b>Law Firm</b>: for lawyers: petitions, contracts, case-law and legislation research, deadlines. <span data-asistan="claude">To list commands, type a plugin name such as <code>/litigation-legal:</code> in the chat, or simply describe the task.</span><span data-asistan="chatgpt"> In ChatGPT, describe the task or pick it on the desk's <b>İş akışları</b> (workflows) screen.</span></div>
-<div class="kart" data-modul="kurumsal"><b>Corporate Assistant</b>: for in-house legal teams: contract review, compliance, data protection and company law. Describe the task; the assistant picks the steps itself.</div>
-<div class="kart" data-modul="adliye"><b>Courthouse</b>: neutral drafts for judges and court clerks (Turkish procedure). <span data-asistan="claude">For example <code>/hukuk-hakim:on-inceleme</code>, <code>/hukuk-kalem:tensip-zapti</code>, <code>/ceza-hakim:hukum-taslagi</code>; for the reminders type "yarının duruşmaları" or "kesinleşme kontrolü".</span><span data-asistan="chatgpt"> In ChatGPT, describe the task (for example "ön inceleme taslağı" or "yarının duruşmaları").</span> Do not attach case documents to the chat directly; drop them into ArthurMask first. Every output is a draft for the judge or the panel to approve.</div>
-<div class="kart" data-modul="akademisyen"><b>Academician</b>: for legal academics: literature, citation checks, journal choice, publication ethics and grant applications. <span data-asistan="claude">For example type <code>/atif-kaynak:</code> or <code>/makale-yazim:</code>.</span><span data-asistan="chatgpt"> In ChatGPT, describe the task (for example citation checks or journal choice).</span> Confidential manuscripts and review material under evaluation are never given to the chat.</div>
-<div class="kart" data-modul="profesyonel"><b>Professional</b>: information and risk flags for people who are not lawyers, in their own work (occupational safety, public relations, a startup, software). Describe the task directly. The answer is information, not a legal opinion; it says when to see a lawyer.</div>
-<div class="kart" data-modul="bireysel"><b>Personal</b>: information for someone with an everyday legal matter of their own (a lease, a consumer issue, work, family, inheritance, a traffic accident, enforcement, letters to public bodies). Write your question in your own words. The answer is information, not a legal opinion; it says when to see a lawyer and about legal aid.</div>
-</div>
-
 <div data-asistan="claude">
-<h2>Fallback 1: ready-made project folder</h2>
-<p>In Claude, open <b>Projects → New project</b>, click <b>Use a folder</b> and choose one of the folders below.
-Each folder already holds the instructions (<code>CLAUDE.md</code>), the system prompt and all knowledge files, and it is
-refreshed with every update. Put your own drafts in the folder's <code>calismalar</code> subfolder.</p>
-<div id="klasorler" class="kart"><span style="color:var(--soluk)">The folder paths appear here after setup.</span></div>
-
-<h2>Fallback 2: project and instructions</h2>
-<div class="adim a1"><div class="no">1</div><div><b>Claude Desktop must be open.</b> If it is closed, the <i>{{URUN}}</i> icon that opened this page opens it too.
-  If it is not installed, get it from <a href="https://claude.ai/download">claude.ai/download</a>.</div></div>
-<div class="adim a2"><div class="no">2</div><div><b>New project:</b> in the left menu choose <b>Projects → New project</b> and name it, for example <code>{{URUN}} · Law Firm</code> or <code>{{URUN}} · Courthouse</code>.
-  <a class="dugme ikincil" href="https://claude.ai/projects" target="_blank">Open the Projects page</a></div></div>
-<div class="adim a3"><div class="no">3</div><div><b>Paste the instructions:</b> in the project, open the <b>Instructions</b> field, copy the text below,
-  paste it and save. <b>Do not upload knowledge files</b>; the files are read through the tools and stay up to date.</div></div>
-
-{{ONYUKLEME_KARTLARI}}
-
-<div class="adim a4"><div class="no">4</div><div><b>Try it:</b> open a new chat in the project and ask a legal question. The assistant first calls the
-  <code>arthurlegal_talimat</code> tool. If Claude asks for permission to use the tool, choose <b>Always allow</b>.</div></div>
-
 <h2>If the assistant does not load its instructions</h2>
-<p>Occasionally the model starts answering the first question without calling the instructions tool. In that case click the <b>+</b> button next to the message box and choose the prompt named after your package under <b>arthurlegal-yerel</b> (<b>hukuk-burosu</b> = Law Firm, <b>kurumsal</b> = Corporate, <b>adliye</b> = Courthouse, <b>akademisyen</b> = Academician, <b>profesyonel</b> = Professional, <b>bireysel</b> = Personal), or do the project step above once.</p>
+<p>Occasionally the model starts answering the first question without calling the instructions tool. In that case click the <b>+</b> button next to the message box and choose the prompt named after your package under <b>arthurlegal-yerel</b> (<b>hukuk-burosu</b> = Law Firm, <b>kurumsal</b> = Corporate, <b>adliye</b> = Courthouse, <b>akademisyen</b> = Academician, <b>profesyonel</b> = Professional, <b>bireysel</b> = Personal).</p>
 
 </div>
 
@@ -234,7 +200,6 @@ The duty of confidentiality stays with the user.</footer>
   });
   // UYAP Dashboard yalnız kurulduğu bilgisayarda anlatılır (ortak.uyap_acik; eski durum.js'de alan yok, gösterilir).
   if (d.uyap === false) document.querySelectorAll("[data-uyap]").forEach(function (el) { el.style.display = "none"; });
-  if (d.odak) document.querySelectorAll('#paketler [data-modul="' + d.odak + '"]').forEach(function (el) { el.classList.add("odak"); });
   var paket = Object.keys(d.paketler || {}).map(function (k) { return (ad[k] || k) + " " + d.paketler[k]; }).join(" · ");
   if (d.surum) document.title = (d.urun || "{{URUN}}") + " " + d.surum + " · Start";
   // The version Claude Desktop is really running; after an update it stays old until Claude Desktop is reopened.
@@ -280,24 +245,10 @@ The duty of confidentiality stays with the user.</footer>
       return '<a class="dugme" href="' + String(b[0]).replace(/&/g, "&amp;").replace(/"/g, "&quot;") + '">' + b[1] + "</a>";
     }).join("");
   }
-  var k = d.proje_klasorleri || {};
-  var liste = Object.keys(k).map(function (p) {
-    return "<div style=\"margin:4px 0\"><b>" + (ad[p] || p) + ":</b> <code>" + String(k[p]).replace(/</g, "&lt;") + "</code></div>";
-  }).join("");
-  if (liste) document.getElementById("klasorler").innerHTML = liste;
   document.getElementById("durum").innerHTML = satirlar.map(function (s) {
     return "<div><b>" + s[0] + "</b><span>" + String(s[1]).replace(/</g, "&lt;") + "</span></div>";
   }).join("");
 })();
-document.querySelectorAll("button[data-hedef]").forEach(function (b) {
-  b.addEventListener("click", function () {
-    var alan = document.getElementById(b.dataset.hedef);
-    var bitti = function () { b.textContent = "Copied ✓"; b.classList.add("tamam"); };
-    var yedek = function () { alan.select(); document.execCommand("copy"); bitti(); };
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(alan.value).then(bitti, yedek);
-    else yedek();
-  });
-});
 </script>
 </body>
 </html>

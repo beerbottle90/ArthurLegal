@@ -308,30 +308,6 @@ def lisans_yaz(k: dict, hedef: Path) -> None:
         (hedef / dosya).write_bytes(BOM + metin.replace("\r\n", "\n").replace("\n", "\r\n").encode("utf-8"))
 
 
-REHBER_KIMLIGI = {"hukuk-burosu": "hukuk", "kurumsal": "kurumsal", "adliye": "adliye", "akademisyen": "akademisyen",
-                  "profesyonel": "profesyonel", "bireysel": "bireysel"}
-KART_BASLIGI = {"tr": {"hukuk-burosu": "Hukuk Bürosu (Law Firm)", "kurumsal": "Kurumsal Asistan (Corporate)",
-                       "adliye": "Courthouse (Adliye)", "akademisyen": "Akademisyen (Academician)",
-                       "profesyonel": "Profesyonel (Professional)", "bireysel": "Bireysel (Personal)"},
-                "en": {"hukuk-burosu": "Law Firm", "kurumsal": "Corporate Assistant", "adliye": "Courthouse",
-                       "akademisyen": "Academician", "profesyonel": "Professional", "bireysel": "Personal"},
-                "az": {"hukuk-burosu": "Hüquq Bürosu (Law Firm)", "kurumsal": "Korporativ Köməkçi (Corporate)",
-                       "adliye": "Courthouse (Məhkəmə)", "akademisyen": "Akademik (Academician)",
-                       "profesyonel": "Peşəkar (Professional)", "bireysel": "Fərdi (Personal)"}}
-# Talimatın kendisi Claude'a verilir: Azerbaycanca sayfada Türkçe talimat kopyalanır (paketler Türk hukuku içindir).
-KOPYALA_DUGMESI = {"tr": "Talimatı kopyala", "en": "Copy instructions", "az": "Təlimatı kopyala"}
-
-
-def onyukleme_kartlari(profiller, dil: str) -> str:
-    """Başlangıç sayfasındaki "talimatı kopyala" kartları, derlemedeki her paket için. Kart data-modul taşır: sayfa,
-    kurulumda seçilmeyen paketin kartını gizler (durum.js → moduller)."""
-    metinler, dugme = (ortak.ONYUKLEME_EN if dil == "en" else ortak.ONYUKLEME), KOPYALA_DUGMESI[dil]
-    return "\n".join(
-        f'<div class="kart" data-modul="{p}">\n  <h3>{html.escape(KART_BASLIGI[dil][p])}</h3>\n'
-        f'  <textarea id="{REHBER_KIMLIGI[p]}" readonly>{html.escape(metinler[p])}</textarea>\n'
-        f'  <button data-hedef="{REHBER_KIMLIGI[p]}">{dugme}</button>\n</div>' for p in profiller)
-
-
 def logo_svg() -> str:
     """Başlangıç sayfasının logosu: güncel Arthur logosunun yatay biçimi, logoyu çizen tek kaynaktan (varlik/simge.py).
     Yanına ayrıca ARTHURLEGAL etiketi konmaz (A61)."""
@@ -350,15 +326,13 @@ YAZI_DOSYALARI = {"inter-latin.woff2": "inter-latin.woff2", "inter-latin-ext.wof
 def rehber_yaz(hedef: Path, firma_ad: str, icerik: dict, urun: str = ortak.URUN_VARSAYILAN) -> None:
     """Başlangıç rehberi üç dilde: baslangic.html (Türkçe), baslangic-az.html (Azerbaycanca) ve baslangic-en.html
     (İngilizce). Simge her zaman Türkçe sayfayı açar (ortak.rehber_dosyasi); üç sayfa birbirine bayraklı bağlantı verir.
-    Derlemedeki her paket için bir kart yazılır; sayfa seçilmeyenleri kendisi gizler. Görünüm arthurlegal.ai'ninkidir:
+    Görünüm arthurlegal.ai'ninkidir:
     Inter yazı tipi ve logo sayfanın yanında durur, sayfa çevrimdışı açılır (T086)."""
     import kur
     (hedef / "rehber").mkdir(parents=True, exist_ok=True)
     for kaynak, ad in YAZI_DOSYALARI.items():
         shutil.copy2(BURASI / "kurulum" / "yazi" / kaynak, hedef / "rehber" / ad)
     logo = logo_svg()
-    # Paket bilgisi olmayan içerik (eski derleme biçimi) iki avukat paketini gösterir.
-    profiller = [p for p in ortak.PAKETLER if p in icerik.get("paketler", {})] or ["hukuk-burosu", "kurumsal"]
     for sablon_adi, sayfa, dil in (("rehber.html", "baslangic.html", "tr"), ("rehber-en.html", "baslangic-en.html", "en"),
                                    ("rehber-az.html", "baslangic-az.html", "az")):
         sablon = (BURASI / "kurulum" / sablon_adi).read_text(encoding="utf-8")
@@ -367,7 +341,6 @@ def rehber_yaz(hedef: Path, firma_ad: str, icerik: dict, urun: str = ortak.URUN_
             "{{URUN}}": html.escape(urun),
             "{{FIRMA_SATIRI}}": html.escape(firma_ad) + " · " if firma_ad else "",
             "{{SURUM}}": icerik["surum"],
-            "{{ONYUKLEME_KARTLARI}}": onyukleme_kartlari(profiller, dil),
             "{{KALDIR}}": html.escape(kur._kaldir_adi(urun, dil)),  # macOS'taki kaldırma uygulamasının adı
         }
         for anahtar, deger in degerler.items():
