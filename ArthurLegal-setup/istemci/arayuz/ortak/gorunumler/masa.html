@@ -3417,7 +3417,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     [/^tr_ictihat_/, cevN("Yargıtay ve Danıştay kararları")], [/^tr_aym_/, cevN("Anayasa Mahkemesi")],
     [/^tr_uyusmazlik_/, cevN("Uyuşmazlık Mahkemesi")], [/^tr_kurum_karari_|^tr_spk_/, cevN("Kurum kararları")],
     [/^tr_resmi_gazete_/, cevN("Resmî Gazete")], [/^hesap_/, cevN("Hesap kartları")], [/^tkgm_/, cevN("TKGM Parsel Sorgu")],
-    [/^(eu|uk|de|at|nl|pl|fi|ie|es|jp|az)_/, cevN("Yabancı ve AB hukuku")], [/^scholar_/, cevN("Doktrin")],
+    [/^(de|fr|it|us)_/, cevN("Yabancı hukuk")], [/^echr_/, cevN("AİHM kararları")],
   ];
   function buCevapta(c) {
     const araclar = (c.araclar || []).filter((a) => a && a.arac);
@@ -3852,10 +3852,9 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
   }
 
   // Adımın Türkçe adı ve aranan şey: "İçtihat aranıyor: “yeni malik …”".
-  const ULKE = { tr: cevN("Türkiye"), eu: "AB", de: cevN("Almanya"), az: cevN("Azerbaycan"), uk: cevN("Birleşik Krallık"), nl: cevN("Hollanda"),
-    pl: cevN("Polonya"), at: cevN("Avusturya"), ie: cevN("İrlanda"), fi: cevN("Finlandiya"), es: cevN("İspanya"), fr: cevN("Fransa"), jp: cevN("Japonya"), gleif: cevN("Tüzel kişi (LEI)"),
-    scholar: cevN("Doktrin"), contracts: cevN("Sözleşme emsali"), tkgm: cevN("Tapu"), hafiza: cevN("Hafıza"), arthurlegal: "Arthur",
-    hesap: cevN("Hesap") };
+  // A177 (11.12.2026): yalnız uçta kalan önekler (A171 sonrası Türkiye, Almanya içtihadı, Fransa, İtalya, ABD, AİHM).
+  const ULKE = { tr: cevN("Türkiye"), de: cevN("Almanya"), fr: cevN("Fransa"), it: cevN("İtalya"), us: "ABD", echr: cevN("AİHM"),
+    tkgm: cevN("Tapu"), hafiza: cevN("Hafıza"), arthurlegal: "Arthur", hesap: cevN("Hesap") };
   const ADIM_ADI = {
     tr_hukuk_arastirma_rehberi: cevN("Araştırma yolu belirleniyor"), tr_kurum_listesi: cevN("Kurumlar listeleniyor"),
     tr_mevzuat_ara: cevN("Mevzuatta aranıyor"), tr_mevzuat_getir: cevN("Mevzuat getiriliyor"),
