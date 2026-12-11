@@ -14,7 +14,7 @@
       "kurumsal": "[ŞİRKET ADI]",
       "profesyonel": "[ŞİRKET ADI]",
       "bireysel": "enerji şirketleri",
-      "akademisyen": "enerji şirketleri"
+      "akademisyen": "kurumlar"
     },
     "BURO": {
       "hukuk-burosu": "büro",
@@ -39,7 +39,7 @@
       "hukuk-burosu": "[ELEKTRİK ÜRETİM İŞTİRAKİ]",
       "kurumsal": "[ELEKTRİK SANTRALİ]",
       "profesyonel": "[ELEKTRİK SANTRALİ]",
-      "akademisyen": "[ELEKTRİK SANTRALİ]"
+      "akademisyen": "[KURUM]"
     },
     "ANA_ORTAK": {
       "hukuk-burosu": "[Ana ortak / ilişkili taraf]",

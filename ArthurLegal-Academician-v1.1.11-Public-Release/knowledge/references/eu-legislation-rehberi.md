@@ -3,7 +3,7 @@
 > **Erişim tipi:** WebFetch CELLAR zinciri (tek yol; Arthur MCP'de AB aracı yok, 10.12.2026)
 > **Auth:** Yok
 > **Kapsam:** Tüm AB tüzükleri, direktifler, CJEU kararları (CELLAR); AİHM içtihadı bölüm 4
-> **enerji şirketleri bağlamı:** [BORU HATTI PROJESİ] AB bağlantısı, GDPR, AB yaptırım rejimleri, enerji direktifleri
+> **kurumlar bağlamı:** [BORU HATTI PROJESİ] AB bağlantısı, GDPR, AB yaptırım rejimleri, enerji direktifleri
 
 ---
 
@@ -61,7 +61,7 @@ istiyorsan DOC_1 tek başına yetmeyebilir. O durumda:
 
 *(Aşağıdaki tablo CELEX numaraları için geçerlidir — URL deseni değil, numara referansı.)*
 
-**enerji şirketleri için kritik AB mevzuatı:**
+**kurumlar için kritik AB mevzuatı:**
 
 | Mevzuat | CELEX | Konu |
 |---|---|---|
@@ -72,7 +72,7 @@ istiyorsan DOC_1 tek başına yetmeyebilir. O durumda:
 | AB Taksonomi (enerji) | `32021R2139` | Sürdürülebilir enerji sınıflandırması |
 | EU ETS | `32003L0087` | Emisyon ticaret sistemi ([RAFİNERİ]) |
 | Gaz ve hidrojen piyasası direktifi | `32024L1788` | [BORU HATTI PROJESİ]'a uygulanabilir AB gaz direktifi; 2009/73/AT'yi (`32009L0073`) yürürlükten kaldırdı |
-| Elektrik piyasası direktifi | `32019L0944` | [ELEKTRİK SANTRALİ] için AB elektrik direktifi; 2009/72/AT (`32009L0072`) yürürlükte değil |
+| Elektrik piyasası direktifi | `32019L0944` | [KURUM] için AB elektrik direktifi; 2009/72/AT (`32009L0072`) yürürlükte değil |
 | Gaz Güvenliği Yönetmeliği | `32017R1938` | Tedarik güvenliği ([BORU HATTI PROJESİ] güzergâhı) |
 | Rusya yaptırımları (temel tüzük) | `32014R0833` | AB sektörel Rusya yaptırımları; değişiklik paketleri ayrı CELEX taşır (ör. `32022R0428`) |
 | TFEU (Rekabet m.101/102) | `12012E/TXT` | AB rekabet hukuku |
@@ -139,7 +139,7 @@ WebFetch("https://curia.europa.eu/juris/liste.jsf?language=en&td=ALL&text={query
 
 ## 4. ECHR — HUDOC (Avrupa İnsan Hakları Mahkemesi)
 
-**İstanbul Sözleşmesi, mülkiyet hakkı (P1-1), adil yargılanma (m.6) enerji şirketleri için ilgili.**
+**İstanbul Sözleşmesi, mülkiyet hakkı (P1-1), adil yargılanma (m.6) kurumlar için ilgili.**
 
 ```
 GET https://hudoc.echr.coe.int/app/query/results?query=contentsitename:ECHR+AND+doctypebranch:JUDGMENTS+AND+article:P1-1&select=itemid,docname,judgementdate&sort=judgementdate+Descending

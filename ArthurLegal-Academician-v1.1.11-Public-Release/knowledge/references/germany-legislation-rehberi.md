@@ -19,7 +19,7 @@
 > **Erişim tipi:** Arthur MCP `de_` araçları (mevzuat araması, NeuRIS metni, içtihat); kanun maddesi WebFetch (yukarıdaki sıra)
 > **Auth:** Yok
 > **Kapsam:** Tüm Alman federal mevzuatı + BGH/BVerfG kararları
-> **enerji şirketleri bağlamı:** Alman karşı taraflar (M&A, enerji), [BORU HATTI PROJESİ] AB bağlantısı, Alman şirket hukuku
+> **kurumlar bağlamı:** Alman karşı taraflar (M&A, enerji), [BORU HATTI PROJESİ] AB bağlantısı, Alman şirket hukuku
 >
 > ⚠️ **ERİŞİM NOTU (30.08.2026 yeniden test):** Burada **iki ayrı sorun** var, karıştırma:
 >
@@ -50,7 +50,7 @@ BGB § 433 tam metin + 5.672 ilgili mahkeme kararı).**
 GET https://dejure.org/gesetze/{KISALTMA}/{madde}.html
 ```
 
-**enerji şirketleri için kritik Alman mevzuatı:**
+**kurumlar için kritik Alman mevzuatı:**
 
 | Mevzuat | Kısaltma | Örnek madde URL |
 |---|---|---|
@@ -210,7 +210,7 @@ Auth yok. Format: JSON.
 
 ---
 
-## enerji şirketleri için özel notlar
+## kurumlar için özel notlar
 
 - Alman enerji şirketleri ile yapılan M&A/JV sözleşmelerinde **Deutsches Recht** klozuna dikkat
 - EnWG m.3 vd. — Alman enerji piyasası düzenlemesi [BORU HATTI PROJESİ] için ab-bağlantısı
