@@ -65,7 +65,7 @@ Gelen sözleşmeyi `~/.claude/plugins/config/claude-for-legal/commercial-legal/C
    - İzlenen değişikliklerle redline .docx
    - [CLM] kaydı (bağlıysa)
    - Otomatik yenileme bulunduysa yenileme kaydı → `/arthurlegal:commercial-legal-renewal-tracker`
-   - Yabancı hukuk, yabancı yargı yeri ya da asimetrik yetki/tahkim → `/arthurlegal:commercial-legal-governing-law-review` (yabancı kural araçla çekilir: İngiltere `uk_search_legislation`, Almanya `de_gesetz_ara`, AB `eu_search_eu_law`; listede olmayan ülke için "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al")
+   - Yabancı hukuk, yabancı yargı yeri ya da asimetrik yetki/tahkim → `/arthurlegal:commercial-legal-governing-law-review` (yabancı kural ülke rehberindeki yolla çekilir: İngiltere legislation.gov.uk WebFetch, Almanya gesetze-im-internet.de ya da dejure.org, AB CELLAR üç adımı; listede olmayan ülke için "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al")
    - Damga vergisi sorusu → `/tax-legal` skill'leri (oran ve tutar bu eklentide yazılmaz)
 
 ## confirm_routing ayarı
@@ -118,7 +118,7 @@ Atıf etiketi: `[Arthur TR — 6102 m. X — GG.AA.YYYY]`; ezberden gelen için 
 > dondurmez. Dar sorgu; iptal olursa ayni sorguyu tekrarlama, bol ve hangi kismin
 > kapsanmadigini soyle.
 >
-> **Gizlilik:** az_, scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
+> **Gizlilik:** scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
 > pozisyonu veya kisisel veri **gonderilmez**.
 
 | Ihtiyac | Kaynak skill |

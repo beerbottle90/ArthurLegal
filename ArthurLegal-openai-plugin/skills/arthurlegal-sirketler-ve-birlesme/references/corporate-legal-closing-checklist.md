@@ -93,7 +93,7 @@ Tescil edilen hususlar TTSG'de ilanı izleyen iş gününden itibaren üçüncü
 - **Rekabet:** kontrolde kalıcı değişiklik yaratan işlem birleşme/devralma sayılır (Tebliğ 2010/4 m. 5); izne tabiyet ciro eşiklerine bağlıdır (m. 7 — **güncel eşikleri Tebliğ'den teyit et**; teknoloji teşebbüsü istisnası m. 7/2). İzne tabi işlem karar verilmeden hukuken geçerlilik kazanamaz (Tebliğ m. 10/4); Kurul ön incelemeyi bildirimden itibaren 15 günde yapar, nihai incelemeye alırsa işlem askıdadır; süresinde cevap yoksa bildirimden 30 gün sonra geçerlilik kazanır (4054 m. 10). Bildirim, eksiksiz bilgiler Kurul kayıtlarına girdiğinde yapılmış sayılır (Tebliğ m. 11) — süre hesabını buna göre yap. İzinsiz kapanış: idari para cezası (4054 m. 16/1-b; alt sınır yıllık güncellenir — teyit et) ve m. 11 tedbirleri. Emsal için `tr_kurum_karari_ara(kurum="rekabet", decision_type="birlesme_devralma", query="[pazar / taraf]")` — dönen künyeyi birebir kullan.
 - **Sektör:** EPDK, BDDK, SPK, BTK, sigortacılık onayları → `tr_mevzuat_ara` + `tr_kurum_karari_ara`; çekemediğinde "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/".
 - **Halka açık hedef:** önemli nitelikte işlem usulü ve ayrılma hakkı (6362 m. 23-24), yönetim kontrolü edinilirse pay alım teklifi (m. 26); KAP açıklama takvimi.
-- **Yabancı unsur:** AB birleşme kontrolü `eu_search_eu_law(query="Council Regulation 139/2004 control of concentrations")`; diğer ülkeler için `uk_`, `de_`, `at_`, `ie_`, `fi_`, `es_`, `fr_`, `it_`, `us_`, `jp_`, `az_` (Hollanda ve Polonya mevzuatı için Arthur'da araç yok: `hollanda-hukuku-rehberi.md`, `polonya-hukuku-rehberi.md`); listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+- **Yabancı unsur:** AB birleşme kontrolü Council Regulation 139/2004, CELEX numarasını EUR-Lex'te doğrula, metin CELLAR üç adımı (`eurlex-cellar-rehberi.md`); diğer ülkeler için `de_`, `ie_`, `fr_`, `it_`, `us_` araçları, Birleşik Krallık legislation.gov.uk web erişimi (`uk-legislation-rehberi.md`); Avusturya, Finlandiya, İspanya, Japonya, Azerbaycan, Hollanda ve Polonya için Arthur'da araç yok, web erişimi: `avusturya-hukuku-rehberi.md`, `finlandiya-hukuku-rehberi.md`, `ispanya-hukuku-rehberi.md`, `japan-legislation-rehberi.md`, `azerbaycan-hukuk-rehberi.md`, `hollanda-hukuku-rehberi.md`, `polonya-hukuku-rehberi.md`; listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
 **MAC / esaslı olumsuz değişiklik koşulu.** Tanımı sözleşmeden al — müzakere edilmiş bir metindir, standart değildir. Türk hukukunda kanuni MAC tanımı yoktur; aşırı ifa güçlüğü (TBK m. 138: öngörülemeyen olağanüstü durumda uyarlama, olmazsa dönme/fesih) ayrı bir kurumdur ve sözleşmedeki MAC klozuyla ilişkisi **tartışmalı — içtihadı kontrol et**. Sözleşme yabancı hukuka tabiyse o hukukun yorumunu araçla çek; bir olayı MAC tetikleyicisi diye işaretlemeden önce yap.
 
@@ -224,7 +224,7 @@ PROFIL.md `## Outputs`'taki sonraki adımlar karar ağacıyla bitir; dalları bu
 > dondurmez. Dar sorgu; iptal olursa ayni sorguyu tekrarlama, bol ve hangi kismin
 > kapsanmadigini soyle.
 >
-> **Gizlilik:** az_, scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
+> **Gizlilik:** scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
 > pozisyonu veya kisisel veri **gonderilmez**.
 
 | Ihtiyac | Kaynak skill |

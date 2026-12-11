@@ -103,7 +103,7 @@ Cevabı `## Who we are` altına `**Practice setting:**` olarak yaz.
 
 Yapılandırılmış ile **çalışan** bağlantı farklıdır.
 - **Arthur MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="6698", madde_no="10")` ve `tr_kurum_karari_ara(kurum="kvkk", params={"scan_pages": 1}, limit=3)`. Cevap geldiyse ✓.
-- **Yabancı ülke araçları** — yalnız ilgili kişileri ya da şirket grubu yurt dışındaysa: AB için `eu_search_eu_law`, Birleşik Krallık için `uk_search_legislation`; sonuç ince gelirse önce `status`.
+- **Yabancı ülke araçları** — yalnız ilgili kişileri ya da şirket grubu yurt dışındaysa: AB için CELLAR üç adımı (`eurlex-cellar-rehberi.md`), Birleşik Krallık için legislation.gov.uk WebFetch (`uk-legislation-rehberi.md`); Arthur'da bu iki ülkenin aracı yok.
 - **Belge deposu (Google Drive, SharePoint, Box), Slack, zamanlanmış görev** — deneyebiliyorsan dene; deneyemiyorsan ⚪.
 
 Rapor:
@@ -146,9 +146,9 @@ Belge varsa önce iste (VERBİS kaydı ekran çıktısı, kişisel veri işleme 
 - **Diğer sektör** (sigorta, sermaye piyasası, e-ticaret): kuralı ezberden yazma; `tr_mevzuat_ara(query=..., search_in="fulltext")` ile ara, ilk konuda doğrula.
 
 **Yabancı rejimler** — "GDPR uygulanır mı?" diye varsayma; AB'de ilgili kişiniz, AB'de kuruluşunuz ya da AB'li müşteriye veri işleyenliğiniz var mı, sor.
-- **AB (GDPR):** kaynak `eu_search_eu_law(query="General Data Protection Regulation")` → CELEX 32016R0679; hüküm gerekirse `eu_get_document_text(celex="32016R0679", offset=...)`. Madde numarasını ezberden verme.
-- **Birleşik Krallık:** `uk_search_legislation(title="Data Protection", year="2018", type="ukpga")` → Data Protection Act 2018; bölüm için `uk_get_section`.
-- **Almanya, Avusturya, İrlanda, Finlandiya, İspanya, Fransa, İtalya, Japonya, Azerbaycan:** ilgili önekli araçla ara (`de_`, `at_`, `ie_`, `fi_`, `es_`, `fr_`, `it_`, `jp_`, `az_`). Hollanda ve Polonya mevzuatı için Arthur'da araç yok: `hollanda-hukuku-rehberi.md`, `polonya-hukuku-rehberi.md`.
+- **AB (GDPR):** CELEX 32016R0679; metni CELLAR üç adımı (`eurlex-cellar-rehberi.md`) ile çek, Arthur'da AB aracı yok. Madde numarasını ezberden verme; çekilemezse "UYARI: veri çekilemedi, teyidiniz gerekli: https://eur-lex.europa.eu/".
+- **Birleşik Krallık:** Data Protection Act 2018, legislation.gov.uk WebFetch, `ukpga/2018/12` (`uk-legislation-rehberi.md`); bölüm için aynı adresin `/section/{no}` sayfası.
+- **Almanya, İrlanda, Fransa, İtalya:** ilgili önekli araçla ara (`de_`, `ie_`, `fr_`, `it_`); Almanya'da kanun maddesi için gesetze-im-internet.de, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`). Avusturya, Finlandiya, İspanya, Japonya, Azerbaycan, Hollanda ve Polonya mevzuatı için Arthur'da araç yok, WebFetch: `avusturya-hukuku-rehberi.md`, `finlandiya-hukuku-rehberi.md`, `ispanya-hukuku-rehberi.md`, `japan-legislation-rehberi.md`, `azerbaycan-hukuk-rehberi.md`, `hollanda-hukuku-rehberi.md`, `polonya-hukuku-rehberi.md`.
 - **ABD ve listede olmayan ülkeler:** "Arthur'da bu ülkenin mevzuat kaynağı yok; yerel hukukçu görüşü alın." (ABD içtihadı yalnız kuruluysa CourtListener bağlayıcısıyla.)
 
 Satır kuramadığın yer için kural uydurma: `[Ülke/sektör: ilk konuda araştır]`.
@@ -171,7 +171,7 @@ Satır kuramadığın yer için kural uydurma: `[Ülke/sektör: ilk konuda araş
 
 ## Bölüm 3 — Ev üslubu (1-2 dk)
 
-**PIA** (`/pia-generation`'ı besler): KVKK'nın çektiğimiz maddelerinde (m. 4-16) genel bir etki değerlendirmesi yükümlülüğü yok; PIA burada m. 4 ilkelerine ve m. 12 tedbirlerine uyumun belgelenmesi ve iyi uygulama olarak yapılır. GDPR kapsamındaysanız AB'nin etki değerlendirmesi kuralını `eu_get_document_text` ile ayrıca kontrol edin. Sor: PIA'yı ne tetikler? Ne uzunlukta? Kim onaylar?
+**PIA** (`/pia-generation`'ı besler): KVKK'nın çektiğimiz maddelerinde (m. 4-16) genel bir etki değerlendirmesi yükümlülüğü yok; PIA burada m. 4 ilkelerine ve m. 12 tedbirlerine uyumun belgelenmesi ve iyi uygulama olarak yapılır. GDPR kapsamındaysanız AB'nin etki değerlendirmesi kuralını CELLAR üç adımı (`eurlex-cellar-rehberi.md`) ile çekip ayrıca kontrol edin. Sor: PIA'yı ne tetikler? Ne uzunlukta? Kim onaylar?
 
 **İlgili kişi başvuruları** (`/dsar-response`'u besler): hacim; kim yürütür; verinin bulunduğu sistemler; kimlik doğrulama yöntemi; başvuru kanalları. Doğrulanmış çerçeve: talep en geç otuz günde ücretsiz sonuçlandırılır, işlem ayrıca maliyet gerektirirse Kurul tarifesindeki ücret alınabilir (KVKK m. 13/2); başvuru Türkçe yapılır ve yazılı, KEP, güvenli elektronik imza, mobil imza, sistemde kayıtlı e-posta ya da başvuru uygulamasıyla iletilir (Başvuru Tebliği m. 4/2, 5/1); yazılı cevapta on sayfaya kadar ücret alınmaz (Tebliğ m. 7/1, tarifedeki sayfa ücreti Tebliğ metninde). İç SLA otuz günü aşamaz. Ret ya da yetersiz cevapta ilgili kişi, cevabı öğrendiği tarihten itibaren otuz ve her hâlde başvurudan itibaren altmış gün içinde Kurula şikâyet edebilir (m. 14/1).
 
@@ -211,7 +211,7 @@ Satır kuramadığın yer için kural uydurma: `[Ülke/sektör: ilk konuda araş
 | VERBİS | [Kayıtlı / istisna — Kurul kararı künyesi araçtan / kayıtsız] | m. 16 |
 | Yurt dışı aktarım | [ülke → yol: yeterlilik / standart sözleşme (bildirim tarihi) / BCR / taahhütname / arızi] | m. 9 |
 | Sektör | [5411 / 5809 / sağlık / yok] | |
-| Yabancı rejim | [GDPR — eu_ / UK — uk_ / yok] | |
+| Yabancı rejim | [GDPR — CELLAR / UK — legislation.gov.uk / yok] | |
 **Open regulatory matters:** [yok / liste]
 
 ## Who's using this

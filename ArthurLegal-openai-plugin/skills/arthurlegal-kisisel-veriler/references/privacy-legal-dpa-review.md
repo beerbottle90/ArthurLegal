@@ -90,7 +90,7 @@ Sırayla:
 
 - Yurt dışındaki sunucuda barındırmanın yurt dışı aktarım sayılması **yerleşik Kurul uygulaması — kararı çek** (`tr_semantik_ara(kurum="kvkk", query="yurt dışında bulunan sunucu bulut hizmeti aktarım")`).
 - Yurt dışı aktarım var, mekanizma yok → 🔴 (hukuka uygun aktarım yolu yok).
-- **AB tarafı** (veri aktaran AB'de ya da GDPR uygulanıyor): `eu_search_eu_law(query="standard contractual clauses transfer of personal data to third countries")` → CELEX 32021D0914; veri sorumlusu–veri işleyen klozları için `eu_search_eu_law(query="standard contractual clauses controllers processors")`; Türkiye hakkında AB yeterlilik kararı olup olmadığını araçla kontrol et, ezberden söyleme. **İngiltere:** `uk_search_legislation(title="Data Protection Act", type="ukpga", year="2018")`. Aktarım etki değerlendirmesi gerekip gerekmediğini işaretle; değerlendirmeyi bu skill yapmaz.
+- **AB tarafı** (veri aktaran AB'de ya da GDPR uygulanıyor): üçüncü ülkelere aktarım klozları CELEX 32021D0914, metni CELLAR üç adımı (`eurlex-cellar-rehberi.md`); veri sorumlusu–veri işleyen klozlarının CELEX numarasını ezberden yazma, EUR-Lex'te doğrula; Türkiye hakkında AB yeterlilik kararı olup olmadığını EUR-Lex'te kontrol et, ezberden söyleme; doğrulanamazsa "UYARI: veri çekilemedi, teyidiniz gerekli: https://eur-lex.europa.eu/". **İngiltere:** Data Protection Act 2018, legislation.gov.uk web erişimi, `ukpga/2018/12` (`uk-legislation-rehberi.md`). Aktarım etki değerlendirmesi gerekip gerekmediğini işaretle; değerlendirmeyi bu skill yapmaz.
 
 ### Veri işleyen olduğumuzda — savunma
 
@@ -137,10 +137,10 @@ tr_mevzuat_madde_getir(mevzuat_id=<yukarıdaki>, madde_no=["7","14","15","16"])
 tr_mevzuat_madde_getir(number="6098", madde_no=["20","21","115"])
 tr_semantik_ara(kurum="kvkk", query="veri ihlali bildirimi 72 saat")
 tr_kurum_karari_ara(kurum="kvkk", query="veri ihlal bildirimi")   ← yalnız son sayfaları tarar; sıra tarihe göre değil
-eu_get_document_text(celex="32016R0679", offset=211000)           ← GDPR Art. 28 (veri işleyen sözleşmesi); Art. 33 (ihlal) ≈ offset 221500
+CELLAR üç adımı, CELEX 32016R0679                                  ← GDPR Art. 28 (veri işleyen sözleşmesi), Art. 33 (ihlal); Arthur'da AB aracı yok, eurlex-cellar-rehberi.md
 ```
 
-Dönen kararın künyesini birebir kullan; karar numarası ezberden yazılmaz. Çekilemeyen madde için: "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/". Atıf etiketi: `[Arthur TR — 6698 m. X — GG.AA.YYYY]`, `[Arthur EU — CELEX … — GG.AA.YYYY]`, ezberden gelen için `[model bilgisi — doğrula]`, kullanıcıdan gelen için `[kullanıcı verdi]`.
+Dönen kararın künyesini birebir kullan; karar numarası ezberden yazılmaz. Çekilemeyen madde için: "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/". Atıf etiketi: `[Arthur TR — 6698 m. X — GG.AA.YYYY]`, `[EUR-Lex Cellar — CELEX:… — çekim: GG.AA.YYYY]`, ezberden gelen için `[model bilgisi — doğrula]`, kullanıcıdan gelen için `[kullanıcı verdi]`.
 
 ## Çıktı
 

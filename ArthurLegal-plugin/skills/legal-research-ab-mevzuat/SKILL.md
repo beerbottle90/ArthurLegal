@@ -2,7 +2,7 @@
 name: legal-research-ab-mevzuat
 description: >
   AB enstrumanlarini ve ABAD kararlarini EUR-Lex Cellar uzerinden KESIN olarak
-  kimlikler (CELEX/ELI); metin eu_get_document_text ile cekilir.
+  kimlikler (CELEX/ELI); metin CELLAR uc adimiyla WebFetch'ten cekilir.
 user-invocable: true
 ---
 
@@ -16,10 +16,13 @@ enstrümanını uyguladığı soruluyor.
 
 ## Yöntem
 
-1. `eu_search_eu_law(query="...")` ile **CELEX numarasını** bul (gerekirse `eu_sparql`).
-2. **Metni `eu_get_document_text(celex=..., language=...)` ile çek** — EUR-Lex
-   `legal-content` sayfaları WebFetch'te metin döndürmez.
-3. `eu_get_metadata(celex=...)` ile yürürlüğü (`in_force`) ve konsolidasyon durumunu kontrol et.
+Arthur MCP'deki AB araçları 10.12.2026'da kaldırıldı (T105, A150; dönüş şartı A137). Yol `eurlex-cellar-rehberi.md`:
+
+1. **CELEX numarasını** bul: SPARQL araması (`https://publications.europa.eu/webapi/rdf/sparql`); CELEX uydurulmaz.
+2. **Metni CELLAR üç adımıyla çek** (`https://publications.europa.eu/resource/celex/{CELEX}` → dil manifestation'ı →
+   `/DOC_1`) — EUR-Lex `legal-content` sayfaları WebFetch'te metin döndürmez.
+3. Yürürlüğü ve konsolidasyon durumunu SPARQL künyesinden kontrol et.
+4. Metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://eur-lex.europa.eu/`
 
 ## Sert kurallar
 

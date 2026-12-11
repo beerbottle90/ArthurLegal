@@ -1,17 +1,17 @@
 # AB Mevzuatı & CJEU/ECHR İçtihatı — Kullanım Rehberi (v1.7.0)
 
-> **Erişim tipi:** Arthur MCP `eu_` araçları (birincil); web erişimi CELLAR zinciri yedek
+> **Erişim tipi:** web erişimi CELLAR zinciri (tek yol; Arthur MCP'de AB aracı yok, 10.12.2026)
 > **Auth:** Yok
-> **Kapsam:** Tüm AB tüzükleri, direktifler, CJEU kararları (`eu_`); AİHM içtihadı bu araçlarda yok, bölüm 4
+> **Kapsam:** Tüm AB tüzükleri, direktifler, CJEU kararları (CELLAR); AİHM içtihadı bölüm 4
 > **[Müvekkil] bağlamı:** [BORU HATTI PROJESİ] AB bağlantısı, GDPR, AB yaptırım rejimleri, enerji direktifleri
 
 ---
 
 ## 1. EUR-Lex — CELEX numarasıyla doğrudan erişim
 
-> **Önce MCP:** `eu_search_eu_law` (başlıkta arar, CELEX döndürür) → `eu_get_metadata` (başlık, tarih,
-> yürürlük bayrağı) → `eu_get_document_text` (tam metin, 24 dil). Ayrıntı: `eurlex-cellar-rehberi.md`.
-> Aşağıdaki web erişimi CELLAR zinciri yalnız `eu_` araçları yanıt vermediğinde yedektir.
+> ⛔ **10.12.2026'dan beri Arthur MCP'de AB aracı yok** (araçlar kaldırıldı, T105, A150; dönüş şartı A137).
+> Tek yol aşağıdaki web erişimi CELLAR üç adımıdır; metin gelmezse
+> `UYARI: veri çekilemedi, teyidiniz gerekli: https://eur-lex.europa.eu/` satırını aynen yaz, metni model bilgisinden yazma. Ayrıntı: `eurlex-cellar-rehberi.md`.
 
 > 🔴 **KRİTİK DÜZELTME (30.08.2026):** `eur-lex.europa.eu` sayfaları **web erişimi ile
 > kullanılamaz.** `legal-content/{DIL}/TXT/?uri=CELEX:...`, `.../TXT/HTML/?uri=...`,
@@ -94,8 +94,7 @@ istiyorsan DOC_1 tek başına yetmeyebilir. O durumda:
 ❌ **`eur-lex.europa.eu/search.html` web erişimi ile çalışmaz** — OJ tarih indeksi döner
 (30.08.2026 doğrulandı, `text=LNG+terminal+licensing` ile test edildi).
 
-**✅ Çalışan yollar:** önce `eu_search_eu_law(query="...")` (başlıkta arar, CELEX döndürür). MCP yanıt
-vermezse:
+**✅ Çalışan yollar:**
 
 ```
 # (a) CELLAR SPARQL ile başlık/konu araması — MCP'siz yedek
@@ -127,9 +126,7 @@ CJEU kararları EUR-Lex'te CELEX formatıyla indekslenmiştir:
 - Format: `6{YIL}CJ{DAVA_NO}` (ör. `62019CJ0715`)
 - ❌ `https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:6{YIL}CJ{DAVA_NO}`
   **çalışmaz** (OJ indeksi döner)
-- ✅ **Önce MCP:** `eu_search_eu_law(query="Schrems")` kararı ve CELEX'ini bulur; metin
-  `eu_get_document_text(celex=...)` ile gelir (`eu_` kapsamı CJEU ve Genel Mahkeme içtihadını içerir).
-- ✅ MCP yanıt vermezse Bölüm 1'deki **CELLAR üç adımını** aynen uygula — CJEU kararları da `cdm:`
+- ✅ Bölüm 1'deki **CELLAR üç adımını** aynen uygula — CJEU kararları da `cdm:`
   ontolojisinde work olarak modellenmiştir, aynı zincir geçerlidir.
 
 MCP yanıt vermezse belirli kararı bulmak için InfoCuria arama (yedek):

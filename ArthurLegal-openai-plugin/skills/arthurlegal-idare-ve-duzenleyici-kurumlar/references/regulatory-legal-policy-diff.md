@@ -66,7 +66,7 @@ Metni araçla çek:
 - Yayımlanan değişiklik metni: `tr_resmi_gazete_getir(url="<fihrist url>")`.
 - Konsolide madde: `tr_mevzuat_madde_getir(number="<no>" | mevzuat_id="<id>", madde_no=[...])` (en çok 10); kimlik için `tr_mevzuat_ara`.
 - Kurul kararı: `tr_kurum_karari_getir(kurum="<kurum>", id="<id>")`.
-- Yabancı: `eu_get_document_text`, `uk_get_section`, `de_norm_getir` vb.; listede olmayan ülke için "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+- Yabancı: AB CELLAR üç adımı, Birleşik Krallık legislation.gov.uk web erişimi, Almanya gesetze-im-internet.de (bağlanmazsa dejure.org) vb.; listede olmayan ülke için "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
 **Kaynak etiketi.** Düzenleme künyesi, atıflar ve politika alıntıları dâhil her öğeye nereden geldiğini yaz: `[Arthur TR — <araç> — GG.AA.YYYY]`, `[politika kütüphanesi]`, `[web araması — doğrula]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`. Etiketleri silme.
 
@@ -239,7 +239,7 @@ Profildeki `## Outputs` karar ağacıyla bitir; seçenekleri bu çıktıya uyarl
 > dondurmez. Dar sorgu; iptal olursa ayni sorguyu tekrarlama, bol ve hangi kismin
 > kapsanmadigini soyle.
 >
-> **Gizlilik:** az_, scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
+> **Gizlilik:** scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
 > pozisyonu veya kisisel veri **gonderilmez**.
 
 | Ihtiyac | Kaynak skill |

@@ -20,7 +20,7 @@ Soru bu çevreye dokunduğunda model:
 3. Kullanıcıdan ilgili kanun maddesini ya da karar metnini sohbete yapıştırmasını ister; analizi yalnız yapıştırılan metne dayandırır.
 4. Model bilgisinden madde metni ya da karar alıntısı yazmaz; WebFetch ile bu portalları denemez, sayfa açılsa bile metin gelmediyse "açıldı" demez.
 
-AB kaynaklı Romen mevzuatı (Romence tam metin dahil) `eu_` araçlarıyla gelir; bu yol çalışır (bölüm 1b (a)).
+AB kaynaklı Romen mevzuatı (Romence tam metin dahil) CELLAR üç adımıyla WebFetch'ten gelir; bu yol çalışır (bölüm 1b (a)).
 
 Aşağıdaki notlar bağlam içindir, kaynak değildir.
 
@@ -35,7 +35,7 @@ Aşağıdaki notlar bağlam içindir, kaynak değildir.
 | scj.ro | Yargıtay içtihat araması | açılıyor, sonuç form gönderimiyle · yalnız bağlantı | RO |
 | cdep.ro / idrept.ro | Meclis külliyatı · ticari DB | ❌ erişilemez (30.08.2026) | RO |
 | ccr.ro | Anayasa Mahkemesi | ❌ 503 JS sınaması (07.12.2026) | RO |
-| **AB kaynaklı RO mevzuatı** | `eu_` araçları, **RO dilinde tam metin** | ✅ çalışan tek yol (bölüm 1b) | RO + EN |
+| **AB kaynaklı RO mevzuatı** | CELLAR WebFetch, **RO dilinde tam metin** | ✅ çalışan tek yol (bölüm 1b) | RO + EN |
 | portal.just.ro | Mahkeme dosya/karar sorgu | ❌ 403 güvenlik sınaması (07.12.2026) | RO |
 | lege5.ro (ücretsiz katman) | Kanun metni — **yayımlandığı hâliyle** | ⚠️ konsolide DEĞİL, değişiklikler yok | RO |
 | monitoruloficial.ro | Resmî Gazete | ⚠️ tam metin abonelikli | RO |
@@ -55,8 +55,8 @@ kullanıcıya bağlantı olarak verilir: `https://legislatie.just.ro/Public/Deta
 hukuku, rekabet, veri koruma, çevre — RO'nun uyum mevzuatının büyük kısmı AB direktif/
 tüzüklerinin transpozisyonu. CELLAR **Romence tam metni** veriyor (30.08.2026 test ✅).
 
-**Önce araç:** `eu_get_document_text(celex="32019L0944", language="ro")` Romence tam metni tek çağrıda
-verir (yürürlük için `eu_get_metadata`). Arthur'un sunucusu yanıt vermezse aşağıdaki WebFetch zinciri kullanılır.
+Arthur'da AB aracı yok (10.12.2026'da kaldırıldı, T105); Romence tam metin aşağıdaki WebFetch zinciriyle gelir.
+Metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://eur-lex.europa.eu/` yazılır.
 
 ⚠️ `eur-lex.europa.eu/legal-content/...` URL'leri **WebFetch ile çalışmaz** — JS kabuğu
 dönüyor, Resmî Gazete indeksi görünüyor. Çalışan zincir (bkz. `eurlex-cellar-rehberi.md`):
@@ -101,7 +101,7 @@ uyuşmazlığın merkezindeyse, RO barosundan yerel görüş almadan nihai değe
 | Şirketler | Legea societăților 31/1990 | RO iştirak yönetişimi |
 
 **AB üyeliği notu:** RO tam AB üyesi — tüketici, rekabet, enerji ve yaptırım katmanlarında
-**önce `eu_` araçları** (tüzükler doğrudan uygulanır); ulusal aktarım metni kullanıcıdan istenir (legislatie.just.ro bağlantısı).
+**önce AB metni, CELLAR WebFetch** (tüzükler doğrudan uygulanır); ulusal aktarım metni kullanıcıdan istenir (legislatie.just.ro bağlantısı).
 AB yaptırım tüzükleri (833/2014 vb.) RO operasyonunda doğrudan bağlayıcıdır.
 
 ## 3. ANRE — enerji düzenleyicisi

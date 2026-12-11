@@ -1,11 +1,10 @@
 # Azerbaycan Hukuku — Kullanım Rehberi (içtihat + EN kaynaklar + yedekler)
 
-> ⚠️ **v1.4.0 DEĞİŞİKLİĞİ — mevzuat artık buradan okunmuyor.**
-> Azerbaycan **mevzuatı** için birincil yol **`eqanun-mcp-rehberi.md`**
-> (resmî `api.e-qanun.az` üzerinde MCP sunucusu, **yürürlük statüsü
-> doğrulamalı**). Bu rehber artık MCP'nin **kapsamadığı** üç işi yönetir:
-> **(1) içtihat** (Anayasa Mahkemesi), **(2) İngilizce enerji ve iş hukuku
-> kaynakları**, **(3) MCP erişilemezse WebFetch yedekleri.**
+> ⛔ **10.12.2026'dan beri Arthur MCP'de Azerbaycan aracı yok** (araçlar kaldırıldı, T105, A150; dönüş şartı
+> A137): `eqanun-mcp-rehberi.md`. Azerbaycan **mevzuatı** bu rehberdeki e-qanun.az WebFetch yolundan okunur
+> (§1) ve bu yolda **yürürlük statüsü doğrulanmaz**: atıfta `statü doğrulanmadı` yazılır. Metin gelmezse
+> `UYARI: veri çekilemedi, teyidiniz gerekli: https://e-qanun.az/` satırı aynen yazılır. Bu rehber ayrıca
+> **(1) içtihat** (Anayasa Mahkemesi) ve **(2) İngilizce enerji ve iş hukuku kaynakları** içindir.
 >
 > **Durum:** ✅ Açık erişim — API anahtarı gerekmez.
 > **Neden gerekli?** Azerbaycanlı karşı taraflarla işlemler (ham petrol tedarik,
@@ -20,31 +19,28 @@
 
 | İhtiyaç | Birincil yol | Bu rehberde |
 |---|---|---|
-| **Mevzuat lafzı + yürürlük statüsü** | **e-qanun MCP** → `eqanun-mcp-rehberi.md` | §1 (yalnız yedek) |
+| **Mevzuat lafzı** (statü doğrulanmaz) | e-qanun.az WebFetch | §1 |
 | Anayasa Mahkemesi kararı | constcourt.gov.az / CODICES | §3, §4 |
 | Enerji sektörü mevzuatı (EN) | minenergy.gov.az | §2 |
-| İş hukuku mevzuatı | **e-qanun MCP** (`az_`); NATLEX 403 veriyor, kullanma | §5 |
+| İş hukuku mevzuatı | e-qanun.az WebFetch (statü doğrulanmaz); NATLEX 403 veriyor, kullanma | §5 |
 | AZ hukuku hakkında doktrin | `lex-scholar-rehberi.md` (İKİNCİL — AZ'de açık erişim hukuk dergisi yok, yalnız OpenAlex) | — |
 | İmzalı AZ sözleşme emsali (PSA/JOA) | `resourcecontracts-rehberi.md` | — |
 
 | Kaynak | Tür | İçerik | Dil | Öncelik |
 |--------|-----|--------|-----|---------|
-| **e-qanun MCP** | **MCP** | **Tüm AZ mevzuatı + STATÜ** | AZ | **P0 — mevzuat (BİRİNCİL)** |
-| e-qanun.az | WebFetch | Aynı külliyat, statü bilgisi yok | AZ | P2 — yalnız MCP yoksa |
+| e-qanun.az | WebFetch | Tüm AZ mevzuatı, statü bilgisi yok | AZ | P0 — mevzuat (tek yol; Arthur aracı yok) |
 | minenergy.gov.az/en/qanunlar | WebFetch | Enerji sektörü kanunları | EN + AZ | P0 — EN okuma |
 | constcourt.gov.az | WebFetch | Anayasa Mahkemesi kararları | AZ + seçili EN | P1 — içtihat |
 | CODICES (Venice Commission) | WebFetch | AY kararları İngilizce özet | EN + FR | P1 — içtihat EN |
-| NATLEX (ILO) | ❌ 403 (30.08.2026), kullanma | İş hukuku mevzuatı; yerine e-qanun MCP | EN + AZ + RU | §5 |
+| NATLEX (ILO) | ❌ 403 (30.08.2026), kullanma | İş hukuku mevzuatı; yerine e-qanun.az WebFetch | EN + AZ + RU | §5 |
 
 ---
 
-## 1. e-qanun.az — Resmi Azerbaycan Mevzuat Portalı (YEDEK yol)
+## 1. e-qanun.az — Resmi Azerbaycan Mevzuat Portalı (mevzuatta tek yol)
 
-> 🔻 **Önce `eqanun-mcp-rehberi.md`'yi dene.** MCP sunucusu aynı külliyatı resmî
-> API üzerinden okur, **yürürlük statüsünü (`Qüvvədədir` / `Ləğv olunmuş`)
-> raporlar** ve sitenin anti-bot korumasına takılmaz. Aşağıdaki WebFetch yolu
-> yalnız MCP erişilemediğinde kullanılır — ve o hâlde **statü doğrulanmamıştır**;
-> bunu çıktıda açıkça yaz ve `[review]` flag ekle. Bir görüşte yürürlükten kalkmış bir
+> 🔻 **Arthur'da Azerbaycan aracı yok (10.12.2026).** Aşağıdaki WebFetch yolu tek yoldur ve
+> **yürürlük statüsünü (`Qüvvədədir` / `Ləğv olunmuş`) yapılandırılmış olarak vermez**: statü
+> doğrulanmamıştır; bunu çıktıda açıkça yaz ve `[review]` flag ekle. Bir görüşte yürürlükten kalkmış bir
 > aktın güncelmiş gibi görünmesi, bu paketin önlemek istediği tek hatadır.
 
 **Kaynak Kurum:** Adalet Bakanlığı (Ədliyyə Nazirliyi)
@@ -192,13 +188,11 @@ WebFetch:
 >
 > **Bunun yerine ne kullan — AZ iş hukuku için sıralama:**
 >
-> 1. **e-qanun MCP** (`eqanun-mcp-rehberi.md`) — **BİRİNCİL**. Əmək Məcəlləsi ve tüm
->    iş / sosyal güvenlik mevzuatı, **statü doğrulamalı** (`Qüvvədədir` / ləğv edilib).
->    `az_search_acts(query="Əmək Məcəlləsi")` → `az_get_act_fulltext(id)`.
->    NATLEX'in verebileceği her şeyi daha güncel ve statü bilgisiyle verir.
-> 2. **e-qanun.az WebFetch** (`https://e-qanun.az/framework/{id}` ✅ 200) — MCP yoksa.
->    ⚠️ Bu yolda **statü doğrulanmaz**; atıfa `(statü doğrulanmadı)` kaydını düş.
-> 3. **Arthur MCP `scholar_` araçları** — AZ iş hukuku doktrini (**ikincil** kaynak).
+> 1. **e-qanun.az WebFetch** (`https://e-qanun.az/framework/{id}` ✅ 200) — Əmək Məcəlləsi ve
+>    iş / sosyal güvenlik mevzuatı. Arthur'da Azerbaycan aracı yok (10.12.2026).
+>    ⚠️ Bu yolda **statü doğrulanmaz**; atıfa `(statü doğrulanmadı)` kaydını düş. Metin gelmezse
+>    `UYARI: veri çekilemedi, teyidiniz gerekli: https://e-qanun.az/`.
+> 2. **Arthur MCP `scholar_` araçları** — AZ iş hukuku doktrini (**ikincil** kaynak).
 
 *(Aşağıdaki desen arşivdir — çağırma.)*
 
@@ -237,10 +231,8 @@ yerel vektör veritabanı oluşturulacaksa temel corpus'u sağlar.
 
 Bu rehberdeki kaynaklardan alınan atıflar **mutlaka** etiketli olmalı:
 
-- `[AZ Mevzuat — e-qanun MCP — {belge adı} — id:{id} — {statü} — GG.AA.YYYY]`
-  — **tercih edilen biçim**; statü atıfın içindedir (bkz. `eqanun-mcp-rehberi.md`)
-- `[AZ Mevzuat — e-qanun.az (WebFetch, statü doğrulanmadı) — {belge adı} — GG.AA.YYYY]`
-  — yalnız MCP erişilemediğinde; **statü doğrulanmadığını gizleme**
+- `[AZ Mevzuat, e-qanun.az WebFetch, statü doğrulanmadı, {belge adı}, GG.AA.YYYY]`
+  — mevzuatta tek biçim (Arthur'da Azerbaycan aracı yok); **statü doğrulanmadığını gizleme**
 - `[AZ Mevzuat — minenergy.gov.az — {kanun adı} — GG.AA.YYYY]` — Enerji Bakanlığı
 - `[AZ Anayasa Mah. — constcourt.gov.az — {karar no} — GG.AA.YYYY]` — Anayasa Mahkemesi
 - `[AZ Anayasa Mah. — CODICES — {karar adı} — GG.AA.YYYY]` — CODICES üzerinden
@@ -258,12 +250,12 @@ Azerbaycan hukukunu "biliyorum" diye `[AZ Mevzuat]` etiketi koyamazsın →
   öncelikle kullan (minenergy.gov.az EN sayfası, CODICES EN).
 - **İçtihat kısıtlı:** AZ iç mahkeme kararları (Yargıtay eşdeğeri — Ali Məhkəmə)
   yapısal olarak erişilebilir değil. Yalnızca Anayasa Mahkemesi kararları açıkta.
-  **e-qanun MCP de içtihat tutmaz** — cevap mahkemelerin uygulamasına dayanıyorsa
+  **e-qanun.az de içtihat tutmaz** — cevap mahkemelerin uygulamasına dayanıyorsa
   "içtihat kontrol edilmedi" de, kontrol edilmiş gibi ima etme.
 - **Güncellik / statü:** WebFetch yolunda `e-qanun.az` sayfası güncel olabilir
   ama **yürürlük statüsünü yapılandırılmış olarak vermez** — yürürlükten kalkmış
-  bir aktı yürürlükteymiş gibi sunma riski buradadır. Statü için **e-qanun MCP →
-  `az_get_act`** kullan.
+  bir aktı yürürlükteymiş gibi sunma riski buradadır. Statüyü doğrulayan Arthur aracı yok
+  (10.12.2026); statü doğrulanmadı de ve kullanıcıdan teyit iste.
 - **SSL:** `constcourt.gov.az` zaman zaman sorunlu → CODICES'e yönlen.
 - **Makine çevirisi yok:** Otomatik çeviri kalitesi sınırlı; kritik hukuki metin
   için uzman tercüme şart. `[review]` flag ekle.
@@ -277,8 +269,7 @@ Azerbaycan hukukunu "biliyorum" diye `[AZ Mevzuat]` etiketi koyamazsın →
    → e-qanun.az (Medeni Kanun, Vergi Kanunu ilgili maddeleri).
 
 2. **Azerbaycan'da istihdam edilen personel** → Azerbaycan'da istihdam edilenlerin hakları için
-   e-qanun MCP: `az_search_acts(query="Əmək Məcəlləsi", types=[107])` → `az_get_act` (statü) →
-   `az_get_act_fulltext`. Türkiye'de çalışıyorlarsa Türk iş hukuku geçerli.
+   e-qanun.az WebFetch (Əmək Məcəlləsi; statü doğrulanmaz, §1). Türkiye'de çalışıyorlarsa Türk iş hukuku geçerli.
 
 3. **Enerji sektörü düzenlemeleri** → minenergy.gov.az/en/qanunlar (EN)
    Azerbaycanlı karşı tarafın tabi olduğu AZ enerji rejimi anlayışı için.
@@ -293,10 +284,8 @@ Azerbaycan hukukunu "biliyorum" diye `[AZ Mevzuat]` etiketi koyamazsın →
 
 ## Versiyon disiplini
 
-- **Kapsam daraltıldı:** mevzuat okuma yolu `eqanun-mcp-rehberi.md`'ye
-  taşındı; bu rehber içtihat + İngilizce kaynaklar + WebFetch yedekleri için
-  kaldı. Önceki "e-qanun.az anti-bot → cis-legislation.com" kısıtı, MCP
-  resmî API'yi kullandığı için mevzuat tarafında geçerliliğini yitirdi.
+- **10.12.2026:** Arthur MCP'deki Azerbaycan araçları kaldırıldı (T105, A150); mevzuat yeniden bu rehberdeki
+  e-qanun.az WebFetch yolundan okunur (statü doğrulanmaz).
 - Kaynaklar 2026-05-30 tarihli ön araştırmaya dayanır (GitHub + web taraması).
 - LocalDoc/allmalab HuggingFace dataset'lerinin erişilebilirliği değişebilir;
   WebFetch hedefleri (e-qanun.az, minenergy.gov.az) kararlıdır.
@@ -304,4 +293,4 @@ Azerbaycan hukukunu "biliyorum" diye `[AZ Mevzuat]` etiketi koyamazsın →
 ---
 
 *Son güncelleme: 26.07.2026. Azerbaycan içtihadı + EN kaynaklar +
-WebFetch yedekleri. Mevzuat için: `eqanun-mcp-rehberi.md` (BİRİNCİL).*
+WebFetch yolları. 11.12.2026 (T106): mevzuat için e-qanun.az WebFetch (statü doğrulanmaz); Arthur aracı yok.*

@@ -13,7 +13,8 @@
       "hukuk-burosu": "[Müvekkil]",
       "kurumsal": "[ŞİRKET ADI]",
       "profesyonel": "[ŞİRKET ADI]",
-      "bireysel": "enerji şirketleri"
+      "bireysel": "enerji şirketleri",
+      "akademisyen": "enerji şirketleri"
     },
     "BURO": {
       "hukuk-burosu": "büro",
@@ -37,7 +38,8 @@
     "SANTRAL": {
       "hukuk-burosu": "[ELEKTRİK ÜRETİM İŞTİRAKİ]",
       "kurumsal": "[ELEKTRİK SANTRALİ]",
-      "profesyonel": "[ELEKTRİK SANTRALİ]"
+      "profesyonel": "[ELEKTRİK SANTRALİ]",
+      "akademisyen": "[ELEKTRİK SANTRALİ]"
     },
     "ANA_ORTAK": {
       "hukuk-burosu": "[Ana ortak / ilişkili taraf]",
@@ -180,7 +182,8 @@
     ],
     "eu-legislation-rehberi.md": [
       "hukuk-burosu",
-      "kurumsal"
+      "kurumsal",
+      "akademisyen"
     ],
     "eurlex-cellar-rehberi.md": [
       "hukuk-burosu",
@@ -209,7 +212,8 @@
     ],
     "germany-legislation-rehberi.md": [
       "hukuk-burosu",
-      "kurumsal"
+      "kurumsal",
+      "akademisyen"
     ],
     "gib-ozelge-rehberi.md": [
       "hukuk-burosu",
@@ -425,7 +429,8 @@
     ],
     "uk-legislation-rehberi.md": [
       "hukuk-burosu",
-      "kurumsal"
+      "kurumsal",
+      "akademisyen"
     ],
     "ukrayna-hukuku-rehberi.md": [
       "hukuk-burosu",

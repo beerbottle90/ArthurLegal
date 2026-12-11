@@ -22,13 +22,14 @@ yabancı çözüm **ithal edilemez**. Aksi 🟠 yöntem hatasıdır ve hakem ora
 | **İsviçre — mevzuat** | Fedlex MCP | MCP | `[Fedlex — SR no — …]` |
 | **İsviçre — içtihat + doktrin** | OpenCaseLaw.ch MCP | MCP | `[OpenCaseLaw.ch — …]` |
 | **ABD** | CourtListener MCP (resmî) | MCP | `[CourtListener — …]` |
-| **Avrupa Birliği** | Arthur MCP (`eu_`): `eu_search_eu_law` → `eu_get_document_text` (CELEX no) | MCP | `[EUR-Lex — CELEX — …]` |
+| **Avrupa Birliği** | Arthur'da araç yok: CELLAR WebFetch, CELEX no ile (`eu-legislation-rehberi.md`) | WebFetch | `[EUR-Lex — CELEX — …]`; metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://eur-lex.europa.eu/` |
 | **AİHM** | HUDOC (App. no) | WebFetch | `[HUDOC — App. no — …]` |
-| **Almanya — mevzuat + içtihat** | Arthur MCP (`de_`): `de_gesetz_ara` → `de_norm_getir` (madde); içtihat `de_rii_case_search`, `de_oldp_case_search` | MCP | aracın döndürdüğü `citation` / `source_url` |
+| **Almanya — mevzuat + içtihat** | Kanun maddesi: gesetze-im-internet.de, bağlanmazsa dejure.org WebFetch (`germany-legislation-rehberi.md`); içtihat Arthur MCP `de_case_search` (federal mahkemeler), `de_oldp_case_search` | WebFetch + MCP | `[DE Mevzuat, kanun, paragraf, gesetze-im-internet.de ya da dejure.org, GG.AA.YYYY]`; içtihatta aracın döndürdüğü `citation` / ECLI |
 | **Almanya — şerh ve doktrin** | Beck-online / juris | **Abonelik, API yok** | `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` |
-| **Birleşik Krallık — mevzuat** | Arthur MCP (`uk_`): `uk_search_legislation` → `uk_get_section` | MCP | aracın döndürdüğü `citation` / `source_url` |
+| **Birleşik Krallık — mevzuat** | Arthur'da araç yok: legislation.gov.uk WebFetch (`uk-legislation-rehberi.md`) | WebFetch | `[UK Legislation, tür/yıl s. madde, GG.AA.YYYY]`; metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.legislation.gov.uk/` |
 | **Birleşik Krallık — içtihat** | BAILII | Açık, API yok | `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` |
-| **Avusturya, İrlanda, Finlandiya, İspanya, Fransa, İtalya, ABD (federal mevzuat), Japonya, Azerbaycan; Hollanda yalnız içtihat** | Arthur MCP (`at_`, `ie_`, `fi_`, `es_`, `fr_`, `it_`, `us_`, `jp_`, `az_`, `nl_`); Polonya için Arthur'da araç yok | MCP | aracın döndürdüğü `citation` / `source_url` |
+| **İrlanda, Fransa, İtalya, ABD (federal mevzuat)** | Arthur MCP (`ie_`, `fr_`, `it_`, `us_`) | MCP | aracın döndürdüğü `citation` / `source_url` |
+| **Avusturya, Finlandiya, İspanya, Japonya, Azerbaycan, Hollanda, Polonya** | Arthur'da araç yok: resmî portal WebFetch (RIS, Finlex, BOE, e-Gov, e-qanun.az, wetten.overheid.nl, ISAP); Azerbaycan'da yürürlük statüsü doğrulanmaz | WebFetch | metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: <portal adresi>` (https://www.ris.bka.gv.at/, https://www.finlex.fi/, https://www.boe.es/, https://laws.e-gov.go.jp/, https://e-qanun.az/, https://wetten.overheid.nl/, https://isap.sejm.gov.pl/) |
 | **Kanada** | CanLII | Açık, ücretsiz API | `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` |
 
 ---

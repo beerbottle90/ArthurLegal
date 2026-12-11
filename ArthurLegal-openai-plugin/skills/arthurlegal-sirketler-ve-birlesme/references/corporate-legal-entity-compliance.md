@@ -41,10 +41,10 @@ Takip, her şirket için kayıtlı kuruluş ülkesine göre hesaplar. Gerçek ay
 
 **Yabancı bağlı şirket ve ana şirket:** kural ezberden yazılmaz; yerel ajan/hukukçu teyidi esastır. Araçla neyi arayacağın:
 - Grup yapısı ve LEI: `gleif_search_entities(name="[tam unvan]", jurisdiction="DE")` → `gleif_get_group_structure(lei="[LEI]")` (konsolidasyon esaslı; sözleşmeyle kontrol görünmez).
-- Birleşik Krallık: `uk_search_legislation(title="Companies Act 2006", text="confirmation statement")`.
-- Almanya: `de_norm_getir(kanun="HGB", norm="325")` (yıllık hesapların açıklanması — teyit et), GmbH için `de_norm_getir(kanun="GmbHG", norm="[madde]")`.
-- Hollanda: Arthur'da Hollanda mevzuat aracı yok; Burgerlijk Wetboek Boek 2 için `hollanda-hukuku-rehberi.md` (web erişimi), metin gelmezse UYARI satırı. AB düzeyi: `eu_search_eu_law(query="Directive (EU) 2017/1132 company law")`.
-- Azerbaycan, İrlanda, Avusturya, İspanya, Finlandiya, Fransa, İtalya, Japonya: `az_`, `ie_`, `at_`, `es_`, `fi_`, `fr_`, `it_`, `jp_` araçları. Polonya için Arthur'da araç yok (`polonya-hukuku-rehberi.md`).
+- Birleşik Krallık: Companies Act 2006, legislation.gov.uk web erişimi (`uk-legislation-rehberi.md`) `ukpga/2006/46`; confirmation statement bölümünü içindekilerden bul.
+- Almanya: HGB § 325 (yıllık hesapların açıklanması — teyit et) `gesetze-im-internet.de/hgb/__325.html`, GmbH için `gesetze-im-internet.de/gmbhg/__[madde].html`; gesetze-im-internet.de, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`).
+- Hollanda: Arthur'da Hollanda mevzuat aracı yok; Burgerlijk Wetboek Boek 2 için `hollanda-hukuku-rehberi.md` (web erişimi), metin gelmezse UYARI satırı. AB düzeyi: Directive (EU) 2017/1132, CELEX numarasını EUR-Lex'te doğrula, metin CELLAR üç adımı (`eurlex-cellar-rehberi.md`).
+- İrlanda, Fransa, İtalya: `ie_`, `fr_`, `it_` araçları. Azerbaycan, Avusturya, İspanya, Finlandiya, Japonya ve Polonya için Arthur'da araç yok, web erişimi: `azerbaycan-hukuk-rehberi.md`, `avusturya-hukuku-rehberi.md`, `ispanya-hukuku-rehberi.md`, `finlandiya-hukuku-rehberi.md`, `japan-legislation-rehberi.md`, `polonya-hukuku-rehberi.md`.
 - Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu ya da yerel sicil ajanı görüşü alın."
 - **ABD bağlı ortaklığı (karşılaştırmalı not):** eyalet ve tür (corporation / LLC / LP) ayrımı takvimi ve vergiyi değiştirir; registered agent takvimi esastır. Arthur'da ABD eyalet şirket sicili kaynağı yok.
 
@@ -234,7 +234,7 @@ Her ülke × kalem bir satır. `--format table`: yalnız sonraki 90 günü göst
 > dondurmez. Dar sorgu; iptal olursa ayni sorguyu tekrarlama, bol ve hangi kismin
 > kapsanmadigini soyle.
 >
-> **Gizlilik:** az_, scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
+> **Gizlilik:** scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
 > pozisyonu veya kisisel veri **gonderilmez**.
 
 | Ihtiyac | Kaynak skill |

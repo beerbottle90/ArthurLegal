@@ -1,8 +1,9 @@
 # UK Legislation (legislation.gov.uk) — Kullanım Rehberi (web erişimi yöntemi)
 
-> **Birincil yol Arthur MCP `uk_` araçlarıdır** (`uk-legislation-mcp-rehberi.md`). Bu rehber
-> web erişimi yedeğini ve legislation.gov.uk'nin URI/RDF şemasını belgeler (site REST API + content
-> negotiation sunar).
+> ⛔ **10.12.2026'dan beri Arthur MCP'de Birleşik Krallık aracı yok** (araçlar kaldırıldı, T105, A150; dönüş şartı
+> A137): `uk-legislation-mcp-rehberi.md`. Bu rehber tek yoldur: web erişimi ve legislation.gov.uk'nin URI/RDF şeması
+> (site REST API + content negotiation sunar). Metin gelmezse
+> `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.legislation.gov.uk/` satırını aynen yaz.
 >
 > **Durum:** ✅ Açık erişim — **API anahtarı gerekmez**, kayıt gerekmez. Birincil
 > yargı çevresi Türkiye'dir; bu kaynak yalnızca İngiliz hukuku temas eden işlerde
