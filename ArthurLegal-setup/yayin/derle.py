@@ -168,6 +168,8 @@ def paket_hazirla(k: dict, hedef: Path, *, uyap: bool = True) -> dict:
     icerik = {"surum": k["surum"], "paketler": {}, "bilesenler": {}, "kaynak": {}, "anahtarlar": anahtarlar(k)}
     # arayuz/: AL Masası ve kartların HTML, CSS, JS ve SVG dosyaları da gider (yalnız .py değil).
     kopyala(BURASI / "istemci", hedef / "istemci", lambda g: g.endswith(".py") or g.startswith("arayuz/"))
+    # Başlangıç sayfası da pakettedir: güncelleme simgenin açtığı sayfayı tazeler (istemci/rehber.py, 12.12.2026).
+    rehber_sablonlari_yaz(hedef / "rehber", k["surum"])
     al = depo(k, "ArthurLegal")
     for profil, desen in k["paketler"].items():
         klasor = en_yeni_paket(al, desen)
@@ -323,29 +325,31 @@ YAZI_DOSYALARI = {"inter-latin.woff2": "inter-latin.woff2", "inter-latin-ext.wof
                   "OFL.txt": "INTER-OFL.txt"}
 
 
+def rehber_sablonlari_yaz(hedef: Path, surum: str) -> None:
+    """Başlangıç sayfaları yarı dolu hâlde (logo ve sürüm yazılı; ürün adı, büro satırı, kaldırma adı yer tutucu) ve
+    yanındaki dosyalar (Inter yazı tipi, masa görseli). Paketin rehber/ klasörüne girer: güncelleme sayfayı da tazeler
+    (istemci/rehber.py). Kurulum dosyasındaki sayfalar aynı şablondan rehber_yaz ile doldurulur."""
+    hedef.mkdir(parents=True, exist_ok=True)
+    for kaynak, ad in YAZI_DOSYALARI.items():
+        shutil.copy2(BURASI / "kurulum" / "yazi" / kaynak, hedef / ad)
+    # Başlangıç sayfasının tek görseli masanın açılış ekranı; başlıktaki simge sayfanın içinde (SVG).
+    shutil.copy2(BURASI / "varlik" / "rehber-masa.png", hedef / "masa.png")
+    logo = logo_svg()
+    for sablon_adi, dil in (("rehber.html", "tr"), ("rehber-en.html", "en"), ("rehber-az.html", "az")):
+        sablon = (BURASI / "kurulum" / sablon_adi).read_text(encoding="utf-8")
+        sablon = sablon.replace("{{LOGO}}", logo).replace("{{SURUM}}", surum)
+        (hedef / ortak.REHBER_SAYFALARI[dil]).write_text(sablon, encoding="utf-8")
+
+
 def rehber_yaz(hedef: Path, firma_ad: str, icerik: dict, urun: str = ortak.URUN_VARSAYILAN) -> None:
     """Başlangıç rehberi üç dilde: baslangic.html (Türkçe), baslangic-az.html (Azerbaycanca) ve baslangic-en.html
     (İngilizce). Simge her zaman Türkçe sayfayı açar (ortak.rehber_dosyasi); üç sayfa birbirine bayraklı bağlantı verir.
-    Görünüm arthurlegal.ai'ninkidir:
-    Inter yazı tipi ve logo sayfanın yanında durur, sayfa çevrimdışı açılır (T086)."""
-    import kur
-    (hedef / "rehber").mkdir(parents=True, exist_ok=True)
-    for kaynak, ad in YAZI_DOSYALARI.items():
-        shutil.copy2(BURASI / "kurulum" / "yazi" / kaynak, hedef / "rehber" / ad)
-    logo = logo_svg()
-    for sablon_adi, sayfa, dil in (("rehber.html", "baslangic.html", "tr"), ("rehber-en.html", "baslangic-en.html", "en"),
-                                   ("rehber-az.html", "baslangic-az.html", "az")):
-        sablon = (BURASI / "kurulum" / sablon_adi).read_text(encoding="utf-8")
-        degerler = {
-            "{{LOGO}}": logo,
-            "{{URUN}}": html.escape(urun),
-            "{{FIRMA_SATIRI}}": html.escape(firma_ad) + " · " if firma_ad else "",
-            "{{SURUM}}": icerik["surum"],
-            "{{KALDIR}}": html.escape(kur._kaldir_adi(urun, dil)),  # macOS'taki kaldırma uygulamasının adı
-        }
-        for anahtar, deger in degerler.items():
-            sablon = sablon.replace(anahtar, deger)
-        (hedef / "rehber" / sayfa).write_text(sablon, encoding="utf-8")
+    Görünüm arthurlegal.ai'ninkidir: Inter yazı tipi ve logo sayfanın yanında durur, sayfa çevrimdışı açılır (T086)."""
+    import rehber
+    rehber_sablonlari_yaz(hedef / "rehber", icerik["surum"])
+    for dil, sayfa in ortak.REHBER_SAYFALARI.items():
+        yol = hedef / "rehber" / sayfa
+        yol.write_text(rehber.doldur(yol.read_text(encoding="utf-8"), urun, firma_ad, dil), encoding="utf-8")
 
 
 def zip_yap(kaynak: Path, hedef: Path) -> None:
@@ -495,8 +499,6 @@ def main(argv=None) -> int:
     if urun != ortak.URUN_VARSAYILAN:
         print(f"  ürün adı: {urun} (kısayollar, Başlat menüsü, başlangıç sayfası, programlar listesi)")
     rehber_yaz(hazirlik, firma.get("ad", ""), icerik, urun)
-    # Başlangıç sayfasının tek görseli masanın açılış ekranı; başlıktaki simge sayfanın içinde (SVG).
-    shutil.copy2(BURASI / "varlik" / "rehber-masa.png", hazirlik / "rehber" / "masa.png")
     lisans_yaz(k, hazirlik)
     ayar = {"manifest_url": f"https://github.com/{k['yayin_deposu']}/releases/latest/download/arthurlegal-manifest.json",
             "yedek_depo": k["yayin_deposu"], "kanal": k.get("kanal", "kararli"),

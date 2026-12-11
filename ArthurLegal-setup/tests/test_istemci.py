@@ -2226,6 +2226,42 @@ class ModulTesti(unittest.TestCase):
             ortak.MAC, ortak.subprocess.run = eski
         self.assertIn(ortak.sistem_dili(), ortak.DILLER)
 
+    def test_guncelleme_baslangic_sayfasini_tazeler(self):
+        # 12.12.2026: sayfa yalnız kurulumla yazılıyordu; 3.7.1'e güncellenen bilgisayarda simge 07.12'deki sayfayı
+        # ("ArthurLegal" adı, eski bölümler) açıyordu. Paket sayfayı yarı dolu taşır, simge tıklanınca tazelenir.
+        sys.path.insert(0, str(BURASI / "yayin"))
+        import derle
+        import ortak
+        import rehber
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            surum, kok = t / "surumler" / "9.9.9", t / "kok"
+            derle.rehber_sablonlari_yaz(surum / "rehber", "9.9.9")
+            sablon = (surum / "rehber" / "baslangic.html").read_text(encoding="utf-8")
+            self.assertIn("{{URUN}}", sablon, "ürün adı kurulumda doldurulur")
+            self.assertNotIn("{{LOGO}}", sablon)
+            (kok / "rehber").mkdir(parents=True)
+            (kok / "rehber" / "baslangic.html").write_text("<title>ArthurLegal Başlangıç</title>Yedek yol 1", encoding="utf-8")
+            (kok / "rehber" / "durum.js").write_text("window.ARTHURLEGAL_DURUM = {};", encoding="utf-8")
+            eski = ortak.FIRMA
+            ortak.FIRMA = t / "firma-yok"
+            try:
+                degisen = rehber.tazele(surum / "rehber", kok / "rehber")
+                self.assertIn("baslangic.html", degisen)
+                self.assertIn("masa.png", degisen)
+                self.assertEqual(rehber.tazele(surum / "rehber", kok / "rehber"), [], "aynı içerik yeniden yazılmaz")
+                self.assertEqual(rehber.tazele(t / "yok", kok / "rehber"), [], "eski pakette rehber/ yok: dokunulmaz")
+            finally:
+                ortak.FIRMA = eski
+            for ad in ortak.REHBER_SAYFALARI.values():
+                metin = (kok / "rehber" / ad).read_text(encoding="utf-8")
+                self.assertNotIn("{{", metin, ad)
+                self.assertNotIn("Yedek yol", metin, ad)
+                self.assertIn("<title>Arthur Başlangıç</title>" if ad == "baslangic.html" else "<title>Arthur ", metin)
+                gorunen = re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style)[\s\S]*?</\1>", "", metin))
+                self.assertNotIn("ArthurLegal", gorunen.replace("ArthurLegal-Kullanici-Rehberi", ""), ad)
+            self.assertEqual((kok / "rehber" / "durum.js").read_text(encoding="utf-8"), "window.ARTHURLEGAL_DURUM = {};")
+
     def test_baslangic_sayfasinda_eski_proje_yolu_yok(self):
         # 12.12.2026: "Kurulu paketler", "Yedek yol 1" (hazır proje klasörü) ve "Yedek yol 2" (proje ve talimat)
         # bölümleri eskidi ve yanıltıcıydı; üç dilde de sayfadan kalktı, geri gelmez.
@@ -3175,8 +3211,9 @@ class KullaniciRehberiTesti(unittest.TestCase):
             self.assertIn('<p data-arayuz="klasik">', html)
             self.assertIn("data-uyap", html)
         self.assertTrue((BURASI / "varlik" / "rehber-masa.png").exists())
-        for derleyici in ("derle.py", "derle_macos.py"):
-            self.assertIn('"rehber-masa.png"', (BURASI / "yayin" / derleyici).read_text(encoding="utf-8"))
+        # Görsel şablonlarla birlikte yazılır (derle.rehber_sablonlari_yaz); macOS derlemesi aynı işlevi kullanır.
+        self.assertIn('"rehber-masa.png"', (BURASI / "yayin" / "derle.py").read_text(encoding="utf-8"))
+        self.assertIn("derle.rehber_yaz(", (BURASI / "yayin" / "derle_macos.py").read_text(encoding="utf-8"))
 
 
 class MacKurulumTesti(unittest.TestCase):
