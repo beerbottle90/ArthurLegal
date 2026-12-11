@@ -11,11 +11,11 @@ ArthurLegal
 
 ## Tagline (one line)
 
-Multi-jurisdiction legal AI assistant packages for Claude.ai Projects — 28 jurisdictions, up to 5 MCP connectors, primary-source citation discipline, and a local document-masking gate.
+Multi-jurisdiction legal AI assistant packages for Claude.ai Projects: 5 countries and the ECtHR by tool, up to 5 MCP connectors, primary-source citation discipline, and a local document-masking gate.
 
 ## Short description (≈50 words)
 
-ArthurLegal packages a legal AI assistant as a Claude.ai Project: a system prompt plus a curated knowledge base that reaches 28 jurisdictions through up to 5 MCP connectors. Four profiles target in-house teams, law firms, legal academics and the bench. Every legal proposition carries its source and retrieval date.
+ArthurLegal packages a legal AI assistant as a Claude.ai Project: a system prompt plus a curated knowledge base. Through up to 5 MCP connectors it reaches 5 countries by tool (Türkiye, Germany case law, France, Italy, US federal) plus the ECtHR, the full-text decisions of 22 Turkish institutions, and two foreign bodies (CAS and FIBA BAT). Four profiles target in-house teams, law firms, legal academics and the bench. Every legal proposition carries its source and retrieval date.
 
 ## Long description
 
@@ -32,8 +32,8 @@ data-transfer question is one workflow, not four.
 
 | Profile | Version | For | Scope |
 |---|---|---|---|
-| Corporate Assistant | v1.8.0 | In-house legal teams | 12 practice areas · 28 jurisdictions · up to 5 MCP connectors · 103 knowledge files · ArthurMask |
-| Law Firm Assistant | v1.8.1 | Law firms, 0–30 staff | 16 practice areas · 28 jurisdictions · up to 5 MCP connectors · 128 knowledge files · ArthurMask |
+| Corporate Assistant | v1.8.0 | In-house legal teams | 12 practice areas · 5 countries and the ECtHR by tool · up to 5 MCP connectors · 103 knowledge files · ArthurMask |
+| Law Firm Assistant | v1.8.1 | Law firms, 0–30 staff | 16 practice areas · 5 countries and the ECtHR by tool · up to 5 MCP connectors · 128 knowledge files · ArthurMask |
 | Academician | v1.0.1 | Legal academics | Publication strategy, journal selection, promotion track, ethics board |
 | Courthouse | v1.0.3 | Bench and prosecution | Judge and prosecutor workflows · ArthurMask |
 
@@ -47,32 +47,31 @@ Coverage is real but not uniform in depth, and the packages say which tier a
 source sits in rather than papering over the difference.
 
 - **Primary-source MCP** (verbatim norm text and case law): Türkiye · Switzerland ·
-  United States (case law) · Azerbaijan — via **ArthurLegal MCP** (Türkiye under the
-  `tr_` prefix: courts, legislation with gerekçe, Official Gazette, eight regulators and a
+  United States (case law), via **ArthurLegal MCP** (Türkiye under the
+  `tr_` prefix: courts, legislation with gerekçe, Official Gazette, decisions of 22 Turkish institutions in full text and a
   semantic archive of regulator decisions (current count in `status`); source [`arthur-tr-hukuk-mcp`](https://github.com/beerbottle90/arthurlegal-mcp/tree/master/arthur-tr-hukuk-mcp)), **OpenCaseLaw.ch** (over 1 million Swiss federal and cantonal
   decisions, 42 tools), **CourtListener** (Free Law Project — US federal and state
   opinions, PACER dockets, citation network, and citation verification as a defence
   against fabricated citations), **Fedlex** (Swiss federal legislation — article
-  text and amendment history), and the same **ArthurLegal MCP** — fourteen more jurisdictions and the
-  Turkish land registry (live parcels from TKGM Parsel Sorgu) behind the one connector (139 tools in total): Azerbaijan (official `api.e-qanun.az` with in-force
-  status verification), Austria, Germany, the Netherlands, Poland, Spain, Finland
-  and Ireland, plus scholarship and contract corpora. Every tool carries its
-  jurisdiction as a prefix, because `get_act` means six different things across
-  the underlying servers.
+  text and amendment history), and the same **ArthurLegal MCP**: Germany (case law and parliamentary
+  papers), France, Italy, US federal legislation and the ECtHR, decisions of two foreign
+  bodies (CAS and FIBA BAT) and the Turkish land registry (live parcels from TKGM Parsel Sorgu),
+  all behind the one connector. Arthur offers by tool only the sources in its claim, tried
+  live. Every tool carries its jurisdiction as a prefix.
 - **Legislation via WebFetch** (no extra connector): UK · US (federal legislation,
-  GovInfo) · EU / CJEU / ECHR · Germany · France · Italy · Japan · Russia · China ·
-  Serbia.
-- **Cross-cutting corpora** (inside ArthurLegal MCP): 5,125 signed petroleum and
-  mining contracts across 107 countries with expert clause annotations (CC BY-SA
-  4.0, NRGI/CCSI) · 10 federated open-access scholarship indexes, including 19
-  Turkish law journals via DergiPark's official OAI-PMH endpoint.
+  GovInfo) · EU / CJEU / ECHR · Germany (statutes) · France · Italy · Japan · Russia · China ·
+  Serbia · Azerbaijan · Austria · the Netherlands · Poland · Spain · Finland · Ireland.
+- **Cross-cutting corpora** (WebFetch; no Arthur tool since 11.12.2026): signed petroleum
+  and mining contracts with expert clause annotations from ResourceContracts (CC BY-SA
+  4.0, NRGI/CCSI) · open-access legal scholarship from DOAJ, Crossref and OpenAlex ·
+  legal-entity identity (LEI) from GLEIF.
 - **Sanctions screening** (no extra connector): the official OFAC, EU, UK OFSI and UN
   lists via WebFetch.
 
 Türkiye currently has the deepest coverage — its own backend inside ArthurLegal MCP
 and the largest share of the reference layer. Sources whose official endpoints do not
-answer reliably (KİK, Sayıştay, TÜRKPATENT, İSTAÇ) are left out rather than stubbed. Switzerland, the United
-States and Azerbaijan follow with primary-source MCP access.
+answer reliably (KİK, Sayıştay, TÜRKPATENT, İSTAÇ) are left out rather than stubbed. Switzerland and the United
+States follow with primary-source MCP access.
 
 **Design principle: no unsourced law**
 

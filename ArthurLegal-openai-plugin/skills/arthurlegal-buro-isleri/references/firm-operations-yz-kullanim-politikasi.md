@@ -396,7 +396,7 @@ masanın geçmişi o cihazda kalır. Araç yoksa masanın Geçmiş ekranındaki 
 > dondurmez. Dar sorgu; iptal olursa ayni sorguyu tekrarlama, bol ve hangi kismin
 > kapsanmadigini soyle.
 >
-> **Meslek sirri (Av. K. m. 36):** scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — muvekkil
+> **Meslek sirri (Av. K. m. 36):** doktrin ve emsal sozlesme aramalari (Arthur'da araci yok; web erişimi: DOAJ, Crossref, OpenAlex, api.resourcecontracts.org) kamuya acik kaynaklara gider; muvekkil
 > bilgisi, dosya ozeti, karsi taraf adi veya gizli taslak **gonderilmez**. Sorgu
 > soyut hukuki kavram olur (`mucbir sebep uyarlama`), dosya alintisi olmaz.
 > Ayrica bkz. `../arthurlegal/references/mesleki-sir-rehberi.md`.

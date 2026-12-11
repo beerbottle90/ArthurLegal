@@ -94,7 +94,7 @@ Dallanma:
 
 Yapılandırılmış ile **çalışan** bağlantı farklıdır; karıştırma.
 - **Arthur MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="4857", madde_no="18")` ve `tr_ictihat_ara(courts=["YARGITAYKARARI"], chamber="H9", query="işe iade geçerli neden")`. Cevap geldiyse ✓.
-- **Yabancı ülke kaynakları** (`de_`, `ie_`, `it_`, `us_` araçları; AB, Birleşik Krallık ve öteki ülkeler için web erişimi rehberleri) — yalnız yurt dışı çalışan/genişleme varsa; araç sonucu ince gelirse önce `status`.
+- **Yabancı ülke kaynakları** (`de_`, `it_`, `us_` araçları; AB, Birleşik Krallık, İrlanda ve öteki ülkeler için web erişimi rehberleri) — yalnız yurt dışı çalışan/genişleme varsa; araç sonucu ince gelirse önce `status`.
 - **İK/bordro sistemi, belge deposu (Google Drive, SharePoint, Box), Slack** — deneyebiliyorsan dene; deneyemiyorsan ⚪.
 
 Rapor:
@@ -208,7 +208,7 @@ Kullanıcı görüşmede somut bir iş söylediyse bu listeyi atla. Uygunsa ekle
 > dondurmez. Dar sorgu; iptal olursa ayni sorguyu tekrarlama, bol ve hangi kismin
 > kapsanmadigini soyle.
 >
-> **Gizlilik:** scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
+> **Gizlilik:** doktrin ve emsal sozlesme aramalari (Arthur'da araci yok; web erişimi: DOAJ, Crossref, OpenAlex, api.resourcecontracts.org) kamuya acik kaynaklara gider; gizli taslak, muzakere
 > pozisyonu veya kisisel veri **gonderilmez**.
 
 | Ihtiyac | Kaynak skill |

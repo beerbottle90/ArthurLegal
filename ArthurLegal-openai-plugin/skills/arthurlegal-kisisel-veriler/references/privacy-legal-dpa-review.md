@@ -72,7 +72,7 @@ Rakamlar playbook'tan, yasal taban Kanun'dan. Taban az sonuç dönerse sessizce 
 | Silme / iade | Sona ermede süre, tutanak, yedek | m. 7; Silme Yönetmeliği | "Ticari olarak makul" silme |
 | Sorumluluk | Ana sözleşme tavanı mı, ayrı mı; istisnalar | TBK m. 115/1 (ağır kusurdan önceden sorumsuzluk anlaşması kesin hükümsüz); m. 18/2 (cezanın muhatabı) | Sınırsız veri sorumluluğu; ceza tazmini |
 
-- **m. 12/2 "müştereken"**: bunun ilgili kişiye karşı müteselsil sorumluluk anlamına gelip gelmediği ve iç ilişkide kusur dağılımı **tartışmalı — doktrin ve içtihadı kontrol et** (`scholar_search_legal_scholarship`, `tr_ictihat_semantik_ara`). Rücu ve tazmin klozunu bu belirsizliği gözeterek kur.
+- **m. 12/2 "müştereken"**: bunun ilgili kişiye karşı müteselsil sorumluluk anlamına gelip gelmediği ve iç ilişkide kusur dağılımı **tartışmalı — doktrin ve içtihadı kontrol et** (içtihat `tr_ictihat_semantik_ara`; doktrin için Arthur'da araç yok, web erişimi, `lex-scholar-rehberi.md`). Rücu ve tazmin klozunu bu belirsizliği gözeterek kur.
 - **İdari para cezası:** m. 18/1-a–ç cezaları veri sorumlusuna, (d) bendindeki standart sözleşme bildirim cezası veri sorumlusu ya da veri işleyen gerçek kişi ve özel hukuk tüzel kişilerine uygulanır (m. 18/2). Cezanın sözleşmeyle karşı tarafa yansıtılabilirliği (tazmin klozu) **tartışmalı — içtihadı kontrol et**.
 - **Tavan klozu:** kast ve ağır kusur tavan dışında kalmalı (TBK m. 115/1).
 - **Karşı tarafın matbu DPA'sı:** tek başına önceden hazırlanıp sunulan hükümler genel işlem koşuludur (TBK m. 20); karşı tarafın menfaatine aykırı koşul, açıkça bilgi verilip içeriği öğrenme imkânı sağlanmadıysa yazılmamış sayılır (TBK m. 21/1). Tacirler arası uygulamadaki etkisi için içtihadı kontrol et.

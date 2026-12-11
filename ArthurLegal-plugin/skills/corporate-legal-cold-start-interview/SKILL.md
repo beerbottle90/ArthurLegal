@@ -74,8 +74,8 @@ Seçimi bekle. **Hızlı yol:** yalnız Bölüm 0 ve modül seçimi; diğer her 
 
 Yapılandırılmış ile **çalışan** bağlantıyı karıştırma.
 - **Arthur MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="6102", madde_no="390")`. Cevap geldiyse ✓.
-- **Tüzel kişi/LEI (`gleif_`)** — yabancı ana şirket ya da bağlı şirket varsa: `gleif_autocomplete` ile dene.
-- **Yabancı ülke kaynakları** (`de_`, `ie_`, `fr_`, `it_`, `us_` araçları; Birleşik Krallık, AB, Hollanda ve öteki ülkeler için WebFetch rehberleri) — yalnız yabancı bağlı şirket varsa; araç sonucu ince gelirse önce `status`.
+- **Tüzel kişi/LEI:** Arthur'da GLEIF aracı yok; yabancı ana şirket ya da bağlı şirket varsa api.gleif.org WebFetch ile dene (`gleif-rehberi.md`); kayıt gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://search.gleif.org/`.
+- **Yabancı ülke kaynakları** (`de_`, `fr_`, `it_`, `us_` araçları; Birleşik Krallık, AB, Hollanda, İrlanda ve öteki ülkeler için WebFetch rehberleri) — yalnız yabancı bağlı şirket varsa; araç sonucu ince gelirse önce `status`.
 - **Veri odası (Intralinks, Datasite, Box), YK portalı, belge deposu, takvim, Slack** — deneyebiliyorsan dene; deneyemiyorsan ⚪.
 
 Raporla: ✓ bağlı (denendi) · ⚪ yapılandırılmış, doğrulanmadı — MCP ayarlarından teyit edin · ✗ yok — [özellik] [manuel yönteme] düşer, nasıl bağlanır (ör. "Box bağlı değil. Cowork: Ayarlar → Bağlayıcılar → Box. Claude Code: `/mcp`. Belgeleri yapıştırarak da çalışır."), sonra `--check-integrations`. "Hepsine gerek yok; çekirdek özellikler dosya erişimiyle çalışır." Arthur MCP ✗ ise: "Her madde ve karar atfı 'doğrulanmadı' işaretlenir ve UYARI satırı taşır."
@@ -115,7 +115,7 @@ Etkin modülleri profilin başındaki `*Active modules:*` satırına yaz; yalnı
 Yoksa:
 - **Ne iş yapıyor?** Web sitesi, faaliyet raporu ya da KAP sayfası bağlantısı yeter; ya da tek cümle: ne satıyor, kime, nasıl.
 - **Kim?** Ticaret unvanı ([Müvekkil]), şirket türü (AŞ / Ltd. / halka açık AŞ / yabancı şirket şubesi), sicil müdürlüğü, sektör ve düzenleyici (BDDK, EPDK, SPK, BTK, Rekabet), hesap dönemi.
-- **Grup:** ana şirket ve bağlı şirketler; yabancı ana şirket varsa LEI'yi `gleif_search_entities` / `gleif_get_group_structure` ile teyit et; aile şirketi mi, kurumsal yatırımcı var mı, pay sahipleri sözleşmesi var mı.
+- **Grup:** ana şirket ve bağlı şirketler; yabancı ana şirket varsa LEI'yi api.gleif.org WebFetch ile teyit et (`gleif-rehberi.md`; Arthur'da araç yok); aile şirketi mi, kurumsal yatırımcı var mı, pay sahipleri sözleşmesi var mı.
 - **Hukuk ekibi:** yalnız siz mi, ekip mi?
 - **Eskalasyon:** "Bir inceleme yetkinizi aşan bir şey bulduğunda — yeni bir bulgu, önemlilik kararı, menfaat çatışmalı YK kararı, açıklama listesinde takdir gerektiren kalem — kime gider? İsim ya da rol (hukuk müşaviri, yönetici ortak, işlem lideri) ya da 'kendim karar veririm'." (Bunu `/arthurlegal:corporate-legal-diligence-issue-extraction`, `/arthurlegal:corporate-legal-material-contract-schedule`, `/arthurlegal:corporate-legal-written-consent` ve diğerleri kullanır.)
 
@@ -222,7 +222,7 @@ Bitirmeden yazılanı yeniden oku: yer tutucu kalan bölüm (sor), seed belgesi 
 > dondurmez. Dar sorgu; iptal olursa ayni sorguyu tekrarlama, bol ve hangi kismin
 > kapsanmadigini soyle.
 >
-> **Gizlilik:** scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
+> **Gizlilik:** doktrin ve emsal sozlesme aramalari (Arthur'da araci yok; WebFetch: DOAJ, Crossref, OpenAlex, api.resourcecontracts.org) kamuya acik kaynaklara gider; gizli taslak, muzakere
 > pozisyonu veya kisisel veri **gonderilmez**.
 
 | Ihtiyac | Kaynak skill |

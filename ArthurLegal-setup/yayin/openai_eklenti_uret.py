@@ -340,8 +340,8 @@ def uret(kok: Path = KOK, surum: Optional[str] = None) -> Dict[str, bytes]:
         "name": AD,
         "version": surum,
         "description": ("Turkish-law-first legal assistant for lawyers in Türkiye: %d workflows in 11 practice areas, "
-                        "with citations checked against the official text through Arthur MCP (%d jurisdictions)."
-                        % (len(akis), EK.YARGI_CEVRESI)),
+                        "with citations checked against the official text through Arthur MCP (%s)."
+                        % (len(akis), EK.EKLENTI_KAPSAM_EN)),
         "author": {"name": "Arthur", "url": EK.DEPO},
         "homepage": EK.DEPO + "/tree/main/" + CIKTI,
         "repository": EK.DEPO,
@@ -350,8 +350,8 @@ def uret(kok: Path = KOK, surum: Optional[str] = None) -> Dict[str, bytes]:
         "extensions": {"com.openai": {"interface": {
             "displayName": "Arthur",
             "shortDescription": "Turkish legal research with citations checked against the official text",
-            "longDescription": ("Legislation, case law and regulator decisions from official sources in thirteen "
-                                "jurisdictions, Turkish first; %d law-firm workflows in 11 practice areas; the "
+            "longDescription": ("Legislation, case law and regulator decisions from official sources in five "
+                                "countries and the ECtHR, Turkish first; %d law-firm workflows in 11 practice areas; the "
                                 "Arthur desk shows the question, every research step and the answer with its "
                                 "citations checked. Free for lawyers and legal professionals in Türkiye, and for people seeking information about their own matters; non-commercial, open source." % len(akis)),
             "developerName": "Arthur",

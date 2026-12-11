@@ -47,8 +47,8 @@ numarası üretmeye **yapısal olarak eğilimlidir**. Bu skill o eğilime karş�
 | İsviçre federal mevzuat | Fedlex MCP | `[Fedlex — SR no — GG.AA.YYYY]` |
 | AB hukuku | CELLAR WebFetch, CELEX ile (`eu-legislation-rehberi.md`; Arthur'da AB aracı yok) | `[EUR-Lex — CELEX no — GG.AA.YYYY]` |
 | AİHM | HUDOC (App. no) | `[HUDOC — App. no — GG.AA.YYYY]` |
-| Akademik makale (DOI) | Arthur MCP `scholar_resolve_doi` (Crossref + Unpaywall); yedek Crossref REST | `[Crossref — DOI — GG.AA.YYYY]` |
-| Akademik metadata | `scholar_search_legal_scholarship`; yedek OpenAlex / Semantic Scholar | `[OpenAlex — ID — GG.AA.YYYY]` |
+| Akademik makale (DOI) | Arthur'da araç yok: Crossref REST WebFetch, atıfa `(MCP kullanılmadı)` | `[Crossref — DOI — GG.AA.YYYY]` |
+| Akademik metadata | Arthur'da araç yok: DOAJ, Crossref, OpenAlex WebFetch (`akademik-api-rehberi.md`); yedek Semantic Scholar | `[OpenAlex — ID — GG.AA.YYYY]` |
 | Açık erişim dergi | DOAJ | `[DOAJ — ISSN — GG.AA.YYYY]` |
 | Abonelik veritabanı | **erişim yok** | `UYARI: veri çekilemedi, teyidiniz gerekli: <abonelik veritabanının adresi>` |
 | Kitap / monografi | genellikle API yok | `UYARI: veri çekilemedi, teyidiniz gerekli: <kütüphane kataloğu ya da yayınevi sayfası>` |

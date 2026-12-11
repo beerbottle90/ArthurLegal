@@ -76,7 +76,7 @@ Profildeki kişiyi ya da rolü yaz. Matris bu durumu kapsamıyorsa söyle: "Eska
 - Temsile yetkililer ve temsil şekilleri ticaret siciline tescil ve ilan edilir (m. 373/1). İç sınırlamalar iyiniyetli üçüncü kişiye karşı hüküm ifade etmez; yalnız tescil ve ilan edilen merkez/şube ya da birlikte kullanma sınırlamaları geçerlidir (m. 371/3).
 - Sınırlı yetkili ticari vekil ve diğer tacir yardımcıları iç yönergeyle görev ve yetkileri belirlenerek atanabilir; iç yönergenin ve bu kişilerin tescil ve ilanı zorunludur (m. 371/7). Ltd.'de anonim şirket hükümleri kıyasen uygulanır (m. 629).
 
-Talebe ekle: imzalayacak kişi, imza sirküleri / sicil kaydındaki yetki şekli (tek/çift, sınır), karşı tarafın imzacısının yetkisi teyit edildi mi (güncel imza sirküleri ya da Türkiye Ticaret Sicili Gazetesi ilanı). Yetki belirsizse bu da ayrı bir eskalasyon kalemidir. Yabancı karşı tarafta: tüzel kişi kimliği için `gleif_search_entities`, temsil kuralı için o ülkenin hukuku — `/arthurlegal:commercial-legal-governing-law-review`.
+Talebe ekle: imzalayacak kişi, imza sirküleri / sicil kaydındaki yetki şekli (tek/çift, sınır), karşı tarafın imzacısının yetkisi teyit edildi mi (güncel imza sirküleri ya da Türkiye Ticaret Sicili Gazetesi ilanı). Yetki belirsizse bu da ayrı bir eskalasyon kalemidir. Yabancı karşı tarafta: tüzel kişi kimliği için GLEIF (Arthur'da araç yok; api.gleif.org WebFetch, `gleif-rehberi.md`), temsil kuralı için o ülkenin hukuku: `/arthurlegal:commercial-legal-governing-law-review`.
 
 ### Adım 5 — Talebi yaz
 
@@ -152,7 +152,7 @@ Aşırı eskalasyon onaylayanı alıştırır diye eskalasyonu bastırma; bu, av
 > dondurmez. Dar sorgu; iptal olursa ayni sorguyu tekrarlama, bol ve hangi kismin
 > kapsanmadigini soyle.
 >
-> **Gizlilik:** scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
+> **Gizlilik:** doktrin ve emsal sozlesme aramalari (Arthur'da araci yok; WebFetch: DOAJ, Crossref, OpenAlex, api.resourcecontracts.org) kamuya acik kaynaklara gider; gizli taslak, muzakere
 > pozisyonu veya kisisel veri **gonderilmez**.
 
 | Ihtiyac | Kaynak skill |

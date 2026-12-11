@@ -9,7 +9,7 @@
 | Requirement | Details |
 |---|---|
 | Claude.ai account | Pro or Team plan (required for Projects feature) |
-| Arthur MCP | `https://arthurlegal-mcp.fly.dev/mcp` — one connector, Türkiye plus five jurisdictions + land registry, no auth (Step 4) |
+| Arthur MCP | `https://arthurlegal-mcp.fly.dev/mcp` — one connector, Türkiye plus four countries and the ECtHR + land registry, no auth (Step 4) |
 | TR Legal MCP | yargi-mcp-pro connector — only for ECHR, KİK, Sayıştay, Reklam Kurulu, KDK, TBB, HSK (optional — Step 4b) |
 | ArthurMask | Local privacy gate that masks documents on your computer; Windows 10/11 64-bit + Claude Desktop (recommended, optional — Step 5) |
 
@@ -150,7 +150,7 @@ knowledge/references/karsilastirmali-hukuk-rehberi.md
 
 ---
 
-## Step 4 — Connect Arthur MCP (Türkiye plus five jurisdictions, one endpoint)
+## Step 4 — Connect Arthur MCP (Türkiye plus four countries and the ECtHR, one endpoint)
 
 Project → **Customize** → **Connectors** → **+ Add custom connector**
 
@@ -171,17 +171,17 @@ see `knowledge/references/tapu-kadastro-rehberi.md`.
 | `fr_` | 🇫🇷 France: Légifrance code articles and Constitutional Council decisions (no ordinary court decisions) |
 | `it_` | 🇮🇹 Italy: Normattiva legislation full text (case law as links only) |
 | `us_` | 🇺🇸 United States: U.S. Code and Federal Register full text (no CFR tool: GovInfo link service by WebFetch; no case law) |
-| `ie_` | 🇮🇪 Ireland — Acts of the Oireachtas (indexed) |
-| `de_` | 🇩🇪 Germany — federal legislation + BVerfG/BGH/BAG/BFH/BVerwG |
-| `scholar_` | 🌍 Legal scholarship — 10 indexes incl. 19 Turkish law journals (DergiPark) |
-| `contracts_` | 🌍 5,125 signed PSA/JOA contracts |
-| `gleif_` | 🌍 Legal-entity identity + group structure (LEI) |
+| none | 🇮🇪 Ireland: no Arthur tool; irishstatutebook.ie by WebFetch (`irlanda-hukuku-rehberi.md`) |
+| `de_` | 🇩🇪 Germany: federal court case law (BVerfG/BGH/BAG/BFH/BVerwG; NeuRIS, `de_case_search`), state courts (`de_oldp_*`), Bundestag papers (`de_dip_*`); no Arthur tool for statutes: gesetze-im-internet.de, with dejure.org as the fallback, by WebFetch (`germany-legislation-rehberi.md`) |
+| none | 🌍 Legal scholarship: no Arthur tool; DOAJ, Crossref, OpenAlex by WebFetch (`lex-scholar-rehberi.md`) |
+| none | 🌍 Signed PSA/JOA contract precedent: no Arthur tool; api.resourcecontracts.org by WebFetch (`resourcecontracts-rehberi.md`) |
+| none | 🌍 Legal-entity identity and group structure (LEI): no Arthur tool; api.gleif.org by WebFetch (`gleif-rehberi.md`) |
 | `tkgm_` | 🇹🇷 Land registry and cadastre — live parcels from TKGM Parsel Sorgu (block/parcel, coordinates, place names), parcel report, scaled sketch, legal-basis bridge; at most 30 requests a minute, one consent card per chat |
 
 Austria, Finland, Spain, Japan, Azerbaijan, the Netherlands, Poland, the UK and the EU/CJEU have no Arthur tool: their official sources are reached by WebFetch, as each country guide describes.
 
-> ⚠️ **Prefixes are mandatory.** A name such as `get_act` exists for more than one country
-> across the underlying servers; call tools by their prefixed names: `tr_ictihat_ara`, `de_get_act`.
+> ⚠️ **Prefixes are mandatory.** The same tool name can exist for more than one country
+> across the underlying servers; call tools by their prefixed names: `tr_ictihat_ara`, `de_case_search`.
 
 > ⚠️ **No authentication.** Anyone with the URL can call every tool. They search public
 > sources only; never send a client name, matter number or confidential draft
@@ -211,8 +211,8 @@ indexes baked into the image, semantic search via Voyage AI (`voyage-4-lite`).
 > Once connected, call the `status` tool. Details: [github.com/beerbottle90/arthurlegal-mcp](https://github.com/beerbottle90/arthurlegal-mcp#use-it-directly)
 
 > **Without it** the package still works: these thirteen jurisdictions fall back to WebFetch
-> (no Turkish case-law search; AZ in-force status **unverified**), scholarship and contract
-> precedent drop out — and the assistant says so in its output.
+> (no Turkish case-law search; AZ in-force status **unverified**); scholarship and contract
+> precedent come by WebFetch in any case (`lex-scholar-rehberi.md`, `resourcecontracts-rehberi.md`), and the assistant says so in its output.
 
 ---
 

@@ -43,10 +43,11 @@ DESTEK_EPOSTA = "ertug@datsproject.io"
 # karşılaştırır. 09.12.2026 (T099): ilandaki `pl_` araçları ve `nl_search_caselaw`, `nl_search_legislation` uçtan
 # kalktı, kayıt 12'den 11'e indi; portaldaki ilan metni elle güncellenir (B7).
 YARGI_CEVRESI = 11
-# Eklentinin kendi metninin (README, plugin.json) yazdığı sayı: canlı /directory/mcp ucundaki önekler, Türkiye dahil
-# (09.12.2026, T099 sonrası: at, az, cz, de, es, eu, fi, fr, ie, it, jp, kz, nl, tr, uk, us; echr bir mahkemedir, ayrı
-# sayılmaz). İlan B7 ile güncellenince ikisi birleşir.
-EKLENTI_YARGI_CEVRESI = 16
+# Eklentinin kendi metninin (README, plugin.json) yazdığı kapsam: Arthur'un iddiası (A177, 11.12.2026; canlı
+# /directory/mcp önekleri de, fr, it, tr, us ve echr). İlan B7 ile güncellenince YARGI_CEVRESI de buna göre değişir.
+EKLENTI_KAPSAM_EN = "5 countries and the ECtHR"
+EKLENTI_KAPSAM_UZUN_EN = ("Türkiye, Germany (case law), France, Italy and United States federal law, plus the European Court "
+                          "of Human Rights")
 # Dizin profilinin araç sayısı ve tam uçta olup dizinde olmayan araçlar (arthurlegal-mcp server.py
 # DIRECTORY_EXCLUDED_PREFIXES, DIRECTORY_EXCLUDED_TOOLS, build_directory). 09.12.2026 canlı: tam uç 160, dizin 134; T099
 # 13 aracı kaldırır (147, 121), T101 `it_search_articles`'ı ekler: tam uç 148, dizin 122.
@@ -107,9 +108,9 @@ SIMGE = ".claude-plugin/icon.png"
 # anılır, adres ve kurulum adımı verilmez. Her kalıp (düzenli ifade, re.S) rehberde tam bir kez eşleşmelidir: rehber
 # değişip kalıp tutmazsa üretim durur (eski metin sessizce eklentiye girmesin).
 _BAGLIYSA = "yalnız kullanıcının Claude hesabında zaten bağlıysa kullanılır; eklenti bu bağlantıyı kurmaz ve adres vermez."
-# Kendi bağlayıcımızın sunduğu dokuz kaynağın rehberi üç yolu sayar; claude.ai Projects yolu eklentide yoktur.
-_KENDI_KAYNAK = ("de-eli-mcp", "ie-statutebook-mcp",
-                 "lex-scholar", "resourcecontracts")
+# Kendi bağlayıcımızın sunduğu kaynağın rehberi üç yolu sayar; claude.ai Projects yolu eklentide yoktur. 11.12.2026
+# (T108, A171): İrlanda, doktrin ve sözleşme emsali rehberleri artık yalnız WebFetch yolunu anlatır, listeden çıktı.
+_KENDI_KAYNAK = ("de-eli-mcp",)
 _PROJECTS_YOLU = (re.escape(", claude.ai Projelerinde KURULUM Adım 4'teki Arthur MCP bağlayıcısından."), ".")
 REHBER_DIZIN_UYARLAMALARI: Dict[str, List[Tuple[str, str]]] = {
     "courtlistener-rehberi.md": [
@@ -317,8 +318,7 @@ Arthur is a Turkish-law-first legal assistant for law firms. This plugin brings 
 {beceri_sayisi} practice skills to Claude: contracts and NDAs, corporate and M&A, employment, KVKK and privacy,
 regulatory, intellectual property, litigation and petitions, tax, administrative law, criminal defense, energy and
 finance, expert opinions, contract drafting and law firm operations. Statutes and decisions are quoted from the official
-text through Arthur MCP, which covers {EKLENTI_YARGI_CEVRESI} jurisdictions from Türkiye and the EU to the UK, Germany and
-Japan, plus legal-entity identity, open-access legal scholarship and published resource contracts.
+text through Arthur MCP, which covers {EKLENTI_KAPSAM_UZUN_EN}.
 
 Plugin version {surum}, built from the Arthur Law Firm package {paket_surumu}. Source: [{DEPO}]({DEPO}).
 
@@ -433,8 +433,8 @@ def uret(kok: Path = KOK, surum: Optional[str] = None) -> Dict[str, bytes]:
         "displayName": "Arthur",
         "version": surum,
         "description": ("Turkish-law-first legal assistant for law firms: %d practice skills with citations checked "
-                        "against the official text through Arthur MCP (%d jurisdictions)."
-                        % (len(beceriler), EKLENTI_YARGI_CEVRESI)),
+                        "against the official text through Arthur MCP (%s)."
+                        % (len(beceriler), EKLENTI_KAPSAM_EN)),
         "author": {"name": "Arthur", "url": DEPO},
         "homepage": DEPO + "/tree/main/" + CIKTI,
         "repository": DEPO,

@@ -67,7 +67,7 @@ Süresinde yenilenmeyen marka ve tasarımın hakkı sona erer (SMK m. 28/1-a, m.
 - AB markası ve topluluk tasarımı: CELEX `32017R1001` (AB Marka Tüzüğü), CELEX `32002R0006` + değişiklik `32024R2822` (topluluk tasarımları); CELLAR üç adımı (`eurlex-cellar-rehberi.md`).
 - Birleşik Krallık marka yenilemesi: legislation.gov.uk web erişimi, `ukpga/1994/26` s. 43 (`uk-legislation-rehberi.md`).
 - Almanya marka süresi ve yenileme: MarkenG § 47: gesetze-im-internet.de, bağlanmazsa dejure.org web erişimi (`germany-legislation-rehberi.md`).
-- Öneki olan öteki ülkeler (`ie_`, `fr_`, `it_`, `us_`): süre ve yenileme kuralını ulusal kanundan araçla çek; Japonya, İspanya, Avusturya, Finlandiya ve Azerbaycan'da ülke rehberindeki web erişimi yoluyla; ücret tutarı için yine yerel vekile teyit.
+- Öneki olan öteki ülkeler (`fr_`, `it_`, `us_`): süre ve yenileme kuralını ulusal kanundan araçla çek; İrlanda, Japonya, İspanya, Avusturya, Finlandiya ve Azerbaycan'da ülke rehberindeki web erişimi yoluyla; ücret tutarı için yine yerel vekile teyit.
 - Öneki olmayan ülkeler (ABD dahil), EPO yıllık ücretleri, WIPO: "Arthur'da kaynak yok" → `agent_managed: true`, yerel vekile teyit.
 
 **Alan adları:** kayıt kuruluşunun bitiş tarihini kaydet; ek süre ve geri alma kuralları kayıt kuruluşuna göre değişir — kayıt kuruluşundan teyit et (Arthur'da araç yok).

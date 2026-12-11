@@ -23,7 +23,7 @@
 | Anayasa Mahkemesi kararı | constcourt.gov.az / CODICES | §3, §4 |
 | Enerji sektörü mevzuatı (EN) | minenergy.gov.az | §2 |
 | İş hukuku mevzuatı | e-qanun.az web erişimi (statü doğrulanmaz); NATLEX 403 veriyor, kullanma | §5 |
-| AZ hukuku hakkında doktrin | `lex-scholar-rehberi.md` (İKİNCİL — AZ'de açık erişim hukuk dergisi yok, yalnız OpenAlex) | — |
+| AZ hukuku hakkında doktrin | `lex-scholar-rehberi.md` (İKİNCİL, web erişimi; AZ'de açık erişim hukuk dergisi yok, yalnız OpenAlex) | — |
 | İmzalı AZ sözleşme emsali (PSA/JOA) | `resourcecontracts-rehberi.md` | — |
 
 | Kaynak | Tür | İçerik | Dil | Öncelik |
@@ -192,7 +192,7 @@ web erişimi:
 >    iş / sosyal güvenlik mevzuatı. Arthur'da Azerbaycan aracı yok (10.12.2026).
 >    ⚠️ Bu yolda **statü doğrulanmaz**; atıfa `(statü doğrulanmadı)` kaydını düş. Metin gelmezse
 >    `UYARI: veri çekilemedi, teyidiniz gerekli: https://e-qanun.az/`.
-> 2. **Arthur MCP `scholar_` araçları** — AZ iş hukuku doktrini (**ikincil** kaynak).
+> 2. AZ iş hukuku doktrini (**ikincil** kaynak): Arthur'da doktrin aracı yok; web erişimi yolu `lex-scholar-rehberi.md`.
 
 *(Aşağıdaki desen arşivdir — çağırma.)*
 

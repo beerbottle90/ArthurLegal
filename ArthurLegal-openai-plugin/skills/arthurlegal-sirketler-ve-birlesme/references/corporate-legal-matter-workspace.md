@@ -50,7 +50,7 @@ Slug küçük harf ve tireli, Türkçe karakter yok: `abc-pay-alimi-2026`, `xyz-
 2. **Çıkar çatışması kapısı** (büroda): Avukat; aynı işte menfaati zıt bir tarafa avukatlık etmiş ya da mütalaa vermişse ve kendi düzenlediği bir senet ya da sözleşmenin hükümsüzlüğünü ileri sürmek durumu ortaya çıkmışsa işi reddetmek zorundadır; bu zorunluluk ortakları ve yanında çalışan avukatları da kapsar (Av. K. m. 38). Kurumsal işte sık görülen hâller: aynı şirketin pay sahipleri arasında uyuşmazlık (büro daha önce şirkete ya da bir pay sahibine danışmanlık verdiyse), büronun hazırladığı esas sözleşme, pay devri ya da pay sahipleri sözleşmesine karşı geçersizlik ileri sürülecekse, aynı satış sürecinde birden fazla alıcı adayı (m. 38 kapsamına girip girmediği olaya göre değerlendirilir — avukata işaretle). Sor: "Bu matter için çatışma kontrolü yapıldı mı?" (Hukuk Bürosu paketinde ``firm-operations-conflict-check` iş akışı (`arthurlegal-buro-isleri` becerisi, `../arthurlegal-buro-isleri/references/firm-operations-conflict-check.md`)`.) Bu skill çatışma kontrolünü kendisi yapmaz ve bu amaçla başka matter'ların dosyalarını okumaz; cevap "hayır" ise `matter.md`'ye `Çatışma kontrolü: YAPILMADI` yaz ve avukata hatırlat.
 3. Ön görüşme:
    - **Müvekkil** — temsil ettiğimiz şirket ya da pay sahibi (şirket içinde: iş birimi veya grup şirketi); şirket türü (AŞ / Ltd. / halka açık AŞ / yabancı)
-   - **Karşı taraf** — birden fazla olabilir (alıcı/satıcı, yatırımcı, diğer pay sahipleri); yabancıysa LEI ve grup yapısı için `gleif_search_entities` / `gleif_get_group_structure`
+   - **Karşı taraf** — birden fazla olabilir (alıcı/satıcı, yatırımcı, diğer pay sahipleri); yabancıysa LEI ve grup yapısı için api.gleif.org web erişimi (`gleif-rehberi.md`; Arthur'da araç yok)
    - **Matter türü** — M&A alıcı | M&A satıcı | yatırım/finansman | YK/GK işi | esas sözleşme değişikliği | pay devri | birleşme/bölünme/tür değişikliği | grup yeniden yapılanması | entegrasyon | şirket uyumu | diğer
    - **Gizlilik düzeyi** — standart | yüksek | kapalı ekip (clean team; ör. rakipler arası işlemde rekabet açısından hassas bilgi)
    - **Kritik tarihler** — GK tarihi ve çağrı son günü, imza ve kapanış hedefi, düzenleyici onay (Rekabet Kurulu, sektör kurumu) beklentisi, tescil son günü
@@ -143,7 +143,7 @@ Uygulama PROFIL.md'sinde `Cross-matter context:` bayrağı vardır. `off` iken (
 > dondurmez. Dar sorgu; iptal olursa ayni sorguyu tekrarlama, bol ve hangi kismin
 > kapsanmadigini soyle.
 >
-> **Gizlilik:** scholar_ ve contracts_ araclari kamuya acik kaynaklarda arama yapar — gizli taslak, muzakere
+> **Gizlilik:** doktrin ve emsal sozlesme aramalari (Arthur'da araci yok; web erişimi: DOAJ, Crossref, OpenAlex, api.resourcecontracts.org) kamuya acik kaynaklara gider; gizli taslak, muzakere
 > pozisyonu veya kisisel veri **gonderilmez**.
 
 | Ihtiyac | Kaynak skill |
