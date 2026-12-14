@@ -161,7 +161,7 @@ Project → **Customize** → **Connectors** → **+ Add custom connector**
 | **Auth** | **None** |
 
 One endpoint. Türkiye is inside this connector under the `tr_`
-prefix (26 tools) and the Turkish land registry under `tkgm_` (17 tools) — no separate Turkish-law or
+prefix (26 tools) and the Turkish land registry under `tkgm_` (21 tools) — no separate Turkish-law or
 land-registry connector is needed. The first live land-registry query in a chat shows a one-time consent card;
 see `knowledge/references/tapu-kadastro-rehberi.md`.
 
