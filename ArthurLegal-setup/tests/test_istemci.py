@@ -1744,6 +1744,77 @@ class GuncelleyiciTesti(unittest.TestCase):
             self.assertFalse((Path(t) / "kok" / "surumler" / "0.0.2").exists())
 
 
+class JetonYonlendirmeTesti(unittest.TestCase):
+    """Özel dağıtım jetonu yalnız istendiği adrese gider; başka hosta yönlendirmede düşürülür."""
+
+    def _sunucular(self):
+        gorulen = []
+
+        class Hedef(http.server.BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+
+            def do_GET(self):
+                gorulen.append(("hedef", self.path, self.headers.get("Authorization")))
+                govde = b"paket"
+                self.send_response(200)
+                self.send_header("Content-Length", str(len(govde)))
+                self.end_headers()
+                self.wfile.write(govde)
+
+        hedef, _ = sunucu_baslat(Hedef)
+        hedef_kapi = hedef.server_address[1]
+
+        class Api(http.server.BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+
+            def do_GET(self):
+                gorulen.append(("api", self.path, self.headers.get("Authorization")))
+                if self.path == "/ayni":
+                    yer = "/son"
+                elif self.path == "/son":
+                    govde = b"ayni-host"
+                    self.send_response(200)
+                    self.send_header("Content-Length", str(len(govde)))
+                    self.end_headers()
+                    self.wfile.write(govde)
+                    return
+                else:  # GitHub gibi: imzalı indirme adresi başka bir hostta
+                    yer = f"http://localhost:{hedef_kapi}/imzali?sig=x"
+                self.send_response(302)
+                self.send_header("Location", yer)
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+
+        api, url = sunucu_baslat(Api)
+        for h in (hedef, api):
+            self.addCleanup(h.server_close)
+            self.addCleanup(h.shutdown)
+        return url, gorulen
+
+    def test_baska_hosta_yonlendirmede_jeton_gitmez(self):
+        import ortak
+        url, gorulen = self._sunucular()
+        govde = ortak.indir(url + "/varlik/1", basliklar={"Authorization": "Bearer jeton-123"})
+        self.assertEqual(govde, b"paket")
+        self.assertEqual(gorulen, [("api", "/varlik/1", "Bearer jeton-123"), ("hedef", "/imzali?sig=x", None)])
+
+    def test_dosyaya_indirmede_de_jeton_gitmez(self):
+        import ortak
+        url, gorulen = self._sunucular()
+        with tempfile.TemporaryDirectory() as t:
+            ortak.indir(url + "/varlik/1", Path(t) / "p.zip", basliklar={"Authorization": "Bearer jeton-123"})
+            self.assertEqual((Path(t) / "p.zip").read_bytes(), b"paket")
+        self.assertEqual([g[2] for g in gorulen], ["Bearer jeton-123", None])
+
+    def test_ayni_host_icinde_jeton_korunur(self):
+        import ortak
+        url, gorulen = self._sunucular()
+        self.assertEqual(ortak.indir(url + "/ayni", basliklar={"Authorization": "Bearer jeton-123"}), b"ayni-host")
+        self.assertEqual([g[2] for g in gorulen], ["Bearer jeton-123", "Bearer jeton-123"])
+
+
 class YayinAnahtariTesti(unittest.TestCase):
     """yayinla.py: kasa anahtarının üretimi ve onunla imza. Ağa çıkmaz (--kuru); gerçek anahtarlara dokunmaz."""
 
