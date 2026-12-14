@@ -70,19 +70,16 @@ KATEGORI_ADI = {   # beceri adı, arthurlegal- önekli: ~/.codex/skills ortak kl
 KONUMSUZ = ("`tkgm_konumdan_parsel`, `tkgm_yer_bul`, `tkgm_koordinat_donustur`, `tkgm_koridor_kesisim`, "
             "`tkgm_parsel_oku`")
 OPENAI_UYARLAMALARI: List[Tuple[str, str]] = [
-    ("`https://arthurlegal-mcp.fly.dev/mcp`, auth yok, 148 araç, 22 önek.",
+    ("`https://arthurlegal-mcp.fly.dev/mcp`, auth yok.",
      "`%s` (bu paketin bağlantısı, OpenAI profili), auth yok; tam uçtaki %s ve `tr_resmi_gazete_ek_sayfa` bu "
      "profilde yoktur, `tkgm_parsel_sorgula`, `tkgm_parsel_raporu` ve `tkgm_baglanti` konum ya da serbest metin "
      "almaz (parsel il/ilçe/mahalle/ada/parsel ile bulunur)." % (MCP_URL, KONUMSUZ)),
-    ("`tr_` 26 (bölüm 7)", "`tr_` 25 (bölüm 7; `tr_resmi_gazete_ek_sayfa` bu profilde yok)"),
-    ("`tr_resmi_gazete_ek_sayfa` (`url`, `sayfa`: ek PDF'inin tek sayfası, tarife ve cetveller için; taranmış sayfa "
-     "görüntü döner)",
-     "`tr_resmi_gazete_ek_sayfa` (`url`, `sayfa`: ek PDF'inin tek sayfası, tarife ve cetveller için; taranmış sayfa "
-     "görüntü döner; yalnız masaüstü kurulumunun yerel sunucusunda, bu bağlantıda yoktur: ekin bağlantısını ver, "
-     "içeriğini yazma)"),
-    ("16. `tkgm_`: ",
-     "16. `tkgm_` (bu bağlantıda konum, adres ya da geometri alan araçlar yoktur: %s; parseli il/ilçe/mahalle/ada/"
-     "parsel ile sorgula): " % KONUMSUZ),
+    ("taranmış sayfa görüntü olarak döner ve tutar o görüntüden okunur.",
+     "taranmış sayfa görüntü olarak döner ve tutar o görüntüden okunur. Bu araç yalnız masaüstü kurulumunun yerel "
+     "sunucusundadır, bu bağlantıda yoktur: ekin bağlantısını ver, içeriğini yazma."),
+    ("`tkgm_*` (Claude Desktop yerel kurulumunda aynı adlar öneksiz)",
+     "`tkgm_*` (bu bağlantıda konum, adres ya da geometri alan araçlar yoktur: %s; parseli il/ilçe/mahalle/ada/"
+     "parsel ile sorgula)" % KONUMSUZ),
 ]
 
 # Claude'a özgü yollar ve adlar, sırayla (uzun kalıp önce). Pratik profili ve çalışma alanları Hafıza notudur (K26).
@@ -224,7 +221,7 @@ farklar şunlardır:
    etiketi yaz. Hafıza araçları yoksa (web, telefon ya da kurulumda Hafıza seçilmemiş) bilgiyi kullanıcıya sor, hiçbir
    yere yazma ve kaydedilmemiş bir şeyi kaydedilmiş sayma.
 4. **Araçlar.** Bu bilgisayarda Arthur kuruluysa (`arthurlegal-yerel` MCP sunucusu) araştırma araçları (`tr_`,
-   `az_`, `eu_`, `uk_` ... önekli), `status`, `hesap_` hesap kartları, tapu araçları ve Arthur Masası oradadır;
+   `de_`, `it_`, `us_` ... önekli), `status`, `hesap_` hesap kartları, tapu araçları ve Arthur Masası oradadır;
    önce onu kullan. Kurulum yoksa (web, telefon) aynı araçlar bu paketin Arthur bağlantısından gelir ({MCP_URL});
    bu bağlantıda konum, adres ya da geometri alan tapu araçları ve `tr_resmi_gazete_ek_sayfa` yoktur.
 5. **UYAP, ArthurMask, yerel tapu.** Yalnız Arthur masaüstü kurulumunda çalışır. Kurulu değilse UYAP verisi
