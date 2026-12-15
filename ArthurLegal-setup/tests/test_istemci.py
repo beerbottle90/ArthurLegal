@@ -3306,21 +3306,26 @@ class MacKurulumTesti(unittest.TestCase):
                                                 "Güncellemeleri Denetle.app", "Proje Klasörleri.app"])
             self.assertEqual((yardimci["Başlangıç Rehberi.app"], yardimci["Arthur'u Kaldır.app"],
                               yardimci["Güncellemeleri Denetle.app"]), ("/usr/bin/open", "/bin/sh", py))
-            # ArthurMask kuruluysa ve seçildiyse masaüstünde onun da takma adı olur.
-            if not Path("/Applications/ArthurMask.app").exists():
+            # ArthurMask kuruluysa ve seçildiyse masaüstünde onun da takma adı olur. Uygulama önce /Applications'ta
+            # aranır (ortak.mask_uygulamasi); bu Mac'te orada gerçek bir ArthurMask kuruluysa aşağıdaki sahte Mask'i
+            # gölgeler ve takma adı gerçek sürümle kurulur, o yüzden sahte Mask'e bağlı denetimler atlanır.
+            gercek_mask = any((Path("/Applications") / ad).exists() for ad in ("ArthurMask.app", "Arthur Mask.app"))
+            if not gercek_mask:
                 self.assertNotIn("Desktop/ArthurMask.app", [y for y, *_ in self.calistir(t, self.LISTE)],
                                  "ArthurMask kurulu değil")
             mask = t / "ev" / "Applications" / "ArthurMask.app" / "Contents" / "Resources" / "runtime" / "bin"
             mask.mkdir(parents=True)
             (mask / "python3").write_bytes(b"")
             liste = {y: (h, a) for y, h, a in self.calistir(t, self.LISTE)}
-            self.assertTrue(liste["Desktop/ArthurMask.app"][0].endswith("Applications/ArthurMask.app"))
+            if not gercek_mask:
+                self.assertTrue(liste["Desktop/ArthurMask.app"][0].endswith("Applications/ArthurMask.app"))
             # Sürümü okunan ArthurMask'in takma adı öteki simgeler gibi sürüm taşır.
             import plistlib
             (mask.parents[2] / "Info.plist").write_bytes(plistlib.dumps({"CFBundleShortVersionString": "1.2.0"}))
             liste = {y: (h, a) for y, h, a in self.calistir(t, self.LISTE)}
-            self.assertNotIn("Desktop/ArthurMask.app", liste)
-            self.assertTrue(liste["Desktop/ArthurMask 1.2.0.app"][0].endswith("Applications/ArthurMask.app"))
+            if not gercek_mask:
+                self.assertNotIn("Desktop/ArthurMask.app", liste)
+                self.assertTrue(liste["Desktop/ArthurMask 1.2.0.app"][0].endswith("Applications/ArthurMask.app"))
             secim_yaz(t / "kok", "adliye", "tapu")
             self.assertNotIn("Desktop/ArthurMask.app", [y for y, *_ in self.calistir(t, self.LISTE)], "Mask seçilmedi")
             # Ana simge (Hukuk Bürosu), İngilizce adlar; seçilmeyen Tapu ve Courthouse yok.
