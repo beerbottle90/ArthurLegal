@@ -2159,7 +2159,8 @@ class ModulTesti(unittest.TestCase):
                    "print(json.dumps([[a['name'] for a in s.yerel_araclar(b.profiller(), b.varsayilan())], "
                    "b.talimat('hukuk-burosu')]))")
             yaz = ("import arthurlegal_sunucu as s; print(json.dumps(s.Sunucu()._arac('hafiza_yaz', "
-                   "{'yol': 'Kurallar.md', 'metin': '- 27.10: dilekçede kısa cümle'})))")
+                   "{'yol': 'Kurallar.md', 'metin': '- 27.10: dilekçede kısa cümle', "
+                   "'kullanici_sozu': 'dilekçede kısa cümle kur'})))")
             adlar, talimat = self.calistir(t, kod)
             self.assertFalse([a for a in adlar if a.startswith("hafiza_")])
             self.assertNotIn("Arthur Hafıza", talimat)
