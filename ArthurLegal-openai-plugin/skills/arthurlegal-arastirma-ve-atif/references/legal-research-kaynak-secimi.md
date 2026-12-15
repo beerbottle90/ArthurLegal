@@ -30,18 +30,18 @@ BİRİNCİL (mevzuat, içtihat)  >  EMSAL (imzalı sözleşme)  >  DOKTRİN (aka
 | TR yargı / Kurul kararı | Arthur MCP (`tr_`) (yargı) | BİRİNCİL | `yargi-mcp-rehberi.md` |
 | AZ mevzuatı (statü doğrulanmaz) | e-qanun.az web erişimi (Arthur'da araç yok) | BİRİNCİL | `azerbaycan-hukuk-rehberi.md` |
 | AZ Anayasa Mahkemesi kararı | web erişimi (constcourt / CODICES) | BİRİNCİL | `azerbaycan-hukuk-rehberi.md` |
-| CH içtihat / Fedlex | OpenCaseLaw.ch MCP | BİRİNCİL | `switzerland-caselaw-rehberi.md` |
+| CH mevzuat (Fedlex resmî metni) ve içtihat | Arthur MCP (`ch_`); isteğe bağlı ek: OpenCaseLaw.ch MCP | BİRİNCİL | `switzerland-caselaw-rehberi.md` |
 | US federal ve IT mevzuatı | Arthur MCP (`us_`, `it_`) | BİRİNCİL | `us-legislation-rehberi.md (bu eklentide yok: kullanıcı API anahtarı ister)`, `italy-legislation-rehberi.md` |
 | İmzalı PSA ve JOA emsali, kloz karşılaştırması | api.resourcecontracts.org web erişimi (Arthur'da araç yok) | EMSAL | `resourcecontracts-rehberi.md` |
 | Türk akademik doktrini | DOAJ web erişimi, kullanıcının verdiği DergiPark makalesi (Arthur'da araç yok) | İKİNCİL | `lex-scholar-rehberi.md` |
 | Yabancı ve karşılaştırmalı doktrin | DOAJ, Crossref, OpenAlex web erişimi (Arthur'da araç yok) | İKİNCİL | `lex-scholar-rehberi.md` |
 | Yaptırım / PEP / UBO taraması | Resmî yaptırım listeleri (PEP için tarama hizmeti) | STOP-RULE | `yaptirim-tarama-rehberi.md` |
 | Halka açık şirket açıklaması | KAP / e-ŞİRKET web erişimi | BİRİNCİL | `kap-esirket-webfetch-rehberi.md` |
-| **DE içtihadı ve yasama gerekçesi** | **de-eli MCP** (`de_`) | **BİRİNCİL** | `de-eli-mcp-rehberi.md` |
+| **DE içtihadı** | **de-eli MCP** (`de_`) | **BİRİNCİL** | `de-eli-mcp-rehberi.md` |
 | DE kanun maddesi | gesetze-im-internet.de, yedek dejure.org web erişimi (Arthur'da araç yok) | BİRİNCİL | `germany-legislation-rehberi.md` |
-| NL içtihadı ve mevzuatı | web erişimi (Arthur'da araç yok) | BİRİNCİL | `hollanda-hukuku-rehberi.md` |
+| NL içtihadı ve mevzuatı | Arthur MCP (`nl_`); yedek web erişimi | BİRİNCİL | `nl-rechtspraak-mcp-rehberi.md`, `hollanda-hukuku-rehberi.md` |
 | PL mevzuatı | web erişimi (Arthur'da araç yok) | BİRİNCİL | `polonya-hukuku-rehberi.md` |
-| AT mevzuatı ve OGH, VwGH, VfGH içtihadı | RIS web erişimi (Arthur'da araç yok) | BİRİNCİL | `avusturya-hukuku-rehberi.md` |
+| AT mevzuatı ve OGH, VwGH, VfGH içtihadı | Arthur MCP (`at_`, RIS); yedek RIS web erişimi | BİRİNCİL | `at-ris-mcp-rehberi.md`, `avusturya-hukuku-rehberi.md` |
 | IE Act'leri (madde düzeyi) | Irish Statute Book ELI web erişimi (Arthur'da araç yok) | BİRİNCİL | `irlanda-hukuku-rehberi.md` |
 | FI mevzuatı | Finlex web erişimi (Arthur'da araç yok) | BİRİNCİL | `finlandiya-hukuku-rehberi.md` |
 | ES konsolide mevzuatı | BOE web erişimi (Arthur'da araç yok) | BİRİNCİL | `ispanya-hukuku-rehberi.md` |

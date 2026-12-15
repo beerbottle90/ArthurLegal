@@ -27,7 +27,7 @@ Akademik hukuk doktrini arastirmasi. Arthur'da doktrin araci yok (11.12.2026, A1
 - Yürürlükteki mevzuat, madde metni veya bağlayıcı karar → Arthur MCP (`tr_`),
   resmî kaynaklar. **Doktrin bunların yerine geçmez.**
 - İmzalı sözleşme emsali / kloz benchmark → ``legal-research-sozlesme-emsali` iş akışı (`arthurlegal-arastirma-ve-atif` becerisi, `../arthurlegal-arastirma-ve-atif/references/legal-research-sozlesme-emsali.md`)`.
-- İsviçre doktrini → **OpenCaseLaw.ch zaten kapsıyor**, tekrarlama.
+- İsviçre doktrini → **OpenCaseLaw.ch zaten kapsıyor** (kullanıcı bağladıysa; Arthur `ch_` araçları doktrin vermez), tekrarlama.
 - Taraf / UBO / yaptırım taraması → resmî yaptırım listeleri (`yaptirim-tarama-rehberi.md`).
 - Müvekkile özel sözleşme pozisyonları / büro standartları → `firm-profile.md`
   ve ilgili `profiles/*.md`.

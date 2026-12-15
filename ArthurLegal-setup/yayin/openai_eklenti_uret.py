@@ -347,7 +347,7 @@ def uret(kok: Path = KOK, surum: Optional[str] = None) -> Dict[str, bytes]:
         "extensions": {"com.openai": {"interface": {
             "displayName": "Arthur",
             "shortDescription": "Turkish legal research with citations checked against the official text",
-            "longDescription": ("Legislation, case law and regulator decisions from official sources in five "
+            "longDescription": ("Legislation, case law and regulator decisions from official sources in eight "
                                 "countries and the ECtHR, Turkish first; %d law-firm workflows in 11 practice areas; the "
                                 "Arthur desk shows the question, every research step and the answer with its "
                                 "citations checked. Free for lawyers and legal professionals in Türkiye, and for people seeking information about their own matters; non-commercial, open source." % len(akis)),
