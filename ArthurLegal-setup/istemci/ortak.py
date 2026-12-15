@@ -21,6 +21,7 @@ import re
 import subprocess
 import sys
 import time
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -764,10 +765,30 @@ def gunluk(ad: str, mesaj: str) -> None:
         pass
 
 
+class _JetonuTasimayanYonlendirme(urllib.request.HTTPRedirectHandler):
+    """Yönlendirme izlenir, ama başka bir adrese (şema, host ya da kapı değişince) Authorization taşınmaz.
+
+    Özel dağıtımda varlıklar GitHub API'sinden jetonla istenir; API imzalı, kısa ömürlü bir indirme
+    adresine (release-assets.githubusercontent.com) yönlendirir ve o adres jeton istemez. urllib
+    kendi hâlinde başlığı yeni adrese de gönderir.
+    """
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        yeni = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if yeni is not None:
+            eski, son = urllib.parse.urlsplit(req.full_url), urllib.parse.urlsplit(yeni.full_url)
+            if (eski.scheme, eski.netloc.lower()) != (son.scheme, son.netloc.lower()):
+                yeni.remove_header("Authorization")
+        return yeni
+
+
+_ACICI = urllib.request.build_opener(_JetonuTasimayanYonlendirme())
+
+
 def istek(url: str, basliklar: dict | None = None, veri: bytes | None = None, zaman: float = 60):
     b = {"User-Agent": f"ArthurLegal-Yerel/{surum()}"}
     b.update(basliklar or {})
-    return urllib.request.urlopen(urllib.request.Request(url, data=veri, headers=b), timeout=zaman)
+    return _ACICI.open(urllib.request.Request(url, data=veri, headers=b), timeout=zaman)
 
 
 def indir(url: str, hedef: Path | None = None, zaman: float = 60, basliklar: dict | None = None):
