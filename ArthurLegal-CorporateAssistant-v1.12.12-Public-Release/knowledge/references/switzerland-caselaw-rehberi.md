@@ -1,13 +1,45 @@
 # İsviçre Hukuku & İçtihadı — Kullanım Rehberi (v1.7.0)
 
-> **Erişim tipi:** OpenCaseLaw.ch MCP (42 araç, auth yok) + Fedlex WebFetch
-> **Auth:** Yok — tüm kaynaklar tamamen açık
-> **Kapsam:** 1 milyonun üzerinde İsviçre federal ve kanton kararı; tüm federal mevzuat
+> **Erişim tipi:** BİRİNCİL yol Arthur MCP `ch_` araçları (6 araç, 13.12.2026'dan beri, T115; bölüm 0). İsteğe bağlı
+> ek kaynaklar: OpenCaseLaw.ch MCP (42 araç) ve fedlex-connector MCP, kullanıcı kendisi bağladıysa; Fedlex WebFetch
+> **Auth:** Yok; bütün kaynaklar açık
+> **Kapsam:** federal mevzuatın resmî metni (Fedlex); 1 milyonun üzerinde İsviçre federal ve kanton kararı (OpenCaseLaw açık verisi)
 > **[ŞİRKET ADI] bağlamı:** ICC/Swiss arbitration, İsviçre holdingler, Swiss OR sözleşmeleri
 
 ---
 
-## 1. OpenCaseLaw.ch MCP — İsviçre İçtihadı
+## 0. Arthur MCP `ch_` araçları: BİRİNCİL yol
+
+**Bağlantı:** Bu araçlar Arthur MCP bağlantısıyla gelir (önek `ch_`); ayrı connector eklenmez. Mevzuat Fedlex'ten
+(Federal Şansölyelik, resmî yayın platformu), içtihat ve madde metninde arama OpenCaseLaw'dan (CC0 açık veri, resmî
+yayın değil) okunur; anahtar gerekmez, yerel dizin yoktur.
+
+| Araç | Kaynak | Ne yapar |
+|---|---|---|
+| `ch_search_laws` | Fedlex | Sistematik Derleme'de (SR) başlık, kısaltma (OR, ZGB, DSG) ya da SR numarasıyla (220, 235.1) arar; künye ve resmî bağlantı verir, metin vermez |
+| `ch_get_law` | Fedlex | Bir federal metnin künyesi, yürürlüğü, tarihli sürümleri (ileri tarihliler dahil) ve resmî bağlantısı |
+| `ch_get_article` | Fedlex | SR numarası ve madde numarasıyla maddenin **resmî** metni, bugün yürürlükteki sürüm (ya da `as_of` günü); ileri tarihli sürüm kullanılmaz, `upcoming_versions` ile ayrıca listelenir |
+| `ch_search_articles` | OpenCaseLaw | Bütün federal kanun maddelerinin **metninde** iki üç Almanca, Fransızca ya da İtalyanca terimle arar; metni `ch_get_article` ile oku |
+| `ch_search_decisions` | OpenCaseLaw | Federal Mahkeme (`court="bger"`), Federal İdare Mahkemesi (`bvger`), Federal Ceza Mahkemesi (`bstger`) ve kanton mahkemelerinde tam metin arama; `leading_only` ile resmî BGE derlemesine alınanlar |
+| `ch_get_decision` | OpenCaseLaw | Kararın tam metni, hazır atıf dizeleri, atıf yaptığı maddeler ve mahkemenin kendi bağlantısı (`source_url`) |
+
+Kurallar:
+1. Madde için önce `ch_search_articles` ya da `ch_search_laws`, sonra `ch_get_article`; `citation`'ı `Fassung vom` tarihiyle
+   birebir yaz. `upcoming_versions` varsa metnin o tarihte değişeceğini söyle.
+2. Karar OpenCaseLaw kopyasından gelir: www.bger.ch otomatik isteklere güvenlik duvarıyla cevap verir ve Arthur onu
+   aşmaz. Her kararın `source_url` ve `kaynak_notu` alanını ver, avukata atıftan önce mahkeme sayfasını kontrol etmesini
+   söyle. `citation_string_de` (ya da `_fr`, `_it`) birebir kopyalanır; esas numarası kurulmaz.
+3. Almanca, Fransızca ve İtalyanca metinler eşit derecede resmîdir; İngilizce başlıklar bilgi amaçlı çevirilerdir.
+4. Kaynağa ulaşılamazsa cevaptaki `uyari` satırı yazılır, boşluk doldurulmaz (mevzuat ya da içtihat):
+   `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.fedlex.admin.ch/`
+   `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.bger.ch/`
+
+Aşağıdaki OpenCaseLaw.ch ve fedlex-connector bağlayıcıları üçüncü taraf ek kaynaklardır: atıf ağı
+(`find_citations`), kanun yolu zinciri ve öncü kararlar gibi `ch_` araçlarında olmayan işler için, kullanıcı bağladıysa.
+
+---
+
+## 1. OpenCaseLaw.ch MCP — İsviçre İçtihadı (isteğe bağlı ek kaynak)
 
 **MCP endpoint: `https://mcp.opencaselaw.ch/sse`** ✅ (30.08.2026 test)
 **42 MCP aracı, CC0 lisans, günlük güncelleme, auth yok.**
@@ -16,8 +48,8 @@
 > `https://mcp.opencaselaw.ch/api/` diye bir REST endpoint'i yazıyordu — **böyle bir
 > şey yok**: `/api`, `/api/v1/search`, `/api/v1/decisions`, `/openapi.json`, `/docs`
 > yollarının **hepsi 404** (30.08.2026 doğrulandı). Yalnızca `/sse` yaşıyor.
-> **Connector eklenmemişse İsviçre içtihadına erişim yoktur** — bu durumda tahmin
-> yürütme, aşağıdaki adımları izle.
+> Bu connector eklenmemişse İsviçre içtihadı bölüm 0'daki `ch_search_decisions` ve `ch_get_decision` ile okunur;
+> onlara da ulaşılamazsa tahmin yürütme, aşağıdaki adımları izle.
 
 Kapsam:
 - Federal Yüksek Mahkeme (BGer/TF) — tüm daireler
@@ -34,13 +66,13 @@ Kapsam:
 - `find_appeal_chain` — kanun yolu zinciri (alt ve üst derece kararları)
 - Tahkim için ayrı araç yoktur; tahkim kararları `search_decisions` ile aranır
 
-**Connector yoksa ne yapılır:**
+**Ne `ch_` araçlarına ne bu connector'a ulaşılamıyorsa:**
 
-1. **Söyle:** "İsviçre içtihat araması için OpenCaseLaw.ch connector'ı gerekiyor:
+1. **Söyle:** "Arthur'un İsviçre araçlarına ulaşılamadı; ek kaynak olarak OpenCaseLaw.ch connector'ı eklenebilir:
    Settings → Connectors → Add custom connector → `https://mcp.opencaselaw.ch/sse`,
    auth: None."
-2. **İsviçre *mevzuatı*** için fedlex-connector MCP (bölüm 2a) gerekir; Fedlex `eli/cc` sayfaları
-   WebFetch'te içerik vermez (bölüm 2 erişim notu).
+2. **İsviçre *mevzuatı*** için birincil yol `ch_get_article`'dır (bölüm 0); ek kaynak fedlex-connector MCP (bölüm 2a).
+   Fedlex `eli/cc` sayfaları WebFetch'te içerik vermez (bölüm 2 erişim notu).
 3. **AB-türevli İsviçre uygulaması** için EUR-Lex karşılaştırması yapılabilir
    (`eurlex-cellar-rehberi.md`).
 4. ⚠️ **BGE/BGer atıfını asla elle kurma.** R1 kuralı: atıf dizesi yalnızca `cite` aracının
@@ -55,7 +87,8 @@ Kapsam:
 
 > ⚠️ **ERİŞİM NOTU (08.06.2026 test):** Fedlex `eli/cc/...` sayfaları **SPA (JavaScript)** —
 > doğrudan WebFetch "yalnızca JS-özellikli tarayıcıda erişilebilir" uyarısı döndürüyor,
-> içerik gelmiyor. **Mevzuat için iki çözüm:**
+> içerik gelmiyor. **Mevzuat için birincil yol Arthur'un `ch_get_article` aracıdır** (bölüm 0, Fedlex resmî metni).
+> İsteğe bağlı ek kaynaklar:
 > 1. **fedlex-connector MCP** (aşağıda 2a) — Fedlex'i SPARQL üzerinden sarmalayan hosted
 >    connector, DE/FR/IT mevzuat tam metni ✅
 > 2. **OpenCaseLaw.ch MCP** — içtihat + bağlı mevzuat (zaten çalışıyor ✅)
@@ -97,7 +130,7 @@ GET https://www.fedlex.admin.ch/eli/cc/{SR_numarası}/de
 | Elektrizitätsgesetz | `734.0` | Elektrik piyasası |
 | DSG (Veri koruma) | `235.1` | İsviçre veri koruma kanunu (nDSG) |
 
-**Örnek — IPRG m.176 (tahkim sözleşmesi geçerlilik):** madde metni fedlex-connector MCP (bölüm 2a) ile
+**Örnek: IPRG m.176 (tahkim sözleşmesi geçerlilik):** madde metni `ch_get_article` (SR `291`, madde `176`) ile
 alınır. Aşağıdaki adres yalnız JS destekli tarayıcıda açılır; WebFetch içerik vermez:
 ```
 https://www.fedlex.admin.ch/eli/cc/1988/1776_1776_1776/en
@@ -136,6 +169,7 @@ BGer kararı referansı formatı: `BGE {cilt} {daire} {sayfa}` (ör. BGE 148 III
 ## Atıf formatı
 
 ```
+ch_ araçlarında aracın döndürdüğü citation (madde: Fassung vom tarihiyle; karar: citation_string_de, _fr ya da _it)
 [CH Mevzuat — {Kanun adı/SR} Art.{no} — Fedlex — GG.AA.YYYY]
 [BGer — BGE {cilt} {daire} {sayfa} / {YILI}_{ESAS_NO} — GG.AA.YYYY]
 [OpenCaseLaw.ch — {mahkeme} — {karar no} — GG.AA.YYYY]
@@ -151,4 +185,5 @@ BGer kararı referansı formatı: `BGE {cilt} {daire} {sayfa}` (ör. BGE 148 III
 - **nDSG (yeni DSG)** — Eylül 2023 yürürlüğe girdi; GDPR'a benzer ama ayrı rejim
 - **FINMA** (finansal düzenleyici) kararları: `https://www.finma.ch/en/enforcement/`
 
-*Son güncelleme: 29.05.2026 — v1.7.0. OpenCaseLaw.ch MCP + Fedlex WebFetch entegrasyonu.*
+*Son güncelleme: 15.12.2026. Arthur MCP `ch_` araçları birincil yol (T115); OpenCaseLaw.ch MCP, fedlex-connector ve
+Fedlex WebFetch isteğe bağlı ek kaynaklar. Önceki sürüm: 29.05.2026, v1.7.0.*

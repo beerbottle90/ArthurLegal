@@ -1,8 +1,8 @@
 # Avusturya Hukuku — Kullanım Rehberi (RIS OGD API yöntemi)
 
-> ⛔ **10.12.2026'dan beri Arthur MCP'de Avusturya aracı yok** (araçlar kaldırıldı, T105, A150; dönüş şartı A137):
-> `references/at-ris-mcp-rehberi.md`. Bu dosya artık tek yoldur (WebFetch); buradan üretilen atıfa
-> **`(MCP kullanılmadı)`** kaydını düş. Metin yolu RIS OGD API'sidir (aşağıda); UYARI satırındaki adres avukatın tarayıcıda açacağı giriş sayfasıdır. Metin gelmezse
+> ✅ **13.12.2026'dan beri Arthur MCP'de Avusturya araçları yeniden var** (`at_`, 5 araç, T115):
+> `references/at-ris-mcp-rehberi.md`. Birincil yol odur; bu dosya araç cevap vermediğinde yedek yoldur (WebFetch),
+> buradan üretilen atıfa **`(MCP kullanılmadı)`** kaydını düş. Metin yolu RIS OGD API'sidir (aşağıda); UYARI satırındaki adres avukatın tarayıcıda açacağı giriş sayfasıdır. Metin gelmezse
 > `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.ris.bka.gv.at/` satırını aynen yaz, metni model bilgisinden yazma.
 
 > **Erişim tipi:** WebFetch (GET) — auth yok, API anahtarı yok

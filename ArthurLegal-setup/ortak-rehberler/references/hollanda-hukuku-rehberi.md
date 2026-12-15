@@ -1,8 +1,8 @@
 # Hollanda Hukuku — Kullanım Rehberi (açık API yöntemi)
 
-> ⛔ **10.12.2026'dan beri Arthur MCP'de Hollanda aracı yok** (araçlar kaldırıldı, T105, A151; dönüş şartı A137):
-> `references/nl-rechtspraak-mcp-rehberi.md`. Bu dosya artık tek yoldur (WebFetch); buradan üretilen atıfa
-> **`(MCP kullanılmadı)`** kaydını düş. Mevzuat aracı 09.12.2026'da (T099), içtihat araçları 10.12.2026'da kalktı. Metin gelmezse
+> ✅ **13.12.2026'dan beri Arthur MCP'de Hollanda araçları yeniden var** (`nl_`, 4 araç, T115):
+> `references/nl-rechtspraak-mcp-rehberi.md`. Birincil yol odur; bu dosya araç cevap vermediğinde yedek yoldur (WebFetch),
+> buradan üretilen atıfa **`(MCP kullanılmadı)`** kaydını düş. Metin gelmezse
 > `UYARI: veri çekilemedi, teyidiniz gerekli: https://wetten.overheid.nl/` (mevzuat) ya da
 > `UYARI: veri çekilemedi, teyidiniz gerekli: https://data.rechtspraak.nl/` (içtihat) satırını aynen yaz, metni model bilgisinden yazma.
 
@@ -113,7 +113,7 @@ https://data.rechtspraak.nl/Waardelijst/Instanties       ✅ 200
 
 ### Anahtar kelimeyle NL kararı bulmak gerekiyorsa
 
-Resmî açık API veremez ve Arthur'da kelimeyle içtihat arayan araç yoktur. Sıralama:
+Önce Arthur'un `nl_search_caselaw` aracı kullanılır (rechtspraak.nl tam metin araması, ilgiye göre sıralı). Araç cevap vermezse resmî açık API kelimeyle arama vermez; sıralama:
 1. **Konu + tarih + merci** ile daralt (WebFetch'te `subject` + `creator` + `date`), sonra
    `content` ile tek tek oku; dar bir sorgu için uygulanabilir.
 2. **Doktrin** (WebFetch, `lex-scholar-rehberi.md`; Arthur'da doktrin aracı yok): NL doktrini kararlara atıf verir; ECLI'yi oradan yakala,
