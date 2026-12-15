@@ -1577,14 +1577,20 @@ class GuncelleyiciTesti(unittest.TestCase):
         if yeni_uyap:  # paket kendi köprüsünü getiriyor (büro derlemesi)
             (t / "yeni" / "uyap").mkdir()
             (t / "yeni" / "uyap" / "server.py").write_text("# yeni", encoding="utf-8")
+        if kurcala == "surum":  # imzalı manifest 0.0.2 der, paketin içi başka sürüm
+            (t / "yeni" / "surum.txt").write_text("0.0.9", encoding="utf-8")
         with zipfile.ZipFile(yayin / "arthurlegal-paket-0.0.2.zip", "w") as z:
             for y in (t / "yeni").rglob("*"):
                 z.write(y, y.relative_to(t / "yeni").as_posix())
+            if kurcala == "zip_kacis":  # sürüm klasörünün dışına yazmaya çalışan girdi
+                z.writestr("../kacis.txt", "dışarı")
         import hashlib
         ozet = hashlib.sha256((yayin / "arthurlegal-paket-0.0.2.zip").read_bytes()).hexdigest()
         manifest = {"surum": "0.0.2", "paket": {"dosya": "arthurlegal-paket-0.0.2.zip", "sha256": ozet}}
         if kurcala == "sha":
             manifest["paket"]["sha256"] = "0" * 64
+        if kurcala == "eski":  # geçerli imzalı ama kurulu sürümden yeni olmayan manifest (eski yayının yeniden sunulması)
+            manifest["surum"] = "0.0.1"
         ham = json.dumps(manifest).encode()
         (yayin / "arthurlegal-manifest.sig").write_text(ed25519.sign(tohum, ham).hex(), encoding="ascii")
         if kurcala == "imza":
@@ -1742,6 +1748,38 @@ class GuncelleyiciTesti(unittest.TestCase):
             self.assertIn("sha256", r.stdout)
             self.assertEqual(aktif, "")
             self.assertFalse((Path(t) / "kok" / "surumler" / "0.0.2").exists())
+
+    def test_surum_klasoru_disina_yazan_zip_reddedilir(self):
+        """Özeti tutan (imzalı yayından gelen) paket de olsa, içindeki girdi sürüm klasörünün dışını gösteriyorsa
+        hiçbir dosya açılmaz ve etkin sürüm değişmez."""
+        with tempfile.TemporaryDirectory() as t:
+            r, aktif = self.hazirla(Path(t), kurcala="zip_kacis")
+            self.assertIn("geçersiz yol", r.stdout, r.stdout + r.stderr)
+            self.assertEqual(aktif, "")
+            surumler = Path(t) / "kok" / "surumler"
+            self.assertFalse((surumler / "kacis.txt").exists(), "girdi sürüm klasörünün dışına yazılmamalı")
+            self.assertFalse((surumler / "0.0.2").exists())
+            self.assertFalse((surumler / "0.0.2.yeni").exists())
+
+    def test_icerigi_manifestle_uyusmayan_paket_reddedilir(self):
+        with tempfile.TemporaryDirectory() as t:
+            r, aktif = self.hazirla(Path(t), kurcala="surum")
+            self.assertIn("beklenen sürümle uyuşmuyor", r.stdout, r.stdout + r.stderr)
+            self.assertEqual(aktif, "")
+            surumler = Path(t) / "kok" / "surumler"
+            self.assertFalse((surumler / "0.0.2").exists())
+            self.assertFalse((surumler / "0.0.2.yeni").exists(), "yarım açılan klasör temizlenmeli")
+
+    def test_kurulu_surumden_yeni_olmayan_imzali_manifest_uygulanmaz(self):
+        """Eski bir yayının geçerli imzalı manifesti yeniden sunulursa sürüm geri alınmaz, paket indirilmez."""
+        with tempfile.TemporaryDirectory() as t:
+            r, aktif = self.hazirla(Path(t), kurcala="eski")
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertIn("paket güncel", r.stdout)
+            self.assertEqual(aktif, "")
+            self.assertEqual(sorted(p.name for p in (Path(t) / "kok" / "surumler").iterdir()), ["0.0.1"])
+            self.assertFalse((Path(t) / "kok" / "veri" / "indirilen").exists()
+                             and any((Path(t) / "kok" / "veri" / "indirilen").iterdir()), "paket indirilmemeli")
 
 
 class JetonYonlendirmeTesti(unittest.TestCase):
