@@ -21,7 +21,7 @@
 | 🇦🇿 AZ | `e-qanun.az` WebFetch (Arthur'da araç yok; yürürlük statüsü doğrulanmaz) | ⚠️ anti-bot | Yedek **cis-legislation.com** (11 BDT ülkesi, EN/RU, resmî değil); metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://e-qanun.az/` |
 | 🇨🇳 CN | HuggingFace dataset | ⚠️ gated/401 | **flk.npc.gov.cn** (resmî DB) / **gov.cn** (✅) |
 | 🇷🇸 SR | paragraf.rs | ✅ | — |
-| 🇨🇭 CH | OpenCaseLaw.ch / Fedlex | (MCP) | İsviçre içtihat/mevzuat — MCP üzerinden |
+| 🇨🇭 CH | Arthur MCP `ch_` (Fedlex resmî madde metni, OpenCaseLaw kararları); isteğe bağlı OpenCaseLaw.ch / Fedlex | (MCP) | metin gelmezse UYARI: https://www.fedlex.admin.ch/ |
 | 🇹🇷 KAP | kap.org.tr | ✅ | — |
 
 ## Yargısal kullanım notu

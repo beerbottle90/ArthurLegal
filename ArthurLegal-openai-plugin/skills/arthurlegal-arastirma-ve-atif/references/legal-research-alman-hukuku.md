@@ -1,6 +1,6 @@
 # legal-research-alman-hukuku
 
-Alman ictihadi ve yasama gerekcelerini de-eli MCP uzerinden okur: NeuRIS (federal mahkeme ictihadi), Open Legal Data (16 eyalet), Bundestag DIP. Arthur'da Alman mevzuati araci yok (11.12.2026): kanun maddesi gesetze-im-internet.de web erişimi, baglanmazsa dejure.org.
+Alman ictihadini de-eli MCP uzerinden okur: NeuRIS (federal mahkeme ictihadi), Open Legal Data (16 eyalet). Arthur'da Alman mevzuati (11.12.2026) ve Bundestag belgeleri (15.12.2026) araci yok: kanun maddesi gesetze-im-internet.de web erişimi, baglanmazsa dejure.org.
 
 # Alman Hukuku Araştırması (de-eli MCP)
 
@@ -9,7 +9,8 @@ Alman ictihadi ve yasama gerekcelerini de-eli MCP uzerinden okur: NeuRIS (federa
 - Alman kanunu, yönetmeliği veya bir maddesinin yürürlükteki metni sorulduğunda.
 - Alman mahkeme kararı arandığında — özellikle BVerfG, BGH, BAG, BFH, BVerwG,
   BSG, BPatG.
-- Bir Alman düzenlemesinin **gerekçesi** (Gesetzesbegründung) gerektiğinde.
+- Bir Alman düzenlemesinin **gerekçesi** (Gesetzesbegründung) gerektiğinde: Arthur'da Bundestag aracı yok,
+  kullanıcı https://dip.bundestag.de/ adresini açar (Yöntem 4).
 - Karşılaştırmalı analizde Almanya yargı çevrelerinden biriyse.
 - Alman hukuku uygulanacak hukuk seçilmiş bir sözleşme incelenirken.
 
@@ -21,12 +22,12 @@ Alman ictihadi ve yasama gerekcelerini de-eli MCP uzerinden okur: NeuRIS (federa
   Bu araç birincil kaynak verir, şerh vermez.
 - Başka bir yargı çevresinin hukuku için.
 
-## Araçlar (7)
+## Araçlar (5)
 
 **Mevzuat:** Arthur aracı yok (kanun maddesi 10.12.2026, NeuRIS mevzuat 11.12.2026, A171); yol aşağıda, Yöntem 2.
 **İçtihat (federal mahkemeler, NeuRIS beta dilimi):** `de_case_search` · `de_get_decision` · `de_get_decision_text`
 **İçtihat (eyaletler + tam metin):** `de_oldp_case_search` · `de_oldp_get_case`
-**Parlamento:** `de_dip_search` · `de_dip_get_document`
+**Parlamento:** Arthur aracı yok (Bundestag DIP araçları 15.12.2026'da kalktı); yol aşağıda, Yöntem 3 ve 4.
 
 ## Yöntem
 
@@ -36,8 +37,9 @@ Alman ictihadi ve yasama gerekcelerini de-eli MCP uzerinden okur: NeuRIS (federa
    yedek `https://dejure.org/gesetze/{KISALTMA}/{paragraf}.html` (atıfta dejure); ikisi de gelmezse
    `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.gesetze-im-internet.de/`. Atıfta metnin geldiği site yazılır.
 3. Yürürlük tarihi tartışmalıysa resmî metni Bundesgesetzblatt'tan teyit ettir; değişiklik
-   zinciri için `de_dip_search` ile ilgili yasama sürecini bul.
-4. Gerekçe gerekiyorsa `de_dip_search` ile Drucksache'yi bul.
+   zinciri Bundestag DIP'te (https://dip.bundestag.de/) izlenir; Arthur'da bunun aracı yok.
+4. Gerekçe (Drucksache) gerekiyorsa kullanıcıdan https://dip.bundestag.de/ adresinde bulup metni sohbete yapıştırmasını iste;
+   gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://dip.bundestag.de/` yaz, gerekçeyi model bilgisinden yazma.
 
 ## Sert kurallar
 

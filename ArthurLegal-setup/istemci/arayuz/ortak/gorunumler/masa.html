@@ -847,6 +847,9 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     "legifrance.gouv.fr", "courdecassation.fr", "conseil-etat.fr", "justice-administrative.fr",
     // de_ araçları vekil de-eli sunucusundan gelir (beerbottle90/de-eli-mcp); test onun kaynaklarını da okur.
     "rechtsinformationen.bund.de", "rechtsprechung-im-internet.de", "bundestag.de", "de.openlegaldata.io",
+    // ch_ araçları (T115, 15.12.2026): Fedlex mevzuatı, Federal Mahkeme sayfası ve OpenCaseLaw açık karar verisi.
+    // at_ (ris.bka.gv.at) ve nl_ (wetten.overheid.nl, uitspraken.rechtspraak.nl) yukarıdaki köklerle kapsanır.
+    "admin.ch", "bger.ch", "opencaselaw.ch",
     // T075: TBB Disiplin Kurulu kararları ve AİHM çevirilerinin bağlayıcı metni (HUDOC).
     "barobirlik.org.tr", "echr.coe.int"];
   function resmiKaynak(k) {
@@ -3418,7 +3421,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
     [/^tr_ictihat_/, cevN("Yargıtay ve Danıştay kararları")], [/^tr_aym_/, cevN("Anayasa Mahkemesi")],
     [/^tr_uyusmazlik_/, cevN("Uyuşmazlık Mahkemesi")], [/^tr_kurum_karari_|^tr_spk_/, cevN("Kurum kararları")],
     [/^tr_resmi_gazete_/, cevN("Resmî Gazete")], [/^hesap_/, cevN("Hesap kartları")], [/^tkgm_/, cevN("TKGM Parsel Sorgu")],
-    [/^(de|fr|it|us)_/, cevN("Yabancı hukuk")], [/^echr_/, cevN("AİHM kararları")],
+    [/^(de|fr|it|us|ch|at|nl)_/, cevN("Yabancı hukuk")], [/^echr_/, cevN("AİHM kararları")],
   ];
   function buCevapta(c) {
     const araclar = (c.araclar || []).filter((a) => a && a.arac);
@@ -3853,8 +3856,10 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
   }
 
   // Adımın Türkçe adı ve aranan şey: "İçtihat aranıyor: “yeni malik …”".
-  // A177 (11.12.2026): yalnız uçta kalan önekler (A171 sonrası Türkiye, Almanya içtihadı, Fransa, İtalya, ABD, AİHM).
-  const ULKE = { tr: cevN("Türkiye"), de: cevN("Almanya"), fr: cevN("Fransa"), it: cevN("İtalya"), us: "ABD", echr: cevN("AİHM"),
+  // Uçta kalan önekler: Türkiye, Almanya içtihadı, Fransa, İtalya, İsviçre, Avusturya, Hollanda, ABD, AİHM.
+  // 15.12.2026 (T115 CH AT NL): İsviçre, Avusturya ve Hollanda eklendi; Bundestag DIP araçları kapandı, de_ yalnız içtihat.
+  const ULKE = { tr: cevN("Türkiye"), de: cevN("Almanya"), fr: cevN("Fransa"), it: cevN("İtalya"), ch: cevN("İsviçre"),
+    at: cevN("Avusturya"), nl: cevN("Hollanda"), us: "ABD", echr: cevN("AİHM"),
     tkgm: cevN("Tapu"), hafiza: cevN("Hafıza"), arthurlegal: "Arthur", hesap: cevN("Hesap") };
   const ADIM_ADI = {
     tr_hukuk_arastirma_rehberi: cevN("Araştırma yolu belirleniyor"), tr_kurum_listesi: cevN("Kurumlar listeleniyor"),

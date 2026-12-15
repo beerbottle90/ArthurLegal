@@ -44,7 +44,7 @@ aynı paketi kurar.
 Kurulum dosyasıyla kurduysanız bu adımı atlayın: yerel köprü (`arthurlegal-yerel`) araştırma araçlarını zaten getirir,
 aynı uç bir de connector olarak eklenirse araçlar iki kez görünür. Elle kurulumda yargı ve mevzuat araçları için Claude.ai → Settings → Connectors → **Add custom connector**:
 ad `arthurlegal`, URL `https://arthurlegal-mcp.fly.dev/mcp`, auth yok. Türk hukuku bu
-connector'da `tr_` önekiyle gelir (24 araç: Yargıtay, Danıştay, BAM, yerel, KYB, AYM,
+connector'da `tr_` önekiyle gelir (26 araç: Yargıtay, Danıştay, BAM, yerel, KYB, AYM,
 Uyuşmazlık Mahkemesi, mevzuat, Resmî Gazete, 8 düzenleyici kurum, semantik arşiv). Detay:
 `knowledge/references/yargi-mcp-rehberi.md` ve `mevzuat-mcp-rehberi.md`. MCP olmadan da
 çalışır; ancak güncel içtihat/mevzuat çekimi için MCP şarttır. AİHM, KİK ve Sayıştay bu

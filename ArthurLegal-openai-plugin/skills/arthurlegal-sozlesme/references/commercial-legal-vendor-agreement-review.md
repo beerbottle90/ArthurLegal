@@ -141,7 +141,7 @@ Playbook tek bir hukuk tercihini her yere uygular; geçerlilik hukuka göre değ
 - İngiltere: legislation.gov.uk web erişimi (`https://www.legislation.gov.uk/ukpga/1977/50`, Unfair Contract Terms Act 1977)
 - Almanya: gesetze-im-internet.de, bağlanmazsa dejure.org web erişimi (ör. BGB § 307 standart şart denetimi)
 - AB: CELLAR üç adımı (geç ödeme direktifi; CELEX SPARQL ile bulunur, uydurulmaz)
-- Fransa `fr_`, İtalya `it_`; İrlanda, Avusturya, Finlandiya, İspanya, Japonya, Azerbaycan, Hollanda ve Polonya için Arthur'da araç yok, ülke rehberindeki web erişimi yolu (İrlanda: `irlanda-hukuku-rehberi.md`)
+- Fransa `fr_`, İtalya `it_`, İsviçre `ch_`, Avusturya `at_`, Hollanda `nl_`; İrlanda, Finlandiya, İspanya, Japonya, Azerbaycan ve Polonya için Arthur'da araç yok, ülke rehberindeki web erişimi yolu (İrlanda: `irlanda-hukuku-rehberi.md`)
 - ABD: federal mevzuat `us_` (tam metin); içtihat için yalnız kuruluysa üçüncü taraf CourtListener bağlayıcısı (`courtlistener-rehberi.md`)
 - Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 

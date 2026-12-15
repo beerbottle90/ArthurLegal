@@ -1,10 +1,10 @@
 # Alman Hukuku — de-eli MCP (Kullanım Rehberi)
 
-> ✅ **Custom MCP server VAR (v1.5.0).** Alman içtihadı ve yasama belgeleri üç resmî ya da kamusal üst
-> kaynağı tek uçta birleştiren bir MCP sunucusu üzerinden okunuyor. **7 araç** (11.12.2026'dan beri; mevzuat
-> araçları kalktı, A171).
+> ✅ **Custom MCP server VAR (v1.5.0).** Alman içtihadı iki üst kaynağı (NeuRIS, Open Legal Data) tek uçta
+> birleştiren bir MCP sunucusu üzerinden okunuyor. **5 araç** (15.12.2026'dan beri; mevzuat araçları 11.12.2026'da,
+> A171; Bundestag DIP araçları 15.12.2026'da kalktı).
 >
-> **BİRİNCİL kaynaktır**: içtihat ve yasama belgeleri için. Buradan dönen bir kanun ya da
+> **BİRİNCİL kaynaktır**: Alman içtihadı için. Buradan dönen bir kanun ya da
 > karar hukukun kendisidir ve bir sonucun dayanağı olabilir.
 >
 > **Erişim sorununu da çözer.** `germany-legislation-rehberi.md` içinde kayıtlı
@@ -23,7 +23,7 @@
 | **Transport** | Streamable HTTP (`/mcp`, SSE-or-JSON) |
 | **Auth** | **Yok** (upstream'lerin hepsi public) |
 | **Sunucu kaynağı** | `github.com/matematicsolutions/de-eli-mcp` |
-| **Doğrulanmış sürüm** | `de-eli-mcp` 0.5.4. Arthur MCP'deki `de_` önekinde 11.12.2026'dan beri 7 araç var: NeuRIS'in altı mevzuat aracı kaldırıldı (A171). Daha önce federal mahkeme RII'sine giden iki araç ve gesetze-im-internet.de'den kanun maddesi getiren ayrı sunucunun iki aracı kalkmıştı (T105, A150; dönüş şartı A137). |
+| **Doğrulanmış sürüm** | `de-eli-mcp` 0.5.4. Arthur MCP'deki `de_` önekinde 15.12.2026'dan beri 5 araç var: Bundestag DIP'in iki aracı 15.12.2026'da, NeuRIS'in altı mevzuat aracı 11.12.2026'da kaldırıldı (A171). Daha önce federal mahkeme RII'sine giden iki araç ve gesetze-im-internet.de'den kanun maddesi getiren ayrı sunucunun iki aracı kalkmıştı (T105, A150; dönüş şartı A137). |
 
 > 🔴 **Alman mevzuatı için Arthur aracı yok (11.12.2026, A171).** Kanun maddesi araçları 10.12.2026'da
 > (T105, A150), NeuRIS mevzuat araçları 11.12.2026'da kalktı. Federal bir kanunun maddesi (`§ 823 BGB`, `Art. 1 GG`) için
@@ -44,18 +44,18 @@ Claude eklentisinde eklentinin kendi Arthur bağlantısından. Bu kaynak için a
 
 ---
 
-## 1. Dört üst kaynak — hangisi ne veriyor, sınırı ne
+## 1. Üst kaynaklar: hangisi ne veriyor, sınırı ne
 
 | Kaynak | Kapsam | Statü |
 |---|---|---|
 | **NeuRIS** (`rechtsinformationen.bund.de`, BMJV) | Federal içtihat (beta dilimi); federal mevzuat | **RESMÎ ama BETA.** Arthur'da yalnız içtihat aracı var; mevzuat araçları 11.12.2026'da kalktı (A171). |
 | **rechtsprechung-im-internet.de** (BMJ/juris) | BVerfG, BGH, BAG, BFH, BVerwG, BSG, BPatG | **RESMÎ ve bu yedi mahkeme için TAM** (~83.300 karar). Arthur'da bu kaynağın aracı yok (10.12.2026); site robots.txt ile otomatik istemciye kapalı, kullanıcı tarayıcıda açar |
 | **Open Legal Data** | ~424.000 karar, ~1.119 mahkeme, 16 eyalet dahil | **TOPLULUK agregatörü** (ODbL v1.0), resmî servis **değil**. Eyalet mahkemeleri için tek tam metin araması; federal yüksek mahkemelerde NeuRIS'in `de_case_search`'ü de tam metin arar ve resmîdir, onu öne al. |
-| **Bundestag DIP** | ~287.000 Drucksache (Gesetzesbegründungen dahil), genel kurul tutanakları, yasama süreçleri | Resmî parlamento kaydı |
+| **Bundestag DIP** | Drucksache (Gesetzesbegründungen dahil), genel kurul tutanakları, yasama süreçleri | Resmî parlamento kaydı. **Arthur'da aracı yok (15.12.2026):** kullanıcı `https://dip.bundestag.de/` adresini tarayıcıda açar; gerekçe metni gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://dip.bundestag.de/` |
 
 ---
 
-## 2. Araçlar (7): bağlanınca otomatik keşfedilir
+## 2. Araçlar (5): bağlanınca otomatik keşfedilir
 
 **İçtihat — NeuRIS (federal mahkemeler; beta dilimi)**
 
@@ -68,12 +68,6 @@ Claude eklentisinde eklentinin kendi Arthur bağlantısından. Bu kaynak için a
 | Araç | Ne yapar |
 |---|---|
 | `de_oldp_case_search` · `de_oldp_get_case` | 16 eyalet dahil geniş külliyat, tam metin araması |
-
-**Parlamento (Bundestag DIP)**
-
-| Araç | Ne yapar |
-|---|---|
-| `de_dip_search` · `de_dip_get_document` | Drucksachen, gerekçeler, tutanaklar, yasama süreçleri |
 
 ---
 
@@ -100,7 +94,6 @@ paylaşım** yükümlülüğü doğurur.
 
 ```
 [Alman İçtihadı — de-eli MCP — {mahkeme} — {ECLI} — GG.AA.YYYY]
-[Bundestag DIP — {belge türü} {numara} — GG.AA.YYYY]
 ```
 
 Kanun maddesinin atıf kalıbı `germany-legislation-rehberi.md`'dedir. MCP'ye erişilemiyorsa Alman kaynakları

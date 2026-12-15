@@ -43,17 +43,19 @@ DESTEK_EPOSTA = "ertug@datsproject.io"
 # karşılaştırır. 09.12.2026 (T099): ilandaki `pl_` araçları ve `nl_search_caselaw`, `nl_search_legislation` uçtan
 # kalktı, kayıt 12'den 11'e indi; portaldaki ilan metni elle güncellenir (B7).
 YARGI_CEVRESI = 11
-# Eklentinin kendi metninin (README, plugin.json) yazdığı kapsam: Arthur'un iddiası (A177, 11.12.2026; canlı
-# /directory/mcp önekleri de, fr, it, tr, us ve echr). İlan B7 ile güncellenince YARGI_CEVRESI de buna göre değişir.
-EKLENTI_KAPSAM_EN = "5 countries and the ECtHR"
-EKLENTI_KAPSAM_UZUN_EN = ("Türkiye, Germany (case law), France, Italy and United States federal law, plus the European Court "
-                          "of Human Rights")
+# Eklentinin kendi metninin (README, plugin.json) yazdığı kapsam: Arthur'un iddiası (A177, 11.12.2026; 13.12.2026 T115
+# ile ch, at ve nl döndü, 15.12.2026'da Bundestag DIP araçları kalktı; canlı /directory/mcp önekleri de, fr, it, ch, at,
+# nl, tr, us ve echr). İlan B7 ile güncellenince YARGI_CEVRESI de buna göre değişir.
+EKLENTI_KAPSAM_EN = "8 countries and the ECtHR"
+EKLENTI_KAPSAM_UZUN_EN = ("Türkiye, Germany (case law), France, Italy, Switzerland, Austria, the Netherlands and United States "
+                          "federal law, plus the European Court of Human Rights")
 # Dizin profilinin araç sayısı ve tam uçta olup dizinde olmayan araçlar (arthurlegal-mcp server.py
 # DIRECTORY_EXCLUDED_PREFIXES, DIRECTORY_EXCLUDED_TOOLS, build_directory). 09.12.2026 canlı: tam uç 160, dizin 134; T099
 # 13 aracı kaldırır (147, 121), T101 `it_search_articles`'ı ekler: tam uç 148, dizin 122. Toplu dağıtım
 # sonrası (T103, T105; arthurlegal-mcp#164): tam uç 102, dizin 76. A171 kapanışı ve v3.7.1 sonrası 12.12.2026
-# canlı (arthurlegal-mcp gh-27a0f14): tam uç 73, dizin 47.
-DIZIN_ARAC = 47
+# canlı (arthurlegal-mcp gh-27a0f14): tam uç 73, dizin 47. T115 (ch_ 6, at_ 5, nl_ 4 araç) ve Bundestag DIP'in iki
+# aracının kapanışı (arthurlegal-mcp#185) sonrası 15.12.2026: tam uç 90, dizin 60 (build_directory ile sayıldı).
+DIZIN_ARAC = 60
 DIZIN_DISI = "`tkgm_`, `hesap_`, `tr_resmi_gazete_ek_sayfa`, `al_masada_basla`, `al_masaya_yaz` ve `al_dosya`"
 
 # Ana beceri Law Firm SYSTEM_PROMPT'undan üretilir; talimat tam uç (/mcp) için yazılmıştır. Eklenti dizin profiline
@@ -107,7 +109,8 @@ SIMGE = ".claude-plugin/icon.png"
 _BAGLIYSA = "yalnız kullanıcının Claude hesabında zaten bağlıysa kullanılır; eklenti bu bağlantıyı kurmaz ve adres vermez."
 # Kendi bağlayıcımızın sunduğu kaynağın rehberi üç yolu sayar; claude.ai Projects yolu eklentide yoktur. 11.12.2026
 # (T108, A171): İrlanda, doktrin ve sözleşme emsali rehberleri artık yalnız WebFetch yolunu anlatır, listeden çıktı.
-_KENDI_KAYNAK = ("de-eli-mcp",)
+# 15.12.2026: T115 ile dönen Avusturya ve Hollanda araçlarının rehberleri de aynı üç yolu sayar.
+_KENDI_KAYNAK = ("de-eli-mcp", "at-ris-mcp", "nl-rechtspraak-mcp")
 _PROJECTS_YOLU = (re.escape(", claude.ai Projelerinde KURULUM Adım 4'teki Arthur MCP bağlayıcısından."), ".")
 REHBER_DIZIN_UYARLAMALARI: Dict[str, List[Tuple[str, str]]] = {
     "courtlistener-rehberi.md": [
@@ -132,8 +135,9 @@ REHBER_DIZIN_UYARLAMALARI: Dict[str, List[Tuple[str, str]]] = {
          "**Bağlantı:** OpenCaseLaw.ch MCP " + _BAGLIYSA + "\n"),
         (r"> ⚠️ \*\*REST/WebFetch yedeği YOK\.\*\*.*?Yalnızca `/sse` yaşıyor\.\n",
          "> ⚠️ **REST/WebFetch yedeği YOK.** OpenCaseLaw.ch'nin REST ucu yoktur; içtihat yalnız bağlantıdan gelir.\n"),
-        (r"1\. \*\*Söyle:\*\* \"İsviçre içtihat araması için OpenCaseLaw\.ch connector'ı gerekiyor:\n.*?auth: None\.\"\n",
-         "1. **Söyle:** \"İsviçre içtihat araması için OpenCaseLaw.ch bağlantısı gerekiyor; bu oturumda bağlı "
+        (r"1\. \*\*Söyle:\*\* \"Arthur'un İsviçre araçlarına ulaşılamadı; ek kaynak olarak OpenCaseLaw\.ch connector'ı "
+         r"eklenebilir:\n.*?auth: None\.\"\n",
+         "1. **Söyle:** \"Arthur'un İsviçre araçlarına ulaşılamadı; OpenCaseLaw.ch bağlantısı da bu oturumda bağlı "
          "değil.\"\n"),
         (r"fedlex-connector MCP — İsviçre Mevzuatı \(hosted, kurulum kolay\)", "fedlex-connector MCP: İsviçre Mevzuatı (hosted)"),
         (r" \*\*Kurulum yok — sadece connector ekle\.\*\*", ""),

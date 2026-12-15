@@ -1,8 +1,8 @@
 # Almanya Mevzuatı & İçtihadı — Kullanım Rehberi (v1.8.4)
 
-> ✅ **Alman hukuku için Arthur MCP `de_` araçları VAR:** `de-eli-mcp-rehberi.md`. Mevzuat araması ve
-> NeuRIS'teki kanun metni, federal mahkeme içtihadı (`de_case_search`), eyalet mahkemeleri (`de_oldp_*`) ve
-> parlamento belgeleri (DIP) aynı uçtan gelir.
+> ✅ **Alman içtihadı için Arthur MCP `de_` araçları VAR (5 araç):** `de-eli-mcp-rehberi.md`. Federal mahkeme
+> içtihadı (`de_case_search`) ve eyalet mahkemeleri (`de_oldp_*`) aynı uçtan gelir. Mevzuat ve Bundestag belgeleri
+> için Arthur aracı yoktur.
 >
 > ⛔ **Kanun adıyla arama ve kanun maddesi getiren iki araç ile federal mahkeme RII'sinin iki aracı 10.12.2026'da
 > kaldırıldı** (T105, A150; dönüş şartı A137); NeuRIS'in altı mevzuat aracı da 11.12.2026'da kalktı (A171).
@@ -16,7 +16,7 @@
 > Atıfta metnin hangi siteden geldiği yazılır: `[DE Mevzuat, kanun, paragraf, gesetze-im-internet.de ya da dejure.org, GG.AA.YYYY]`.
 
 
-> **Erişim tipi:** Arthur MCP `de_` araçları (mevzuat araması, NeuRIS metni, içtihat); kanun maddesi WebFetch (yukarıdaki sıra)
+> **Erişim tipi:** Arthur MCP `de_` araçları (yalnız içtihat); kanun maddesi WebFetch (yukarıdaki sıra)
 > **Auth:** Yok
 > **Kapsam:** Tüm Alman federal mevzuatı + BGH/BVerfG kararları
 > **enerji şirketleri bağlamı:** Alman karşı taraflar (M&A, enerji), [BORU HATTI PROJESİ] AB bağlantısı, Alman şirket hukuku

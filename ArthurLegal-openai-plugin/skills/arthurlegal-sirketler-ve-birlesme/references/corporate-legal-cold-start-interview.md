@@ -65,7 +65,7 @@ Seçimi bekle. **Hızlı yol:** yalnız Bölüm 0 ve modül seçimi; diğer her 
 Yapılandırılmış ile **çalışan** bağlantıyı karıştırma.
 - **Arthur MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="6102", madde_no="390")`. Cevap geldiyse ✓.
 - **Tüzel kişi/LEI:** Arthur'da GLEIF aracı yok; yabancı ana şirket ya da bağlı şirket varsa api.gleif.org web erişimi ile dene (`gleif-rehberi.md`); kayıt gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://search.gleif.org/`.
-- **Yabancı ülke kaynakları** (`de_`, `fr_`, `it_`, `us_` araçları; Birleşik Krallık, AB, Hollanda, İrlanda ve öteki ülkeler için web erişimi rehberleri) — yalnız yabancı bağlı şirket varsa; araç sonucu ince gelirse önce `status`.
+- **Yabancı ülke kaynakları** (`de_`, `fr_`, `it_`, `ch_`, `at_`, `nl_`, `us_` araçları; Birleşik Krallık, AB, İrlanda ve öteki ülkeler için web erişimi rehberleri): yalnız yabancı bağlı şirket varsa; araç sonucu ince gelirse önce `status`.
 - **Veri odası (Intralinks, Datasite, Box), YK portalı, belge deposu, takvim, Slack** — deneyebiliyorsan dene; deneyemiyorsan ⚪.
 
 Raporla: ✓ bağlı (denendi) · ⚪ yapılandırılmış, doğrulanmadı — MCP ayarlarından teyit edin · ✗ yok — [özellik] [manuel yönteme] düşer, nasıl bağlanır (ör. "Box bağlı değil. masaüstü uygulaması: Ayarlar → Bağlayıcılar → Box. masaüstü uygulaması: `/mcp`. Belgeleri yapıştırarak da çalışır."), sonra `--check-integrations`. "Hepsine gerek yok; çekirdek özellikler dosya erişimiyle çalışır." Arthur MCP ✗ ise: "Her madde ve karar atfı 'doğrulanmadı' işaretlenir ve UYARI satırı taşır."

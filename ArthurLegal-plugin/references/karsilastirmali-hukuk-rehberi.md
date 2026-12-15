@@ -18,9 +18,12 @@ API/WebFetch jurisdiction connector'larının test sonuçları ve birincil eriş
 | 🇺🇸 US içtihat | courtlistener.com/api | ✅ | — |
 | 🇪🇺 AB | Arthur'da araç yok (10.12.2026): **CELLAR üç adımı** WebFetch (`eurlex-cellar-rehberi.md`) | ✅ | eur-lex `legal-content` yolları WebFetch'te metin döndürmez; metin gelmezse UYARI: https://eur-lex.europa.eu/ |
 | 🇪🇺 ECHR | hudoc.echr.coe.int | ⚠️ JS SPA | Query API `hudoc.echr.coe.int/app/query/results` (özel sözdizimi); düz WebFetch çalışmaz |
-| 🇩🇪 DE | **Arthur MCP `de_`** (NeuRIS mevzuat ve içtihat, DIP, Open Legal Data); kanun maddesi için önce **gesetze-im-internet.de** WebFetch | ✅ (aralıklı) | gesetze-im-internet.de bağlanmazsa **dejure.org** zorunlu yedek, atıfta dejure; ikisi de gelmezse UYARI (`germany-legislation-rehberi.md`) |
+| 🇩🇪 DE | **Arthur MCP `de_`** (yalnız içtihat: NeuRIS federal mahkemeler, Open Legal Data eyalet mahkemeleri); kanun maddesi için önce **gesetze-im-internet.de** WebFetch | ✅ (aralıklı) | gesetze-im-internet.de bağlanmazsa **dejure.org** zorunlu yedek, atıfta dejure; ikisi de gelmezse UYARI (`germany-legislation-rehberi.md`) |
 | 🇫🇷 FR | **Arthur MCP `fr_`** (`fr_get_article`, `fr_search_codes`, Anayasa Konseyi; adli yargı içtihadı için araç yok, 09.12.2026) | ✅ | legifrance.gouv.fr (WebFetch yedeği); Cour de cassation için Judilibre arama sayfası, Danıştay için ArianeWeb bağlantısı |
 | 🇮🇹 IT | **Arthur MCP `it_`** (`it_search_articles` madde araması, `it_get_article` tam metin; Normattiva açık verisi, 09.12.2026) | ✅ | normattiva.it bağlantısı; içtihat yalnız bağlantı (`italy-legislation-rehberi.md`) |
+| 🇨🇭 CH | **Arthur MCP `ch_`** (Fedlex resmî madde metni, bugün yürürlükteki sürüm; madde metninde ve kararlarda arama OpenCaseLaw açık verisinden, 13.12.2026, T115) | ✅ | OpenCaseLaw.ch ve fedlex-connector MCP (isteğe bağlı ek kaynak, `switzerland-caselaw-rehberi.md`); metin gelmezse UYARI: https://www.fedlex.admin.ch/ |
+| 🇦🇹 AT | **Arthur MCP `at_`** (RIS mevzuatı ve içtihadı, bugün yürürlükteki sürüm, resmî madde metni, esas numarasıyla karar; 13.12.2026, T115) | ✅ | RIS OGD API WebFetch (`avusturya-hukuku-rehberi.md`); metin gelmezse UYARI: https://www.ris.bka.gv.at/ |
+| 🇳🇱 NL | **Arthur MCP `nl_`** (wetten.overheid.nl metin araması ve Basiswettenbestand resmî madde metni; rechtspraak.nl tam metin içtihat araması, ECLI ile karar; 13.12.2026, T115) | ✅ | açık API WebFetch (`hollanda-hukuku-rehberi.md`); metin gelmezse UYARI: https://wetten.overheid.nl/ ya da https://uitspraken.rechtspraak.nl/ |
 | 🇯🇵 JP | Arthur'da araç yok (10.12.2026): **laws.e-gov.go.jp/api** WebFetch (`japan-legislation-rehberi.md`) | ✅ | metin gelmezse UYARI: https://laws.e-gov.go.jp/ |
 | 🇷🇺 RU | pravo.gov.ru | ❌ ECONNREFUSED | **consultant.ru** `consultant.ru/document/...` (✅) |
 | 🇦🇿 AZ | Arthur'da araç yok (10.12.2026): **e-qanun.az WebFetch** (`azerbaycan-hukuk-rehberi.md`) | ✅ (statü doğrulanmaz) | metin gelmezse UYARI: https://e-qanun.az/ |
@@ -37,12 +40,12 @@ API/WebFetch jurisdiction connector'larının test sonuçları ve birincil eriş
 | MCP | Endpoint | Auth | Rol | Rehber |
 |---|---|---|---|---|
 | **Arthur MCP (`tr_`)** | `arthurlegal-mcp.fly.dev/mcp` | Yok | TR mevzuat + yargı — **BİRİNCİL** | `mevzuat-mcp-rehberi.md`, `yargi-mcp-rehberi.md` |
-| **OpenCaseLaw.ch** | `mcp.opencaselaw.ch/sse` | Yok | CH içtihat + Fedlex — **BİRİNCİL (CH)** | `switzerland-caselaw-rehberi.md` |
-| **Arthur MCP** | `arthurlegal-mcp.fly.dev/mcp` | Yok | Türkiye dışındaki yargı çevreleri aynı uçta (güncel liste `status`): Almanya içtihadı ve Bundestag belgeleri, Fransa, İtalya ve ABD federal mevzuatı, AİHM. AZ, AT, ES, FI, UK, AB, JP, NL, PL, CZ, KZ, IL araçları 09 ve 10.12.2026'da (A137, A150, A151); İrlanda, Alman mevzuatı, hukuk doktrini, imzalı sözleşme emsali ve LEI araçları 11.12.2026'da (A171) kaldırıldı: o konularda ilgili WebFetch rehberi | `de-eli-mcp-rehberi.md`, `france-legislation-rehberi.md`, `italy-legislation-rehberi.md`, `us-legislation-rehberi.md (bu eklentide yok: kullanıcı API anahtarı ister)`; WebFetch: `germany-legislation-rehberi.md`, `irlanda-hukuku-rehberi.md`, `gleif-rehberi.md`, `lex-scholar-rehberi.md`, `resourcecontracts-rehberi.md` |
+| **OpenCaseLaw.ch** | `mcp.opencaselaw.ch/sse` | Yok | CH içtihat ve Fedlex: isteğe bağlı ek kaynak (CH için birincil yol Arthur MCP `ch_`) | `switzerland-caselaw-rehberi.md` |
+| **Arthur MCP** | `arthurlegal-mcp.fly.dev/mcp` | Yok | Türkiye dışındaki yargı çevreleri aynı uçta (güncel liste `status`): Almanya içtihadı, Fransa, İtalya, İsviçre, Avusturya, Hollanda ve ABD federal mevzuatı, AİHM. AZ, ES, FI, UK, AB, JP, PL, CZ, KZ, IL araçları 09 ve 10.12.2026'da (A137, A150, A151); İrlanda, Alman mevzuatı, hukuk doktrini, imzalı sözleşme emsali ve LEI araçları 11.12.2026'da (A171), Bundestag belgeleri 15.12.2026'da kaldırıldı: o konularda ilgili WebFetch rehberi. CH, AT ve NL araçları 13.12.2026'da (T115) döndü | `de-eli-mcp-rehberi.md`, `france-legislation-rehberi.md`, `italy-legislation-rehberi.md`, `switzerland-caselaw-rehberi.md`, `at-ris-mcp-rehberi.md`, `nl-rechtspraak-mcp-rehberi.md`, `us-legislation-rehberi.md (bu eklentide yok: kullanıcı API anahtarı ister)`; WebFetch: `germany-legislation-rehberi.md`, `irlanda-hukuku-rehberi.md`, `gleif-rehberi.md`, `lex-scholar-rehberi.md`, `resourcecontracts-rehberi.md` |
 
 > **Arthur MCP auth'suzdur** — adresi bilen herkes tüm araçları çağırabilir;
 > müvekkil adı veya gizli taslak gönderme. Araç adları yargı çevresi önekli
-> (`tr_` `de_` `fr_` `it_` `us_` `echr_` `tkgm_` `hesap_`);
+> (`tr_` `de_` `fr_` `it_` `ch_` `at_` `nl_` `us_` `echr_` `tkgm_` `hesap_`);
 > `status` aracı her yargı çevresinin indeks kapsamını verir. Bağlantı koparsa
 > ilgili rehberin yedek yoluna düş.
 >

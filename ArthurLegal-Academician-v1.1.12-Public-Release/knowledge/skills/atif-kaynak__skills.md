@@ -43,8 +43,8 @@ numarası üretmeye **yapısal olarak eğilimlidir**. Bu skill o eğilime karş�
 | AYM (norm / bireysel) | Arthur MCP (`tr_`) | `[Arthur TR — AYM — Esas/Karar veya BB no — GG.AA.YYYY]` |
 | Resmî Gazete | Arthur MCP (`tr_`), `tr_resmi_gazete_fihrist` (gün) → `tr_resmi_gazete_getir` (metin); yedek: WebFetch resmigazete.gov.tr | `[Resmî Gazete — sayı/tarih]` |
 | ABD içtihadı | CourtListener MCP | `[CourtListener — mahkeme — citation — GG.AA.YYYY]` |
-| İsviçre içtihadı / doktrin | OpenCaseLaw.ch MCP | `[OpenCaseLaw.ch — mahkeme — ref — GG.AA.YYYY]` |
-| İsviçre federal mevzuat | Fedlex MCP | `[Fedlex — SR no — GG.AA.YYYY]` |
+| İsviçre içtihadı / doktrin | Arthur MCP `ch_search_decisions`, `ch_get_decision` (aracın `citation_string_de` alanı birebir); doktrin köprüsü için isteğe bağlı OpenCaseLaw.ch MCP | `[OpenCaseLaw.ch — mahkeme — ref — GG.AA.YYYY]` |
+| İsviçre federal mevzuat | Arthur MCP `ch_get_article` (aracın `citation` satırı); isteğe bağlı Fedlex MCP | `[Fedlex — SR no — GG.AA.YYYY]` |
 | AB hukuku | CELLAR WebFetch, CELEX ile (`eu-legislation-rehberi.md`; Arthur'da AB aracı yok) | `[EUR-Lex — CELEX no — GG.AA.YYYY]` |
 | AİHM | HUDOC (App. no) | `[HUDOC — App. no — GG.AA.YYYY]` |
 | Akademik makale (DOI) | Arthur'da araç yok: Crossref REST WebFetch, atıfa `(MCP kullanılmadı)` | `[Crossref — DOI — GG.AA.YYYY]` |

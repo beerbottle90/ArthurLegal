@@ -9,7 +9,7 @@
 | Requirement | Details |
 |---|---|
 | Claude.ai account | Pro or Team plan (required for Projects feature) |
-| Arthur MCP | `https://arthurlegal-mcp.fly.dev/mcp` — one connector, Türkiye plus four countries and the ECtHR + land registry, no auth (Step 4) |
+| Arthur MCP | `https://arthurlegal-mcp.fly.dev/mcp`: one connector, Türkiye plus seven countries and the ECtHR + land registry, no auth (Step 4) |
 | TR Legal MCP | yargi-mcp-pro connector — only for ECHR, KİK, Sayıştay, Reklam Kurulu, KDK, TBB, HSK (optional — Step 4b) |
 | ArthurMask | Local privacy gate that masks documents on your computer; Windows 10/11 64-bit + Claude Desktop (recommended, optional — Step 5) |
 
@@ -150,7 +150,7 @@ knowledge/references/karsilastirmali-hukuk-rehberi.md
 
 ---
 
-## Step 4 — Connect Arthur MCP (Türkiye plus four countries and the ECtHR, one endpoint)
+## Step 4 — Connect Arthur MCP (Türkiye plus seven countries and the ECtHR, one endpoint)
 
 Project → **Customize** → **Connectors** → **+ Add custom connector**
 
@@ -167,18 +167,22 @@ see `knowledge/references/tapu-kadastro-rehberi.md`.
 
 | Prefix | Coverage |
 |---|---|
-| `tr_` | 🇹🇷 Türkiye — Yargıtay, Danıştay, regional and local courts, KYB (Bedesten) · Constitutional Court · Uyuşmazlık Mahkemesi · 12 legislation types with article tree and gerekçe · Official Gazette · 8 regulators (Rekabet, EPDK, SPK, BDDK, KVKK, BTK, GİB, Sigorta Tahkim) · a semantic archive of regulator decisions (current count: `status` → `local_index`) |
+| `tr_` | 🇹🇷 Türkiye: Yargıtay, Danıştay, regional and local courts, KYB (Bedesten) · Constitutional Court · Uyuşmazlık Mahkemesi · 12 legislation types with article tree and gerekçe · Official Gazette · 8 regulators (Rekabet, EPDK, SPK, BDDK, KVKK, BTK, GİB, Sigorta Tahkim) · a semantic archive of regulator decisions (current count: `status` → `local_index`) (26 tools) |
 | `fr_` | 🇫🇷 France: Légifrance code articles and Constitutional Council decisions (no ordinary court decisions) |
 | `it_` | 🇮🇹 Italy: Normattiva legislation full text (case law as links only) |
 | `us_` | 🇺🇸 United States: U.S. Code and Federal Register full text (no CFR tool: GovInfo link service by WebFetch; no case law) |
+| `ch_` | 🇨🇭 Switzerland: official Fedlex article text (version in force today), search in article text, federal and cantonal court decisions (OpenCaseLaw open data, with the court's own link) (6 tools) |
+| `at_` | 🇦🇹 Austria: RIS legislation (version in force today, official provision text) and OGH, VwGH, VfGH case law (5 tools) |
+| `nl_` | 🇳🇱 Netherlands: wetten.overheid.nl legislation text search and official article text, rechtspraak.nl case law (4 tools) |
+| `echr_` | ECtHR: search and full text of original HUDOC judgments (2 tools) |
 | none | 🇮🇪 Ireland: no Arthur tool; irishstatutebook.ie by WebFetch (`irlanda-hukuku-rehberi.md`) |
-| `de_` | 🇩🇪 Germany: federal court case law (BVerfG/BGH/BAG/BFH/BVerwG; NeuRIS, `de_case_search`), state courts (`de_oldp_*`), Bundestag papers (`de_dip_*`); no Arthur tool for statutes: gesetze-im-internet.de, with dejure.org as the fallback, by WebFetch (`germany-legislation-rehberi.md`) |
+| `de_` | 🇩🇪 Germany: federal court case law (BVerfG/BGH/BAG/BFH/BVerwG; NeuRIS, `de_case_search`), state courts (`de_oldp_*`); no Arthur tool for Bundestag papers or statutes: gesetze-im-internet.de, with dejure.org as the fallback, by WebFetch (`germany-legislation-rehberi.md`) |
 | none | 🌍 Legal scholarship: no Arthur tool; DOAJ, Crossref, OpenAlex by WebFetch (`lex-scholar-rehberi.md`) |
 | none | 🌍 Signed PSA/JOA contract precedent: no Arthur tool; api.resourcecontracts.org by WebFetch (`resourcecontracts-rehberi.md`) |
 | none | 🌍 Legal-entity identity and group structure (LEI): no Arthur tool; api.gleif.org by WebFetch (`gleif-rehberi.md`) |
 | `tkgm_` | 🇹🇷 Land registry and cadastre — live parcels from TKGM Parsel Sorgu (block/parcel, coordinates, place names), parcel report, scaled sketch, legal-basis bridge; at most 30 requests a minute, one consent card per chat |
 
-Austria, Finland, Spain, Japan, Azerbaijan, the Netherlands, Poland, the UK and the EU/CJEU have no Arthur tool: their official sources are reached by WebFetch, as each country guide describes.
+Finland, Spain, Japan, Azerbaijan, Poland, the UK and the EU/CJEU have no Arthur tool: their official sources are reached by WebFetch, as each country guide describes.
 
 > ⚠️ **Prefixes are mandatory.** The same tool name can exist for more than one country
 > across the underlying servers; call tools by their prefixed names: `tr_ictihat_ara`, `de_case_search`.
@@ -226,13 +230,13 @@ Add these where your client portfolio touches the jurisdiction.
 | Connector | Auth | Coverage |
 |---|---|---|
 | **CourtListener** | OAuth 2.0 (dynamic client registration — no pre-registration, no API key) | **US case law** — federal and state opinions, PACER dockets, citation network, oral arguments, and **citation verification** (Free Law Project) |
-| **Fedlex** | None | **Swiss federal legislation** — article text, full statute text, amendment history |
+| **Fedlex** | None | **Swiss federal legislation**: article text, full statute text, amendment history. Optional extra; the primary route is Arthur's `ch_` tools (Step 4) |
 
 **As custom connectors** (**+ Add custom connector** → *Name* + *URL*):
 
 | Connector | URL | Auth | Coverage |
 |---|---|---|---|
-| `OpenCaseLaw.ch` | `https://mcp.opencaselaw.ch/sse` | None | Swiss case law — over 1 million federal and cantonal decisions (42 tools, CC0) |
+| `OpenCaseLaw.ch` | `https://mcp.opencaselaw.ch/sse` | None | Swiss case law: over 1 million federal and cantonal decisions (42 tools, CC0); optional extra for the citation network and appeal chain, decision search and text are also in Arthur's `ch_` tools |
 
 > ⚠️ **Citation verification is mandatory.** Before citing any US decision, verify
 > it in CourtListener — does the case exist, is the citation correct, has it been
@@ -240,15 +244,15 @@ Add these where your client portfolio touches the jurisdiction.
 > never `[CourtListener]`. Every US citation that goes into a pleading passes this
 > check. See `courtlistener-rehberi.md`.
 
-> Without the Fedlex connector, Swiss article text comes from the OpenCaseLaw.ch connector's `get_law` tool
-> (`fedlex.admin.ch` pages return no text to WebFetch); failing that, the UYARI line is written — see `switzerland-caselaw-rehberi.md`.
+> Without these connectors, Swiss article text still comes from Fedlex through Arthur's `ch_get_article` tool (Step 4);
+> `fedlex.admin.ch` pages return no text to WebFetch, so if the tool does not answer, the UYARI line is written. See `switzerland-caselaw-rehberi.md`.
 
 **Jurisdictions needing no connector** (automatic via WebFetch / direct API):
 🇬🇧 UK · 🇺🇸 US legislation (GovInfo — free API key) · 🇪🇺 EU/CJEU/ECHR · 🇩🇪 DE ·
 🇫🇷 FR · 🇮🇹 IT · 🇯🇵 JP · 🇷🇺 RU *(sanctions / KYC only)* · 🇨🇳 CN · 🇷🇸 RS ·
 🇦🇿 AZ *(case law / English sources; legislation by e-qanun.az WebFetch, in-force status not verified)*
 
-UK, EU/CJEU and Japanese legislation have no Arthur tool: they come by WebFetch from legislation.gov.uk, CELLAR and e-Gov. Germany has `de_` tools (Step 4); statute text comes from gesetze-im-internet.de, with dejure.org as the fallback.
+UK, EU/CJEU and Japanese legislation have no Arthur tool: they come by WebFetch from legislation.gov.uk, CELLAR and e-Gov. Germany has `de_` tools for case law (Step 4); statute text comes from gesetze-im-internet.de, with dejure.org as the fallback.
 
 ---
 

@@ -34,6 +34,13 @@ kütüphanesi, harici paket yok), **auth yok**, MCP JSON-RPC hem **stdio** hem
 > **10.12.2026 (T105, A150, A151):** `nl-rechtspraak-mcp`, `at-ris-mcp`, `fi-finlex-mcp` ve `es-boe-mcp` araçları da
 > Arthur MCP'den kaldırıldı (soruyla aranınca sorunun kanununu bulamıyordu ya da soruyla arama yapmıyordu); kod
 > depoda kalır, dönüş şartı A137. Bu yargı çevrelerinde ilgili WebFetch rehberi uygulanır.
+>
+> **13.12.2026 (T115):** `nl-rechtspraak-mcp` (4 araç) ve `at-ris-mcp` (5 araç) dönüş şartını geçip Arthur MCP'ye döndü;
+> yanlarına `ch-fedlex-mcp` (6 araç, İsviçre: Fedlex resmî madde metni ve OpenCaseLaw içtihadı) eklendi. Hollanda
+> sunucusu mevzuatı wetten.overheid.nl metin aramasıyla ve Basiswettenbestand'dan, içtihadı rechtspraak.nl'nin kendi
+> tam metin aramasıyla okur; Avusturya sunucusu RIS'te bugün yürürlükteki sürümü ve resmî madde metnini getirir.
+> Üçü de canlıdır, yerel dizin yoktur. Rehberler: `nl-rechtspraak-mcp-rehberi.md`, `at-ris-mcp-rehberi.md`,
+> `switzerland-caselaw-rehberi.md`.
 
 ### Arama mimarisi — üçü de her sunucuda
 

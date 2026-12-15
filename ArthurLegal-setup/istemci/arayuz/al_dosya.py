@@ -633,18 +633,33 @@ def xlsx(icerik: str, baslik: str = "") -> bytes:
                 + [("docProps/core.xml", _ozellikler(baslik))])
 
 
+# Excel ve LibreOffice, CSV'de bu karakterlerden biriyle başlayan hücreyi formül olarak açar. Böyle başlayan
+# metin hücresinin önüne tek tırnak konur ve hücre metin olarak açılır (xlsx'te hücreler zaten metin yazılır).
+# Sayılar (-1.250,00 gibi) dokunulmadan kalır.
+_FORMUL_BASI = ("=", "+", "-", "@", "\t", "\r")
+
+
+def csv_hucresi(deger: Any) -> str:
+    s = "" if deger is None else str(deger)
+    if s.startswith(_FORMUL_BASI) and sayi(s) is None:
+        return "'" + s
+    return s
+
+
 def csv_bayt(icerik: str) -> bytes:
-    """Noktalı virgüllü CSV (Türkçe Excel bunu bekler), UTF-8 BOM'lu. Markdown tablosu yoksa içerik olduğu gibi."""
+    """Noktalı virgüllü CSV (Türkçe Excel bunu bekler), UTF-8 BOM'lu. Markdown tablosu yoksa içerik satır satır,
+    hücreleri csv_hucresi'nden geçerek."""
     tablo_listesi = [t for _, t in tablolar(icerik)] if "|" in str(icerik or "") else []
     if not any(len(r) > 1 for t in tablo_listesi for r in t):
-        metin = str(icerik or "").replace("\r\n", "\n").replace("\n", "\r\n")
+        satirlar = str(icerik or "").replace("\r\n", "\n").split("\n")
+        metin = "\r\n".join(";".join(csv_hucresi(h) for h in s.split(";")) for s in satirlar)
         return ("﻿" + metin).encode("utf-8")
     tampon = io.StringIO()
     w = csv.writer(tampon, delimiter=";", lineterminator="\r\n")
     for no, t in enumerate(tablo_listesi):
         if no:
             w.writerow([])
-        w.writerows(t)
+        w.writerows([csv_hucresi(h) for h in r] for r in t)
     return ("﻿" + tampon.getvalue()).encode("utf-8")
 
 

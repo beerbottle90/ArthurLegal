@@ -66,7 +66,7 @@ Kullanım: `/<plugin>:<skill>` — örn. `/yayin-etigi:uyz-beyani`
 
 | Sunucu | Kapsam |
 |---|---|
-| Arthur MCP (`tr_`, auth yok) | TR mevzuat + gerekçe + Yargıtay / Danıştay / AYM + Resmî Gazete + 8 düzenleyici kurum + semantik arşiv; yabancı yargı çevreleri: `de_` (Almanya içtihadı), `fr_`, `it_`, `us_`, `echr_`; Arthur'da aracı olmayan doktrin (DOAJ, Crossref, OpenAlex, `akademik-api-rehberi.md`), AB, Birleşik Krallık ve Almanya kanun maddesi için WebFetch rehberleri (`eu-legislation-rehberi.md`, `uk-legislation-rehberi.md`, `germany-legislation-rehberi.md`), öteki ülkeler için `karsilastirmali-hukuk-rehberi.md` |
+| Arthur MCP (`tr_`, auth yok) | TR mevzuat + gerekçe + Yargıtay / Danıştay / AYM + Resmî Gazete + 8 düzenleyici kurum + semantik arşiv; yabancı yargı çevreleri: `de_` (Almanya içtihadı), `fr_`, `it_`, `ch_` (İsviçre), `at_` (Avusturya), `nl_` (Hollanda), `us_`, `echr_`; Arthur'da aracı olmayan doktrin (DOAJ, Crossref, OpenAlex, `akademik-api-rehberi.md`), AB, Birleşik Krallık ve Almanya kanun maddesi için WebFetch rehberleri (`eu-legislation-rehberi.md`, `uk-legislation-rehberi.md`, `germany-legislation-rehberi.md`), öteki ülkeler için `karsilastirmali-hukuk-rehberi.md` |
 | Arthur MCP (`tkgm_`, aynı uç) | Tapu-kadastro: TKGM Parsel Sorgu'dan canlı parsel, parsel raporu, ölçekli kroki (bilgi amaçlı) |
 | CourtListener | ABD içtihadı + RECAP (resmî MCP) |
 | Fedlex | İsviçre federal mevzuatı |
@@ -170,7 +170,7 @@ Usage: `/<plugin>:<skill>` — e.g. `/yayin-etigi:uyz-beyani`
 
 ## Data sources
 
-**Connected MCP servers:** Arthur MCP (`tr_`: Turkish legislation and case law, plus 15 jurisdictions and DergiPark scholarship) · CourtListener
+**Connected MCP servers:** Arthur MCP (`tr_`: Turkish legislation and case law, plus Germany case law, France, Italy, Switzerland, Austria, the Netherlands, US federal law and the ECtHR) · CourtListener
 (US case law, official MCP) · Fedlex (Swiss federal law) · OpenCaseLaw.ch (Swiss case law +
 scholarship bridge)
 

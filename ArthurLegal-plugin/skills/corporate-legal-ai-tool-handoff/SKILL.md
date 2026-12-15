@@ -73,7 +73,7 @@ Araç klozları buldu; şimdi her CoC/devir hükmü için sor: **bu işlem onu g
 - **İşlem yapısı:** pay devrinde sözleşmenin tarafı değişmez — yalnız CoC klozu tetiklenir, devir yasağı tetiklenmez. Malvarlığı/işletme devrinde sözleşmenin devri karşı tarafın katılımını ya da izni/onayını gerektirir (TBK m. 205) — devir hükmü sessiz olsa bile. Birleşmede tescille aktif ve pasif kendiliğinden geçer (TTK m. 153/1); sözleşmedeki devir yasağının birleşmeye uygulanması **tartışmalı — içtihadı kontrol et**, metin birleşmeyi açıkça anıyorsa ona göre.
 - **"Kontrol" tanımı:** pay çoğunluğu mu, YK çoğunluğunu seçme hakkı mı, dolaylı kontrol mü, başka bir şey mi? Üst şirket düzeyindeki işlem dolaylı kontrolü değiştiriyor mu?
 - **İstisna:** grup içi yeniden yapılanma, halka arz ya da bu tür işlem için bir istisna var mı?
-- **Uygulanacak hukuk:** sözleşme yabancı hukuka tabiyse yorumu o hukuka göre çek (Birleşik Krallık legislation.gov.uk, Almanya `de_` ve gesetze-im-internet.de, AB CELLAR, Hollanda `hollanda-hukuku-rehberi.md` …) ya da `/arthurlegal:commercial-legal-governing-law-review`.
+- **Uygulanacak hukuk:** sözleşme yabancı hukuka tabiyse yorumu o hukuka göre çek (Birleşik Krallık legislation.gov.uk, Almanya `de_` ve gesetze-im-internet.de, AB CELLAR, Hollanda `nl_` (`nl-rechtspraak-mcp-rehberi.md`) …) ya da `/arthurlegal:commercial-legal-governing-law-review`.
 
 Bu, aracın yapamadığı kısımdır. Sonuç büro formatında due diligence bulgularına gider.
 

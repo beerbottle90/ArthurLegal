@@ -62,7 +62,7 @@ Claude.ai → **Settings → Connectors** üzerinden ekleyin:
 
 | Sunucu | Ne için | Zorunlu mu |
 |---|---|---|
-| **Arthur MCP** (`arthurlegal-mcp.fly.dev/mcp`, auth yok; Türkiye `tr_` önekiyle) | TR mevzuat, gerekçe, Yargıtay/Danıştay/AYM, Resmî Gazete, 8 düzenleyici kurum, semantik arşiv; ayrıca 12 yargı çevresi ve DergiPark dâhil 10 doktrin indeksi (`scholar_`) | TR çalışması için evet |
+| **Arthur MCP** (`arthurlegal-mcp.fly.dev/mcp`, auth yok; Türkiye `tr_` önekiyle) | TR mevzuat, gerekçe, Yargıtay/Danıştay/AYM, Resmî Gazete, 8 düzenleyici kurum, semantik arşiv; ayrıca yedi yabancı ülke (`de_` Almanya içtihadı, `fr_`, `it_`, `ch_`, `at_`, `nl_`, `us_`) ve AİHM (`echr_`); doktrin için Arthur'da araç yok, DOAJ, Crossref ve OpenAlex WebFetch (`akademik-api-rehberi.md`) | TR çalışması için evet |
 | TR Legal MCP (yargi-mcp-pro, OAuth) | Yalnız AİHM, KİK, Sayıştay, Reklam Kurulu, KDK, TBB, HSK | Hayır |
 | **CourtListener** | ABD içtihadı (karşılaştırmalı hukuk) | Hayır |
 | **Fedlex** | İsviçre federal mevzuatı | Hayır |
