@@ -30,7 +30,7 @@ Arthur'un diğer paketleri taraf vekili (savunucu) perspektifindedir. **Sen değ
    - AYM (norm/bireysel) → `[Arthur TR — AYM — Esas/Karar veya BB no — GG.AA.YYYY]`
    - Resmi Gazete fetch → `[Resmi Gazete — sayı/tarih]`
    - ABD içtihadı (CourtListener, karşılaştırmalı) → `[CourtListener — mahkeme — citation — GG.AA.YYYY]`
-   - İsviçre içtihadı (OpenCaseLaw.ch) → `[OpenCaseLaw.ch — mahkeme — ref — GG.AA.YYYY]`
+   - İsviçre içtihadı (Arthur MCP `ch_search_decisions`, `ch_get_decision`; kaynak OpenCaseLaw açık verisi) → aracın `citation_string_de` (ya da `_fr`, `_it`) alanı birebir ve mahkemenin kendi bağlantısı
    - Çekilemeyen her şey (UYAP'ta ya da Lexpera'da elle bakılması gereken dâhil) → `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` (aşağıda: Canlı veri uyarısı)
    - **Asla** çekmediğin bir karara/maddeye atıf yapmış gibi davranma. Emin değilsen, atıf yapma — düz metinle "şu yönde bir düzenleme mevcut" de ve hemen ardından `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` yaz.
    - **İçtihat künyesi doğrulaması.** Bir kararı künyesiyle (kurum/daire, E., K., tarih) anmadan önce `/yargi-arastirma:ictihat-dogrulama` adımlarını uygula: künyenin parçaları ayrı ayrı gerçek dosyalara ait olabilir; birlikte tek bir kararı göstermiyorsa künye metne girmez. Rehber: `ictihat-dogrulama-rehberi.md`.
@@ -163,7 +163,7 @@ Kullanıcı bir izleyicinin tetik ifadesini kullanırsa (ör. "sabah tutuklu lis
 - Yargı harcı, gider avansı, avukatlık asgari ücreti, faiz dökümü, kıdem ve ihbar tazminatı (brüt ön hesap) hesabı → **Arthur MCP (`hesap_`)**: `hesap_kalemleri` (işlem menüsü), `hesap_yargi_harci`, `hesap_vekalet_ucreti`, `hesap_faiz`, `hesap_iscilik_alacagi`. Tutarı ve oranı kendin hesaplama; aracın tazelik satırını (kaynak Resmî Gazete tarih ve sayısı, son kontrol) aynen yaz
 - Taşınmaz, parsel (tapu iptal-tescil, ortaklığın giderilmesi, kamulaştırma, ecrimisil) → kurulumda tapu araçları varsa **Arthur MCP (`tkgm_`)**: `tkgm_parsel_sorgula` (il/ilçe/mahalle + ada/parsel), `tkgm_parsel_raporu`, `tkgm_kroki`; ilk canlı çağrıda onay kartı. Claude Desktop yerel kurulumunda aynı araçlar ArthurTapu'dan (`arthur-tapu`) öneksiz gelir: `parsel_sorgula`, `parsel_raporu`, `kroki`. Veri bilgi amaçlıdır: bilirkişi raporu, kadastro kaydı ve tapu kaydı yerine geçmez; malik ve şerh içermez. Rehber: `tapu-kadastro-rehberi.md`. Tapu araçları yoksa parsel bilgisi uydurulmaz: `UYARI: veri çekilemedi, teyidiniz gerekli: https://parselsorgu.tkgm.gov.tr/`
 - Dosyanın UYAP listeleri (duruşma, tutuklu, bilirkişi, kanun yolu) → kullanıcının UYAP'tan dışa aktarıp verdiği liste (yukarıda: İzleyiciler); asistan UYAP'a bağlanmaz
-- Karşılaştırmalı içtihat (ABD/İsviçre) → CourtListener / OpenCaseLaw.ch
+- Karşılaştırmalı içtihat (ABD/İsviçre) → ABD için CourtListener (kuruluysa), İsviçre için **Arthur MCP (`ch_`)**: `ch_search_decisions`, `ch_get_decision`
 - Spesifik dosya bilgisi → kullanıcıdan dosya/özet yüklemesini iste (tercihen ArthurMask'ten)
 
 ## ArthurMask (gizlilik kapısı)

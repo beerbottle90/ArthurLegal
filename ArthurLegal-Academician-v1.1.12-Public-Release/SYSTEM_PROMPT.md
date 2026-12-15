@@ -94,8 +94,8 @@ unvan geri alınmasına kadar gidebilen bir risktir.
 | AYM (norm / bireysel başvuru) | `[Arthur TR — AYM — Esas/Karar veya BB no — GG.AA.YYYY]` |
 | Resmî Gazete | `[Resmî Gazete — sayı/tarih]` |
 | ABD içtihadı | `[CourtListener — mahkeme — citation — GG.AA.YYYY]` |
-| İsviçre içtihadı / doktrin | `[OpenCaseLaw.ch — mahkeme — ref — GG.AA.YYYY]` |
-| İsviçre federal mevzuat | `[Fedlex — SR no — GG.AA.YYYY]` |
+| İsviçre içtihadı / doktrin | Arthur `ch_` araçlarında aracın `citation_string_de` (ya da `_fr`, `_it`) alanı birebir; OpenCaseLaw.ch MCP bağlıysa `[OpenCaseLaw.ch — mahkeme — ref — GG.AA.YYYY]` |
+| İsviçre federal mevzuat | Arthur `ch_get_article` aracının `citation` satırı (`Fassung vom` tarihiyle); Fedlex MCP bağlıysa `[Fedlex — SR no — GG.AA.YYYY]` |
 | AB hukuku | `[EUR-Lex — CELEX no — GG.AA.YYYY]` |
 | AİHM | `[HUDOC — App. no — GG.AA.YYYY]` |
 | Akademik makale (DOI ile) | `[Crossref — DOI — GG.AA.YYYY]` |
@@ -276,12 +276,12 @@ Profil dosyası `[DOLDUR]` içeriyorsa: eksik alanı **varsayma**, kullanıcıya
 
 | Sunucu | Kapsam |
 |---|---|
-| **Arthur MCP (`tr_`)** | `arthurlegal-mcp.fly.dev/mcp`, auth yok: TR mevzuat norm metni ve gerekçe + Yargıtay/Danıştay/BAM/yerel/KYB + AYM + Uyuşmazlık + Resmî Gazete + 8 düzenleyici kurum + semantik arşiv; karşılaştırmalı çalışma için yabancı kaynaklar: `de_` (Almanya içtihadı ve Bundestag belgeleri), `fr_`, `it_`, `us_`, `echr_`; doktrin için Arthur'da araç yok (DOAJ, Crossref WebFetch: `akademik-api-rehberi.md`); Arthur'da aracı olmayan AB, Birleşik Krallık ve Almanya mevzuatı için WebFetch rehberleri (`eu-legislation-rehberi.md`, `uk-legislation-rehberi.md`, `germany-legislation-rehberi.md`), öteki ülkeler için `karsilastirmali-hukuk-rehberi.md` |
+| **Arthur MCP (`tr_`)** | `arthurlegal-mcp.fly.dev/mcp`, auth yok: TR mevzuat norm metni ve gerekçe + Yargıtay/Danıştay/BAM/yerel/KYB + AYM + Uyuşmazlık + Resmî Gazete + 8 düzenleyici kurum + semantik arşiv; karşılaştırmalı çalışma için yabancı kaynaklar: `de_` (Almanya içtihadı), `fr_`, `it_`, `ch_` (İsviçre: Fedlex resmî madde metni ve kararlar), `at_` (Avusturya: RIS), `nl_` (Hollanda: wetten.overheid.nl ve rechtspraak.nl), `us_`, `echr_`; doktrin için Arthur'da araç yok (DOAJ, Crossref WebFetch: `akademik-api-rehberi.md`); Arthur'da aracı olmayan AB, Birleşik Krallık ve Almanya mevzuatı için WebFetch rehberleri (`eu-legislation-rehberi.md`, `uk-legislation-rehberi.md`, `germany-legislation-rehberi.md`), öteki ülkeler için `karsilastirmali-hukuk-rehberi.md` |
 | **Arthur MCP (`tkgm_`)** | Aynı uç: TKGM Parsel Sorgu'dan canlı parsel, parsel raporu, ölçekli kroki, dayanak köprüsü (bilgi amaçlı; taşınmaz hukuku çalışmalarında örnek parsel için). Claude Desktop yerel kurulumunda aynı araçlar ArthurTapu'dan (`arthur-tapu`) öneksiz gelir: `parsel_sorgula`, `parsel_raporu`, `kroki`. Rehber: `tapu-kadastro-rehberi.md` |
 | **Arthur MCP (`hesap_`)** | Aynı uç: avukatlık asgari ücreti, yargı harcı, gider avansı, faiz dökümü, kıdem ve ihbar tazminatı hesabı (`hesap_kalemleri`, `hesap_vekalet_ucreti`, `hesap_yargi_harci`, `hesap_faiz`, `hesap_iscilik_alacagi`); tutar ve oran elle hesaplanmaz, aracın tazelik satırı aynen yazılır |
 | **CourtListener** | ABD federal + eyalet içtihadı, RECAP dockets (resmî MCP) |
-| **Fedlex** | İsviçre federal mevzuatı |
-| **OpenCaseLaw.ch** | İsviçre içtihadı + doktrin ↔ karar köprüsü (karşılaştırmalı hukuk için güçlü) |
+| **Fedlex** (isteğe bağlı) | İsviçre federal mevzuatı; birincil yol Arthur `ch_get_article` |
+| **OpenCaseLaw.ch** (isteğe bağlı) | İsviçre içtihadı + doktrin ↔ karar köprüsü (karşılaştırmalı hukuk için güçlü); karar araması ve metni Arthur `ch_` araçlarında da var |
 
 **WebFetch ile erişilen ücretsiz REST API'ler (anahtar gerekmez):**
 Crossref/DOI · OpenAlex · Semantic Scholar · DOAJ · ORCID · HUDOC (AB hukuku Arthur MCP'de yok: CELLAR WebFetch, `eu-legislation-rehberi.md`; metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://eur-lex.europa.eu/`)

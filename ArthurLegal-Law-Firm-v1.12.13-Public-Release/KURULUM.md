@@ -9,7 +9,7 @@
 | Gereksinim | Açıklama |
 |---|---|
 | Claude.ai hesabı | Pro veya Team plan (Projects özelliği için) |
-| Arthur MCP | `https://arthurlegal-mcp.fly.dev/mcp` — tek connector, Türkiye dâhil beş ülke ve AİHM, auth yok (Adım 4) |
+| Arthur MCP | `https://arthurlegal-mcp.fly.dev/mcp`: tek connector, Türkiye dâhil sekiz ülke ve AİHM, auth yok (Adım 4) |
 | TR Legal MCP | yargi-mcp-pro connector — yalnız AİHM, KİK, Sayıştay, Reklam Kurulu, KDK, TBB, HSK için (isteğe bağlı, Adım 4d) |
 | Doktrin / sözleşme emsali | Arthur'da araç yok (11.12.2026'dan beri): WebFetch, `lex-scholar-rehberi.md` ve `resourcecontracts-rehberi.md`; ayrı kurulum gerekmez. Azerbaycan mevzuatı e-qanun.az WebFetch ile gelir, Arthur'da aracı yok |
 | ArthurMask | Belgeleri bilgisayarınızda maskeleyen yerel gizlilik kapısı; Windows 10/11 64 bit + Claude Desktop (önerilir, isteğe bağlı, Adım 5) |
@@ -151,7 +151,7 @@ knowledge/references/karsilastirmali-hukuk-rehberi.md
 
 ---
 
-## Adım 4 — Arthur MCP Connector Ekle (Türkiye dâhil beş ülke ve AİHM, tek uç)
+## Adım 4 — Arthur MCP Connector Ekle (Türkiye dâhil sekiz ülke ve AİHM, tek uç)
 
 > **Kurulum dosyasıyla (Claude Desktop) kurduysanız bu adımı atlayın.** Yerel köprü (`arthurlegal-yerel`) araştırma araçlarını zaten getirir; aynı uç bir de connector olarak eklenirse araçlar iki kez görünür. Bu adım yalnız claude.ai web ve mobil içindir. Yerel kurulumda tapu araçları, seçildiyse ayrı ArthurTapu (`arthur-tapu`) sunucusundan öneksiz gelir.
 
@@ -167,18 +167,22 @@ Tek uç. Türkiye `tr_`, tapu-kadastro `tkgm_` önekiyle bu connector'ın içind
 
 | Önek | Kapsam |
 |---|---|
-| `tr_` | 🇹🇷 Türkiye — Yargıtay, Danıştay, BAM, yerel, KYB (Bedesten) · AYM · Uyuşmazlık Mah. · 12 tür mevzuat, madde ağacı, gerekçe · Resmî Gazete · 8 düzenleyici kurum (Rekabet, EPDK, SPK, BDDK, KVKK, BTK, GİB, Sigorta Tahkim) · semantik kurum kararı arşivi (güncel sayı `status` → `local_index`) (24 araç) |
+| `tr_` | 🇹🇷 Türkiye: Yargıtay, Danıştay, BAM, yerel, KYB (Bedesten) · AYM · Uyuşmazlık Mah. · 12 tür mevzuat, madde ağacı, gerekçe · Resmî Gazete · 8 düzenleyici kurum (Rekabet, EPDK, SPK, BDDK, KVKK, BTK, GİB, Sigorta Tahkim) · semantik kurum kararı arşivi (güncel sayı `status` → `local_index`) (26 araç) |
 | `fr_` | 🇫🇷 Fransa: Légifrance kanunname maddeleri ve Anayasa Konseyi kararları (adli yargı kararı yok) |
 | `it_` | 🇮🇹 İtalya: Normattiva mevzuat tam metni (içtihat yalnız bağlantı) |
 | `us_` | 🇺🇸 ABD: U.S. Code ve Federal Register tam metni (CFR için araç yok: GovInfo bağlantı servisi, WebFetch; içtihat yok) |
+| `ch_` | 🇨🇭 İsviçre: Fedlex resmî madde metni (bugün yürürlükteki sürüm), madde metninde arama, federal ve kanton mahkemesi kararları (OpenCaseLaw açık verisi, mahkeme bağlantısıyla) (6 araç) |
+| `at_` | 🇦🇹 Avusturya: RIS mevzuatı (bugün yürürlükteki sürüm, resmî madde metni) ve OGH, VwGH, VfGH içtihadı (5 araç) |
+| `nl_` | 🇳🇱 Hollanda: wetten.overheid.nl mevzuat metni araması ve resmî madde metni, rechtspraak.nl içtihadı (4 araç) |
+| `echr_` | AİHM: HUDOC özgün kararlarında arama ve tam metin (2 araç) |
 | yok | 🇮🇪 İrlanda: Arthur'da araç yok; irishstatutebook.ie WebFetch (`irlanda-hukuku-rehberi.md`) |
-| `de_` | 🇩🇪 Almanya: federal mahkeme içtihadı (BVerfG/BGH/BAG/BFH/BVerwG; NeuRIS, `de_case_search`), eyalet mahkemeleri (`de_oldp_*`), Bundestag belgeleri (`de_dip_*`); kanun maddesi için Arthur'da araç yok: gesetze-im-internet.de, bağlanmazsa dejure.org WebFetch (`germany-legislation-rehberi.md`) |
+| `de_` | 🇩🇪 Almanya: federal mahkeme içtihadı (BVerfG/BGH/BAG/BFH/BVerwG; NeuRIS, `de_case_search`), eyalet mahkemeleri (`de_oldp_*`); Bundestag belgeleri ve kanun maddesi için Arthur'da araç yok: gesetze-im-internet.de, bağlanmazsa dejure.org WebFetch (`germany-legislation-rehberi.md`) |
 | yok | 🌍 Hukuk doktrini: Arthur'da araç yok; DOAJ, Crossref, OpenAlex WebFetch (`lex-scholar-rehberi.md`) |
 | yok | 🌍 İmzalı PSA/JOA sözleşme emsali: Arthur'da araç yok; api.resourcecontracts.org WebFetch (`resourcecontracts-rehberi.md`) |
 | yok | 🌍 Tüzel kişi kimliği ve grup yapısı (LEI): Arthur'da araç yok; api.gleif.org WebFetch (`gleif-rehberi.md`) |
 | `tkgm_` | 🇹🇷 Tapu-kadastro — TKGM Parsel Sorgu'dan canlı parsel (ada/parsel, koordinat, yer adı), parsel raporu, ölçekli kroki, dayanak köprüsü; dakikada en çok 30 istek, sohbet başına onay kartı |
 
-Avusturya, Finlandiya, İspanya, Japonya, Azerbaycan, Hollanda, Polonya, Birleşik Krallık ve AB/CJEU için Arthur'da araç yok: resmî kaynaktan WebFetch, yolu `knowledge/references/` altındaki ülke rehberinde.
+Finlandiya, İspanya, Japonya, Azerbaycan, Polonya, Birleşik Krallık ve AB/CJEU için Arthur'da araç yok: resmî kaynaktan WebFetch, yolu `knowledge/references/` altındaki ülke rehberinde.
 
 > ⚠️ **Önek zorunlu.** Alttaki sunucularda aynı araç adı birden çok ülkede olabilir. Önek,
 > bir ülkenin sorusunun başka ülkenin kaynağıyla cevaplanmasını engeller.
@@ -228,13 +232,13 @@ Müvekkil portföyünüz o yargı çevresine temas ediyorsa ekleyin.
 | Connector | Auth | Kapsam |
 |---|---|---|
 | **CourtListener** | OAuth 2.0 (Dynamic Client Registration — ön-kayıt/API key yok) | **ABD içtihadı** — federal/eyalet kararları, PACER dosyaları, atıf ağı, sözlü duruşma, **citation verification** (Free Law Project) |
-| **Fedlex** | Yok | **İsviçre federal mevzuatı** — madde metni, kanun tam metni, değişiklik listesi |
+| **Fedlex** | Yok | **İsviçre federal mevzuatı**: madde metni, kanun tam metni, değişiklik listesi. İsteğe bağlı ek kaynak; birincil yol Arthur'un `ch_` araçlarıdır (Adım 4) |
 
 **Custom connector olarak** (**+ Add custom connector** → *Name* + *URL*):
 
 | Connector | URL | Auth | Kapsam |
 |---|---|---|---|
-| `OpenCaseLaw.ch` | `https://mcp.opencaselaw.ch/sse` | Yok | İsviçre içtihadı — 1 milyonun üzerinde BGer/BVGer/26 kanton kararı (42 araç, CC0) |
+| `OpenCaseLaw.ch` | `https://mcp.opencaselaw.ch/sse` | Yok | İsviçre içtihadı: 1 milyonun üzerinde BGer/BVGer/26 kanton kararı (42 araç, CC0); atıf ağı ve kanun yolu zinciri için isteğe bağlı ek kaynak, karar araması ve metni Arthur'un `ch_` araçlarında da var |
 
 > ⚠️ **Citation verification zorunludur.** Bir ABD kararına atıf yapılacaksa önce
 > CourtListener'da doğrulanır (karar var mı, citation doğru mu, overrule edilmiş
@@ -242,15 +246,15 @@ Müvekkil portföyünüz o yargı çevresine temas ediyorsa ekleyin.
 > `[CourtListener]` etiketi almaz. Dilekçeye giren her ABD atfı bu kontrolden
 > geçer. Ayrıntı: `courtlistener-rehberi.md`.
 
-> Fedlex connector'ı kurulmazsa İsviçre madde metni OpenCaseLaw.ch connector'ının `get_law` aracıyla alınır
-> (`fedlex.admin.ch` sayfaları WebFetch'e metin döndürmez); o da yoksa UYARI satırı yazılır — bkz. `switzerland-caselaw-rehberi.md`.
+> İsviçre madde metni bu connector'lar olmadan da Arthur'un `ch_get_article` aracıyla Fedlex'ten gelir (Adım 4);
+> `fedlex.admin.ch` sayfaları WebFetch'e metin döndürmez, araç cevap vermezse UYARI satırı yazılır. Bkz. `switzerland-caselaw-rehberi.md`.
 
 **Connector gerektirmeyen yargı çevreleri** (WebFetch/doğrudan API ile otomatik):
 🇬🇧 UK · 🇺🇸 US mevzuat (GovInfo — ücretsiz API key) · 🇪🇺 AB/CJEU/ECHR · 🇩🇪 DE ·
 🇫🇷 FR · 🇮🇹 IT · 🇯🇵 JP · 🇷🇺 RU *(yalnız yaptırım/KYC)* · 🇨🇳 CN · 🇷🇸 RS ·
 🇦🇿 AZ *(içtihat/EN; mevzuat e-qanun.az WebFetch, statü doğrulanmaz)*
 
-🇬🇧 UK, 🇪🇺 AB/CJEU ve 🇯🇵 Japonya mevzuatı için Arthur'da araç yok: legislation.gov.uk, CELLAR ve e-Gov'dan WebFetch. 🇩🇪 Almanya'da `de_` araçları (Adım 4) var; kanun maddesi gesetze-im-internet.de'den, bağlanmazsa dejure.org'dan gelir.
+🇬🇧 UK, 🇪🇺 AB/CJEU ve 🇯🇵 Japonya mevzuatı için Arthur'da araç yok: legislation.gov.uk, CELLAR ve e-Gov'dan WebFetch. 🇩🇪 Almanya'da içtihat için `de_` araçları (Adım 4) var; kanun maddesi gesetze-im-internet.de'den, bağlanmazsa dejure.org'dan gelir.
 
 ---
 

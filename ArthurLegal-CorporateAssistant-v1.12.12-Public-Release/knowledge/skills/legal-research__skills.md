@@ -1,7 +1,7 @@
 # legal-research - Skill Referans Kitapcigi
 
-> Alan: Hukuki kaynak arastirmasi - AZ mevzuati (e-qanun.az WebFetch), DE ictihat ve
-> yasama belgeleri (de-eli MCP; kanun maddesi WebFetch), karsilastirmali
+> Alan: Hukuki kaynak arastirmasi; AZ mevzuati (e-qanun.az WebFetch), DE ictihat
+> (de-eli MCP; kanun maddesi WebFetch), karsilastirmali
 > doktrin (DOAJ, Crossref WebFetch; Arthur'da arac yok), imzali sozlesme emsali
 > (ResourceContracts API WebFetch; Arthur'da arac yok)
 > Toplam skill: 13
@@ -16,7 +16,7 @@
 - /legal-research:az-mevzuat (e-qanun.az WebFetch - AZ mevzuati, BIRINCIL)
 - /legal-research:karsilastirmali-doktrin (DOAJ, Crossref WebFetch - IKINCIL)
 - /legal-research:sozlesme-emsali (ResourceContracts API WebFetch - PSA/JOA, EMSAL)
-- /legal-research:alman-hukuku (de-eli MCP - DE ictihat + parlamento; kanun maddesi WebFetch, BIRINCIL)
+- /legal-research:alman-hukuku (de-eli MCP: DE ictihat; kanun maddesi WebFetch, BIRINCIL)
 - /legal-research:tr-atif-dogrulama (Arthur tr_ - TR karar kunyesi dogrulama)
 - /legal-research:abd-atif-dogrulama (CourtListener - uydurma atif savunmasi)
 - /legal-research:karsi-taraf-kimlik (GLEIF API WebFetch -> resmi yaptirim listeleri - once kimlik, sonra liste)
@@ -67,18 +67,18 @@ BİRİNCİL (mevzuat, içtihat)  >  EMSAL (imzalı sözleşme)  >  DOKTRİN (aka
 | TR yargı / Kurul kararı | Arthur MCP (`tr_`) (yargı) | BİRİNCİL | `yargi-mcp-rehberi.md` |
 | AZ mevzuatı (statü doğrulanmaz) | e-qanun.az WebFetch (Arthur'da araç yok) | BİRİNCİL | `azerbaycan-hukuk-rehberi.md` |
 | AZ Anayasa Mahkemesi kararı | WebFetch (constcourt / CODICES) | BİRİNCİL | `azerbaycan-hukuk-rehberi.md` |
-| CH içtihat / Fedlex | OpenCaseLaw.ch MCP | BİRİNCİL | `switzerland-caselaw-rehberi.md` |
+| CH mevzuat (Fedlex resmî metni) ve içtihat | Arthur MCP (`ch_`); isteğe bağlı ek: OpenCaseLaw.ch MCP | BİRİNCİL | `switzerland-caselaw-rehberi.md` |
 | US federal ve IT mevzuatı | Arthur MCP (`us_`, `it_`) | BİRİNCİL | `us-legislation-rehberi.md`, `italy-legislation-rehberi.md` |
 | İmzalı PSA ve JOA emsali, kloz karşılaştırması | api.resourcecontracts.org WebFetch (Arthur'da araç yok) | EMSAL | `resourcecontracts-rehberi.md` |
 | Türk akademik doktrini | DOAJ WebFetch, kullanıcının verdiği DergiPark makalesi (Arthur'da araç yok) | İKİNCİL | `lex-scholar-rehberi.md` |
 | Yabancı ve karşılaştırmalı doktrin | DOAJ, Crossref, OpenAlex WebFetch (Arthur'da araç yok) | İKİNCİL | `lex-scholar-rehberi.md` |
 | Yaptırım / PEP / UBO taraması | Resmî yaptırım listeleri (PEP için tarama hizmeti) | STOP-RULE | `yaptirim-tarama-rehberi.md` |
 | Halka açık şirket açıklaması | KAP / e-ŞİRKET WebFetch | BİRİNCİL | `kap-esirket-webfetch-rehberi.md` |
-| **DE içtihadı ve yasama gerekçesi** | **de-eli MCP** (`de_`) | **BİRİNCİL** | `de-eli-mcp-rehberi.md` |
+| **DE içtihadı** | **de-eli MCP** (`de_`) | **BİRİNCİL** | `de-eli-mcp-rehberi.md` |
 | DE kanun maddesi | gesetze-im-internet.de, yedek dejure.org WebFetch (Arthur'da araç yok) | BİRİNCİL | `germany-legislation-rehberi.md` |
-| NL içtihadı ve mevzuatı | WebFetch (Arthur'da araç yok) | BİRİNCİL | `hollanda-hukuku-rehberi.md` |
+| NL içtihadı ve mevzuatı | Arthur MCP (`nl_`); yedek WebFetch | BİRİNCİL | `nl-rechtspraak-mcp-rehberi.md`, `hollanda-hukuku-rehberi.md` |
 | PL mevzuatı | WebFetch (Arthur'da araç yok) | BİRİNCİL | `polonya-hukuku-rehberi.md` |
-| AT mevzuatı ve OGH, VwGH, VfGH içtihadı | RIS WebFetch (Arthur'da araç yok) | BİRİNCİL | `avusturya-hukuku-rehberi.md` |
+| AT mevzuatı ve OGH, VwGH, VfGH içtihadı | Arthur MCP (`at_`, RIS); yedek RIS WebFetch | BİRİNCİL | `at-ris-mcp-rehberi.md`, `avusturya-hukuku-rehberi.md` |
 | IE Act'leri (madde düzeyi) | Irish Statute Book ELI WebFetch (Arthur'da araç yok) | BİRİNCİL | `irlanda-hukuku-rehberi.md` |
 | FI mevzuatı | Finlex WebFetch (Arthur'da araç yok) | BİRİNCİL | `finlandiya-hukuku-rehberi.md` |
 | ES konsolide mevzuatı | BOE WebFetch (Arthur'da araç yok) | BİRİNCİL | `ispanya-hukuku-rehberi.md` |
@@ -289,7 +289,7 @@ user-invocable: true
 - Yürürlükteki mevzuat, madde metni veya bağlayıcı karar → Arthur MCP (`tr_`),
   resmî kaynaklar. **Doktrin bunların yerine geçmez.**
 - İmzalı sözleşme emsali / kloz benchmark → `/legal-research:sozlesme-emsali`.
-- İsviçre doktrini → **OpenCaseLaw.ch zaten kapsıyor**, tekrarlama.
+- İsviçre doktrini → **OpenCaseLaw.ch zaten kapsıyor** (kullanıcı bağladıysa; Arthur `ch_` araçları doktrin vermez), tekrarlama.
 - Taraf / UBO / yaptırım taraması → resmî yaptırım listeleri (`yaptirim-tarama-rehberi.md`).
 - Kuruma özel sözleşme pozisyonları → şirket knowledge dosyaları.
 
@@ -537,10 +537,10 @@ altında yer alır — **Dayanak birincil hukuk kalır**.
 ---
 name: alman-hukuku
 description: >
-  Alman ictihadi ve yasama gerekcelerini de-eli MCP uzerinden okur: NeuRIS
-  (federal mahkeme ictihadi), Open Legal Data (16 eyalet), Bundestag DIP. Arthur'da
-  Alman mevzuati araci yok (11.12.2026): kanun maddesi gesetze-im-internet.de
-  WebFetch, baglanmazsa dejure.org.
+  Alman ictihadini de-eli MCP uzerinden okur: NeuRIS (federal mahkeme ictihadi),
+  Open Legal Data (16 eyalet). Arthur'da Alman mevzuati (11.12.2026) ve Bundestag
+  belgeleri (15.12.2026) araci yok: kanun maddesi gesetze-im-internet.de WebFetch,
+  baglanmazsa dejure.org.
 user-invocable: true
 ---
 
@@ -551,7 +551,8 @@ user-invocable: true
 - Alman kanunu, yönetmeliği veya bir maddesinin yürürlükteki metni sorulduğunda.
 - Alman mahkeme kararı arandığında — özellikle BVerfG, BGH, BAG, BFH, BVerwG,
   BSG, BPatG.
-- Bir Alman düzenlemesinin **gerekçesi** (Gesetzesbegründung) gerektiğinde.
+- Bir Alman düzenlemesinin **gerekçesi** (Gesetzesbegründung) gerektiğinde: Arthur'da Bundestag aracı yok,
+  kullanıcı https://dip.bundestag.de/ adresini açar (Yöntem 4).
 - Karşılaştırmalı analizde Almanya yargı çevrelerinden biriyse.
 - Alman hukuku uygulanacak hukuk seçilmiş bir sözleşme incelenirken.
 
@@ -563,12 +564,12 @@ user-invocable: true
   Bu araç birincil kaynak verir, şerh vermez.
 - Başka bir yargı çevresinin hukuku için.
 
-## Araçlar (7)
+## Araçlar (5)
 
 **Mevzuat:** Arthur aracı yok (kanun maddesi 10.12.2026, NeuRIS mevzuat 11.12.2026, A171); yol aşağıda, Yöntem 2.
 **İçtihat (federal mahkemeler, NeuRIS beta dilimi):** `de_case_search` · `de_get_decision` · `de_get_decision_text`
 **İçtihat (eyaletler + tam metin):** `de_oldp_case_search` · `de_oldp_get_case`
-**Parlamento:** `de_dip_search` · `de_dip_get_document`
+**Parlamento:** Arthur aracı yok (Bundestag DIP araçları 15.12.2026'da kalktı); yol aşağıda, Yöntem 3 ve 4.
 
 ## Yöntem
 
@@ -578,8 +579,9 @@ user-invocable: true
    yedek `https://dejure.org/gesetze/{KISALTMA}/{paragraf}.html` (atıfta dejure); ikisi de gelmezse
    `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.gesetze-im-internet.de/`. Atıfta metnin geldiği site yazılır.
 3. Yürürlük tarihi tartışmalıysa resmî metni Bundesgesetzblatt'tan teyit ettir; değişiklik
-   zinciri için `de_dip_search` ile ilgili yasama sürecini bul.
-4. Gerekçe gerekiyorsa `de_dip_search` ile Drucksache'yi bul.
+   zinciri Bundestag DIP'te (https://dip.bundestag.de/) izlenir; Arthur'da bunun aracı yok.
+4. Gerekçe (Drucksache) gerekiyorsa kullanıcıdan https://dip.bundestag.de/ adresinde bulup metni sohbete yapıştırmasını iste;
+   gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://dip.bundestag.de/` yaz, gerekçeyi model bilgisinden yazma.
 
 ## Sert kurallar
 

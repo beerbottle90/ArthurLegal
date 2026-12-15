@@ -64,7 +64,7 @@ Add via Claude.ai → **Settings → Connectors**:
 
 | Server | Purpose | Required |
 |---|---|---|
-| **Arthur MCP** (`arthurlegal-mcp.fly.dev/mcp`, no auth; Türkiye under the `tr_` prefix) | Turkish legislation with gerekçe, Court of Cassation / Council of State / Constitutional Court, Official Gazette, eight regulators, semantic archive; plus 12 jurisdictions and 10 scholarship indexes incl. DergiPark (`scholar_`) | Yes, for Turkish law work |
+| **Arthur MCP** (`arthurlegal-mcp.fly.dev/mcp`, no auth; Türkiye under the `tr_` prefix) | Turkish legislation with gerekçe, Court of Cassation / Council of State / Constitutional Court, Official Gazette, eight regulators, semantic archive; plus seven foreign countries (`de_` Germany case law, `fr_`, `it_`, `ch_`, `at_`, `nl_`, `us_`) and the ECtHR (`echr_`); no Arthur tool for scholarship, DOAJ, Crossref and OpenAlex by WebFetch (`akademik-api-rehberi.md`) | Yes, for Turkish law work |
 | TR Legal MCP (yargi-mcp-pro, OAuth) | Only ECHR, KİK, Sayıştay, Reklam Kurulu, KDK, TBB, HSK | No |
 | **CourtListener** | US case law (comparative work) | No |
 | **Fedlex** | Swiss federal legislation | No |
