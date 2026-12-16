@@ -270,10 +270,12 @@ def kurulum(secim: list, surum: str) -> None:
                 "masa görünümü kurulu pakette eksiksiz")
         if "hafiza" in secim:
             denetle({"hafiza_baslangic", "hafiza_yaz", "hafiza_oturum_karti"} <= set(araclar), "hafıza araçları listede")
-            r = s.iste("tools/call", {"name": "hafiza_yaz", "arguments": {"yol": "Kurallar.md", "metin": "- CI: kısa cümle"}})
+            r = s.iste("tools/call", {"name": "hafiza_yaz", "arguments": {"yol": "Kurallar.md", "metin": "- CI: kısa cümle",
+                                                                        "kullanici_sozu": "CI denetimi: kısa cümle"}})
             denetle(not r["result"].get("isError") and "- CI: kısa cümle" in (HAFIZA / "Kurallar.md").read_text(encoding="utf-8"),
                     "hafıza kasasına yazıldı: " + r["result"]["content"][0]["text"])
-            r = s.iste("tools/call", {"name": "hafiza_yaz", "arguments": {"yol": "Kurallar.md", "metin": "tel 0532 123 45 67"}})
+            r = s.iste("tools/call", {"name": "hafiza_yaz", "arguments": {"yol": "Kurallar.md", "metin": "tel 0532 123 45 67",
+                                                                        "kullanici_sozu": "CI denetimi"}})
             denetle(r["result"].get("isError"), "kişisel veri kapısı telefonu reddetti")
         if uzak:
             r = s.iste("tools/call", {"name": "status", "arguments": {}}, zaman=90).get("result", {})
