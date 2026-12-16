@@ -733,6 +733,9 @@ def masa_araclari(ev=None):
     # Masa geçmişi (al_gecmis): yalnız bu bilgisayarda, ortak.MASA_GECMISI (kurulum klasörünün dışı); eski arayüz kopyasında yoksa eklenmez.
     if hasattr(al_arayuz, "gecmis_araci"):
         araclar.append(al_arayuz.gecmis_araci())
+        # Silme ve temizleme ayrı, yıkıcı işaretli araçta (al_gecmis_sil); eski arayüz kopyasında yoksa al_gecmis yapar.
+        if hasattr(al_arayuz, "gecmis_sil_araci"):
+            araclar.append(al_arayuz.gecmis_sil_araci())
         # Doğrulama kaydı (al_dogrulama_kaydi): geçmişteki atıf teyitlerini dosyaya döker; görünüm açmaz.
         araclar.append(dogrulama_kaydi.arac_tanimi())
     # Masada dosya (al_dosya, 3.5.0): teslim edilen dosyayı masa açar, klasörde gösterir ya da indirir; yalnız masa
@@ -1125,6 +1128,8 @@ class Sunucu:
         yetenekler = [t["name"] for t in (self.uzak_araclar or []) if t.get("name") in MASA_UZAK] + ["al_modul_ac"]
         if hasattr(al_arayuz, "Gecmis"):
             yetenekler.append("al_gecmis")
+            if hasattr(al_arayuz, "gecmis_sil_araci"):
+                yetenekler.append("al_gecmis_sil")
         if ortak.hafiza_acik():
             yetenekler += [t["name"] for t in hafiza.araclar()]
         if not hasattr(al_arayuz, "teslim_araci"):  # eski arayüz kopyası: teslim ve bağlayıcı listesi yok
@@ -1260,9 +1265,12 @@ class Sunucu:
             return self._teslim(a)
         if al_arayuz is not None and ad == "al_masada_basla" and hasattr(al_arayuz, "baslangic_araci"):
             return self._basla(a)
-        if al_arayuz is not None and ad == "al_gecmis" and hasattr(al_arayuz, "Gecmis"):
+        if al_arayuz is not None and hasattr(al_arayuz, "Gecmis") and (
+                ad == "al_gecmis" or (ad == "al_gecmis_sil" and hasattr(al_arayuz, "gecmis_sil_araci"))):
             try:
-                veri = masa_gecmisi().cagir(a)
+                # Yeni arayüz kopyasında her araç yalnız kendi işlemlerini yapar (al_gecmis silmez).
+                veri = (al_arayuz.gecmis_cagir(masa_gecmisi(), ad, a) if hasattr(al_arayuz, "gecmis_cagir")
+                        else masa_gecmisi().cagir(a))
             except (ValueError, OSError) as e:  # GecmisHatasi da ValueError'dır; içerik günlüğe yazılmaz
                 return {"content": [{"type": "text", "text": str(e)}], "isError": True}
             return {"content": [{"type": "text", "text": json.dumps(veri, ensure_ascii=False)}], "structuredContent": veri}
