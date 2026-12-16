@@ -74,6 +74,10 @@ def katla(metin: str) -> str:
     return metin.translate(_KATLAMA).lower()
 
 
+# Hata metni bu kadar karakterde kırpılır (arthurlegal-mcp'deki mcpcore._MAX_ERROR_CHARS ile aynı).
+HATA_METNI_EN_COK = 2000
+
+
 class Hata(Exception):
     def __init__(self, kod: int, mesaj: str):
         super().__init__(mesaj)
@@ -1004,6 +1008,11 @@ class Sunucu:
         self._eksik_liste = False   # istemciye uzak araçlar olmadan liste verildi: liste gelince haber verilir
         self.havuz = concurrent.futures.ThreadPoolExecutor(8)
 
+    @staticmethod
+    def _kirp(metin):
+        """Hata metni istemciye ve modele gider; girdiyi aktaran bir hata megabaytlarca metin döndürmez."""
+        return metin if len(metin) <= HATA_METNI_EN_COK else "%s … (kırpıldı, %d karakter)" % (metin[:HATA_METNI_EN_COK], len(metin))
+
     def yaz(self, mesaj):
         with self._yaz_kilit:
             sys.stdout.write(json.dumps(mesaj, ensure_ascii=False) + "\n")
@@ -1012,7 +1021,9 @@ class Sunucu:
     def calis(self):
         for s in (sys.stdin, sys.stdout):
             try:
-                s.reconfigure(encoding="utf-8")
+                # errors="replace": geçersiz bir bayt ya da eşlenmemiş vekil karakter ("\ud800" geçerli bir JSON kaçışı)
+                # okuma döngüsünü ya da bir cevabı düşürmez, "?" olur (arthurlegal-mcp'deki mcpcore da böyle).
+                s.reconfigure(encoding="utf-8", errors="replace")
             except (AttributeError, ValueError):
                 pass
         try:
@@ -1028,7 +1039,7 @@ class Sunucu:
                 continue
             try:
                 m = json.loads(satir)
-            except ValueError:
+            except (ValueError, RecursionError):  # RecursionError: yorumlayıcının sınırından derin iç içe JSON
                 self.yaz({"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "Geçersiz JSON"}})
                 continue
             if isinstance(m, dict) and "method" in m:
@@ -1045,12 +1056,15 @@ class Sunucu:
 
     def _istek(self, m):
         try:
-            self.yaz({"jsonrpc": "2.0", "id": m["id"], "result": self.isle(m["method"], m.get("params") or {})})
+            p = m.get("params") or {}
+            if not isinstance(p, dict):
+                raise Hata(-32602, "Geçersiz parametre: params bir nesne olmalı")
+            self.yaz({"jsonrpc": "2.0", "id": m["id"], "result": self.isle(m["method"], p)})
         except Hata as e:
-            self.yaz({"jsonrpc": "2.0", "id": m["id"], "error": {"code": e.kod, "message": str(e)}})
+            self.yaz({"jsonrpc": "2.0", "id": m["id"], "error": {"code": e.kod, "message": self._kirp(str(e))}})
         except Exception as e:  # noqa: BLE001 — sunucu düşmemeli
             ortak.gunluk("sunucu", f"{m.get('method')}: {e!r}\n{traceback.format_exc()}")
-            self.yaz({"jsonrpc": "2.0", "id": m["id"], "error": {"code": -32603, "message": f"İç hata: {e}"}})
+            self.yaz({"jsonrpc": "2.0", "id": m["id"], "error": {"code": -32603, "message": self._kirp(f"İç hata: {e}")}})
 
     def isle(self, metod, p):
         if metod == "initialize":
@@ -1084,7 +1098,10 @@ class Sunucu:
                 gorunum_meta(yerel_araclar(profiller, self.bilgi.varsayilan(profiller)), self.ev) + masa_araclari(self.ev))
                     + gorunum_meta(kopru_araclari(uzak), self.ev)}
         if metod == "tools/call":
-            return self._arac(p.get("name", ""), p.get("arguments") or {})
+            a = p.get("arguments") or {}
+            if not isinstance(a, dict):  # araçlar argümanları .get() ile okur; liste ya da dize her birini ayrı ayrı çökertir
+                raise Hata(-32602, "Geçersiz parametre: arguments bir nesne olmalı")
+            return self._arac(p.get("name", ""), a)
         if metod == "prompts/list":
             return {"prompts": [{"name": pr, "description": f"Arthur {ortak.PROFILLER[pr]} olarak başla (Project kullanmadan)"}
                                 for pr in self.bilgi.profiller()]}

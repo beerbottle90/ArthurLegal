@@ -157,7 +157,7 @@ class Tembel:
                 continue
             try:
                 m = json.loads(satir)
-            except ValueError:
+            except (ValueError, RecursionError):
                 continue
             kimlik = m.get("id") if isinstance(m, dict) else None
             if "method" not in m and kimlik in self.ic:
@@ -301,6 +301,8 @@ class Tembel:
         if yontem == "initialize" and istek:
             self.init_params = m.get("params") or {}
             istemci = self.init_params.get("clientInfo") or {}
+            if not isinstance(istemci, dict):
+                istemci = {}
             self.istemci = f"{self.init_params.get('protocolVersion', '')}|{istemci.get('name', '')}"
             kayitli = self._istemci_kaydi().get("initialize")
             if kayitli:
@@ -347,10 +349,16 @@ class Tembel:
                 continue
             try:
                 m = json.loads(satir)
-            except ValueError:
+            except (ValueError, RecursionError):  # RecursionError: yorumlayıcının sınırından derin iç içe JSON
                 continue
-            if isinstance(m, dict):
-                self.isle(m)
+            if not isinstance(m, dict):
+                continue
+            if m.get("params") and not isinstance(m["params"], dict):
+                # isle() params'ı .get() ile okur; nesne olmayan params başlatıcıyı kapatırdı.
+                if m.get("id") is not None and m.get("method") is not None:
+                    self._cevap(m["id"], hata={"code": -32602, "message": "Invalid params: params must be an object"})
+                continue
+            self.isle(m)
         c = self.cocuk
         if c is not None:
             try:
