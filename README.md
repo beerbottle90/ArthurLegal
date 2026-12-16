@@ -902,7 +902,7 @@ public servants' collective agreements. Arthur reads the decisions or records of
 picker knows 40 and gives the official page link for the others. For public procurement (KİK) Arthur gives the official
 pages for Board decisions, decision minutes, complaint and debarment queries and the EKAP tender search.
 
-**Company questions.** LEI, MERSİS number, the Ankara Chamber of Commerce record and the official TTSG, MERSİS and İTO
+**Company questions.** LEI, MERSİS number and the official TTSG, MERSİS and İTO
 search links. A trade registry record is read from a page you open in your own session or from a PDF you save.
 
 **Foreign law.** Italy and the original text of ECtHR judgments live from the official source, with the
@@ -929,7 +929,7 @@ ilke kararları, EPDK lisans sicili, TİTCK genelgeleri ile ilaç ve kozmetik li
 Bakanlığının kamu görevlileri toplu sözleşme görüşleri. Arthur 29 kurum ve kurulun kararını ya da kaydını okur; masanın
 kurum seçicisi 40 kurumu tanır, ötekiler için resmî sayfa bağlantısı verir. KİK sorularında Kurul kararları, karar
 tutanakları, itirazen şikâyet ve yasak sorgulama ile EKAP ihale aramasının resmî sayfaları verilir. Şirket sorusu: LEI,
-MERSİS numarası, Ankara Ticaret Odası kaydı ve TTSG, MERSİS, İTO resmî sorgu bağlantıları; ticaret sicili kaydı kendi
+MERSİS numarası ve TTSG, MERSİS, İTO resmî sorgu bağlantıları; ticaret sicili kaydı kendi
 oturumunuzda açtığınız sayfadan ya da kaydettiğiniz PDF'ten okunur. Yabancı hukuk: İtalya ve AİHM kararlarının
 özgün metni resmî kaynaktan canlı, kaynağın kendi künyesi ve kalıcı resmî bağlantısıyla; ABD'de Federal Register
 belgeleri; Fransız kanunnameleri ve Anayasa Konseyi kararları PISTE hesabı olmadan DILA açık verisinden. İlk
@@ -949,8 +949,8 @@ Değerlendirme Kurulunun (BEDK) presedent və prinsip qərarları, EPDK lisenziy
 kosmetika siyahıları, KGK Şura qərarları və Türkiyə Əmək Nazirliyinin dövlət qulluqçularının kollektiv müqaviləsinə
 dair rəyləri. Arthur 29 qurum və şuranın qərarını və ya qeydini oxuyur; masanın qurum seçicisi 40 qurumu tanıyır,
 digərləri üçün rəsmi səhifə keçidi verir. KİK suallarında Şura qərarları, qərar protokolları, etiraz şikayəti və qadağa
-sorğuları ilə EKAP tender axtarışının rəsmi səhifələri verilir. Şirkət sualı: LEI, MERSİS nömrəsi, Ankara Ticarət
-Palatası qeydi və TTSG, MERSİS, İTO rəsmi sorğu keçidləri; ticarət reyestri qeydi öz sessiyanızda açdığınız səhifədən
+sorğuları ilə EKAP tender axtarışının rəsmi səhifələri verilir. Şirkət sualı: LEI, MERSİS nömrəsi və
+TTSG, MERSİS, İTO rəsmi sorğu keçidləri; ticarət reyestri qeydi öz sessiyanızda açdığınız səhifədən
 və ya saxladığınız PDF faylından oxunur. Xarici hüquq: İtaliya və AİHM qərarlarının orijinal mətni rəsmi
 mənbədən canlı, mənbənin öz rekvizitləri və daimi rəsmi keçidi ilə; ABŞ üçün Federal Register sənədləri; Fransa məcəllələri və Konstitusiya Şurasının qərarları PISTE hesabı olmadan DILA açıq məlumatlarından. İlk
 quraşdırmada Vəkil, Hüquq Bürosu və bütün alətlər seçilmiş gəlir; iş masasındakı Arthur nişanı başlanğıc səhifəsini
