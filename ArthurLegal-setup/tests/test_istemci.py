@@ -1143,7 +1143,18 @@ class SunucuTesti(unittest.TestCase):
         self.assertEqual((bos["dosya"], bos["satir"]), (None, 0))
         self.assertTrue(self.arac("al_dogrulama_kaydi", bicim="pdf")["isError"])
         self.assertTrue(self.arac("al_dogrulama_kaydi", baslangic="07.11.2026")["isError"])
-        self.assertEqual(self.arac("al_gecmis", islem="temizle")["structuredContent"], {"silinen": 1})
+        # Silme ve temizleme: arayüz kopyası al_gecmis_sil veriyorsa yalnız onunla (al_gecmis silmez), vermiyorsa al_gecmis.
+        import arthurlegal_sunucu as s
+        if s.al_arayuz is not None and hasattr(s.al_arayuz, "gecmis_sil_araci"):
+            self.assertIn("al_gecmis_sil", masa["yetenekler"])
+            self.assertTrue(araclar["al_gecmis_sil"]["annotations"]["destructiveHint"])
+            self.assertNotIn("_meta", araclar["al_gecmis_sil"], "iç araç görünüm açmaz")
+            self.assertTrue(self.arac("al_gecmis", islem="temizle")["isError"], "al_gecmis temizlemez")
+            self.assertEqual(self.arac("al_gecmis", islem="listele")["structuredContent"]["toplam"], 1)
+            self.assertEqual(self.arac("al_gecmis_sil", islem="temizle")["structuredContent"], {"silinen": 1})
+        else:
+            self.assertNotIn("al_gecmis_sil", araclar)
+            self.assertEqual(self.arac("al_gecmis", islem="temizle")["structuredContent"], {"silinen": 1})
         # Cevap masaya (al_masaya_yaz): sohbet kaydı tam ekran masanın arkasında kalır; sunucu cevabı geri yazmaz.
         r = self.iste("initialize", {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "t"}})["result"]
         self.assertIn("al_masaya_yaz", r["instructions"])
@@ -3105,9 +3116,11 @@ class ArayuzTesti(unittest.TestCase):
                       "print(json.dumps([s.al_arayuz is not None, [a['name'] for a in s.masa_araclari()], "
                       "'resources' in b['capabilities'], 'al_masasi' in b['instructions'], "
                       "'_meta' in s.gorunum_meta([{'name': 'tr_ictihat_ara'}])[0]]))")
+            import arthurlegal_sunucu as s
+            sil = ["al_gecmis_sil"] if hasattr(s.al_arayuz, "gecmis_sil_araci") else []   # arayüz kopyası verdiyse
             self.assertEqual(self.calistir(t, sunucu), [True, ["al_masasi", "al_masada_basla", "al_masaya_yaz",
-                                                               "al_modul_ac", "al_masa_durumu", "al_gecmis",
-                                                               "al_dogrulama_kaydi", "al_dosya", "al_dil", "al_guncelleme"],
+                                                               "al_modul_ac", "al_masa_durumu", "al_gecmis"] + sil +
+                                                              ["al_dogrulama_kaydi", "al_dosya", "al_dil", "al_guncelleme"],
                                                         True, True, True])
             self.calistir(t, "import kur; print(kur.main(['--kaydet', '--arayuz', 'klasik']))")
             self.assertEqual(self.calistir(t, sunucu), [False, [], False, False, False])
