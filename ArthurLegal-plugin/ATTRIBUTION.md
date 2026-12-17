@@ -1,4 +1,4 @@
-# Atıf: Arthur Claude Law Firm Assistant v1.12.13
+# Atıf: Arthur Claude Law Firm Assistant v1.12.14
 
 ## Yapı
 

@@ -1,0 +1,39 @@
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+Copyright 2026 ArthurLegal Professional contributors
+(Author: Claude / Anthropic, Opus 5.5;
+ Knowledge base: Anthropic claude-for-legal, https://github.com/anthropics/claude-for-legal)
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+NOTE ON SCOPE: This Apache 2.0 notice covers the THIRD PARTY materials
+incorporated into this package (the Anthropic `claude-for-legal` knowledge
+base). For the package as a whole see LICENSE. Bu bildirim ÜÇÜNCÜ TARAF
+bileşenler içindir; paketin bütünü için LICENSE dosyasına bakınız.
+
+---
+
+DISCLAIMER
+
+Bu paket, avukat olmayan kullanıcının kendi işi için bir BİLGİLENDİRME
+aracıdır. Çıktıları hukuki görüş değildir ve bir avukatın değerlendirmesi
+yerine geçmez (Avukatlık Kanunu m. 35/1). Taslaklar yalnız kullanıcının
+kendi işi içindir (m. 35/3).
+
+This package is an INFORMATION tool for a non lawyer's own matters. Its
+output is not a legal opinion and does not replace a lawyer's advice.
+
+Mevzuat, içtihat, süre ve tutarlar değişir; her dayanak resmî kaynaktan
+teyit edilmelidir. Model hata yapabilir.

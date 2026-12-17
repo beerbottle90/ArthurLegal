@@ -352,8 +352,9 @@ class BaslangicSayfasiTesti(unittest.TestCase):
                 self.assertIn('<div id="masa-dugmeleri"></div>', html)
                 self.assertIn('id="model-chatgpt" data-asistan="chatgpt"', html)
                 self.assertIn(cumle, html)
-                self.assertGreaterEqual(html.count('data-asistan="chatgpt"'), 8)
-                self.assertGreaterEqual(html.count('data-asistan="claude"'), 8)
+                # 12.12.2026: paket kartları ve Claude yedek yolları kalktı; sayılar buna göre.
+                self.assertGreaterEqual(html.count('data-asistan="chatgpt"'), 5)
+                self.assertGreaterEqual(html.count('data-asistan="claude"'), 6)
                 self.assertIn('var asist = d.asistanlar && d.asistanlar.length ? d.asistanlar : ["claude"];', html)
                 self.assertIn("d.masa_chatgpt", html)
                 self.assertIn("Settings › Plugins", html)
