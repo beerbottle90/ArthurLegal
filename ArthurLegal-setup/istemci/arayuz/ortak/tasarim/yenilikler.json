@@ -1,4 +1,27 @@
 {
+ "3.8.0": {
+  "tr": [
+   "Yeni: elektronik tebligat (UETS). UYAP Dashboard'daki (Windows) UETS sekmesi tebligatlarınızı kendi UETS oturumunuzdan okur; ulaşma zamanı UETS delil kaydıyla teyit edilir, ekler maskelenerek okunur ve gereğine göre (yalnız bilgi, cevap ya da itiraz, ödeme, dava süresi) ayrılır. Okunmamış tebligat yalnız onayınızla açılır, UETS'e hiçbir şey yazılmaz, son günü siz belirlersiniz.",
+   "Yeni: İsviçre, Avusturya ve Hollanda mevzuatı ve kararları resmî kaynaklarından. Arthur 8 ülkede (Türkiye, Almanya, Fransa, İtalya, İsviçre, Avusturya, Hollanda, ABD) ve AİHM kararlarında mevzuat ve/veya içtihada erişir.",
+   "Yeni: cevap taslağı Word dosyası olarak da hazırlanır (UYAP'a sunulacaksa UDF); gerçek adlar yalnız sizin bilgisayarınızda yerine konur, taslak hiçbir yere gönderilmez.",
+   "Hukuk Bürosu talimatı sadeleşti. Arthur daha hızlı açılır: ArthurTapu ve UYAP köprüsü yalnız ilk kullanıldıklarında başlar. Hafıza'da kural yalnız sizin sözünüzle yazılır; masa geçmişinden silme ayrı bir araçla yapılır.",
+   "Düzeltildi: başlangıç sayfası her güncellemede tazelenir; bozuk bir istek yerel sunucuyu kapatmaz."
+  ],
+  "az": [
+   "Yeni: elektron bildiriş (UETS). UYAP Dashboard'dakı (Windows) UETS bölməsi bildirişlərinizi öz UETS sessiyanızdan oxuyur; çatma vaxtı UETS sübut qeydi ilə təsdiqlənir, əlavələr maskalanaraq oxunur və tələbinə görə (yalnız məlumat, cavab və ya etiraz, ödəniş, iddia müddəti) ayrılır. Oxunmamış bildiriş yalnız sizin təsdiqinizlə açılır, UETS'ə heç nə yazılmır, son günü siz müəyyən edirsiniz.",
+   "Yeni: İsveçrə, Avstriya və Niderland qanunvericiliyi və qərarları rəsmi mənbələrindən. Arthur 8 ölkədə (Türkiyə, Almaniya, Fransa, İtaliya, İsveçrə, Avstriya, Niderland, ABŞ) və AİHM qərarlarında qanunvericilik və/və ya məhkəmə təcrübəsinə çıxış verir.",
+   "Yeni: cavab layihəsi Word faylı kimi də hazırlanır (UYAP'a təqdim ediləcəksə UDF); real adlar yalnız sizin kompüterinizdə yerinə qoyulur, layihə heç yerə göndərilmir.",
+   "Hüquq Bürosu təlimatı sadələşdi. Arthur daha sürətli açılır: ArthurTapu və UYAP körpüsü yalnız ilk istifadədə başlayır. Yaddaşda qayda yalnız sizin sözünüzlə yazılır; masa tarixçəsindən silmə ayrıca alətlə edilir.",
+   "Düzəldildi: başlanğıc səhifəsi hər yeniləmədə təzələnir; xətalı sorğu yerli serveri bağlamır."
+  ],
+  "en": [
+   "New: electronic notifications (UETS). The UETS tab in UYAP Dashboard (Windows) reads your notifications from your own UETS session; the delivery time is confirmed by the UETS evidence record, attachments are read masked and sorted by what they require (information only, reply or objection, payment, filing deadline). An unread notification opens only with your approval, nothing is written to UETS, and you set the deadline.",
+   "New: legislation and decisions of Switzerland, Austria and the Netherlands from their official sources. Arthur gives access to legislation and/or case law in 8 countries (Türkiye, Germany, France, Italy, Switzerland, Austria, the Netherlands, US federal) and to ECtHR judgments.",
+   "New: a reply draft can also be written as a Word file (UDF when it goes to UYAP); real names are filled in only on your computer and the draft is sent nowhere.",
+   "The Law Firm instructions are simpler. Arthur opens faster: ArthurTapu and the UYAP bridge start only when first used. In Memory a rule is written only with your own words; deleting from the desk history is a separate tool.",
+   "Fixed: the start page refreshes with every update; a malformed request no longer closes the local server."
+  ]
+ },
  "3.7.1": {
   "tr": [
    "Düzeltildi: kaynak listesi sadeleşti; yalnız metni getiren kaynaklar kaldı. Arthur 5 ülkede mevzuat ve/veya içtihada (Türkiye, Almanya, Fransa, İtalya, ABD) ve AİHM kararlarına erişir, 22 Türk kurumunun kararını tam metin okur. Kaldırılan bir kaynak sorulursa Arthur onu okumadığını söyler.",

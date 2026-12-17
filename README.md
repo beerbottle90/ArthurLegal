@@ -102,7 +102,7 @@ yaradığı yazar ve ilk kurulumda hiçbir kutu işaretli gelmez. En az bir pake
 |---|---|
 | **Hukuk Bürosu** | Avukatlar ve hukuk büroları |
 | **Kurumsal Asistan** | Şirket hukuk birimleri |
-| **Courthouse** | Hâkim ve kalem ([Courthouse sayfası](ArthurLegal-Courthouse-v1.2.11-Public-Release/)) |
+| **Courthouse** | Hâkim ve kalem ([Courthouse sayfası](ArthurLegal-Courthouse-v1.2.12-Public-Release/)) |
 | **Akademisyen** | Hukuk akademisyenleri |
 | **ArthurTapu** | Ada/parsel ya da yer adıyla canlı parsel bilgisi, kroki ve harç |
 | **ArthurMask** | Belgeleri yapay zekâya (Claude ya da ChatGPT) vermeden önce bu bilgisayarda maskeler (yaklaşık 1 GB indirilir). Hukuk Bürosu ya da Kurumsal ile birlikte seçilirse Windows'ta [UYAP Dashboard](#uyap) da gelir |
@@ -343,7 +343,7 @@ description under it, and nothing is ticked on a first installation. At least on
 |---|---|
 | **Law Firm** | Lawyers and law firms |
 | **Corporate Assistant** | In-house legal teams |
-| **Courthouse** | Judges and court clerks (Turkish procedure; [Courthouse page](ArthurLegal-Courthouse-v1.2.11-Public-Release/), in Turkish) |
+| **Courthouse** | Judges and court clerks (Turkish procedure; [Courthouse page](ArthurLegal-Courthouse-v1.2.12-Public-Release/), in Turkish) |
 | **Academician** | Legal academics |
 | **ArthurTapu** | Live Turkish land-registry parcels by block/parcel or place name, with sketch and fees |
 | **ArthurMask** | Masks documents on this computer before the AI (Claude or ChatGPT) sees them (about 1 GB download). Ticked together with Law Firm or Corporate, it also brings the [UYAP Dashboard](#uyap-en) on Windows |
@@ -631,14 +631,14 @@ and the ECHR in the same workflow.
 
 | Profile | Current version | For | Scope |
 |---|---|---|---|
-| **Corporate Assistant** | **[v1.12.12](ArthurLegal-CorporateAssistant-v1.12.12-Public-Release/)** | In-house legal teams | 12 practice areas · 8 countries and the ECHR · 22 Turkish bodies · one MCP connector (with the land registry) · 104 knowledge files · ArthurMask local privacy gate |
-| **Law Firm Assistant** | **[v1.12.13](ArthurLegal-Law-Firm-v1.12.13-Public-Release/)** | Law firms, 0 to 30 staff | 16 practice areas · 8 countries and the ECHR · 22 Turkish bodies · one MCP connector (with the land registry) · 129 knowledge files · ArthurMask local privacy gate |
-| Academician | [v1.1.12](ArthurLegal-Academician-v1.1.12-Public-Release/) | Legal academics | Publication strategy, journal selection, associate-professorship track, ethics board · installer module (Windows, macOS) |
-| **Courthouse** | **[v1.2.11](ArthurLegal-Courthouse-v1.2.11-Public-Release/)** | Judges and court clerks | 12 plugins, 56 skills · 10 court-type profiles · 7 reminder watchers · neutral drafts for the judge or panel to approve · installer module (Windows, macOS) · ArthurMask local privacy gate |
+| **Corporate Assistant** | **[v1.12.13](ArthurLegal-CorporateAssistant-v1.12.13-Public-Release/)** | In-house legal teams | 12 practice areas · 8 countries and the ECHR · 22 Turkish bodies · one MCP connector (with the land registry) · 104 knowledge files · ArthurMask local privacy gate |
+| **Law Firm Assistant** | **[v1.12.14](ArthurLegal-Law-Firm-v1.12.14-Public-Release/)** | Law firms, 0 to 30 staff | 16 practice areas · 8 countries and the ECHR · 22 Turkish bodies · one MCP connector (with the land registry) · 129 knowledge files · ArthurMask local privacy gate |
+| Academician | [v1.1.13](ArthurLegal-Academician-v1.1.13-Public-Release/) | Legal academics | Publication strategy, journal selection, associate-professorship track, ethics board · installer module (Windows, macOS) |
+| **Courthouse** | **[v1.2.12](ArthurLegal-Courthouse-v1.2.12-Public-Release/)** | Judges and court clerks | 12 plugins, 56 skills · 10 court-type profiles · 7 reminder watchers · neutral drafts for the judge or panel to approve · installer module (Windows, macOS) · ArthurMask local privacy gate |
 
 <h3 id="courthouse">Courthouse</h3>
 
-Hâkim ve kalem için paket; güncel sürüm **[Courthouse v1.2.11](ArthurLegal-Courthouse-v1.2.11-Public-Release/)** (Türkçe sayfa). · Package for judges and court clerks; current version **[Courthouse v1.2.11](ArthurLegal-Courthouse-v1.2.11-Public-Release/)** (page in Turkish). Bu bölümün bağlantısı sürüm değişse de aynı kalır: https://github.com/beerbottle90/ArthurLegal#courthouse
+Hâkim ve kalem için paket; güncel sürüm **[Courthouse v1.2.12](ArthurLegal-Courthouse-v1.2.12-Public-Release/)** (Türkçe sayfa). · Package for judges and court clerks; current version **[Courthouse v1.2.12](ArthurLegal-Courthouse-v1.2.12-Public-Release/)** (page in Turkish). Bu bölümün bağlantısı sürüm değişse de aynı kalır: https://github.com/beerbottle90/ArthurLegal#courthouse
 
 The two flagship packages (Corporate, Law Firm) are multi-jurisdictional. The
 Academician and Courthouse packages are built around Turkish academic-promotion
@@ -826,6 +826,69 @@ same as a working source.
 
 Plus `references/MCP-ROADMAP.md` — an evidence-based ranking of which jurisdictions
 justify building an MCP server, and which already have a good enough public API.
+
+<a id="setup-380"></a>
+
+## Setup 3.8.0: electronic notifications (UETS), Switzerland, Austria and the Netherlands, Word drafts (2026-12-17)
+
+**Electronic notifications (UETS).** The UETS tab in UYAP Dashboard (Windows) reads your notifications from your own
+UETS session. The delivery time is confirmed by the UETS evidence record; attachments are read masked and sorted by
+what they require (information only, reply or objection, payment, filing deadline). An unread notification opens only
+with your approval on screen, nothing is written to UETS, and you set the deadline.
+
+**Sources.** Legislation and decisions of Switzerland, Austria and the Netherlands come from their official sources.
+Arthur gives access to legislation and/or case law in 8 countries (Türkiye, Germany, France, Italy, Switzerland,
+Austria, the Netherlands, US federal) and to ECtHR judgments.
+
+**Word drafts.** A reply draft can also be written as a Word file (UDF when it goes to UYAP); real names are filled in
+only on your computer and the draft is sent nowhere.
+
+**Faster and simpler.** The Law Firm instructions are simpler. Arthur opens faster: ArthurTapu and the UYAP bridge
+start only when first used. In Memory a rule is written only with your own words; deleting from the desk history is a
+separate tool. Fixed: the start page refreshes with every update; a malformed request no longer closes the local
+server.
+
+**Packages.** Law Firm 1.12.14, Corporate Assistant 1.12.13, Courthouse 1.2.12, Academician 1.1.13, Professional and
+Personal 1.0.4. The Law Firm, Corporate Assistant, Courthouse and Academician system instructions changed, so paste
+them again in a manual Claude.ai Projects install; in Professional and Personal only the version lines changed.
+Earlier versions are in `arsiv/`. Plugins: Claude 1.12.54, ChatGPT 1.12.47.
+
+Desk 3.8.0, UYAP bridge 2.2.0. How it arrives: the updater installs 3.8.0 on Windows and on a Mac by itself; installed
+packages stay the same and the update asks nothing; the change applies after Claude Desktop is restarted.
+
+**Türkçe:** Yeni: elektronik tebligat (UETS). UYAP Dashboard'daki (Windows) UETS sekmesi tebligatlarınızı kendi UETS
+oturumunuzdan okur; ulaşma zamanı UETS delil kaydıyla teyit edilir, ekler maskelenerek okunur ve gereğine göre (yalnız
+bilgi, cevap ya da itiraz, ödeme, dava süresi) ayrılır. Okunmamış tebligat yalnız ekrandaki onayınızla açılır, UETS'e
+hiçbir şey yazılmaz, son günü siz belirlersiniz. Yeni: İsviçre, Avusturya ve Hollanda mevzuatı ve kararları resmî
+kaynaklarından; Arthur 8 ülkede (Türkiye, Almanya, Fransa, İtalya, İsviçre, Avusturya, Hollanda, ABD federal) ve AİHM
+kararlarında mevzuat ve/veya içtihada erişir. Yeni: cevap taslağı Word dosyası olarak da hazırlanır (UYAP'a
+sunulacaksa UDF); gerçek adlar yalnız sizin bilgisayarınızda yerine konur, taslak hiçbir yere gönderilmez. Hukuk
+Bürosu talimatı sadeleşti. Arthur daha hızlı açılır: ArthurTapu ve UYAP köprüsü yalnız ilk kullanıldıklarında başlar.
+Hafıza'da kural yalnız sizin sözünüzle yazılır; masa geçmişinden silme ayrı bir araçla yapılır. Düzeltildi:
+başlangıç sayfası her güncellemede tazelenir; bozuk bir istek yerel sunucuyu kapatmaz. Paketler: Hukuk Bürosu
+1.12.14, Kurumsal 1.12.13, Courthouse 1.2.12, Akademisyen 1.1.13, Profesyonel ve Bireysel 1.0.4; Hukuk Bürosu,
+Kurumsal, Courthouse ve Akademisyen sistem talimatları değişti, elle Claude.ai Projects kurulumunda yeniden
+yapıştırın; Profesyonel ve Bireysel'de yalnız sürüm satırları değişti. Önceki sürümler `arsiv/` klasöründe.
+Eklentiler: Claude 1.12.54, ChatGPT 1.12.47. Masa 3.8.0, UYAP köprüsü 2.2.0. Güncelleyici 3.8.0 sürümünü Windows'ta
+ve Mac'te kendisi kurar; paketleriniz aynı kalır, güncelleme soru sormaz; değişiklik Claude Desktop yeniden açılınca
+geçerli olur.
+
+**Azərbaycanca:** Yeni: elektron bildiriş (UETS). UYAP Dashboard'dakı (Windows) UETS bölməsi bildirişlərinizi öz UETS
+sessiyanızdan oxuyur; çatma vaxtı UETS sübut qeydi ilə təsdiqlənir, əlavələr maskalanaraq oxunur və tələbinə görə
+(yalnız məlumat, cavab və ya etiraz, ödəniş, iddia müddəti) ayrılır. Oxunmamış bildiriş yalnız ekrandakı
+təsdiqinizlə açılır, UETS'ə heç nə yazılmır, son günü siz müəyyən edirsiniz. Yeni: İsveçrə, Avstriya və Niderland
+qanunvericiliyi və qərarları rəsmi mənbələrindən; Arthur 8 ölkədə (Türkiyə, Almaniya, Fransa, İtaliya, İsveçrə,
+Avstriya, Niderland, ABŞ federal) və AİHM qərarlarında qanunvericilik və/və ya məhkəmə təcrübəsinə çıxış verir. Yeni:
+cavab layihəsi Word faylı kimi də hazırlanır (UYAP'a təqdim ediləcəksə UDF); real adlar yalnız sizin kompüterinizdə
+yerinə qoyulur, layihə heç yerə göndərilmir. Hüquq Bürosu təlimatı sadələşdi. Arthur daha sürətli açılır: ArthurTapu
+və UYAP körpüsü yalnız ilk istifadədə başlayır. Yaddaşda qayda yalnız sizin sözünüzlə yazılır; masa tarixçəsindən
+silmə ayrıca alətlə edilir. Düzəldildi: başlanğıc səhifəsi hər yeniləmədə təzələnir; xətalı sorğu yerli serveri
+bağlamır. Paketlər: Hüquq Bürosu 1.12.14, Korporativ 1.12.13, Courthouse 1.2.12, Akademik 1.1.13, Peşəkar və Fərdi
+1.0.4; Hüquq Bürosu, Korporativ, Courthouse və Akademik sistem təlimatları dəyişdi, əl ilə Claude.ai Projects
+quraşdırmasında yenidən yapışdırın; Peşəkar və Fərdi paketlərində yalnız versiya sətirləri dəyişdi. Əvvəlki
+versiyalar `arsiv/` qovluğundadır. Plaginlər: Claude 1.12.54, ChatGPT 1.12.47. Masa 3.8.0, UYAP körpüsü 2.2.0.
+Yeniləyici 3.8.0 versiyasını Windows və Mac üzərində özü quraşdırır; paketləriniz eyni qalır, yeniləmə sual vermir;
+dəyişiklik Claude Desktop yenidən açılanda qüvvəyə minir.
 
 <a id="setup-371"></a>
 

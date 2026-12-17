@@ -886,6 +886,8 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
   // Kayıt biçimi ikisinde aynıdır: { id, zaman, ekran, kategori, tur, baslik, adimlar, sorgu, anlik }.
   // kayit: { kategori, tur, sorgu, anlik, ekran? }. UYAP işleri hiçbir depoya yazılmaz.
   const gecmisKalici = () => DURUM.yetenekler.has("al_gecmis");
+  // Silme ve temizleme ayrı, yıkıcı işaretli araçta (al_gecmis_sil); onu vermeyen eski sunucuda al_gecmis yapar.
+  const gecmistenSil = (arg) => cagir(app, DURUM.yetenekler.has("al_gecmis_sil") ? "al_gecmis_sil" : "al_gecmis", arg);
   const CIHAZ_GECMISI = "al.masa.gecmis";
   const GECMIS_GUN = 90;
   const CIHAZ_AZAMI = 300;           // kayıt
@@ -2119,7 +2121,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
       };
       sil.onclick = async () => {
         sil.disabled = true;
-        const { hata } = await cagir(app, "al_gecmis", { islem: "sil", id: k.id }).catch((h) => ({ hata: h }));
+        const { hata } = await gecmistenSil({ islem: "sil", id: k.id }).catch((h) => ({ hata: h }));
         if (!hata) kart.remove(); else sil.disabled = false;
       };
       const ey = ogesi("div", "eylemler");
@@ -5466,7 +5468,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
       temizle.disabled = true;
       try {
         if (depo === "disk") {
-          const { hata } = await cagir(app, "al_gecmis", { islem: "temizle" });
+          const { hata } = await gecmistenSil({ islem: "temizle" });
           if (hata) throw new Error(hata);
         }
         if (depo === "cihaz") localStorage.removeItem(CIHAZ_GECMISI);
@@ -5627,7 +5629,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
       sil.disabled = true;
       try {
         if (k.id && gecmisKalici()) {
-          const { hata } = await cagir(app, "al_gecmis", { islem: "sil", id: k.id });
+          const { hata } = await gecmistenSil({ islem: "sil", id: k.id });
           if (hata) throw new Error(hata);
         } else if (k.id) {
           const kalan = cihazGecmisi();

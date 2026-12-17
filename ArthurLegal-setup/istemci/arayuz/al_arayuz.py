@@ -17,7 +17,8 @@ yalnız standart kütüphaneyle çalışır.
   dosyayı ``al_dosya`` modülü kurar, masa ``dosya_araci()`` (``al_dosya``) ile açtırır ve indirir.
 - ``model_onerisi()``, ``model_degerlendir(ad)``, ``model_kurali()``: ölçüme dayalı model ve effort önerisi
   (``ortak/tasarim/model-onerisi.json``). Claude model adını ``al_masasi`` ve ``al_masada_basla`` girdisinde bildirir.
-- ``gecmis_araci()`` ve ``Gecmis(klasor)``: masa geçmişi (``al_gecmis``). Yalnız yerel AL sunucusu klasör
+- ``gecmis_araci()`` ve ``Gecmis(klasor)``: masa geçmişi (``al_gecmis``); silme ve temizleme ayrı araçta
+  (``gecmis_sil_araci()``, ``al_gecmis_sil``), ikisi de ``gecmis_cagir`` ile yürür. Yalnız yerel AL sunucusu klasör
   verir; uzak uç geçmiş tutmaz, masa orada oturumluk listeyle çalışır.
 
 Görünümler ``ortak/gorunumler/*.html`` şablonlarıdır. Ortak tasarım ve kod tek geçişte gömülür:
@@ -40,7 +41,7 @@ try:   # masada dosya (3.5.0): kopyada al_arayuz.py'nin yanında; eski kopyada y
 except ImportError:   # pragma: no cover
     al_dosya = None
 
-SURUM = "3.7.1"
+SURUM = "3.8.0"
 
 # ortak/ bu dosyanın bir üstünde (depo) ya da yanında (dağıtım paketi).
 _BURASI = os.path.dirname(os.path.abspath(__file__))
@@ -69,7 +70,7 @@ MASA_URI = "ui://arthurlegal/masa.html"
 # kendi kartı masanın yerine geçebilirdi). 14.11.2026'dan beri Claude Desktop pencerelerin kendiliğinden tam ekrana
 # geçmesini reddediyor: tam ekranda kullanıcının açtığı pencere kalır. O pencere işi sohbetin ortak deposundan ve
 # bilgisayardaki kurulumdan (CanliMasa, al_masa_durumu) okur. Masanın kendi çağırdığı iç araçlar görünüm açmaz.
-GORUNUMSUZ = frozenset({"al_gecmis", "al_modul_ac", "al_dil", "al_guncelleme", "al_masa_durumu", "al_dosya"})
+GORUNUMSUZ = frozenset({"al_gecmis", "al_gecmis_sil", "al_modul_ac", "al_dil", "al_guncelleme", "al_masa_durumu", "al_dosya"})
 
 # Ev sahibi (16.11.2026, K3/K25). ChatGPT arayüzlü her araç çağrısını yeni bir sekmede (masaüstü) ya da yeni bir kartta
 # (web) açar; OpenAI de görünümün yalnız onu gösterecek araca bağlanmasını ister. Bu yüzden:
@@ -932,6 +933,9 @@ def _teslim_tanimi() -> Dict[str, Any]:
             },
             "required": ["soru", "cevap"],
         },
+        # Salt okur işareti bilinçli: araç cevabı kullanıcının kendi masasına (ve yerelde masa geçmişine) yazar, dışarı
+        # bir şey göndermez ve hiçbir kaydı silmez. Her cevap bu araçla teslim edildiği için False olsaydı istemci her
+        # cevapta onay sorabilirdi.
         "annotations": {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True,
                         "openWorldHint": False},
     }
@@ -1220,6 +1224,10 @@ SOHBET_TUR_AZAMI = 40
 _KATLA = str.maketrans("İIıŞşĞğÜüÖöÇçÂâÎîÛû", "iiissgguuooccaaiiuu")
 
 
+GECMIS_OKUMA_ISLEMLERI = ("listele", "getir", "kaydet", "sohbetler", "sohbet")   # al_gecmis
+GECMIS_SILME_ISLEMLERI = ("sil", "temizle")                                     # al_gecmis_sil
+
+
 class GecmisHatasi(ValueError):
     """Geçersiz istek ya da okunamayan kayıt; çağıran isError olarak döndürür."""
 
@@ -1232,29 +1240,63 @@ def gecmis_araci() -> Dict[str, Any]:
             "Arthur Masası'nda yapılan işlerin bu bilgisayardaki geçmişi (%d gün): mevzuat ve kurum kararı "
             "aramaları, getirilen maddeler, içtihat aramaları, atıf teyitleri, masadan Claude'a gönderilen "
             "istekler ve masaya teslim edilen cevaplar, o anki sonuçlarıyla; ayrıca kullanıcının kaydettiği iş "
-            "akışları (kategori akis: süresiz, temizle onları silmez). islem: listele (kategori, ara), getir (id), kaydet (kayit; masa "
-            "kullanır), sil (id), temizle, sohbetler (masanın sohbetleri, en yeni önce: kimlik, ad, soru sayısı), sohbet "
-            "(sohbet: o sohbetin soru ve cevapları, eskiden yeniye). Kullanıcı masada daha önce baktığı bir şeyi sorarsa "
-            "listele ve getir ile bakın; kayıttaki sonuç o günkü haldir, güncel hali için kaynağı yeniden sorgulayın. kaydet, sil ve "
-            "temizle'yi yalnız kullanıcı isterse çağırın." % GECMIS_GUN),
+            "akışları (kategori akis: süresiz). islem: listele (kategori, ara), getir (id), kaydet (kayit; masa kullanır), sohbetler "
+            "(masanın sohbetleri, en yeni önce: kimlik, ad, soru sayısı), sohbet (sohbet: o sohbetin soru ve cevapları, "
+            "eskiden yeniye). Kullanıcı masada daha önce baktığı bir şeyi sorarsa listele ve getir ile bakın; kayıttaki sonuç "
+            "o günkü haldir, güncel hali için kaynağı yeniden sorgulayın. kaydet'i yalnız kullanıcı isterse çağırın. Kayıt "
+            "silmek ve geçmişi temizlemek al_gecmis_sil ile yapılır." % GECMIS_GUN),
         "inputSchema": {
             "type": "object",
             "properties": {
-                "islem": {"type": "string", "enum": ["listele", "getir", "kaydet", "sil", "temizle", "sohbetler", "sohbet"],
-                          "default": "listele"},
+                "islem": {"type": "string", "enum": list(GECMIS_OKUMA_ISLEMLERI), "default": "listele"},
                 "sohbet": {"type": "string", "description": "sohbet: sohbetin kimliği (sohbetler listesinden)."},
                 "kategori": {"type": "string", "enum": list(GECMIS_KATEGORILER),
                              "description": "listele: yalnız bu tür işler."},
                 "ara": {"type": "string", "description": "listele: başlıkta ve adımlarda geçen ifade."},
                 "en_fazla": {"type": "integer", "minimum": 1, "maximum": 500, "default": 200},
-                "id": {"type": "string", "description": "getir / sil: kaydın kimliği."},
+                "id": {"type": "string", "description": "getir: kaydın kimliği."},
                 "kayit": {"type": "object", "description": (
                     "kaydet: {ekran, kategori, tur, baslik, adimlar: [[tamam|uyar|hata, metin]], sorgu, anlik, sohbet: {id, baslik}}.")},
             },
         },
+        # kaydet yazdığı için salt okur değil; silmediği için yıkıcı değil.
         "annotations": {"readOnlyHint": False, "destructiveHint": False, "idempotentHint": False,
                         "openWorldHint": False},
     }
+
+
+def gecmis_sil_araci() -> Dict[str, Any]:
+    """Masa geçmişinden kayıt silme ve geçmişi temizleme: yıkıcı olduğu için al_gecmis'ten ayrı bir araçtır."""
+    return {
+        "name": "al_gecmis_sil",
+        "title": "Arthur Masası geçmişinden sil",
+        "description": (
+            "Arthur Masası geçmişinden bir kaydı siler (islem: sil, id) ya da geçmişi temizler (islem: temizle; "
+            "kayıtlı iş akışları, kategori akis, silinmez). Geri alınamaz. Yalnız kullanıcı açıkça isterse çağırın; "
+            "masadaki Sil ve Geçmişi temizle düğmeleri bu aracı kullanır."),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "islem": {"type": "string", "enum": list(GECMIS_SILME_ISLEMLERI)},
+                "id": {"type": "string", "description": "sil: kaydın kimliği (al_gecmis listele ya da getir'den)."},
+            },
+            "required": ["islem"],
+        },
+        "annotations": {"readOnlyHint": False, "destructiveHint": True, "idempotentHint": True,
+                        "openWorldHint": False},
+    }
+
+
+def gecmis_cagir(gecmis: "Gecmis", arac: str, g: Dict[str, Any]) -> Dict[str, Any]:
+    """al_gecmis ve al_gecmis_sil çağrısını yürütür: her araç yalnız kendi işlemlerini yapar (silme al_gecmis'ten
+    yapılamaz, al_gecmis_sil okumaz). Geçersiz istekte GecmisHatasi."""
+    islem = g.get("islem") or ("listele" if arac == "al_gecmis" else "")
+    izinli = GECMIS_SILME_ISLEMLERI if arac == "al_gecmis_sil" else GECMIS_OKUMA_ISLEMLERI
+    if islem not in izinli:
+        if arac == "al_gecmis" and islem in GECMIS_SILME_ISLEMLERI:
+            raise GecmisHatasi("%s al_gecmis ile yapılmaz; al_gecmis_sil kullanın." % islem)
+        raise GecmisHatasi("%s bu işlemi yapmaz: %s (%s)" % (arac, islem or "(boş)", ", ".join(izinli)))
+    return gecmis.cagir(dict(g, islem=islem))
 
 
 def _katla(s: Any) -> str:
