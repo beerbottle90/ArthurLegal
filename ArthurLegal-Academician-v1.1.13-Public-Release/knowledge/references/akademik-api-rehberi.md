@@ -22,12 +22,11 @@ programatiktir. Bu, sıfır-halüsinasyon kuralını **fiilen uygulanabilir** k�
 | **Semantic Scholar** | Makale metadata, atıf/referans grafiği | Gerekmez (anahtarla yüksek limit) | `[Semantic Scholar — ID — GG.AA.YYYY]` |
 | **DOAJ** | Denetlenmiş açık erişim dergiler | Gerekmez | `[DOAJ — ISSN — GG.AA.YYYY]` |
 | **ORCID** | Araştırmacı kimliği ve eser listesi | Public API ücretsiz | `[ORCID — iD — GG.AA.YYYY]` |
-| **EUR-Lex** | AB hukuku (CELEX no ile); tek yol CELLAR WebFetch (`eu-legislation-rehberi.md`) | Gerekmez | `[EUR-Lex — CELEX — GG.AA.YYYY]` |
 | **HUDOC** | AİHM kararları (App. no ile) | Gerekmez | `[HUDOC — App. no — GG.AA.YYYY]` |
 
 > **HUDOC ve CURIA'nın resmî belgelenmiş API durumu net değildir; doğrulanmalıdır.**
-> AB hukukunda Arthur MCP'de araç yok; tek yol CELEX ile EUR-Lex CELLAR WebFetch
-> (`eu-legislation-rehberi.md` bölüm 1). Metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://eur-lex.europa.eu/`.
+> AB hukukunda Arthur'da kaynak yok; metin kullanıcıdan istenir, CELEX ezberden yazılmaz.
+> Metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://eur-lex.europa.eu/`.
 
 ---
 
@@ -51,7 +50,7 @@ programatiktir. Bu, sıfır-halüsinasyon kuralını **fiilen uygulanabilir** k�
    - DOI varsa      → Crossref REST WebFetch (`https://api.crossref.org/works/{doi}`; Arthur'da doktrin aracı yok)
    - DOI yoksa      → DOAJ, Crossref, OpenAlex WebFetch; yedek Semantic Scholar (başlık + yazar araması)
    - TR karar/mevzuat → Yargı / Arthur MCP (`tr_`)
-   - AB / AİHM      → CELLAR WebFetch (CELEX, `eu-legislation-rehberi.md`) / HUDOC
+   - AB / AİHM      → AB metni kullanıcıdan / HUDOC
    - Kitap          → genellikle API yok → UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>
 3. Künye alanlarını KARŞILAŞTIR (yıl, cilt, sayı, sayfa)
 4. Sonucu işaretle: ✅ / ⚠️ / 🟠 / 🔴

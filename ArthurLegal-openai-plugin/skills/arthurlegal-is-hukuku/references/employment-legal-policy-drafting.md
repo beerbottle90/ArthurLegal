@@ -39,7 +39,7 @@ Konunun çıpa maddelerini `tr_mevzuat_madde_getir` ile çek; aşağıdaki tablo
 
 Konunun mevzuatta özel karşılığı yoksa (ör. kıyafet kuralı) yalnız TBK m. 399 ölçülülük ve KVKK boyutunu kontrol et, bu adımı kısa geç.
 
-Ayak izinde Türkiye dışı ülke varsa her biri için ayrı ek gerekip gerekmediğine bak; kural ezberden yazılmaz: AB iş-yaşam dengesi düzenlemesi, CELEX numarasını EUR-Lex'te doğrula, metin CELLAR üç adımı (`eurlex-cellar-rehberi.md`); İngiltere legislation.gov.uk web erişimi (`uk-legislation-rehberi.md`); Almanya gesetze-im-internet.de, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`); Hollanda `nl_search_legislation` ve `nl_get_provision` (`nl-rechtspraak-mcp-rehberi.md`); Azerbaycan Əmək Məcəlləsi, e-qanun.az web erişimi (`azerbaycan-hukuk-rehberi.md`; statü doğrulanmaz). Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+Ayak izinde Türkiye dışı ülke varsa her biri için ayrı ek gerekip gerekmediğine bak; kural ezberden yazılmaz: Almanya gesetze-im-internet.de, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`); Hollanda `nl_search_legislation` ve `nl_get_provision` (`nl-rechtspraak-mcp-rehberi.md`). AB, Birleşik Krallık ve listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
 ### 3. Çekirdek politikayı yaz
 
@@ -142,8 +142,7 @@ Politika onaylanınca ``employment-legal-handbook-updates` iş akışı (`arthur
 
 | Ihtiyac | Kaynak skill |
 |---|---|
-| Azerbaycan'da istihdam edilen personel — Emek Mecellesi, akt + statu | ``legal-research-az-mevzuat` iş akışı (`arthurlegal-arastirma-ve-atif` becerisi, `../arthurlegal-arastirma-ve-atif/references/legal-research-az-mevzuat.md`)` |
 
-Rehberler: `../arthurlegal/references/eqanun-mcp-rehberi.md` · `../arthurlegal/references/lex-scholar-rehberi.md` · `../arthurlegal/references/resourcecontracts-rehberi.md` · `../arthurlegal/references/karsilastirmali-hukuk-rehberi.md`
+Rehberler: `../arthurlegal/references/lex-scholar-rehberi.md` · `../arthurlegal/references/resourcecontracts-rehberi.md` · `../arthurlegal/references/karsilastirmali-hukuk-rehberi.md`
 
 ---

@@ -96,8 +96,8 @@ ABD içtihatı oturumda fiilen CourtListener'dan çekildiyse:
 
 ## Sınırlamalar
 
-- **Yalnızca ABD** — İngiliz/AB içtihatı CourtListener'da yok (UK için
-  `uk-legislation-rehberi.md` mevzuat verir, İngiliz case law için BAILII).
+- **Yalnızca ABD** — İngiliz/AB içtihatı CourtListener'da yok (İngiliz mevzuatı ve içtihadı
+  için Arthur'da kaynak yok).
 - **PACER kapsamı** — bazı PACER belgeleri ücretli/sınırlı; üyelik elevated erişim açar.
 - **İçtihat ≠ mevzuat** — statü metni için `us-legislation-rehberi.md` (GovInfo).
 - **ABD doktrini Türk hukukuna doğrudan uygulanamaz** — work-product,

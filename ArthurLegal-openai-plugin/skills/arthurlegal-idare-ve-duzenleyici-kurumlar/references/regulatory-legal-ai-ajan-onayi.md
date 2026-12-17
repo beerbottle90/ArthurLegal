@@ -92,7 +92,7 @@ kısıtlarının aşılabileceğini ayrıca sayar.
 
 ### 3. Hukuki tarama
 
-Aşağıdaki madde haritası 07.10.2026'da `tr_mevzuat_madde_getir` ve o tarihteki Arthur AB aracıyla çekildi (AB aracı T105'te kaldırıldı; AB maddelerini artık CELLAR üç adımıyla çek, `eurlex-cellar-rehberi.md`);
+Aşağıdaki madde haritası 07.10.2026'da `tr_mevzuat_madde_getir` ve o tarihteki Arthur AB aracıyla çekildi (AB aracı T105'te kaldırıldı; Arthur AB metnini getirmez, AB maddelerinde metin kullanıcıdan);
 yalnız hangi maddenin çekileceğini gösterir. Nota yazmadan önce her maddeyi o sohbette yeniden çek ve
 sistem talimatındaki madde doğrulama kapısından geçir.
 
@@ -253,9 +253,8 @@ Kullanıcı isterse aynı içerik xlsx kontrol listesi olarak verilir:
 
 | Ihtiyac | Kaynak skill |
 |---|---|
-| AZ duzenleyici degisiklik takibi — akt statusu degistiyse (`Legv olunmus`) ardil akti bul | ``legal-research-az-mevzuat` iş akışı (`arthurlegal-arastirma-ve-atif` becerisi, `../arthurlegal-arastirma-ve-atif/references/legal-research-az-mevzuat.md`)` |
 | karsilastirmali regulasyon literaturu — **ikincil**, mevzuat yerine gecmez | ``legal-research-karsilastirmali-doktrin` iş akışı (`arthurlegal-arastirma-ve-atif` becerisi, `../arthurlegal-arastirma-ve-atif/references/legal-research-karsilastirmali-doktrin.md`)` |
 
-Rehberler: `../arthurlegal/references/eqanun-mcp-rehberi.md` · `../arthurlegal/references/lex-scholar-rehberi.md` · `../arthurlegal/references/resourcecontracts-rehberi.md` · `../arthurlegal/references/karsilastirmali-hukuk-rehberi.md`
+Rehberler: `../arthurlegal/references/lex-scholar-rehberi.md` · `../arthurlegal/references/resourcecontracts-rehberi.md` · `../arthurlegal/references/karsilastirmali-hukuk-rehberi.md`
 
 ---

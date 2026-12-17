@@ -43,11 +43,10 @@
 
 | Ihtiyac | Kaynak skill |
 |---|---|
-| governing law = Azerbaycan hukuku ise akt lafzi + **yururluk statusu** (`Quvvededir`/`Legv olunmus`) — statusuz akt dayanak yapilmaz | `/legal-research:az-mevzuat` |
 | kloz benchmark, yalniz petrol, gaz ve maden sozlesmelerinde (PSA/JOA, imtiyaz) — bir sartin piyasa/agresif/muhafazakar oldugunu imzali emsallerle olc (tahkim, uygulanacak hukuk, sorumluluk tavani); ticari NDA/SaaS/tedarik klozu icin emsal tabani degildir | `/legal-research:sozlesme-emsali` |
 | sinir-otesi kavramlarda (mucbir sebep, uyarlama, stabilizasyon) karsilastirmali ogreti — **ikincil**, redline gerekcesi olamaz | `/legal-research:karsilastirmali-doktrin` |
 
-Rehberler: `references/eqanun-mcp-rehberi.md` · `references/lex-scholar-rehberi.md` · `references/resourcecontracts-rehberi.md` · `references/karsilastirmali-hukuk-rehberi.md`
+Rehberler: `references/lex-scholar-rehberi.md` · `references/resourcecontracts-rehberi.md` · `references/karsilastirmali-hukuk-rehberi.md`
 
 ---
 
@@ -306,7 +305,7 @@ Dallanma ve kayıt (`## Who we are` altında `**Practice setting:**` satırı):
 Yapılandırılmış ile **çalışan** bağlantıyı karıştırma.
 - **Arthur MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="6098", madde_no="115")`. Cevap geldiyse ✓.
 - **Sözleşme emsali** (yalnız petrol, gaz ve maden sözleşmeleri, ResourceContracts): Arthur'da araç yok; api.resourcecontracts.org WebFetch (`resourcecontracts-rehberi.md`), atıfa `(MCP kullanılmadı)`; kayıt gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://resourcecontracts.org/`. Ticari NDA/SaaS/tedarik kloz kıyası için uygun değildir.
-- **Yabancı ülke araçları** (`de_`, `fr_`, `it_`, `us_` …) ve ülke rehberlerindeki WebFetch yolları (İrlanda ve Alman kanun maddesi dahil) — yalnız yabancı hukuka tabi sözleşme varsa; önce `status`.
+- **Yabancı ülke araçları** (`de_`, `fr_`, `it_`, `ch_`, `at_`, `nl_`, `us_`) ve Alman kanun maddesi için WebFetch yolu — yalnız yabancı hukuka tabi sözleşme varsa; önce `status`.
 - **CLM (Ironclad vb.), e-imza (DocuSign vb.), belge deposu (Drive, SharePoint, Box), Slack** — deneyebiliyorsan dene; deneyemiyorsan ⚪. KEP için MCP yoktur; KEP adresi varsa `## House style`'a not et.
 
 Raporla: ✓ bağlı (denendi) · ⚪ yapılandırılmış, doğrulanmadı — MCP ayarlarından teyit edin · ✗ yok — [özellik] [manuel yönteme] düşer, nasıl bağlanır, sonra `--check-integrations`. "Hepsine gerek yok; çekirdek özellikler dosya erişimiyle çalışır." Arthur MCP ✗ ise: "Her madde ve karar atfı 'doğrulanmadı' işaretlenir ve UYARI satırı taşır."
@@ -374,11 +373,11 @@ Yoksa her kategori için **standart duruş / kabul edilebilir geri çekilme / as
 **YZ/ML eğitim hakları** (`## AI/ML training rights` — yedi boyut, her biri ayrı yazılır; "her şeye hayır" geçerli ama yedi ayrı "hayır" olarak):
 1. Açık eğitim izni — kesin hayır / dar tanımlıysa kabul / önemsiz?
 2. Gizlilik politikasına atıfla örtülü izin — politika tek taraflı değişebiliyorsa red / kabul?
-3. Anonimleştirme standardı — KVKK tanımı (başka verilerle eşleştirilerek dahi kişiyle ilişkilendirilemeyecek hâle getirme, m. 3/1-b) ya da adı konmuş bir standart şart mı; tanımsız "anonim" yeterli mi? AB verisi varsa: GDPR (CELEX `32016R0679`) gerekçe 26, CELLAR üç adımıyla (`eurlex-cellar-rehberi.md`).
+3. Anonimleştirme standardı — KVKK tanımı (başka verilerle eşleştirilerek dahi kişiyle ilişkilendirilemeyecek hâle getirme, m. 3/1-b) ya da adı konmuş bir standart şart mı; tanımsız "anonim" yeterli mi? AB verisi varsa: GDPR (CELEX `32016R0679`) gerekçe 26; Arthur AB metnini getirmez, metni kullanıcıdan iste.
 4. Rakip kirlenmesi — tedarikçi rakiplerinize de hizmet veriyorsa yalıtım taahhüdü?
 5. Opt-out kapsamı ve kalıcılığı — tüm YZ kullanımlarını kapsayan, yenileme ve şart güncellemesinden sonra da süren opt-out?
 6. Çıktıların sahipliği — müşteride mi; tedarikçinin çıktıları eğitim örneği olarak tutması?
-7. Düzenleyici zincir — AB YZ Tüzüğü (CELEX `32024R1689`, CELLAR üç adımı, `eurlex-cellar-rehberi.md`) ve Türkiye'de yürürlükteki düzenleme (`tr_mevzuat_ara(query="yapay zeka", search_in="fulltext")`) bakımından tedarikçiden bildirim istenir mi?
+7. Düzenleyici zincir — AB YZ Tüzüğü (CELEX `32024R1689`; Arthur AB metnini getirmez, metin kullanıcıdan) ve Türkiye'de yürürlükteki düzenleme (`tr_mevzuat_ara(query="yapay zeka", search_in="fulltext")`) bakımından tedarikçiden bildirim istenir mi?
 
 **Vazgeçilmez tek şart** (`#### The one thing`): "Bir sözleşmede tek bir sorun olsa ve sırf o yüzden imzalamasanız, o ne?"
 
@@ -773,25 +772,17 @@ Karşı taraf tüzel kişiyi resmî yaptırım listelerinde tara (`yaptirim-tara
 Eşleşme varsa → Adım 3b'ye geçme, dur ve [Uyum Direktörü]'e eskalasyon öner.
 
 ### 3b. Ülke bazlı mevzuat kontrol
-Karşı tarafın hukuku governing law değilse bile taraf yükümlülükleri yerel mevzuata tabi olabilir. İlgili rehberi oku ve bağımlı kanunu önce Arthur MCP'nin ülke önekli aracıyla çek (`fr_`, `it_`, `us_`); aracı olmayan ülkede (Alman mevzuatı ve İrlanda dahil) rehberdeki WebFetch yolu kullanılır, metin gelmezse UYARI satırı:
+Karşı tarafın hukuku governing law değilse bile taraf yükümlülükleri yerel mevzuata tabi olabilir. İlgili rehberi oku ve bağımlı kanunu önce Arthur MCP'nin ülke önekli aracıyla çek (`fr_`, `it_`, `us_`); Alman kanun maddesinde rehberdeki WebFetch yolu kullanılır; aracı olmayan ülkede metin kullanıcıdan istenir, gelmezse UYARI satırı:
 
 | Karşı taraf ülkesi | Rehber | Kritik kontrol |
 |---|---|---|
-| 🇬🇧 İngiltere | legislation.gov.uk WebFetch · `uk-legislation-rehberi.md` | Arbitration Act 1996, UCTA 1977 s.3 |
 | 🇺🇸 ABD | `us-legislation-rehberi.md` + `courtlistener-rehberi.md` | CISG opt-out, UCC Art.2, FAA §2 |
 | 🇩🇪 Almanya | Arthur MCP (`de_`) · `de-eli-mcp-rehberi.md`; kanun maddesi `germany-legislation-rehberi.md` | BGB §307 standart şart denetimi, HGB |
 | 🇫🇷 Fransa | `france-legislation-rehberi.md` | Code civil m.1171 (haksız şart), m.1442 |
 | 🇨🇭 İsviçre | **Arthur MCP `ch_`** (`switzerland-caselaw-rehberi.md`) | IPRG m.178 tahkim sözleşmesi, OR m.19 |
 | 🇮🇹 İtalya | `italy-legislation-rehberi.md` | Codice Civile, D.Lgs. 231/2001 |
-| 🇯🇵 Japonya | e-Gov WebFetch · `japan-egov-api-rehberi.md` | Companies Act, FEFTA (yabancı taraf ise) |
 | 🇳🇱 Hollanda | **Arthur MCP `nl_`** (`nl-rechtspraak-mcp-rehberi.md`; yedek `hollanda-hukuku-rehberi.md` WebFetch) | BW Boek 6 (borçlar), Boek 2 (şirketler); holding yapılarının varsayılan yargı çevresi |
-| 🇵🇱 Polonya | **`polonya-hukuku-rehberi.md`** (WebFetch) | Kodeks cywilny, KSH; **akt statüsü** (`obowiązujący`) atıfın parçası |
 | 🇦🇹 Avusturya | **Arthur MCP `at_`** (`at-ris-mcp-rehberi.md`; yedek `avusturya-hukuku-rehberi.md` WebFetch) | ABGB, AktG/GmbHG; Konkurrenzklausel için OGH içtihadı |
-| 🇮🇪 İrlanda | **`ie-statutebook-mcp-rehberi.md`** | Companies Act 2014; AB içi common law forumu |
-| 🇫🇮 Finlandiya | **`finlandiya-hukuku-rehberi.md`** (WebFetch) | Osakeyhtiölaki; iki resmî dil eşit yetkili |
-| 🇪🇸 İspanya | **`ispanya-hukuku-rehberi.md`** (WebFetch) | Código Civil, LSC; LNG terminal erişimi (Ley 34/1998) |
-| 🇪🇺 AB şirketi | CELLAR üç adımı WebFetch · `eurlex-cellar-rehberi.md` | GDPR, AI Act, NIS2 uyum yükümlülüğü |
-| 🇦🇿 Azerbaycan | e-qanun.az WebFetch · `azerbaycan-hukuk-rehberi.md` (statü doğrulanmaz) | Azerbaycan hukuku — özel dikkat |
 
 Çekilen kanunlara `[DE Mevzuat — ...]` / `[UK Legislation — ...]` vb. atıf koy.
 Çekemediğin hukuku `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` etiketle.
@@ -801,21 +792,15 @@ Karşı tarafın hukuku governing law değilse bile taraf yükümlülükleri yer
 ## Adım 4 — İcra-edilebilirlik: governing law connector teyidi
 
 **Governing law**'u fiilen çek:
-- İngiliz hukuku → Arthur'da araç yok: `legislation.gov.uk` WebFetch (`uk-legislation-rehberi.md`)
 - ABD hukuku → federal mevzuat Arthur MCP `us_` (tam metin, `us-legislation-rehberi.md`); içtihat `courtlistener-rehberi.md` → citation verification zorunlu
 - Alman hukuku → madde metni gesetze-im-internet.de WebFetch, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`), atıfta metnin geldiği site; Arthur'da Alman mevzuatı aracı yok, iki site de gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.gesetze-im-internet.de/`
 - Hollanda hukuku → Arthur MCP `nl_`: mevzuat `nl_search_legislation` ve `nl_get_provision`, içtihat `nl_search_caselaw` ve `nl_get_decision` (`nl-rechtspraak-mcp-rehberi.md`); yedek `hollanda-hukuku-rehberi.md` WebFetch
-- Polonya hukuku → Arthur'da araç yok (`pl-sejm-mcp-rehberi.md`); WebFetch yolu `polonya-hukuku-rehberi.md`, metin gelmezse UYARI satırı
 - Avusturya hukuku → Arthur MCP `at_` (`at-ris-mcp-rehberi.md`); yedek `avusturya-hukuku-rehberi.md` WebFetch ⚠️ Rechtssatz karar değildir
-- İrlanda hukuku → Arthur'da araç yok: irishstatutebook.ie WebFetch (`irlanda-hukuku-rehberi.md`), metin gelmezse UYARI satırı ⚠️ varsayılan metin *as enacted*
-- Finlandiya hukuku → Arthur'da araç yok: `finlandiya-hukuku-rehberi.md` WebFetch ⚠️ `statute` ≠ `statute-consolidated`
-- İspanya hukuku → Arthur'da araç yok: `ispanya-hukuku-rehberi.md` WebFetch ⚠️ konsolide ≠ yayımlandığı hâl
 - Fransız hukuku → Arthur MCP `fr_` (kanunname maddesi ve Anayasa Konseyi; `france-legislation-rehberi.md`); adli yargı kararı için araç yok, Judilibre bağlantısı ve UYARI satırı; çekilemezse yerel hukukçu görüşü
 - İtalyan hukuku → Arthur MCP `it_` (`it_search_articles` → `it_get_article`; `italy-legislation-rehberi.md`); içtihat yalnız bağlantı
 - İsviçre hukuku → `switzerland-caselaw-rehberi.md` → Arthur MCP `ch_` (Fedlex resmî metni, OpenCaseLaw kararları); isteğe bağlı ek OpenCaseLaw.ch MCP ve Fedlex
-- AB hukuku → Arthur'da araç yok: CELLAR üç adımı WebFetch (CELEX; `eurlex-cellar-rehberi.md`)
 - Türk hukuku → Arthur MCP (`tr_`) (MÖHUK m.24 — hukuk seçimi)
-- Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+- İngiliz, AB ve listede olmayan öteki hukuklar: Arthur'da kaynak yok; metni kullanıcıdan iste, gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: <resmî adres>`; yorum için yerel hukukçu görüşü al.
 
 **Tahkim seat** ayrıca kontrol et: seat ülkesinin tahkim mevzuatı arbitral prosedürü yönetir.
 - İsviçre seat → IPRG m.176-194 (`ch_get_article`, SR 291)
@@ -860,7 +845,7 @@ Governing law ≠ seat ≠ counterparty ülkesi ise her katman için:
 ```
 Katman 1 — Governing law [örn. İngiliz hukuku]:
   → Maddi hukuk: sözleşme yorumu, sorumluluk, fesih [Adım 4]
-  → Kaynak: legislation.gov.uk WebFetch (`uk-legislation-rehberi.md`)
+  → Kaynak: Arthur'da yok; metin kullanıcıdan, yerel hukukçu görüşü
 
 Katman 2 — Arbitration seat [örn. Cenevre/İsviçre]:
   → Usul hukuku: tahkim yürütmesi, delil, hakem reddi
@@ -1364,7 +1349,7 @@ Kayıttaki son gün, bildirimin hüküm doğurduğu **son iş günüdür**, takv
 5. **İki tarihi de yaz.** `cancel_by_calendar` ham hesap; `cancel_by_effective` son iş günü; `cancel_by_roll_note` farkın nedeni. Her hesaplanan `cancel_by_effective` `cancel_by_provenance: "[model hesabı — fesih bildirimi klozuyla teyit et]"` taşır; doğrulama bayrağı tarihle birlikte gider.
 6. **Uyarıyı etkin tarihten ver.** Bantlar `send_by_effective`'e göre hesaplanır; geri çekme olduysa ayrıntı sütununda `cancel_by_calendar` ve `cancel_by_roll_note` görünür.
 
-**Yabancı hukuka tabi sözleşme:** o ülkenin tatil takvimini yerel kaynaktan teyit et (Arthur araçları tatil takvimi vermez); bildirim ve süre kuralı için ilgili ülke rehberindeki yol (ör. İngiltere legislation.gov.uk WebFetch, Almanya gesetze-im-internet.de ya da dejure.org, AB CELLAR) ya da `/commercial-legal:governing-law-review`. Takvim belirlenemiyorsa: "Uygulanacak hukuk [X] — geri çekme yer tutucu olarak Türkiye tatilleriyle yapıldı; [ülke] takvimiyle teyit edin."
+**Yabancı hukuka tabi sözleşme:** o ülkenin tatil takvimini yerel kaynaktan teyit et (Arthur araçları tatil takvimi vermez); bildirim ve süre kuralı için ilgili ülke rehberindeki yol (ör. Almanya gesetze-im-internet.de ya da dejure.org) ya da `/commercial-legal:governing-law-review`. Takvim belirlenemiyorsa: "Uygulanacak hukuk [X] — geri çekme yer tutucu olarak Türkiye tatilleriyle yapıldı; [ülke] takvimiyle teyit edin."
 
 Mod 2'de haftanın günü ve uyarı olmadan basılan `cancel_by: 2026-11-01` (Pazar) sessizce yanlış bir son gündür.
 
@@ -1542,7 +1527,7 @@ Gelen sözleşmeyi `~/.claude/plugins/config/claude-for-legal/commercial-legal/C
    - İzlenen değişikliklerle redline .docx
    - [CLM] kaydı (bağlıysa)
    - Otomatik yenileme bulunduysa yenileme kaydı → `/commercial-legal:renewal-tracker`
-   - Yabancı hukuk, yabancı yargı yeri ya da asimetrik yetki/tahkim → `/commercial-legal:governing-law-review` (yabancı kural ülke rehberindeki yolla çekilir: İngiltere legislation.gov.uk WebFetch, Almanya gesetze-im-internet.de ya da dejure.org, AB CELLAR üç adımı; listede olmayan ülke için "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al")
+   - Yabancı hukuk, yabancı yargı yeri ya da asimetrik yetki/tahkim → `/commercial-legal:governing-law-review` (yabancı kural ülke rehberindeki yolla çekilir: Almanya gesetze-im-internet.de ya da dejure.org, öteki ülkeler için Arthur önekli araçları; listede olmayan ülke için "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al")
    - Damga vergisi sorusu → `/tax-legal` skill'leri (oran ve tutar bu eklentide yazılmaz)
 
 ## confirm_routing ayarı
@@ -1640,10 +1625,10 @@ Eklenti ayarında `## Matter workspaces` → `Enabled` `✗` ise bu paragrafı a
 
 ## Yargı çevresi varsayımı ve kaynak disiplini
 
-Otomatik yenileme, fiyat, veri taşınabilirliği ve alt işleyen kuralları yargı çevresine duyarlıdır. Bu inceleme eklenti ayarındaki pozisyonları ve Türk hukukunu esas alır. Sözleşme başka bir hukuku seçmişse ya da kullanıcılar AB'deyse işaretle; analiz olduğu gibi aktarılamaz → `/commercial-legal:governing-law-review` (AB: CELLAR üç adımı; İngiltere: legislation.gov.uk WebFetch; Almanya: gesetze-im-internet.de ya da dejure.org).
+Otomatik yenileme, fiyat, veri taşınabilirliği ve alt işleyen kuralları yargı çevresine duyarlıdır. Bu inceleme eklenti ayarındaki pozisyonları ve Türk hukukunu esas alır. Sözleşme başka bir hukuku seçmişse ya da kullanıcılar AB'deyse işaretle; analiz olduğu gibi aktarılamaz → `/commercial-legal:governing-law-review` (Almanya: gesetze-im-internet.de ya da dejure.org; AB ve İngiltere için Arthur'da kaynak yok, metin kullanıcıdan).
 
 - **Sessiz tamamlama yok.** Araç bir emredici kural için az sonuç dönerse dur: "[araç] [N] sonuç döndü; kapsam ince. Seçenekler: (1) sorguyu genişlet, (2) başka araç, (3) web — `[web — doğrula]` etiketiyle, (4) burada dur ve avukat teyidine işaretle." Düşük güvenli kaynağı kabul kararını avukat verir.
-- **Kaynak etiketi:** `[Arthur TR — 6098 m. X — GG.AA.YYYY]`, yabancı araç için `[Arthur UK/DE/EU — … — GG.AA.YYYY]`, `[web — doğrula]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`. Etiketleri silme ya da birleştirme.
+- **Kaynak etiketi:** `[Arthur TR — 6098 m. X — GG.AA.YYYY]`, yabancı araç için `[Arthur DE/FR/IT — … — GG.AA.YYYY]`, `[web — doğrula]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`. Etiketleri silme ya da birleştirme.
 
 ## Playbook'u yükle
 
@@ -1719,11 +1704,11 @@ SaaS müzakeresinin en hızlı değişen başlığı; tek satırlık "var mı" k
 
 1. **Açık izin.** Müşteri verisi / içeriği / kullanım verisi YZ eğitimi, model geliştirme için kullanılabiliyor mu? Alım tarafında genelde HAYIR (müşteri sağlayıcının ürününü sübvanse eder, rekabete duyarlı bilgi sızabilir). Satış tarafında gelir, kötüye kullanımda itibar riski.
 2. **Politika yoluyla örtülü izin.** Sözleşme sağlayıcının gizlilik politikasını ya da kullanım koşullarını "güncellendiği şekliyle" mi içeriyor? Tek yanlı güncelleme yoluyla eğitim hakkı eklenebiliyor mu? Matbu koşulda bu yetki yazılmamış sayılır (TBK m. 24), ama kayda güvenme; açık yasak iste. "Hizmet geliştirme", "analitik" gibi torba ifadelere ve log/telemetriyi müşteri verisi tanımından çıkaran "kullanım verisi" tanımlarına bak.
-3. **Anonimleştirme standardı.** "Anonim" tanımsızsa zayıftır; KVKK m. 3/1-b ölçütüne bağla. AB bağlantısı varsa GDPR ölçütünü çek (CELEX `32016R0679`, gerekçe 26; CELLAR üç adımı, `eurlex-cellar-rehberi.md`). Geri döndürülebilir mi?
+3. **Anonimleştirme standardı.** "Anonim" tanımsızsa zayıftır; KVKK m. 3/1-b ölçütüne bağla. AB bağlantısı varsa GDPR ölçütüne bak (CELEX `32016R0679`, gerekçe 26; Arthur AB metnini getirmez, metin kullanıcıdan). Geri döndürülebilir mi?
 4. **Rekabet açısından bulaşma.** Sağlayıcı rakiplerinize de hizmet veriyor mu? Verinizle eğitilen model rakibin çıktısına sızabilir; emanet iş ürününden yetkisiz yararlanma ve sır ifşası TTK m. 55/1-c,d tabanıdır ama sözleşmesel izolasyon taahhüdü iste.
 5. **Vazgeçme (opt-out) kapsamı ve kalıcılığı.** Tüm YZ kullanımlarını mı kapsıyor, yenilemelerden ve koşul güncellemelerinden sonra sürüyor mu, kullanıcı mı kurum mu düzeyinde? Varsayılan açık mı kapalı mı — sözleşmede yazılı mı?
 6. **Çıktı sahipliği.** Ürün YZ çıktısı üretiyorsa çıktı kimin, sağlayıcı çıktıyı eğitim örneği olarak kullanabilir mi? YZ çıktısının FSEK anlamında eser sayılıp sayılmadığı **tartışmalı**; hakları sözleşmeyle açıkça düzenle. Üçüncü taraf YZ alt işleyenleri (büyük dil modeli sağlayıcıları) alt işleyen listesinde görünür.
-7. **Düzenleyici zincir.** Sağlayıcının veriyi YZ için kullanması sizin için düzenleyici risk doğuruyor mu? Türkiye'de amaç dışı işleme ve aktarım → `/privacy-legal:use-case-triage`; AB bağlantısı varsa YZ Tüzüğü yükümlülükleri çekilir (CELEX `32024R1689`, CELLAR üç adımı); sektörel kurum kararları için `tr_kurum_karari_ara`.
+7. **Düzenleyici zincir.** Sağlayıcının veriyi YZ için kullanması sizin için düzenleyici risk doğuruyor mu? Türkiye'de amaç dışı işleme ve aktarım → `/privacy-legal:use-case-triage`; AB bağlantısı varsa YZ Tüzüğü yükümlülükleri çekilir (CELEX `32024R1689`; Arthur AB metnini getirmez, metin kullanıcıdan); sektörel kurum kararları için `tr_kurum_karari_ara`.
 
 Sözleşme yedisinde de sessizse bu da bulgudur: "Sözleşme YZ/ML eğitim hakları konusunda sessiz — açık yasak ya da yedi boyuta bağlı tanımlı istisna isteyin."
 
@@ -2141,14 +2126,12 @@ Ciddiyet her zaman eklenti ayarına göre verilir. Bir şart hiçbir pozisyona o
 #### Yargı çevresi farkı
 
 Playbook tek bir hukuk tercihini her yere uygular; geçerlilik hukuka göre değişir. Sözleşme Türk hukuku dışında bir hukuka tabiyse yukarıdaki tablo o hukuka aktarılamaz. Kural ezberden yazılmaz; araçla çekilir ve `/commercial-legal:governing-law-review` ile derinleştirilir:
-- İngiltere: legislation.gov.uk WebFetch (`https://www.legislation.gov.uk/ukpga/1977/50`, Unfair Contract Terms Act 1977)
 - Almanya: gesetze-im-internet.de, bağlanmazsa dejure.org WebFetch (ör. BGB § 307 standart şart denetimi)
-- AB: CELLAR üç adımı (geç ödeme direktifi; CELEX SPARQL ile bulunur, uydurulmaz)
-- Fransa `fr_`, İtalya `it_`, İsviçre `ch_`, Avusturya `at_`, Hollanda `nl_`; İrlanda, Finlandiya, İspanya, Japonya, Azerbaycan ve Polonya için Arthur'da araç yok, ülke rehberindeki WebFetch yolu (İrlanda: `irlanda-hukuku-rehberi.md`)
+- Fransa `fr_`, İtalya `it_`, İsviçre `ch_`, Avusturya `at_`, Hollanda `nl_`
 - ABD: federal mevzuat `us_` (tam metin); içtihat için yalnız kuruluysa üçüncü taraf CourtListener bağlayıcısı (`courtlistener-rehberi.md`)
 - Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
-Çektiğin kurala araç etiketi koy (`[Arthur UK — … — GG.AA.YYYY]`); çekemediğini "UYARI: veri çekilemedi, teyidiniz gerekli: <aracın source_url'si ya da resmî giriş sayfası>" diye bırak. Karar Türkiye'de icra edilecekse (yabancı mahkeme ya da hakem kararı) bunu da işaretle → governing-law-review Adım 5.
+Çektiğin kurala araç etiketi koy (`[Arthur DE — … — GG.AA.YYYY]`); çekemediğini "UYARI: veri çekilemedi, teyidiniz gerekli: <aracın source_url'si ya da resmî giriş sayfası>" diye bırak. Karar Türkiye'de icra edilecekse (yabancı mahkeme ya da hakem kararı) bunu da işaretle → governing-law-review Adım 5.
 
 ### Adım 4: Lehte şartlar ve eksikler
 

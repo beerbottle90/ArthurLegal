@@ -102,7 +102,7 @@ Dallanma:
 
 Yapılandırılmış ile **çalışan** bağlantı farklıdır; karıştırma.
 - **Arthur MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="4857", madde_no="18")` ve `tr_ictihat_ara(courts=["YARGITAYKARARI"], chamber="H9", query="işe iade geçerli neden")`. Cevap geldiyse ✓.
-- **Yabancı ülke kaynakları** (`de_`, `it_`, `us_` araçları; AB, Birleşik Krallık, İrlanda ve öteki ülkeler için WebFetch rehberleri) — yalnız yurt dışı çalışan/genişleme varsa; araç sonucu ince gelirse önce `status`.
+- **Yabancı ülke kaynakları** (`de_`, `it_`, `ch_`, `at_`, `nl_`, `us_` araçları) — yalnız yurt dışı çalışan/genişleme varsa; araç sonucu ince gelirse önce `status`.
 - **İK/bordro sistemi, belge deposu (Google Drive, SharePoint, Box), Slack** — deneyebiliyorsan dene; deneyemiyorsan ⚪.
 
 Rapor:
@@ -141,7 +141,7 @@ Satırları şu doğrulanmış eşiklere göre doldur:
 - **İşyeri sendika temsilcisi** → fesih ancak haklı nedenle ve yazılı, açık, kesin gerekçeyle (6356 s. Kanun m. 24).
 - **Yabancı çalışan** → çalışma izni olmaksızın çalıştırma yasak (6735 s. Kanun m. 6/2).
 - **Her bireysel iş uyuşmazlığı** → alacak, tazminat ve işe iade davalarında arabuluculuk dava şartı; iş kazası ve meslek hastalığı tazminatları hariç (7036 s. Kanun m. 3/1, 3/3).
-- **Yurt dışı satırı** → "[Ülke]: Arthur kaynağı `de_` araçları ya da WebFetch rehberi (CELLAR, legislation.gov.uk …) — ilk konuda araştır" ya da "Arthur'da kaynak yok — yerel hukukçu görüşü".
+- **Yurt dışı satırı** → "[Ülke]: Arthur kaynağı önekli araç (`de_`, `nl_` …) — ilk konuda araştır" ya da "Arthur'da kaynak yok — yerel hukukçu görüşü".
 
 Hakkında hiç geçmiş olmayan işyeri için kural uydurma: `[İşyeri: N işçi, geçmiş yok — ilk konuda araştır]`. Liste yüklenmediyse sonunda öner: "Bunu güncelleyebileceğiniz ayrı bir işyeri/eşik tablosu olarak da yazayım mı?"
 
@@ -221,8 +221,7 @@ Kullanıcı görüşmede somut bir iş söylediyse bu listeyi atla. Uygunsa ekle
 
 | Ihtiyac | Kaynak skill |
 |---|---|
-| Azerbaycan'da istihdam edilen personel — Emek Mecellesi, akt + statu | `/arthurlegal:legal-research-az-mevzuat` |
 
-Rehberler: `${CLAUDE_PLUGIN_ROOT}/references/eqanun-mcp-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/lex-scholar-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/resourcecontracts-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/karsilastirmali-hukuk-rehberi.md`
+Rehberler: `${CLAUDE_PLUGIN_ROOT}/references/lex-scholar-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/resourcecontracts-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/karsilastirmali-hukuk-rehberi.md`
 
 ---

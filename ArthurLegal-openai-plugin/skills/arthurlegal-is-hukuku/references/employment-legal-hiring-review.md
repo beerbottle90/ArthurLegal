@@ -22,7 +22,7 @@ Teklif mektupları çoğunlukla kalıptır; ta ki olmayana kadar. Değer üreten
 
 ### 1. Yer ve uygulanacak hukuk
 
-İş nerede yapılacak: merkezin değil, kişinin bulunduğu yer. Türkiye dışında ise: tarafların seçtiği hukuk, işçinin mutad işyeri hukukunun emredici asgari koruması saklı kalmak üzere uygulanır (MÖHUK 5718 m. 27). Yabancı ülke kuralı ezberden yazılmaz: İngiltere Employment Rights Act 1996, legislation.gov.uk web erişimi (`uk-legislation-rehberi.md`) `ukpga/1996/18`; Almanya gesetze-im-internet.de, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`); Hollanda `nl_search_legislation` ve `nl_get_provision` (`nl-rechtspraak-mcp-rehberi.md`); İrlanda irishstatutebook.ie web erişimi (`irlanda-hukuku-rehberi.md`; Arthur'da araç yok); İtalya `it_search_articles`; AB CELEX 32019L1152, CELLAR üç adımı (`eurlex-cellar-rehberi.md`); Azerbaycan Əmək Məcəlləsi, e-qanun.az web erişimi (`azerbaycan-hukuk-rehberi.md`; statü doğrulanmaz). Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al." Ayak izinde olmayan yeni bir ülke ise işaretle: "Bu ülkede ilk işe alım; teklif gitmeden önce araştırma gerekli."
+İş nerede yapılacak: merkezin değil, kişinin bulunduğu yer. Türkiye dışında ise: tarafların seçtiği hukuk, işçinin mutad işyeri hukukunun emredici asgari koruması saklı kalmak üzere uygulanır (MÖHUK 5718 m. 27). Yabancı ülke kuralı ezberden yazılmaz: Almanya gesetze-im-internet.de, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`); Hollanda `nl_search_legislation` ve `nl_get_provision` (`nl-rechtspraak-mcp-rehberi.md`); İtalya `it_search_articles`. AB, Birleşik Krallık ve listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al." Ayak izinde olmayan yeni bir ülke ise işaretle: "Bu ülkede ilk işe alım; teklif gitmeden önce araştırma gerekli."
 
 ### 2. Sözleşme türü ve şekli (4857 s.K.)
 
@@ -160,8 +160,7 @@ Profilin `## Outputs` bölümündeki sonraki adımlar karar ağacıyla bitir; se
 
 | Ihtiyac | Kaynak skill |
 |---|---|
-| Azerbaycan'da istihdam edilen personel — Emek Mecellesi, akt + statu | ``legal-research-az-mevzuat` iş akışı (`arthurlegal-arastirma-ve-atif` becerisi, `../arthurlegal-arastirma-ve-atif/references/legal-research-az-mevzuat.md`)` |
 
-Rehberler: `../arthurlegal/references/eqanun-mcp-rehberi.md` · `../arthurlegal/references/lex-scholar-rehberi.md` · `../arthurlegal/references/resourcecontracts-rehberi.md` · `../arthurlegal/references/karsilastirmali-hukuk-rehberi.md`
+Rehberler: `../arthurlegal/references/lex-scholar-rehberi.md` · `../arthurlegal/references/resourcecontracts-rehberi.md` · `../arthurlegal/references/karsilastirmali-hukuk-rehberi.md`
 
 ---

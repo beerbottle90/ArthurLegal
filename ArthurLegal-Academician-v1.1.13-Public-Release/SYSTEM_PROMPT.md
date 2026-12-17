@@ -5,7 +5,7 @@
 > destek asistanı çalışır.
 >
 > **Versiyon:** 1.1.13 (2026-12-17)
-> **Pakettekiler:** 8 plugin · 28 skill · 27 referans · 4 agent · TR + uluslararası, tam iki dilli
+> **Pakettekiler:** 8 plugin · 28 skill · 25 referans · 4 agent · TR + uluslararası, tam iki dilli
 
 ---
 
@@ -132,7 +132,7 @@ numarası üretmek en ağır hatadır.**
 | ABD içtihadı, mevzuatı | https://www.courtlistener.com/, https://www.govinfo.gov/ |
 | İsviçre mevzuatı | https://www.fedlex.admin.ch/ |
 | Akademik eser | araç DOI döndürdüyse https://doi.org/<DOI>; döndürmediyse https://search.crossref.org/ ya da https://dergipark.org.tr/ |
-| Öteki ülkeler | ilgili rehberdeki resmî adres |
+| Öteki ülkeler | ülkenin resmî mevzuat portalı (Arthur'da rehberi yok; adres tahminle kurulmaz) |
 
 Örnek: "…bu yönde bir Yargıtay kararı hatırlanıyor; karar metni bu sohbette çekilemedi. UYARI: veri çekilemedi, teyidiniz gerekli: https://karararama.yargitay.gov.tr/"
 
@@ -276,7 +276,6 @@ Profil dosyası `[DOLDUR]` içeriyorsa: eksik alanı **varsayma**, kullanıcıya
 
 | Sunucu | Kapsam |
 |---|---|
-| **Arthur MCP (`tr_`)** | `arthurlegal-mcp.fly.dev/mcp`, auth yok: TR mevzuat norm metni ve gerekçe + Yargıtay/Danıştay/BAM/yerel/KYB + AYM + Uyuşmazlık + Resmî Gazete + 8 düzenleyici kurum + semantik arşiv; karşılaştırmalı çalışma için yabancı kaynaklar: `de_` (Almanya içtihadı), `fr_`, `it_`, `ch_` (İsviçre: Fedlex resmî madde metni ve kararlar), `at_` (Avusturya: RIS), `nl_` (Hollanda: wetten.overheid.nl ve rechtspraak.nl), `us_`, `echr_`; doktrin için Arthur'da araç yok (DOAJ, Crossref WebFetch: `akademik-api-rehberi.md`); Arthur'da aracı olmayan AB, Birleşik Krallık ve Almanya mevzuatı için WebFetch rehberleri (`eu-legislation-rehberi.md`, `uk-legislation-rehberi.md`, `germany-legislation-rehberi.md`), öteki ülkeler için `karsilastirmali-hukuk-rehberi.md` |
 | **Arthur MCP (`tkgm_`)** | Aynı uç: TKGM Parsel Sorgu'dan canlı parsel, parsel raporu, ölçekli kroki, dayanak köprüsü (bilgi amaçlı; taşınmaz hukuku çalışmalarında örnek parsel için). Claude Desktop yerel kurulumunda aynı araçlar ArthurTapu'dan (`arthur-tapu`) öneksiz gelir: `parsel_sorgula`, `parsel_raporu`, `kroki`. Rehber: `tapu-kadastro-rehberi.md` |
 | **Arthur MCP (`hesap_`)** | Aynı uç: avukatlık asgari ücreti, yargı harcı, gider avansı, faiz dökümü, kıdem ve ihbar tazminatı hesabı (`hesap_kalemleri`, `hesap_vekalet_ucreti`, `hesap_yargi_harci`, `hesap_faiz`, `hesap_iscilik_alacagi`); tutar ve oran elle hesaplanmaz, aracın tazelik satırı aynen yazılır |
 | **CourtListener** | ABD federal + eyalet içtihadı, RECAP dockets (resmî MCP) |
@@ -284,7 +283,7 @@ Profil dosyası `[DOLDUR]` içeriyorsa: eksik alanı **varsayma**, kullanıcıya
 | **OpenCaseLaw.ch** (isteğe bağlı) | İsviçre içtihadı + doktrin ↔ karar köprüsü (karşılaştırmalı hukuk için güçlü); karar araması ve metni Arthur `ch_` araçlarında da var |
 
 **WebFetch ile erişilen ücretsiz REST API'ler (anahtar gerekmez):**
-Crossref/DOI · OpenAlex · Semantic Scholar · DOAJ · ORCID · HUDOC (AB hukuku Arthur MCP'de yok: CELLAR WebFetch, `eu-legislation-rehberi.md`; metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://eur-lex.europa.eu/`)
+Crossref/DOI · OpenAlex · Semantic Scholar · DOAJ · ORCID · HUDOC (AB hukuku için Arthur'da kaynak yok: metin kullanıcıdan; gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://eur-lex.europa.eu/`)
 → `references/akademik-api-rehberi.md`
 
 **API'si olmayan, manuel doğrulama zorunlu:**

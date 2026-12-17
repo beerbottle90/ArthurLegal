@@ -138,14 +138,12 @@ Ciddiyet her zaman eklenti ayarına göre verilir. Bir şart hiçbir pozisyona o
 #### Yargı çevresi farkı
 
 Playbook tek bir hukuk tercihini her yere uygular; geçerlilik hukuka göre değişir. Sözleşme Türk hukuku dışında bir hukuka tabiyse yukarıdaki tablo o hukuka aktarılamaz. Kural ezberden yazılmaz; araçla çekilir ve ``commercial-legal-governing-law-review` iş akışı (`arthurlegal-sozlesme` becerisi, `../arthurlegal-sozlesme/references/commercial-legal-governing-law-review.md`)` ile derinleştirilir:
-- İngiltere: legislation.gov.uk web erişimi (`https://www.legislation.gov.uk/ukpga/1977/50`, Unfair Contract Terms Act 1977)
 - Almanya: gesetze-im-internet.de, bağlanmazsa dejure.org web erişimi (ör. BGB § 307 standart şart denetimi)
-- AB: CELLAR üç adımı (geç ödeme direktifi; CELEX SPARQL ile bulunur, uydurulmaz)
-- Fransa `fr_`, İtalya `it_`, İsviçre `ch_`, Avusturya `at_`, Hollanda `nl_`; İrlanda, Finlandiya, İspanya, Japonya, Azerbaycan ve Polonya için Arthur'da araç yok, ülke rehberindeki web erişimi yolu (İrlanda: `irlanda-hukuku-rehberi.md`)
+- Fransa `fr_`, İtalya `it_`, İsviçre `ch_`, Avusturya `at_`, Hollanda `nl_`
 - ABD: federal mevzuat `us_` (tam metin); içtihat için yalnız kuruluysa üçüncü taraf CourtListener bağlayıcısı (`courtlistener-rehberi.md`)
 - Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
-Çektiğin kurala araç etiketi koy (`[Arthur UK — … — GG.AA.YYYY]`); çekemediğini "UYARI: veri çekilemedi, teyidiniz gerekli: <aracın source_url'si ya da resmî giriş sayfası>" diye bırak. Karar Türkiye'de icra edilecekse (yabancı mahkeme ya da hakem kararı) bunu da işaretle → governing-law-review Adım 5.
+Çektiğin kurala araç etiketi koy (`[Arthur DE — … — GG.AA.YYYY]`); çekemediğini "UYARI: veri çekilemedi, teyidiniz gerekli: <aracın source_url'si ya da resmî giriş sayfası>" diye bırak. Karar Türkiye'de icra edilecekse (yabancı mahkeme ya da hakem kararı) bunu da işaretle → governing-law-review Adım 5.
 
 ### Adım 4: Lehte şartlar ve eksikler
 
@@ -279,10 +277,9 @@ Profilin `## Outputs` bölümündeki sonraki adımlar karar ağacıyla bitir; da
 
 | Ihtiyac | Kaynak skill |
 |---|---|
-| governing law = Azerbaycan hukuku ise akt lafzi + **yururluk statusu** (`Quvvededir`/`Legv olunmus`) — statusuz akt dayanak yapilmaz | ``legal-research-az-mevzuat` iş akışı (`arthurlegal-arastirma-ve-atif` becerisi, `../arthurlegal-arastirma-ve-atif/references/legal-research-az-mevzuat.md`)` |
 | kloz benchmark, yalniz petrol, gaz ve maden sozlesmelerinde (PSA/JOA, imtiyaz) — bir sartin piyasa/agresif/muhafazakar oldugunu imzali emsallerle olc (tahkim, uygulanacak hukuk, sorumluluk tavani); ticari NDA/SaaS/tedarik klozu icin emsal tabani degildir | ``legal-research-sozlesme-emsali` iş akışı (`arthurlegal-arastirma-ve-atif` becerisi, `../arthurlegal-arastirma-ve-atif/references/legal-research-sozlesme-emsali.md`)` |
 | sinir-otesi kavramlarda (mucbir sebep, uyarlama, stabilizasyon) karsilastirmali ogreti — **ikincil**, redline gerekcesi olamaz | ``legal-research-karsilastirmali-doktrin` iş akışı (`arthurlegal-arastirma-ve-atif` becerisi, `../arthurlegal-arastirma-ve-atif/references/legal-research-karsilastirmali-doktrin.md`)` |
 
-Rehberler: `../arthurlegal/references/eqanun-mcp-rehberi.md` · `../arthurlegal/references/lex-scholar-rehberi.md` · `../arthurlegal/references/resourcecontracts-rehberi.md` · `../arthurlegal/references/karsilastirmali-hukuk-rehberi.md`
+Rehberler: `../arthurlegal/references/lex-scholar-rehberi.md` · `../arthurlegal/references/resourcecontracts-rehberi.md` · `../arthurlegal/references/karsilastirmali-hukuk-rehberi.md`
 
 ---

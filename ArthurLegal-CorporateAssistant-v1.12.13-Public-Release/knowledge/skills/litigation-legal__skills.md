@@ -38,9 +38,8 @@
 | Ihtiyac | Kaynak skill |
 |---|---|
 | Turk doktrini (DergiPark 19 hukuk dergisi) + karsilastirmali ogreti — **ikincil**; bir karar kademesini yukseltmez | `/legal-research:karsilastirmali-doktrin` |
-| uyusmazlik AZ hukukuna tabiyse akt + statu. **AZ ictihadi bu araclarda YOK** — `azerbaycan-hukuk-rehberi.md` | `/legal-research:az-mevzuat` |
 
-Rehberler: `references/eqanun-mcp-rehberi.md` · `references/lex-scholar-rehberi.md` · `references/resourcecontracts-rehberi.md` · `references/karsilastirmali-hukuk-rehberi.md` · `references/nl-rechtspraak-mcp-rehberi.md` · `references/pl-sejm-mcp-rehberi.md` · `references/at-ris-mcp-rehberi.md` · `references/ie-statutebook-mcp-rehberi.md` · `references/fi-finlex-mcp-rehberi.md` · `references/es-boe-mcp-rehberi.md`
+Rehberler: `references/lex-scholar-rehberi.md` · `references/resourcecontracts-rehberi.md` · `references/karsilastirmali-hukuk-rehberi.md` · `references/nl-rechtspraak-mcp-rehberi.md` · `references/at-ris-mcp-rehberi.md`
 
 ---
 
@@ -191,7 +190,7 @@ Bu listeden geçir, gereken eskalasyonu tetikle:
 - [ ] **[BORU HATTI PROJESİ] / hükümetlerarası anlaşma alanı?** → Dış hukuk panel + üst yönetim
 - [ ] **Üst yönetim ismi sanık?** → CEO + YK bilgi
 - [ ] **Basına intikal etmiş veya etme riski?** → İletişim Başkanlığı ([İLETİŞİM YÖNETİCİSİ]) koordinasyon
-- [ ] **Yabancı hukuk / yabancı mahkeme-tahkim ayağı var mı?** → Uyuşmazlık yabancı hukuk yönetimliyse (İngiliz/NY hukuku) veya bir **yabancı mahkeme kararı Türkiye'de tanıma-tenfiz** gerektiriyorsa: MÖHUK 5718 (m. 50 vd. tenfiz, m. 58 vd. tanıma) uygulanır; yabancı hakem kararı için New York Konvansiyonu (`references/istac-rehberi.md`). İngiliz statüsü → Arthur'da araç yok: legislation.gov.uk WebFetch (`references/uk-legislation-rehberi.md`); ABD statüsü/içtihatı → `references/us-legislation-rehberi.md` (GovInfo) + `references/courtlistener-rehberi.md`. Yönlendirme: `references/karsilastirmali-hukuk-rehberi.md`. Yabancı hukukun kesin yorumu için dış yabancı-hukuk uzmanı flag et.
+- [ ] **Yabancı hukuk / yabancı mahkeme-tahkim ayağı var mı?** → Uyuşmazlık yabancı hukuk yönetimliyse (İngiliz/NY hukuku) veya bir **yabancı mahkeme kararı Türkiye'de tanıma-tenfiz** gerektiriyorsa: MÖHUK 5718 (m. 50 vd. tenfiz, m. 58 vd. tanıma) uygulanır; yabancı hakem kararı için New York Konvansiyonu (`references/istac-rehberi.md`). İngiliz statüsü → Arthur'da kaynak yok, metin kullanıcıdan; ABD statüsü/içtihatı → `references/us-legislation-rehberi.md` (GovInfo) + `references/courtlistener-rehberi.md`. Yönlendirme: `references/karsilastirmali-hukuk-rehberi.md`. Yabancı hukukun kesin yorumu için dış yabancı-hukuk uzmanı flag et.
 
 ### 8. Sınıflandırma ve eskalasyon önerisi
 

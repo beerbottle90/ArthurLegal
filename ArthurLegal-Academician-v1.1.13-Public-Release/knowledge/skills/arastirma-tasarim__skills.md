@@ -87,7 +87,6 @@ Bu skill **eksiksiz tarama vaat etmez**. Erişilebilen kaynaklar sınırlıdır:
 | Erişilebilir | Erişilemez (manuel) |
 |---|---|
 | DOAJ, Crossref, OpenAlex WebFetch (Arthur'da doktrin aracı yok; `akademik-api-rehberi.md`), Semantic Scholar, kullanıcının verdiği DergiPark makale sayfası | Lexpera, Kazancı, Jurix, Legalbank |
-| AB hukuku (CELLAR WebFetch, `eu-legislation-rehberi.md`), HUDOC | HeinOnline, Westlaw, LexisNexis, Beck-online |
 | Arthur MCP (`tr_`), CourtListener, Fedlex, OpenCaseLaw.ch | Basılı monografiler, kütüphane katalogları |
 
 **Türk hukuk doktrininin büyük kısmı basılı monografilerde ve abonelik veritabanlarındadır

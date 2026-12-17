@@ -35,10 +35,9 @@
 
 | Ihtiyac | Kaynak skill |
 |---|---|
-| AZ Vergi Mecellesi, intra-group transfer fiyatlandirmasi — akt + statu | `/legal-research:az-mevzuat` |
 | transfer pricing ve uluslararasi vergi ogretisi — **ikincil**; ozelge ve Danistay karari yerine gecmez | `/legal-research:karsilastirmali-doktrin` |
 
-Rehberler: `references/eqanun-mcp-rehberi.md` · `references/lex-scholar-rehberi.md` · `references/resourcecontracts-rehberi.md` · `references/karsilastirmali-hukuk-rehberi.md`
+Rehberler: `references/lex-scholar-rehberi.md` · `references/resourcecontracts-rehberi.md` · `references/karsilastirmali-hukuk-rehberi.md`
 
 ---
 

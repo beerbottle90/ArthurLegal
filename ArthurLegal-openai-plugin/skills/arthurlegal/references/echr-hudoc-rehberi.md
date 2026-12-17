@@ -197,7 +197,6 @@ PyPI sürümü ve ECHR-OD build durumu.
 | Rehber | İlişki |
 |---|---|
 | `yargi-mcp-rehberi.md` | AYM içtihadı (`tr_aym_ara`); Türkiye hakkındaki AİHM kararlarının Türkçe çevirileri `tr_kurum_karari_ara(kurum="aihm_ceviri")` ile |
-| `eu-legislation-rehberi.md` | AB hukuku ayağı; AİHS/AB temel haklar kesişimi |
 | `karsilastirmali-hukuk-rehberi.md` | Yabancı/uluslararası kaynakların ne zaman devreye gireceği |
 
 ---

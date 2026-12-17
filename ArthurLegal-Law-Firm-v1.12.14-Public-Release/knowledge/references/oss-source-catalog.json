@@ -68,48 +68,6 @@
       "rehberi": "edgar-rehberi.md"
     },
     {
-      "id": "uk-legislation-mcp",
-      "name": "legislation-mcp-ts (The National Archives)",
-      "url": "https://github.com/legislation/legislation-mcp-ts",
-      "jurisdiction": "UK",
-      "tier": "connector-mcp",
-      "license": "Open Government Licence v3.0 (LICENSE + README'de beyan, doğrulandı 2026-08-13)",
-      "auth": "çekirdek araçlar kimlik bilgisisiz; loopback stdio",
-      "provenance": "resmî — legislation.gov.uk'yi işleten kurumun kendi MCP sunucusu",
-      "status": "recommend",
-      "conditions": "Yalnız loopback; OGL atfı atıflarda taşınır; sürüm sabitlenir. İçtihat AYRI: Find Case Law'ın Open Justice Licence'ı toplu/hesaplamalı analiz için ayrı (ücretsiz, başvurulu) lisans ister — alınana dek UK içtihadı belge-başına WebFetch'te kalır",
-      "role": "14 çevredeki ilk resmî-işletmeci MCP yükseltmesi (Fedlex kalıbı)",
-      "rehberi": "uk-legislation-mcp-rehberi.md"
-    },
-    {
-      "id": "eurlex-cellar",
-      "name": "EUR-Lex Cellar (Publications Office SPARQL + REST)",
-      "url": "https://publications.europa.eu/webapi/rdf/sparql",
-      "jurisdiction": "EU/CJEU",
-      "tier": "connector-mcp",
-      "license": "Komisyon Kararı 2011/833/EU; içerik CC BY 4.0, metadata CC0 (EUR-Lex legal notice, doğrulandı 2026-08-13)",
-      "auth": "yok",
-      "provenance": "resmî (EU Publications Office); Resmî Gazete (OJ) otantik kaynak kalır",
-      "status": "recommend",
-      "conditions": "cyanheads/eur-lex-mcp-server (Apache-2.0, v0.9.x) yalnız sabitlenmiş + kod incelemeli + loopback; CELEX/ECLI + çekim tarihi çıktıda doğrulanmalı. EP Open Data'nın yeniden kullanım rejimi özel EP Legal Notice — CC BY teyitsiz",
-      "role": "EU/CJEU'yu kararlı CELEX/ELI kimlikli yapılandırılmış erişime taşır",
-      "rehberi": "eurlex-cellar-rehberi.md"
-    },
-    {
-      "id": "jp-egov-v2",
-      "name": "e-Gov 法令API v2 (Digital Agency)",
-      "url": "https://laws.e-gov.go.jp/api/2/swagger-ui",
-      "jurisdiction": "JP",
-      "tier": "connector-mcp",
-      "license": "Government of Japan Standard Terms of Use v2.0 — CC BY 4.0 uyumlu, atıfla ticari kullanım serbest",
-      "auth": "anahtar yok (lansman itibarıyla — entegrasyon öncesi teyit)",
-      "provenance": "resmî (Japonya Dijital Ajansı)",
-      "status": "recommend",
-      "conditions": "Bazı v2 yanıt formatları 'trial' — şema sabitlenir; Japanese Law Translation çevirileri GAYRIRESMÎ, asla otorite olarak atıflanmaz",
-      "role": "JP'yi WebFetch tahmininden as-of-date (point-in-time) resmî API'ye taşır",
-      "rehberi": "japan-egov-api-rehberi.md"
-    },
-    {
       "id": "fr-dila",
       "name": "DILA Open Data (LEGI/JORF/KALI/CASS/INCA/JADE/CAPP/CONSTIT/DOLE)",
       "url": "https://echanges.dila.gouv.fr/OPENDATA/",

@@ -38,9 +38,8 @@
 | Ihtiyac | Kaynak skill |
 |---|---|
 | dilekce gerekcesini guclendiren Turk doktrini — DergiPark 19 hukuk dergisi (ceza → Ceza Hukuku ve Kriminoloji, idari → Idare Hukuku ve Ilimleri) — **ikincil**, dilekcede birincil kaynakla birlikte kullan | `/legal-research:karsilastirmali-doktrin` |
-| uyusmazlik AZ hukukuna tabiyse akt lafzi + **yururluk statusu** | `/legal-research:az-mevzuat` |
 
-Rehberler: `references/eqanun-mcp-rehberi.md` · `references/lex-scholar-rehberi.md` · `references/resourcecontracts-rehberi.md` · `references/karsilastirmali-hukuk-rehberi.md`
+Rehberler: `references/lex-scholar-rehberi.md` · `references/resourcecontracts-rehberi.md` · `references/karsilastirmali-hukuk-rehberi.md`
 
 ---
 

@@ -119,10 +119,9 @@ Nispi ret nedenleri **itiraz üzerine** işler (m. 6); itiraz, başvurunun Bült
 Etkenlerin ağırlığı ve "esas unsur" tespiti **tartışmalı — içtihadı kontrol et**.
 
 **Yabancı ülke kapsamdaysa** kuralı ezberden verme; araçla çek:
-- AB: CELEX `32017R1001`, CELLAR üç adımı (`eurlex-cellar-rehberi.md`) (AB Marka Tüzüğü 2017/1001; nispi ret ve hak kapsamı maddelerini metinden bul).
-- Birleşik Krallık: legislation.gov.uk web erişimi, `ukpga/1994/26` s. 5 (`uk-legislation-rehberi.md`) (Trade Marks Act 1994 — nispi ret).
+- AB: AB Marka Tüzüğü 2017/1001 (CELEX `32017R1001`); Arthur AB metnini getirmez, nispi ret ve hak kapsamı maddelerini kullanıcının verdiği metinden bul.
 - Almanya: MarkenG § 14: gesetze-im-internet.de, bağlanmazsa dejure.org web erişimi (`germany-legislation-rehberi.md`).
-- Listede olmayan ülke: önce Arthur önekine bak (`fr_`, `it_`, `ch_`, `at_`, `nl_`, `us_`) ve o ülkenin marka kanununu araçla ara; Almanya, İrlanda, Finlandiya, İspanya, Japonya, Birleşik Krallık, AB ve Azerbaycan için Arthur'da araç yok, ülke rehberindeki web erişimi yolu. Madrid/WIPO ve öneki olmayan ülkeler: "Arthur'da bu kaynak yok; yerel marka vekilinin görüşünü alın." Türk ölçütünü sessizce başka ülkeye uygulama.
+- Listede olmayan ülke: önce Arthur önekine bak (`fr_`, `it_`, `ch_`, `at_`, `nl_`, `us_`) ve o ülkenin marka kanununu araçla ara; Alman kanun maddesi için `germany-legislation-rehberi.md` web erişimi yolu. Madrid/WIPO ve öneki olmayan ülkeler: "Arthur'da bu kaynak yok; yerel marka vekilinin görüşünü alın." Türk ölçütünü sessizce başka ülkeye uygulama.
 
 ## Önerilen sonraki adımlar
 

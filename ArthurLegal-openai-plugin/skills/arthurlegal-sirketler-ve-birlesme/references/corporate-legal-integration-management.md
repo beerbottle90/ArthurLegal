@@ -172,7 +172,7 @@ Ana başlatmadan ayrı çalışır; sözleşme listesi değiştikçe yeniden ça
 | `silent` | Devir hükmü yok — sonuç yapıya bağlı (aşağıya bak); avukat incelemesine işaretle | 2 |
 | `not_reviewed` | Devir klozu okunamadı/bulunamadı | Elle inceleme |
 
-**`silent` sözleşmede Türk hukuku varsayılanı (sözleşme Türk hukukuna tabiyse):** alacak, kanun, sözleşme ya da işin niteliği engel olmadıkça borçlunun rızası aranmadan devredilebilir (TBK m. 183) — ama sözleşmenin, yani taraf sıfatının devri karşı tarafın katılımını ya da önceden izni/sonradan onayını gerektirir (TBK m. 205). Bu yüzden malvarlığı devrinde sessiz sözleşme de onay ister. Pay devrinde taraf değişmez, devir gerekmez. Birleşmede tescille külli halefiyet doğar (TTK m. 153/1); sözleşmedeki devir yasağının buna uygulanması **tartışmalı**. Yabancı hukuka tabi sözleşmede varsayılanı kaynaktan çek (Birleşik Krallık legislation.gov.uk, Almanya gesetze-im-internet.de, AB CELLAR …) ya da yerel avukata işaretle. Özel rejimler: kira (TBK m. 323), kamu ihale sözleşmesi (4735 m. 16 — izinsiz devirde fesih).
+**`silent` sözleşmede Türk hukuku varsayılanı (sözleşme Türk hukukuna tabiyse):** alacak, kanun, sözleşme ya da işin niteliği engel olmadıkça borçlunun rızası aranmadan devredilebilir (TBK m. 183) — ama sözleşmenin, yani taraf sıfatının devri karşı tarafın katılımını ya da önceden izni/sonradan onayını gerektirir (TBK m. 205). Bu yüzden malvarlığı devrinde sessiz sözleşme de onay ister. Pay devrinde taraf değişmez, devir gerekmez. Birleşmede tescille külli halefiyet doğar (TTK m. 153/1); sözleşmedeki devir yasağının buna uygulanması **tartışmalı**. Yabancı hukuka tabi sözleşmede varsayılanı kaynaktan çek (Almanya gesetze-im-internet.de, önekli araçlar …) ya da yerel avukata işaretle. Özel rejimler: kira (TBK m. 323), kamu ihale sözleşmesi (4735 m. 16 — izinsiz devirde fesih).
 
 Sözleşmenin Gerekli Onaylar ekindeki sözleşmeler mekanizmadan bağımsız katman 1'dir.
 
@@ -303,10 +303,9 @@ PROFIL.md `## Outputs`'taki sonraki adımlar karar ağacıyla bitir; dalları bu
 
 | Ihtiyac | Kaynak skill |
 |---|---|
-| AZ istirak / JV yapisi, Azerbaycanli karsi taraf islemleri — akt + statu | ``legal-research-az-mevzuat` iş akışı (`arthurlegal-arastirma-ve-atif` becerisi, `../arthurlegal-arastirma-ve-atif/references/legal-research-az-mevzuat.md`)` |
 | yabanci sirketler hukuku karsilastirmasi, M&A yapisi ogretisi — **ikincil** | ``legal-research-karsilastirmali-doktrin` iş akışı (`arthurlegal-arastirma-ve-atif` becerisi, `../arthurlegal-arastirma-ve-atif/references/legal-research-karsilastirmali-doktrin.md`)` |
 | hedef sirketin maddi sozlesmelerinde kloz benchmark (diligence) | ``legal-research-sozlesme-emsali` iş akışı (`arthurlegal-arastirma-ve-atif` becerisi, `../arthurlegal-arastirma-ve-atif/references/legal-research-sozlesme-emsali.md`)` |
 
-Rehberler: `../arthurlegal/references/eqanun-mcp-rehberi.md` · `../arthurlegal/references/lex-scholar-rehberi.md` · `../arthurlegal/references/resourcecontracts-rehberi.md` · `../arthurlegal/references/karsilastirmali-hukuk-rehberi.md` · `../arthurlegal/references/nl-rechtspraak-mcp-rehberi.md` · `../arthurlegal/references/pl-sejm-mcp-rehberi.md` · `../arthurlegal/references/at-ris-mcp-rehberi.md` · `../arthurlegal/references/ie-statutebook-mcp-rehberi.md` · `../arthurlegal/references/fi-finlex-mcp-rehberi.md` · `../arthurlegal/references/es-boe-mcp-rehberi.md`
+Rehberler: `../arthurlegal/references/lex-scholar-rehberi.md` · `../arthurlegal/references/resourcecontracts-rehberi.md` · `../arthurlegal/references/karsilastirmali-hukuk-rehberi.md` · `../arthurlegal/references/nl-rechtspraak-mcp-rehberi.md` · `../arthurlegal/references/at-ris-mcp-rehberi.md`
 
 ---

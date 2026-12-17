@@ -33,10 +33,9 @@
 | Ihtiyac | Kaynak skill |
 |---|---|
 | **bu plugin icin birincil kullanim** — PSA/JOA, cost recovery, profit split, stabilizasyon, DMO, decommissioning, yerel icerik benchmark'i | `/legal-research:sozlesme-emsali` |
-| AZ upstream/yer alti serveti rejimi, JV ve enerji mevzuati — akt + statu | `/legal-research:az-mevzuat` |
 | Energy Charter Treaty, yatirim tahkimi, stabilizasyon klozu ogretisi — **ikincil** | `/legal-research:karsilastirmali-doktrin` |
 
-Rehberler: `references/eqanun-mcp-rehberi.md` · `references/lex-scholar-rehberi.md` · `references/resourcecontracts-rehberi.md` · `references/karsilastirmali-hukuk-rehberi.md` · `references/nl-rechtspraak-mcp-rehberi.md` · `references/pl-sejm-mcp-rehberi.md` · `references/at-ris-mcp-rehberi.md` · `references/ie-statutebook-mcp-rehberi.md` · `references/fi-finlex-mcp-rehberi.md` · `references/es-boe-mcp-rehberi.md`
+Rehberler: `references/lex-scholar-rehberi.md` · `references/resourcecontracts-rehberi.md` · `references/karsilastirmali-hukuk-rehberi.md` · `references/nl-rechtspraak-mcp-rehberi.md` · `references/at-ris-mcp-rehberi.md`
 
 ---
 
@@ -268,7 +267,7 @@ argument-hint: "[LNG SPA | gas supply agreement | offtake agreement]"
 
 - **FEFTA bildirimi:** Japon tarafın yapacağı yabancı yatırım bildirimi
 - **METI onayı:** enerji güvenliği kapsamında METI'nin bireysel onayı gerekebilir
-- **Japon şirket hukuku (会社法):** board karar mekanizması — JLT: `japan-legislation-rehberi.md`
+- **Japon şirket hukuku (会社法):** board karar mekanizması; Arthur'da kaynak yok, yerel hukukçu görüşü
 - **Arbitration:** Tokyo / Singapore / Londra — ICC veya JIAC
 
 ## Findings

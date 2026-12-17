@@ -84,7 +84,7 @@
 
 > 📌 **Kaynak eklerken durum koduna güvenme, içeriği doğrula.** Bu paketin
 > v1.6.0 denetiminde HTTP 200 dönen ama boş JS kabuğu veren kaynaklar bulundu
-> (bkz. `MCP-ROADMAP.md` → Lüksemburg).
+> (ör. Lüksemburg resmî portalı).
 
 ---
 

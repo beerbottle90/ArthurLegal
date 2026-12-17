@@ -65,7 +65,7 @@ Kayıttaki son gün, bildirimin hüküm doğurduğu **son iş günüdür**, takv
 5. **İki tarihi de yaz.** `cancel_by_calendar` ham hesap; `cancel_by_effective` son iş günü; `cancel_by_roll_note` farkın nedeni. Her hesaplanan `cancel_by_effective` `cancel_by_provenance: "[model hesabı — fesih bildirimi klozuyla teyit et]"` taşır; doğrulama bayrağı tarihle birlikte gider.
 6. **Uyarıyı etkin tarihten ver.** Bantlar `send_by_effective`'e göre hesaplanır; geri çekme olduysa ayrıntı sütununda `cancel_by_calendar` ve `cancel_by_roll_note` görünür.
 
-**Yabancı hukuka tabi sözleşme:** o ülkenin tatil takvimini yerel kaynaktan teyit et (Arthur araçları tatil takvimi vermez); bildirim ve süre kuralı için ilgili ülke rehberindeki yol (ör. İngiltere legislation.gov.uk web erişimi, Almanya gesetze-im-internet.de ya da dejure.org, AB CELLAR) ya da ``commercial-legal-governing-law-review` iş akışı (`arthurlegal-sozlesme` becerisi, `../arthurlegal-sozlesme/references/commercial-legal-governing-law-review.md`)`. Takvim belirlenemiyorsa: "Uygulanacak hukuk [X] — geri çekme yer tutucu olarak Türkiye tatilleriyle yapıldı; [ülke] takvimiyle teyit edin."
+**Yabancı hukuka tabi sözleşme:** o ülkenin tatil takvimini yerel kaynaktan teyit et (Arthur araçları tatil takvimi vermez); bildirim ve süre kuralı için ilgili ülke rehberindeki yol (ör. Almanya gesetze-im-internet.de ya da dejure.org) ya da ``commercial-legal-governing-law-review` iş akışı (`arthurlegal-sozlesme` becerisi, `../arthurlegal-sozlesme/references/commercial-legal-governing-law-review.md`)`. Takvim belirlenemiyorsa: "Uygulanacak hukuk [X] — geri çekme yer tutucu olarak Türkiye tatilleriyle yapıldı; [ülke] takvimiyle teyit edin."
 
 Mod 2'de haftanın günü ve uyarı olmadan basılan `cancel_by: 2026-11-01` (Pazar) sessizce yanlış bir son gündür.
 
@@ -193,10 +193,9 @@ renewal-watcher ajanı bu skill'i zamanlanmış olarak (varsayılan haftalık) �
 
 | Ihtiyac | Kaynak skill |
 |---|---|
-| governing law = Azerbaycan hukuku ise akt lafzi + **yururluk statusu** (`Quvvededir`/`Legv olunmus`) — statusuz akt dayanak yapilmaz | ``legal-research-az-mevzuat` iş akışı (`arthurlegal-arastirma-ve-atif` becerisi, `../arthurlegal-arastirma-ve-atif/references/legal-research-az-mevzuat.md`)` |
 | kloz benchmark, yalniz petrol, gaz ve maden sozlesmelerinde (PSA/JOA, imtiyaz) — bir sartin piyasa/agresif/muhafazakar oldugunu imzali emsallerle olc (tahkim, uygulanacak hukuk, sorumluluk tavani); ticari NDA/SaaS/tedarik klozu icin emsal tabani degildir | ``legal-research-sozlesme-emsali` iş akışı (`arthurlegal-arastirma-ve-atif` becerisi, `../arthurlegal-arastirma-ve-atif/references/legal-research-sozlesme-emsali.md`)` |
 | sinir-otesi kavramlarda (mucbir sebep, uyarlama, stabilizasyon) karsilastirmali ogreti — **ikincil**, redline gerekcesi olamaz | ``legal-research-karsilastirmali-doktrin` iş akışı (`arthurlegal-arastirma-ve-atif` becerisi, `../arthurlegal-arastirma-ve-atif/references/legal-research-karsilastirmali-doktrin.md`)` |
 
-Rehberler: `../arthurlegal/references/eqanun-mcp-rehberi.md` · `../arthurlegal/references/lex-scholar-rehberi.md` · `../arthurlegal/references/resourcecontracts-rehberi.md` · `../arthurlegal/references/karsilastirmali-hukuk-rehberi.md`
+Rehberler: `../arthurlegal/references/lex-scholar-rehberi.md` · `../arthurlegal/references/resourcecontracts-rehberi.md` · `../arthurlegal/references/karsilastirmali-hukuk-rehberi.md`
 
 ---

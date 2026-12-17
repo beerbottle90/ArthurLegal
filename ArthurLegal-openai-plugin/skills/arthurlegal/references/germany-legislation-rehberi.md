@@ -37,7 +37,7 @@
 > 3. **`dejure.org`** — kanun maddesinde zorunlu yedek; mevzuat + içtihat çapraz-referans, resmî değil (bölüm 1) ✅
 > 4. **`testphase.rechtsinformationen.bund.de`** — NeuRIS REST, auth yok (bölüm 2) ✅
 > 5. **`bundestag/gesetze` raw GitHub** — tüm kanunlar Markdown, resmî değil (bölüm 1a) ✅
-> AB-türevli Alman hukuku için CELLAR üç adımıyla Almanca metin (`lang:DEU`, `eurlex-cellar-rehberi.md`); EUR-Lex `legal-content` yolları web erişimi'te metin döndürmez.
+> AB-türevli Alman hukukunda AB metnini Arthur getirmez (bölüm 1b).
 
 ---
 
@@ -110,10 +110,9 @@ varsa bundestag/gesetze raw birincil kalır.
 
 ## 1b. AB-türevli Alman hukuku — AB metninin Almancası
 
-GDPR (DSGVO), AB direktiflerinin Alman uyumu vb. için AB metninin Almancası `eurlex-cellar-rehberi.md`'deki
-CELLAR üç adımıyla (`lang:DEU`) web erişimi'ten alınır; Arthur MCP'de AB aracı yok (10.12.2026).
-`eur-lex.europa.eu/legal-content/DE/TXT/...` yolunu web erişimi ile çağırma: metin yerine Resmî Gazete
-dizini döner (`eu-legislation-rehberi.md`).
+GDPR (DSGVO), AB direktiflerinin Alman uyumu vb. için AB metnini Arthur getirmez: metin kullanıcıdan istenir,
+gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://eur-lex.europa.eu/`. Alman uygulama kanunu
+(ör. BDSG) bölüm 1'deki yolla gelir.
 
 ---
 

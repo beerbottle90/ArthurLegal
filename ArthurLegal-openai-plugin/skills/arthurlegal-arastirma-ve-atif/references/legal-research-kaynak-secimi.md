@@ -28,8 +28,6 @@ BİRİNCİL (mevzuat, içtihat)  >  EMSAL (imzalı sözleşme)  >  DOKTRİN (aka
 |---|---|---|---|
 | TR kanun / yönetmelik / CBK metni | Arthur MCP (`tr_`) (mevzuat) | BİRİNCİL | `mevzuat-mcp-rehberi.md` |
 | TR yargı / Kurul kararı | Arthur MCP (`tr_`) (yargı) | BİRİNCİL | `yargi-mcp-rehberi.md` |
-| AZ mevzuatı (statü doğrulanmaz) | e-qanun.az web erişimi (Arthur'da araç yok) | BİRİNCİL | `azerbaycan-hukuk-rehberi.md` |
-| AZ Anayasa Mahkemesi kararı | web erişimi (constcourt / CODICES) | BİRİNCİL | `azerbaycan-hukuk-rehberi.md` |
 | CH mevzuat (Fedlex resmî metni) ve içtihat | Arthur MCP (`ch_`); isteğe bağlı ek: OpenCaseLaw.ch MCP | BİRİNCİL | `switzerland-caselaw-rehberi.md` |
 | US federal ve IT mevzuatı | Arthur MCP (`us_`, `it_`) | BİRİNCİL | `us-legislation-rehberi.md (bu eklentide yok: kullanıcı API anahtarı ister)`, `italy-legislation-rehberi.md` |
 | İmzalı PSA ve JOA emsali, kloz karşılaştırması | api.resourcecontracts.org web erişimi (Arthur'da araç yok) | EMSAL | `resourcecontracts-rehberi.md` |
@@ -40,17 +38,10 @@ BİRİNCİL (mevzuat, içtihat)  >  EMSAL (imzalı sözleşme)  >  DOKTRİN (aka
 | **DE içtihadı** | **de-eli MCP** (`de_`) | **BİRİNCİL** | `de-eli-mcp-rehberi.md` |
 | DE kanun maddesi | gesetze-im-internet.de, yedek dejure.org web erişimi (Arthur'da araç yok) | BİRİNCİL | `germany-legislation-rehberi.md` |
 | NL içtihadı ve mevzuatı | Arthur MCP (`nl_`); yedek web erişimi | BİRİNCİL | `nl-rechtspraak-mcp-rehberi.md`, `hollanda-hukuku-rehberi.md` |
-| PL mevzuatı | web erişimi (Arthur'da araç yok) | BİRİNCİL | `polonya-hukuku-rehberi.md` |
 | AT mevzuatı ve OGH, VwGH, VfGH içtihadı | Arthur MCP (`at_`, RIS); yedek RIS web erişimi | BİRİNCİL | `at-ris-mcp-rehberi.md`, `avusturya-hukuku-rehberi.md` |
-| IE Act'leri (madde düzeyi) | Irish Statute Book ELI web erişimi (Arthur'da araç yok) | BİRİNCİL | `irlanda-hukuku-rehberi.md` |
-| FI mevzuatı | Finlex web erişimi (Arthur'da araç yok) | BİRİNCİL | `finlandiya-hukuku-rehberi.md` |
-| ES konsolide mevzuatı | BOE web erişimi (Arthur'da araç yok) | BİRİNCİL | `ispanya-hukuku-rehberi.md` |
 | **ABD atıfı doğrulama (uydurma savunması)** | **CourtListener** | **ZORUNLU GEÇİŞ** | `abd-atif-dogrulama-rehberi.md` |
 | **TR kanun maddesi doğrulama (teslim öncesi, belge gövdesi dâhil)** | **Arthur MCP `tr_mevzuat_madde_getir`** | **ZORUNLU GEÇİŞ** | `mevzuat-mcp-rehberi.md` bölüm 9 |
 | **Karşı taraf kimliği (LEI, ana ortak)** | **GLEIF API web erişimi** (Arthur'da araç yok) | **TARAMA ÖN ADIMI** | `gleif-rehberi.md` |
-| UK mevzuatı | legislation.gov.uk web erişimi (Arthur'da araç yok) | BİRİNCİL | `uk-legislation-rehberi.md` |
-| AB tüzük/direktif/ABAD kimlikleme | CELLAR üç adımı web erişimi (Arthur'da araç yok) | BİRİNCİL | `eurlex-cellar-rehberi.md` |
-| JP mevzuatı (as-of-date) | e-Gov API v2 web erişimi (Arthur'da araç yok) | BİRİNCİL | `japan-egov-api-rehberi.md` |
 | FR mevzuatı ve Anayasa Konseyi kararları | Arthur MCP (`fr_`) | BİRİNCİL | `france-legislation-rehberi.md` |
 | AİHM kararı | Arthur MCP (`echr_`) | BİRİNCİL | `echr-hudoc-rehberi.md` |
 | ABD şirket beyanı / imzalı sözleşme eki | SEC EDGAR | EMSAL | `edgar-rehberi.md` |
@@ -81,7 +72,6 @@ döndürmez.**
 
 | Araç | Tutmaz |
 |---|---|
-| e-qanun.az (web erişimi) | **AZ içtihadı** (yalnız mevzuat) |
 | Literatür uçları (DOAJ, Crossref, web erişimi) | Kanun ve karar **resmî metni** (yalnız hukuk *hakkında* literatür) |
 | ResourceContracts API (web erişimi) | Mevzuat, içtihat, **gizli sözleşmeler** |
 | Arthur MCP (`tr_`) | Yabancı hukuk |

@@ -1,10 +1,10 @@
 # legal-research - Skill Referans Kitapcigi
 
-> Alan: Hukuki kaynak arastirmasi; AZ mevzuati (e-qanun.az WebFetch), DE ictihat
+> Alan: Hukuki kaynak arastirmasi; DE ictihat
 > (de-eli MCP; kanun maddesi WebFetch), karsilastirmali
 > doktrin (DOAJ, Crossref WebFetch; Arthur'da arac yok), imzali sozlesme emsali
 > (ResourceContracts API WebFetch; Arthur'da arac yok)
-> Toplam skill: 13
+> Toplam skill: 9
 > Kullanim: /{plugin}:{skill-adi} komutunu yaz, asagidaki ilgili bolumu uygula.
 > Bu plugin **kaynak katmanidir** - tek basina bir is urunu uretmez, diger
 > plugin'lerin (commercial / corporate / energy-finance / regulatory /
@@ -13,16 +13,12 @@
 ## Icindekiler
 
 - /legal-research:kaynak-secimi (kaynak yonlendirme matrisi + 100s kurali)
-- /legal-research:az-mevzuat (e-qanun.az WebFetch - AZ mevzuati, BIRINCIL)
 - /legal-research:karsilastirmali-doktrin (DOAJ, Crossref WebFetch - IKINCIL)
 - /legal-research:sozlesme-emsali (ResourceContracts API WebFetch - PSA/JOA, EMSAL)
 - /legal-research:alman-hukuku (de-eli MCP: DE ictihat; kanun maddesi WebFetch, BIRINCIL)
 - /legal-research:tr-atif-dogrulama (Arthur tr_ - TR karar kunyesi dogrulama)
 - /legal-research:abd-atif-dogrulama (CourtListener - uydurma atif savunmasi)
 - /legal-research:karsi-taraf-kimlik (GLEIF API WebFetch -> resmi yaptirim listeleri - once kimlik, sonra liste)
-- /legal-research:uk-mevzuat (legislation.gov.uk WebFetch - UK mevzuati)
-- /legal-research:ab-mevzuat (EUR-Lex Cellar - CELEX/ELI kimlikleme)
-- /legal-research:jp-mevzuat (e-Gov API v2 - as-of-date cekim)
 - /legal-research:fr-mevzuat (DILA acik veri - Legifrance)
 - /legal-research:echr-ictihat (HUDOC - AIHM kararlari)
 
@@ -65,8 +61,6 @@ BİRİNCİL (mevzuat, içtihat)  >  EMSAL (imzalı sözleşme)  >  DOKTRİN (aka
 |---|---|---|---|
 | TR kanun / yönetmelik / CBK metni | Arthur MCP (`tr_`) (mevzuat) | BİRİNCİL | `mevzuat-mcp-rehberi.md` |
 | TR yargı / Kurul kararı | Arthur MCP (`tr_`) (yargı) | BİRİNCİL | `yargi-mcp-rehberi.md` |
-| AZ mevzuatı (statü doğrulanmaz) | e-qanun.az WebFetch (Arthur'da araç yok) | BİRİNCİL | `azerbaycan-hukuk-rehberi.md` |
-| AZ Anayasa Mahkemesi kararı | WebFetch (constcourt / CODICES) | BİRİNCİL | `azerbaycan-hukuk-rehberi.md` |
 | CH mevzuat (Fedlex resmî metni) ve içtihat | Arthur MCP (`ch_`); isteğe bağlı ek: OpenCaseLaw.ch MCP | BİRİNCİL | `switzerland-caselaw-rehberi.md` |
 | US federal ve IT mevzuatı | Arthur MCP (`us_`, `it_`) | BİRİNCİL | `us-legislation-rehberi.md`, `italy-legislation-rehberi.md` |
 | İmzalı PSA ve JOA emsali, kloz karşılaştırması | api.resourcecontracts.org WebFetch (Arthur'da araç yok) | EMSAL | `resourcecontracts-rehberi.md` |
@@ -77,17 +71,10 @@ BİRİNCİL (mevzuat, içtihat)  >  EMSAL (imzalı sözleşme)  >  DOKTRİN (aka
 | **DE içtihadı** | **de-eli MCP** (`de_`) | **BİRİNCİL** | `de-eli-mcp-rehberi.md` |
 | DE kanun maddesi | gesetze-im-internet.de, yedek dejure.org WebFetch (Arthur'da araç yok) | BİRİNCİL | `germany-legislation-rehberi.md` |
 | NL içtihadı ve mevzuatı | Arthur MCP (`nl_`); yedek WebFetch | BİRİNCİL | `nl-rechtspraak-mcp-rehberi.md`, `hollanda-hukuku-rehberi.md` |
-| PL mevzuatı | WebFetch (Arthur'da araç yok) | BİRİNCİL | `polonya-hukuku-rehberi.md` |
 | AT mevzuatı ve OGH, VwGH, VfGH içtihadı | Arthur MCP (`at_`, RIS); yedek RIS WebFetch | BİRİNCİL | `at-ris-mcp-rehberi.md`, `avusturya-hukuku-rehberi.md` |
-| IE Act'leri (madde düzeyi) | Irish Statute Book ELI WebFetch (Arthur'da araç yok) | BİRİNCİL | `irlanda-hukuku-rehberi.md` |
-| FI mevzuatı | Finlex WebFetch (Arthur'da araç yok) | BİRİNCİL | `finlandiya-hukuku-rehberi.md` |
-| ES konsolide mevzuatı | BOE WebFetch (Arthur'da araç yok) | BİRİNCİL | `ispanya-hukuku-rehberi.md` |
 | **ABD atıfı doğrulama (uydurma savunması)** | **CourtListener** | **ZORUNLU GEÇİŞ** | `abd-atif-dogrulama-rehberi.md` |
 | **TR kanun maddesi doğrulama (teslim öncesi, belge gövdesi dâhil)** | **Arthur MCP `tr_mevzuat_madde_getir`** | **ZORUNLU GEÇİŞ** | `mevzuat-mcp-rehberi.md` bölüm 9 |
 | **Karşı taraf kimliği (LEI, ana ortak)** | **GLEIF API WebFetch** (Arthur'da araç yok) | **TARAMA ÖN ADIMI** | `gleif-rehberi.md` |
-| UK mevzuatı | legislation.gov.uk WebFetch (Arthur'da araç yok) | BİRİNCİL | `uk-legislation-rehberi.md` |
-| AB tüzük/direktif/ABAD kimlikleme | CELLAR üç adımı WebFetch (Arthur'da araç yok) | BİRİNCİL | `eurlex-cellar-rehberi.md` |
-| JP mevzuatı (as-of-date) | e-Gov API v2 WebFetch (Arthur'da araç yok) | BİRİNCİL | `japan-egov-api-rehberi.md` |
 | FR mevzuatı ve Anayasa Konseyi kararları | Arthur MCP (`fr_`) | BİRİNCİL | `france-legislation-rehberi.md` |
 | AİHM kararı | Arthur MCP (`echr_`) | BİRİNCİL | `echr-hudoc-rehberi.md` |
 | ABD şirket beyanı / imzalı sözleşme eki | SEC EDGAR | EMSAL | `edgar-rehberi.md` |
@@ -118,7 +105,6 @@ döndürmez.**
 
 | Araç | Tutmaz |
 |---|---|
-| e-qanun.az (WebFetch) | **AZ içtihadı** (yalnız mevzuat) |
 | Literatür uçları (DOAJ, Crossref, WebFetch) | Kanun ve karar **resmî metni** (yalnız hukuk *hakkında* literatür) |
 | ResourceContracts API (WebFetch) | Mevzuat, içtihat, **gizli sözleşmeler** |
 | Arthur MCP (`tr_`) | Yabancı hukuk |
@@ -149,107 +135,6 @@ girer ve şunu içerir:
 - **Seçilen kaynak(lar)** + neden (hiyerarşideki yeri)
 - **Kapsanmayan** ne varsa açıkça (hangi araç neyi tutmuyor)
 - İptal/boş dönen çağrı olduysa **kapsam daralması notu**
-
----
-
-## /legal-research:az-mevzuat
-
----
-name: az-mevzuat
-description: >
-  Azerbaycan mevzuati arastirmasi - e-qanun.az WebFetch (Adalet Bakanligi
-  resmi portali). Arthur'da Azerbaycan araci yok (10.12.2026). Akt arar, madde
-  metnini okur; yururluk statusu bu yolda dogrulanmaz. Yalniz mevzuat; AZ
-  ictihadi e-qanun.az'da yok.
-user-invocable: true
----
-
-# Azerbaycan Mevzuatı Araştırması (e-qanun.az WebFetch)
-
-## Ne zaman kullanılır
-
-- Herhangi bir Azerbaycan hukuku sorusu: medeni, vergi, iş, enerji, yer altı
-  serveti, gümrük, rekabet.
-- **Tipik tetikleyiciler:** Azerbaycanlı karşı taraflarla işlemler (ham petrol
-  tedarik, royalty, transfer fiyatlandırması, JV), Azerbaycan'da istihdam edilen
-  personel için iş hukuku, ortak girişim yapıları, [ŞİRKET ADI] ile
-  Azerbaycanlı taraf arasındaki sözleşmelerde uygulanacak hukuk seçimi.
-- Kullanıcının (veya bir belgenin) dayandığı aktın metnini bulmak. Yürürlük durumu bu yolda
-  **doğrulanmaz**; statü kullanıcıdan teyit istenir.
-- Taslak veya görüş öncesi bir maddenin **gerçek lafzını okumak.**
-
-## Ne zaman kullanılmaz
-
-- **AZ içtihadı** → Anayasa Mahkemesi kararları e-qanun.az'da **YOK**.
-  `azerbaycan-hukuk-rehberi.md` (constcourt.gov.az, CODICES).
-- TR mevzuat / içtihat → Arthur MCP (`tr_`).
-- AZ hukuku üzerine akademik şerh → `/legal-research:karsilastirmali-doktrin`
-  (İKİNCİL — aktın kendisinin yerine **asla** geçmez).
-- İmzalı sözleşme emsali (PSA/JOA şartları) → `/legal-research:sozlesme-emsali`.
-- Yaptırım / taraf taraması → resmî yaptırım listeleri (`yaptirim-tarama-rehberi.md`).
-
-## Yol: e-qanun.az WebFetch (Arthur'da Azerbaycan aracı yok)
-
-Arthur MCP'deki Azerbaycan araçları 10.12.2026'da kaldırıldı (T105, A150; dönüş şartı A137). Yol
-`references/azerbaycan-hukuk-rehberi.md` bölüm 1'dedir:
-
-1. Belge kimliği biliniyorsa `https://e-qanun.az/framework/{id}` WebFetch ile okunur.
-2. Kimlik bilinmiyorsa arama sayfası WebFetch ile çekilir (`https://e-qanun.az/framework?tip=0&number={kanun_numarasi}`)
-   ve dönen listeden kimlik alınır; kimlik tahminle kurulmaz.
-3. **Fiilen okuduğun maddeyi alıntıla.** Başlıktan parafraz yapma.
-4. Metin gelmezse şu satırı aynen yaz: `UYARI: veri çekilemedi, teyidiniz gerekli: https://e-qanun.az/`
-
-> **Statü doğrulanmaz.** Bu yol yürürlük durumunu (`Qüvvədədir` / `Ləğv olunmuş`) yapılandırılmış olarak
-> vermez. Atıfta `statü doğrulanmadı` yazılır ve sonuç yürürlükteymiş gibi sunulmaz; yürürlükten kalkmış
-> bir aktı yürürlükteymiş gibi göstermek bu skill'in önlemek istediği hatadır.
-
-## Dil
-
-Külliyat Azerbaycancadır. **Azerbaycanca terimle ara:** `neft` (petrol), `qaz`
-(gaz), `əmək` (iş), `vergi`, `mülki` (medeni), `torpaq` (arazi), `yerin təki`
-(yer altı serveti), `antiinhisar` (rekabet), `mühasibat` (muhasebe), `gömrük`
-(gümrük). Türkçe veya İngilizce sorgu eksik rapor eder. Diakritiksiz Türkçe
-klavye girişi genellikle eşleşir (`emek` → `Əmək`) ama gerçek terimi tercih et.
-
-## Grounding ve sınırlar
-
-- Bu sohbette çekilmeyen bir AZ kuralını **söyleme** → `UYARI: veri çekilemedi, teyidiniz gerekli: https://e-qanun.az/`.
-- Statü doğrulanmadıysa aktı **güncel hukuk gibi sunma**; `statü doğrulanmadı` kaydını **asla
-  atlama**.
-- Azerbaycanca metni Türkçe çevirisiyle birlikte ver; çevirinin **sana ait,
-  resmî olmadığını** işaretle. Kritik metinde `[review]`.
-- **Kapsam dürüstlüğü:** cevap gerçekte mahkemelerin uygulamasına dayanıyorsa
-  "içtihat kontrol edilmedi" de ve Anayasa Mahkemesi yollarına işaret et.
-- Arama adresine gizli taslak/pozisyon **yazma**.
-- Çıktı avukat incelemesi öncesi **taslaktır**.
-
-## Atıf
-
-```
-[AZ Mevzuat, e-qanun.az WebFetch, statü doğrulanmadı, {belge adı}, GG.AA.YYYY]
-```
-
-`statü doğrulanmadı` **atıfın içindedir**: okuyucu yeniden kontrol etmeden görebilmeli.
-
-## Çıktı
-
-- **Konu**
-- **Kısa Cevap**
-- **Dayanak** — akt adı, id, `statü doğrulanmadı`, ilgili madde
-- **Analiz**
-- **Riskler** (🔴🟠🟡🟢)
-- **Kapsam Notu** — mevzuat kontrol edildi; içtihat kontrol edilmediyse belirt
-- **Kaynaklar**
-- **⚠️ İnceleyen notu** — nitelikli avukat incelemesi için taslak
-- **Sıradaki adımlar** (3-5 seçenek)
-
-## Entegrasyon
-
-- Rehber: `references/azerbaycan-hukuk-rehberi.md` (mevzuat WebFetch yolu, içtihat, EN kaynaklar).
-- Besleyen skill'ler: `commercial-legal:governing-law-review`,
-  `corporate-legal` (JV yapısı), `energy-finance:jv-agreement-review`,
-  `tax-legal:transfer-pricing-review`, `employment-legal` (AZ personel).
-- Karşılaştırmalı şerh: `/legal-research:karsilastirmali-doktrin` (İKİNCİL).
 
 ---
 
@@ -793,158 +678,6 @@ gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://search.gleif.org/`
 ## Bilgi tabanı
 
 `gleif-rehberi.md` · `yaptirim-tarama-rehberi.md`
-
----
-
-## /legal-research:uk-mevzuat
-
----
-name: uk-mevzuat
-description: >
-  UK mevzuatini legislation.gov.uk WebFetch ile okur (Arthur'da UK araci yok);
-  madde duzeyinde, yururluk tarihi ve degisiklik zinciriyle.
-user-invocable: true
----
-
-# UK Mevzuatı (legislation.gov.uk WebFetch)
-
-## Ne zaman kullanılır
-
-İngiliz hukuku uygulanacak hukuk seçilmişse; UK kanunu, ikincil düzenlemesi veya
-belirli bir maddesi soruluyorsa; bir hükmün **belirli tarihteki** hâli gerekiyorsa.
-
-## Ne zaman kullanılmaz
-
-UK **içtihadı** için (Find Case Law ayrı bir servistir ve toplu/hesaplamalı
-kullanım için ayrı lisans ister). AB hukuku için → `ab-mevzuat`.
-
-## Yöntem
-
-Arthur MCP'deki UK araçları 10.12.2026'da kaldırıldı (T105, A150; dönüş şartı A137). Yol `uk-legislation-rehberi.md`:
-
-1. Enstrümanı tür/yıl/numara ile kimlikle (ör. `ukpga/2006/46`): `https://www.legislation.gov.uk/{tür}/{yıl}/{numara}`.
-2. Madde düzeyine in: `https://www.legislation.gov.uk/{tür}/{yıl}/{numara}/section/{madde}/data.xml`; **yürürlük
-   tarihini** kontrol et — UK mevzuatında yürürlüğe girmemiş veya yürürlükten kalkmış
-   hükümler aynı sayfada durur.
-3. Metne henüz işlenmemiş değişiklikleri (unapplied effects) rehberdeki yolla oku; konsolide metin ile yürürlükteki
-   metin aynı olmayabilir.
-4. Metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.legislation.gov.uk/`
-
-## Sert kurallar
-
-**Yürürlük durumu atfın içindedir.** "Yürürlükte" demeden önce tarihi doğrula;
-UK'de bir hükmün kabul edilmiş ama yürürlüğe konmamış olması yaygındır.
-
-Ham API XML/Atom döndürür — JSON bekleyen bir istemciye doğrudan bağlanmaz; XML'i oku.
-
-Lisans: Open Government Licence v3.0 — atıf yükümlülüğü doğurur.
-
-## Atıf
-
-`[UK Legislation — {enstrüman} {madde} — yürürlük: {tarih} — çekim: GG.AA.YYYY]`
-
-## Bilgi tabanı
-
-`uk-legislation-rehberi.md`
-
----
-
-## /legal-research:ab-mevzuat
-
----
-name: ab-mevzuat
-description: >
-  AB enstrumanlarini ve ABAD kararlarini EUR-Lex Cellar uzerinden KESIN olarak
-  kimlikler (CELEX/ELI); metin CELLAR uc adimiyla WebFetch'ten cekilir.
-user-invocable: true
----
-
-# AB Mevzuatı ve ABAD İçtihadı (EUR-Lex Cellar)
-
-## Ne zaman kullanılır
-
-Bir AB tüzüğü, direktifi veya ABAD kararı **kesin olarak kimliklenmeli**;
-konsolidasyon ve tadil zinciri önemli; ya da bir ulusal ölçütün hangi AB
-enstrümanını uyguladığı soruluyor.
-
-## Yöntem
-
-Arthur MCP'deki AB araçları 10.12.2026'da kaldırıldı (T105, A150; dönüş şartı A137). Yol `eurlex-cellar-rehberi.md`:
-
-1. **CELEX numarasını** bul: SPARQL araması (`https://publications.europa.eu/webapi/rdf/sparql`); CELEX uydurulmaz.
-2. **Metni CELLAR üç adımıyla çek** (`https://publications.europa.eu/resource/celex/{CELEX}` → dil manifestation'ı →
-   `/DOC_1`) — EUR-Lex `legal-content` sayfaları WebFetch'te metin döndürmez.
-3. Yürürlüğü ve konsolidasyon durumunu SPARQL künyesinden kontrol et.
-4. Metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://eur-lex.europa.eu/`
-
-## Sert kurallar
-
-**Konsolide olmayan bir metin yürürlükteki sürüm gibi sunulmaz.** Atıfta CELEX
-kimliği, konsolidasyon durumu ve erişim tarihi birlikte verilir.
-
-**Yaptırım rotası değildir.** Bir yaptırım enstrümanının OJ referansı, o kişinin
-**güncel listede olduğu** anlamına gelmez — güncel listeleme resmî konsolide listeden
-(`yaptirim-tarama-rehberi.md`) doğrulanır.
-
-Ulusal uygulama ölçütleri ayrı korpustur (Almanya için → `alman-hukuku`).
-
-Lisans: içerik CC BY 4.0, metadata CC0.
-
-## Atıf
-
-`[EUR-Lex — CELEX {no} — {konsolidasyon durumu} — çekim: GG.AA.YYYY]`
-
-## Bilgi tabanı
-
-`eurlex-cellar-rehberi.md` · `eu-legislation-rehberi.md`
-
----
-
-## /legal-research:jp-mevzuat
-
----
-name: jp-mevzuat
-description: >
-  Japon ulusal mevzuatini e-Gov API v2 uzerinden okur; imza veya uyusmazlik
-  tarihindeki metin icin as-of-date cekim destekler.
-user-invocable: true
----
-
-# Japon Mevzuatı (e-Gov API v2)
-
-## Ne zaman kullanılır
-
-Japon kanunu, kabine kararnamesi veya bakanlık yönetmeliği soruluyorsa; Japon
-karşı taraf veya Japon hukuku uygulanacak bir enstrüman kapsamdaysa.
-
-## Yöntem
-
-Arthur MCP'deki Japonya araçları 10.12.2026'da kaldırıldı (T105, A150; dönüş şartı A137). Yol `japan-egov-api-rehberi.md`:
-
-1. Mevzuatı bul: `https://laws.e-gov.go.jp/api/2/keyword?keywords={Japonca terim}` → `law_id` al.
-2. Metni çek: `https://laws.e-gov.go.jp/api/2/law_data/{law_id}`.
-3. Yürürlük ve tadil durumunu yanıttaki `current_revision_status` ve `repeal_status` alanlarından oku.
-4. İmza veya uyuşmazlık tarihindeki metin gerekiyorsa `?asof=YYYY-MM-DD` kullan
-   **ve bunu atıfta belirt**.
-5. Metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://laws.e-gov.go.jp/`
-
-## Sert kurallar
-
-**Otoritatif metin YALNIZCA Japoncadır.** Japanese Law Translation çevirileri
-gayriresmîdir ve bağlayıcı metin olarak atıf verilemez; yalnız anlama yardımcısıdır.
-
-**Japon içtihadı bu API'de YOKTUR.** Sorulursa kontrol edilmiş gibi ima etme,
-yokluğunu söyle.
-
-Lisans: Government of Japan Standard Terms of Use v2.0 (CC BY 4.0 uyumlu).
-
-## Atıf
-
-`[JP Mevzuat — e-Gov — {kanun adı} — law_id {id} — asof {tarih} — çekim: GG.AA.YYYY]`
-
-## Bilgi tabanı
-
-`japan-egov-api-rehberi.md` · `japan-legislation-rehberi.md`
 
 ---
 
