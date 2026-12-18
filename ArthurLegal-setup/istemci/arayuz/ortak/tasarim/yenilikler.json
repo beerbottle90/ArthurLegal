@@ -1,4 +1,18 @@
 {
+ "3.8.1": {
+  "tr": [
+   "Düzeltildi: Hukuk Bürosu talimatında araştırma kuralları (madde ve karar künyesi doğrulaması, aleyhe kararın aranması, bulunamayan kararın çekinceyle bildirilmesi) 3.8.0'daki sadeleştirmeden önceki ayrıntılı metnine döndü; iç sınavda bu kurallara uyum 10 soruda ortalama 5,5'ten 7,5'e çıktı.",
+   "Arthur'da kaynağı kalmayan ülkelerin (AB ve Birleşik Krallık dahil 19 yargı çevresi) rehberleri ve masadaki 4 iş akışı (AB, Azerbaycan, Birleşik Krallık, Japonya mevzuatı) kaldırıldı. Bu ülkeler sorulursa Arthur metni sizden ister; metin yoksa UYARI satırı yazar, hafızadan cevap vermez."
+  ],
+  "az": [
+   "Düzəldildi: Hüquq Bürosu təlimatında araşdırma qaydaları (maddə və qərar rekvizitlərinin yoxlanması, əleyhinə qərarın axtarılması, tapılmayan qərarın qeyd-şərtlə bildirilməsi) 3.8.0-dakı sadələşdirmədən əvvəlki ətraflı mətninə qayıtdı; daxili imtahanda bu qaydalara uyğunluq 10 sualda orta hesabla 5,5-dən 7,5-ə yüksəldi.",
+   "Arthur'da mənbəyi qalmayan ölkələrin (AB və Birləşmiş Krallıq daxil 19 yurisdiksiya) bələdçiləri və masadakı 4 iş axını (AB, Azərbaycan, Birləşmiş Krallıq, Yaponiya qanunvericiliyi) çıxarıldı. Bu ölkələr soruşulsa Arthur mətni sizdən istəyir; mətn yoxdursa UYARI sətri yazır, yaddaşdan cavab vermir."
+  ],
+  "en": [
+   "Fixed: in the Law Firm instructions the research rules (checking articles and case references, searching for adverse decisions, reporting a decision that was not found with a caveat) are back to their detailed wording from before the 3.8.0 simplification; in our internal exam compliance with these rules rose from an average of 5.5 to 7.5 out of 10 questions.",
+   "Guides for countries Arthur no longer has sources for (19 jurisdictions including the EU and the United Kingdom) and 4 desk workflows (EU, Azerbaijan, United Kingdom and Japanese legislation) were removed. If you ask about these countries Arthur asks you for the text; without it, it writes the UYARI warning line and does not answer from memory."
+  ]
+ },
  "3.8.0": {
   "tr": [
    "Yeni: elektronik tebligat (UETS). UYAP Dashboard'daki (Windows) UETS sekmesi tebligatlarınızı kendi UETS oturumunuzdan okur; ulaşma zamanı UETS delil kaydıyla teyit edilir, ekler maskelenerek okunur ve gereğine göre (yalnız bilgi, cevap ya da itiraz, ödeme, dava süresi) ayrılır. Okunmamış tebligat yalnız onayınızla açılır, UETS'e hiçbir şey yazılmaz, son günü siz belirlersiniz.",

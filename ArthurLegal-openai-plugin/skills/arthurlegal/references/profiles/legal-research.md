@@ -151,5 +151,5 @@ Bir dosyaya konan araştırma notu şunları taşımalı:
 
 ---
 
-*Arthur Law Firm Assistant v1.12.14: kaynak katmanı profili.
+*Arthur Law Firm Assistant v1.12.15: kaynak katmanı profili.
 Companion skill: `skills/legal-research__skills.md`.*
