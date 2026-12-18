@@ -87,7 +87,7 @@ Sonra eskalasyonu sade sor: "Bir inceleme üst onay gerektiren bir şey bulduğu
 
 Yapılandırılmış ile **çalışan** bağlantı farklıdır.
 - **Arthur MCP (`tr_`)** — dene: `tr_resmi_gazete_fihrist()` (bugünün fihristi) ve izlenecek kurumlardan biri için `tr_kurum_karari_ara(kurum="rekabet", query="birleşme", limit=3)`. Cevap geldiyse ✓. Sonuç ince gelirse önce `status`: yüklenememiş kaynak "karar yok" demek değildir.
-- **Yabancı ülke kaynakları** (`de_`, `it_`, `us_` araçları; AB, Birleşik Krallık, İrlanda ve öteki ülkeler için web erişimi rehberleri) — yalnız yabancı rejim izlenecekse dene.
+- **Yabancı ülke kaynakları** (`de_`, `it_`, `ch_`, `at_`, `nl_`, `us_` araçları) — yalnız yabancı rejim izlenecekse dene.
 - **Thomson Reuters Regulatory Intelligence** (ücretli, isteğe bağlı), **belge deposu** (Google Drive, SharePoint, Box), **Slack** — deneyebiliyorsan dene; deneyemiyorsan ⚪.
 
 Rapor:
@@ -126,7 +126,7 @@ Arthur MCP ✗ ise: "Türk kaynakları için otomatik akış yok; yalnız yapı�
 **Arthur'da olmayanlar:** KİK, TÜRKPATENT ve İSTAÇ için kaynak yok (resmî uçları cevap vermiyor). Sayıştay yalnız Temyiz Kurulu kararlarıyla vardır (`tr_kurum_karari_ara(kurum="sayistay")`); güncel kaynak listesi `tr_kurum_listesi`. Kullanıcı bunları sayarsa açıkça söyle; RG'de yayımlanan yönetmelik ve tebliğleri `tr_resmi_gazete_tara` ile yakalayabileceğini, kurul kararları için kurumun sitesinden manuel izleme ya da RSS adresi gerektiğini ekle. Sonuç uydurma.
 
 **Yabancı rejimler** — varsayma; AB'ye ihracat, AB'de şube, AB'li müşteri, yabancı halka arz var mı, sor.
-- **AB:** Arthur'da araç yok; metin CELLAR üç adımı (`eurlex-cellar-rehberi.md`). **Birleşik Krallık:** Arthur'da araç yok; legislation.gov.uk web erişimi (`uk-legislation-rehberi.md`), değişiklik bilgisi maddenin `/data.xml` sayfasında. **Almanya:** Arthur'da mevzuat aracı yok; değişen maddeyi gesetze-im-internet.de, bağlanmazsa dejure.org web erişimi ile çek (`germany-legislation-rehberi.md`). **İrlanda:** Arthur'da araç yok; irishstatutebook.ie web erişimi (`irlanda-hukuku-rehberi.md`); **ABD** yeni federal kurallar `us_search_federal_register`. Avusturya ve Hollanda için `at_search_legislation` ve `nl_search_legislation` (`at-ris-mcp-rehberi.md`, `nl-rechtspraak-mcp-rehberi.md`). Finlandiya, İspanya, Japonya, Azerbaycan ve Polonya için Arthur'da araç yok, web erişimi: `finlandiya-hukuku-rehberi.md`, `ispanya-hukuku-rehberi.md`, `japan-legislation-rehberi.md`, `azerbaycan-hukuk-rehberi.md`, `polonya-hukuku-rehberi.md`.
+- **AB, Birleşik Krallık:** Arthur'da kaynak yok; UYARI satırı, metin kullanıcıdan. **Almanya:** Arthur'da mevzuat aracı yok; değişen maddeyi gesetze-im-internet.de, bağlanmazsa dejure.org web erişimi ile çek (`germany-legislation-rehberi.md`). **ABD** yeni federal kurallar `us_search_federal_register`. Avusturya ve Hollanda için `at_search_legislation` ve `nl_search_legislation` (`at-ris-mcp-rehberi.md`, `nl-rechtspraak-mcp-rehberi.md`).
 - **ABD:** yeni kural ve duyurular `us_search_federal_register(query=…, date_from=…)`, tam metin `us_get_federal_register_document(document_number=…)`; içtihat yok. **Listede olmayan ülkeler:** "Arthur'da bu ülkenin kaynağı yok; kurum izlenecekse kurumun RSS adresi `Free feeds` tablosuna yazılır; yorum için o ülkenin hukukçusu."
 
 Sonda: "İzlemediğiniz ama belki izlemeniz gereken bir kurum var mı?" ve izleme listesi yüklenmediyse: "Bunu ekibe dağıtabileceğiniz ayrı bir izleme listesi notu olarak da yazayım mı?"
@@ -284,9 +284,8 @@ Kaynak etiketi: `[Arthur TR — <citation> — GG.AA.YYYY]`; araç veri getireme
 
 | Ihtiyac | Kaynak skill |
 |---|---|
-| AZ duzenleyici degisiklik takibi — akt statusu degistiyse (`Legv olunmus`) ardil akti bul | ``legal-research-az-mevzuat` iş akışı (`arthurlegal-arastirma-ve-atif` becerisi, `../arthurlegal-arastirma-ve-atif/references/legal-research-az-mevzuat.md`)` |
 | karsilastirmali regulasyon literaturu — **ikincil**, mevzuat yerine gecmez | ``legal-research-karsilastirmali-doktrin` iş akışı (`arthurlegal-arastirma-ve-atif` becerisi, `../arthurlegal-arastirma-ve-atif/references/legal-research-karsilastirmali-doktrin.md`)` |
 
-Rehberler: `../arthurlegal/references/eqanun-mcp-rehberi.md` · `../arthurlegal/references/lex-scholar-rehberi.md` · `../arthurlegal/references/resourcecontracts-rehberi.md` · `../arthurlegal/references/karsilastirmali-hukuk-rehberi.md`
+Rehberler: `../arthurlegal/references/lex-scholar-rehberi.md` · `../arthurlegal/references/resourcecontracts-rehberi.md` · `../arthurlegal/references/karsilastirmali-hukuk-rehberi.md`
 
 ---

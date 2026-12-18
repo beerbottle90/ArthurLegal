@@ -74,7 +74,7 @@ Dallanma ve kayıt (`## Who we are` altında `**Practice setting:**` satırı):
 Yapılandırılmış ile **çalışan** bağlantıyı karıştırma.
 - **Arthur MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="6098", madde_no="115")`. Cevap geldiyse ✓.
 - **Sözleşme emsali** (yalnız petrol, gaz ve maden sözleşmeleri, ResourceContracts): Arthur'da araç yok; api.resourcecontracts.org web erişimi (`resourcecontracts-rehberi.md`), atıfa `(MCP kullanılmadı)`; kayıt gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://resourcecontracts.org/`. Ticari NDA/SaaS/tedarik kloz kıyası için uygun değildir.
-- **Yabancı ülke araçları** (`de_`, `fr_`, `it_`, `us_` …) ve ülke rehberlerindeki web erişimi yolları (İrlanda ve Alman kanun maddesi dahil) — yalnız yabancı hukuka tabi sözleşme varsa; önce `status`.
+- **Yabancı ülke araçları** (`de_`, `fr_`, `it_`, `ch_`, `at_`, `nl_`, `us_`) ve Alman kanun maddesi için web erişimi yolu — yalnız yabancı hukuka tabi sözleşme varsa; önce `status`.
 - **CLM (Ironclad vb.), e-imza (DocuSign vb.), belge deposu (Drive, SharePoint, Box), Slack** — deneyebiliyorsan dene; deneyemiyorsan ⚪. KEP için MCP yoktur; KEP adresi varsa `## House style`'a not et.
 
 Raporla: ✓ bağlı (denendi) · ⚪ yapılandırılmış, doğrulanmadı — MCP ayarlarından teyit edin · ✗ yok — [özellik] [manuel yönteme] düşer, nasıl bağlanır, sonra `--check-integrations`. "Hepsine gerek yok; çekirdek özellikler dosya erişimiyle çalışır." Arthur MCP ✗ ise: "Her madde ve karar atfı 'doğrulanmadı' işaretlenir ve UYARI satırı taşır."
@@ -142,11 +142,11 @@ Yoksa her kategori için **standart duruş / kabul edilebilir geri çekilme / as
 **YZ/ML eğitim hakları** (`## AI/ML training rights` — yedi boyut, her biri ayrı yazılır; "her şeye hayır" geçerli ama yedi ayrı "hayır" olarak):
 1. Açık eğitim izni — kesin hayır / dar tanımlıysa kabul / önemsiz?
 2. Gizlilik politikasına atıfla örtülü izin — politika tek taraflı değişebiliyorsa red / kabul?
-3. Anonimleştirme standardı — KVKK tanımı (başka verilerle eşleştirilerek dahi kişiyle ilişkilendirilemeyecek hâle getirme, m. 3/1-b) ya da adı konmuş bir standart şart mı; tanımsız "anonim" yeterli mi? AB verisi varsa: GDPR (CELEX `32016R0679`) gerekçe 26, CELLAR üç adımıyla (`eurlex-cellar-rehberi.md`).
+3. Anonimleştirme standardı — KVKK tanımı (başka verilerle eşleştirilerek dahi kişiyle ilişkilendirilemeyecek hâle getirme, m. 3/1-b) ya da adı konmuş bir standart şart mı; tanımsız "anonim" yeterli mi? AB verisi varsa: GDPR (CELEX `32016R0679`) gerekçe 26; Arthur AB metnini getirmez, metni kullanıcıdan iste.
 4. Rakip kirlenmesi — tedarikçi rakiplerinize de hizmet veriyorsa yalıtım taahhüdü?
 5. Opt-out kapsamı ve kalıcılığı — tüm YZ kullanımlarını kapsayan, yenileme ve şart güncellemesinden sonra da süren opt-out?
 6. Çıktıların sahipliği — müşteride mi; tedarikçinin çıktıları eğitim örneği olarak tutması?
-7. Düzenleyici zincir — AB YZ Tüzüğü (CELEX `32024R1689`, CELLAR üç adımı, `eurlex-cellar-rehberi.md`) ve Türkiye'de yürürlükteki düzenleme (`tr_mevzuat_ara(query="yapay zeka", search_in="fulltext")`) bakımından tedarikçiden bildirim istenir mi?
+7. Düzenleyici zincir — AB YZ Tüzüğü (CELEX `32024R1689`; Arthur AB metnini getirmez, metin kullanıcıdan) ve Türkiye'de yürürlükteki düzenleme (`tr_mevzuat_ara(query="yapay zeka", search_in="fulltext")`) bakımından tedarikçiden bildirim istenir mi?
 
 **Vazgeçilmez tek şart** (`#### The one thing`): "Bir sözleşmede tek bir sorun olsa ve sırf o yüzden imzalamasanız, o ne?"
 
@@ -284,10 +284,9 @@ Sıcak, meraklı, ödevini yapmış yeni bir meslektaş gibi; form gibi değil. 
 
 | Ihtiyac | Kaynak skill |
 |---|---|
-| governing law = Azerbaycan hukuku ise akt lafzi + **yururluk statusu** (`Quvvededir`/`Legv olunmus`) — statusuz akt dayanak yapilmaz | ``legal-research-az-mevzuat` iş akışı (`arthurlegal-arastirma-ve-atif` becerisi, `../arthurlegal-arastirma-ve-atif/references/legal-research-az-mevzuat.md`)` |
 | kloz benchmark, yalniz petrol, gaz ve maden sozlesmelerinde (PSA/JOA, imtiyaz) — bir sartin piyasa/agresif/muhafazakar oldugunu imzali emsallerle olc (tahkim, uygulanacak hukuk, sorumluluk tavani); ticari NDA/SaaS/tedarik klozu icin emsal tabani degildir | ``legal-research-sozlesme-emsali` iş akışı (`arthurlegal-arastirma-ve-atif` becerisi, `../arthurlegal-arastirma-ve-atif/references/legal-research-sozlesme-emsali.md`)` |
 | sinir-otesi kavramlarda (mucbir sebep, uyarlama, stabilizasyon) karsilastirmali ogreti — **ikincil**, redline gerekcesi olamaz | ``legal-research-karsilastirmali-doktrin` iş akışı (`arthurlegal-arastirma-ve-atif` becerisi, `../arthurlegal-arastirma-ve-atif/references/legal-research-karsilastirmali-doktrin.md`)` |
 
-Rehberler: `../arthurlegal/references/eqanun-mcp-rehberi.md` · `../arthurlegal/references/lex-scholar-rehberi.md` · `../arthurlegal/references/resourcecontracts-rehberi.md` · `../arthurlegal/references/karsilastirmali-hukuk-rehberi.md`
+Rehberler: `../arthurlegal/references/lex-scholar-rehberi.md` · `../arthurlegal/references/resourcecontracts-rehberi.md` · `../arthurlegal/references/karsilastirmali-hukuk-rehberi.md`
 
 ---

@@ -39,7 +39,7 @@ API'leri sarar. Kaynakları:
 [`resourcecontracts-api`](https://github.com/beerbottle90/arthurlegal-mcp/tree/master/resourcecontracts-api)
 · [`de-eli-mcp`](https://github.com/matematicsolutions/de-eli-mcp).
 
-- **e-qanun** (Arthur'da aracı yok; e-qanun.az WebFetch): upstream `api.e-qanun.az`, Azerbaycan Cumhuriyeti **Adalet
+- **e-qanun** (Arthur'da aracı ve rehberi yok, 17.12.2026): upstream `api.e-qanun.az`, Azerbaycan Cumhuriyeti **Adalet
   Bakanlığı** (Ədliyyə Nazirliyi) resmî mevzuat veritabanı. Hükümet portalı,
   kamu erişimine açık.
 

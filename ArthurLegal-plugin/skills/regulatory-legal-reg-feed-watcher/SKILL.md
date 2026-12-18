@@ -103,10 +103,9 @@ Genel kurallar:
    Tabloda olmayan kaynaklar (bugün TİHEK, TBB Disiplin Kurulu, RTÜK, Sayıştay Temyiz Kurulu, Reklam Kurulu, YSK, Kamu Görevlileri Etik Kurulu, HSK, AİHM Türkçe çevirileri, TBMM ve İBK dizini) ve parametreleri `tr_kurum_listesi`'ndedir; watchlist'te varsa aynı araçla, yalnız o kaynağın `search_params` alanıyla çekilir. Kaynağa özgü notlar ve adımlar: `/arthurlegal:administrative-legal-kurum-karari-arastirma`.
 4. **AYM norm denetimi** (watchlist'in dayandığı temel kanunlar için): `tr_aym_ara(kind="norm", query="6446 sayılı Elektrik Piyasası Kanunu")`. İptal kararları RG'de de yayımlanır; RG taramasında `query="Anayasa Mahkemesi"` ile yakalanır. İptal hükmü yayım tarihinde ya da AYM'nin belirlediği ileri tarihte yürürlükten kalkar (Anayasa m. 153/3); bu tarihi ayrıca yaz.
 5. **Yabancı yargı çevreleri** (yalnız watchlist'te varsa):
-   - AB: Arthur'da araç yok; tarihten sonraki elektrik piyasası düzenlemelerini EUR-Lex'te bul, metni CELLAR üç adımıyla çek (`eurlex-cellar-rehberi.md`)
-   - Birleşik Krallık: Arthur'da araç yok; legislation.gov.uk'te yıla göre yeni mevzuat, bir kanunun işlenmemiş değişiklikleri için maddenin `/data.xml` sayfası, WebFetch (`uk-legislation-rehberi.md`)
+   - AB, Birleşik Krallık, İrlanda: Arthur'da kaynak yok; tarama yapılamaz, UYARI satırı
    - Almanya: Arthur'da mevzuat aracı yok; izlenen kanunun maddesini gesetze-im-internet.de, bağlanmazsa dejure.org WebFetch ile çek (`germany-legislation-rehberi.md`); gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.gesetze-im-internet.de/`
-   - İrlanda: Arthur'da araç yok, irishstatutebook.ie WebFetch (`irlanda-hukuku-rehberi.md`); ABD `us_search_federal_register(query=..., date_from=...)`. Avusturya ve Hollanda için `at_search_legislation` ve `nl_search_legislation` (`at-ris-mcp-rehberi.md`, `nl-rechtspraak-mcp-rehberi.md`). Finlandiya, İspanya, Japonya, Azerbaycan ve Polonya için Arthur'da araç yok, WebFetch: `finlandiya-hukuku-rehberi.md`, `ispanya-hukuku-rehberi.md`, `japan-legislation-rehberi.md`, `azerbaycan-hukuk-rehberi.md`, `polonya-hukuku-rehberi.md`; tarama yapılamazsa UYARI satırı yaz.
+   - ABD `us_search_federal_register(query=..., date_from=...)`. Avusturya ve Hollanda için `at_search_legislation` ve `nl_search_legislation` (`at-ris-mcp-rehberi.md`, `nl-rechtspraak-mcp-rehberi.md`). Tarama yapılamazsa UYARI satırı yaz.
    - Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 6. **Araç dışı kaynaklar.** KİK, TÜRKPATENT ve İSTAÇ Arthur'da yoktur (resmî uçları cevap vermiyor); bunlar için araç önerme, sonuç uydurma. KAP bildirimleri, kurumların taslak duyuruları, MASAK, KGK ve bakanlık duyuruları da araçlarda yoktur. Profilde sayfa adresi tanımlıysa (ajanda WebFetch ile) oku ve `[kurum sitesi]` etiketi koy; tanımlı değilse kullanıcının manuel girişine bırak. Yaptırım listeleri (OFAC, AB, Birleşik Krallık) için `source-catalog.md`.
 
@@ -119,7 +118,7 @@ Bağlıysa Thomson Reuters Regulatory Intelligence (son kontrolden bu yana, watc
 
 Daha düşük güvenilirlikteki kaynağı kabul etme kararı avukatındır.
 
-**Kaynak etiketi.** Her kaleme nereden geldiğini yaz. Araçtan gelen kalem: `[Arthur TR — <araç> — GG.AA.YYYY]` (ör. `[Arthur TR — tr_resmi_gazete_tara — 26.10.2026]`, `[Arthur TR — tr_kurum_karari_ara:epdk — 26.10.2026]`); yabancı araçta önek değişir (`[Arthur IT — it_search_acts — …]`); WebFetch ile gelen kalemde rehberin atıf kalıbı (ör. `[EUR-Lex Cellar — CELEX:… — çekim: GG.AA.YYYY]`). Diğerleri: `[TR Regulatory Intelligence]`, `[kurum sitesi]`, `[web araması — doğrula]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`. `doğrula` etiketli kalemlerin uydurma riski daha yüksektir; önce onlar kontrol edilir. Etiketleri silme ya da birleştirme.
+**Kaynak etiketi.** Her kaleme nereden geldiğini yaz. Araçtan gelen kalem: `[Arthur TR — <araç> — GG.AA.YYYY]` (ör. `[Arthur TR — tr_resmi_gazete_tara — 26.10.2026]`, `[Arthur TR — tr_kurum_karari_ara:epdk — 26.10.2026]`); yabancı araçta önek değişir (`[Arthur IT — it_search_acts — …]`); WebFetch ile gelen kalemde rehberin atıf kalıbı (ör. `[DE Gesetz — § … — GG.AA.YYYY]`). Diğerleri: `[TR Regulatory Intelligence]`, `[kurum sitesi]`, `[web araması — doğrula]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`. `doğrula` etiketli kalemlerin uydurma riski daha yüksektir; önce onlar kontrol edilir. Etiketleri silme ya da birleştirme.
 
 **İkincil kaynak.** Büro bültenleri, meslek kuruluşu ve dernek duyuruları, haber siteleri, Lexology ve benzeri yorumcular birincil kaynak değildir. Bunlardan gelen kaleme ayrıca `[ikincil kaynak]` etiketi koy ve şu notu ekle: "→ Birincil kaynağa git: RG fihristi ya da ilgili kurumun kararı; bulunmadan güvenme." İkincil kaynağa dayanan kalemi tek başına Always material yapma; birincil kaynak bulunana kadar bir kademe aşağıda tut.
 
@@ -272,9 +271,8 @@ Profildeki `## Outputs` karar ağacıyla bitir. Seçenekleri bu çıktıya uyarl
 
 | Ihtiyac | Kaynak skill |
 |---|---|
-| AZ duzenleyici degisiklik takibi — akt statusu degistiyse (`Legv olunmus`) ardil akti bul | `/arthurlegal:legal-research-az-mevzuat` |
 | karsilastirmali regulasyon literaturu — **ikincil**, mevzuat yerine gecmez | `/arthurlegal:legal-research-karsilastirmali-doktrin` |
 
-Rehberler: `${CLAUDE_PLUGIN_ROOT}/references/eqanun-mcp-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/lex-scholar-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/resourcecontracts-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/karsilastirmali-hukuk-rehberi.md`
+Rehberler: `${CLAUDE_PLUGIN_ROOT}/references/lex-scholar-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/resourcecontracts-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/karsilastirmali-hukuk-rehberi.md`
 
 ---

@@ -106,7 +106,6 @@ knowledge/references/karsilastirmali-hukuk-rehberi.md
 
 **Source-layer MCP guides (v1.4.0 — Arthur MCP, Step 4):**
 ```
-knowledge/references/eqanun-mcp-rehberi.md          <- AZ legislation (PRIMARY)
 knowledge/references/lex-scholar-rehberi.md         <- legal scholarship + DergiPark (SECONDARY)
 knowledge/references/resourcecontracts-rehberi.md   <- signed PSA/JOA precedent (BENCHMARK)
 ```
@@ -130,19 +129,12 @@ knowledge/references/seveso-buyuk-kaza-rehberi.md ← Major industrial accidents
 
 **International jurisdictions (select based on client portfolio):**
 ```
-knowledge/references/uk-legislation-rehberi.md
 knowledge/references/us-legislation-rehberi.md
 knowledge/references/courtlistener-rehberi.md
-knowledge/references/eu-legislation-rehberi.md
 knowledge/references/germany-legislation-rehberi.md
 knowledge/references/france-legislation-rehberi.md
 knowledge/references/italy-legislation-rehberi.md
-knowledge/references/japan-legislation-rehberi.md
 knowledge/references/switzerland-caselaw-rehberi.md
-knowledge/references/azerbaycan-hukuk-rehberi.md
-knowledge/references/cin-hukuku-rehberi.md
-knowledge/references/sirbistan-hukuku-rehberi.md
-knowledge/references/russia-legislation-rehberi.md  ← KYC / sanctions only
 knowledge/references/karsilastirmali-hukuk-rehberi.md
 ```
 
@@ -175,14 +167,13 @@ see `knowledge/references/tapu-kadastro-rehberi.md`.
 | `at_` | 🇦🇹 Austria: RIS legislation (version in force today, official provision text) and OGH, VwGH, VfGH case law (5 tools) |
 | `nl_` | 🇳🇱 Netherlands: wetten.overheid.nl legislation text search and official article text, rechtspraak.nl case law (4 tools) |
 | `echr_` | ECtHR: search and full text of original HUDOC judgments (2 tools) |
-| none | 🇮🇪 Ireland: no Arthur tool; irishstatutebook.ie by WebFetch (`irlanda-hukuku-rehberi.md`) |
 | `de_` | 🇩🇪 Germany: federal court case law (BVerfG/BGH/BAG/BFH/BVerwG; NeuRIS, `de_case_search`), state courts (`de_oldp_*`); no Arthur tool for Bundestag papers or statutes: gesetze-im-internet.de, with dejure.org as the fallback, by WebFetch (`germany-legislation-rehberi.md`) |
 | none | 🌍 Legal scholarship: no Arthur tool; DOAJ, Crossref, OpenAlex by WebFetch (`lex-scholar-rehberi.md`) |
 | none | 🌍 Signed PSA/JOA contract precedent: no Arthur tool; api.resourcecontracts.org by WebFetch (`resourcecontracts-rehberi.md`) |
 | none | 🌍 Legal-entity identity and group structure (LEI): no Arthur tool; api.gleif.org by WebFetch (`gleif-rehberi.md`) |
 | `tkgm_` | 🇹🇷 Land registry and cadastre — live parcels from TKGM Parsel Sorgu (block/parcel, coordinates, place names), parcel report, scaled sketch, legal-basis bridge; at most 30 requests a minute, one consent card per chat |
 
-Finland, Spain, Japan, Azerbaijan, Poland, the UK and the EU/CJEU have no Arthur tool: their official sources are reached by WebFetch, as each country guide describes.
+The EU, the UK and other countries have no Arthur source (17.12.2026): the user supplies the text, and without it the answer carries the UYARI line.
 
 > ⚠️ **Prefixes are mandatory.** The same tool name can exist for more than one country
 > across the underlying servers; call tools by their prefixed names: `tr_ictihat_ara`, `de_case_search`.
@@ -248,11 +239,9 @@ Add these where your client portfolio touches the jurisdiction.
 > `fedlex.admin.ch` pages return no text to WebFetch, so if the tool does not answer, the UYARI line is written. See `switzerland-caselaw-rehberi.md`.
 
 **Jurisdictions needing no connector** (automatic via WebFetch / direct API):
-🇬🇧 UK · 🇺🇸 US legislation (GovInfo — free API key) · 🇪🇺 EU/CJEU/ECHR · 🇩🇪 DE ·
-🇫🇷 FR · 🇮🇹 IT · 🇯🇵 JP · 🇷🇺 RU *(sanctions / KYC only)* · 🇨🇳 CN · 🇷🇸 RS ·
-🇦🇿 AZ *(case law / English sources; legislation by e-qanun.az WebFetch, in-force status not verified)*
+🇺🇸 US legislation (GovInfo — free API key) · ECHR · 🇩🇪 DE · 🇫🇷 FR · 🇮🇹 IT
 
-UK, EU/CJEU and Japanese legislation have no Arthur tool: they come by WebFetch from legislation.gov.uk, CELLAR and e-Gov. Germany has `de_` tools for case law (Step 4); statute text comes from gesetze-im-internet.de, with dejure.org as the fallback.
+The EU, the UK and other countries have no Arthur source (17.12.2026): the user supplies the text, and without it the answer carries the UYARI line. Germany has `de_` tools for case law (Step 4); statute text comes from gesetze-im-internet.de, with dejure.org as the fallback.
 
 ---
 

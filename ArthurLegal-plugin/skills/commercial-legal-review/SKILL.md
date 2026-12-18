@@ -65,7 +65,7 @@ Gelen sözleşmeyi `~/.claude/plugins/config/claude-for-legal/commercial-legal/C
    - İzlenen değişikliklerle redline .docx
    - [CLM] kaydı (bağlıysa)
    - Otomatik yenileme bulunduysa yenileme kaydı → `/arthurlegal:commercial-legal-renewal-tracker`
-   - Yabancı hukuk, yabancı yargı yeri ya da asimetrik yetki/tahkim → `/arthurlegal:commercial-legal-governing-law-review` (yabancı kural ülke rehberindeki yolla çekilir: İngiltere legislation.gov.uk WebFetch, Almanya gesetze-im-internet.de ya da dejure.org, AB CELLAR üç adımı; listede olmayan ülke için "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al")
+   - Yabancı hukuk, yabancı yargı yeri ya da asimetrik yetki/tahkim → `/arthurlegal:commercial-legal-governing-law-review` (yabancı kural ülke rehberindeki yolla çekilir: Almanya gesetze-im-internet.de ya da dejure.org, öteki ülkeler için Arthur önekli araçları; listede olmayan ülke için "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al")
    - Damga vergisi sorusu → `/tax-legal` skill'leri (oran ve tutar bu eklentide yazılmaz)
 
 ## confirm_routing ayarı
@@ -123,10 +123,9 @@ Atıf etiketi: `[Arthur TR — 6102 m. X — GG.AA.YYYY]`; ezberden gelen için 
 
 | Ihtiyac | Kaynak skill |
 |---|---|
-| governing law = Azerbaycan hukuku ise akt lafzi + **yururluk statusu** (`Quvvededir`/`Legv olunmus`) — statusuz akt dayanak yapilmaz | `/arthurlegal:legal-research-az-mevzuat` |
 | kloz benchmark, yalniz petrol, gaz ve maden sozlesmelerinde (PSA/JOA, imtiyaz) — bir sartin piyasa/agresif/muhafazakar oldugunu imzali emsallerle olc (tahkim, uygulanacak hukuk, sorumluluk tavani); ticari NDA/SaaS/tedarik klozu icin emsal tabani degildir | `/arthurlegal:legal-research-sozlesme-emsali` |
 | sinir-otesi kavramlarda (mucbir sebep, uyarlama, stabilizasyon) karsilastirmali ogreti — **ikincil**, redline gerekcesi olamaz | `/arthurlegal:legal-research-karsilastirmali-doktrin` |
 
-Rehberler: `${CLAUDE_PLUGIN_ROOT}/references/eqanun-mcp-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/lex-scholar-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/resourcecontracts-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/karsilastirmali-hukuk-rehberi.md`
+Rehberler: `${CLAUDE_PLUGIN_ROOT}/references/lex-scholar-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/resourcecontracts-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/karsilastirmali-hukuk-rehberi.md`
 
 ---

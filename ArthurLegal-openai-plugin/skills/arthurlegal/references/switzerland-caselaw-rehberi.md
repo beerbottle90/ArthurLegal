@@ -74,7 +74,7 @@ Kapsam:
 2. **İsviçre *mevzuatı*** için birincil yol `ch_get_article`'dır (bölüm 0); ek kaynak fedlex-connector MCP (bölüm 2a).
    Fedlex `eli/cc` sayfaları web erişimi'te içerik vermez (bölüm 2 erişim notu).
 3. **AB-türevli İsviçre uygulaması** için EUR-Lex karşılaştırması yapılabilir
-   (`eurlex-cellar-rehberi.md`).
+   (Arthur AB metnini getirmez; metin kullanıcıdan).
 4. ⚠️ **BGE/BGer atıfını asla elle kurma.** R1 kuralı: atıf dizesi yalnızca `cite` aracının
    döndürdüğü `citation_string` (`citation_string_de` / `_fr` / `_it`) alanından birebir kopyalanır. Connector yokken
    "muhtemelen BGE 4A_..." tarzı tahmin **yasaktır**.

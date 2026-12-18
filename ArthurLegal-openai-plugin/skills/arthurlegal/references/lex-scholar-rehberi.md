@@ -69,7 +69,6 @@ Künyeyi yanıttaki alanlardan **birebir** kur:
 |---|---|
 | TR mevzuat ve içtihat | `mevzuat-mcp-rehberi.md`, `yargi-mcp-rehberi.md` (BİRİNCİL) |
 | Karşılaştırmalı hukuk sırası | `karsilastirmali-hukuk-rehberi.md` |
-| AZ mevzuatı | `azerbaycan-hukuk-rehberi.md` (e-qanun.az web erişimi, statü doğrulanmaz) |
 | İmzalı sözleşme emsali (PSA, JOA) | `resourcecontracts-rehberi.md` (web erişimi) |
 | İsviçre içtihadı ve doktrini | `switzerland-caselaw-rehberi.md` (OpenCaseLaw.ch) |
 | ABD içtihadı | `courtlistener-rehberi.md` |

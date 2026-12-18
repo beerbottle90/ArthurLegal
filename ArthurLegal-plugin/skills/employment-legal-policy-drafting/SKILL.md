@@ -47,7 +47,7 @@ Konunun çıpa maddelerini `tr_mevzuat_madde_getir` ile çek; aşağıdaki tablo
 
 Konunun mevzuatta özel karşılığı yoksa (ör. kıyafet kuralı) yalnız TBK m. 399 ölçülülük ve KVKK boyutunu kontrol et, bu adımı kısa geç.
 
-Ayak izinde Türkiye dışı ülke varsa her biri için ayrı ek gerekip gerekmediğine bak; kural ezberden yazılmaz: AB iş-yaşam dengesi düzenlemesi, CELEX numarasını EUR-Lex'te doğrula, metin CELLAR üç adımı (`eurlex-cellar-rehberi.md`); İngiltere legislation.gov.uk WebFetch (`uk-legislation-rehberi.md`); Almanya gesetze-im-internet.de, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`); Hollanda `nl_search_legislation` ve `nl_get_provision` (`nl-rechtspraak-mcp-rehberi.md`); Azerbaycan Əmək Məcəlləsi, e-qanun.az WebFetch (`azerbaycan-hukuk-rehberi.md`; statü doğrulanmaz). Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+Ayak izinde Türkiye dışı ülke varsa her biri için ayrı ek gerekip gerekmediğine bak; kural ezberden yazılmaz: Almanya gesetze-im-internet.de, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`); Hollanda `nl_search_legislation` ve `nl_get_provision` (`nl-rechtspraak-mcp-rehberi.md`). AB, Birleşik Krallık ve listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
 ### 3. Çekirdek politikayı yaz
 
@@ -150,8 +150,7 @@ Politika onaylanınca `/arthurlegal:employment-legal-handbook-updates` mevcut el
 
 | Ihtiyac | Kaynak skill |
 |---|---|
-| Azerbaycan'da istihdam edilen personel — Emek Mecellesi, akt + statu | `/arthurlegal:legal-research-az-mevzuat` |
 
-Rehberler: `${CLAUDE_PLUGIN_ROOT}/references/eqanun-mcp-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/lex-scholar-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/resourcecontracts-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/karsilastirmali-hukuk-rehberi.md`
+Rehberler: `${CLAUDE_PLUGIN_ROOT}/references/lex-scholar-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/resourcecontracts-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/karsilastirmali-hukuk-rehberi.md`
 
 ---

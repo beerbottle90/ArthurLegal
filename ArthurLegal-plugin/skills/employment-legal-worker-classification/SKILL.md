@@ -138,7 +138,7 @@ Türkiye'de sık görülen 🔴 kalıplar: eski işçinin "danışman" ya da alt
 
 ### 5. Yurt dışında yapılacak iş
 
-Uygulanacak hukuk MÖHUK 5718 m. 27. Yabancı ülkenin ölçütü ezberden yazılmaz: AB platform çalışması düzenlemesi: CELEX numarasını EUR-Lex'te doğrula, metin CELLAR üç adımı (`eurlex-cellar-rehberi.md`); Hollanda `nl_search_legislation` ve `nl_get_provision` (`nl-rechtspraak-mcp-rehberi.md`); İngiltere legislation.gov.uk WebFetch (`uk-legislation-rehberi.md`); Almanya gesetze-im-internet.de, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`); Azerbaycan Əmək Məcəlləsi, e-qanun.az WebFetch (`azerbaycan-hukuk-rehberi.md`; statü doğrulanmaz). Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+Uygulanacak hukuk MÖHUK 5718 m. 27. Yabancı ülkenin ölçütü ezberden yazılmaz: Hollanda `nl_search_legislation` ve `nl_get_provision` (`nl-rechtspraak-mcp-rehberi.md`); Almanya gesetze-im-internet.de, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`). AB, Birleşik Krallık ve listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
 ### 6. Arthur MCP (`tr_`)
 
@@ -220,8 +220,7 @@ Profilin `## Outputs` bölümündeki sonraki adımlar karar ağacıyla bitir; se
 
 | Ihtiyac | Kaynak skill |
 |---|---|
-| Azerbaycan'da istihdam edilen personel — Emek Mecellesi, akt + statu | `/arthurlegal:legal-research-az-mevzuat` |
 
-Rehberler: `${CLAUDE_PLUGIN_ROOT}/references/eqanun-mcp-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/lex-scholar-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/resourcecontracts-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/karsilastirmali-hukuk-rehberi.md`
+Rehberler: `${CLAUDE_PLUGIN_ROOT}/references/lex-scholar-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/resourcecontracts-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/karsilastirmali-hukuk-rehberi.md`
 
 ---

@@ -38,7 +38,7 @@
 | mutalaanin akademik dayanagi — Turk ve karsilastirmali ogreti; **hakemlilik uc durumlu** (`true`/`false`/`null`), ABD law review'lari ogrenci editorludur ve hakemli sayilmaz | `/legal-research:karsilastirmali-doktrin` |
 | sozlesmesel bir teknik meselede imzali emsal kloz metni | `/legal-research:sozlesme-emsali` |
 
-Rehberler: `references/eqanun-mcp-rehberi.md` · `references/lex-scholar-rehberi.md` · `references/resourcecontracts-rehberi.md` · `references/karsilastirmali-hukuk-rehberi.md`
+Rehberler: `references/lex-scholar-rehberi.md` · `references/resourcecontracts-rehberi.md` · `references/karsilastirmali-hukuk-rehberi.md`
 
 ---
 

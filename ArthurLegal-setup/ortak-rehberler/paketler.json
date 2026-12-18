@@ -107,17 +107,9 @@
     "CLCO": {
       "hukuk-burosu": "[CLCO]",
       "kurumsal": "[CLCO ADI]"
-    },
-    "MUVEKKIL": {
-      "hukuk-burosu": "Müvekkil",
-      "kurumsal": "[ŞİRKET ADI]"
     }
   },
   "rehberler": {
-    "MCP-ROADMAP.md": [
-      "hukuk-burosu",
-      "kurumsal"
-    ],
     "abd-atif-dogrulama-rehberi.md": [
       "hukuk-burosu",
       "kurumsal"
@@ -130,26 +122,10 @@
       "hukuk-burosu",
       "kurumsal"
     ],
-    "azerbaycan-hukuk-rehberi.md": [
-      "hukuk-burosu",
-      "kurumsal"
-    ],
-    "bae-hukuku-rehberi.md": [
-      "hukuk-burosu",
-      "kurumsal"
-    ],
     "ced-rehberi.md": [
       "hukuk-burosu",
       "kurumsal",
       "profesyonel"
-    ],
-    "cek-hukuku-rehberi.md": [
-      "hukuk-burosu",
-      "kurumsal"
-    ],
-    "cin-hukuku-rehberi.md": [
-      "hukuk-burosu",
-      "kurumsal"
     ],
     "courtlistener-rehberi.md": [
       "hukuk-burosu",
@@ -172,35 +148,10 @@
       "hukuk-burosu",
       "kurumsal"
     ],
-    "eqanun-mcp-rehberi.md": [
-      "hukuk-burosu",
-      "kurumsal"
-    ],
-    "es-boe-mcp-rehberi.md": [
-      "hukuk-burosu",
-      "kurumsal"
-    ],
-    "eu-legislation-rehberi.md": [
-      "hukuk-burosu",
-      "kurumsal",
-      "akademisyen"
-    ],
-    "eurlex-cellar-rehberi.md": [
-      "hukuk-burosu",
-      "kurumsal"
-    ],
     "excel-output.md": [
       "hukuk-burosu",
       "kurumsal",
       "profesyonel"
-    ],
-    "fi-finlex-mcp-rehberi.md": [
-      "hukuk-burosu",
-      "kurumsal"
-    ],
-    "finlandiya-hukuku-rehberi.md": [
-      "hukuk-burosu",
-      "kurumsal"
     ],
     "france-dila-rehberi.md": [
       "hukuk-burosu",
@@ -227,10 +178,6 @@
       "hukuk-burosu",
       "kurumsal"
     ],
-    "gurcistan-hukuku-rehberi.md": [
-      "hukuk-burosu",
-      "kurumsal"
-    ],
     "halka-acik-istirak-kap-rehberi.md": [
       "hukuk-burosu",
       "kurumsal"
@@ -248,23 +195,7 @@
       "kurumsal",
       "profesyonel"
     ],
-    "ie-statutebook-mcp-rehberi.md": [
-      "hukuk-burosu",
-      "kurumsal"
-    ],
-    "irlanda-hukuku-rehberi.md": [
-      "hukuk-burosu",
-      "kurumsal"
-    ],
     "isg-dava-rehberi.md": [
-      "hukuk-burosu",
-      "kurumsal"
-    ],
-    "ispanya-hukuku-rehberi.md": [
-      "hukuk-burosu",
-      "kurumsal"
-    ],
-    "israil-hukuku-rehberi.md": [
       "hukuk-burosu",
       "kurumsal"
     ],
@@ -281,14 +212,6 @@
       "kurumsal"
     ],
     "iyuk-rehberi.md": [
-      "hukuk-burosu",
-      "kurumsal"
-    ],
-    "japan-egov-api-rehberi.md": [
-      "hukuk-burosu",
-      "kurumsal"
-    ],
-    "japan-legislation-rehberi.md": [
       "hukuk-burosu",
       "kurumsal"
     ],
@@ -326,10 +249,6 @@
       "hukuk-burosu",
       "kurumsal"
     ],
-    "orta-asya-hukuku-rehberi.md": [
-      "hukuk-burosu",
-      "kurumsal"
-    ],
     "oss-source-catalog.json": [
       "hukuk-burosu",
       "kurumsal"
@@ -342,14 +261,6 @@
       "hukuk-burosu",
       "kurumsal",
       "profesyonel"
-    ],
-    "pl-sejm-mcp-rehberi.md": [
-      "hukuk-burosu",
-      "kurumsal"
-    ],
-    "polonya-hukuku-rehberi.md": [
-      "hukuk-burosu",
-      "kurumsal"
     ],
     "redline-konvansiyonlari-rehberi.md": [
       "hukuk-burosu",
@@ -368,22 +279,10 @@
       "hukuk-burosu",
       "kurumsal"
     ],
-    "romanya-hukuku-rehberi.md": [
-      "hukuk-burosu",
-      "kurumsal"
-    ],
-    "russia-legislation-rehberi.md": [
-      "hukuk-burosu",
-      "kurumsal"
-    ],
     "seveso-buyuk-kaza-rehberi.md": [
       "hukuk-burosu",
       "kurumsal",
       "profesyonel"
-    ],
-    "sirbistan-hukuku-rehberi.md": [
-      "hukuk-burosu",
-      "kurumsal"
     ],
     "smk-rehberi.md": [
       "hukuk-burosu",
@@ -423,19 +322,6 @@
       "hukuk-burosu",
       "kurumsal"
     ],
-    "uk-legislation-mcp-rehberi.md": [
-      "hukuk-burosu",
-      "kurumsal"
-    ],
-    "uk-legislation-rehberi.md": [
-      "hukuk-burosu",
-      "kurumsal",
-      "akademisyen"
-    ],
-    "ukrayna-hukuku-rehberi.md": [
-      "hukuk-burosu",
-      "kurumsal"
-    ],
     "us-legislation-rehberi.md": [
       "hukuk-burosu",
       "kurumsal"
@@ -460,10 +346,6 @@
       "akademisyen",
       "profesyonel",
       "bireysel"
-    ],
-    "yunanistan-hukuku-rehberi.md": [
-      "hukuk-burosu",
-      "kurumsal"
     ]
   }
 }

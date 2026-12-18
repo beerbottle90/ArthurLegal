@@ -5,7 +5,7 @@
 Çok yargı çevreli (multi-jurisdiction) 12-eklenti kurumsal hukuk asistanı.
 Claude.ai Projects üzerinde çalışır.
 
-**İçerik:** 12 birleşik skill dosyası · 84 referans (yargı çevresi rehberleri, tapu-kadastro dâhil) · 7 ajan · company-profile şablonu
+**İçerik:** 12 birleşik skill dosyası · 56 referans (yargı çevresi rehberleri, tapu-kadastro dâhil) · 7 ajan · company-profile şablonu
 **MCP connector:** 5'e kadar: **Arthur** (tek uçta Türkiye dâhil sekiz ülke ve AİHM + tapu-kadastro) · **CourtListener** · OpenCaseLaw.ch, Fedlex ve TR Legal (isteğe bağlı)
 (Arthur dışındakiler isteğe bağlıdır)
 **Yerel gizlilik kapısı:** ArthurMask (isteğe bağlı, önerilir; Windows 10/11 64 bit + Claude Desktop, Adım 5)
@@ -87,14 +87,13 @@ Tek uç. Türkiye `tr_`, tapu-kadastro `tkgm_` önekiyle bu connector'ın içind
 | `at_` | 🇦🇹 Avusturya: RIS mevzuatı (bugün yürürlükteki sürüm, resmî madde metni) ve OGH, VwGH, VfGH içtihadı (5 araç) |
 | `nl_` | 🇳🇱 Hollanda: wetten.overheid.nl mevzuat metni araması ve resmî madde metni, rechtspraak.nl içtihadı (4 araç) |
 | `echr_` | AİHM: HUDOC özgün kararlarında arama ve tam metin (2 araç) |
-| yok | 🇮🇪 İrlanda: Arthur'da araç yok; irishstatutebook.ie WebFetch (`irlanda-hukuku-rehberi.md`) |
 | `de_` | 🇩🇪 Almanya: federal mahkeme içtihadı (BVerfG/BGH/BAG/BFH/BVerwG; NeuRIS, `de_case_search`), eyalet mahkemeleri (`de_oldp_*`); Bundestag belgeleri ve kanun maddesi için Arthur'da araç yok: gesetze-im-internet.de, bağlanmazsa dejure.org WebFetch (`germany-legislation-rehberi.md`) |
 | yok | 🌍 Hukuk doktrini: Arthur'da araç yok; DOAJ, Crossref, OpenAlex WebFetch (`lex-scholar-rehberi.md`) |
 | yok | 🌍 İmzalı PSA/JOA sözleşme emsali: Arthur'da araç yok; api.resourcecontracts.org WebFetch (`resourcecontracts-rehberi.md`) |
 | yok | 🌍 Tüzel kişi kimliği ve grup yapısı (LEI): Arthur'da araç yok; api.gleif.org WebFetch (`gleif-rehberi.md`) |
 | `tkgm_` | 🇹🇷 Tapu-kadastro — TKGM Parsel Sorgu'dan canlı parsel (ada/parsel, koordinat, yer adı), parsel raporu, ölçekli kroki, dayanak köprüsü; dakikada en çok 30 istek, sohbet başına onay kartı |
 
-Finlandiya, İspanya, Japonya, Azerbaycan, Polonya, Birleşik Krallık ve AB/CJEU için Arthur'da araç yok: resmî kaynaktan WebFetch, yolu `knowledge/references/` altındaki ülke rehberinde.
+AB, Birleşik Krallık ve öteki ülkeler için Arthur'da kaynak yok (17.12.2026): metni kullanıcı verir, gelmezse UYARI satırı yazılır.
 
 > ⚠️ **Önek zorunlu.** Alttaki sunucularda aynı araç adı birden çok ülkede olabilir. Önek,
 > bir ülkenin sorusunun başka ülkenin kaynağıyla cevaplanmasını engeller.
@@ -189,19 +188,12 @@ Aşağıdakiler WebFetch veya doğrudan API ile otomatik çalışır:
 
 | Yargı | Auth | Rehber |
 |---|---|---|
-| 🇬🇧 UK | Yok | `uk-legislation-rehberi.md` |
 | 🇺🇸 US Mevzuat (GovInfo) | Ücretsiz API key | `us-legislation-rehberi.md` |
-| 🇪🇺 AB/EU + CJEU + ECHR | Yok | `eu-legislation-rehberi.md` |
 | 🇩🇪 Almanya | Yok | `germany-legislation-rehberi.md` |
 | 🇫🇷 Fransa | Yok | `france-legislation-rehberi.md` |
 | 🇮🇹 İtalya | Yok | `italy-legislation-rehberi.md` |
-| 🇯🇵 Japonya | Yok | `japan-legislation-rehberi.md` |
-| 🇷🇺 Rusya ⚠️ (yalnız yaptırım/KYC) | Yok | `russia-legislation-rehberi.md` |
-| 🇦🇿 Azerbaycan (içtihat/EN; mevzuat e-qanun.az WebFetch, statü doğrulanmaz) | Yok | `azerbaycan-hukuk-rehberi.md` |
-| 🇨🇳 Çin (HuggingFace/twang2218) | Yok | `cin-hukuku-rehberi.md` |
-| 🇷🇸 Sırbistan (paragraf.rs) | Yok | `sirbistan-hukuku-rehberi.md` |
 
-> 🇬🇧 UK, 🇪🇺 AB/CJEU ve 🇯🇵 Japonya mevzuatı için Arthur'da araç yok: legislation.gov.uk, CELLAR ve e-Gov'dan WebFetch. 🇩🇪 Almanya'da içtihat için `de_` araçları (Adım 4) var; kanun maddesi gesetze-im-internet.de'den, bağlanmazsa dejure.org'dan gelir.
+> AB, Birleşik Krallık ve öteki ülkeler için Arthur'da kaynak yok (17.12.2026): metni kullanıcı verir, gelmezse UYARI satırı yazılır. 🇩🇪 Almanya'da içtihat için `de_` araçları (Adım 4) var; kanun maddesi gesetze-im-internet.de'den, bağlanmazsa dejure.org'dan gelir.
 >
 > 🇺🇸 **ABD içtihadı bu tabloda değildir** — CourtListener MCP connector'ı ile
 > gelir (Adım 4b-2). 🇨🇭 **İsviçre**, 🇦🇹 **Avusturya** ve 🇳🇱 **Hollanda** Arthur'un `ch_`, `at_` ve `nl_` araçlarıyla gelir (Adım 4); İsviçre için 4b-1 ve 4b-3 isteğe bağlı ektir.

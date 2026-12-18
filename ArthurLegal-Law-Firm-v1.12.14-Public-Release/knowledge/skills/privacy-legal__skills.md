@@ -129,7 +129,7 @@ Cevabı `## Who we are` altına `**Practice setting:**` olarak yaz.
 
 Yapılandırılmış ile **çalışan** bağlantı farklıdır.
 - **Arthur MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="6698", madde_no="10")` ve `tr_kurum_karari_ara(kurum="kvkk", params={"scan_pages": 1}, limit=3)`. Cevap geldiyse ✓.
-- **Yabancı ülke araçları** — yalnız ilgili kişileri ya da şirket grubu yurt dışındaysa: AB için CELLAR üç adımı (`eurlex-cellar-rehberi.md`), Birleşik Krallık için legislation.gov.uk WebFetch (`uk-legislation-rehberi.md`); Arthur'da bu iki ülkenin aracı yok.
+- **Yabancı ülke** — yalnız ilgili kişileri ya da şirket grubu yurt dışındaysa: AB ve Birleşik Krallık için Arthur'da kaynak yok; metni kullanıcıdan iste.
 - **Belge deposu (Google Drive, SharePoint, Box), Slack, zamanlanmış görev** — deneyebiliyorsan dene; deneyemiyorsan ⚪.
 
 Rapor:
@@ -172,9 +172,8 @@ Belge varsa önce iste (VERBİS kaydı ekran çıktısı, kişisel veri işleme 
 - **Diğer sektör** (sigorta, sermaye piyasası, e-ticaret): kuralı ezberden yazma; `tr_mevzuat_ara(query=..., search_in="fulltext")` ile ara, ilk konuda doğrula.
 
 **Yabancı rejimler** — "GDPR uygulanır mı?" diye varsayma; AB'de ilgili kişiniz, AB'de kuruluşunuz ya da AB'li müşteriye veri işleyenliğiniz var mı, sor.
-- **AB (GDPR):** CELEX 32016R0679; metni CELLAR üç adımı (`eurlex-cellar-rehberi.md`) ile çek, Arthur'da AB aracı yok. Madde numarasını ezberden verme; çekilemezse "UYARI: veri çekilemedi, teyidiniz gerekli: https://eur-lex.europa.eu/".
-- **Birleşik Krallık:** Data Protection Act 2018, legislation.gov.uk WebFetch, `ukpga/2018/12` (`uk-legislation-rehberi.md`); bölüm için aynı adresin `/section/{no}` sayfası.
-- **Almanya, İrlanda, Fransa, İtalya:** Fransa ve İtalya için önekli araçla ara (`fr_`, `it_`); Almanya ve İrlanda mevzuatı için Arthur'da araç yok, WebFetch: Almanya'da kanun maddesi için gesetze-im-internet.de, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`), İrlanda'da irishstatutebook.ie (`irlanda-hukuku-rehberi.md`). Avusturya ve Hollanda mevzuatı için `at_` ve `nl_` araçları (`at-ris-mcp-rehberi.md`, `nl-rechtspraak-mcp-rehberi.md`). Finlandiya, İspanya, Japonya, Azerbaycan ve Polonya mevzuatı için Arthur'da araç yok, WebFetch: `finlandiya-hukuku-rehberi.md`, `ispanya-hukuku-rehberi.md`, `japan-legislation-rehberi.md`, `azerbaycan-hukuk-rehberi.md`, `polonya-hukuku-rehberi.md`.
+- **AB (GDPR):** CELEX 32016R0679; Arthur AB metnini getirmez, metni kullanıcıdan iste. Madde numarasını ezberden verme; metin yoksa "UYARI: veri çekilemedi, teyidiniz gerekli: https://eur-lex.europa.eu/".
+- **Almanya, Fransa, İtalya, İrlanda:** Fransa ve İtalya için önekli araçla ara (`fr_`, `it_`); Alman mevzuatı için Arthur'da araç yok, WebFetch: kanun maddesi için gesetze-im-internet.de, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`). İrlanda için Arthur'da kaynak yok. Avusturya ve Hollanda mevzuatı için `at_` ve `nl_` araçları (`at-ris-mcp-rehberi.md`, `nl-rechtspraak-mcp-rehberi.md`).
 - **ABD ve listede olmayan ülkeler:** "Arthur'da bu ülkenin mevzuat kaynağı yok; yerel hukukçu görüşü alın." (ABD içtihadı yalnız kuruluysa CourtListener bağlayıcısıyla.)
 
 Satır kuramadığın yer için kural uydurma: `[Ülke/sektör: ilk konuda araştır]`.
@@ -197,7 +196,7 @@ Satır kuramadığın yer için kural uydurma: `[Ülke/sektör: ilk konuda araş
 
 ## Bölüm 3 — Ev üslubu (1-2 dk)
 
-**PIA** (`/pia-generation`'ı besler): KVKK'nın çektiğimiz maddelerinde (m. 4-16) genel bir etki değerlendirmesi yükümlülüğü yok; PIA burada m. 4 ilkelerine ve m. 12 tedbirlerine uyumun belgelenmesi ve iyi uygulama olarak yapılır. GDPR kapsamındaysanız AB'nin etki değerlendirmesi kuralını CELLAR üç adımı (`eurlex-cellar-rehberi.md`) ile çekip ayrıca kontrol edin. Sor: PIA'yı ne tetikler? Ne uzunlukta? Kim onaylar?
+**PIA** (`/pia-generation`'ı besler): KVKK'nın çektiğimiz maddelerinde (m. 4-16) genel bir etki değerlendirmesi yükümlülüğü yok; PIA burada m. 4 ilkelerine ve m. 12 tedbirlerine uyumun belgelenmesi ve iyi uygulama olarak yapılır. GDPR kapsamındaysanız AB'nin etki değerlendirmesi kuralını kullanıcının verdiği GDPR metninden ayrıca kontrol edin (Arthur AB metnini getirmez). Sor: PIA'yı ne tetikler? Ne uzunlukta? Kim onaylar?
 
 **İlgili kişi başvuruları** (`/dsar-response`'u besler): hacim; kim yürütür; verinin bulunduğu sistemler; kimlik doğrulama yöntemi; başvuru kanalları. Doğrulanmış çerçeve: talep en geç otuz günde ücretsiz sonuçlandırılır, işlem ayrıca maliyet gerektirirse Kurul tarifesindeki ücret alınabilir (KVKK m. 13/2); başvuru Türkçe yapılır ve yazılı, KEP, güvenli elektronik imza, mobil imza, sistemde kayıtlı e-posta ya da başvuru uygulamasıyla iletilir (Başvuru Tebliği m. 4/2, 5/1); yazılı cevapta on sayfaya kadar ücret alınmaz (Tebliğ m. 7/1, tarifedeki sayfa ücreti Tebliğ metninde). İç SLA otuz günü aşamaz. Ret ya da yetersiz cevapta ilgili kişi, cevabı öğrendiği tarihten itibaren otuz ve her hâlde başvurudan itibaren altmış gün içinde Kurula şikâyet edebilir (m. 14/1).
 
@@ -237,7 +236,7 @@ Satır kuramadığın yer için kural uydurma: `[Ülke/sektör: ilk konuda araş
 | VERBİS | [Kayıtlı / istisna — Kurul kararı künyesi araçtan / kayıtsız] | m. 16 |
 | Yurt dışı aktarım | [ülke → yol: yeterlilik / standart sözleşme (bildirim tarihi) / BCR / taahhütname / arızi] | m. 9 |
 | Sektör | [5411 / 5809 / sağlık / yok] | |
-| Yabancı rejim | [GDPR — CELLAR / UK — legislation.gov.uk / yok] | |
+| Yabancı rejim | [GDPR — kullanıcı metni / yok] | |
 **Open regulatory matters:** [yok / liste]
 
 ## Who's using this
@@ -329,7 +328,7 @@ Kullanıcı profilindeki bir şeyi — bir sözleşme duruşu, bir aktarım yolu
    - *Rol: yalnız veri sorumlusu → veri sorumlusu + veri işleyen:* "Playbook'un veri işleyen yarısı devreye girer; `/dpa-review` her sözleşmede tarafı yeniden tespit eder."
    - *VERBİS: kayıtlı → istisna:* "Dayanak Kurul kararının künyesini araçtan getirelim (`tr_semantik_ara(kurum="kvkk", query="Sicile kayıt yükümlülüğünden istisna")` ya da `tr_resmi_gazete_tara`); künye bulunamazsa satıra UYARI satırı eklenir. İstisna, Kanundaki diğer yükümlülükleri kaldırmaz (Veri Sorumluları Sicili Hakkında Yönetmelik m. 5/1-f)."
    - *Risk duruşu orta → temkinli:* "Daha çok faaliyet PIA'ya yönlenir, aktarımda arızi istisnaya daha az dayanılır, saklama süreleri daha kısa önerilir."
-   - *Yeni ülke (Almanya):* "Yabancı rejim satırı eklenir; kaynak `de_` araçları ve gesetze-im-internet.de (bağlanmazsa dejure.org). GDPR satırı yoksa CELLAR ile GDPR kontrolü önerilir."
+   - *Yeni ülke (Almanya):* "Yabancı rejim satırı eklenir; kaynak `de_` araçları ve gesetze-im-internet.de (bağlanmazsa dejure.org). GDPR satırı yoksa GDPR kontrolü önerilir (metin kullanıcıdan)."
 
    Kullanıcı bir madde, süre ya da eşik söylüyorsa yazmadan önce `tr_mevzuat_madde_getir` ile doğrula; idari para cezası tutarlarını sabit yazma (güncel tutarı teyit et — dönemsel güncellenir).
 
@@ -453,7 +452,7 @@ Sırayla:
 
 - Yurt dışındaki sunucuda barındırmanın yurt dışı aktarım sayılması **yerleşik Kurul uygulaması — kararı çek** (`tr_semantik_ara(kurum="kvkk", query="yurt dışında bulunan sunucu bulut hizmeti aktarım")`).
 - Yurt dışı aktarım var, mekanizma yok → 🔴 (hukuka uygun aktarım yolu yok).
-- **AB tarafı** (veri aktaran AB'de ya da GDPR uygulanıyor): üçüncü ülkelere aktarım klozları CELEX 32021D0914, metni CELLAR üç adımı (`eurlex-cellar-rehberi.md`); veri sorumlusu–veri işleyen klozlarının CELEX numarasını ezberden yazma, EUR-Lex'te doğrula; Türkiye hakkında AB yeterlilik kararı olup olmadığını EUR-Lex'te kontrol et, ezberden söyleme; doğrulanamazsa "UYARI: veri çekilemedi, teyidiniz gerekli: https://eur-lex.europa.eu/". **İngiltere:** Data Protection Act 2018, legislation.gov.uk WebFetch, `ukpga/2018/12` (`uk-legislation-rehberi.md`). Aktarım etki değerlendirmesi gerekip gerekmediğini işaretle; değerlendirmeyi bu skill yapmaz.
+- **AB tarafı** (veri aktaran AB'de ya da GDPR uygulanıyor): üçüncü ülkelere aktarım klozları CELEX 32021D0914, metin kullanıcıdan (Arthur AB metnini getirmez); veri sorumlusu–veri işleyen klozlarının CELEX numarasını ezberden yazma, EUR-Lex'te doğrula; Türkiye hakkında AB yeterlilik kararı olup olmadığını EUR-Lex'te kontrol et, ezberden söyleme; doğrulanamazsa "UYARI: veri çekilemedi, teyidiniz gerekli: https://eur-lex.europa.eu/". **İngiltere:** Arthur'da kaynak yok; metin kullanıcıdan. Aktarım etki değerlendirmesi gerekip gerekmediğini işaretle; değerlendirmeyi bu skill yapmaz.
 
 ### Veri işleyen olduğumuzda — savunma
 
@@ -500,7 +499,7 @@ tr_mevzuat_madde_getir(mevzuat_id=<yukarıdaki>, madde_no=["7","14","15","16"])
 tr_mevzuat_madde_getir(number="6098", madde_no=["20","21","115"])
 tr_semantik_ara(kurum="kvkk", query="veri ihlali bildirimi 72 saat")
 tr_kurum_karari_ara(kurum="kvkk", query="veri ihlal bildirimi")   ← yalnız son sayfaları tarar; sıra tarihe göre değil
-CELLAR üç adımı, CELEX 32016R0679                                  ← GDPR Art. 28 (veri işleyen sözleşmesi), Art. 33 (ihlal); Arthur'da AB aracı yok, eurlex-cellar-rehberi.md
+GDPR, CELEX 32016R0679 (metin kullanıcıdan)                       ← Art. 28 (veri işleyen sözleşmesi), Art. 33 (ihlal); Arthur AB metnini getirmez
 ```
 
 Dönen kararın künyesini birebir kullan; karar numarası ezberden yazılmaz. Çekilemeyen madde için: "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/". Atıf etiketi: `[Arthur TR — 6698 m. X — GG.AA.YYYY]`, `[EUR-Lex Cellar — CELEX:… — çekim: GG.AA.YYYY]`, ezberden gelen için `[model bilgisi — doğrula]`, kullanıcıdan gelen için `[kullanıcı verdi]`.
@@ -750,8 +749,7 @@ Profilin `## Escalation` bölümüne göre, en az şu hâllerde:
 
 ## Yabancı rejimler
 
-- **AB (GDPR):** GDPR metnini (CELEX 32016R0679) CELLAR üç adımı (`eurlex-cellar-rehberi.md`) ile çekip süre ve uzatma (Art. 12), haklar (Art. 15–22) ve sınırlamalar (Art. 23) metnini al; ezberden yazma. KVKK ile birlikte uygulanıyorsa her hak ve süre için iki rejimi yan yana koy, farkı iç notta yaz.
-- **İngiltere:** Data Protection Act 2018, legislation.gov.uk WebFetch, `ukpga/2018/12` (`uk-legislation-rehberi.md`); ardından ilgili `/section/{no}` sayfası.
+- **AB (GDPR):** GDPR metnini (CELEX 32016R0679) kullanıcıdan isteyip (Arthur AB metnini getirmez) süre ve uzatma (Art. 12), haklar (Art. 15–22) ve sınırlamalar (Art. 23) metnini al; ezberden yazma. KVKK ile birlikte uygulanıyorsa her hak ve süre için iki rejimi yan yana koy, farkı iç notta yaz.
 - **Almanya ek kuralları:** Bundesdatenschutzgesetz (BDSG), gesetze-im-internet.de `bdsg_2018`, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`).
 - Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 - *Karşılaştırmalı not:* ABD eyalet gizlilik yasalarının kendi cevap süreleri ve uzatma mekanizmaları vardır; yalnız CourtListener bağlayıcısı kuruluysa `courtlistener-rehberi.md` üzerinden araştırılır, ezberden yazılmaz.
@@ -1020,7 +1018,7 @@ PIA, ürün ekibiyle yapılan bir konuşmanın kaydıdır: hangi veri, neden, ne
 
 - **KVKK:** 6698'de GDPR Art. 35 benzeri genel bir etki değerlendirmesi yükümlülüğü yoktur; Kanun metninde "etki değerlendirmesi" ifadesi geçmez (`tr_mevzuat_icinde_ara(number="6698", query="etki değerlendirmesi")` — yeni değişiklik ihtimaline karşı yeniden tara). PIA burada **iyi uygulama ve ispat aracıdır**: m. 4 ilkelerine uyumu ve m. 12/1'deki "uygun güvenlik düzeyi"ne yönelik tedbirleri belgelemenin düzenli yolu. PIA'yı "kanunen zorunlu" diye sunma.
 - **Kurul:** karar özetleri `tr_semantik_ara(kurum="kvkk", …)` ile aranır (`tr_kurum_karari_ara(kurum="kvkk")` yalnız son sayfaları tarar). Kurum'un yayımladığı rehberler Arthur araçlarında yoktur; bir rehbere dayanacaksan kullanıcıdan teyit iste ve "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.kvkk.gov.tr/" yaz.
-- **AB'ye dönük işleme:** GDPR'ın uygulanıp uygulanmadığını Art. 3'ü çekerek belirle. Uygulanıyorsa veri koruma etki değerlendirmesi (VKED/DPIA) zorunlu olabilir; metni ezberden yazma: CELLAR üç adımı (`eurlex-cellar-rehberi.md`) ile CELEX 32016R0679'dan Art. 35 ve 36'yı çek. Çekilen metne göre Art. 35(3) özellikle üç hâli sayar (otomatik işlemeye dayalı, hukuki ya da benzeri önemli etki doğuran sistematik ve kapsamlı değerlendirme; özel kategori ya da mahkûmiyet verisinin büyük ölçekte işlenmesi; kamuya açık alanın büyük ölçekte sistematik izlenmesi); Art. 35(4) denetim makamlarının listelerini, Art. 35(7) asgari içeriği, Art. 36 yüksek kalıntı riskte önceden danışmayı düzenler `[EUR-Lex — CELEX 32016R0679 — 26.10.2026]`. Üye devlet listeleri ve uygulaması için ilgili ülke kaynağı (Almanya gesetze-im-internet.de ya da dejure.org, İrlanda irishstatutebook.ie WebFetch (`irlanda-hukuku-rehberi.md`), `it_search_articles` …; Avusturya için `at_` (`at-ris-mcp-rehberi.md`), Hollanda için `nl_` (`nl-rechtspraak-mcp-rehberi.md`)); İngiltere legislation.gov.uk WebFetch (`uk-legislation-rehberi.md`). Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+- **AB'ye dönük işleme:** GDPR'ın uygulanıp uygulanmadığını Art. 3'ü çekerek belirle. Uygulanıyorsa veri koruma etki değerlendirmesi (VKED/DPIA) zorunlu olabilir; metni ezberden yazma: Art. 35 ve 36'nın metnini (CELEX 32016R0679) kullanıcıdan iste, Arthur AB metnini getirmez. Metne göre Art. 35(3) özellikle üç hâli sayar (otomatik işlemeye dayalı, hukuki ya da benzeri önemli etki doğuran sistematik ve kapsamlı değerlendirme; özel kategori ya da mahkûmiyet verisinin büyük ölçekte işlenmesi; kamuya açık alanın büyük ölçekte sistematik izlenmesi); Art. 35(4) denetim makamlarının listelerini, Art. 35(7) asgari içeriği, Art. 36 yüksek kalıntı riskte önceden danışmayı düzenler `[EUR-Lex — CELEX 32016R0679 — 26.10.2026]`. Üye devlet listeleri ve uygulaması için ilgili ülke kaynağı (Almanya gesetze-im-internet.de ya da dejure.org, `it_search_articles` …; Avusturya için `at_` (`at-ris-mcp-rehberi.md`), Hollanda için `nl_` (`nl-rechtspraak-mcp-rehberi.md`)). İngiltere ve listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
 ## Destination check
 
@@ -1180,7 +1178,7 @@ tr_semantik_ara(kurum="kvkk", query="meşru menfaat denge testi")
 tr_semantik_ara(kurum="kvkk", query="açık rızanın hizmet şartına bağlanması")
 tr_semantik_ara(kurum="kvkk", query="çalışanların izlenmesi kamera")
 tr_mevzuat_madde_getir(number="6563", madde_no=["6","8"])
-CELLAR üç adımı, CELEX 32016R0679                          ← Art. 3 (uygulama alanı), Art. 6 ve 9, Art. 35–36; Arthur'da AB aracı yok, eurlex-cellar-rehberi.md
+GDPR, CELEX 32016R0679 (metin kullanıcıdan)               ← Art. 3 (uygulama alanı), Art. 6 ve 9, Art. 35–36; Arthur AB metnini getirmez
 ```
 
 Dönen kararın künyesini birebir kullan; karar numarası ezberden yazılmaz. Çekilemeyen madde için "UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/". Atıf etiketi: `[Arthur TR — 6698 m. X — GG.AA.YYYY]`, `[EUR-Lex Cellar — CELEX:… — çekim: GG.AA.YYYY]`, ezberden gelen için `[model bilgisi — doğrula]`, kullanıcıdan gelen için `[kullanıcı verdi]`; etiketleri silme ya da birleştirme.
@@ -1363,7 +1361,7 @@ Pencere: `Last regulatory scan` → bugün (ilk taramada son 90 gün). `tr_` ça
    Uyarı: RG tarihi boş kayıtlar tarih süzgecine girmez; boş sonuç "değişiklik yok" demek değildir. İzlenen metinlerin değişiklik tablosunu ayrıca kontrol et: `tr_mevzuat_getir(mevzuat_id="108729")` (Aydınlatma Tebliği), `"106248"` (Silme Yönetmeliği), `"106135"` (Sicil Yönetmeliği), `"328537"` (Yurt Dışına Aktarım Yönetmeliği), `"108728"` (Başvuru Tebliği) — metin sonundaki "Değişiklik Yapan" listesinde yeni tarih var mı?
 4. **Kanun değişikliği:** `tr_mevzuat_madde_getir(number="6698", madde_no=["6", "9", "10", "12", "16", "18"])` → `annotations` alanındaki "(Değişik: …)" / "(Ek: …)" notlarını önceki taramanın listesiyle karşılaştır.
 5. **Sektör** (yalnız haritadaysa): `tr_kurum_karari_ara(kurum="bddk", query="bilgi sistemleri")`; `tr_kurum_karari_ara(kurum="btk", query="kişisel veri", date_from="YYYY-AA-GG")`.
-6. **Yabancı rejim** (yalnız haritadaysa): AB — tarihten sonraki veri koruma ve yeterlilik kararlarını EUR-Lex'te bul, yeni CELEX numarasının metnini CELLAR üç adımı (`eurlex-cellar-rehberi.md`) ile çek; Birleşik Krallık — legislation.gov.uk'te yıla göre yeni mevzuat ve maddenin `/data.xml` yürürlük bilgisi, WebFetch (`uk-legislation-rehberi.md`). Arthur'da bu iki ülkenin aracı yok; tarama yapılamazsa UYARI satırı yaz.
+6. **Yabancı rejim** (yalnız haritadaysa): AB ve Birleşik Krallık için Arthur'da kaynak yok; tarama yapılamaz, UYARI satırı yaz ve yeni düzenlemeyi kullanıcıya sor.
 
 **Kalem başına tek satır:** `[tarih] · [künye — araçtan birebir] · [konu] · Bize dokunur mu: Evet/Hayır/Belirsiz — [gerekçe] · Sonraki adım`. "Evet/Belirsiz" olanlara: `/privacy-legal:reg-gap-analysis "[künye]"`. Bitince `Last regulatory scan`'i güncelle. Kurul karar numarasını asla ezberden yazma; yalnız araçtan dönen `citation`.
 
@@ -1518,7 +1516,7 @@ Profildeki `## Outputs` üst başlığını ekle (role göre değişir).
 
 Her atfı kaynağıyla etiketle; etiketleri silme ya da birleştirme:
 - `[Arthur TR — <citation> — GG.AA.YYYY]` — `tr_` aracından birebir.
-- `[EUR-Lex Cellar — CELEX:<no> — çekim: GG.AA.YYYY]`, `[UK Legislation — <citation> — GG.AA.YYYY]` — yabancı rejim kaynaklarından (WebFetch).
+- `[kullanıcı verdi — CELEX:<no>]` — Arthur'un getirmediği yabancı rejim metni.
 - `[kullanıcı verdi]` — kullanıcının sağladığı metin.
 - `[model bilgisi — doğrula]` — araçla doğrulanamayan; tarih, eşik, yürürlük, Kurul kararı.
 - `[model bilgisi — doğrula-pinpoint]` — fıkra/bent numarası; en yüksek uydurma riski, her zaman birincil kaynakla kontrol.
@@ -1529,8 +1527,7 @@ Her atfı kaynağıyla etiketle; etiketleri silme ya da birleştirme:
 ## Yabancı rejimle karşılaştırma
 
 Yalnız haritada varsa ve araçla:
-- **GDPR:** CELEX 32016R0679; metin CELLAR üç adımı (`eurlex-cellar-rehberi.md`), Arthur'da AB aracı yok. Madde numarasını dönen metinden al.
-- **Birleşik Krallık:** Data Protection Act 2018, legislation.gov.uk WebFetch `ukpga/2018/12/section/{no}` (`uk-legislation-rehberi.md`); alıntıdan önce aynı maddenin `/data.xml` yürürlük bilgisiyle güncelliği kontrol et.
+- **GDPR:** CELEX 32016R0679; Arthur AB metnini getirmez, metin kullanıcıdan. Madde numarasını o metinden al.
 - **ABD (karşılaştırmalı not):** eyalet gizlilik yasaları için Arthur'da mevzuat kaynağı yok; yerel hukukçu görüşü al. Yalnız yapı benzetmesi yapılabilir (ör. "çoğu yeni eyalet yasası tek bir temel modelin varyantıdır; farkı çıkar") — kural olarak atıf yapma.
 
 ## Tartışmalı — içtihadı ve Kurul kararlarını kontrol et
@@ -1651,8 +1648,7 @@ VERBİS istisnası Kurul kararıyla getirilir (m. 16/2) → `tr_semantik_ara(kur
 ### 4. Zorunlu değerlendirme kontrolü
 
 - **KVKK:** zorunlu etki değerlendirmesi yok → bu adım KVKK için "uygulanmaz".
-- **GDPR** `## Regulatory footprint`'te varsa: uygulama alanı için Art. 3'ü, tetikler için Art. 35'i CELLAR üç adımı (`eurlex-cellar-rehberi.md`) ile CELEX 32016R0679'dan çek. Art. 35(3)'teki hâllerden biri ya da ilgili üye devlet denetim makamının listesi (Art. 35(4)) tetikleniyorsa → **VKED ZORUNLU**. Üye devlet listesi için ilgili ülke kaynağı (Almanya gesetze-im-internet.de ya da dejure.org; Avusturya için `at_` (`at-ris-mcp-rehberi.md`), Hollanda için `nl_` (`nl-rechtspraak-mcp-rehberi.md`) …); bulunamazsa "Arthur'da bu listenin kaynağı yok; yerel hukukçu görüşü al."
-- **UK GDPR:** Data Protection Act 2018, legislation.gov.uk WebFetch, `ukpga/2018/12` (`uk-legislation-rehberi.md`); ilgili `/section/{no}` sayfası.
+- **GDPR** `## Regulatory footprint`'te varsa: uygulama alanı için Art. 3'ü, tetikler için Art. 35'i kullanıcının verdiği metinden oku (CELEX 32016R0679; Arthur AB metnini getirmez). Art. 35(3)'teki hâllerden biri ya da ilgili üye devlet denetim makamının listesi (Art. 35(4)) tetikleniyorsa → **VKED ZORUNLU**. Üye devlet listesi için ilgili ülke kaynağı (Almanya gesetze-im-internet.de ya da dejure.org; Avusturya için `at_` (`at-ris-mcp-rehberi.md`), Hollanda için `nl_` (`nl-rechtspraak-mcp-rehberi.md`) …); bulunamazsa "Arthur'da bu listenin kaynağı yok; yerel hukukçu görüşü al."
 - *Karşılaştırmalı not:* ABD eyalet yasalarının kendi risk değerlendirmesi tetikleri vardır; yalnız CourtListener kuruluysa `courtlistener-rehberi.md` üzerinden, ezberden değil.
 
 **Güçlü göstergeler** (zorunlu olmasa da değerlendirme yap): yeni teknoloji ya da yapay zekâ; çocuk verisi; özel nitelikli veri; ayrı toplanmış veri setlerinin birleştirilmesi; ayrımcılığa elverişli veri ya da çıkarım; münhasıran otomatik analizle kişi aleyhine sonuç (m. 11/1-g); çalışan izleme; ilgili kişinin beklemeyeceği işleme; davranışsal reklam, benzer kitle (lookalike) ve bağlamlar arası takip (aktarım, aydınlatma ve 6563 onay sorunlarını düzenli olarak açığa çıkarır). Zorunlu tetik yok ama gösterge var → **PIA GEREKLİ** (çıktıda göstergeyi belirt).

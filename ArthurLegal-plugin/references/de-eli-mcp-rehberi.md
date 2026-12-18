@@ -110,5 +110,5 @@ sözleşme, Alman hukukunun uygulanacak hukuk seçildiği anlaşmalar, ve AB
 tüzüklerinin Almanya'da nasıl uygulandığı sorusu bu araca düşer.
 
 **Bağlantılı rehberler:** `germany-legislation-rehberi.md` (federal kanun maddesi için
-tek yol, WebFetch) · `eu-legislation-rehberi.md` (AB düzeyi) ·
+tek yol, WebFetch) ·
 `karsilastirmali-hukuk-rehberi.md` (yargı çevresi yönlendirme).

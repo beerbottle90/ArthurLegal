@@ -52,10 +52,9 @@ Takip, her şirket için kayıtlı kuruluş ülkesine göre hesaplar. Gerçek ay
 
 **Yabancı bağlı şirket ve ana şirket:** kural ezberden yazılmaz; yerel ajan/hukukçu teyidi esastır. Araçla neyi arayacağın:
 - Grup yapısı ve LEI: Arthur'da GLEIF aracı yok; api.gleif.org WebFetch ile unvan araması, sonra `direct-parent` ve `ultimate-parent` ilişkileri (`gleif-rehberi.md`; konsolidasyon esaslı, sözleşmeyle kontrol görünmez); kayıt gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://search.gleif.org/`.
-- Birleşik Krallık: Companies Act 2006, legislation.gov.uk WebFetch (`uk-legislation-rehberi.md`) `ukpga/2006/46`; confirmation statement bölümünü içindekilerden bul.
 - Almanya: HGB § 325 (yıllık hesapların açıklanması — teyit et) `gesetze-im-internet.de/hgb/__325.html`, GmbH için `gesetze-im-internet.de/gmbhg/__[madde].html`; gesetze-im-internet.de, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`).
-- Hollanda: Burgerlijk Wetboek Boek 2 için Arthur MCP `nl_search_legislation` ve `nl_get_provision` (`nl-rechtspraak-mcp-rehberi.md`); yedek `hollanda-hukuku-rehberi.md` (WebFetch), metin gelmezse UYARI satırı. AB düzeyi: Directive (EU) 2017/1132, CELEX numarasını EUR-Lex'te doğrula, metin CELLAR üç adımı (`eurlex-cellar-rehberi.md`).
-- Fransa, İtalya, İsviçre, Avusturya: `fr_`, `it_`, `ch_`, `at_` araçları. İrlanda, Azerbaycan, İspanya, Finlandiya, Japonya ve Polonya için Arthur'da araç yok, WebFetch: `irlanda-hukuku-rehberi.md`, `azerbaycan-hukuk-rehberi.md`, `ispanya-hukuku-rehberi.md`, `finlandiya-hukuku-rehberi.md`, `japan-legislation-rehberi.md`, `polonya-hukuku-rehberi.md`.
+- Hollanda: Burgerlijk Wetboek Boek 2 için Arthur MCP `nl_search_legislation` ve `nl_get_provision` (`nl-rechtspraak-mcp-rehberi.md`); yedek `hollanda-hukuku-rehberi.md` (WebFetch), metin gelmezse UYARI satırı. AB düzeyi: Directive (EU) 2017/1132; Arthur AB metnini getirmez, metin kullanıcıdan.
+- Fransa, İtalya, İsviçre, Avusturya: `fr_`, `it_`, `ch_`, `at_` araçları. Öteki ülkeler (Birleşik Krallık dahil) için Arthur'da kaynak yok; metin kullanıcıdan, gelmezse UYARI satırı.
 - Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu ya da yerel sicil ajanı görüşü alın."
 - **ABD bağlı ortaklığı (karşılaştırmalı not):** eyalet ve tür (corporation / LLC / LP) ayrımı takvimi ve vergiyi değiştirir; registered agent takvimi esastır. Arthur'da ABD eyalet şirket sicili kaynağı yok.
 
@@ -250,10 +249,9 @@ Her ülke × kalem bir satır. `--format table`: yalnız sonraki 90 günü göst
 
 | Ihtiyac | Kaynak skill |
 |---|---|
-| AZ istirak / JV yapisi, Azerbaycanli karsi taraf islemleri — akt + statu | `/arthurlegal:legal-research-az-mevzuat` |
 | yabanci sirketler hukuku karsilastirmasi, M&A yapisi ogretisi — **ikincil** | `/arthurlegal:legal-research-karsilastirmali-doktrin` |
 | hedef sirketin maddi sozlesmelerinde kloz benchmark (diligence) | `/arthurlegal:legal-research-sozlesme-emsali` |
 
-Rehberler: `${CLAUDE_PLUGIN_ROOT}/references/eqanun-mcp-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/lex-scholar-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/resourcecontracts-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/karsilastirmali-hukuk-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/nl-rechtspraak-mcp-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/pl-sejm-mcp-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/at-ris-mcp-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/ie-statutebook-mcp-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/fi-finlex-mcp-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/es-boe-mcp-rehberi.md`
+Rehberler: `${CLAUDE_PLUGIN_ROOT}/references/lex-scholar-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/resourcecontracts-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/karsilastirmali-hukuk-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/nl-rechtspraak-mcp-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/at-ris-mcp-rehberi.md`
 
 ---

@@ -72,10 +72,9 @@ Süresinde yenilenmeyen marka ve tasarımın hakkı sona erer (SMK m. 28/1-a, m.
 - Diğer kaçırılmış süreler için hakların yeniden tesisi: süreye uyulamama nedeninin kalkmasından itibaren iki ay, en geç sürenin bitiminden bir yıl, özen gösterilmiş olması şartıyla (m. 107/2).
 
 **Yabancı ofisler — kuralı ezberden hesaplama.** Araçla çek, `custom_rules`'a `source` alanıyla yaz:
-- AB markası ve topluluk tasarımı: CELEX `32017R1001` (AB Marka Tüzüğü), CELEX `32002R0006` + değişiklik `32024R2822` (topluluk tasarımları); CELLAR üç adımı (`eurlex-cellar-rehberi.md`).
-- Birleşik Krallık marka yenilemesi: legislation.gov.uk WebFetch, `ukpga/1994/26` s. 43 (`uk-legislation-rehberi.md`).
+- AB markası ve topluluk tasarımı: CELEX `32017R1001` (AB Marka Tüzüğü), CELEX `32002R0006` + değişiklik `32024R2822` (topluluk tasarımları); Arthur AB metnini getirmez, metin kullanıcıdan.
 - Almanya marka süresi ve yenileme: MarkenG § 47: gesetze-im-internet.de, bağlanmazsa dejure.org WebFetch (`germany-legislation-rehberi.md`).
-- Öneki olan öteki ülkeler (`fr_`, `it_`, `ch_`, `at_`, `nl_`, `us_`): süre ve yenileme kuralını ulusal kanundan araçla çek; İrlanda, Japonya, İspanya, Finlandiya ve Azerbaycan'da ülke rehberindeki WebFetch yoluyla; ücret tutarı için yine yerel vekile teyit.
+- Öneki olan öteki ülkeler (`fr_`, `it_`, `ch_`, `at_`, `nl_`, `us_`): süre ve yenileme kuralını ulusal kanundan araçla çek; öneki olmayan ülkede kaynak yok; ücret tutarı için yine yerel vekile teyit.
 - Öneki olmayan ülkeler (ABD dahil), EPO yıllık ücretleri, WIPO: "Arthur'da kaynak yok" → `agent_managed: true`, yerel vekile teyit.
 
 **Alan adları:** kayıt kuruluşunun bitiş tarihini kaydet; ek süre ve geri alma kuralları kayıt kuruluşuna göre değişir — kayıt kuruluşundan teyit et (Arthur'da araç yok).
@@ -101,7 +100,7 @@ metadata:
   source_system: "[Anaqua / CPA Global / manual / none]"
 
 custom_rules:   # yerleşik olmayan ülkeler — her kural araçla çekilen kaynağıyla
-  []            # ör. {jurisdiction: "UK", type: "trademark", rule: "...", source: "TMA 1994 s.43 — legislation.gov.uk — GG.AA.YYYY"}
+  []            # ör. {jurisdiction: "UK", type: "trademark", rule: "...", source: "TMA 1994 s.43 — kullanıcı verdi — GG.AA.YYYY"}
 
 assets:
   - id: "TM-TR-001"

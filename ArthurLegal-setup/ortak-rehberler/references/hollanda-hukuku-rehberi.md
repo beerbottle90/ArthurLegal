@@ -22,7 +22,6 @@
 | **KOOP SRU** (`repository.overheid.nl/sru`) | Mevzuat + resmî yayınlar | ✅ **tam metin** (CQL) | ✅ 200 |
 | **Rechtspraak Open Data** (`data.rechtspraak.nl`) | 3.751.381 ECLI karar | ⚠️ **yalnız yapılandırılmış filtre** | ✅ 200 |
 | `wetten.overheid.nl/{BWB-ID}` | Konsolide kanun metni | doğrudan URL | ✅ 200 |
-| EUR-Lex CELLAR | AB-türevli NL mevzuatı, NLD dilinde | SPARQL | ✅ (`eurlex-cellar-rehberi.md`) |
 
 ---
 

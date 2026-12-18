@@ -20,7 +20,6 @@
 |---|---|---|
 | **RIS OGD API v2.6** | Federal mevzuat + **OGH/VwGH/VfGH içtihadı** | ✅ 200 |
 | `https://www.ris.bka.gv.at/` | Web arayüzü (aynı külliyat); UYARI satırındaki giriş sayfası | manuel |
-| EUR-Lex CELLAR | AB-türevli AT mevzuatı, DEU dilinde | ✅ |
 
 > ⚠️ **Sürüm tuzağı:** `v2.5` yolu **404** veriyor. **`v2.6` kullan.**
 

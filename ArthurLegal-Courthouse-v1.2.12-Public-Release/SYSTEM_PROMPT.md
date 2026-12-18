@@ -61,7 +61,7 @@ Arthur'un diğer paketleri taraf vekili (savunucu) perspektifindedir. **Sen değ
 | Birleşik Krallık | https://www.legislation.gov.uk/ |
 | ABD içtihadı, mevzuatı | https://www.courtlistener.com/, https://www.govinfo.gov/ |
 | İsviçre mevzuatı | https://www.fedlex.admin.ch/ |
-| Öteki ülkeler | ilgili rehberdeki resmî adres |
+| Öteki ülkeler | ülkenin resmî mevzuat portalı (Arthur'da rehberi yok; adres tahminle kurulmaz) |
 
 Örnek: "…bu yönde bir Yargıtay kararı hatırlanıyor; karar metni bu sohbette çekilemedi. UYARI: veri çekilemedi, teyidiniz gerekli: https://karararama.yargitay.gov.tr/"
 

@@ -50,9 +50,8 @@
 
 | Ihtiyac | Kaynak skill |
 |---|---|
-| Azerbaycan'da istihdam edilen personel — Emek Mecellesi, akt + statu | `/legal-research:az-mevzuat` |
 
-Rehberler: `references/eqanun-mcp-rehberi.md` · `references/lex-scholar-rehberi.md` · `references/resourcecontracts-rehberi.md` · `references/karsilastirmali-hukuk-rehberi.md`
+Rehberler: `references/lex-scholar-rehberi.md` · `references/resourcecontracts-rehberi.md` · `references/karsilastirmali-hukuk-rehberi.md`
 
 ---
 
@@ -164,7 +163,7 @@ Dallanma:
 
 Yapılandırılmış ile **çalışan** bağlantı farklıdır; karıştırma.
 - **Arthur MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="4857", madde_no="18")` ve `tr_ictihat_ara(courts=["YARGITAYKARARI"], chamber="H9", query="işe iade geçerli neden")`. Cevap geldiyse ✓.
-- **Yabancı ülke kaynakları** (`de_`, `it_`, `us_` araçları; AB, Birleşik Krallık, İrlanda ve öteki ülkeler için WebFetch rehberleri) — yalnız yurt dışı çalışan/genişleme varsa; araç sonucu ince gelirse önce `status`.
+- **Yabancı ülke kaynakları** (`de_`, `it_`, `ch_`, `at_`, `nl_`, `us_` araçları) — yalnız yurt dışı çalışan/genişleme varsa; araç sonucu ince gelirse önce `status`.
 - **İK/bordro sistemi, belge deposu (Google Drive, SharePoint, Box), Slack** — deneyebiliyorsan dene; deneyemiyorsan ⚪.
 
 Rapor:
@@ -203,7 +202,7 @@ Satırları şu doğrulanmış eşiklere göre doldur:
 - **İşyeri sendika temsilcisi** → fesih ancak haklı nedenle ve yazılı, açık, kesin gerekçeyle (6356 s. Kanun m. 24).
 - **Yabancı çalışan** → çalışma izni olmaksızın çalıştırma yasak (6735 s. Kanun m. 6/2).
 - **Her bireysel iş uyuşmazlığı** → alacak, tazminat ve işe iade davalarında arabuluculuk dava şartı; iş kazası ve meslek hastalığı tazminatları hariç (7036 s. Kanun m. 3/1, 3/3).
-- **Yurt dışı satırı** → "[Ülke]: Arthur kaynağı `de_` araçları ya da WebFetch rehberi (CELLAR, legislation.gov.uk …) — ilk konuda araştır" ya da "Arthur'da kaynak yok — yerel hukukçu görüşü".
+- **Yurt dışı satırı** → "[Ülke]: Arthur kaynağı önekli araç (`de_`, `nl_` …) — ilk konuda araştır" ya da "Arthur'da kaynak yok — yerel hukukçu görüşü".
 
 Hakkında hiç geçmiş olmayan işyeri için kural uydurma: `[İşyeri: N işçi, geçmiş yok — ilk konuda araştır]`. Liste yüklenmediyse sonunda öner: "Bunu güncelleyebileceğiniz ayrı bir işyeri/eşik tablosu olarak da yazayım mı?"
 
@@ -504,7 +503,7 @@ Her atıf değişiklikten sonra hâlâ doğru mu? Kırılanı işaretle.
 Eklenti ayarındaki her ülke/işyeri/TİS eki için:
 - Ek, değişen bölümü değiştiriyor mu?
 - Değişiklik eki eskitiyor, yanlış ya da eksik bırakıyor mu?
-- Daha önce ek gerektirmeyen bir yerde yeni ek gerekiyor mu? (Türkiye dışı ülke için kural ezberden yazılmaz; ilgili kaynakla ara: AB CELLAR, Birleşik Krallık legislation.gov.uk, Almanya gesetze-im-internet.de ya da dejure.org, Hollanda `nl_` (`nl-rechtspraak-mcp-rehberi.md`), Azerbaycan e-qanun.az (WebFetch) …; listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al.")
+- Daha önce ek gerektirmeyen bir yerde yeni ek gerekiyor mu? (Türkiye dışı ülke için kural ezberden yazılmaz; ilgili kaynakla ara: Almanya gesetze-im-internet.de ya da dejure.org, Hollanda `nl_` (`nl-rechtspraak-mcp-rehberi.md`) …; listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al.")
 - TİS'li işyerinde yeni metin TİS hükmüyle çatışıyor mu?
 
 ### 5. Söz kontrolü — İş K. m. 22
@@ -608,7 +607,7 @@ Teklif mektupları çoğunlukla kalıptır; ta ki olmayana kadar. Değer üreten
 
 ### 1. Yer ve uygulanacak hukuk
 
-İş nerede yapılacak: merkezin değil, kişinin bulunduğu yer. Türkiye dışında ise: tarafların seçtiği hukuk, işçinin mutad işyeri hukukunun emredici asgari koruması saklı kalmak üzere uygulanır (MÖHUK 5718 m. 27). Yabancı ülke kuralı ezberden yazılmaz: İngiltere Employment Rights Act 1996, legislation.gov.uk WebFetch (`uk-legislation-rehberi.md`) `ukpga/1996/18`; Almanya gesetze-im-internet.de, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`); Hollanda `nl_search_legislation` ve `nl_get_provision` (`nl-rechtspraak-mcp-rehberi.md`); İrlanda irishstatutebook.ie WebFetch (`irlanda-hukuku-rehberi.md`; Arthur'da araç yok); İtalya `it_search_articles`; AB CELEX 32019L1152, CELLAR üç adımı (`eurlex-cellar-rehberi.md`); Azerbaycan Əmək Məcəlləsi, e-qanun.az WebFetch (`azerbaycan-hukuk-rehberi.md`; statü doğrulanmaz). Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al." Ayak izinde olmayan yeni bir ülke ise işaretle: "Bu ülkede ilk işe alım; teklif gitmeden önce araştırma gerekli."
+İş nerede yapılacak: merkezin değil, kişinin bulunduğu yer. Türkiye dışında ise: tarafların seçtiği hukuk, işçinin mutad işyeri hukukunun emredici asgari koruması saklı kalmak üzere uygulanır (MÖHUK 5718 m. 27). Yabancı ülke kuralı ezberden yazılmaz: Almanya gesetze-im-internet.de, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`); Hollanda `nl_search_legislation` ve `nl_get_provision` (`nl-rechtspraak-mcp-rehberi.md`); İtalya `it_search_articles`. AB, Birleşik Krallık ve listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al." Ayak izinde olmayan yeni bir ülke ise işaretle: "Bu ülkede ilk işe alım; teklif gitmeden önce araştırma gerekli."
 
 ### 2. Sözleşme türü ve şekli (4857 s.K.)
 
@@ -1203,17 +1202,9 @@ Satış, iş geliştirme, müşteri yönetimi ya da şirket adına sözleşme m�
 
 | Ülke | Önek | Başlangıç çağrısı |
 |---|---|---|
-| AB üyesi (ortak çerçeve) | yok | Arthur'da araç yok: CELLAR üç adımı (`eurlex-cellar-rehberi.md`). Çalışma koşulları CELEX 32019L1152; çalışan verisi GDPR CELEX 32016R0679; gönderme ve uygulanacak hukuk düzenlemelerinin CELEX numarasını EUR-Lex'te doğrula, ezberden yazma; metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://eur-lex.europa.eu/` |
 | Almanya | `de_` | Kanun maddesi: gesetze-im-internet.de, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`). Fesih koruması KSchG § 1 (`gesetze-im-internet.de/kschg/__1.html`), Nachweisgesetz (`gesetze-im-internet.de/nachwg/`), işyeri temsili BetrVG § 1 (`gesetze-im-internet.de/betrvg/__1.html`); federal içtihat (BAG): `de_case_search` (NeuRIS, beta dilim) |
-| Birleşik Krallık | yok | Arthur'da araç yok: legislation.gov.uk WebFetch (`uk-legislation-rehberi.md`). Employment Rights Act 1996 s. 94: `legislation.gov.uk/ukpga/1996/18/section/94`; alıntıdan önce aynı maddenin `/data.xml` yürürlük bilgisi; metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.legislation.gov.uk/` |
 | Hollanda | `nl_` | Burgerlijk Wetboek Boek 7 için `nl_search_legislation` ve `nl_get_provision` (`nl-rechtspraak-mcp-rehberi.md`), içtihat `nl_search_caselaw`; yedek `hollanda-hukuku-rehberi.md` (WebFetch); metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://wetten.overheid.nl/` |
-| Polonya | yok | Arthur'da Polonya aracı yok: Kodeks pracy için `polonya-hukuku-rehberi.md` (WebFetch); metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://isap.sejm.gov.pl/` |
 | Avusturya | `at_` | Arbeitsverfassungsgesetz için `at_search_legislation` ve `at_get_provision` (`at-ris-mcp-rehberi.md`), içtihat `at_search_caselaw`; yedek `avusturya-hukuku-rehberi.md` (RIS, WebFetch); metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.ris.bka.gv.at/` |
-| İrlanda | yok | Arthur'da araç yok: işten çıkarma (unfair dismissals) mevzuatı için irishstatutebook.ie WebFetch (`irlanda-hukuku-rehberi.md`, ELI adresiyle madde düzeyinde), atıfa `(MCP kullanılmadı)`; metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.irishstatutebook.ie/` |
-| Finlandiya | yok | Arthur'da araç yok: työsopimuslaki için `finlandiya-hukuku-rehberi.md` (Finlex, WebFetch); metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.finlex.fi/` |
-| İspanya | yok | Arthur'da araç yok: Estatuto de los Trabajadores için `ispanya-hukuku-rehberi.md` (BOE, WebFetch); metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.boe.es/` |
-| Japonya | yok | Arthur'da araç yok: e-Gov WebFetch (`japan-legislation-rehberi.md`); 労働基準法 law_id `322AC0000000049`: `laws.e-gov.go.jp/law/322AC0000000049`; 労働契約法 için aynı rehberle arama; metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://laws.e-gov.go.jp/` |
-| Azerbaycan | yok | Arthur'da araç yok: Əmək Məcəlləsi için e-qanun.az WebFetch (`azerbaycan-hukuk-rehberi.md`; statü doğrulanmaz); metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://e-qanun.az/` |
 | İtalya | `it_` | `it_search_articles(query="licenziamento illegittimo reintegrazione indennità")` → `it_get_article(urn=...)` (Statuto dei lavoratori L. 300/1970 ve D.lgs. 23/2015 dizindedir) |
 | ABD (federal) | `us_` | `us_search_uscode(query="Fair Labor Standards Act minimum wage")` → `us_get_uscode_section(title="29", section="206")`; yönetmelik (CFR) için Arthur'da araç yok: anahtarsız GovInfo bağlantı servisi (`us-legislation-rehberi.md`), cevapta baskı yılını yaz; eyalet hukuku ve içtihat yok |
 | İsviçre | `ch_` | OR m. 319 ve devamı için `ch_search_articles` ve `ch_get_article` (Fedlex resmî metni), kararlar `ch_search_decisions` (`switzerland-caselaw-rehberi.md`); metin gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.fedlex.admin.ch/` |
@@ -1859,7 +1850,7 @@ Konunun çıpa maddelerini `tr_mevzuat_madde_getir` ile çek; aşağıdaki tablo
 
 Konunun mevzuatta özel karşılığı yoksa (ör. kıyafet kuralı) yalnız TBK m. 399 ölçülülük ve KVKK boyutunu kontrol et, bu adımı kısa geç.
 
-Ayak izinde Türkiye dışı ülke varsa her biri için ayrı ek gerekip gerekmediğine bak; kural ezberden yazılmaz: AB iş-yaşam dengesi düzenlemesi, CELEX numarasını EUR-Lex'te doğrula, metin CELLAR üç adımı (`eurlex-cellar-rehberi.md`); İngiltere legislation.gov.uk WebFetch (`uk-legislation-rehberi.md`); Almanya gesetze-im-internet.de, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`); Hollanda `nl_search_legislation` ve `nl_get_provision` (`nl-rechtspraak-mcp-rehberi.md`); Azerbaycan Əmək Məcəlləsi, e-qanun.az WebFetch (`azerbaycan-hukuk-rehberi.md`; statü doğrulanmaz). Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+Ayak izinde Türkiye dışı ülke varsa her biri için ayrı ek gerekip gerekmediğine bak; kural ezberden yazılmaz: Almanya gesetze-im-internet.de, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`); Hollanda `nl_search_legislation` ve `nl_get_provision` (`nl-rechtspraak-mcp-rehberi.md`). AB, Birleşik Krallık ve listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
 ### 3. Çekirdek politikayı yaz
 
@@ -2078,7 +2069,7 @@ Uyarılar, savunma tutanakları, performans kayıtları tutarlı bir hikâye anl
 
 ### 8. Yurt dışında çalışan işçi
 
-Uygulanacak hukuk: tarafların seçtiği hukuk, işçinin mutad işyeri hukukunun emredici asgari koruması saklı kalmak üzere (MÖHUK 5718 m. 27). Yabancı kural ezberden yazılmaz: AB toplu işten çıkarma düzenlemesi, CELEX numarasını EUR-Lex'te doğrula, metin CELLAR üç adımı (`eurlex-cellar-rehberi.md`); İngiltere legislation.gov.uk WebFetch (`uk-legislation-rehberi.md`); Almanya gesetze-im-internet.de, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`); Azerbaycan Əmək Məcəlləsi, e-qanun.az WebFetch (`azerbaycan-hukuk-rehberi.md`; statü doğrulanmaz). Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+Uygulanacak hukuk: tarafların seçtiği hukuk, işçinin mutad işyeri hukukunun emredici asgari koruması saklı kalmak üzere (MÖHUK 5718 m. 27). Yabancı kural ezberden yazılmaz: Almanya gesetze-im-internet.de, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`). AB, Birleşik Krallık ve listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
 ### 9. Arthur MCP (`tr_`)
 
@@ -2266,7 +2257,7 @@ tr_ictihat_semantik_ara(initial_keyword="imzalı bordro fazla mesai", query="imz
 
 Sonuç azsa sessizce doldurma: "[araç] [N] sonuç döndü; kapsam ince. Seçenekler: (1) sorguyu genişlet, (2) başka araç, (3) web — `[web — doğrula]` etiketiyle, (4) doğrulanmamış diye işaretle ve dur." Etiketler: `[Arthur TR — 4857 m. X — GG.AA.YYYY]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`; etiketleri silme.
 
-Yabancı yargı çevresi: kural ezberden verilmez. AB çalışma süresi düzenlemesi: CELEX numarasını EUR-Lex'te doğrula, metin CELLAR üç adımı (`eurlex-cellar-rehberi.md`); Azerbaycan: Əmək Məcəlləsi, e-qanun.az WebFetch (`azerbaycan-hukuk-rehberi.md`; statü doğrulanmaz); İngiltere: Working Time Regulations 1998, legislation.gov.uk WebFetch (`uk-legislation-rehberi.md`) `uksi/1998/1833`. Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+Yabancı yargı çevresi: kural ezberden verilmez; Almanya, Fransa, İtalya, İsviçre, Avusturya ve Hollanda için önekli araç. AB, Birleşik Krallık ve listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
 ## Çıktı
 
@@ -2436,7 +2427,7 @@ Türkiye'de sık görülen 🔴 kalıplar: eski işçinin "danışman" ya da alt
 
 ### 5. Yurt dışında yapılacak iş
 
-Uygulanacak hukuk MÖHUK 5718 m. 27. Yabancı ülkenin ölçütü ezberden yazılmaz: AB platform çalışması düzenlemesi: CELEX numarasını EUR-Lex'te doğrula, metin CELLAR üç adımı (`eurlex-cellar-rehberi.md`); Hollanda `nl_search_legislation` ve `nl_get_provision` (`nl-rechtspraak-mcp-rehberi.md`); İngiltere legislation.gov.uk WebFetch (`uk-legislation-rehberi.md`); Almanya gesetze-im-internet.de, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`); Azerbaycan Əmək Məcəlləsi, e-qanun.az WebFetch (`azerbaycan-hukuk-rehberi.md`; statü doğrulanmaz). Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+Uygulanacak hukuk MÖHUK 5718 m. 27. Yabancı ülkenin ölçütü ezberden yazılmaz: Hollanda `nl_search_legislation` ve `nl_get_provision` (`nl-rechtspraak-mcp-rehberi.md`); Almanya gesetze-im-internet.de, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`). AB, Birleşik Krallık ve listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
 ### 6. Arthur MCP (`tr_`)
 
