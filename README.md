@@ -102,7 +102,7 @@ yaradığı yazar ve ilk kurulumda hiçbir kutu işaretli gelmez. En az bir pake
 |---|---|
 | **Hukuk Bürosu** | Avukatlar ve hukuk büroları |
 | **Kurumsal Asistan** | Şirket hukuk birimleri |
-| **Courthouse** | Hâkim ve kalem ([Courthouse sayfası](ArthurLegal-Courthouse-v1.2.12-Public-Release/)) |
+| **Courthouse** | Hâkim ve kalem ([Courthouse sayfası](ArthurLegal-Courthouse-v1.2.13-Public-Release/)) |
 | **Akademisyen** | Hukuk akademisyenleri |
 | **ArthurTapu** | Ada/parsel ya da yer adıyla canlı parsel bilgisi, kroki ve harç |
 | **ArthurMask** | Belgeleri yapay zekâya (Claude ya da ChatGPT) vermeden önce bu bilgisayarda maskeler (yaklaşık 1 GB indirilir). Hukuk Bürosu ya da Kurumsal ile birlikte seçilirse Windows'ta [UYAP Dashboard](#uyap) da gelir |
@@ -343,7 +343,7 @@ description under it, and nothing is ticked on a first installation. At least on
 |---|---|
 | **Law Firm** | Lawyers and law firms |
 | **Corporate Assistant** | In-house legal teams |
-| **Courthouse** | Judges and court clerks (Turkish procedure; [Courthouse page](ArthurLegal-Courthouse-v1.2.12-Public-Release/), in Turkish) |
+| **Courthouse** | Judges and court clerks (Turkish procedure; [Courthouse page](ArthurLegal-Courthouse-v1.2.13-Public-Release/), in Turkish) |
 | **Academician** | Legal academics |
 | **ArthurTapu** | Live Turkish land-registry parcels by block/parcel or place name, with sketch and fees |
 | **ArthurMask** | Masks documents on this computer before the AI (Claude or ChatGPT) sees them (about 1 GB download). Ticked together with Law Firm or Corporate, it also brings the [UYAP Dashboard](#uyap-en) on Windows |
@@ -631,14 +631,14 @@ and the ECHR in the same workflow.
 
 | Profile | Current version | For | Scope |
 |---|---|---|---|
-| **Corporate Assistant** | **[v1.12.13](ArthurLegal-CorporateAssistant-v1.12.13-Public-Release/)** | In-house legal teams | 12 practice areas · 8 countries and the ECHR · 22 Turkish bodies · one MCP connector (with the land registry) · 104 knowledge files · ArthurMask local privacy gate |
-| **Law Firm Assistant** | **[v1.12.14](ArthurLegal-Law-Firm-v1.12.14-Public-Release/)** | Law firms, 0 to 30 staff | 16 practice areas · 8 countries and the ECHR · 22 Turkish bodies · one MCP connector (with the land registry) · 129 knowledge files · ArthurMask local privacy gate |
-| Academician | [v1.1.13](ArthurLegal-Academician-v1.1.13-Public-Release/) | Legal academics | Publication strategy, journal selection, associate-professorship track, ethics board · installer module (Windows, macOS) |
-| **Courthouse** | **[v1.2.12](ArthurLegal-Courthouse-v1.2.12-Public-Release/)** | Judges and court clerks | 12 plugins, 56 skills · 10 court-type profiles · 7 reminder watchers · neutral drafts for the judge or panel to approve · installer module (Windows, macOS) · ArthurMask local privacy gate |
+| **Corporate Assistant** | **[v1.12.14](ArthurLegal-CorporateAssistant-v1.12.14-Public-Release/)** | In-house legal teams | 12 practice areas · 8 countries and the ECHR · 22 Turkish bodies · one MCP connector (with the land registry) · 76 knowledge files · ArthurMask local privacy gate |
+| **Law Firm Assistant** | **[v1.12.15](ArthurLegal-Law-Firm-v1.12.15-Public-Release/)** | Law firms, 0 to 30 staff | 16 practice areas · 8 countries and the ECHR · 22 Turkish bodies · one MCP connector (with the land registry) · 101 knowledge files · ArthurMask local privacy gate |
+| Academician | [v1.1.14](ArthurLegal-Academician-v1.1.14-Public-Release/) | Legal academics | Publication strategy, journal selection, associate-professorship track, ethics board · installer module (Windows, macOS) |
+| **Courthouse** | **[v1.2.13](ArthurLegal-Courthouse-v1.2.13-Public-Release/)** | Judges and court clerks | 12 plugins, 56 skills · 10 court-type profiles · 7 reminder watchers · neutral drafts for the judge or panel to approve · installer module (Windows, macOS) · ArthurMask local privacy gate |
 
 <h3 id="courthouse">Courthouse</h3>
 
-Hâkim ve kalem için paket; güncel sürüm **[Courthouse v1.2.12](ArthurLegal-Courthouse-v1.2.12-Public-Release/)** (Türkçe sayfa). · Package for judges and court clerks; current version **[Courthouse v1.2.12](ArthurLegal-Courthouse-v1.2.12-Public-Release/)** (page in Turkish). Bu bölümün bağlantısı sürüm değişse de aynı kalır: https://github.com/beerbottle90/ArthurLegal#courthouse
+Hâkim ve kalem için paket; güncel sürüm **[Courthouse v1.2.13](ArthurLegal-Courthouse-v1.2.13-Public-Release/)** (Türkçe sayfa). · Package for judges and court clerks; current version **[Courthouse v1.2.13](ArthurLegal-Courthouse-v1.2.13-Public-Release/)** (page in Turkish). Bu bölümün bağlantısı sürüm değişse de aynı kalır: https://github.com/beerbottle90/ArthurLegal#courthouse
 
 The two flagship packages (Corporate, Law Firm) are multi-jurisdictional. The
 Academician and Courthouse packages are built around Turkish academic-promotion
@@ -826,6 +826,49 @@ same as a working source.
 
 Plus `references/MCP-ROADMAP.md` — an evidence-based ranking of which jurisdictions
 justify building an MCP server, and which already have a good enough public API.
+
+<a id="setup-381"></a>
+
+## Setup 3.8.1: research rules restored, guides without sources removed (2026-12-18)
+
+**Fixed: research rules.** In the Law Firm instructions the research rules (checking articles and case references,
+searching for adverse decisions, reporting a decision that was not found with a caveat) are back to their detailed
+wording from before the 3.8.0 simplification. In our internal research discipline exam the simplified wording scored 6
+and 5 out of 10 in two runs, the restored wording 9 and 6.
+
+**Guides without sources removed.** Guides for 19 jurisdictions Arthur no longer has sources for (including the EU and
+the United Kingdom), `MCP-ROADMAP.md` and 4 desk workflows (EU, Azerbaijan, United Kingdom and Japanese legislation)
+were removed. If you ask about these countries Arthur asks you for the text; without it, it writes the UYARI warning
+line and does not answer from memory.
+
+**Packages.** Law Firm 1.12.15, Corporate Assistant 1.12.14, Courthouse 1.2.13, Academician 1.1.14; Professional and
+Personal stay at 1.0.4. The system instructions of the four changed packages changed, so paste them again in a manual
+Claude.ai Projects install and remove the deleted knowledge files listed in each CHANGELOG. Earlier versions are in
+`arsiv/`. Plugins: Claude 1.12.57, ChatGPT 1.12.50. Desk 3.8.1, UYAP bridge 2.2.0. The updater installs 3.8.1 on
+Windows and on a Mac by itself; the change applies after Claude Desktop is restarted.
+
+**Türkçe:** Düzeltildi: Hukuk Bürosu talimatında araştırma kuralları (madde ve karar künyesi doğrulaması, aleyhe
+kararın aranması, bulunamayan kararın çekinceyle bildirilmesi) 3.8.0'daki sadeleştirmeden önceki ayrıntılı metnine
+döndü; iç araştırma disiplini sınavında sadeleştirilmiş metin iki koşuda 10'da 6 ve 5, düzeltilmiş metin 9 ve 6 aldı.
+Arthur'da kaynağı kalmayan 19 yargı çevresinin (AB ve Birleşik Krallık dahil) rehberleri, `MCP-ROADMAP.md` ve masadaki
+4 iş akışı (AB, Azerbaycan, Birleşik Krallık, Japonya mevzuatı) kaldırıldı; bu ülkeler sorulursa Arthur metni sizden
+ister, metin yoksa UYARI satırı yazar, hafızadan cevap vermez. Paketler: Hukuk Bürosu 1.12.15, Kurumsal 1.12.14,
+Courthouse 1.2.13, Akademisyen 1.1.14; Profesyonel ve Bireysel 1.0.4'te kaldı. Değişen dört paketin sistem talimatı
+değişti, elle Claude.ai Projects kurulumunda yeniden yapıştırın ve CHANGELOG'daki silinen bilgi dosyalarını kaldırın.
+Önceki sürümler `arsiv/` klasöründe. Eklentiler: Claude 1.12.57, ChatGPT 1.12.50. Masa 3.8.1, UYAP köprüsü 2.2.0.
+Güncelleyici 3.8.1 sürümünü Windows'ta ve Mac'te kendisi kurar; değişiklik Claude Desktop yeniden açılınca geçerli olur.
+
+**Azərbaycanca:** Düzəldildi: Hüquq Bürosu təlimatında araşdırma qaydaları (maddə və qərar rekvizitlərinin
+yoxlanması, əleyhinə qərarın axtarılması, tapılmayan qərarın qeyd-şərtlə bildirilməsi) 3.8.0-dakı sadələşdirmədən
+əvvəlki ətraflı mətninə qayıtdı; daxili araşdırma intizamı imtahanında sadələşdirilmiş mətn iki dəfə 10-dan 6 və 5,
+düzəldilmiş mətn 9 və 6 aldı. Arthur'da mənbəyi qalmayan 19 yurisdiksiyanın (AB və Birləşmiş Krallıq daxil)
+bələdçiləri, `MCP-ROADMAP.md` və masadakı 4 iş axını (AB, Azərbaycan, Birləşmiş Krallıq, Yaponiya qanunvericiliyi)
+çıxarıldı; bu ölkələr soruşulsa Arthur mətni sizdən istəyir, mətn yoxdursa UYARI sətri yazır, yaddaşdan cavab vermir.
+Paketlər: Hüquq Bürosu 1.12.15, Korporativ 1.12.14, Courthouse 1.2.13, Akademik 1.1.14; Peşəkar və Fərdi 1.0.4-də
+qaldı. Dəyişən dörd paketin sistem təlimatı dəyişdi, Claude.ai Projects-də əl ilə quraşdırmada yenidən yapışdırın və
+CHANGELOG-dakı silinən bilik fayllarını çıxarın. Əvvəlki versiyalar `arsiv/` qovluğundadır. Plaginlər: Claude
+1.12.57, ChatGPT 1.12.50. Masa 3.8.1, UYAP körpüsü 2.2.0. Yeniləyici 3.8.1 versiyasını Windows və Mac üzərində özü
+quraşdırır; dəyişiklik Claude Desktop yenidən açılanda qüvvəyə minir.
 
 <a id="setup-380"></a>
 
