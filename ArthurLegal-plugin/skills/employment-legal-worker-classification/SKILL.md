@@ -138,7 +138,7 @@ Türkiye'de sık görülen 🔴 kalıplar: eski işçinin "danışman" ya da alt
 
 ### 5. Yurt dışında yapılacak iş
 
-Uygulanacak hukuk MÖHUK 5718 m. 27. Yabancı ülkenin ölçütü ezberden yazılmaz: Hollanda `nl_search_legislation` ve `nl_get_provision` (`nl-rechtspraak-mcp-rehberi.md`); Almanya gesetze-im-internet.de, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`). AB, Birleşik Krallık ve listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+Uygulanacak hukuk MÖHUK 5718 m. 27. Yabancı ülkenin ölçütü ezberden yazılmaz: Hollanda `nl_search_legislation` ve `nl_get_provision` (`nl-rechtspraak-mcp-rehberi.md`); Almanya gesetze-im-internet.de, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`); Birleşik Krallık `uk_search_legislation` ve `uk_get_provision` (`uk-legislation-mcp-rehberi.md`). AB ve listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
 ### 6. Arthur MCP (`tr_`)
 

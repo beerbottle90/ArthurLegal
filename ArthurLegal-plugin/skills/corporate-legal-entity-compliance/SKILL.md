@@ -54,7 +54,7 @@ Takip, her şirket için kayıtlı kuruluş ülkesine göre hesaplar. Gerçek ay
 - Grup yapısı ve LEI: Arthur'da GLEIF aracı yok; api.gleif.org WebFetch ile unvan araması, sonra `direct-parent` ve `ultimate-parent` ilişkileri (`gleif-rehberi.md`; konsolidasyon esaslı, sözleşmeyle kontrol görünmez); kayıt gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://search.gleif.org/`.
 - Almanya: HGB § 325 (yıllık hesapların açıklanması — teyit et) `gesetze-im-internet.de/hgb/__325.html`, GmbH için `gesetze-im-internet.de/gmbhg/__[madde].html`; gesetze-im-internet.de, bağlanmazsa dejure.org (`germany-legislation-rehberi.md`).
 - Hollanda: Burgerlijk Wetboek Boek 2 için Arthur MCP `nl_search_legislation` ve `nl_get_provision` (`nl-rechtspraak-mcp-rehberi.md`); yedek `hollanda-hukuku-rehberi.md` (WebFetch), metin gelmezse UYARI satırı. AB düzeyi: Directive (EU) 2017/1132; Arthur AB metnini getirmez, metin kullanıcıdan.
-- Fransa, İtalya, İsviçre, Avusturya: `fr_`, `it_`, `ch_`, `at_` araçları. Öteki ülkeler (Birleşik Krallık dahil) için Arthur'da kaynak yok; metin kullanıcıdan, gelmezse UYARI satırı.
+- Fransa, İtalya, İsviçre, Avusturya, Birleşik Krallık (Companies Act 2006): `fr_`, `it_`, `ch_`, `at_`, `uk_` araçları. Öteki ülkeler için Arthur'da kaynak yok; metin kullanıcıdan, gelmezse UYARI satırı.
 - Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu ya da yerel sicil ajanı görüşü alın."
 - **ABD bağlı ortaklığı (karşılaştırmalı not):** eyalet ve tür (corporation / LLC / LP) ayrımı takvimi ve vergiyi değiştirir; registered agent takvimi esastır. Arthur'da ABD eyalet şirket sicili kaynağı yok.
 
@@ -252,6 +252,6 @@ Her ülke × kalem bir satır. `--format table`: yalnız sonraki 90 günü göst
 | yabanci sirketler hukuku karsilastirmasi, M&A yapisi ogretisi — **ikincil** | `/arthurlegal:legal-research-karsilastirmali-doktrin` |
 | hedef sirketin maddi sozlesmelerinde kloz benchmark (diligence) | `/arthurlegal:legal-research-sozlesme-emsali` |
 
-Rehberler: `${CLAUDE_PLUGIN_ROOT}/references/lex-scholar-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/resourcecontracts-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/karsilastirmali-hukuk-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/nl-rechtspraak-mcp-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/at-ris-mcp-rehberi.md`
+Rehberler: `${CLAUDE_PLUGIN_ROOT}/references/lex-scholar-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/resourcecontracts-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/karsilastirmali-hukuk-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/nl-rechtspraak-mcp-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/uk-legislation-mcp-rehberi.md` · `${CLAUDE_PLUGIN_ROOT}/references/at-ris-mcp-rehberi.md`
 
 ---

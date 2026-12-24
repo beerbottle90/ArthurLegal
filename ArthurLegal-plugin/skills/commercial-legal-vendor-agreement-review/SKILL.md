@@ -148,7 +148,7 @@ Ciddiyet her zaman eklenti ayarına göre verilir. Bir şart hiçbir pozisyona o
 
 Playbook tek bir hukuk tercihini her yere uygular; geçerlilik hukuka göre değişir. Sözleşme Türk hukuku dışında bir hukuka tabiyse yukarıdaki tablo o hukuka aktarılamaz. Kural ezberden yazılmaz; araçla çekilir ve `/arthurlegal:commercial-legal-governing-law-review` ile derinleştirilir:
 - Almanya: gesetze-im-internet.de, bağlanmazsa dejure.org WebFetch (ör. BGB § 307 standart şart denetimi)
-- Fransa `fr_`, İtalya `it_`, İsviçre `ch_`, Avusturya `at_`, Hollanda `nl_`
+- Fransa `fr_`, İtalya `it_`, İsviçre `ch_`, Avusturya `at_`, Hollanda `nl_`, Birleşik Krallık `uk_`
 - ABD: federal mevzuat `us_` (tam metin); içtihat için yalnız kuruluysa üçüncü taraf CourtListener bağlayıcısı (`courtlistener-rehberi.md`)
 - Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 

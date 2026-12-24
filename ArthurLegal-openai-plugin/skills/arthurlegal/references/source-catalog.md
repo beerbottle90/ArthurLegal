@@ -44,7 +44,7 @@
 
 | Kurum | Kaynak | Not |
 |---|---|---|
-| legislation.gov.uk | `https://www.legislation.gov.uk/new/data.feed` ✅ | **Yeni mevzuat Atom feed'i** |
+| legislation.gov.uk | `https://www.legislation.gov.uk/new/data.feed` ✅ | **Yeni mevzuat Atom feed'i**; madde metni için Arthur MCP `uk_get_provision` |
 | ICO | `https://ico.org.uk/about-the-ico/media-centre/` ✅ | ⚠️ `/news-and-blogs/rss/` **404** |
 | Ofgem | `https://www.ofgem.gov.uk/publications` ✅ | ⚠️ `/rss/publications` **404** |
 

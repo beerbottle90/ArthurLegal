@@ -22,10 +22,11 @@ API/WebFetch jurisdiction connector'larının test sonuçları ve birincil eriş
 | 🇨🇭 CH | **Arthur MCP `ch_`** (Fedlex resmî madde metni, bugün yürürlükteki sürüm; madde metninde ve kararlarda arama OpenCaseLaw açık verisinden, 13.12.2026, T115) | ✅ | OpenCaseLaw.ch ve fedlex-connector MCP (isteğe bağlı ek kaynak, `switzerland-caselaw-rehberi.md`); metin gelmezse UYARI: https://www.fedlex.admin.ch/ |
 | 🇦🇹 AT | **Arthur MCP `at_`** (RIS mevzuatı ve içtihadı, bugün yürürlükteki sürüm, resmî madde metni, esas numarasıyla karar; 13.12.2026, T115) | ✅ | RIS OGD API WebFetch (`avusturya-hukuku-rehberi.md`); metin gelmezse UYARI: https://www.ris.bka.gv.at/ |
 | 🇳🇱 NL | **Arthur MCP `nl_`** (wetten.overheid.nl metin araması ve Basiswettenbestand resmî madde metni; rechtspraak.nl tam metin içtihat araması, ECLI ile karar; 13.12.2026, T115) | ✅ | açık API WebFetch (`hollanda-hukuku-rehberi.md`); metin gelmezse UYARI: https://wetten.overheid.nl/ ya da https://uitspraken.rechtspraak.nl/ |
+| 🇬🇧 UK | **Arthur MCP `uk_`** (legislation.gov.uk metin araması ve resmî madde metni; Supreme Court, Employment Appeal Tribunal ve Upper Tribunal kararları tam metin; 24.12.2026, T112). Court of Appeal ve High Court yok | ✅ | metin gelmezse UYARI: https://www.legislation.gov.uk/ ya da https://www.supremecourt.uk/cases |
 | 🇹🇷 KAP | kap.org.tr | ✅ | — |
 | 🇹🇷 e-şirket | e-sirket.mkk.com.tr | ⚠️ JS SPA | Halka açıklar → KAP; tescil → ticaretsicil.gov.tr |
 
-> AB, Birleşik Krallık ve öteki ülkeler için Arthur'da kaynak yok (17.12.2026): metni kullanıcı verir, gelmezse UYARI satırı yazılır.
+> AB ve öteki ülkeler için Arthur'da kaynak yok (17.12.2026): metni kullanıcı verir, gelmezse UYARI satırı yazılır.
 > ❌/⚠️ işaretliler bu test ortamına özgü olabilir (IP/geo/JS); kritik kullanımda yeniden doğrula.
 
 ### MCP sunucuları (WebFetch değil — ayrı connector)
@@ -34,11 +35,11 @@ API/WebFetch jurisdiction connector'larının test sonuçları ve birincil eriş
 |---|---|---|---|---|
 | **Arthur MCP (`tr_`)** | `arthurlegal-mcp.fly.dev/mcp` | Yok | TR mevzuat + yargı — **BİRİNCİL** | `mevzuat-mcp-rehberi.md`, `yargi-mcp-rehberi.md` |
 | **OpenCaseLaw.ch** | `mcp.opencaselaw.ch/sse` | Yok | CH içtihat ve Fedlex: isteğe bağlı ek kaynak (CH için birincil yol Arthur MCP `ch_`) | `switzerland-caselaw-rehberi.md` |
-| **Arthur MCP** | `arthurlegal-mcp.fly.dev/mcp` | Yok | Türkiye dışındaki yargı çevreleri aynı uçta (güncel liste `status`): Almanya içtihadı, Fransa, İtalya, İsviçre, Avusturya, Hollanda ve ABD federal mevzuatı, AİHM. AZ, ES, FI, UK, AB, JP, PL, CZ, KZ, IL araçları 09 ve 10.12.2026'da (A137, A150, A151), İrlanda 11.12.2026'da kaldırıldı ve bu ülkelerin rehberleri 17.12.2026'da paketten çıktı: Arthur'da kaynakları yok. Alman mevzuatı, hukuk doktrini, imzalı sözleşme emsali ve LEI araçları 11.12.2026'da (A171), Bundestag belgeleri 15.12.2026'da kaldırıldı: o konularda ilgili WebFetch rehberi. CH, AT ve NL araçları 13.12.2026'da (T115) döndü | `de-eli-mcp-rehberi.md`, `france-legislation-rehberi.md`, `italy-legislation-rehberi.md`, `switzerland-caselaw-rehberi.md`, `at-ris-mcp-rehberi.md`, `nl-rechtspraak-mcp-rehberi.md`, `us-legislation-rehberi.md`; WebFetch: `germany-legislation-rehberi.md`, `gleif-rehberi.md`, `lex-scholar-rehberi.md`, `resourcecontracts-rehberi.md` |
+| **Arthur MCP** | `arthurlegal-mcp.fly.dev/mcp` | Yok | Türkiye dışındaki yargı çevreleri aynı uçta (güncel liste `status`): Almanya içtihadı, Fransa, İtalya, İsviçre, Avusturya, Hollanda, Birleşik Krallık ve ABD federal mevzuatı, AİHM. AZ, ES, FI, AB, JP, PL, CZ, KZ, IL araçları 09 ve 10.12.2026'da (A137, A150, A151), İrlanda 11.12.2026'da kaldırıldı ve bu ülkelerin rehberleri 17.12.2026'da paketten çıktı: Arthur'da kaynakları yok. Alman mevzuatı, hukuk doktrini, imzalı sözleşme emsali ve LEI araçları 11.12.2026'da (A171), Bundestag belgeleri 15.12.2026'da kaldırıldı: o konularda ilgili WebFetch rehberi. CH, AT ve NL araçları 13.12.2026'da (T115), UK araçları 24.12.2026'da (T112) döndü | `de-eli-mcp-rehberi.md`, `france-legislation-rehberi.md`, `italy-legislation-rehberi.md`, `switzerland-caselaw-rehberi.md`, `at-ris-mcp-rehberi.md`, `nl-rechtspraak-mcp-rehberi.md`, `uk-legislation-mcp-rehberi.md`, `us-legislation-rehberi.md`; WebFetch: `germany-legislation-rehberi.md`, `gleif-rehberi.md`, `lex-scholar-rehberi.md`, `resourcecontracts-rehberi.md` |
 
 > **Arthur MCP auth'suzdur** — adresi bilen herkes tüm araçları çağırabilir;
 > müvekkil adı veya gizli taslak gönderme. Araç adları yargı çevresi önekli
-> (`tr_` `de_` `fr_` `it_` `ch_` `at_` `nl_` `us_` `echr_` `tkgm_` `hesap_`);
+> (`tr_` `de_` `fr_` `it_` `ch_` `at_` `nl_` `uk_` `us_` `echr_` `tkgm_` `hesap_`);
 > `status` aracı her yargı çevresinin indeks kapsamını verir. Bağlantı koparsa
 > ilgili rehberin yedek yoluna düş.
 >
@@ -109,7 +110,7 @@ yardımcı kaynaktır.
 | Türk akademik doktrini (DergiPark) | Arthur'da araç yok: kullanıcının verdiği makale sayfası WebFetch, DOAJ | `lex-scholar-rehberi.md` |
 | İmzalı PSA ve JOA emsali, kloz karşılaştırması | Arthur'da araç yok: api.resourcecontracts.org WebFetch | `resourcecontracts-rehberi.md` |
 | ABD eyalet hukuku (Delaware, California vb.) | Web search + `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` | — (connector yok) |
-| İngiliz içtihadı | Web search / BAILII + `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` | — (connector yok) |
+| İngiliz mevzuatı ve içtihadı | Arthur MCP `uk_` (legislation.gov.uk; Supreme Court ve tribunal kararları). Court of Appeal ve High Court için aracın verdiği arama bağlantısı ve `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` | `uk-legislation-mcp-rehberi.md` |
 
 **Önce TR.** Bir sorunun Türk hukuku ayağı varsa önce Arthur MCP (`tr_`)'ye git;
 yabancı kaynak ek katmandır.
@@ -134,8 +135,9 @@ Bir sözleşmenin **uygulanacak hukuk** (governing law) ve **yetki/tahkim** kloz
    yaygın tercih: İngiliz hukuku + Londra tahkimi (LCIA/ICC) **veya** Türk hukuku
    + ISTAC. Counterparty'nin tek taraflı dayattığı asimetrik venue 🟠/🔴.
 3. **İcra-edilebilirliği çapraz-kontrol et:**
-   - Uygulanacak hukuk **İngiliz hukuku** → Arthur'da kaynak yok; statü metnini kullanıcıdan
-     iste (örn. UCTA 1977, Arbitration Act 1996), yorum için yerel hukukçu görüşü.
+   - Uygulanacak hukuk **İngiliz hukuku** → Arthur MCP `uk_`: statü `uk_get_provision` ile (örn. UCTA 1977,
+     Arbitration Act 1996), içtihat `uk_search_caselaw`; Court of Appeal ve High Court kararları araçta yok,
+     kesin yorum için yerel hukukçu görüşü.
    - Uygulanacak hukuk **ABD/NY hukuku** → statü için Arthur MCP `us_` (yedek GovInfo), içtihat için
      CourtListener (citation verification ile).
    - Uygulanacak hukuk **Türk hukuku** → Arthur MCP (`tr_`) (TBK/TTK).

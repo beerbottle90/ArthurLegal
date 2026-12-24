@@ -1,4 +1,21 @@
 {
+ "3.9.0": {
+  "tr": [
+   "Birleşik Krallık hukuku eklendi. Arthur kanunları legislation.gov.uk'ta arar ve maddenin resmî metnini getirir; yayımlanan metne henüz işlenmemiş değişiklik varsa bunu ayrıca söyler.",
+   "Birleşik Krallık içtihadında Supreme Court, Employment Appeal Tribunal ve Upper Tribunal kararları tam metniyle okunur. Court of Appeal ve High Court kararları araçta yok: Arthur bunu söyler ve resmî arama bağlantısını verir.",
+   "İş akışlarına \"Birleşik Krallık hukuku\" eklendi."
+  ],
+  "az": [
+   "Birləşmiş Krallıq hüququ əlavə olundu. Arthur qanunları legislation.gov.uk-da axtarır və maddənin rəsmi mətnini gətirir; dərc olunmuş mətnə hələ işlənməmiş dəyişiklik varsa, bunu ayrıca bildirir.",
+   "Birləşmiş Krallıq məhkəmə təcrübəsində Supreme Court, Employment Appeal Tribunal və Upper Tribunal qərarları tam mətni ilə oxunur. Court of Appeal və High Court qərarları alətdə yoxdur: Arthur bunu bildirir və rəsmi axtarış keçidini verir.",
+   "İş axınlarına \"Birləşmiş Krallıq hüququ\" əlavə olundu."
+  ],
+  "en": [
+   "United Kingdom law added. Arthur searches statutes on legislation.gov.uk and brings the official text of the section; if there are amendments not yet in the published text, it says so.",
+   "For UK case law, decisions of the Supreme Court, the Employment Appeal Tribunal and the Upper Tribunal are read in full text. Court of Appeal and High Court decisions are not in the tool: Arthur says so and gives the official search link.",
+   "\"UK law\" added to the workflows."
+  ]
+ },
  "3.8.1": {
   "tr": [
    "Düzeltildi: Hukuk Bürosu talimatında araştırma kuralları (madde ve karar künyesi doğrulaması, aleyhe kararın aranması, bulunamayan kararın çekinceyle bildirilmesi) 3.8.0'daki sadeleştirmeden önceki ayrıntılı metnine döndü; iç sınavda bu kurallara uyum 10 soruda ortalama 5,5'ten 7,5'e çıktı.",

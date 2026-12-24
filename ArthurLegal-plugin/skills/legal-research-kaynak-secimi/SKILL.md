@@ -44,6 +44,7 @@ BİRİNCİL (mevzuat, içtihat)  >  EMSAL (imzalı sözleşme)  >  DOKTRİN (aka
 | DE kanun maddesi | gesetze-im-internet.de, yedek dejure.org WebFetch (Arthur'da araç yok) | BİRİNCİL | `germany-legislation-rehberi.md` |
 | NL içtihadı ve mevzuatı | Arthur MCP (`nl_`); yedek WebFetch | BİRİNCİL | `nl-rechtspraak-mcp-rehberi.md`, `hollanda-hukuku-rehberi.md` |
 | AT mevzuatı ve OGH, VwGH, VfGH içtihadı | Arthur MCP (`at_`, RIS); yedek RIS WebFetch | BİRİNCİL | `at-ris-mcp-rehberi.md`, `avusturya-hukuku-rehberi.md` |
+| UK mevzuatı; Supreme Court ve tribunal içtihadı | Arthur MCP (`uk_`); Court of Appeal ve High Court yok | BİRİNCİL | `uk-legislation-mcp-rehberi.md` |
 | **ABD atıfı doğrulama (uydurma savunması)** | **CourtListener** | **ZORUNLU GEÇİŞ** | `abd-atif-dogrulama-rehberi.md` |
 | **TR kanun maddesi doğrulama (teslim öncesi, belge gövdesi dâhil)** | **Arthur MCP `tr_mevzuat_madde_getir`** | **ZORUNLU GEÇİŞ** | `mevzuat-mcp-rehberi.md` bölüm 9 |
 | **Karşı taraf kimliği (LEI, ana ortak)** | **GLEIF API WebFetch** (Arthur'da araç yok) | **TARAMA ÖN ADIMI** | `gleif-rehberi.md` |

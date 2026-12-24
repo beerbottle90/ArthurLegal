@@ -130,7 +130,7 @@ Etkenlerin ağırlığı ve "esas unsur" tespiti **tartışmalı — içtihadı 
 **Yabancı ülke kapsamdaysa** kuralı ezberden verme; araçla çek:
 - AB: AB Marka Tüzüğü 2017/1001 (CELEX `32017R1001`); Arthur AB metnini getirmez, nispi ret ve hak kapsamı maddelerini kullanıcının verdiği metinden bul.
 - Almanya: MarkenG § 14: gesetze-im-internet.de, bağlanmazsa dejure.org WebFetch (`germany-legislation-rehberi.md`).
-- Listede olmayan ülke: önce Arthur önekine bak (`fr_`, `it_`, `ch_`, `at_`, `nl_`, `us_`) ve o ülkenin marka kanununu araçla ara; Alman kanun maddesi için `germany-legislation-rehberi.md` WebFetch yolu. Madrid/WIPO ve öneki olmayan ülkeler: "Arthur'da bu kaynak yok; yerel marka vekilinin görüşünü alın." Türk ölçütünü sessizce başka ülkeye uygulama.
+- Listede olmayan ülke: önce Arthur önekine bak (`fr_`, `it_`, `ch_`, `at_`, `nl_`, `uk_`, `us_`) ve o ülkenin marka kanununu araçla ara; Alman kanun maddesi için `germany-legislation-rehberi.md` WebFetch yolu. Madrid/WIPO ve öneki olmayan ülkeler: "Arthur'da bu kaynak yok; yerel marka vekilinin görüşünü alın." Türk ölçütünü sessizce başka ülkeye uygulama.
 
 ## Önerilen sonraki adımlar
 

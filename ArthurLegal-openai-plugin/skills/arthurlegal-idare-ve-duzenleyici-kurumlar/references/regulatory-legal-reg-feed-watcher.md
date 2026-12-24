@@ -95,7 +95,8 @@ Genel kurallar:
    Tabloda olmayan kaynaklar (bugün TİHEK, TBB Disiplin Kurulu, RTÜK, Sayıştay Temyiz Kurulu, Reklam Kurulu, YSK, Kamu Görevlileri Etik Kurulu, HSK, AİHM Türkçe çevirileri, TBMM ve İBK dizini) ve parametreleri `tr_kurum_listesi`'ndedir; watchlist'te varsa aynı araçla, yalnız o kaynağın `search_params` alanıyla çekilir. Kaynağa özgü notlar ve adımlar: ``administrative-legal-kurum-karari-arastirma` iş akışı (`arthurlegal-idare-ve-duzenleyici-kurumlar` becerisi, `../arthurlegal-idare-ve-duzenleyici-kurumlar/references/administrative-legal-kurum-karari-arastirma.md`)`.
 4. **AYM norm denetimi** (watchlist'in dayandığı temel kanunlar için): `tr_aym_ara(kind="norm", query="6446 sayılı Elektrik Piyasası Kanunu")`. İptal kararları RG'de de yayımlanır; RG taramasında `query="Anayasa Mahkemesi"` ile yakalanır. İptal hükmü yayım tarihinde ya da AYM'nin belirlediği ileri tarihte yürürlükten kalkar (Anayasa m. 153/3); bu tarihi ayrıca yaz.
 5. **Yabancı yargı çevreleri** (yalnız watchlist'te varsa):
-   - AB, Birleşik Krallık, İrlanda: Arthur'da kaynak yok; tarama yapılamaz, UYARI satırı
+   - Birleşik Krallık `uk_search_legislation(query=..., year=...)`; değişen maddede `uk_get_provision` ve `amendments_not_in_text` alanı (`uk-legislation-mcp-rehberi.md`).
+   - AB, İrlanda: Arthur'da kaynak yok; tarama yapılamaz, UYARI satırı
    - Almanya: Arthur'da mevzuat aracı yok; izlenen kanunun maddesini gesetze-im-internet.de, bağlanmazsa dejure.org web erişimi ile çek (`germany-legislation-rehberi.md`); gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.gesetze-im-internet.de/`
    - ABD `us_search_federal_register(query=..., date_from=...)`. Avusturya ve Hollanda için `at_search_legislation` ve `nl_search_legislation` (`at-ris-mcp-rehberi.md`, `nl-rechtspraak-mcp-rehberi.md`). Tarama yapılamazsa UYARI satırı yaz.
    - Listede olmayan ülke: "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
