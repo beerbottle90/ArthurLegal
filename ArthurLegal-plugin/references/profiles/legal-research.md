@@ -15,8 +15,8 @@ alanları `/arthurlegal:firm-operations-cold-start-interview` ile doldurulabilir
 
 `firm-profile.md` oku. Bu eklentiye özel:
 
-**Arthur MCP:** `https://arthurlegal-mcp.fly.dev/mcp`: Türkiye dâhil sekiz ülke (Almanya yalnız içtihat), AİHM, tapu-kadastro (`tkgm_`) ve hesap kartları
-tek connector'da (`tr_` `de_` `fr_` `it_` `ch_` `at_` `nl_` `us_` `echr_` `tkgm_` `hesap_`). LEI, doktrin ve sözleşme emsali için Arthur'da araç yok:
+**Arthur MCP:** `https://arthurlegal-mcp.fly.dev/mcp`: Türkiye dâhil dokuz ülke (Almanya yalnız içtihat), AİHM, tapu-kadastro (`tkgm_`) ve hesap kartları
+tek connector'da (`tr_` `de_` `fr_` `it_` `ch_` `at_` `nl_` `uk_` `us_` `echr_` `tkgm_` `hesap_`). LEI, doktrin ve sözleşme emsali için Arthur'da araç yok:
 WebFetch (`gleif-rehberi.md`, `lex-scholar-rehberi.md`, `resourcecontracts-rehberi.md`). Kurulum dosyası bu araçları kendiliğinden bağlar; ayrı connector kurmak gerekmez.
 Bir araç görünmüyorsa önce `status` çağrılır.
 **OpenAlex API key (opsiyonel, ücretsiz):** `[DOLDUR — yoksa bütçe ~100 arama/gün]`
@@ -151,5 +151,5 @@ Bir dosyaya konan araştırma notu şunları taşımalı:
 
 ---
 
-*Arthur Law Firm Assistant v1.12.15: kaynak katmanı profili.
+*Arthur Law Firm Assistant v1.12.16: kaynak katmanı profili.
 Companion skill: `skills/legal-research__skills.md`.*

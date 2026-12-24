@@ -100,7 +100,7 @@ Sırayla:
 
 - Yurt dışındaki sunucuda barındırmanın yurt dışı aktarım sayılması **yerleşik Kurul uygulaması — kararı çek** (`tr_semantik_ara(kurum="kvkk", query="yurt dışında bulunan sunucu bulut hizmeti aktarım")`).
 - Yurt dışı aktarım var, mekanizma yok → 🔴 (hukuka uygun aktarım yolu yok).
-- **AB tarafı** (veri aktaran AB'de ya da GDPR uygulanıyor): üçüncü ülkelere aktarım klozları CELEX 32021D0914, metin kullanıcıdan (Arthur AB metnini getirmez); veri sorumlusu–veri işleyen klozlarının CELEX numarasını ezberden yazma, EUR-Lex'te doğrula; Türkiye hakkında AB yeterlilik kararı olup olmadığını EUR-Lex'te kontrol et, ezberden söyleme; doğrulanamazsa "UYARI: veri çekilemedi, teyidiniz gerekli: https://eur-lex.europa.eu/". **İngiltere:** Arthur'da kaynak yok; metin kullanıcıdan. Aktarım etki değerlendirmesi gerekip gerekmediğini işaretle; değerlendirmeyi bu skill yapmaz.
+- **AB tarafı** (veri aktaran AB'de ya da GDPR uygulanıyor): üçüncü ülkelere aktarım klozları CELEX 32021D0914, metin kullanıcıdan (Arthur AB metnini getirmez); veri sorumlusu–veri işleyen klozlarının CELEX numarasını ezberden yazma, EUR-Lex'te doğrula; Türkiye hakkında AB yeterlilik kararı olup olmadığını EUR-Lex'te kontrol et, ezberden söyleme; doğrulanamazsa "UYARI: veri çekilemedi, teyidiniz gerekli: https://eur-lex.europa.eu/". **İngiltere:** UK GDPR ve Data Protection Act 2018 metni `uk_get_provision` ile; aktarım sözleşmesi şablonları (ICO) kullanıcıdan. Aktarım etki değerlendirmesi gerekip gerekmediğini işaretle; değerlendirmeyi bu skill yapmaz.
 
 ### Veri işleyen olduğumuzda — savunma
 

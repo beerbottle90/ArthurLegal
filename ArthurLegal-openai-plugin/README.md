@@ -1,7 +1,7 @@
 # Arthur plugin (ChatGPT)
 
 Arthur is a Turkish-law-first legal assistant for lawyers in Türkiye. This plugin brings its working rules,
-119 law-firm workflows and 33 setup helpers to ChatGPT as 12 skills (one rule skill and 11 practice
+120 law-firm workflows and 33 setup helpers to ChatGPT as 12 skills (one rule skill and 11 practice
 areas), connected to Arthur MCP at `https://arthurlegal-mcp.fly.dev/openai/mcp`.
 
 **Status:** the Arthur installer (v3.4.0 and later) installs these 12 skills in the ChatGPT desktop app, together
@@ -9,7 +9,7 @@ with the local Arthur servers, when ChatGPT is chosen during setup. The plugin i
 plugin directory, and ChatGPT on the web and on a phone is in preparation. It is generated from the same package as
 Arthur's other plugin, so the two stay in step.
 
-Version 1.12.50, generated from the Arthur Law Firm package 1.12.15 by
+Version 1.12.51, generated from the Arthur Law Firm package 1.12.16 by
 `ArthurLegal-setup/yayin/openai_eklenti_uret.py`. Do not edit this folder by hand.
 
 ChatGPT and OpenAI are trademarks of OpenAI.

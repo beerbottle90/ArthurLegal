@@ -68,7 +68,7 @@ Karşı taraf tüzel kişiyi resmî yaptırım listelerinde tara (`yaptirim-tara
 Eşleşme varsa → Adım 3b'ye geçme, dur ve [Uyum Direktörü]'e eskalasyon öner.
 
 ### 3b. Ülke bazlı mevzuat kontrol
-Karşı tarafın hukuku governing law değilse bile taraf yükümlülükleri yerel mevzuata tabi olabilir. İlgili rehberi oku ve bağımlı kanunu önce Arthur MCP'nin ülke önekli aracıyla çek (`fr_`, `it_`, `us_`); Alman kanun maddesinde rehberdeki web erişimi yolu kullanılır; aracı olmayan ülkede metin kullanıcıdan istenir, gelmezse UYARI satırı:
+Karşı tarafın hukuku governing law değilse bile taraf yükümlülükleri yerel mevzuata tabi olabilir. İlgili rehberi oku ve bağımlı kanunu önce Arthur MCP'nin ülke önekli aracıyla çek (`fr_`, `it_`, `uk_`, `us_`); Alman kanun maddesinde rehberdeki web erişimi yolu kullanılır; aracı olmayan ülkede metin kullanıcıdan istenir, gelmezse UYARI satırı:
 
 | Karşı taraf ülkesi | Rehber | Kritik kontrol |
 |---|---|---|
@@ -79,8 +79,9 @@ Karşı tarafın hukuku governing law değilse bile taraf yükümlülükleri yer
 | 🇮🇹 İtalya | `italy-legislation-rehberi.md` | Codice Civile, D.Lgs. 231/2001 |
 | 🇳🇱 Hollanda | **Arthur MCP `nl_`** (`nl-rechtspraak-mcp-rehberi.md`; yedek `hollanda-hukuku-rehberi.md` web erişimi) | BW Boek 6 (borçlar), Boek 2 (şirketler); holding yapılarının varsayılan yargı çevresi |
 | 🇦🇹 Avusturya | **Arthur MCP `at_`** (`at-ris-mcp-rehberi.md`; yedek `avusturya-hukuku-rehberi.md` web erişimi) | ABGB, AktG/GmbHG; Konkurrenzklausel için OGH içtihadı |
+| 🇬🇧 Birleşik Krallık | **Arthur MCP `uk_`** (`uk-legislation-mcp-rehberi.md`) | UCTA 1977 (sınırlama klozu makullüğü), Sale of Goods Act 1979; Supreme Court içtihadı |
 
-Çekilen kanunlara `[DE Mevzuat — ...]` / `[UK Legislation — ...]` vb. atıf koy.
+Çekilen kanunlara `[DE Mevzuat — ...]` / `[UK Mevzuat, ...]` vb. atıf koy.
 Çekemediğin hukuku `UYARI: veri çekilemedi, teyidiniz gerekli: <bağlantı>` etiketle.
 
 ---
@@ -96,12 +97,13 @@ Karşı tarafın hukuku governing law değilse bile taraf yükümlülükleri yer
 - İtalyan hukuku → Arthur MCP `it_` (`it_search_articles` → `it_get_article`; `italy-legislation-rehberi.md`); içtihat yalnız bağlantı
 - İsviçre hukuku → `switzerland-caselaw-rehberi.md` → Arthur MCP `ch_` (Fedlex resmî metni, OpenCaseLaw kararları); isteğe bağlı ek OpenCaseLaw.ch MCP ve Fedlex
 - Türk hukuku → Arthur MCP (`tr_`) (MÖHUK m.24 — hukuk seçimi)
-- İngiliz, AB ve listede olmayan öteki hukuklar: Arthur'da kaynak yok; metni kullanıcıdan iste, gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: <resmî adres>`; yorum için yerel hukukçu görüşü al.
+- İngiliz hukuku → Arthur MCP `uk_`: mevzuat `uk_search_legislation` ve `uk_get_provision`, içtihat `uk_search_caselaw` ve `uk_get_decision` (`uk-legislation-mcp-rehberi.md`); Court of Appeal ve High Court kararı araçta yok, aracın arama bağlantısı ve UYARI satırı
+- AB ve listede olmayan öteki hukuklar: Arthur'da kaynak yok; metni kullanıcıdan iste, gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: <resmî adres>`; yorum için yerel hukukçu görüşü al.
 
 **Tahkim seat** ayrıca kontrol et: seat ülkesinin tahkim mevzuatı arbitral prosedürü yönetir.
 - İsviçre seat → IPRG m.176-194 (`ch_get_article`, SR 291)
 - Fransa seat → Code de procédure civile m.1504 vd.
-- İngiltere seat → Arbitration Act 1996
+- İngiltere seat → Arbitration Act 1996 (güncel madde metni `uk_get_provision`)
 
 ---
 

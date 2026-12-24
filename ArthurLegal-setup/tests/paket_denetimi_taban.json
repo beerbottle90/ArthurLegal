@@ -71,6 +71,7 @@
     "knowledge/references/transfer-pricing-rehberi.md": {"kopyalar": ["CorporateAssistant", "Law-Firm"], "not": "kopyalar tabanda farklı (paket uyarlaması ya da eski kopya); denetim birbirine bağlamaz"},
     "knowledge/references/turkpatent-rehberi.md": {"kopyalar": ["CorporateAssistant = Professional", "Law-Firm"], "not": "kopyalar tabanda farklı (paket uyarlaması ya da eski kopya); denetim birbirine bağlamaz"},
     "knowledge/references/udrp-domain-rehberi.md": {"kopyalar": ["CorporateAssistant", "Law-Firm"], "not": "kopyalar tabanda farklı (paket uyarlaması ya da eski kopya); denetim birbirine bağlamaz"},
+    "knowledge/references/uk-legislation-mcp-rehberi.md": {"kopyalar": ["CorporateAssistant = Law-Firm"], "not": "kopyalar aynı; biri değişirse ötekiler de değişmeli"},
     "knowledge/references/us-legislation-rehberi.md": {"kopyalar": ["CorporateAssistant = Law-Firm"], "not": "kopyalar tabanda farklı (paket uyarlaması ya da eski kopya); denetim birbirine bağlamaz"},
     "knowledge/references/uyap-rehberi.md": {"kopyalar": ["CorporateAssistant", "Courthouse", "Law-Firm"], "not": "kopyalar tabanda farklı (paket uyarlaması ya da eski kopya); denetim birbirine bağlamaz"},
     "knowledge/references/vuk-rehberi.md": {"kopyalar": ["CorporateAssistant = Law-Firm = Professional", "Courthouse"], "not": "kopyalar tabanda kısmen farklı; aynı gruptakiler birlikte değişmeli"},

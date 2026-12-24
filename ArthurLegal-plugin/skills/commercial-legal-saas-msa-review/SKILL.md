@@ -21,7 +21,7 @@ Eklenti ayarında `## Matter workspaces` → `Enabled` `✗` ise bu paragrafı a
 
 ## Yargı çevresi varsayımı ve kaynak disiplini
 
-Otomatik yenileme, fiyat, veri taşınabilirliği ve alt işleyen kuralları yargı çevresine duyarlıdır. Bu inceleme eklenti ayarındaki pozisyonları ve Türk hukukunu esas alır. Sözleşme başka bir hukuku seçmişse ya da kullanıcılar AB'deyse işaretle; analiz olduğu gibi aktarılamaz → `/arthurlegal:commercial-legal-governing-law-review` (Almanya: gesetze-im-internet.de ya da dejure.org; AB ve İngiltere için Arthur'da kaynak yok, metin kullanıcıdan).
+Otomatik yenileme, fiyat, veri taşınabilirliği ve alt işleyen kuralları yargı çevresine duyarlıdır. Bu inceleme eklenti ayarındaki pozisyonları ve Türk hukukunu esas alır. Sözleşme başka bir hukuku seçmişse ya da kullanıcılar AB'deyse işaretle; analiz olduğu gibi aktarılamaz → `/arthurlegal:commercial-legal-governing-law-review` (Almanya: gesetze-im-internet.de ya da dejure.org; İngiltere: `uk_` araçları; AB için Arthur'da kaynak yok, metin kullanıcıdan).
 
 - **Sessiz tamamlama yok.** Araç bir emredici kural için az sonuç dönerse dur: "[araç] [N] sonuç döndü; kapsam ince. Seçenekler: (1) sorguyu genişlet, (2) başka araç, (3) web — `[web — doğrula]` etiketiyle, (4) burada dur ve avukat teyidine işaretle." Düşük güvenli kaynağı kabul kararını avukat verir.
 - **Kaynak etiketi:** `[Arthur TR — 6098 m. X — GG.AA.YYYY]`, yabancı araç için `[Arthur DE/FR/IT — … — GG.AA.YYYY]`, `[web — doğrula]`, `[model bilgisi — doğrula]`, `[kullanıcı verdi]`. Etiketleri silme ya da birleştirme.

@@ -138,7 +138,7 @@ Bu listeden geçir, gereken eskalasyonu tetikle:
 - [ ] **[BORU HATTI PROJESİ] / hükümetlerarası anlaşma alanı?** → Dış hukuk panel + üst yönetim
 - [ ] **Üst yönetim ismi sanık?** → CEO + YK bilgi
 - [ ] **Basına intikal etmiş veya etme riski?** → İletişim Başkanlığı ([İletişim Başkanlığı]) koordinasyon
-- [ ] **Yabancı hukuk / yabancı mahkeme-tahkim ayağı var mı?** → Uyuşmazlık yabancı hukuk yönetimliyse (İngiliz/NY hukuku) veya bir **yabancı mahkeme kararı Türkiye'de tanıma-tenfiz** gerektiriyorsa: MÖHUK 5718 (m. 50 vd. tenfiz, m. 58 vd. tanıma) uygulanır; yabancı hakem kararı için New York Konvansiyonu (`../arthurlegal/references/istac-rehberi.md`). İngiliz statüsü → Arthur'da kaynak yok, metin kullanıcıdan; ABD statüsü/içtihatı → `us-legislation-rehberi.md (bu eklentide yok: kullanıcı API anahtarı ister)` (GovInfo) + `../arthurlegal/references/courtlistener-rehberi.md`. Yönlendirme: `../arthurlegal/references/karsilastirmali-hukuk-rehberi.md`. Yabancı hukukun kesin yorumu için dış yabancı-hukuk uzmanı flag et.
+- [ ] **Yabancı hukuk / yabancı mahkeme-tahkim ayağı var mı?** → Uyuşmazlık yabancı hukuk yönetimliyse (İngiliz/NY hukuku) veya bir **yabancı mahkeme kararı Türkiye'de tanıma-tenfiz** gerektiriyorsa: MÖHUK 5718 (m. 50 vd. tenfiz, m. 58 vd. tanıma) uygulanır; yabancı hakem kararı için New York Konvansiyonu (`../arthurlegal/references/istac-rehberi.md`). İngiliz statüsü ve içtihadı → Arthur MCP `uk_` (`../arthurlegal/references/uk-legislation-mcp-rehberi.md`; Court of Appeal ve High Court yok); ABD statüsü/içtihatı → `us-legislation-rehberi.md (bu eklentide yok: kullanıcı API anahtarı ister)` (GovInfo) + `../arthurlegal/references/courtlistener-rehberi.md`. Yönlendirme: `../arthurlegal/references/karsilastirmali-hukuk-rehberi.md`. Yabancı hukukun kesin yorumu için dış yabancı-hukuk uzmanı flag et.
 
 ### 8. Sınıflandırma ve eskalasyon önerisi
 
@@ -262,4 +262,4 @@ Bu ön kabuldür — Direktör/Başkan zaten onaylama yapmak için tam paketi g�
 |---|---|
 | Turk doktrini (DergiPark 19 hukuk dergisi) + karsilastirmali ogreti — **ikincil**; bir karar kademesini yukseltmez | ``legal-research-karsilastirmali-doktrin` iş akışı (`arthurlegal-arastirma-ve-atif` becerisi, `../arthurlegal-arastirma-ve-atif/references/legal-research-karsilastirmali-doktrin.md`)` |
 
-Rehberler: `../arthurlegal/references/lex-scholar-rehberi.md` · `../arthurlegal/references/resourcecontracts-rehberi.md` · `../arthurlegal/references/karsilastirmali-hukuk-rehberi.md` · `../arthurlegal/references/nl-rechtspraak-mcp-rehberi.md` · `../arthurlegal/references/at-ris-mcp-rehberi.md`
+Rehberler: `../arthurlegal/references/lex-scholar-rehberi.md` · `../arthurlegal/references/resourcecontracts-rehberi.md` · `../arthurlegal/references/karsilastirmali-hukuk-rehberi.md` · `../arthurlegal/references/nl-rechtspraak-mcp-rehberi.md` · `../arthurlegal/references/uk-legislation-mcp-rehberi.md` · `../arthurlegal/references/at-ris-mcp-rehberi.md`

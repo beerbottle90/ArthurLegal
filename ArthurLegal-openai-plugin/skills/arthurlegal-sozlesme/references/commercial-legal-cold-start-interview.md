@@ -74,7 +74,7 @@ Dallanma ve kayıt (`## Who we are` altında `**Practice setting:**` satırı):
 Yapılandırılmış ile **çalışan** bağlantıyı karıştırma.
 - **Arthur MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="6098", madde_no="115")`. Cevap geldiyse ✓.
 - **Sözleşme emsali** (yalnız petrol, gaz ve maden sözleşmeleri, ResourceContracts): Arthur'da araç yok; api.resourcecontracts.org web erişimi (`resourcecontracts-rehberi.md`), atıfa `(MCP kullanılmadı)`; kayıt gelmezse `UYARI: veri çekilemedi, teyidiniz gerekli: https://resourcecontracts.org/`. Ticari NDA/SaaS/tedarik kloz kıyası için uygun değildir.
-- **Yabancı ülke araçları** (`de_`, `fr_`, `it_`, `ch_`, `at_`, `nl_`, `us_`) ve Alman kanun maddesi için web erişimi yolu — yalnız yabancı hukuka tabi sözleşme varsa; önce `status`.
+- **Yabancı ülke araçları** (`de_`, `fr_`, `it_`, `ch_`, `at_`, `nl_`, `uk_`, `us_`) ve Alman kanun maddesi için web erişimi yolu — yalnız yabancı hukuka tabi sözleşme varsa; önce `status`.
 - **CLM (Ironclad vb.), e-imza (DocuSign vb.), belge deposu (Drive, SharePoint, Box), Slack** — deneyebiliyorsan dene; deneyemiyorsan ⚪. KEP için MCP yoktur; KEP adresi varsa `## House style`'a not et.
 
 Raporla: ✓ bağlı (denendi) · ⚪ yapılandırılmış, doğrulanmadı — MCP ayarlarından teyit edin · ✗ yok — [özellik] [manuel yönteme] düşer, nasıl bağlanır, sonra `--check-integrations`. "Hepsine gerek yok; çekirdek özellikler dosya erişimiyle çalışır." Arthur MCP ✗ ise: "Her madde ve karar atfı 'doğrulanmadı' işaretlenir ve UYARI satırı taşır."

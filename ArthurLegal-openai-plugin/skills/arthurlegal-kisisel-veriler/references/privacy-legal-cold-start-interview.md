@@ -92,7 +92,7 @@ Cevabı `## Who we are` altına `**Practice setting:**` olarak yaz.
 
 Yapılandırılmış ile **çalışan** bağlantı farklıdır.
 - **Arthur MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="6698", madde_no="10")` ve `tr_kurum_karari_ara(kurum="kvkk", params={"scan_pages": 1}, limit=3)`. Cevap geldiyse ✓.
-- **Yabancı ülke** — yalnız ilgili kişileri ya da şirket grubu yurt dışındaysa: AB ve Birleşik Krallık için Arthur'da kaynak yok; metni kullanıcıdan iste.
+- **Yabancı ülke** — yalnız ilgili kişileri ya da şirket grubu yurt dışındaysa: Birleşik Krallık için `uk_get_provision` (`act="UK GDPR"`; `uk-legislation-mcp-rehberi.md`); AB için Arthur'da kaynak yok, metni kullanıcıdan iste.
 - **Belge deposu (Google Drive, SharePoint, Box), Slack, zamanlanmış görev** — deneyebiliyorsan dene; deneyemiyorsan ⚪.
 
 Rapor:

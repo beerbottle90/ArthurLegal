@@ -94,7 +94,7 @@ Dallanma:
 
 Yapılandırılmış ile **çalışan** bağlantı farklıdır; karıştırma.
 - **Arthur MCP (`tr_`)** — dene: `tr_mevzuat_madde_getir(number="4857", madde_no="18")` ve `tr_ictihat_ara(courts=["YARGITAYKARARI"], chamber="H9", query="işe iade geçerli neden")`. Cevap geldiyse ✓.
-- **Yabancı ülke kaynakları** (`de_`, `it_`, `ch_`, `at_`, `nl_`, `us_` araçları) — yalnız yurt dışı çalışan/genişleme varsa; araç sonucu ince gelirse önce `status`.
+- **Yabancı ülke kaynakları** (`de_`, `it_`, `ch_`, `at_`, `nl_`, `uk_`, `us_` araçları) — yalnız yurt dışı çalışan/genişleme varsa; araç sonucu ince gelirse önce `status`.
 - **İK/bordro sistemi, belge deposu (Google Drive, SharePoint, Box), Slack** — deneyebiliyorsan dene; deneyemiyorsan ⚪.
 
 Rapor:

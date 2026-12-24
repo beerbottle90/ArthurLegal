@@ -102,7 +102,7 @@ yaradığı yazar ve ilk kurulumda hiçbir kutu işaretli gelmez. En az bir pake
 |---|---|
 | **Hukuk Bürosu** | Avukatlar ve hukuk büroları |
 | **Kurumsal Asistan** | Şirket hukuk birimleri |
-| **Courthouse** | Hâkim ve kalem ([Courthouse sayfası](ArthurLegal-Courthouse-v1.2.13-Public-Release/)) |
+| **Courthouse** | Hâkim ve kalem ([Courthouse sayfası](ArthurLegal-Courthouse-v1.2.14-Public-Release/)) |
 | **Akademisyen** | Hukuk akademisyenleri |
 | **ArthurTapu** | Ada/parsel ya da yer adıyla canlı parsel bilgisi, kroki ve harç |
 | **ArthurMask** | Belgeleri yapay zekâya (Claude ya da ChatGPT) vermeden önce bu bilgisayarda maskeler (yaklaşık 1 GB indirilir). Hukuk Bürosu ya da Kurumsal ile birlikte seçilirse Windows'ta [UYAP Dashboard](#uyap) da gelir |
@@ -343,7 +343,7 @@ description under it, and nothing is ticked on a first installation. At least on
 |---|---|
 | **Law Firm** | Lawyers and law firms |
 | **Corporate Assistant** | In-house legal teams |
-| **Courthouse** | Judges and court clerks (Turkish procedure; [Courthouse page](ArthurLegal-Courthouse-v1.2.13-Public-Release/), in Turkish) |
+| **Courthouse** | Judges and court clerks (Turkish procedure; [Courthouse page](ArthurLegal-Courthouse-v1.2.14-Public-Release/), in Turkish) |
 | **Academician** | Legal academics |
 | **ArthurTapu** | Live Turkish land-registry parcels by block/parcel or place name, with sketch and fees |
 | **ArthurMask** | Masks documents on this computer before the AI (Claude or ChatGPT) sees them (about 1 GB download). Ticked together with Law Firm or Corporate, it also brings the [UYAP Dashboard](#uyap-en) on Windows |
@@ -612,8 +612,8 @@ skills in ChatGPT and refreshes them with every update. In ChatGPT the desk does
 **Multi-jurisdiction legal AI assistant packages that run in Claude Desktop and in the ChatGPT desktop app (one
 installer, Windows and Mac), opened as one panel inside the app: [Arthur Masası](#masa).** They also run as [Claude.ai Projects](https://claude.ai/projects):
 each package is a `SYSTEM_PROMPT.md` (Custom Instructions) plus a `knowledge/`
-folder. Through **one MCP connector** (no auth) they give **legislation and/or case-law access in 8 countries**
-(Türkiye, Germany, France, Italy, Switzerland, Austria, the Netherlands, the United States) **and the ECHR**, full-text decisions of **22 Turkish public
+folder. Through **one MCP connector** (no auth) they give **legislation and/or case-law access in 9 countries**
+(Türkiye, Germany, France, Italy, Switzerland, Austria, the Netherlands, the United Kingdom, the United States) **and the ECHR**, full-text decisions of **22 Turkish public
 bodies**, and the Turkish land registry; see [Jurisdictional coverage](#jurisdictional-coverage).
 
 <img src="ArthurLegal-setup/varlik/banner-en.png" alt="Arthur logo" width="360">
@@ -624,21 +624,21 @@ bodies**, and the Turkish land registry; see [Jurisdictional coverage](#jurisdic
 > **Türkçe:** [Windows kurulum dosyası](https://github.com/beerbottle90/ArthurLegal/releases/download/arthur-mask/ArthurMask-Kurulum.exe): inen dosyaya çift tıklayın. [macOS disk görüntüsü](https://github.com/beerbottle90/ArthurLegal/releases/download/arthur-mask/ArthurMask-Kurulum.dmg): ArthurMask'i Uygulamalar'a sürükleyin, ilk açılışta Gizlilik ve Güvenlik → Yine de Aç ile onaylayın; anlatım paketlerdeki `ARTHUR-MASK.md` dosyasında. Arthur kurulumunda ArthurMask'i işaretlerseniz ChatGPT'de de çalışır.
 
 Built for lawyers in Türkiye whose matters cross borders: Turkish statutes, case law and regulators' decisions in
-full text, with the official sources of Germany, France, Italy, Switzerland, Austria, the Netherlands, the United States
-and the ECHR in the same workflow.
+full text, with the official sources of Germany, France, Italy, Switzerland, Austria, the Netherlands, the United Kingdom,
+the United States and the ECHR in the same workflow.
 
 ## Packages — current versions
 
 | Profile | Current version | For | Scope |
 |---|---|---|---|
-| **Corporate Assistant** | **[v1.12.14](ArthurLegal-CorporateAssistant-v1.12.14-Public-Release/)** | In-house legal teams | 12 practice areas · 8 countries and the ECHR · 22 Turkish bodies · one MCP connector (with the land registry) · 76 knowledge files · ArthurMask local privacy gate |
-| **Law Firm Assistant** | **[v1.12.15](ArthurLegal-Law-Firm-v1.12.15-Public-Release/)** | Law firms, 0 to 30 staff | 16 practice areas · 8 countries and the ECHR · 22 Turkish bodies · one MCP connector (with the land registry) · 101 knowledge files · ArthurMask local privacy gate |
-| Academician | [v1.1.14](ArthurLegal-Academician-v1.1.14-Public-Release/) | Legal academics | Publication strategy, journal selection, associate-professorship track, ethics board · installer module (Windows, macOS) |
-| **Courthouse** | **[v1.2.13](ArthurLegal-Courthouse-v1.2.13-Public-Release/)** | Judges and court clerks | 12 plugins, 56 skills · 10 court-type profiles · 7 reminder watchers · neutral drafts for the judge or panel to approve · installer module (Windows, macOS) · ArthurMask local privacy gate |
+| **Corporate Assistant** | **[v1.12.15](ArthurLegal-CorporateAssistant-v1.12.15-Public-Release/)** | In-house legal teams | 12 practice areas · 9 countries and the ECHR · 22 Turkish bodies · one MCP connector (with the land registry) · 77 knowledge files · ArthurMask local privacy gate |
+| **Law Firm Assistant** | **[v1.12.16](ArthurLegal-Law-Firm-v1.12.16-Public-Release/)** | Law firms, 0 to 30 staff | 16 practice areas · 9 countries and the ECHR · 22 Turkish bodies · one MCP connector (with the land registry) · 102 knowledge files · ArthurMask local privacy gate |
+| Academician | [v1.1.15](ArthurLegal-Academician-v1.1.15-Public-Release/) | Legal academics | Publication strategy, journal selection, associate-professorship track, ethics board · installer module (Windows, macOS) |
+| **Courthouse** | **[v1.2.14](ArthurLegal-Courthouse-v1.2.14-Public-Release/)** | Judges and court clerks | 12 plugins, 56 skills · 10 court-type profiles · 7 reminder watchers · neutral drafts for the judge or panel to approve · installer module (Windows, macOS) · ArthurMask local privacy gate |
 
 <h3 id="courthouse">Courthouse</h3>
 
-Hâkim ve kalem için paket; güncel sürüm **[Courthouse v1.2.13](ArthurLegal-Courthouse-v1.2.13-Public-Release/)** (Türkçe sayfa). · Package for judges and court clerks; current version **[Courthouse v1.2.13](ArthurLegal-Courthouse-v1.2.13-Public-Release/)** (page in Turkish). Bu bölümün bağlantısı sürüm değişse de aynı kalır: https://github.com/beerbottle90/ArthurLegal#courthouse
+Hâkim ve kalem için paket; güncel sürüm **[Courthouse v1.2.14](ArthurLegal-Courthouse-v1.2.14-Public-Release/)** (Türkçe sayfa). · Package for judges and court clerks; current version **[Courthouse v1.2.14](ArthurLegal-Courthouse-v1.2.14-Public-Release/)** (page in Turkish). Bu bölümün bağlantısı sürüm değişse de aynı kalır: https://github.com/beerbottle90/ArthurLegal#courthouse
 
 The two flagship packages (Corporate, Law Firm) are multi-jurisdictional. The
 Academician and Courthouse packages are built around Turkish academic-promotion
@@ -756,9 +756,9 @@ Coverage is real but **not uniform in depth** — the packages state which tier 
 source sits in, and the assistant flags reduced coverage in its output rather
 than filling the gap with recalled text.
 
-**Legislation and/or case-law access in 8 countries and the ECHR; full-text decisions of 22 Turkish public bodies**
+**Legislation and/or case-law access in 9 countries and the ECHR; full-text decisions of 22 Turkish public bodies**
 (checked on 11 December 2026 on both endpoints, one search and one full text each; Switzerland, Austria and the
-Netherlands returned on 13 December 2026):
+Netherlands returned on 13 December 2026, the United Kingdom on 24 December 2026):
 
 | Where | What Arthur MCP reads from the official source |
 |---|---|
@@ -770,16 +770,18 @@ Netherlands returned on 13 December 2026):
 | 🇨🇭 Switzerland | Federal legislation in its official text, version in force today (Fedlex), and federal and cantonal court decisions (OpenCaseLaw open data, with the court's own link) |
 | 🇦🇹 Austria | Legislation in force today with the official provision text, and OGH, VwGH and VfGH case law (RIS) |
 | 🇳🇱 Netherlands | Legislation text search and the official article text (wetten.overheid.nl), and case law (rechtspraak.nl) |
+| 🇬🇧 United Kingdom | Legislation text search and the official provision text, with the amendments not yet in the text (legislation.gov.uk); decisions of the Supreme Court, the Employment Appeal Tribunal and the Upper Tribunal in full text. Court of Appeal and High Court decisions are not read: Arthur gives the official search link |
 | 🇺🇸 United States | Federal statutes (United States Code) and the Federal Register |
 | ECHR | Judgments and decisions (HUDOC) |
 | Sports bodies abroad | CAS and FIBA BAT decisions, read from the body's own page |
 
 Türkiye has the deepest coverage. A source that does not reliably bring the full text, or whose search by question
-does not find the governing law, is out of Arthur MCP: Azerbaijan, Spain, Finland, Ireland, the UK, the EU and CJEU,
+does not find the governing law, is out of Arthur MCP: Azerbaijan, Spain, Finland, Ireland, the EU and CJEU,
 Japan, Kazakhstan, Czechia, Poland, Israel, German statutes, doctrine, contract precedents and LEI were taken out
 between 9 and 11 December 2026, and the Bundestag papers on 15 December 2026; their code stays in the repository and a
 source returns only after it passes that test again. Switzerland, Austria and the Netherlands passed it and returned on
-13 December 2026. Optional third-party connectors (OpenCaseLaw.ch, CourtListener, Fedlex) can be added in Claude; they
+13 December 2026; the United Kingdom, also taken out in December, passed it with new search tools and case law and
+returned on 24 December 2026. Optional third-party connectors (OpenCaseLaw.ch, CourtListener, Fedlex) can be added in Claude; they
 are not part of Arthur and not counted above.
 
 ## v1.6.0 — Source audit: 7 broken sources fixed, 6 new jurisdictions (2026-08-30)
@@ -826,6 +828,46 @@ same as a working source.
 
 Plus `references/MCP-ROADMAP.md` — an evidence-based ranking of which jurisdictions
 justify building an MCP server, and which already have a good enough public API.
+
+<a id="setup-390"></a>
+
+## Setup 3.9.0: United Kingdom legislation and case law (2026-12-24)
+
+**United Kingdom law.** Arthur searches statutes on legislation.gov.uk and brings the official text of the section. If
+there are amendments not yet in the published text, it says so. Decisions of the Supreme Court, the Employment Appeal
+Tribunal and the Upper Tribunal are read in full text; first instance tribunals only on request. Court of Appeal, High
+Court, House of Lords, Scottish and Northern Irish decisions are not in the tool: Arthur says so and gives the official
+search link with the UYARI warning line. Arthur now gives access to legislation and/or case law in 9 countries and to
+ECtHR judgments.
+
+**Packages.** Law Firm 1.12.16, Corporate Assistant 1.12.15, Courthouse 1.2.14, Academician 1.1.15; Professional and
+Personal stay at 1.0.4. The system instructions of the four changed packages changed, so paste them again in a manual
+Claude.ai Projects install; the Law Firm and Corporate packages have one new guide, `uk-legislation-mcp-rehberi.md`.
+Earlier versions are in `arsiv/`. Plugins: Claude 1.12.58, ChatGPT 1.12.51. Desk 3.9.0, UYAP bridge 2.2.0. The updater
+installs 3.9.0 on Windows and on a Mac by itself; the change applies after Claude Desktop is restarted.
+
+**Türkçe:** Yeni: Birleşik Krallık hukuku. Arthur kanunları legislation.gov.uk'ta arar ve maddenin resmî metnini
+getirir; yayımlanan metne henüz işlenmemiş değişiklik varsa bunu ayrıca söyler. Supreme Court, Employment Appeal
+Tribunal ve Upper Tribunal kararları tam metniyle okunur; ilk derece kararları yalnız istenince. Court of Appeal, High
+Court, House of Lords, İskoçya ve Kuzey İrlanda kararları araçta yok: Arthur bunu söyler, resmî arama bağlantısını
+UYARI satırıyla verir. Arthur artık 9 ülkede ve AİHM kararlarında mevzuat ve/veya içtihada erişir. Paketler: Hukuk
+Bürosu 1.12.16, Kurumsal 1.12.15, Courthouse 1.2.14, Akademisyen 1.1.15; Profesyonel ve Bireysel 1.0.4'te kaldı.
+Değişen dört paketin sistem talimatı değişti, elle Claude.ai Projects kurulumunda yeniden yapıştırın; Hukuk Bürosu ve
+Kurumsal paketlerine bir rehber eklendi (`uk-legislation-mcp-rehberi.md`). Önceki sürümler `arsiv/` klasöründe.
+Eklentiler: Claude 1.12.58, ChatGPT 1.12.51. Masa 3.9.0, UYAP köprüsü 2.2.0. Güncelleyici 3.9.0 sürümünü Windows'ta ve
+Mac'te kendisi kurar; değişiklik Claude Desktop yeniden açılınca geçerli olur.
+
+**Azərbaycanca:** Yeni: Birləşmiş Krallıq hüququ. Arthur qanunları legislation.gov.uk-da axtarır və maddənin rəsmi
+mətnini gətirir; dərc olunmuş mətnə hələ işlənməmiş dəyişiklik varsa, bunu ayrıca bildirir. Supreme Court, Employment
+Appeal Tribunal və Upper Tribunal qərarları tam mətni ilə oxunur; birinci instansiya qərarları yalnız istənildikdə.
+Court of Appeal, High Court, House of Lords, Şotlandiya və Şimali İrlandiya qərarları alətdə yoxdur: Arthur bunu
+bildirir, rəsmi axtarış keçidini UYARI sətri ilə verir. Arthur indi 9 ölkədə və AİHM qərarlarında qanunvericilik
+və/və ya məhkəmə təcrübəsinə çıxış verir. Paketlər: Hüquq Bürosu 1.12.16, Korporativ 1.12.15, Courthouse 1.2.14,
+Akademik 1.1.15; Peşəkar və Fərdi 1.0.4-də qaldı. Dəyişən dörd paketin sistem təlimatı dəyişdi, Claude.ai Projects-də
+əl ilə quraşdırmada yenidən yapışdırın; Hüquq Bürosu və Korporativ paketlərinə bir bələdçi əlavə olundu
+(`uk-legislation-mcp-rehberi.md`). Əvvəlki versiyalar `arsiv/` qovluğundadır. Plaginlər: Claude 1.12.58, ChatGPT 1.12.51.
+Masa 3.9.0, UYAP körpüsü 2.2.0. Yeniləyici 3.9.0 versiyasını Windows və Mac üzərində özü quraşdırır; dəyişiklik Claude
+Desktop yenidən açılanda qüvvəyə minir.
 
 <a id="setup-381"></a>
 

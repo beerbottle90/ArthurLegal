@@ -74,7 +74,7 @@ Süresinde yenilenmeyen marka ve tasarımın hakkı sona erer (SMK m. 28/1-a, m.
 **Yabancı ofisler — kuralı ezberden hesaplama.** Araçla çek, `custom_rules`'a `source` alanıyla yaz:
 - AB markası ve topluluk tasarımı: CELEX `32017R1001` (AB Marka Tüzüğü), CELEX `32002R0006` + değişiklik `32024R2822` (topluluk tasarımları); Arthur AB metnini getirmez, metin kullanıcıdan.
 - Almanya marka süresi ve yenileme: MarkenG § 47: gesetze-im-internet.de, bağlanmazsa dejure.org WebFetch (`germany-legislation-rehberi.md`).
-- Öneki olan öteki ülkeler (`fr_`, `it_`, `ch_`, `at_`, `nl_`, `us_`): süre ve yenileme kuralını ulusal kanundan araçla çek; öneki olmayan ülkede kaynak yok; ücret tutarı için yine yerel vekile teyit.
+- Öneki olan öteki ülkeler (`fr_`, `it_`, `ch_`, `at_`, `nl_`, `uk_`, `us_`): süre ve yenileme kuralını ulusal kanundan araçla çek; öneki olmayan ülkede kaynak yok; ücret tutarı için yine yerel vekile teyit.
 - Öneki olmayan ülkeler (ABD dahil), EPO yıllık ücretleri, WIPO: "Arthur'da kaynak yok" → `agent_managed: true`, yerel vekile teyit.
 
 **Alan adları:** kayıt kuruluşunun bitiş tarihini kaydet; ek süre ve geri alma kuralları kayıt kuruluşuna göre değişir — kayıt kuruluşundan teyit et (Arthur'da araç yok).

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """ChatGPT (OpenAI) eklentisi: Law Firm paketinden `ArthurLegal-openai-plugin/` klasörünü üretir.
 
-Claude eklentisiyle (eklenti_uret.py, `ArthurLegal-plugin/`, 153 beceri) aynı kaynaktan üretilir, onu değiştirmez
+Claude eklentisiyle (eklenti_uret.py, `ArthurLegal-plugin/`, 154 beceri) aynı kaynaktan üretilir, onu değiştirmez
 (16.11.2026, K3/K6). ChatGPT'nin beceri listesi bütçesi dardır (bağlamın %2'si ya da 8.000 karakter), bu yüzden paket:
 
   - 1 kural becerisi (`skills/arthurlegal/`): SYSTEM_PROMPT, sağlayıcıdan bağımsız dille; rehberler, pratik profilleri
     ve büro profili onun `references/` klasöründe. Masayı açma cümlesi açıklamadadır (K24).
-  - 11 alan becerisi (masadaki İş akışları kategorileri, `tasarim/is-akislari.json`): 119 iş akışı ve 33 yardımcı
+  - 11 alan becerisi (masadaki İş akışları kategorileri, `tasarim/is-akislari.json`): 120 iş akışı ve 33 yardımcı
     beceri, kendi alanının `references/` klasöründe tam metin.
 
 Bağlantı OpenAI profilidir (`/openai/mcp`, K11/K12). Claude'a özgü yollar ve adlar çevrilir (OpenAI kuralı: "Replace
@@ -347,7 +347,7 @@ def uret(kok: Path = KOK, surum: Optional[str] = None) -> Dict[str, bytes]:
         "extensions": {"com.openai": {"interface": {
             "displayName": "Arthur",
             "shortDescription": "Turkish legal research with citations checked against the official text",
-            "longDescription": ("Legislation, case law and regulator decisions from official sources in eight "
+            "longDescription": ("Legislation, case law and regulator decisions from official sources in nine "
                                 "countries and the ECtHR, Turkish first; %d law-firm workflows in 11 practice areas; the "
                                 "Arthur desk shows the question, every research step and the answer with its "
                                 "citations checked. Free for lawyers and legal professionals in Türkiye, and for people seeking information about their own matters; non-commercial, open source." % len(akis)),

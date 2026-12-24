@@ -218,7 +218,7 @@ Kullanıcı avukat değilse: "Bu adım lisanslı mesleki muhakeme ister (Av.K. m
 ## Yabancı platform ve AB
 
 - **AB:** çevrim içi platformlarda bildirim ve işlem usulü — CELEX `32022R2065` (Dijital Hizmetler Tüzüğü; bildirim ve işlem, şikâyet sistemi hükümlerini metinden oku); içerik paylaşım platformlarının telif sorumluluğu — CELEX `32019L0790` (Dijital Tek Pazarda Telif Direktifi; ilgili madde ve üye devlet iç hukuku). Arthur AB metnini getirmez: kuralı ezberden yazma, kullanıcının verdiği metinden alıntıla.
-- **Diğer ülkeler:** Arthur'da araç varsa ilgili önekle ara (`de_`, `fr_`, `it_`, `ch_`, `at_`, `nl_`…), yoksa ülke rehberindeki web erişimi yolu (Birleşik Krallık); o da yoksa "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
+- **Diğer ülkeler:** Arthur'da araç varsa ilgili önekle ara (`de_`, `fr_`, `it_`, `ch_`, `at_`, `nl_`, `uk_`…); yoksa "Arthur'da bu ülkenin kaynağı yok; yerel hukukçu görüşü al."
 
 ## Karar duruşu
 

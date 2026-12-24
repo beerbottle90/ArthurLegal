@@ -837,7 +837,7 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
   }
   // AL araçlarının kaynak verdiği alan adları (arthurlegal-mcp kaynaklarından; test, mcp'deki her alan adının burada ya da
   // test dosyasındaki kaynak olmayan adresler listesinde olduğunu denetler). Adressiz atıf da araç atfıdır.
-  const RESMI_KOKLER = ["gov.tr", "gov.uk", "europa.eu", "e-qanun.az", "gesetze-im-internet.de", "boe.es", "finlex.fi",
+  const RESMI_KOKLER = ["gov.tr", "gov.uk", "supremecourt.uk", "europa.eu", "e-qanun.az", "gesetze-im-internet.de", "boe.es", "finlex.fi",
     "rechtspraak.nl", "overheid.nl", "officielebekendmakingen.nl", "bka.gv.at", "e-gov.go.jp", "sejm.gov.pl",
     "irishstatutebook.ie", "bddk.org.tr", "btk.tr", "sigortatahkim.org", "sigortatahkim.org.tr", "gleif.org",
     "resourcecontracts.org", "openlandcontracts.org", "doi.org", "dergipark.org.tr", "doaj.org", "scielo.br",
@@ -3858,10 +3858,11 @@ body.kart-modu #kok { padding: calc(var(--guvenli-ust) + 4px) calc(var(--guvenli
   }
 
   // Adımın Türkçe adı ve aranan şey: "İçtihat aranıyor: “yeni malik …”".
-  // Uçta kalan önekler: Türkiye, Almanya içtihadı, Fransa, İtalya, İsviçre, Avusturya, Hollanda, ABD, AİHM.
+  // Uçta kalan önekler: Türkiye, Almanya içtihadı, Fransa, İtalya, İsviçre, Avusturya, Hollanda, Birleşik Krallık, ABD, AİHM.
   // 15.12.2026 (T115 CH AT NL): İsviçre, Avusturya ve Hollanda eklendi; Bundestag DIP araçları kapandı, de_ yalnız içtihat.
+  // 24.12.2026 (T112): Birleşik Krallık döndü (mevzuat ve içtihat).
   const ULKE = { tr: cevN("Türkiye"), de: cevN("Almanya"), fr: cevN("Fransa"), it: cevN("İtalya"), ch: cevN("İsviçre"),
-    at: cevN("Avusturya"), nl: cevN("Hollanda"), us: "ABD", echr: cevN("AİHM"),
+    at: cevN("Avusturya"), nl: cevN("Hollanda"), uk: cevN("Birleşik Krallık"), us: "ABD", echr: cevN("AİHM"),
     tkgm: cevN("Tapu"), hafiza: cevN("Hafıza"), arthurlegal: "Arthur", hesap: cevN("Hesap") };
   const ADIM_ADI = {
     tr_hukuk_arastirma_rehberi: cevN("Araştırma yolu belirleniyor"), tr_kurum_listesi: cevN("Kurumlar listeleniyor"),
