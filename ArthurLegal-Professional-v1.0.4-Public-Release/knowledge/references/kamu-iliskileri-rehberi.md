@@ -147,7 +147,7 @@ Dört cümle: **olguyu kabul et, kuralı söyle, şirketin sınırını söyle, 
 ## 6. Reklamı yasak ya da sınırlı ürünler
 
 Genel çerçeve: ticari reklamın tanımı ve doğruluk şartı, örtülü reklam yasağı, iddiayı ispat yükü 6502 m. 61'dedir;
-reklam veren, ajans ve mecra birlikte sorumludur (m. 61/7). Reklam Kurulu durdurma, düzeltme, idari para cezası, içeriğin
+reklam veren, reklam ajansı ve mecra kuruluşu bu maddeye uymakla yükümlüdür (m. 61/7). Reklam Kurulu durdurma, düzeltme, idari para cezası, içeriğin
 çıkarılması ve erişimin engellenmesi kararı verebilir (m. 63/1).
 
 > **Tuzak.** Ticari Reklam ve Haksız Ticari Uygulamalar Yönetmeliği'ni değiştiren yönetmelik (RG 01.07.2026/33297,
@@ -156,7 +156,8 @@ reklam veren, ajans ve mecra birlikte sorumludur (m. 61/7). Reklam Kurulu durdur
 > `https://www.resmigazete.gov.tr/eskiler/2026/07/20260701-9.htm`
 
 Bu değişiklikle gelenler: tütün mamulü, elektronik sigara, alkollü içki ve beşerî tıbbi ürün reklamı yasağı (m. 27/11);
-sosyal medya etkileyicisinin paylaşımında "Reklam" ya da "Tanıtım" ibaresi zorunluluğu (m. 23/A); çevre iddiasının
+sosyal medya etkileyicisinin reklamında "Reklam" ya da "Tanıtım" ibaresi, bununla birlikte reklam verenin adı, ticaret
+unvanı ya da maddede örneği verilen açıklamalardan biri ("@[reklam veren] tarafından sağlandı." gibi; m. 23/A-3); çevre iddiasının
 belgeyle ispatı ve açıklanması (m. 17/3, 17/5, 17/6); reklamda yapay zekâ kullanımının belirtilmesi (m. 18/8); gerçek
 kişinin yapay zekâ kopyasıyla sahte tavsiye yasağı (m. 27/12); hedefli reklamda bilgilendirme ve çocuk profili yasağı (m. 25/A).
 
@@ -167,16 +168,27 @@ kişinin yapay zekâ kopyasıyla sahte tavsiye yasağı (m. 27/12); hedefli rekl
 | Ürünün ve **üretici firmanın** adı, markası ya da alametiyle her türlü reklam ve tanıtım; özendiren kampanya; firma adıyla etkinliğe destek | m. 3/1 |
 | Firma adı, amblemi, markası ya da onu çağrıştıran işaretin kıyafet, takı ve aksesuar olarak taşınması (logolu eşya) | m. 3/2 |
 | Firma aracında markayı tanıtan uygulama | m. 3/3 |
-| Bayiye ya da tüketiciye teşvik, hediye, eşantiyon, promosyon, bedelsiz ürün | m. 3/4 |
+| **Tütün ürününün** bayiye ya da tüketiciye teşvik, hediye, eşantiyon, promosyon, bedelsiz ya da yardım olarak dağıtılması (başka eşyanın dağıtımı bu fıkrada değil; m. 3/1 ve 3/2 ayrıca denetlenir) | m. 3/4 |
 | Ürün adı, logosu ya da amblemiyle bildirim; basına ilan | m. 3/5 |
-| İnternette ve sosyal medyada ticari amaçla ya da reklam için ürün görüntüsü | m. 3/6 |
+| Televizyonda yayınlanan program, film, dizi, müzik klibi, reklam ve tanıtım filmi ile sinema ve tiyatro eserinde ürünün kullanılması ve görüntüsü (ticari amaç aranmaz); internet, topluma açık sosyal medya ve benzeri ortamda ticari amaçla ya da reklam için kullanılması ve görüntüsü | m. 3/6 |
 | Başka bir mal ya da hizmetle marka, renk, işaret ilişkisi kurma | m. 3/15 |
 | Pakette ve etikette özendiren, yanıltıcı ya da ürünü cazip gösteren ibare | m. 4/4 |
 
 * "Tütün ürünü" tanımı geniştir; tütün içermeyen taklit nargile ve sigarayı da kapsar (m. 2/6).
 * Firma, istenen ürün ve pazarlama bilgisini Sağlık Bakanlığına ve Tarım ve Orman Bakanlığına **on beş gün** içinde verir (m. 4/6).
-* Her yasak ayrı idari para cezası gerektirir (m. 5/3); bir yıl içinde tekrarda ceza artar, üçüncü tekerrürde iş yeri
-  geçici kapatılır (m. 5/16). Tutar her yıl değişir: yılın tutarını çekmeden yazma.
+* Yaptırım yasağa göre değişir, hepsini m. 5/3'e bağlama:
+
+| Aykırılık | Yaptırım | Karar veren (Kanun metnine göre) |
+|---|---|---|
+| m. 3/1, 3/3, 3/4, 3/5, 3/15 | Her yasak için ayrı idari para cezası (m. 5/3) | Tütün, Tütün Mamulleri ve Alkollü İçkiler Piyasası Düzenleme Kurulu |
+| m. 3/2 (logolu eşya) | 5326 sayılı Kabahatler Kanunu m. 39'a göre (m. 5/1) | Kabahatler Kanunu m. 39'dan çek |
+| m. 3/6, görsel yayın yoluyla | Medya hizmet sağlayıcıya önceki ayın brüt ticari iletişim gelirinin yüzde 1'i ile 3'ü arasında, kanundaki alt sınırdan az olmamak üzere (m. 5/4) | Radyo ve Televizyon Üst Kurulu |
+| m. 4/3, 4/4 (paket, etiket) | Üretici firmaya, aykırı olarak piyasaya sürülen malın piyasa değeri kadar, kanundaki alt sınırdan az olmamak üzere (m. 5/12) | Tütün, Tütün Mamulleri ve Alkollü İçkiler Piyasası Düzenleme Kurulu |
+
+* m. 3/6'nın görsel yayın dışındaki ihlali (internet, sosyal medya) m. 5/3'te de m. 5/4'te de sayılmaz. Aynı içerik m. 3/1
+  ya da 3/5'e de aykırıysa m. 5/3 ayrıca değerlendirilir. Ceza dayanağını kendin seçme: "Hukuka sor" de.
+* Bir yıl içinde tekerrürde para cezası bir kat, ikinci tekerrürde iki kat artırılır; üçüncü tekerrürde iş yeri on günden
+  bir aya kadar kapatılır (m. 5/16). Tutar her yıl değişir: yılın tutarını çekmeden yazma.
 * Reklam gideri vergi matrahından indirilemez (m. 4/11).
 * Piyasa kuralları (üretim, belge, satış, uzaktan satış, raf düzeni) 4733 sayılı Kanun m. 6 ve 8'dedir. Metinde "Kurum"
   ya da "TAPDK" geçse de görev Tarım ve Orman Bakanlığındadır.
@@ -186,6 +198,13 @@ kişinin yapay zekâ kopyasıyla sahte tavsiye yasağı (m. 27/12); hedefli rekl
 * Her türlü reklam ve tüketiciye tanıtım, özendiren kampanya, promosyon ve etkinlik yasaktır.
 * Üretici, ithalatçı ve pazarlayan; **ticaret unvanı**, marka, logo ya da ambalajdaki şekil ve görselle hiçbir etkinliğe ve
   hiçbir mecradaki yayın ya da paylaşıma destek olamaz.
+* İçkinin ya da firmanın adı, markası, logosu, amblemi ve ambalajdaki ifade, şekil ve görsel; iş yerinin içinde, dışında,
+  vitrininde, satış ünitesinde ve **hiçbir etkinlik alanında bulundurulamaz** (m. 6/1, 7584 sayılı Kanunla eklenen cümle).
+  Açık alkollü içki satış izni olan işletmede servis malzemesindeki marka, amblem ve logo bu yasağın dışındadır.
+* Geçiş süresi: perakende ya da açık içki satılan iş yerleri bu kurala 20.06.2026'dan itibaren **bir yıl** içinde uygun hâle
+  getirilir (geçici m. 2/1). Bu süre yalnız o iş yerleri içindir; etkinlik alanı için süre
+  tanınmamıştır. Fermente ve distile içki markasının birbirinde kullanılması yasağında ürünler için süre üç aydı (m. 6/9,
+  geçici m. 2/2); dolduğu için uygun olmayan ürün artık piyasaya arz edilemez.
 * İstisna dardır: münhasıran uluslararası tanıtıma yönelik ihtisas fuarı ile bilimsel yayın ve faaliyet.
 * Alkollü içki markası alkolsüz üründe, alkolsüz ürün markası alkollü içkide kullanılamaz.
 
@@ -231,9 +250,9 @@ ya da sürdürülebilirlik duyurusunu verip "yayımlayabilir miyiz", "riskli yer
 
 | # | Soru | Dayanak |
 |---|---|---|
-| 1 | Ürün adı, markası, logosu, rengi ya da onu çağrıştıran işaret var mı? | 4207 m. 3/1, 3/2, 3/5, 3/15; 4250 m. 6 |
+| 1 | Ürün adı, markası, logosu, rengi ya da onu çağrıştıran işaret var mı? | 4207 m. 3/1, 3/2, 3/5, 3/6, 3/15; 4250 m. 6 |
 | 2 | Firma adı bir etkinliği, ödülü, projeyi ya da başka bir markayı destekliyor görünüyor mu? | 4207 m. 3/1, 3/15; 4250 m. 6 |
-| 3 | Hediye, çekiliş, indirim, davet ya da bedelsiz ürün var mı? | 4207 m. 3/4; 4250 m. 6 |
+| 3 | Hediye, çekiliş, indirim, davet ya da bedelsiz ürün var mı? | 4207 m. 3/1, tütün ürünü dağıtımında m. 3/4; 4250 m. 6 |
 | 4 | Zararı azaltan, karşılaştıran ya da tartışmaya açan ifade var mı ("daha az zararlı", "dumansız", "temiz")? | 4207 m. 3/1; pakette ve etikette m. 4/4; 6502 m. 61/3 |
 | 5 | Kaynağı ve tarihi olmayan rakam ya da "ilk", "tek", "lider", "en" var mı? | 6502 m. 61/6 |
 | 6 | Çevre iddiası var mı ("yeşil", "sürdürülebilir", "karbon nötr")? | Ticari Reklam Yön. m. 17 |
