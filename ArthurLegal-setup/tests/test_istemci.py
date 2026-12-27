@@ -3568,7 +3568,8 @@ class MacKurulumTesti(unittest.TestCase):
             t = Path(t)
             self.kok(t, "adliye")
             kod = ("import mac, os, plistlib; os.getuid = getattr(os, 'getuid', lambda: 501); c = []; "
-                   "mac.subprocess.run = lambda a, **k: c.append(a) or type('R', (), {'returncode': 0, 'stderr': ''})(); "
+                   "mac.subprocess.run = lambda a, **k: c.append(a) or type('R', (), {'returncode': 113 * (a[1] == 'print'), "
+                   "'stdout': '', 'stderr': ''})(); "
                    "mac.ajan(True, Path('/k/runtime/bin/python3'), Path('/k/bin/al.py')); "
                    "p = plistlib.loads(mac.ajan_yolu().read_bytes()); "
                    "mac.ajan(False, Path('/k/runtime/bin/python3'), Path('/k/bin/al.py')); "
@@ -3577,26 +3578,41 @@ class MacKurulumTesti(unittest.TestCase):
             self.assertEqual(plist["Label"], "com.arthurlegal.guncelleme")
             self.assertEqual((plist["ProgramArguments"][1], plist["ProgramArguments"][-2:]), ("-B", ["guncelle", "--sessiz"]))
             self.assertEqual((plist["RunAtLoad"], plist["StartInterval"]), (True, 6 * 3600))
-            self.assertEqual([k[:2] for k in komutlar], [["launchctl", "bootout"], ["launchctl", "bootstrap"],
+            self.assertEqual([k[:2] for k in komutlar], [["launchctl", "print"], ["launchctl", "bootstrap"],
                                                          ["launchctl", "bootout"]])
             self.assertEqual(komutlar[1][2], f"gui/{uid}")
             self.assertFalse(kaldi, "kaldırmada ajan dosyası silinir")
 
-    def test_ajan_kendi_isini_kapatmaz(self):
-        """T095: güncelleyici ajanın içinden kısayolları yazınca launchctl çağrılmaz; dışarıdan geçici hata yinelenir."""
+    def test_ajan_calisan_guncelleyiciyi_kapatmaz(self):
+        """T095: çalışan ya da değişmemiş yüklü ajan kapatılmaz (güncelleyici kendini öldürürdü)."""
         with tempfile.TemporaryDirectory() as t:
             t = Path(t)
             self.kok(t, "adliye")
-            kod = ("import mac, os; os.getuid = getattr(os, 'getuid', lambda: 501); c = []; kod = [0, 5, 5, 0]; "
-                   "mac.time.sleep = lambda s: None; "
-                   "mac.subprocess.run = lambda a, **k: c.append(a[1]) or type('R', (), {'returncode': kod[len(c) - 1], "
-                   "'stderr': ''})(); a = (True, Path('/k/python3'), Path('/k/al.py')); "
-                   "os.environ['XPC_SERVICE_NAME'] = mac.AJAN_ETIKETI; mac.ajan(*a); "
-                   "ic = [list(c), mac.ajan_yolu().exists()]; "
-                   "os.environ['XPC_SERVICE_NAME'] = '0'; mac.ajan(*a); print(json.dumps([ic, c]))")
-            ic, dis = self.calistir(t, kod)
-            self.assertEqual(ic, [[], True], "içeride yalnız dosya yazılır")
-            self.assertEqual(dis, ["bootout", "bootstrap", "bootstrap", "bootstrap"])
+            kod = """
+import mac, os
+os.getuid = getattr(os, 'getuid', lambda: 501)
+mac.time.sleep = lambda s: None
+def dene(yuklu, cikti='', python='/k/python3', hatalar=0):
+    c, kalan = [], [hatalar]
+    def run(a, **k):
+        c.append(a[1]); kod = 0
+        if a[1] == 'print': kod = 0 if yuklu else 113
+        if a[1] == 'bootstrap' and kalan[0]: kalan[0] -= 1; kod = 5
+        return type('R', (), {'returncode': kod, 'stdout': cikti, 'stderr': ''})()
+    mac.subprocess.run = run
+    mac.ajan(True, Path(python), Path('/k/al.py'))
+    return c
+from pathlib import Path
+calisan = 'x = {\\n\\tstate = running\\n\\tpid = 42\\n}'
+print(json.dumps([dene(False, hatalar=2), dene(True, calisan), dene(True), dene(True, calisan, '/yeni/python3'),
+                  '/yeni/python3'.replace('/', os.sep) in mac.ajan_yolu().read_text(), dene(True, '', '/b/python3')]))
+"""
+            self.assertEqual(self.calistir(t, kod), [
+                ["print", "bootstrap", "bootstrap", "bootstrap"],   # yüklü değil, geçici hata yinelenir
+                ["print"],                                          # çalışıyor: dokunulmaz
+                ["print", "kickstart"],                             # yüklü, aynı: yalnız başlatılır
+                ["print"], True,                                    # çalışıyor, içerik değişti: yalnız dosya
+                ["print", "bootout", "bootstrap"]])                 # boşta, içerik değişti: yeniden yüklenir
 
     def test_claude_ayari_mac_yolunda(self):
         with tempfile.TemporaryDirectory() as t:

@@ -242,6 +242,11 @@ def kurulum(secim: list, surum: str) -> None:
     r = calistir(["launchctl", "print", f"gui/{os.getuid()}/com.arthurlegal.guncelleme"])
     denetle(r.returncode == 0, "ilk güncellemeden sonra da launchctl'de yüklü"
             + ("" if r.returncode == 0 else f": {r.returncode} {r.stderr.strip()[-200:]}"))
+    if kilit.exists() or r.returncode or "son_sonuc" not in durum:   # nedeni günlükten görülsün
+        for ad in ("guncelle", "guncelle-cikti", "kurulum"):
+            g = KOK / "veri" / "gunluk" / f"{ad}.log"
+            if g.exists():
+                print(f"--- {g.name}\n" + "\n".join(g.read_text(encoding="utf-8", errors="replace").splitlines()[-15:]))
     ayar = json.loads((KOK / "ayar.json").read_text(encoding="utf-8")) if (KOK / "ayar.json").exists() else {}
     denetle(ayar.get("kullanim_sayimi") is False and "sayim_gunu" not in durum,
             "CI kurulumu kullanım sayımı göndermedi (T107: kullanim_sayimi kuruluma rağmen kaldı)")
