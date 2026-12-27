@@ -225,13 +225,28 @@ def kurulum(secim: list, surum: str) -> None:
     denetle(r.returncode == 0, "launchctl'de yüklü" + ("" if r.returncode == 0 else f": {r.stderr.strip()[-200:]}"))
     durum_yolu = KOK / "veri" / "durum.json"
     durum: dict = {}
-    for _ in range(60):  # RunAtLoad: ilk denetim kurulumla başladı; bitmesini bekle (kilit dosyası)
+    # RunAtLoad: ilk denetim kurulumla başladı; seçildiyse ArthurMask'i de indirir (~1,2 GB), bitmesi beklenir (en çok
+    # 15 dk). Güncelleyici yarıda öldüyse (T095) beklemeden çıkılır: kilit durur ama yazan süreç yoktur.
+    kilit = KOK / "veri" / "guncelle.kilit"
+    son, olu = time.time() + 900, 0
+    while time.time() < son and olu < 3:
         durum = json.loads(durum_yolu.read_text(encoding="utf-8") or "{}") if durum_yolu.exists() else {}
-        if not (KOK / "veri" / "guncelle.kilit").exists() and "son_sonuc" in durum:
+        if not kilit.exists() and "son_sonuc" in durum:
             break
+        pid = kilit.read_text(encoding="utf-8").strip() if kilit.exists() else ""
+        olu = olu + 1 if pid and calistir(["ps", "-p", pid]).returncode else 0
         time.sleep(2)
-    denetle("son_sonuc" in durum and not str(durum.get("son_sonuc")).startswith("hata"),
-            f"ilk güncelleme denetimi: {durum.get('son_sonuc')}", yalniz_uyari=True)
+    denetle(not kilit.exists(), "ilk güncelleme yarıda kalmadı (kilit bırakıldı)")
+    denetle("son_sonuc" in durum, f"ilk güncelleme sonucunu yazdı: {durum.get('son_sonuc')}")
+    denetle(not str(durum.get("son_sonuc")).startswith("hata"), "ilk güncelleme hatasız", yalniz_uyari=True)
+    r = calistir(["launchctl", "print", f"gui/{os.getuid()}/com.arthurlegal.guncelleme"])
+    denetle(r.returncode == 0, "ilk güncellemeden sonra da launchctl'de yüklü"
+            + ("" if r.returncode == 0 else f": {r.returncode} {r.stderr.strip()[-200:]}"))
+    if kilit.exists() or r.returncode or "son_sonuc" not in durum:   # nedeni günlükten görülsün
+        for ad in ("guncelle", "guncelle-cikti", "kurulum"):
+            g = KOK / "veri" / "gunluk" / f"{ad}.log"
+            if g.exists():
+                print(f"--- {g.name}\n" + "\n".join(g.read_text(encoding="utf-8", errors="replace").splitlines()[-15:]))
     ayar = json.loads((KOK / "ayar.json").read_text(encoding="utf-8")) if (KOK / "ayar.json").exists() else {}
     denetle(ayar.get("kullanim_sayimi") is False and "sayim_gunu" not in durum,
             "CI kurulumu kullanım sayımı göndermedi (T107: kullanim_sayimi kuruluma rağmen kaldı)")

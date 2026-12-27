@@ -21,6 +21,7 @@ import plistlib
 import shlex
 import shutil
 import subprocess
+import time
 from pathlib import Path
 
 import ortak
@@ -255,20 +256,45 @@ def kisayollar_sil(urun: str, menu: Path) -> None:
 
 
 def ajan(yaz: bool, python: Path, al: Path) -> None:
-    """Oturum açılışında ve altı saatte bir sessiz güncelleme (Windows'taki Run anahtarının karşılığı)."""
+    """Oturum açılışında ve altı saatte bir sessiz güncelleme (Windows'taki Run anahtarının karşılığı).
+
+    Güncelleyici paketi ya da ArthurMask'i kurunca kısayollarla birlikte burayı da çağırır; o sırada çoğu kez ajanın
+    kendi işinin içindeyizdir. bootout o işi, yani güncelleyiciyi ve bu süreci öldürür: kilit kalır, sonuç yazılmaz,
+    ajan yüklenmemiş olur (T095). Bu yüzden çalışan ya da değişmemiş yüklü ajan kapatılmaz; dosyadaki değişiklik bir
+    sonraki oturum açılışında geçerli olur."""
     yol = ajan_yolu()
-    hedef = f"gui/{os.getuid()}"
-    subprocess.run(["launchctl", "bootout", f"{hedef}/{AJAN_ETIKETI}"], capture_output=True, timeout=60)
+    alan = f"gui/{os.getuid()}"
+    hedef = f"{alan}/{AJAN_ETIKETI}"
+
+    def launchctl(*a) -> subprocess.CompletedProcess:
+        return subprocess.run(["launchctl", *a], capture_output=True, text=True, errors="replace", timeout=60)
+
     if not yaz:
+        launchctl("bootout", hedef)
         yol.unlink(missing_ok=True)
         return
-    yol.parent.mkdir(parents=True, exist_ok=True)
-    with open(yol, "wb") as f:
-        plistlib.dump({"Label": AJAN_ETIKETI, "ProgramArguments": [str(python), "-B", str(al), "guncelle", "--sessiz"],
-                       "RunAtLoad": True, "StartInterval": 6 * 3600, "ProcessType": "Background",
-                       "StandardOutPath": "/dev/null", "StandardErrorPath": "/dev/null"}, f)
-    sonuc = subprocess.run(["launchctl", "bootstrap", hedef, str(yol)], capture_output=True, text=True, timeout=60)
-    if sonuc.returncode:
+    icerik = plistlib.dumps({
+        "Label": AJAN_ETIKETI, "ProgramArguments": [str(python), "-B", str(al), "guncelle", "--sessiz"],
+        "RunAtLoad": True, "StartInterval": 6 * 3600, "ProcessType": "Background",
+        "StandardOutPath": "/dev/null", "StandardErrorPath": "/dev/null"})
+    ayni = yol.exists() and yol.read_bytes() == icerik
+    if not ayni:
+        yol.parent.mkdir(parents=True, exist_ok=True)
+        yol.write_bytes(icerik)
+    bilgi = launchctl("print", hedef)
+    if bilgi.returncode == 0:
+        if any(satir.strip().startswith("pid = ") for satir in bilgi.stdout.splitlines()):
+            return
+        if ayni:
+            launchctl("kickstart", hedef)   # RunAtLoad'un yaptığı gibi hemen bir kez denetler
+            return
+        launchctl("bootout", hedef)
+    for deneme in range(5):   # bootout eski iş kapanmadan dönebilir; o arada bootstrap geçici hata verir
+        if deneme:
+            time.sleep(2)
+        sonuc = launchctl("bootstrap", alan, str(yol))
+        if not sonuc.returncode:
+            return
         ortak.gunluk("kurulum", f"launchctl bootstrap {sonuc.returncode}: {sonuc.stderr.strip()[-200:]}")
 
 

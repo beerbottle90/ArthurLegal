@@ -652,12 +652,40 @@ def _baglantilar() -> dict:
     return {k: v for k, v in baglanti.items() if v.startswith(GUVENLI_ONEK)}
 
 
-def _guncelleme_durumu() -> dict:
-    kilit = ortak.VERI / "guncelle.kilit"
+def _surec_komutu(pid: int) -> str | None:
+    """Süreç numarasının komut satırı; süreç yoksa None, emin olunamıyorsa "?"."""
+    if sys.platform == "win32":
+        surec = _bekci_sureci(pid)
+        return surec[0] if surec else None
     try:
-        calisiyor = kilit.exists() and time.time() - kilit.stat().st_mtime < 7200
-    except OSError:
-        calisiyor = False
+        r = subprocess.run(["ps", "-ww", "-p", str(pid), "-o", "command="], capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return "?"
+    return (r.stdout or "").strip() or None
+
+
+def guncelleyici_canli(kilit: Path) -> bool:
+    """Kilidi yazan güncelleyici gerçekten çalışıyor mu (T095). Süreç öldüyse (zorla kapatma, bilgisayarın kapanması)
+    ya da numarası başka bir programa geçtiyse kilit bayattır; iki saat beklenmez. Emin olunamıyorsa canlı sayılır;
+    iki saatlik üst sınır her durumda geçerlidir."""
+    try:
+        yas = time.time() - kilit.stat().st_mtime
+        metin = kilit.read_text(encoding="utf-8").strip()
+    except (OSError, ValueError):
+        return kilit.exists()
+    if yas >= 7200:
+        return False
+    if not (metin.isascii() and metin.isdigit() and int(metin)):
+        return yas < 60   # kilit açıldı, numara henüz yazılmadı
+    if int(metin) == os.getpid():
+        return True
+    komut = _surec_komutu(int(metin))
+    return komut is not None and (komut == "?" or "guncelle" in komut)
+
+
+def _guncelleme_durumu() -> dict:
+    calisiyor = guncelleyici_canli(ortak.VERI / "guncelle.kilit")
     d = ortak.durum()
     sonuc = {"calisiyor": calisiyor, "son_sonuc": str(d.get("son_sonuc") or "")}
     son = d.get("son_guncelleme")
@@ -892,8 +920,9 @@ def main(argv=None) -> int:
     kilit = ortak.VERI / "guncelle.kilit"
     kilit.parent.mkdir(parents=True, exist_ok=True)
     try:
-        if kilit.exists() and time.time() - kilit.stat().st_mtime > 7200:
+        if kilit.exists() and not guncelleyici_canli(kilit):
             kilit.unlink()
+            ortak.gunluk("guncelle", "önceki güncelleme yarıda kalmış (kilidi bayattı); yeniden başlıyor")
         fd = os.open(kilit, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
     except OSError:
         return 0  # başka bir güncelleyici çalışıyor
