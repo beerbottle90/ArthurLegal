@@ -21,6 +21,7 @@ import plistlib
 import shlex
 import shutil
 import subprocess
+import time
 from pathlib import Path
 
 import ortak
@@ -255,10 +256,16 @@ def kisayollar_sil(urun: str, menu: Path) -> None:
 
 
 def ajan(yaz: bool, python: Path, al: Path) -> None:
-    """Oturum açılışında ve altı saatte bir sessiz güncelleme (Windows'taki Run anahtarının karşılığı)."""
+    """Oturum açılışında ve altı saatte bir sessiz güncelleme (Windows'taki Run anahtarının karşılığı).
+
+    Güncelleyici paketi ya da ArthurMask'i kurunca kısayollarla birlikte burayı da çağırır. O sırada ajanın kendi işinin
+    içindeyizdir: bootout güncelleyiciyi ve bu süreci öldürür, kilit kalır, sonuç yazılmaz, ajan yüklenmemiş olur
+    (T095). launchd işin adını XPC_SERVICE_NAME ile verir; o zaman yalnız dosya yazılır, yüklü ajan sürer."""
     yol = ajan_yolu()
     hedef = f"gui/{os.getuid()}"
-    subprocess.run(["launchctl", "bootout", f"{hedef}/{AJAN_ETIKETI}"], capture_output=True, timeout=60)
+    icinde = yaz and os.environ.get("XPC_SERVICE_NAME") == AJAN_ETIKETI
+    if not icinde:
+        subprocess.run(["launchctl", "bootout", f"{hedef}/{AJAN_ETIKETI}"], capture_output=True, timeout=60)
     if not yaz:
         yol.unlink(missing_ok=True)
         return
@@ -267,8 +274,14 @@ def ajan(yaz: bool, python: Path, al: Path) -> None:
         plistlib.dump({"Label": AJAN_ETIKETI, "ProgramArguments": [str(python), "-B", str(al), "guncelle", "--sessiz"],
                        "RunAtLoad": True, "StartInterval": 6 * 3600, "ProcessType": "Background",
                        "StandardOutPath": "/dev/null", "StandardErrorPath": "/dev/null"}, f)
-    sonuc = subprocess.run(["launchctl", "bootstrap", hedef, str(yol)], capture_output=True, text=True, timeout=60)
-    if sonuc.returncode:
+    if icinde:
+        return
+    for deneme in range(5):   # bootout eski iş kapanmadan dönebilir; o arada bootstrap geçici hata verir
+        if deneme:
+            time.sleep(2)
+        sonuc = subprocess.run(["launchctl", "bootstrap", hedef, str(yol)], capture_output=True, text=True, timeout=60)
+        if not sonuc.returncode:
+            return
         ortak.gunluk("kurulum", f"launchctl bootstrap {sonuc.returncode}: {sonuc.stderr.strip()[-200:]}")
 
 

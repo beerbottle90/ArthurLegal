@@ -3582,6 +3582,22 @@ class MacKurulumTesti(unittest.TestCase):
             self.assertEqual(komutlar[1][2], f"gui/{uid}")
             self.assertFalse(kaldi, "kaldırmada ajan dosyası silinir")
 
+    def test_ajan_kendi_isini_kapatmaz(self):
+        """T095: güncelleyici ajanın içinden kısayolları yazınca launchctl çağrılmaz; dışarıdan geçici hata yinelenir."""
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            self.kok(t, "adliye")
+            kod = ("import mac, os; os.getuid = getattr(os, 'getuid', lambda: 501); c = []; kod = [0, 5, 5, 0]; "
+                   "mac.time.sleep = lambda s: None; "
+                   "mac.subprocess.run = lambda a, **k: c.append(a[1]) or type('R', (), {'returncode': kod[len(c) - 1], "
+                   "'stderr': ''})(); a = (True, Path('/k/python3'), Path('/k/al.py')); "
+                   "os.environ['XPC_SERVICE_NAME'] = mac.AJAN_ETIKETI; mac.ajan(*a); "
+                   "ic = [list(c), mac.ajan_yolu().exists()]; "
+                   "os.environ['XPC_SERVICE_NAME'] = '0'; mac.ajan(*a); print(json.dumps([ic, c]))")
+            ic, dis = self.calistir(t, kod)
+            self.assertEqual(ic, [[], True], "içeride yalnız dosya yazılır")
+            self.assertEqual(dis, ["bootout", "bootstrap", "bootstrap", "bootstrap"])
+
     def test_claude_ayari_mac_yolunda(self):
         with tempfile.TemporaryDirectory() as t:
             t = Path(t)

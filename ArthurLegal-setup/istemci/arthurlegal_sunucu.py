@@ -801,7 +801,8 @@ def guncelleme_islemi(a: dict) -> dict:
         if sys.platform == "win32":
             # Claude Desktop sunucuyu bir iş nesnesinde (job) başlatabilir; kapanınca alt süreçleri de sonlandırır.
             # Güncelleyici işten koparılarak başlatılır (CREATE_BREAKAWAY_FROM_JOB); iş buna izin vermezse yarıda kalan
-            # güncelleme zararsızdır (kilit iki saatte düşer, paket yeni klasöre açılır), bir sonraki denetim tamamlar.
+            # güncelleme zararsızdır (ölen sürecin kilidi bayat sayılır, paket yeni klasöre açılır), bir sonraki
+            # denetim tamamlar.
             temel = ortak.PENCERESIZ | 0x00000200  # CREATE_NEW_PROCESS_GROUP
             try:
                 subprocess.Popen(komut, creationflags=temel | 0x01000000, **ortak_ek)
