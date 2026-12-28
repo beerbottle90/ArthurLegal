@@ -3932,6 +3932,137 @@ print(json.dumps({'sure': sure, 'ilk': ilk, 'sonra': sonra, 'yazilan': yazilan, 
         self.assertEqual(r["yazilan"], [], "liste değişmeden bildirim gitmez")
 
 
+class AralikliTazelemeTesti(unittest.TestCase):
+    """T069: 06.12.2026'da sunucudaki kurum listesi 13'ten 19'a çıktı, açık uygulama eski şemayla kalıp tbmm değerini
+    reddetti. Yerel sunucu artık açıkken de uzak listeyi aralıklarla çeker. Ağa çıkmaz: uzak uç sahte nesne, saat sahte
+    duvar saati; döngü gerçek iş parçacığında, kısa uykuyla döner."""
+
+    calistir = ModulTesti.calistir
+    SENARYO = """
+import threading, time
+import arthurlegal_sunucu as s
+
+def arac(ad):
+    return {'name': ad, 'description': ad, 'inputSchema': {'type': 'object'}}
+
+class SahteUzak:
+    cagri = 0
+    def araclar(self):
+        c = CEVAPLAR[min(self.cagri, len(CEVAPLAR) - 1)]
+        self.cagri += 1
+        if c == 'hata':
+            raise OSError('ağ yok')
+        return [arac(a) for a in c]
+
+u = s.Sunucu()
+u.uzak = SahteUzak()
+yazilan = []
+u.yaz = yazilan.append
+u.isle('initialize', {'clientInfo': {'name': 'claude-ai'}})
+u.baslatildi = True
+simdi = [1000.0]
+u.saat = lambda: simdi[0]
+dongu = threading.Thread(target=u._aralikli_tazele, kwargs={'uyku': 0.01}, daemon=True)
+dongu.start()
+time.sleep(0.05)
+adimlar = []
+for saat in ADIMLAR:
+    tur = u.tazeleme_turu
+    simdi[0] = 1000.0 + saat * 3600
+    son = time.monotonic() + 0.4
+    while u.tazeleme_turu == tur and time.monotonic() < son:
+        time.sleep(0.01)
+    adimlar.append({'saat': saat, 'cagri': u.uzak.cagri, 'bildirim': len(yazilan)})
+u._kapaniyor.set()
+dongu.join(2)
+gunluk = u.onbellek.parent / 'gunluk' / 'sunucu.log'
+print(json.dumps({'adimlar': adimlar, 'yazilan': yazilan, 'durdu': not dongu.is_alive(),
+                  'liste': [a['name'] for a in u.isle('tools/list', {})['tools']],
+                  'onbellek': u.onbellek.read_text(encoding='utf-8'),
+                  'gunluk': [l for l in (gunluk.read_text(encoding='utf-8').splitlines() if gunluk.exists() else [])
+                             if 'uzak araç listesi alınamadı' in l]}))
+"""
+    ONBELLEK = json.dumps({"zaman": 1, "araclar": [{"name": "tr_eski", "description": "tr_eski",
+                                                      "inputSchema": {"type": "object"}}]})
+
+    def senaryo(self, cevaplar, adimlar, ayar=None):
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            sahte_kok(t / "kok")
+            if ayar:
+                yol = t / "kok" / "ayar.json"
+                yol.write_text(json.dumps({**json.loads(yol.read_text(encoding="utf-8")), **ayar}), encoding="utf-8")
+            (t / "kok" / "veri").mkdir()
+            (t / "kok" / "veri" / "uzak_araclar.json").write_text(self.ONBELLEK, encoding="utf-8")
+            (t / "senaryo.py").write_text(f"CEVAPLAR = {cevaplar!r}\nADIMLAR = {adimlar!r}\n" + self.SENARYO,
+                                          encoding="utf-8")
+            r = self.calistir(t, f"exec(open(r'{t / 'senaryo.py'}', encoding='utf-8').read())")
+        self.assertTrue(r["durdu"], "istemci kapanınca döngü durur")
+        return r
+
+    def test_liste_degisince_bildirim_gider(self):
+        r = self.senaryo([["tr_eski", "tr_yeni"]], [5.9, 6.1, 11])
+        self.assertEqual([a["cagri"] for a in r["adimlar"]], [0, 1, 1], "vakti gelmeden uzak uca gidilmez, gelince bir kez")
+        self.assertEqual(r["yazilan"], [{"jsonrpc": "2.0", "method": "notifications/tools/list_changed"}])
+        self.assertIn("tr_yeni", r["liste"], "açık oturumdaki tools/list yeni aracı verir")
+        self.assertIn("tr_yeni", r["onbellek"], "yeni liste önbelleğe yazılır")
+        self.assertEqual(r["gunluk"], [])
+
+    def test_liste_ayniysa_bildirim_gitmez(self):
+        r = self.senaryo([["tr_eski"]], [6.1, 12.2])
+        self.assertEqual([a["cagri"] for a in r["adimlar"]], [1, 2])
+        self.assertEqual(r["yazilan"], [], "liste aynı: bildirim yok")
+        self.assertEqual(r["onbellek"], self.ONBELLEK, "liste aynı: önbellek yazılmaz")
+
+    def test_uzak_hata_verince_liste_korunur_ve_seyreklesir(self):
+        r = self.senaryo(["hata", "hata", ["tr_eski", "tr_yeni"]], [6.1, 12.0, 18.2, 30.0, 42.3])
+        # 6.1'de ilk hata; ikinci deneme 6 değil 12 saat sonra (18.2), üçüncüsü 24 saat sonra (42.3).
+        self.assertEqual([a["cagri"] for a in r["adimlar"]], [1, 1, 2, 2, 3], "art arda hatada bekleme ikiye katlanır")
+        self.assertEqual([a["bildirim"] for a in r["adimlar"]], [0, 0, 0, 0, 1], "hata kullanıcıya bildirilmez")
+        self.assertEqual(len(r["gunluk"]), 2, "her başarısız deneme günlüğe tek satır")
+        self.assertIn("tr_yeni", r["liste"], "ağ gelince yeni liste gelir")
+
+    def test_hata_sirasinda_eldeki_liste_kalir(self):
+        r = self.senaryo(["hata"], [6.1])
+        self.assertEqual(r["adimlar"][0]["cagri"], 1)
+        self.assertIn("tr_eski", r["liste"])
+        self.assertEqual(r["onbellek"], self.ONBELLEK)
+        self.assertEqual(r["yazilan"], [])
+        self.assertEqual(len(r["gunluk"]), 1)
+
+    def test_aralik_siniri_tutar(self):
+        olcum = ("import arthurlegal_sunucu as s; a = s.tazeleme_araligi; "
+                 "print(json.dumps({'varsayilan': a(ayar={}), 'cok_sik': a(ayar={'arac_tazeleme_saat': 0.01}), "
+                 "'sifir': a(ayar={'arac_tazeleme_saat': 0}), 'eksi': a(ayar={'arac_tazeleme_saat': -5}), "
+                 "'cok_seyrek': a(ayar={'arac_tazeleme_saat': 1000}), "
+                 "'bozuk': [a(ayar={'arac_tazeleme_saat': b}) for b in ('abc', None, float('nan'), float('inf'), [1])], "
+                 "'hata1': a(1, ayar={}), 'hata50': a(50, ayar={}), 'sik_hata1': a(1, ayar={'arac_tazeleme_saat': 0.01}), "
+                 "'ayarsiz': a()}))")
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            sahte_kok(t / "kok")
+            r = self.calistir(t, olcum)
+        saat = 3600
+        self.assertEqual(r["varsayilan"], 6 * saat, "önerilen 6 saat")
+        self.assertEqual(r["ayarsiz"], 6 * saat, "ayar.json'da anahtar yoksa 6 saat")
+        self.assertEqual([r["cok_sik"], r["sifir"], r["eksi"]], [1 * saat] * 3, "en sık 1 saat")
+        self.assertEqual(r["cok_seyrek"], 24 * saat, "en seyrek 24 saat")
+        self.assertEqual(r["bozuk"], [6 * saat] * 5, "sayı olmayan ayar önerilen değere düşer")
+        self.assertEqual(r["hata1"], 12 * saat)
+        self.assertEqual(r["hata50"], 24 * saat, "hata katlaması 24 saati aşmaz")
+        self.assertEqual(r["sik_hata1"], 2 * saat)
+        # Döngüde de: ayarda 0,01 saat yazsa bile 59. dakikada uzak uca gidilmez, 61. dakikada gidilir.
+        r = self.senaryo([["tr_eski"]], [0.5, 59 / 60, 61 / 60], ayar={"arac_tazeleme_saat": 0.01})
+        self.assertEqual([a["cagri"] for a in r["adimlar"]], [0, 0, 1])
+
+    def test_dongu_istemci_basina_bir_kez_baslar(self):
+        kaynak = (BURASI / "istemci" / "arthurlegal_sunucu.py").read_text(encoding="utf-8")
+        blok = kaynak[kaynak.index('elif m["method"] == "notifications/initialized"'):kaynak.index("self._kapaniyor.set()")]
+        self.assertIn("if ilk:", blok)
+        self.assertGreater(blok.index("_aralikli_tazele"), blok.index("if ilk:"),
+                           "her initialized yeni döngü açmaz: yalnız ilkinde")
+
+
 class ChatGPTKipiTesti(unittest.TestCase):
     """16.11.2026 (K25): ChatGPT'de görünümü yalnız al_masasi taşır; soru, adımlar ve cevap bu süreçte bellekte
     tutulur, açık masa al_masa_durumu ile yoklar. 23.11.2026'dan beri Claude Desktop'taki ekrandaki masa da aynı
