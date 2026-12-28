@@ -65,6 +65,17 @@ AZAMI = 60000
 ILK_LISTE_BEKLEME = 6.0
 # Uzak liste hiç alınamadıysa arka plandaki yeniden deneme aralıkları (sn); sonuncusu yinelenir.
 YENIDEN_DENEME = (15, 30, 60, 120, 300)
+# Açıkken uzak araç listesi tazelemesi (T069): sunucuya eklenen araç ya da değişen şema (06.12.2026'da kurum listesi
+# 13'ten 19'a çıktı, açık uygulama eski şemayla tbmm değerini reddetti) uygulama yeniden başlatılmadan gelir. Aralık
+# güncelleme denetiminin denetim_araligi_saat ayarından ayrıdır: o, GitHub'daki paket yayınını yoklar ve
+# ARTHURLEGAL_GUNCELLEME=0 ile kapanır; bu, araç çağrılarının zaten gittiği Fly sunucusundan yalnız listeyi okur.
+# İsteyen ayar.json'da "arac_tazeleme_saat" verir; değer 1 ile 24 saat arasına çekilir (Fly'ı yormaz). Art arda
+# hatada bekleme ikiye katlanır, en çok 24 saat. Döngü saati duvar saatiyle (time.time) ölçer ve kısa aralıklarla
+# uyanır: macOS'ta uyku sırasında durmayan saatle bilgisayar uyandıktan sonra tazeleme gecikmez.
+ARAC_TAZELEME_SAAT = 6
+ARAC_TAZELEME_EN_SIK_SAAT = 1
+ARAC_TAZELEME_EN_SEYREK_SAAT = 24
+ARAC_TAZELEME_YOKLAMA = 600   # döngü bu kadar saniyede bir uyanıp vaktin gelip gelmediğine bakar
 UZANTILAR = (".md", ".json", ".txt", ".csv")
 _KATLAMA = str.maketrans("İIıŞşĞğÜüÖöÇçÂâÎîÛû", "iiissgguuooccaaiiuu")
 _BECERI = re.compile(r"^#{1,2}\s+/[\w-]+:[\w-]+")
@@ -564,6 +575,20 @@ class Uzak:
                 return tum
 
 
+def tazeleme_araligi(hata=0, ayar=None) -> float:
+    """Açıkken iki uzak liste tazelemesi arasındaki süre (sn). Ayar yoksa ya da sayı değilse ARAC_TAZELEME_SAAT; değer
+    en sık ile en seyrek sınırın arasına çekilir. Art arda her hatada süre ikiye katlanır, en seyrek sınırı aşmaz."""
+    saat = ARAC_TAZELEME_SAAT
+    try:
+        verilen = float((ortak.ayar() if ayar is None else ayar).get("arac_tazeleme_saat", saat))
+        if math.isfinite(verilen):
+            saat = verilen
+    except (TypeError, ValueError, AttributeError):
+        pass
+    saat = min(max(saat, ARAC_TAZELEME_EN_SIK_SAAT), ARAC_TAZELEME_EN_SEYREK_SAAT)
+    return min(saat * 2 ** min(max(int(hata), 0), 5), ARAC_TAZELEME_EN_SEYREK_SAAT) * 3600
+
+
 # ---------------------------------------------------------------------------- sunucu
 
 TALIMAT_KONULARI = "Türk veya yabancı hukuk, sözleşme, dilekçe, mevzuat, içtihat, süre, KVKK, iş, vergi, ceza, idare, şirketler, tapu, UYAP"
@@ -1010,6 +1035,9 @@ class Sunucu:
         self._yaz_kilit, self._yenile_kilit, self._liste_kilit = threading.Lock(), threading.Lock(), threading.Lock()
         self._yenileme_isi = None   # süren uzak liste yenilemesi (aynı anda tek tane: _yenileme)
         self._eksik_liste = False   # istemciye uzak araçlar olmadan liste verildi: liste gelince haber verilir
+        self._kapaniyor = threading.Event()   # istemci bağlantıyı kapattı: aralıklı tazeleme durur
+        self.saat = time.time   # aralıklı tazelemenin duvar saati (testte sahte saat verilir)
+        self.tazeleme_turu = 0   # aralıklı tazelemenin tamamlanan deneme sayısı
         self.havuz = concurrent.futures.ThreadPoolExecutor(8)
 
     @staticmethod
@@ -1056,6 +1084,8 @@ class Sunucu:
                     threading.Thread(target=self._guncelleme_dongusu, daemon=True).start()
                     if ilk:
                         threading.Thread(target=self._kullanim_sayimi, daemon=True).start()
+                        threading.Thread(target=self._aralikli_tazele, daemon=True).start()
+        self._kapaniyor.set()
         self.havuz.shutdown(wait=True)
 
     def _istek(self, m):
@@ -1379,6 +1409,23 @@ class Sunucu:
                 return
             bekle = next(aralik, bekle)
             time.sleep(bekle)
+
+    def _aralikli_tazele(self, uyku=None):
+        """Sunucu açıkken uzak araç listesini tazeleme_araligi sürede bir yeniden çeker (T069). Yenileme _yenileme
+        yolundan geçer: açılıştaki ya da tools/list'in başlattığı yenilemeyle aynı anda ikinci iş açılmaz. Liste
+        değişirse önbellek yazılır ve istemciye tools/list_changed gider; aynıysa ikisi de olmaz (_uzak_yenile).
+        Uzak hata verirse eldeki liste kalır, günlüğe tek satır düşer, bir sonraki deneme seyrekleşir. Saat geri
+        alınırsa (geçen süre eksi) beklemeden denenir, sayaç yeniden başlar."""
+        uyku = ARAC_TAZELEME_YOKLAMA if uyku is None else uyku
+        son, hata = self.saat(), 0
+        while not self._kapaniyor.wait(uyku):
+            gecen = self.saat() - son
+            if 0 <= gecen < tazeleme_araligi(hata):
+                continue
+            self._yenileme().join()
+            son = self.saat()
+            hata = hata + 1 if self.uzak_hata else 0
+            self.tazeleme_turu += 1
 
     def _uzak_yenile(self):
         """Uzak araç listesini çeker (yalnız _yenileme üzerinden çağrılır). Alınamazsa eldeki liste (önbellek) kalır;
