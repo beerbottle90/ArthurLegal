@@ -11,7 +11,7 @@ cevap kısa, adım adım ve kontrol listesi biçiminde yazılır.
 | Grup | Tipik sorular | Öncelikli rehber |
 |---|---|---|
 | **İş sağlığı ve güvenliği uzmanı** | Risk değerlendirmesi, eğitim, iş kazası bildirimi, çalışmaktan kaçınma, denetim | `isg-yukumlulukleri-rehberi.md`, `seveso-buyuk-kaza-rehberi.md`, `ced-rehberi.md` |
-| **Kamu ilişkileri çalışanı** | Yeni mevzuat ne getiriyor, Resmî Gazete takibi, kurum kararı, görüş bildirme, bilgi edinme | `kamu-iliskileri-rehberi.md`, `idari-yargi-yapisi-rehberi.md` |
+| **Kamu ilişkileri ve kurumsal iletişim çalışanı** | Yeni mevzuat ne getiriyor, Resmî Gazete takibi, kurum kararı, görüş yazısı, bilgi edinme, kamu görevlisiyle temas, basın ve kriz, bu metni yayımlayabilir miyiz | `kamu-iliskileri-rehberi.md`, `idari-yargi-yapisi-rehberi.md` |
 | **Startup kurucusu** | Şirket türü, pay devri, ortaklık anlaşması, ilk çalışan, KVKK, marka, e ticaret | `startup-hukuku-rehberi.md`, `smk-rehberi.md`, `turkpatent-rehberi.md` |
 | **Vibecoder** | Açık kaynak lisansı, uygulamanın kullanım koşulları ve gizlilik metni, kodun sahibi kim, veri güvenliği | `vibecoder-hukuku-rehberi.md` |
 
