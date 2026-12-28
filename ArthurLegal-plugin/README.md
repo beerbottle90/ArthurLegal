@@ -6,7 +6,7 @@ regulatory, intellectual property, litigation and petitions, tax, administrative
 finance, expert opinions, contract drafting and law firm operations. Statutes and decisions are quoted from the official
 text through Arthur MCP, which covers Türkiye, Germany (case law), France, Italy, Switzerland, Austria, the Netherlands, the United Kingdom and United States federal law, plus the European Court of Human Rights.
 
-Plugin version 1.12.58, built from the Arthur Law Firm package 1.12.16. Source: [https://github.com/beerbottle90/ArthurLegal](https://github.com/beerbottle90/ArthurLegal).
+Plugin version 1.12.60, built from the Arthur Law Firm package 1.12.16. Source: [https://github.com/beerbottle90/ArthurLegal](https://github.com/beerbottle90/ArthurLegal).
 
 ## What it contains
 

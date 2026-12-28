@@ -1,6 +1,7 @@
 # Arthur MCP (`tr_`): Mevzuat ve Resmî Gazete Rehberi
 
 > Bu rehber mevzuat ve Resmî Gazete araçlarını anlatır. Yargı, AYM, Uyuşmazlık ve kurum kararları `yargi-mcp-rehberi.md` içindedir; ikisi aynı connector'dır (endpoint `arthurlegal-mcp.fly.dev/mcp`, auth yok, önek `tr_`).
+> Mevzuat metninin nereden okunacağı (okuma sırası) ve kaynaklar farklı şey söylediğinde hangisinin esas alınacağı (çelişki sırası) iki ayrı kuraldır; ikisi ve güncellik denetimi bölüm 10'dadır. Normlar hiyerarşisi alanları (`kademe`, `dayanak`, `temel_hak_niteligi`, `iptal`) bölüm 11'de; kararların bağlayıcılığı `yargi-mcp-rehberi.md` bölüm 10'dadır.
 > Araç adları ve parametreler 20.09.2026'da Türkiye backend'inin (arthur-tr-hukuk-mcp, eski adı ArthurLegalTR) 0.4.0 sürümünden ve canlı Bedesten çağrılarından doğrulanmış, 23.09.2026'da 0.5.0'ın canlı şemasıyla yeniden karşılaştırılmıştır. `status` çıktısında `backend_status.tr.version` 0.4.0'dan küçükse bölüm 4'teki `konu` süzgeci, sorgusuz listeleme ve tarih aralığı düzeltmesi o uçta yoktur; o durumda `query` ile çalış ve tarih aralığının iki ucunu da ver. `search_mevzuat`, `mevzuat_ara`, `mevzuat_getir(id_type=...)`, `search_kanun`, `search_teblig` gibi öneksiz veya eski adlar bu connector'da yoktur.
 
 ## 1. Araçlar
@@ -13,6 +14,7 @@
 | `tr_mevzuat_madde_getir` | Madde metni, başlık ve hazır atıf tek çağrıda | `number` ve `madde_no` (tek madde ya da en çok 10 maddelik liste; `"geçici 1"`, `"ek 3"`, `"20/A"`), isteğe bağlı `mevzuat_id`, `types`, `tertip`. `madde_id` (`tr_mevzuat_icindekiler` sonucundan) eski kullanımdır, geçerlidir (bölüm 5 ve 9) |
 | `tr_mevzuat_icinde_ara` | Bir mevzuatın maddelerinde anahtar kelime arama; isabete göre sıralı madde listesi | `mevzuat_id`, `query` (düz kelimeler), `limit` |
 | `tr_mevzuat_gerekce` | Kanun gerekçesi: genel gerekçe, komisyon raporları, madde gerekçeleri | `gerekce_id` (aramada `gerekce_id` alanı dolu olan kanunlar), `page` |
+| `tr_mevzuat_guncellik` | Bir kanunun, KHK'nın ya da CBK'nın metnine henüz işlenmemiş değişikliği arar: Bedesten'de son işlenen değişiklikten sonraki değiştiren mevzuat, Resmî Gazete'de yayımlanmış AYM iptalleri (ertelemeli yürürlükle) ve Bedesten'in kapsam sınırından sonraki RG fihristi. Sonuca bağlanan cevapta çağrılır, her madde getirmede değil; 30 ile 80 sn sürer (bölüm 10) | `number`, `type` (`KANUN` varsayılan, `KHK`, `CB_KARARNAME`), `rg_gun` (bir çağrıda taranan RG günü; varsayılan 15, en çok 30), `rg_date_from` (önceki çağrının `devam.rg_date_from` değeri) |
 | `tr_resmi_gazete_fihrist` | Bir günün Resmî Gazete fihristi: bölüm, başlık, link | `date` (ISO; verilmezse bugün), `mukerrer`, `query` (başlık filtresi), `konu`, `esik` |
 | `tr_resmi_gazete_getir` | Fihristteki bir belgenin tam metni | `url` (fihrist sonucundaki `url`), `page` |
 | `tr_resmi_gazete_tara` | Tarih aralığında (en çok 60 gün) fihrist başlıklarında arama; gün başına bir istek | `query` veya `konu` (biri yeter, ikisi VE ile birleşir), `esik`, `date_from`, `date_to` |
@@ -203,4 +205,47 @@ Knowledge dosyalarındaki madde haritaları (kanun rehberleri) ve skill şablonl
 
 Örnek hata: bir buluş klozunda hakkı işverene bağlayıp "SMK m. 120" yazmak. SMK m. 120'nin başlığı "Çalışanın önalım hakkı"dır; hak, işveren iflas ettiğinde ve iflas idaresi, işverenin tam hak talebinde bulunduğu buluşu işletmeden ayrı devretmek istediğinde çalışana tanınır. Madde çekilseydi başlık hatayı tek bakışta gösterirdi.
 
-*Son güncelleme: 23.09.2026: araç adları ve parametreler 0.5.0'ın canlı şemasıyla karşılaştırıldı. Önceki: 22.09.2026. Madde doğrulama kapısı (bölüm 9) ve tek çağrılı madde okuma (`tr_mevzuat_madde_getir(number=…, madde_no=…)`, şemada görünüyorsa) eklendi. Önceki doğrulama: 20.09.2026. Parametreler arthur-tr-hukuk-mcp (eski adı ArthurLegalTR) 0.4.0 kaynak kodu, 33 çevrimdışı test ve canlı Bedesten çağrılarıyla doğrulandı; `konu` ölçümleri arthurlegal-1.9.1-jev-edition deposundaki sınav kümelerine dayanır.*
+## 10. Kaynak sırası ve güncellik
+
+İki ayrı kural vardır: biri mevzuat metnine nereden bakılacağını, öteki kaynaklar farklı şey söylediğinde hangisinin esas alınacağını söyler. Karıştırılmaz. "Önce Resmî Gazete" çelişki kuralıdır; her soruda tam Resmî Gazete taraması demek değildir.
+
+Kural 1, okuma sırası (nereye bakılır):
+
+1. Mevzuatın işlenmiş tam metni önce Bedesten'den okunur (`tr_mevzuat_madde_getir`, `tr_mevzuat_getir`). Resmî Gazete'de yalnız değişiklik metinleri vardır, işlenmiş tam metin yoktur; bu yüzden her soruda RG taranmaz.
+2. Gerektiğinde değişikliğin metne işlenip işlenmediği Resmî Gazete ile denetlenir. Sonuca bağlanan cevapta (görüş, dilekçe, ihtarname, "güncel mi" sorusu) ya da metne işlenen son değişiklik 180 günden yeniyse (getir yanıtında `guncellik_onerisi` alanı çıkar) `tr_mevzuat_guncellik` çağrılır. Her madde getirmede çağrılmaz.
+3. Mevzuat Bedesten'de bulunamazsa önce Resmî Gazete'ye gidilir (`tr_resmi_gazete_tara`, `tr_resmi_gazete_fihrist`, `tr_resmi_gazete_getir`); `tr_mevzuat_ara`'nın bulunamadı yanıtı bu adımı `sonraki_adim` alanında söyler. Sıradaki basamak KAYSİS'tir. Ancak 28.12.2026 itibarıyla kaysis.gov.tr mevzuat sunmuyor (adres DETSİS kurum kaydına yönleniyor) ve Arthur'da KAYSİS aracı yoktur. Bu yüzden RG'de de bulunamayan mevzuat için başka bir derleme sitesine geçilmez: atfın hemen ardından `UYARI: veri çekilemedi, teyidiniz gerekli: https://www.mevzuat.gov.tr/` yazılır. Bulunamadı yanıtındaki `uyari_diller` alanı bu uyarının TR, AZ ve EN metnini verir; kullanıcının dilindeki kullanılır.
+
+Kural 2, çelişki sırası (kim kazanır):
+
+1. Resmî Gazete, Bedesten ve KAYSİS aynı mevzuat hakkında farklı bilgi verirse (tarih, sayı, metin, yürürlük, mülga durumu) önce RG, sonra Bedesten, en son KAYSİS esas alınır.
+2. Alttaki kaynak üsttekini düzeltmek için kullanılmaz; yalnız boşluğu doldurur ve kaynağıyla etiketlenir.
+3. Çelişki cevapta açıkça söylenir. RG'deki değişiklik Bedesten metnine işlenmemişse cevap RG metnini esas alır ve "metne henüz işlenmemiş" der.
+4. Yürürlük RG künyesinden ya da RG metnindeki yürürlük maddesinden okunur. İleri tarihli yürürlükte "yayımlandı, yürürlük tarihi X; bugün yürürlükte değil" yazılır.
+
+Güncellik denetiminin okunuşu:
+
+1. `tr_mevzuat_getir` ve `tr_mevzuat_madde_getir` yanıtındaki `last_applied_change`, kanun metninin sonundaki değişiklik tablosundan okunan ve metne işlenmiş son değişikliktir; ek istek yapmaz. Tablo okunamazsa `okundu: false` ve nedeni döner; alan tahminle doldurulmaz.
+2. `tr_mevzuat_guncellik` bu değişiklikten sonrasına bakar. Her aday (`adaylar`) "metne henüz işlenmemiş olabilir" diye, RG künyesi ve adayın `yururluk` alanındaki durumla yazılır; kesin değişiklik gibi sunulmaz.
+3. Aday yoksa `sonuc` taranan aralığı söyler ve cevaba bu aralık yazılır. `eksik` doluysa (okunamayan RG günü, tabana inilemeyen tarama) "değişiklik yok" denmez; yanıttaki `uyari` satırı yazılır.
+4. RG kolu bir çağrıda en çok `rg_gun` gün tarar; kalan günler `devam` alanıyla döner ve aynı araç o alandaki `rg_date_from` ile yeniden çağrılır.
+5. Denetim Bedesten hız sınırını (bölüm 3 madde 12) paylaşır; aynı turda başka mevzuat ve içtihat çağrılarıyla yığılmaz.
+
+## 11. Normlar hiyerarşisi alanları: kademe, dayanak, temel hak niteliği, iptal
+
+Davranış kuralı sistem talimatındadır (normlar hiyerarşisi maddesi): cevap üst kademeden başlar, alt norm dayandığı üst normla gösterilir, aykırılık yalnız şüphe olarak söylenir. Bu bölüm o kuralı taşıyan alanların okunuşunu anlatır.
+
+Alan varsa kullanılır. Alanlar sunucuya yeni giriyor; yanıtta yoksa bugünkü yol sürer: kademe ve dayanak metnin kendisinden okunur (mevzuat türü, resmî ad, Dayanak maddesi), okunamıyorsa UYARI satırı yazılır. Alan yokken değer tahminle yazılmaz.
+
+Uyarılar yanıtta `uyarilar` (her biri kod ve üç dilli metin), `uyari` (TR) ve `uyari_diller` (tr, az, en) alanlarında gelir; cevaba kullanıcının dilindeki metin girer. Bütün uyarıların metni `tr_hukuk_arastirma_rehberi` yanıtında `normlar_uyarilari` alanındadır.
+
+1. `kademe` ve `kademe_sira`. Kaydın normlar hiyerarşisindeki yeri: 1 Anayasa, 2 milletlerarası andlaşma, 3 kanun (KHK ve olağanüstü hal CBK'sı dahil), 4 olağan CBK, 5 tüzük, 6 yönetmelik, 7 adsız düzenleyici işlem (tebliğ, genelge, yönerge, Cumhurbaşkanı kararı), 8 birel işlem. `tr_mevzuat_ara`, `tr_mevzuat_getir`, `tr_mevzuat_madde_getir`, `tr_mevzuat_icindekiler` ve Resmî Gazete araçları yazar. Değer Bedesten tür alanından, kaydın resmî adından ya da RG bölüm başlığından okunur (`kademe_kaynagi`); kaynaklar çelişirse RG esas alınır (`kademe_celiskisi`). Cevapta: en küçük `kademe_sira`'dan başlanır ve her norm kademesiyle anılır. Olağan CBK'nın `kademe_notu` Anayasa m. 104/17'nin iki kuralını taşır (kanunla farklı hüküm varsa kanun uygulanır; aynı konuda kanun çıkınca CBK hükümsüz hale gelir), tüzüğün notu m. 115'in mülga olduğunu ve yeni tüzük çıkmadığını; not cevaba girer. Liste yanıtında kademelerin üç dilli adları ve notları başta bir kez durur (`kademe_sozlugu`, `kademe_notlari`). Kademe "belirsiz" gelirse (KB uyarısı) kademe tahmin edilmez: "kademe: belirsiz" ve uyarının metni atfın ardından yazılır. YD uyarısı kaydın mülga ya da yürürlükten kalkmış hükümler taşıdığını söyler; güncel hüküm için yürürlükteki metin okunur.
+2. `sonraki_hukum`. Liste yanıtında aynı kademedeki kayıtlardan RG tarihi en yeni olanı işaretler. Aynı kademedeki çatışmada yalnız "sonraki hüküm" ölçütüdür; özel hüküm değerlendirmesi araçtan gelmez, modelin değerlendirmesidir ve öyle yazılır. İki ölçüt ters yöne gidiyorsa seçim yapılmaz, iki hüküm yan yana konur (AK notu).
+3. `temel_hak_niteligi`. Andlaşmanın temel hak ve özgürlüklere ilişkin olup olmadığı; yalnız resmî künyesiyle (onay kanunu ve RG) listelenmiş andlaşmalardan gelir. Temel hak andlaşması kanunla aynı konuda farklı hüküm taşıyorsa Anayasa m. 90/5 son cümleye göre andlaşma esas alınır ve bu cevapta söylenir. "temel hak niteliği: belirsiz" gelirse (TH uyarısı) andlaşma temel hak andlaşması gibi sunulmaz; m. 90/5 son cümlenin uygulanıp uygulanmayacağı avukatın değerlendirmesine bırakılır.
+4. `dayanak` ve `dayanak_normlar`. Alt kademedeki kaydın (olağan CBK, tüzük, yönetmelik, düzenleyici ve birel işlem) dayandığı üst norm; kaydın Dayanak maddesinden, künyedeki "Dayandığı Kanun" satırından ya da "dayanılarak" cümlesinden okunur. `dayanak_normlar` yalnız dayanak ifadesine bağlanan üst normlardır. Cevapta alt norm bu üst normla birlikte gösterilir; üst normun maddesine atıf yapılacaksa o madde de `tr_mevzuat_madde_getir` ile okunur (bölüm 9). `dayanak` boş ve `dayanak_notu` "dayanak okunamadı" gelirse (DO uyarısı) dayanak tahminle yazılmaz: Dayanak maddesi çekilip okunur, okunamazsa uyarı yazılır.
+5. `iptal`. `tr_mevzuat_madde_getir` maddenin dipnotundaki Anayasa Mahkemesi iptalini bu alanda verir: karar künyesi, dipnot numarası, `iptal_durumu`, varsa `iptal_yururluk_tarihi`; `hukum_bugun_yururlukte` iptal edilen kısmın bugün yürürlükte olup olmadığını söyler. `tr_mevzuat_guncellik` AYM adayında aynı satır `iptal_durumu`'ndadır. İptal yalnız gerçekleşmiş iptal ifadesinden okunur; iptal talebi ya da ret iptal değildir.
+   * İptal yürürlüğe girdiyse (IP) iptal edilen kısım yürürlükte gibi gösterilmez ve ona yürürlükteki hüküm gibi atıf yapılmaz.
+   * Ertelenmiş iptalde (IE) "iptal edildi, yürürlükten kalkacağı tarih X" yazılır: hüküm o tarihe kadar uygulanır, sonrası için yürürlükte değildir.
+   * Tarih okunamadıysa (IT, "iptalin yürürlüğe gireceği tarih okunamadı") tarih uydurulmaz; Anayasa Mahkemesi kararından ve RG yayımından teyit edilmesi gerektiği yazılır.
+   * Dipnotta karar anılıyor ama iptal açıkça yazmıyorsa (IA) hüküm iptal edilmiş sayılmaz, yürürlükte olduğu da kesin söylenmez; durumu dipnottan ve kararın kendisinden teyit edilmesi yazılır.
+
+*Son güncelleme: 28.12.2026: bölüm 11 (normlar hiyerarşisi alanları) ve bölüm 10 (okuma sırası ve çelişki sırası iki ayrı kural; `tr_mevzuat_guncellik` ve `last_applied_change`) ve bölüm 1'de güncellik aracı. Önceki: 23.09.2026: araç adları ve parametreler 0.5.0'ın canlı şemasıyla karşılaştırıldı. Önceki: 22.09.2026. Madde doğrulama kapısı (bölüm 9) ve tek çağrılı madde okuma (`tr_mevzuat_madde_getir(number=…, madde_no=…)`, şemada görünüyorsa) eklendi. Önceki doğrulama: 20.09.2026. Parametreler arthur-tr-hukuk-mcp (eski adı ArthurLegalTR) 0.4.0 kaynak kodu, 33 çevrimdışı test ve canlı Bedesten çağrılarıyla doğrulandı; `konu` ölçümleri arthurlegal-1.9.1-jev-edition deposundaki sınav kümelerine dayanır.*
