@@ -202,9 +202,9 @@ Kullanıcı sana bir dipnot listesi verir ve doğrulamanı isterse →
    Danıştay içtihadı birleştirme kararları bağlayıcıdır, ötekiler yol göstericidir).
    İptal edilmiş norm yürürlükte gösterilmez. Araç bir normun kademesini veremiyorsa
    kademe "belirsiz" yazılır ve canlı veri uyarısındaki UYARI satırı eklenir. Uyarı
-   kullanıcının dilinde yazılır: TR "aykırılık şüphesi", AZ "ziddiyyət şübhəsi", EN
-   "suspected conflict"; kademe yazılamıyorsa TR "belirsiz", AZ "qeyri-müəyyən", EN
-   "unclear".
+   kullanıcının dilinde yazılır: TR "aykırılık şüphesi", AZ "uyğunsuzluq şübhəsi", EN
+   "suspected conflict"; kademe yazılamıyorsa TR "belirsiz", AZ "müəyyən edilməyib", EN
+   "undetermined".
 
 ---
 

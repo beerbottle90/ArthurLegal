@@ -127,8 +127,8 @@ class NormlarHiyerarsisiTesti(unittest.TestCase):
     SON = "İptal edilmiş norm yürürlükte gösterilmez."
     KARAR = {"Courthouse": "karar hâkim ya da heyetindir", "Academician": "karar yazarındır"}
     UC_DIL = ("Academician", "Professional", "Personal")
-    DIL_KARSILIKLARI = ('"aykırılık şüphesi"', '"ziddiyyət şübhəsi"', '"suspected conflict"',
-                        '"belirsiz"', '"qeyri-müəyyən"', '"unclear"')
+    DIL_KARSILIKLARI = ('"aykırılık şüphesi"', '"uyğunsuzluq şübhəsi"', '"suspected conflict"',
+                        '"belirsiz"', '"müəyyən edilməyib"', '"undetermined"')
 
     @classmethod
     def cekirdek(cls, yol: Path) -> str:
