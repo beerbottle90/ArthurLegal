@@ -116,6 +116,57 @@ class PaketlerTesti(unittest.TestCase):
         self.assertEqual(bulunan, [], "32 haneli hex (API anahtarı olabilir):" + satirlar(bulunan))
 
 
+class NormlarHiyerarsisiTesti(unittest.TestCase):
+    """Normlar hiyerarşisi davranışı bütün paketlerde ve iki eklentide aynı metindir (Hukuk Bürosu bölüm 4 madde 7).
+
+    Paketler arasındaki tek izinli fark kararın kimde olduğudur: Adliye'de kullanıcı hâkimdir (konumsal ilke: "asla
+    karar verme"), Akademisyen'de yazarlık ve sorumluluk yazardadır. Cevabı kullanıcının dilinde veren paketler
+    uyarının üç dildeki karşılığını da taşır."""
+
+    BAS = "Cevap üst kademeden başlar"
+    SON = "İptal edilmiş norm yürürlükte gösterilmez."
+    KARAR = {"Courthouse": "karar hâkim ya da heyetindir", "Academician": "karar yazarındır"}
+    UC_DIL = ("Academician", "Professional", "Personal")
+    DIL_KARSILIKLARI = ('"aykırılık şüphesi"', '"ziddiyyət şübhəsi"', '"suspected conflict"',
+                        '"belirsiz"', '"qeyri-müəyyən"', '"unclear"')
+
+    @classmethod
+    def cekirdek(cls, yol: Path) -> str:
+        duz = " ".join(yol.read_text(encoding="utf-8").split())
+        i = duz.find("Normlar hiyerarşisi.")
+        if i < 0:
+            return ""
+        bas = duz.find(cls.BAS, i)
+        son = duz.find(cls.SON, bas)
+        return duz[bas:son + len(cls.SON)] if bas >= 0 and son >= 0 else ""
+
+    def test_madde_her_pakette_ve_eklentide_ayni(self):
+        hb = sorted(KOK.glob("ArthurLegal-Law-Firm-v*-Public-Release/SYSTEM_PROMPT.md"))
+        self.assertEqual(len(hb), 1)
+        taban = self.cekirdek(hb[0])
+        self.assertIn("karar avukatındır", taban)
+        hedefler = sorted(KOK.glob("ArthurLegal-*-v*-Public-Release/SYSTEM_PROMPT.md")) + [
+            KOK / "ArthurLegal-plugin" / "skills" / "arthurlegal" / "SKILL.md",
+            KOK / "ArthurLegal-openai-plugin" / "skills" / "arthurlegal" / "SKILL.md"]
+        self.assertGreaterEqual(len(hedefler), 8)
+        farkli = []
+        for yol in hedefler:
+            ad = yol.parent.name.split("-")[1] if yol.name == "SYSTEM_PROMPT.md" else yol.parts[-4]
+            beklenen = taban.replace("karar avukatındır", self.KARAR.get(ad, "karar avukatındır"))
+            if self.cekirdek(yol) != beklenen:
+                farkli.append(str(yol.relative_to(KOK)))
+        self.assertEqual(farkli, [], "Normlar hiyerarşisi maddesi Hukuk Bürosu bölüm 4 madde 7'den farklı ya da yok:"
+                         + satirlar(farkli))
+
+    def test_kullanici_dilindeki_paketlerde_uc_dil(self):
+        eksik = []
+        for ad in self.UC_DIL:
+            for yol in sorted(KOK.glob(f"ArthurLegal-{ad}-v*-Public-Release/SYSTEM_PROMPT.md")):
+                duz = " ".join(yol.read_text(encoding="utf-8").split())
+                eksik += [f"{yol.parent.name}: {k}" for k in self.DIL_KARSILIKLARI if k not in duz]
+        self.assertEqual(eksik, [], "Uyarının üç dildeki karşılığı eksik:" + satirlar(eksik))
+
+
 class DenetleyiciTesti(unittest.TestCase):
     """Denetleyicinin kendisi, geçici klasördeki uydurma paketlerle."""
 
