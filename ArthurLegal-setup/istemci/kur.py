@@ -629,10 +629,10 @@ def kisayollar_yaz() -> None:
         tamam = False
     finally:
         betik.unlink(missing_ok=True)
+    kalacak = {y for y, *_ in _kisayol_listesi()} | {menu / (_kaldir_adi(ortak.urun_adi()) + ".lnk")}
     if not tamam:
         ortak.gunluk("kurulum", "kısayollar .cmd yedeğiyle yazıldı (COM kullanılamadı)")
-        _kisayol_cmd_yedegi()
-    kalacak = {y for y, *_ in _kisayol_listesi()} | {menu / (_kaldir_adi(ortak.urun_adi()) + ".lnk")}
+        kalacak |= _kisayol_cmd_yedegi()  # yedek de kalır; yoksa aşağıdaki temizlik onu eski kısayol sayıp siler
     eski_kisayollari_temizle(menu, kalacak)
     mask_kisayolu_esitle()
     (ortak.KOK / "KALDIR.cmd").write_text(kaldir_cmd_metni(), encoding="ascii")
@@ -727,8 +727,9 @@ def eski_kisayollari_temizle(menu: Path, kalacak: set) -> None:
     _bos_eski_menuleri_sil(menu)
 
 
-def _kisayol_cmd_yedegi() -> None:
-    """COM yoksa: .cmd ve .url kısayolları. İçerik saf ASCII (yol %LOCALAPPDATA% ile çözülür)."""
+def _kisayol_cmd_yedegi() -> set:
+    """COM yoksa: .cmd ve .url kısayolları; yazılan yolları döner. İçerik saf ASCII (yol %LOCALAPPDATA% ile çözülür)."""
+    yazilan = set()
     kok = "%LOCALAPPDATA%\\Programs\\ArthurLegal"
     urun, s = ortak.urun_adi(), ortak.surum()
     for yol, hedef, arg, _ in _kisayol_listesi():  # paket ve Tapu simgeleri, seçilen modüllere göre
@@ -736,10 +737,13 @@ def _kisayol_cmd_yedegi() -> None:
             continue
         komut = f'"{kok}\\runtime\\pythonw.exe" ' + arg.replace(f'"{ortak.AL}"', f'"{kok}\\bin\\al.py"')
         yol.parent.mkdir(parents=True, exist_ok=True)
-        yol.with_suffix(".cmd").write_text(f'@echo off\r\nstart "" {komut}\r\n', encoding="ascii")
+        cmd = yol.with_suffix(".cmd")
+        cmd.write_text(f'@echo off\r\nstart "" {komut}\r\n', encoding="ascii")
+        yazilan.add(cmd)
     adres = quote(str(ortak.rehber_dosyasi()).replace(chr(92), "/"), safe=":/")
-    (_menu() / f"{urun}{AYRAC}{KISAYOL_METNI[ortak.dil()]['rehber']} {s}.url").write_text(
-        f"[InternetShortcut]\r\nURL=file:///{adres}\r\n", encoding="ascii")
+    rehber = _menu() / f"{urun}{AYRAC}{KISAYOL_METNI[ortak.dil()]['rehber']} {s}.url"
+    rehber.write_text(f"[InternetShortcut]\r\nURL=file:///{adres}\r\n", encoding="ascii")
+    return yazilan | {rehber}
 
 
 def kisayollar_sil() -> None:

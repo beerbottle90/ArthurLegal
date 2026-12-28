@@ -706,6 +706,33 @@ class KisayolTesti(unittest.TestCase):
             self.calistir(t, "import kur; kur.kisayollar_sil(); print(1)")
             self.assertEqual([p.name for p in menu.iterdir()], ["Başka - Program.lnk"])
 
+    @SADECE_WINDOWS
+    def test_cmd_yedegi_temizlikte_silinmez(self):
+        """24.12.2026: Add-Type çalışmayınca .cmd yedeği yazılıyor, hemen ardından gelen temizlik onu eski sayıp siliyordu;
+        güncellemeden sonra masaüstünde ve Başlat menüsünde hiç Arthur simgesi kalmıyordu. Önceki sürümün simgeleri
+        yine gider; .lnk yeniden yazılabilince yedek de gider."""
+        yaz = ("import kur, types; kur.subprocess.run = lambda *a, **k: ({}, "
+               "types.SimpleNamespace(returncode={}, stderr=b'Add-Type'))[1]; kur.kisayollar_yaz(); print(1)")
+        lnk = "[(y.parent.mkdir(parents=True, exist_ok=True), y.write_bytes(b'')) for y, *_ in kur._kisayol_listesi()]"
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            sahte_kok(t / "kok")
+            masa = t / "ev" / "Desktop"
+            menu = t / "Roaming" / "Microsoft" / "Windows" / "Start Menu" / "Programs" / "Arthur"
+            for klasor in (masa, menu):
+                klasor.mkdir(parents=True)
+                (klasor / "Arthur 0.0.0.lnk").write_bytes(b"")
+                (klasor / "Arthur 0.0.0.cmd").write_bytes(b"")
+            self.calistir(t, yaz.format("None", 1))
+            simgeler = ["Arthur 0.0.1.cmd", "Arthur · Tapu 0.0.1.cmd"]
+            self.assertEqual(sorted(p.name for p in masa.iterdir()), simgeler)
+            self.assertEqual(sorted(p.name for p in menu.iterdir()),
+                             sorted(simgeler + ["Arthur · Başlangıç Rehberi 0.0.1.url"]))
+            self.assertIn("kisayol baslat", (masa / simgeler[0]).read_text(encoding="ascii"))
+            self.calistir(t, yaz.format(lnk, 0))
+            self.assertEqual(sorted(p.name for p in masa.iterdir()), ["Arthur 0.0.1.lnk", "Arthur · Tapu 0.0.1.lnk"])
+            self.assertFalse([p.name for p in menu.iterdir() if p.suffix != ".lnk"])
+
     def test_guncellemede_arthurlegal_adli_kisayollar_kalmaz(self):
         """A62, A108, T086: ürünün görünen adı Arthur. 3.7.0'dan önceki kurulumun ArthurLegal adlı simgeleri, Başlat
         menüsü klasörü ve kaldırma kısayolu güncellemede kalmaz; ArthurMask'e ve başka programın "Arthur…" adlı
