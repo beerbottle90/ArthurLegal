@@ -37,7 +37,7 @@ In the project, **Add content / Upload** everything under `knowledge/`:
 knowledge/
 ├─ akademisyen-profili.md      ← fill this in first (Step 4)
 ├─ skills/      (8 files)
-├─ references/  (24 files)
+├─ references/  (25 files)
 └─ agents/      (4 files)
 ```
 
