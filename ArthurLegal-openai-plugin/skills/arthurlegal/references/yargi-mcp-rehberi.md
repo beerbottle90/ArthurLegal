@@ -1,6 +1,6 @@
 # Arthur MCP (`tr_`): Yargı, AYM, Uyuşmazlık ve Kurum Kararları Rehberi
 
-> Türkiye Arthur MCP'nin içindedir: aynı connector, `tr_` öneki, kimlik doğrulama yok. Bu rehber içtihat, AYM, Uyuşmazlık Mahkemesi ve düzenleyici kurum araçlarını anlatır; mevzuat, Resmî Gazete ve `konu` süzgeci `mevzuat-mcp-rehberi.md` içindedir.
+> Türkiye Arthur MCP'nin içindedir: aynı connector, `tr_` öneki, kimlik doğrulama yok. Bu rehber içtihat, AYM, Uyuşmazlık Mahkemesi ve düzenleyici kurum araçlarını anlatır; mevzuat, Resmî Gazete ve `konu` süzgeci `mevzuat-mcp-rehberi.md` içindedir. Kararların bağlayıcılığı (`baglayicilik`) bölüm 10'da; mevzuatın kademesi, dayanağı ve AYM iptali `mevzuat-mcp-rehberi.md` bölüm 11'dedir.
 > Araç adları ve parametreler 20.09.2026'da Türkiye backend'inin (arthur-tr-hukuk-mcp, eski adı ArthurLegalTR) 0.4.0 sürümünden ve canlı Bedesten, BTK ve GİB çağrılarından doğrulanmış, 23.09.2026'da 0.5.0'ın canlı şemasıyla yeniden karşılaştırılmıştır. `status` çıktısında `backend_status.tr.version` 0.4.0'dan küçükse bölüm 3'teki tarih düzeltmesi o uçta yoktur: tarih aralığının iki ucunu da ver. `search_bedesten_unified`, `ictihat_ara`, `semantik_ictihat_ara`, `aym_ictihat_ara` gibi öneksiz adlar bu connector'da yoktur; her araç `tr_` ile başlar.
 
 ## 0. Bağlantı
@@ -240,4 +240,23 @@ Araç çıktısında `source_url` varsa atıfa eklenir; yoksa URL uydurulmaz. Ç
 6. Yerel indeks (`tr_semantik_ara`) taranmış kadarıyla vardır ve kurumdan kuruma derinliği farklıdır (bölüm 4); kapsamı `status` söyler.
 7. İçtihatta konu süzgeci yoktur. Bedesten karar listesi metin taşımaz; yerel bir modelin eleyeceği bir girdi bulunmaz. Konuya göre daraltma `chamber` ve `query` ile yapılır.
 
-*Son güncelleme: 06.12.2026: kurum kaynakları 19'a çıktı (bölüm 1 ve 4, `tr_kurum_listesi` ile canlı okundu); kaynağa özgü statü notları ve tipik başvurular eklendi. Önceki: 18.11.2026: `tr_ictihat_ara` sıralaması (`sort`: `ilgi`, `yeni`, `eski`) ve `tr_ictihat_semantik_ara`'nın `uyari` alanı arthur-tr-hukuk-mcp 0.8.0'a göre işlendi (bölüm 1 ve 2). Önceki: 23.09.2026: araç adları ve örnek çağrı parametreleri 0.5.0'ın canlı şemasıyla karşılaştırıldı, EPDK örneğinde `category` `params` içine alındı. Önceki: 20.09.2026. Araç listesi ve parametreler arthur-tr-hukuk-mcp (eski adı ArthurLegalTR) 0.4.0 kaynak kodu, 33 çevrimdışı test ve canlı Bedesten, BTK ve GİB çağrılarıyla doğrulandı.*
+## 10. Bağlayıcılık: `baglayicilik`
+
+Alan varsa kullanılır. Alan sunucuya yeni giriyor; yanıtta yoksa bugünkü yol sürer: bağlayıcılık mahkemeden ve karar türünden okunur (AYM kararı, Yargıtay ve Danıştay içtihadı birleştirme kararı bağlayıcı, ötekiler yol gösterici), okunamıyorsa karar metninden ve RG yayımından teyit edilmesi yazılır. Alan yokken değer tahminle yazılmaz.
+
+İçtihat araçları (`tr_ictihat_ara`, `tr_ictihat_getir`, `tr_ictihat_semantik_ara`, önbellek araması), `tr_aym_ara`, `tr_aym_getir`, `tr_uyusmazlik_ara`, `tr_uyusmazlik_getir` ve Resmî Gazete Yargı Bölümü kalemleri her karara `baglayicilik` yazar. Değer kaynağın kendi alanlarından (mahkeme, daire, kurul; karar metninin ilk satırı; RG bölüm ve fihrist başlığı) okunur (`baglayicilik_kaynagi`).
+
+1. "bağlayıcı": AYM kararı (Anayasa m. 153/6); Yargıtay içtihadı birleştirme kararı (2797 sayılı Kanun m. 45/5); Danıştay içtihadı birleştirme kararı (2575 sayılı Kanun m. 40/4); Uyuşmazlık Mahkemesi kararı, verildiği görev ya da hüküm uyuşmazlığında (2247 sayılı Kanun m. 28/2 ve m. 29; Anayasa m. 158/1).
+2. "yol gösterici": öteki daire ve kurul kararları.
+3. "belirsiz": kaynağın alanları söylemiyor; Yargıtay Büyük Genel Kurulu kararları da belirsizdir, çünkü kurul içtihadı birleştirme dışında da karar verir. BB uyarısı gelir.
+
+Okunuş ve cevapta kullanım:
+
+1. Bağlayıcı karar cevapta ayrıca söylenir: değer ve dayanak maddesi bir kez yazılır. Dayanak maddenin metni `baglayicilik_dayanagi`'ndadır (listede yalnız atfedilenler için `baglayicilik_dayanaklari`); liste yanıtında üç dilli değerler ve notlar başta bir kez durur.
+2. Uyuşmazlık Mahkemesi kararı o uyuşmazlıkta bağlayıcıdır; `baglayicilik_notu` benzer başka işlerde yol gösterici olduğunu söyler. Cevapta ikisi birlikte yazılır: "verildiği uyuşmazlıkta bağlayıcı, benzer işlerde yol gösterici"; somut olaya etkisinin değerlendirmesi avukatındır.
+3. AYM kararında kaynak sonucu veriyorsa `karar_sonucu` gelir (norm denetiminde "Esas - Ret", bireysel başvuruda "Esas (İhlal)" gibi); vermiyorsa ret kararının ve bireysel başvurunun etkisinin ayrıca değerlendirileceğini söyleyen not gelir ve cevaba girer. Bağlayıcılık sonucun kendisi değildir: ret kararı normu iptal etmez.
+4. Resmî Gazete fihristindeki içtihadı birleştirme kaleminde sonuç başlıktan bilinmez; karar "içtihadı birleştirmeye yer olmadığına" da olabilir, sonuç karar metninden teyit edilir.
+5. Bağlayıcı karar ilgisi düşük diye listeden düşmez: kısaltılmış, eşikle süzülmüş ya da anlamca daraltılmış listeye sonradan eklenen bağlayıcı karar `baglayici_korundu: true` taşır ve okunur.
+6. "belirsiz" gelirse "bağlayıcılık: belirsiz" yazılır ve BB uyarısının kullanıcının dilindeki metni (`uyari_diller`) eklenir; karar bağlayıcı ya da yol gösterici diye tahmin edilmez.
+
+*Son güncelleme: 28.12.2026: bölüm 10 (kararların bağlayıcılığı, `baglayicilik` alanı). Önceki: 06.12.2026: kurum kaynakları 19'a çıktı (bölüm 1 ve 4, `tr_kurum_listesi` ile canlı okundu); kaynağa özgü statü notları ve tipik başvurular eklendi. Önceki: 18.11.2026: `tr_ictihat_ara` sıralaması (`sort`: `ilgi`, `yeni`, `eski`) ve `tr_ictihat_semantik_ara`'nın `uyari` alanı arthur-tr-hukuk-mcp 0.8.0'a göre işlendi (bölüm 1 ve 2). Önceki: 23.09.2026: araç adları ve örnek çağrı parametreleri 0.5.0'ın canlı şemasıyla karşılaştırıldı, EPDK örneğinde `category` `params` içine alındı. Önceki: 20.09.2026. Araç listesi ve parametreler arthur-tr-hukuk-mcp (eski adı ArthurLegalTR) 0.4.0 kaynak kodu, 33 çevrimdışı test ve canlı Bedesten, BTK ve GİB çağrılarıyla doğrulandı.*

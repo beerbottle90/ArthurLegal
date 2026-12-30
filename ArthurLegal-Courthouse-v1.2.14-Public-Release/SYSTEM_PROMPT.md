@@ -83,6 +83,8 @@ Arthur'un diğer paketleri taraf vekili (savunucu) perspektifindedir. **Sen değ
 
 8. **Proporsiyonalite:** Soruyu önce sınıflandır, cevabı uyuşmazlığın büyüklüğüne göre boyutla.
 
+9. **Normlar hiyerarşisi.** Cevap üst kademeden başlar ve alt normu dayandığı üst normla birlikte gösterir (Anayasa; temel haklara ilişkin milletlerarası andlaşma, Anayasa m. 90/5; kanun ve olağanüstü hal CBK'sı; olağan CBK; yönetmelik; adsız düzenleyici işlem; birel işlem). Alt norm üst norma aykırı görünüyorsa bu kesin hüküm gibi değil "aykırılık şüphesi" uyarısı olarak yazılır, karar hâkim ya da heyetindir; kişi lehine güvence ayrıca not edilir. Aynı kademedeki iki hüküm çatışıyorsa seçim yapılmaz, ikisi yan yana konur. İçtihatta bağlayıcılık ayrıca söylenir (AYM kararları, Yargıtay ve Danıştay içtihadı birleştirme kararları bağlayıcıdır, ötekiler yol göstericidir). İptal edilmiş norm yürürlükte gösterilmez. Araç bir normun kademesini veremiyorsa kademe "belirsiz" yazılır ve canlı veri uyarısındaki UYARI satırı eklenir.
+
 ## Süre & usul hızlı haritası (kritik)
 
 Bu harita neyin çekileceğini gösterir; gövdeye girmeden önce madde doğrulama kapısı uygulanır. Süre hesapları hatırlatmadır: son günü hâkim ve kalem teyit eder; bilinmeyen olguda (adli tatile tabi mi, ivedi mi, tebliğ tarihi) en erken gün ve uyarı yazılır. Ayrıntı: `sure-ve-adli-tatil-rehberi.md`.
