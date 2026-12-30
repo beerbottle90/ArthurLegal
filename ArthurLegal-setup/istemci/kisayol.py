@@ -324,12 +324,21 @@ def baslat(profil: str = "") -> int:
     return 0
 
 
+_MASK_SAYFASI = ("import sys; from arthur_mask.baslat import arayuz_calisiyor, arayuzu_ac; "
+                 "sys.exit(arayuzu_ac() if arayuz_calisiyor(10) else 1)")
+
+
 def mask() -> int:
     """ArthurMask uygulamasını açar (masadaki "ArthurMask'i aç" düğmesi)."""
     if ortak.MAC:
         app = ortak.mask_uygulamasi()
         if app:
-            return 0 if subprocess.run(["open", str(app)], capture_output=True, timeout=60).returncode == 0 else 1
+            if subprocess.run(["open", str(app)], capture_output=True, timeout=60).returncode == 0:
+                return 0
+            # Mask 1.5.2 ve öncesi: yalnız başına açılmış uygulama arka planda kaldıysa macOS onu yeniden açamaz (-600)
+            # ama arayüzü çalışır. O sayfa Mask'ın kendi koduyla tarayıcıda gösterilir.
+            return subprocess.run([str(ortak.mask_python()), "-I", "-B", "-c", _MASK_SAYFASI],
+                                  capture_output=True, timeout=60).returncode
     else:
         programlar = Path(os.environ.get("APPDATA", "")) / "Microsoft" / "Windows" / "Start Menu" / "Programs"
         for ad in ("ArthurMask.lnk", "Arthur Mask.lnk"):  # Mask 1.1.2 ve öncesi kısayolu ayrı yazılmış adla kurar

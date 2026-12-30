@@ -514,6 +514,45 @@ class ClaudeAyariTesti(unittest.TestCase):
             self.assertNotIn("arthurlegal-yerel", json.loads(yapi.read_text(encoding="utf-8"))["mcpServers"])
 
 
+class MaskAcilisTesti(unittest.TestCase):
+    """Masadaki "ArthurMask'i aç" düğmesi gerçek sonucu söyler (30.12.2026: Mac'te açılmadığı hâlde "açılıyor" yazıyordu)."""
+
+    def calistir(self, t, kod):
+        tam = f"import sys, json; sys.path.insert(0, r'{t / 'kok'}/surumler/0.0.1/istemci'); {kod}"
+        env = {**ENV, "APPDATA": str(t / "Roaming"), "LOCALAPPDATA": str(t / "Local"), "USERPROFILE": str(t / "ev"),
+               "HOME": str(t / "ev")}
+        cikti = subprocess.run([sys.executable, "-c", tam], env=env, capture_output=True, text=True,
+                               encoding="utf-8", check=True).stdout
+        return json.loads(cikti.strip().splitlines()[-1])
+
+    def test_mask_mac_acilamazsa_sayfasi_gosterilir(self):
+        """macOS arka planda kalmış uygulamayı açamazsa (-600) Mask'ın kendi sayfası tarayıcıda gösterilir."""
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            sahte_kok(t / "kok")
+            kod = ("import kisayol, ortak, types; ortak.MAC = True; c = []; kodlar = %s; "
+                   "ortak.mask_uygulamasi = lambda: '/A.app'; ortak.mask_python = lambda: 'mask-python'; "
+                   "kisayol.subprocess = types.SimpleNamespace(run=lambda a, **k: c.append(a[0]) or "
+                   "types.SimpleNamespace(returncode=kodlar.pop(0))); print(json.dumps([kisayol.mask(), c]))")
+            self.assertEqual(self.calistir(t, kod % "[0]"), [0, ["open"]])
+            self.assertEqual(self.calistir(t, kod % "[1, 0]"), [0, ["open", "mask-python"]])
+            self.assertEqual(self.calistir(t, kod % "[1, 1]"), [1, ["open", "mask-python"]])
+
+    def test_masa_mask_sonucunu_soyler(self):
+        """Masa "açıldı" demeden önce sonuca bakar: açılamadı, açıldı, hâlâ başlatılıyor."""
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            sahte_kok(t / "kok")
+            kod = ("import socket, types, arthurlegal_sunucu as s; dinle = socket.socket(); dinle.bind(('127.0.0.1', 0)); "
+                   "s.MASK_ADRES = dinle.getsockname(); acik = %s; dinle.listen() if acik else dinle.close(); "
+                   "s.subprocess = types.SimpleNamespace(run=lambda a, **k: types.SimpleNamespace(returncode=%d), "
+                   "DEVNULL=-3, SubprocessError=OSError); print(json.dumps(s.mask_ac(0)))")
+            self.assertEqual([self.calistir(t, kod % d)[0] for d in (("True", 1), ("True", 0), ("False", 0))],
+                             [False, True, True])
+            self.assertIn("tarayıcıda açıldı", self.calistir(t, kod % ("True", 0))[1])
+            self.assertIn("hâlâ başlatılıyor", self.calistir(t, kod % ("False", 0))[1])
+
+
 @SADECE_WINDOWS
 class KisayolTesti(unittest.TestCase):
     """UYAP için tek simge (UYAP Dashboard) yalnız köprü ve ArthurMask birlikteyse; Mask'in Python'unda açılır."""
