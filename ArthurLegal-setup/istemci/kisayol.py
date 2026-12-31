@@ -340,12 +340,12 @@ def mask() -> int:
             return subprocess.run([str(ortak.mask_python()), "-I", "-B", "-c", _MASK_SAYFASI],
                                   capture_output=True, timeout=60).returncode
     else:
-        programlar = Path(os.environ.get("APPDATA", "")) / "Microsoft" / "Windows" / "Start Menu" / "Programs"
-        for ad in ("ArthurMask.lnk", "Arthur Mask.lnk"):  # Mask 1.1.2 ve öncesi kısayolu ayrı yazılmış adla kurar
-            lnk = programlar / ad
-            if lnk.exists():
-                os.startfile(str(lnk))  # noqa: S606 — ArthurMask kurulumunun kendi kısayolu
-                return 0
+        import kur
+
+        # Mask 1.5.1'den beri ad sürüm taşır ("ArthurMask 1.5.2.lnk"); birden çok varsa en yenisi açılır.
+        for lnk in reversed(kur._mask_menu_adlari(*kur.MASK_MENU_KISAYOLLARI[0])):
+            os.startfile(str(lnk))  # noqa: S606 — ArthurMask kurulumunun kendi kısayolu
+            return 0
     print(ortak.metin("ArthurMask bu bilgisayarda kurulu değil.", "ArthurMask is not installed on this computer.",
                       "ArthurMask bu kompüterdə quraşdırılmayıb."))
     return 1

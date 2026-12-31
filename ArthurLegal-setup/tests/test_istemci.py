@@ -538,6 +538,22 @@ class MaskAcilisTesti(unittest.TestCase):
             self.assertEqual(self.calistir(t, kod % "[1, 0]"), [0, ["open", "mask-python"]])
             self.assertEqual(self.calistir(t, kod % "[1, 1]"), [1, ["open", "mask-python"]])
 
+    def test_mask_windows_surumlu_kisayolu_acar(self):
+        """Mask 1.5.1'den beri Başlat menüsündeki ad sürüm taşır; düğme sürümsüz adı arayıp "kurulu değil" diyordu."""
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            sahte_kok(t / "kok")
+            menu = t / "Roaming" / "Microsoft" / "Windows" / "Start Menu" / "Programs"
+            kod = ("import kisayol, ortak, os; ortak.MAC = False; c = []; "
+                   "os.startfile = lambda y: c.append(os.path.basename(y)); k = kisayol.mask(); print(json.dumps([k, c]))")
+            self.assertEqual(self.calistir(t, kod), [1, []])
+            menu.mkdir(parents=True)
+            (menu / "ArthurMask Kullanım Notları 1.5.2.lnk").write_bytes(b"")
+            self.assertEqual(self.calistir(t, kod), [1, []])
+            for ad in ("Arthur Mask.lnk", "ArthurMask.lnk", "ArthurMask 1.5.2.lnk", "ArthurMask 1.10.0.lnk"):
+                (menu / ad).write_bytes(b"")
+                self.assertEqual(self.calistir(t, kod), [0, [ad]])
+
     def test_masa_mask_sonucunu_soyler(self):
         """Masa "açıldı" demeden önce sonuca bakar: açılamadı, açıldı, hâlâ başlatılıyor."""
         with tempfile.TemporaryDirectory() as t:
