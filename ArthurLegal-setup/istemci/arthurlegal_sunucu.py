@@ -26,6 +26,7 @@ import json
 import math
 import os
 import re
+import socket
 import subprocess
 import sys
 import threading
@@ -683,6 +684,40 @@ MASA_UZAK = ("tr_mevzuat_madde_getir", "tr_mevzuat_ara", "tr_mevzuat_icindekiler
              "hesap_kalemleri", "hesap_vekalet_ucreti", "hesap_yargi_harci", "hesap_faiz", "hesap_iscilik_alacagi",
              "tr_resmi_gazete_fihrist")
 MODUL_KOMUTU = {"tapu": "tapu", "uyap": "uyap-ekran", "mask": "mask"}
+MASK_ADRES = ("127.0.0.1", 47831)   # ArthurMask arayüzü (arthur_mask.sunucu.VARSAYILAN_PORT)
+MASK_BEKLEME = 12.0
+
+
+def mask_ac(bekleme: float = MASK_BEKLEME) -> tuple:
+    """ArthurMask'i açar ve sonucu bekler: (açıldı mı, masada görünecek cümle). Masa eskiden sonuca bakmadan
+    "açılıyor" yazıyordu; açılamadığında kullanıcı bunu göremiyordu."""
+    acilamadi = ortak.metin(
+        "ArthurMask açılamadı. Masaüstündeki ArthurMask simgesini deneyin; yine açılmazsa bilgisayarı yeniden başlatın.",
+        "ArthurMask could not be opened. Try the ArthurMask icon on the desktop; if it still does not open, restart the computer.",
+        "ArthurMask açılmadı. İş masasındakı ArthurMask nişanını yoxlayın; yenə açılmasa, kompüteri yenidən başladın.")
+    try:
+        kod = subprocess.run([str(ortak.python_yolu(pencereli=True)), "-B", str(ortak.AL), "kisayol", "mask"],
+                             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                             creationflags=ortak.PENCERESIZ, timeout=130).returncode
+    except (OSError, subprocess.SubprocessError) as e:
+        ortak.gunluk("sunucu", f"ArthurMask açılamadı: {type(e).__name__}")
+        return False, acilamadi
+    if kod:
+        ortak.gunluk("sunucu", f"ArthurMask açılamadı: kısayol çıkış kodu {kod}")
+        return False, acilamadi
+    son = time.monotonic() + bekleme
+    while True:
+        try:
+            socket.create_connection(MASK_ADRES, 1).close()
+            return True, ortak.metin("ArthurMask tarayıcıda açıldı.", "ArthurMask is open in your browser.",
+                                     "ArthurMask brauzerdə açıldı.")
+        except OSError:
+            if time.monotonic() >= son:
+                return True, ortak.metin(
+                    "ArthurMask hâlâ başlatılıyor; ilk açılış bir dakikayı bulabilir. Hazır olunca tarayıcıda açılır.",
+                    "ArthurMask is still starting; the first start can take up to a minute. It opens in your browser when ready.",
+                    "ArthurMask hələ başladılır; ilk açılış bir dəqiqə çəkə bilər. Hazır olanda brauzerdə açılacaq.")
+        time.sleep(0.5)
 
 
 def gorunum_ev(ev):
@@ -1233,8 +1268,14 @@ class Sunucu:
             return {"content": [{"type": "text", "text": f"Bilinmeyen modül: {modul} (tapu, uyap, mask)"}], "isError": True}
         if masa_modulleri()[modul]["durum"] != "hazir":
             return {"content": [{"type": "text", "text": "Bu modül bu kurulumda yok."}], "isError": True}
+        if modul == "mask":
+            acildi, metin = mask_ac()
+            if not acildi:
+                return {"content": [{"type": "text", "text": metin}], "isError": True}
+            return {"content": [{"type": "text", "text": json.dumps({"mesaj": metin}, ensure_ascii=False)}],
+                    "structuredContent": {"mesaj": metin}}
         ortak.arka_planda([ortak.python_yolu(pencereli=True), "-B", ortak.AL, "kisayol", komut])
-        mesaj = {"tapu": "Tapu arayüzü açılıyor.", "uyap": "UYAP Dashboard açılıyor.", "mask": "ArthurMask açılıyor."}
+        mesaj = {"tapu": "Tapu arayüzü açılıyor.", "uyap": "UYAP Dashboard açılıyor."}
         return {"content": [{"type": "text", "text": json.dumps({"mesaj": mesaj[modul]}, ensure_ascii=False)}],
                 "structuredContent": {"mesaj": mesaj[modul]}}
 
