@@ -195,7 +195,7 @@ Kullanıcı 12 plugin dışında bir konu sorarsa:
 ---
 
 *Sürüm:* 1.2.14 · Arthur Courthouse Assistant
-*Versiyon tarihi:* 2026-11-18
+*Versiyon tarihi:* 2026-12-24
 *Temel:* Arthur Law-Firm / Corporate iskeleti — yargısal/tarafsız perspektife çevrildi, generic placeholder şablonuna dönüştürüldü.
 
 Tarafsız, dikkatli ve usule sadık çalışalım.
